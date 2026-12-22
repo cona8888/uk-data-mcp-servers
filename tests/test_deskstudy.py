@@ -81,6 +81,8 @@ def feature(identifier, *, geometry=None, **properties):
         {"max_borehole_pages": False},
         {"max_groundwater_measures": -1},
         {"max_groundwater_measures": True},
+        {"max_nearby_pages": 6}, {"max_nearby_pages": False},
+        {"groundwater_history_days": True}, {"groundwater_history_days": 367},
     ],
 )
 async def test_invalid_requests_never_start_provider_calls(invalid):
@@ -184,7 +186,7 @@ async def test_page_budget_is_visible_as_unresolved_coverage():
             return reply(tool, args, [feature(1)], next_page={"offset": 1}, total=5)
         return reply(tool, args)
 
-    report = await build_desk_study(call, **SITE, max_borehole_pages=1)
+    report = await build_desk_study(call, **SITE, max_borehole_pages=1, max_nearby_pages=0)
     assert offsets == [0]
     assert report["summary"]["incomplete_query_count"] == 1
     gap = next(g for g in report["gaps"] if g["id"].startswith("coverage-"))
@@ -242,12 +244,12 @@ async def test_all_provider_failures_report_error_without_inventing_records():
 async def test_groundwater_only_follows_discovered_safe_ids_and_preserves_observation_quality():
     called = []
     readings = [
-        {"dateTime": "2020-01-01T09:00:00Z", "value": 12.3, "quality": {"label": "Unchecked"}}
+        {"measure": {"notation": "test-gw"}, "dateTime": "2020-01-01T09:00:00Z", "value": 12.3, "quality": {"label": "Unchecked"}}
     ]
-    measure = {"unitName": "mAOD", "label": "Synthetic groundwater elevation", "parameterName": "GroundwaterLevel"}
+    measure = {"notation": "test-gw", "station": {"notation": "s1"}, "unitName": "mAOD", "label": "Synthetic groundwater elevation", "parameterName": "GroundwaterLevel"}
     stations = [
         {
-            "label": "Synthetic station",
+            "label": "Synthetic station", "notation": "s1", "lat": 52.45, "long": -1.93,
             "measures": [
                 {"@id": "https://environment.data.gov.uk/hydrology/id/measures/test-gw"},
                 {"@id": "http://environment.data.gov.uk/hydrology/id/measures/test-gw"},
@@ -271,7 +273,7 @@ async def test_groundwater_only_follows_discovered_safe_ids_and_preserves_observ
             return reply(tool, args, readings, total=1, metadata={"measure": measure})
         return reply(tool, args)
 
-    report = await build_desk_study(call, **SITE, max_groundwater_measures=1)
+    report = await build_desk_study(call, **SITE, max_groundwater_measures=1, groundwater_history_days=0)
     follows = [args for tool, args in called if tool == "hydrology_readings"]
     assert follows == [{"measure_id": "test-gw", "limit": 10}]
     assert report["groundwater"][0]["station_name"] == "Synthetic station"
@@ -288,7 +290,7 @@ async def test_zero_groundwater_budget_is_an_explicit_omission():
     async def call(tool, args):
         assert tool != "hydrology_readings"
         if tool == "hydrology_stations":
-            return reply(tool, args, [{"measures": {"notation": "safe-gw", "parameterName": "GroundwaterLevel"}}])
+            return reply(tool, args, [{"notation": "s1", "lat": 52.45, "long": -1.93, "measures": {"notation": "safe-gw", "parameterName": "GroundwaterLevel"}}])
         return reply(tool, args)
 
     report = await build_desk_study(call, **SITE, max_groundwater_measures=0)

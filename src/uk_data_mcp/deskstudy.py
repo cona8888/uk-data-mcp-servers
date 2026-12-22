@@ -9,7 +9,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import math
-import re
 from collections.abc import Awaitable, Callable
 from typing import Any
 from urllib.parse import urlsplit
@@ -17,8 +16,17 @@ from urllib.parse import urlsplit
 from .adapters.bgs import COLLECTIONS
 from .coverage import incomplete_entries as _incomplete_entries
 from .geo import bbox_around, validate_limit, validate_point
-from .groundwater import groundwater_kind
+from .groundwater import (
+    ea_id,
+    groundwater_kind,
+    history_summary,
+    reliability,
+    station_scope,
+    valid_series,
+)
+from .proximity import NEARBY_KM, index_coverage, locate, offset_m
 from .results import error_envelope
+from .study_snapshot import evidence_checksum
 from .transport import DataAccessError, utc_now
 
 DEVELOPMENT_TYPES = (
@@ -43,8 +51,9 @@ _REQUEST_KEYS = (
     "limit_per_source",
     "max_borehole_pages",
     "max_groundwater_measures",
+    "max_nearby_pages",
+    "groundwater_history_days",
 )
-_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,199}\Z")
 _DESIGN_PARAMETERS = (
     "effective_stress_friction_angle_deg",
     "undrained_shear_strength_kPa",
@@ -69,6 +78,8 @@ def validate_request(
     limit_per_source: int = 10,
     max_borehole_pages: int = 3,
     max_groundwater_measures: int = 3,
+    max_nearby_pages: int = 3,
+    groundwater_history_days: int = 365,
 ) -> dict:
     """Validate the entire request before any provider or MCP call is made."""
     latitude, longitude = validate_point(latitude, longitude)
@@ -88,6 +99,10 @@ def validate_request(
         or not 0 <= max_groundwater_measures <= 5
     ):
         raise ValueError("max_groundwater_measures must be an integer from 0 to 5.")
+    if type(max_nearby_pages) is not int or not 0 <= max_nearby_pages <= 5:
+        raise ValueError("max_nearby_pages must be an integer from 0 to 5.")
+    if type(groundwater_history_days) is not int or not 0 <= groundwater_history_days <= 366:
+        raise ValueError("groundwater_history_days must be an integer from 0 to 366.")
     bbox = bbox_around(latitude, longitude, radius_km)
     return {
         "latitude": latitude,
@@ -100,6 +115,8 @@ def validate_request(
         "limit_per_source": limit_per_source,
         "max_borehole_pages": max_borehole_pages,
         "max_groundwater_measures": max_groundwater_measures,
+        "max_nearby_pages": max_nearby_pages,
+        "groundwater_history_days": groundwater_history_days,
         "bgs_bbox_crs84": bbox,
     }
 
@@ -143,32 +160,7 @@ async def _query(call: ToolCall, evidence: list, topic: str, tool: str, argument
     return entry
 
 
-def _measure_id(value: Any) -> str | None:
-    if not isinstance(value, str):
-        return None
-    if value.startswith(("https://", "http://")):
-        try:
-            parts = urlsplit(value)
-            prefix = "/hydrology/id/measures/"
-            if (
-                parts.hostname != "environment.data.gov.uk"
-                or parts.username
-                or parts.password
-                or parts.port not in (None, 80, 443)
-                or parts.query
-                or parts.fragment
-                or not parts.path.startswith(prefix)
-            ):
-                return None
-            value = parts.path[len(prefix) :]
-        except ValueError:
-            return None
-    return value if _IDENTIFIER.fullmatch(value) and ".." not in value else None
-
-
-def _measures(
-    stations: list, *, include_unclassified: bool = False
-) -> list[tuple[str, dict]]:
+def _measures(stations: list, *, include_unclassified: bool = False) -> list[tuple[str, dict]]:
     """Filter explicit series metadata before the follow-up budget is applied."""
     found: dict[str, dict] = {}
     for station in stations:
@@ -182,19 +174,167 @@ def _measures(
         for measure in measures:
             if not isinstance(measure, dict):
                 continue
-            identifier = _measure_id(measure.get("notation")) or _measure_id(measure.get("@id"))
-            if identifier and (
-                include_unclassified or groundwater_kind(measure) == "confirmed"
-            ):
+            identifier = ea_id(measure)
+            if identifier and (include_unclassified or groundwater_kind(measure) == "confirmed"):
                 found.setdefault(identifier, station)
     return list(found.items())
 
 
-def _confirmed_groundwater(measure: Any, identifier: str) -> bool:
-    if groundwater_kind(measure) != "confirmed":
-        return False
-    returned_id = _measure_id(measure.get("notation")) or _measure_id(measure.get("@id"))
-    return returned_id is None or returned_id == identifier
+async def _nearby_pages(call, evidence, collection, request):
+    """Spend a separate budget on nested boxes. Complete a crowded box before widening."""
+    radius = NEARBY_KM
+    offset = 0
+    page_number = 1
+    hit = False
+    for attempt in range(request["max_nearby_pages"]):
+        if radius >= request["radius_km"]:
+            return
+        args = {
+            "collection": collection,
+            "bbox": bbox_around(request["latitude"], request["longitude"], radius),
+            "limit": request["limit_per_source"],
+            "offset": offset,
+            "include_geometry": True,
+        }
+        entry = await _query(call, evidence, "historic_investigations", "bgs_features", args)
+        entry.update(search_area="nearby", search_radius_km=radius, page_number=page_number)
+        if entry["status"] == "error":
+            return
+        result = entry["result"]
+        for feature in result.get("data", []):
+            if not isinstance(feature, dict):
+                continue
+            properties = feature.get("properties")
+            point = _coordinates(feature, properties if isinstance(properties, dict) else {})
+            d = offset_m(request, *point)
+            if d is not None and d <= radius * 1000:
+                hit = True
+        continuation = (result.get("pagination") or {}).get("next_page")
+        if continuation:
+            following = continuation.get("offset") if isinstance(continuation, dict) else None
+            if (
+                type(following) is not int
+                or not offset < following <= 100_000
+                or following != offset + len(result.get("data", []))
+            ):
+                entry["pagination_stop_reason"] = "Provider continuation did not advance safely."
+                return
+            if attempt + 1 == request["max_nearby_pages"]:
+                entry["pagination_stop_reason"] = "Configured nearby page limit reached."
+                return
+            entry["pagination_followed"] = True
+            page_number += 1
+            offset = following
+        elif hit:
+            return
+        else:
+            radius *= 2
+            offset = 0
+            page_number = 1
+
+
+async def _follow_groundwater(call, evidence, station_records, request, omitted):
+    scope, candidates = station_scope(station_records, request)
+    skipped = sum(r["scope"] != "in radius" for r in scope)
+    if skipped:
+        omitted.append(
+            f"{skipped} EA station(s) outside the radius or with unresolved positions or IDs "
+            "retained for context only. Review the station register."
+        )
+    invalid = sum(len(r["ambiguous_ids"]) + r["invalid_references"] for r in scope)
+    if invalid:
+        omitted.append(f"Skipped {invalid} invalid, ambiguous or conflicting EA series references.")
+    maximum = request["max_groundwater_measures"]
+    budget = min(10, 2 * maximum)
+    inspections = 0
+    confirmed = [(key, station) for key, station, kind in candidates if kind == "confirmed"]
+    unknown = [(key, station) for key, station, kind in candidates if kind == "unknown"]
+    unresolved = len(unknown)
+    # Explicitly classified groundwater outranks an unclassified series. Among
+    # compact references, inspect nearer stations first without exceeding either cap.
+    for key, station in unknown:
+        if len(confirmed) >= maximum or inspections >= budget:
+            break
+        inspections += 1
+        entry = await _query(
+            call,
+            evidence,
+            "groundwater_measure_metadata",
+            "hydrology_readings",
+            {"measure_id": key, "limit": 1, "metadata_only": True},
+        )
+        result = entry["result"]
+        description = (result.get("metadata") or {}).get("measure", {})
+        if entry["status"] == "error":
+            continue
+        if valid_series(result, key, station, metadata_only=True):
+            confirmed.append((key, station))
+            unresolved -= 1
+            entry["groundwater_validation"] = {
+                "status": "confirmed",
+                "basis": "explicit series description",
+            }
+        elif groundwater_kind(description) == "other":
+            unresolved -= 1
+            entry["groundwater_validation"] = {
+                "status": "other",
+                "basis": "not a groundwater series",
+            }
+    if unresolved:
+        omitted.append(
+            f"Skipped {unresolved} series with missing or conflicting measurement-type or identity "
+            f"metadata after {inspections} bounded description lookups (maximum {budget}). "
+            "Obtain explicit groundwaterLevel metadata and station IDs before following them."
+        )
+    confirmed.sort(key=lambda item: offset_m(request, item[1]["lat"], item[1]["long"]))
+    for key, station in confirmed[:maximum]:
+        latest = await _query(
+            call,
+            evidence,
+            "groundwater_readings",
+            "hydrology_readings",
+            {"measure_id": key, "limit": request["limit_per_source"]},
+        )
+        if latest["status"] == "error":
+            continue
+        verified = valid_series(latest["result"], key, station)
+        latest["groundwater_validation"] = {
+            "status": "confirmed" if verified else "rejected",
+            "basis": "groundwater type, station, series and reading identities",
+        }
+        if not verified:
+            omitted.append(
+                f"{latest['id']}: returned metadata did not confirm the requested groundwater "
+                "series. Original response retained only in the source register."
+            )
+            continue
+        if not request["groundwater_history_days"]:
+            continue
+        history = await _query(
+            call,
+            evidence,
+            "groundwater_history",
+            "hydrology_readings",
+            {"measure_id": key, "limit": 400, "history_days": request["groundwater_history_days"]},
+        )
+        if history["status"] == "error":
+            continue
+        valid = valid_series(
+            history["result"], key, station, previous=latest["result"]["metadata"]["measure"]
+        )
+        history["groundwater_validation"] = {
+            "status": "confirmed" if valid else "rejected",
+            "basis": "same station, series, observation method, units and reading IDs",
+        }
+        if not valid:
+            omitted.append(
+                f"{history['id']}: unverified history retained only in the source register."
+            )
+    if len(confirmed) > maximum:
+        omitted.append(
+            f"Groundwater follow-up capped at {maximum} of {len(confirmed)} confirmed "
+            "groundwater measure identifiers (in-radius, ordered by station distance)."
+        )
 
 
 async def build_desk_study(
@@ -210,6 +350,8 @@ async def build_desk_study(
     limit_per_source: int = 10,
     max_borehole_pages: int = 3,
     max_groundwater_measures: int = 3,
+    max_nearby_pages: int = 3,
+    groundwater_history_days: int = 365,
 ) -> dict:
     """Gather a bounded evidence bundle, candidate records and unanswered GI questions."""
     request = validate_request(
@@ -223,6 +365,8 @@ async def build_desk_study(
         limit_per_source=limit_per_source,
         max_borehole_pages=max_borehole_pages,
         max_groundwater_measures=max_groundwater_measures,
+        max_nearby_pages=max_nearby_pages,
+        groundwater_history_days=groundwater_history_days,
     )
     evidence: list[dict] = []
     omitted: list[str] = []
@@ -253,7 +397,9 @@ async def build_desk_study(
                 entry = await _query(
                     call, evidence, "historic_investigations", "bgs_features", arguments
                 )
-                entry["page_number"] = page + 1
+                entry.update(
+                    page_number=page + 1, search_area="wide", search_radius_km=request["radius_km"]
+                )
                 result = entry["result"]
                 next_page = result.get("pagination", {}).get("next_page")
                 if result["status"] == "error" or not next_page:
@@ -264,7 +410,8 @@ async def build_desk_study(
                 if (
                     isinstance(next_offset, bool)
                     or not isinstance(next_offset, int)
-                    or not current_offset < next_offset <= 2_000_000
+                    or not current_offset < next_offset <= 100_000
+                    or next_offset != current_offset + len(result.get("data", []))
                     or not result.get("data")
                 ):
                     entry["pagination_stop_reason"] = (
@@ -276,6 +423,8 @@ async def build_desk_study(
                     break
                 entry["pagination_followed"] = True
                 arguments = {**arguments, "offset": next_offset}
+            if entry.get("pagination_stop_reason") == "Configured page limit reached.":
+                await _nearby_pages(call, evidence, collection, request)
         await _query(
             call,
             evidence,
@@ -327,83 +476,7 @@ async def build_desk_study(
             },
         )
         station_records = stations["result"].get("data", [])
-        measures = _measures(station_records)
-        uncertain: dict[str, tuple[dict, str]] = {}
-        for station in station_records:
-            series = station.get("measures", []) if isinstance(station, dict) else []
-            series = [series] if isinstance(series, dict) else series
-            for measure in series if isinstance(series, list) else []:
-                if not isinstance(measure, dict):
-                    continue
-                identifier = _measure_id(measure.get("notation")) or _measure_id(measure.get("@id"))
-                kind = groundwater_kind(measure)
-                if identifier and kind in {"unknown", "conflicting"}:
-                    if identifier not in uncertain or kind == "conflicting":
-                        uncertain[identifier] = (station, kind)
-        conflicts = {identifier for identifier, (_, kind) in uncertain.items() if kind == "conflicting"}
-        measures = [(identifier, station) for identifier, station in measures if identifier not in conflicts]
-        confirmed_ids = {identifier for identifier, _ in measures}
-        uncertain = {identifier: item for identifier, item in uncertain.items() if identifier not in confirmed_ids}
-        unresolved = set(uncertain)
-        # EA embeds compact measure references without observedProperty. Resolve
-        # a bounded number of descriptions, rather than guessing from ID text.
-        metadata_budget = min(10, 2 * max_groundwater_measures)
-        inspections = 0
-        for identifier, (station, kind) in uncertain.items():
-            if kind == "conflicting":
-                continue
-            if len(measures) >= max_groundwater_measures or inspections >= metadata_budget:
-                break
-            inspections += 1
-            entry = await _query(
-                call, evidence, "groundwater_measure_metadata", "hydrology_readings",
-                {"measure_id": identifier, "limit": 1, "metadata_only": True},
-            )
-            result = entry["result"]
-            description = (result.get("metadata") or {}).get("measure", {})
-            if entry["status"] != "error" and _confirmed_groundwater(description, identifier):
-                measures.append((identifier, station))
-                unresolved.discard(identifier)
-                entry["groundwater_validation"] = {"status": "confirmed", "basis": "explicit series description"}
-            elif entry["status"] != "error" and groundwater_kind(description) == "other":
-                unresolved.discard(identifier)
-                entry["groundwater_validation"] = {"status": "other", "basis": "not a groundwater series"}
-        if unresolved:
-            omitted.append(
-                f"Skipped {len(unresolved)} series with missing or conflicting measurement-type "
-                f"metadata after {inspections} bounded description lookups (maximum {metadata_budget}). "
-                "Obtain explicit groundwaterLevel metadata before following them."
-            )
-        for identifier, _station in measures[:max_groundwater_measures]:
-            entry = await _query(
-                call,
-                evidence,
-                "groundwater_readings",
-                "hydrology_readings",
-                {
-                    "measure_id": identifier,
-                    "limit": limit_per_source,
-                },
-            )
-            result = entry["result"]
-            if entry["status"] != "error":
-                measure = (result.get("metadata") or {}).get("measure", {})
-                confirmed = _confirmed_groundwater(measure, identifier)
-                entry["groundwater_validation"] = {
-                    "status": "confirmed" if confirmed else "rejected",
-                    "basis": "explicit returned measure metadata; not the station filter or ID text",
-                }
-                if not confirmed:
-                    omitted.append(
-                        f"{entry['id']}: returned metadata did not confirm the requested groundwater "
-                        "series. Original response retained in the source register, excluded from "
-                        "groundwater observations."
-                    )
-        if len(measures) > max_groundwater_measures:
-            omitted.append(
-                f"Groundwater follow-up capped at {max_groundwater_measures} of "
-                f"{len(measures)} confirmed groundwater measure identifiers (provider order; not quality-ranked)."
-            )
+        await _follow_groundwater(call, evidence, station_records, request, omitted)
     else:
         omitted.append(
             "EA observations and Planning Data omitted outside England; obtain nation-specific sources."
@@ -493,7 +566,7 @@ def _record_identity(feature: dict, properties: dict, fallback: str) -> str:
     return fallback
 
 
-def _investigations(evidence: list[dict], request: dict) -> list[dict]:
+def _investigations(evidence: list[dict], request: dict, *, legacy=False) -> list[dict]:
     found: dict[tuple[str, str], dict] = {}
     for entry in evidence:
         collection = entry["arguments"].get("collection")
@@ -511,9 +584,17 @@ def _investigations(evidence: list[dict], request: dict) -> list[dict]:
                 if entry["id"] not in candidate["evidence_ids"]:
                     candidate["evidence_ids"].append(entry["id"])
                 candidate["duplicate_records"] += 1
+                if not legacy and _coordinates(feature, properties) != (
+                    candidate["latitude"],
+                    candidate["longitude"],
+                ):
+                    candidate.update(position_conflict=True, latitude=None, longitude=None)
                 continue
             latitude, longitude = _coordinates(feature, properties)
-            distance = _distance(latitude, longitude, request) if latitude is not None else None
+            # Version 1.0 used rounded spherical distances in its saved register.
+            distance = (
+                _distance(latitude, longitude, request) if legacy and latitude is not None else None
+            )
             links = []
             for field, label in (
                 ("scan_url", "Borehole scan"),
@@ -562,20 +643,38 @@ def _investigations(evidence: list[dict], request: dict) -> list[dict]:
                 "provider_properties": copy.deepcopy(properties),
                 "review": {"status": "unreviewed", "notes": ""},
             }
+            if not legacy:
+                found[key].update(
+                    has_provider_id=bool(_record_identity(feature, properties, "")),
+                    position_conflict=False,
+                )
+    if not legacy:
+        return sorted(found.values(), key=lambda row: locate(row, request))
     return list(found.values())
 
 
-def _groundwater(evidence: list[dict]) -> list[dict]:
+def _groundwater(evidence: list[dict], request: dict, *, legacy=False) -> list[dict]:
     stations = [
         station
         for entry in evidence
         if entry["tool"] == "hydrology_stations"
         for station in entry["result"].get("data", [])
     ]
-    lookup = dict(_measures(stations, include_unclassified=True))
+    if legacy:
+        lookup = dict(_measures(stations, include_unclassified=True))
+    else:
+        _, allowed = station_scope(stations, request)
+        lookup = {key: station for key, station, _ in allowed}
+    histories = {
+        e["arguments"]["measure_id"]: e for e in evidence if e["topic"] == "groundwater_history"
+    }
     output = []
     for entry in evidence:
-        if entry["tool"] != "hydrology_readings" or entry["arguments"].get("metadata_only"):
+        if (
+            entry["tool"] != "hydrology_readings"
+            or entry["arguments"].get("metadata_only")
+            or entry["topic"] == "groundwater_history"
+        ):
             continue
         identifier = entry["arguments"].get("measure_id")
         station = lookup.get(identifier, {})
@@ -584,6 +683,7 @@ def _groundwater(evidence: list[dict]) -> list[dict]:
         if entry["status"] != "error" and (
             groundwater_kind(measure) != "confirmed"
             or entry.get("groundwater_validation", {}).get("status") == "rejected"
+            or (not legacy and not valid_series(result, identifier, station))
         ):
             continue
         output.append(
@@ -599,6 +699,19 @@ def _groundwater(evidence: list[dict]) -> list[dict]:
                 "retrieved_at_utc": result.get("retrieved_at_utc"),
             }
         )
+        if not legacy:
+            history = histories.get(identifier)
+            verified = (
+                history
+                and history["status"] != "error"
+                and valid_series(history["result"], identifier, station, previous=measure)
+                and history.get("groundwater_validation", {}).get("status") == "confirmed"
+            )
+            summary = history_summary(history) if verified else None
+            output[-1].update(
+                history=summary,
+                reliability=reliability(station, result, request, summary),
+            )
     return output
 
 
@@ -840,16 +953,22 @@ def assemble_report(
     request: dict,
     omitted_queries: list[str] | None = None,
     generated_at: str | None = None,
+    *,
+    schema_version: str = "1.1",
 ) -> dict:
     """Assemble existing envelopes without refreshing their source dates or provenance."""
     request = validate_request(
         **{key: value for key, value in request.items() if key in _REQUEST_KEYS}
     )
+    if schema_version not in ("1.0", "1.1"):
+        raise ValueError("Unsupported study schema.")
+    legacy = schema_version == "1.0"
     evidence = copy.deepcopy(evidence)
     omitted = list(omitted_queries or [])
-    if not evidence:
+    if not evidence and "No source evidence was supplied to the report." not in omitted:
         omitted.append("No source evidence was supplied to the report.")
-    investigations = _investigations(evidence, request)
+    investigations = _investigations(evidence, request, legacy=legacy)
+    groundwater = _groundwater(evidence, request, legacy=legacy)
     failed = [entry for entry in evidence if entry["status"] == "error"]
     incomplete = _incomplete_entries(evidence)
     gaps = _gaps(evidence, investigations, request, omitted)
@@ -871,8 +990,28 @@ def assemble_report(
         "The GI register records unanswered questions; it does not specify investigation locations, quantities or depths.",
         "No current-warning or empty-record search establishes absence of a hazard.",
     ]
-    return {
-        "schema_version": "1.0",
+    if not legacy:
+        warnings[3] = (
+            "WGS84 distances use unrounded nominal points for radius checks. Precision can change "
+            "membership. The nearest retrieved candidate may not be the nearest record."
+        )
+        warnings.append(
+            "Index percentages refer to provider-reported box totals. Groundwater ranges are observed "
+            "samples by quality, not site levels, seasonal extremes or design values."
+        )
+        task = next(g for g in gaps if g["id"] == "groundwater-model")
+        task["evidence_ids"] = [e["id"] for e in evidence if e["topic"].startswith("groundwater_")]
+        task["actions"].append(
+            "Check screen intervals, missing months and quality flags. Keep Unchecked readings separate "
+            "and agree monitoring against the proposed works."
+        )
+        task["reason"] += (
+            f" {sum(bool(g['readings']) for g in groundwater)} in-radius series with latest observations. "
+            f"{sum(bool(g['history'] and g['history']['bands']['Good']['count']) for g in groundwater)} "
+            "with Good-quality historical mAOD observations."
+        )
+    report = {
+        "schema_version": schema_version,
         "kind": "geotechnical_desk_study",
         "status": status,
         "generated_at_utc": generated_at or utc_now(),
@@ -887,7 +1026,8 @@ def assemble_report(
         "request_limits": {
             key: request[key]
             for key in ("limit_per_source", "max_borehole_pages", "max_groundwater_measures")
-        } | {"max_groundwater_metadata_queries": min(10, 2 * request["max_groundwater_measures"])},
+        }
+        | {"max_groundwater_metadata_queries": min(10, 2 * request["max_groundwater_measures"])},
         "summary": {
             "investigation_count": len(investigations),
             "query_count": len(evidence),
@@ -897,7 +1037,7 @@ def assemble_report(
         },
         "evidence": evidence,
         "investigations": investigations,
-        "groundwater": _groundwater(evidence),
+        "groundwater": groundwater,
         "gaps": gaps,
         "omitted_queries": omitted,
         "design_parameters": {
@@ -906,3 +1046,20 @@ def assemble_report(
         },
         "warnings": warnings,
     }
+    if not legacy:
+        report["request_limits"].update(
+            max_nearby_pages=request["max_nearby_pages"],
+            groundwater_history_days=request["groundwater_history_days"],
+        )
+        report["index_coverage"] = index_coverage(evidence, investigations, INDEXES)
+        report["groundwater_stations"], _ = station_scope(
+            [
+                s
+                for e in evidence
+                if e["tool"] == "hydrology_stations"
+                for s in e["result"].get("data", [])
+            ],
+            request,
+        )
+        report["evidence_sha256"] = evidence_checksum(report)
+    return report

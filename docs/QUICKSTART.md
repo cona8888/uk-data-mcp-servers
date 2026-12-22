@@ -28,12 +28,21 @@ internet; saved examples can be opened offline after installation.
 
 ## Your first study
 
-1. Choose **Explore Birmingham demo** for the bundled, dated public example.
+1. Choose **Explore Birmingham demo**. Look for **Nearest records retrieved**
+   and expand **Unchecked** under **Groundwater follow-up**. The example is
+   dated 22 December 2026 and loads without provider calls.
 2. Open **Historic investigations** to inspect candidates. Read original records
    under their terms before marking one relevant; the app does not interpret them.
-3. Open **GI gap register** to see missing evidence and add review notes.
+3. Open **GI gap register** to see missing evidence. Record the basis for a decision before closing a task.
 4. Inspect **Sources & provenance** for dates, query outcomes and licences.
-5. Choose **Save study JSON** to keep edits. Browser memory is not permanent storage.
+5. Choose **Save study JSON** to keep edits. Reopen it to run the local evidence
+   checks again. If a check fails, preserve the file and compare it with your original.
+
+For a fresh study, expand **Retrieval limits**. The default search keeps three
+wide pages and can add up to three nearby pages per incomplete index. Set
+extra nearby pages to zero for wide pages only. England groundwater history
+defaults to 365 days. Set it to zero for latest readings only.
+[Read the comparison and limitations](GROUNDWORK_P1.md).
 
 For the small-house scenario, save the [Leeds JSON](https://raw.githubusercontent.com/cona8888/uk-data-mcp-servers/main/examples/leeds_small_house_example_2026-10-29.json)
 to your computer and choose **Open saved study**. It is a hypothetical project,

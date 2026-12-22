@@ -62,6 +62,7 @@ def main():
             "Original logs and AGS files have not been downloaded or reviewed."
         ],
         generated_at=snapshot["generated_at_utc"],
+        schema_version="1.0",
     )
     report["demo"] = True
     report["demo_description"] = (

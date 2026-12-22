@@ -24,10 +24,11 @@ geotechnical engineers, architects, planners, students and people researching a 
 
 ## What you can do
 
-- Find published borehole and investigation-file index records, with source links.
+- Find nearby borehole records, sorted by distance, with links and position precision.
+- Check local groundwater observations, quality and seasonal ranges in England.
 - Gather regional geology, selected environmental records and planning context.
 - Review record relevance, add notes and track unanswered GI questions.
-- Save an editable study, printable report and CSV registers.
+- Save a study, printable report or CSV after checking the results against the saved evidence.
 
 Runs on your computer. No provider API key or AI model is required. Results
 need professional review before engineering design or excavation.
@@ -56,7 +57,14 @@ refreshes the installation when the application files change. See
 ## Try a small example first
 
 Choose **Explore Birmingham demo** to try the bundled example without live
-provider calls. After installation, this saved example works offline.
+provider calls. The 22 December 2026 example shows nine index records, a
+station 200.7 m away and ten **Unchecked** observations. Open the seasonal
+details to see what was measured and which months are missing.
+
+In a [16-site comparison](docs/GROUNDWORK_P1.md), the new search included
+the nearest mapped record at **16 of 16 points**, up from **1 of 16** with
+three wide pages. The sample is small and the search is bounded. A closer
+or more relevant record can still be missing.
 
 Or [download the Leeds house study](https://raw.githubusercontent.com/cona8888/uk-data-mcp-servers/main/examples/leeds_small_house_example_2026-10-29.json)
 and select **Open saved study** in Groundwork. If the link displays text, save
@@ -96,7 +104,7 @@ See [sources, coverage and data licences](docs/DATA_SOURCES.md).
 | Use an AI assistant or automate queries | [MCP, command line and Docker reference](docs/REFERENCE.md) |
 | See an original-log desk-study example | [Birmingham draft report](docs/desk-studies/birmingham-draft-geotechnical-desk-study.pdf) |
 | Explore groundwater monitoring points | [Birmingham observation map and data](docs/maps/README.md) |
-| Reproduce or cite a study | [Offline benchmark](docs/SOBI_BENCHMARK.md) · [Partner pilot](docs/REVIEW_PILOT.md) · [Software citation](CITATION.cff) |
+| Reproduce or cite a study | [Offline benchmark](docs/GROUNDWORK_P1.md) · [Partner pilot](docs/REVIEW_PILOT.md) · [Software citation](CITATION.cff) |
 | Check known issues and software validation | [Review notes](docs/REVIEW_FIXES.md) · [Leeds validation](examples/leeds_small_house_validation_2026-10-29.json) |
 | Improve the project | [Contributing](CONTRIBUTING.md) · [Open an issue](https://github.com/cona8888/uk-data-mcp-servers/issues/new) |
 

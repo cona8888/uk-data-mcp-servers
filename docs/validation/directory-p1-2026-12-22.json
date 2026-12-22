@@ -1,0 +1,157 @@
+{
+  "checked_at_utc": "2026-12-22T17:14:38.929464Z",
+  "scope": "Same twenty English directory queries over MCP stdio, with nation explicitly set to England. A suggestion is not a provider request. Water level requires clarification.",
+  "results": [
+    {
+      "query": "groundwater",
+      "status": "ok",
+      "suggested_tools": [
+        "hydrology_stations"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "groundwater level",
+      "status": "ok",
+      "suggested_tools": [
+        "hydrology_stations"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "ground water level",
+      "status": "ok",
+      "suggested_tools": [
+        "hydrology_stations"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "water table",
+      "status": "ok",
+      "suggested_tools": [
+        "hydrology_stations"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "water level",
+      "status": "ok",
+      "suggested_tools": [],
+      "fallback": null
+    },
+    {
+      "query": "boreholes",
+      "status": "ok",
+      "suggested_tools": [
+        "bgs_collections",
+        "corridor_screen"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "AGS data",
+      "status": "ok",
+      "suggested_tools": [
+        "bgs_collections"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "desk study",
+      "status": "ok",
+      "suggested_tools": [
+        "desk_study"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "ground investigation",
+      "status": "ok",
+      "suggested_tools": [
+        "desk_study"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "GI gap planner",
+      "status": "ok",
+      "suggested_tools": [
+        "desk_study"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "road corridor",
+      "status": "empty",
+      "suggested_tools": [],
+      "fallback": "find_public_data"
+    },
+    {
+      "query": "bedrock",
+      "status": "empty",
+      "suggested_tools": [],
+      "fallback": "find_public_data"
+    },
+    {
+      "query": "flood risk",
+      "status": "empty",
+      "suggested_tools": [],
+      "fallback": "find_public_data"
+    },
+    {
+      "query": "sewer capacity",
+      "status": "ok",
+      "suggested_tools": [
+        "utility_handoff"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "water leakage",
+      "status": "ok",
+      "suggested_tools": [
+        "company_leakage"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "road safety",
+      "status": "ok",
+      "suggested_tools": [
+        "road_collisions",
+        "dataset_record"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "Census",
+      "status": "ok",
+      "suggested_tools": [
+        "area_census",
+        "area_census"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "housing prices",
+      "status": "ok",
+      "suggested_tools": [
+        "house_prices"
+      ],
+      "fallback": null
+    },
+    {
+      "query": "traffic flows",
+      "status": "empty",
+      "suggested_tools": [],
+      "fallback": "find_public_data"
+    },
+    {
+      "query": "rainfall",
+      "status": "empty",
+      "suggested_tools": [],
+      "fallback": "find_public_data"
+    }
+  ]
+}

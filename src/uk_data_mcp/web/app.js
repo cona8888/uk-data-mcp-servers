@@ -69,6 +69,10 @@
     }) + " UTC";
   }
   function topicLabel(item) {
+    if (item.topic === "historic_investigations" && item.search_area) {
+      const index = item.arguments.collection === "agsboreholeindex" ? "AGS" : "SOBI";
+      return index + " · " + item.search_area + " " + number(item.search_radius_km * 1000, 1) + " m · page " + item.page_number;
+    }
     if (typeof item.topic === "string" && item.topic) return item.topic.replaceAll("_", " ");
     return display(item.result?.source?.name, item.tool || "Source query");
   }
@@ -135,8 +139,8 @@
       for (const child of Object.values(item)) pending.push([child, depth + 1]);
     }
     if (!value || typeof value !== "object" || Array.isArray(value)
-      || value.kind !== "geotechnical_desk_study" || value.schema_version !== "1.0") {
-      throw new Error("Choose a Groundwork study JSON file with schema version 1.0.");
+      || value.kind !== "geotechnical_desk_study" || !["1.0", "1.1"].includes(value.schema_version)) {
+      throw new Error("Choose a Groundwork study JSON file with schema version 1.0 or 1.1.");
     }
     mapping(value.project, "project");
     mapping(value.site, "site");
@@ -210,6 +214,7 @@
         || typeof item.title !== "string" || typeof item.reason !== "string"
         || !Object.hasOwn(gapStates, item.status) || typeof item.notes !== "string"
         || item.notes.length > 20000) throw new Error("Invalid GI gap task in study.");
+      if (item.status === "closed" && !item.notes.trim()) throw new Error("A closed GI task needs a review note.");
       strings(item.actions, "gap.actions");
       strings(item.evidence_ids, "gap.evidence_ids");
       if (item.evidence_ids.some((id) => !evidenceIDs.has(id))) throw new Error("GI task references missing evidence.");
@@ -262,8 +267,8 @@
   }
   function populateForm() {
     const form = $("study-form");
-    const inputs = { ...report.site, ...report.project };
-    for (const key of ["project_name", "development_type", "works_description", "latitude", "longitude", "nation", "radius_km"]) {
+    const inputs = { max_nearby_pages: 3, groundwater_history_days: 365, ...report.request_limits, ...report.site, ...report.project };
+    for (const key of ["project_name", "development_type", "works_description", "latitude", "longitude", "nation", "radius_km", "limit_per_source", "max_borehole_pages", "max_nearby_pages", "max_groundwater_measures", "groundwater_history_days"]) {
       const input = form.elements.namedItem(key);
       if (input && inputs[key] !== undefined && inputs[key] !== null) input.value = inputs[key];
     }
@@ -271,9 +276,10 @@
   async function validateWorkspace(value) {
     // The local Python validator is authoritative for imports and exports.
     // It recomputes summary counts, without provider calls or persistent storage.
-    checkReport(value);
+    // Pass original file text through so the backend can reject duplicate JSON keys.
+    const raw = typeof value === "string" ? value : JSON.stringify(checkReport(value));
     const response = await fetch("/api/validate-report", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value),
+      method: "POST", headers: { "Content-Type": "application/json" }, body: raw,
     });
     return checkReport(await responseJSON(response));
   }
@@ -292,14 +298,20 @@
     $("breadcrumb-study").textContent = name.toUpperCase();
     $("page-description").textContent = `${display(developmentNames[report.project.development_type], "Development study")} · ${report.site.nation} · ${number(report.site.radius_km, 1)} km search area`;
     $("site-summary").textContent = `${number(report.site.latitude, 5)}, ${number(report.site.longitude, 5)} · ${report.site.nation} · ${number(report.site.radius_km, 1)} km`;
-    $("study-timestamp").textContent = `Study assembled ${dateText(report.generated_at_utc)}`;
+    $("study-timestamp").textContent = `Study assembled ${dateText(report.generated_at_utc)} · source records checked locally · v${report.schema_version}`;
     const statusNode = $("query-status");
     statusNode.className = `status-pill status-${report.status}`;
     statusNode.textContent = report.status === "ok" ? "Queries completed" : report.status === "error" ? "Evidence unavailable" : "Partial evidence";
     $("demo-banner").hidden = !report.workspace.demo;
     $("demo-description").textContent = `Saved evidence assembled ${dateText(report.generated_at_utc)}. Source observations may be older. No fresh provider requests were made to load this demo.`;
     populateForm();
+    $("candidate-search").value = "";
+    for (const id of ["candidate-collection", "candidate-radius", "candidate-review", "gap-filter"]) $(id).value = "all";
+    for (const option of $("candidate-radius").options) {
+      if (["close", "edge"].includes(option.value)) option.disabled = report.schema_version === "1.0";
+    }
     renderMetrics();
+    renderProximity();
     renderCoverage();
     renderPriorities();
     renderContext();
@@ -309,7 +321,7 @@
     renderLimitations();
     updateNavigationCounts();
     showTab("overview");
-    notify(imported ? "Saved study opened. Review edits stay in this browser session until you save another JSON file."
+    notify(imported ? "Saved study checked against its source records. Save JSON to keep your review edits."
       : demo ? "Dated Birmingham demonstration loaded. Inspect the saved sources and try the review workflow."
       : "Study assembled. Review failed and bounded queries, then assess the historic records and GI tasks.");
   }
@@ -318,12 +330,12 @@
     const metrics = $("metrics");
     metrics.replaceChildren();
     const failed = report.evidence.filter((item) => item.status === "error").length;
-    const partial = report.evidence.filter((item) => item.status === "partial").length;
+    const partial = report.summary.incomplete_query_count;
     const reviewed = report.investigations.filter((item) => item.review.status !== "unreviewed").length;
     const open = report.gaps.filter((item) => item.status !== "closed").length;
     const values = [
       ["Historic record candidates", report.investigations.length, `${reviewed} reviewed · relevance by you`, false],
-      ["Source queries", report.evidence.length, `${failed} failed · ${partial} partial`, failed > 0],
+      ["Source queries", report.evidence.length, `${failed} failed · ${partial} incomplete`, failed > 0],
       ["GI review tasks open", open, `${report.gaps.length} tasks in this register`, open > 0],
       ["Design values established", 0, "Additional investigation required", false],
     ];
@@ -370,6 +382,73 @@
     });
     if (!priorities.length) container.append(element("div", "empty-inline", "All review tasks are marked closed. This records workflow progress; design evidence still needs professional assessment."));
   }
+  function renderProximity() {
+    const panel = $("proximity-panel");
+    const target = $("proximity-summary");
+    const indexes = report.index_coverage || [];
+    panel.hidden = !indexes.length;
+    target.replaceChildren();
+    for (const row of indexes) {
+      const block = element("div", "proximity-index");
+      const label = row.collection === "onshoreboreholeindex" ? "SOBI" : "AGS";
+      const nearest = row.nearest_retrieved_m === null ? "No positioned record" : number(row.nearest_retrieved_m, 1) + " m";
+      const total = row.box_total === null ? "unknown" : number(row.box_total);
+      const fraction = row.box_percent_retrieved === null ? "" : " · " + number(row.box_percent_retrieved, 2) + "%";
+      const top = element("div", "proximity-title");
+      top.append(element("span", "index-badge", label), element("strong", "", nearest));
+      block.append(top, element("p", "", number(row.retrieved) + " retrieved · box total " + total + fraction),
+        element("p", "", row.within_radius + " inside radius · " + row.outside_radius + " beyond · " + row.position_unknown + " unlocated"),
+        element("p", "", row.within_100m + " within 100 m · " + row.boundary_sensitive + " boundary sensitive · " + row.precision_unknown + " without known precision"));
+      const nearby = row.nearby_evidence_ids.length;
+      block.append(element("small", "muted", row.wide_evidence_ids.length + " wide page(s) · " + nearby + " nearby · " + row.nearby_added + " added by nearby search"));
+      citations([...row.wide_evidence_ids, ...row.nearby_evidence_ids], block);
+      target.append(block);
+    }
+  }
+  function seasonalRanges(history, block) {
+    const header = element("p", "history-dates", history.start_date + " to " + history.end_date + " · " + display(sourceStates[history.status]) +
+      (history.sample_time ? " · sampled at " + history.sample_time : "") +
+      " · " + history.returned + " returned · " + history.excluded + " excluded");
+    block.append(header);
+    const missing = [];
+    const first = new Date(history.start_date + "T00:00:00Z");
+    const end = new Date(history.end_date + "T00:00:00Z");
+    first.setUTCDate(1);
+    for (let step = 0; first <= end && step < 14; step++) {
+      const month = first.toISOString().slice(0, 7);
+      if (!history.months_observed.includes(month)) missing.push(month);
+      first.setUTCMonth(first.getUTCMonth() + 1);
+    }
+    if (missing.length) block.append(element("p", "muted", "Months without a sample in either range, including partial months · " + missing.join(", ")));
+    for (const [quality, band] of Object.entries(history.bands)) {
+      if (!band.count) {
+        block.append(element("p", "muted", "No " + quality + " mAOD observations in these ranges."));
+        continue;
+      }
+      const detail = element("details", "season-detail");
+      const range = (r) => r.count === 1 ? number(r.min, 3) : number(r.min, 3) + "–" + number(r.max, 3);
+      detail.append(element("summary", "", quality + " · " + range(band) + " mAOD · " + band.count + " readings"));
+      detail.append(element("p", "", "Months observed · " + band.months.join(", ")));
+      const seasons = element("dl", "season-grid");
+      for (const [name, season] of Object.entries(band.seasons)) {
+        seasons.append(element("dt", "", name), element("dd", "", season.count ?
+          range(season) + " mAOD (" + season.count + ")" : "No sample"));
+      }
+      detail.append(seasons);
+      block.append(detail);
+    }
+    block.append(element("p", "muted", "Observed samples only. Winter starts in December. Missing samples are not interpolated. These ranges cannot establish seasonal extremes or a design level."));
+  }
+  function distanceMatch(item, filter) {
+    switch (filter) {
+      case "close": return item.within_100m === true;
+      case "in": return item.within_radius === true;
+      case "out": return item.within_radius === false;
+      case "edge": return item.boundary_sensitive === true;
+      case "unknown": return item.within_radius == null;
+      default: return true;
+    }
+  }
   function renderContext() {
     const geology = $("geology-context");
     geology.replaceChildren();
@@ -381,7 +460,10 @@
       else {
         const names = [...new Set((Array.isArray(item.result?.data) ? item.result.data : []).map((record) => {
           const p = record.properties || {};
-          return [p.lex_d || p.name || p.lex_rcs, p.rcs_d].filter(Boolean).join(" — ");
+          const formation = [p.lex_d, p.name, p.lex_rcs].map((value) => display(value, "").trim()).find(Boolean);
+          const rock = display(p.rock_d, "").trim();
+          const lithology = display(p.rcs_d, "").trim() || (rock ? rock + " (rock_d)" : "");
+          return [formation, lithology].filter(Boolean).join(" — ");
         }).filter(Boolean))];
         block.append(element("p", "", names.length ? names.join("; ") : "No mapped records returned by this bounded query. This does not establish absence."));
       }
@@ -391,27 +473,46 @@
     if (!mapped.length) geology.append(element("p", "", "No regional geological queries are available. See the source register and GI gaps."));
     const groundwater = $("groundwater-context");
     groundwater.replaceChildren();
-    const acceptedReadings = new Set(report.groundwater.map((item) => item.evidence_id));
-    const observed = report.evidence.filter((item) => item.tool === "hydrology_readings"
-      && acceptedReadings.has(item.id) && item.groundwater_validation?.status !== "rejected");
-    for (const item of observed) {
+    for (const item of report.groundwater) {
       const block = element("div", "groundwater-item");
-      const measure = item.result?.metadata?.measure || {};
-      block.append(element("strong", "", display(measure.label || measure.notation || item.arguments?.measure_id, "Groundwater series")));
-      if (item.status === "error") block.append(element("p", "", "Reading request failed. No water level inferred."));
-      else {
-        const readings = Array.isArray(item.result?.data) ? item.result.data : [];
-        const row = readings[0];
-        if (row) {
-          const unit = measure.unitName || measure.unit?.label || measure.unit?.notation || row.unitName;
-          block.append(element("p", "", `Latest value: ${display(row.value)}${unit ? " " + display(unit) : " (unit in source metadata)"}`),
-            element("div", "muted", `Observed: ${display(row.dateTime || row.date)} · Quality: ${display(row.quality)}`));
-        } else block.append(element("p", "", "No reading returned by this query."));
+      const measure = item.measure || {};
+      const info = item.reliability;
+      const refs = [item.evidence_id];
+      block.append(element("strong", "", display(item.station_name || measure.label || item.measure_id, "Groundwater series")));
+      if (info) {
+        block.append(element("p", "", number(info.distance_m, 1) + " m · within radius · " + display(info.station_status, "station status unknown")),
+          element("p", "", "Aquifer · " + display(info.aquifer, "unconfirmed") + "   /   Screen interval · " + display(info.screen_interval, "unconfirmed")));
+      } else {
+        block.append(element("p", "muted", "Archived study. Confirm the station distance, aquifer and screen before use."));
       }
-      citations([item.id], block);
+      if (item.status === "error") block.append(element("p", "", "Reading request failed. No water level inferred."));
+      else if (!item.readings.length) block.append(element("p", "", "No latest reading returned."));
+      for (const [index, row] of item.readings.entries()) {
+        const unit = measure.unitName || measure.unit?.label || measure.unit?.notation || row.unitName;
+        const age = info?.age_days_at_retrieval[index];
+        const quality = row.quality?.label || row.quality;
+        block.append(element("p", "reading-value", display(row.value) + " " + display(unit, "(unit unconfirmed)") + " · " + display(quality, "quality unknown")),
+          element("p", "muted", display(row.dateTime || row.date) + (age >= 0 && age !== null ? " · " + age + " days before retrieval" : "")));
+      }
+      if (item.history) {
+        seasonalRanges(item.history, block);
+        refs.push(item.history.evidence_id);
+      }
+      if (info?.flags.length) block.append(element("p", "reliability-flags", info.flags.join(" · ")));
+      citations(refs, block);
       groundwater.append(block);
     }
-    if (!observed.length) groundwater.append(element("p", "", "No groundwater reading follow-up is available. Station discovery and monitoring gaps remain in the source and GI registers."));
+    if (!report.groundwater.length) groundwater.append(element("p", "", "No groundwater reading follow-up is available. Review the station search and monitoring gaps."));
+    const stations = report.groundwater_stations || [];
+    if (stations.length) {
+      const detail = element("details", "season-detail");
+      detail.append(element("summary", "", "Station search · " + stations.length + " returned"));
+      for (const station of stations) {
+        const d = station.distance_m === null ? "distance unknown" : number(station.distance_m, 1) + " m";
+        detail.append(element("p", "", display(station.name) + " · " + d + " · " + station.scope));
+      }
+      groundwater.append(detail);
+    }
   }
   function renderLimitations() {
     const list = $("limitations-list");
@@ -424,11 +525,13 @@
     const search = $("candidate-search").value.toLocaleLowerCase().trim();
     const collection = $("candidate-collection").value;
     const review = $("candidate-review").value;
+    const radius = $("candidate-radius").value;
     const records = report.investigations.filter((item) => {
       const match = `${display(item.reference, "")} ${display(item.name, "")} ${item.id}`.toLocaleLowerCase().includes(search);
-      return match && (collection === "all" || item.collection === collection) && (review === "all" || item.review.status === review);
+      return match && distanceMatch(item, radius) && (collection === "all" || item.collection === collection) && (review === "all" || item.review.status === review);
     });
     $("candidate-results").textContent = `${records.length} of ${report.investigations.length} candidates shown. Human relevance review is recorded separately from source evidence.`;
+    if (report.schema_version === "1.1") $("candidate-results").textContent += " Nearest retrieved first. A boundary flag means the stated precision could change radius membership.";
     const body = $("candidate-body");
     body.replaceChildren();
     if (!records.length) {
@@ -451,7 +554,11 @@
       index.append(element("span", "index-badge", item.collection === "agsboreholeindex" ? "AGS" : item.collection === "onshoreboreholeindex" ? "SOBI" : display(item.collection)));
       const depth = element("td", "", typeof item.depth_m === "number" ? `${number(item.depth_m, 2)} m` : "Unknown");
       const year = element("td", "", display(item.year));
-      const distance = element("td", "", typeof item.distance_m === "number" ? `${number(item.distance_m)} m${item.within_radius === false ? " · beyond radius" : ""}` : "Unknown");
+      const distance = element("td", "", typeof item.distance_m === "number" ? `${number(item.distance_m, 1)} m${item.within_radius === false ? " · beyond radius" : ""}` : "Unknown");
+      if (item.precision_m !== undefined) {
+        const note = item.position_conflict ? "Conflicting positions" : (item.precision_m == null ? "Precision unknown" : "±" + item.precision_m + " m");
+        distance.append(element("small", "precision-note", note + (item.boundary_sensitive ? " · boundary sensitive" : "")));
+      }
       const status = element("td");
       status.append(element("span", `review-state ${item.review.status}`, reviewStates[item.review.status]));
       const action = element("td");
@@ -486,8 +593,10 @@
     metadataItem(metadata, "Record year", item.year);
     metadataItem(metadata, "Record updated", item.updated_at);
     metadataItem(metadata, "Position precision", item.position_precision);
+    if (item.boundary_sensitive) metadataItem(metadata, "Radius uncertainty", "Stated position precision overlaps the search boundary.");
+    if (item.position_conflict) metadataItem(metadata, "Position conflict", "The same provider ID has different positions. Check the original records.");
     metadataItem(metadata, "WGS84 position", typeof item.latitude === "number" && typeof item.longitude === "number" ? `${number(item.latitude, 6)}, ${number(item.longitude, 6)}` : null);
-    metadataItem(metadata, "Distance from study point", typeof item.distance_m === "number" ? `${number(item.distance_m)} m (approximate)${item.within_radius === false ? "; beyond requested radius" : ""}` : null);
+    metadataItem(metadata, "Distance from study point", typeof item.distance_m === "number" ? `${number(item.distance_m, 1)} m (approximate)${item.within_radius === false ? "; beyond requested radius" : ""}` : null);
     content.append(metadata);
     const links = element("div", "record-links");
     for (const link of item.links) {
@@ -553,8 +662,23 @@
       notes.value = item.notes;
       notes.placeholder = "Record evidence obtained, review decisions, and outstanding actions.";
       notes.setAttribute("aria-label", `Review notes for ${item.title}`);
-      notes.addEventListener("input", () => { item.notes = notes.value; markDirty(); });
+      notes.addEventListener("input", () => {
+        item.notes = notes.value;
+        if (item.status === "closed" && !item.notes.trim()) {
+          select.value = item.status = "in_progress";
+          card.classList.remove("closed");
+          notify("Task reopened because its closure note was removed.");
+        }
+        markDirty();
+      });
       select.addEventListener("change", () => {
+        if (select.value === "closed" && !item.notes.trim()) {
+          select.value = item.status;
+          detail.open = true;
+          notes.focus();
+          notify("Record the evidence or decision in a review note before closing this task.", "error");
+          return;
+        }
         item.status = select.value;
         card.classList.toggle("closed", item.status === "closed");
         markDirty();
@@ -634,17 +758,30 @@
     return '"' + text.replaceAll('"', '""') + '"';
   }
   function csv(rows) { return "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n"; }
-  function exportCandidates() {
-    if (!report) return;
-    const rows = [["id", "index", "reference", "name", "depth_m", "year", "updated_at", "position_precision", "latitude", "longitude", "distance_m", "within_radius", "review_status", "review_notes", "evidence_ids", "source_links"]];
-    for (const item of report.investigations) rows.push([item.id, item.collection, item.reference, item.name, item.depth_m, item.year, item.updated_at, item.position_precision, item.latitude, item.longitude, item.distance_m, item.within_radius, item.review.status, item.review.notes, item.evidence_ids.join("; "), item.links.filter((link) => safeURL(link.url)).map((link) => link.url).join("; ")]);
-    download(csv(rows), filename("investigations.csv"), "text/csv;charset=utf-8");
-  }
-  function exportGaps() {
-    if (!report) return;
-    const rows = [["id", "priority", "topic", "title", "reason", "actions", "status", "review_notes", "evidence_ids"]];
-    for (const item of report.gaps) rows.push([item.id, item.priority, item.topic, item.title, item.reason, item.actions.join("; "), item.status, item.notes, item.evidence_ids.join("; ")]);
-    download(csv(rows), filename("gi-gaps.csv"), "text/csv;charset=utf-8");
+  async function saveOutput(buttonID, kind, suffix) {
+    if (busy || !report) return;
+    const button = $(buttonID);
+    button.disabled = true;
+    try {
+      const snapshot = JSON.stringify(report);
+      const name = filename(suffix);
+      if (kind === "workspace") {
+        const checked = await validateWorkspace(report);
+        if (snapshot !== JSON.stringify(report)) throw new Error("Study changed during validation. Save again.");
+        download(JSON.stringify(checked) + "\n", name, "application/json;charset=utf-8");
+        dirty = false;
+        $("unsaved-indicator").hidden = true;
+        notify("Checked study JSON prepared with source evidence and review notes.");
+      } else {
+        const response = await fetch("/api/export/" + kind, { method: "POST", headers: { "Content-Type": "application/json" }, body: snapshot });
+        if (!response.ok) { await responseJSON(response); return; }
+        const file = await response.blob();
+        if (snapshot !== JSON.stringify(report)) throw new Error("Study changed during export. Try again.");
+        download(file, name, kind === "report" ? "text/html;charset=utf-8" : "text/csv;charset=utf-8");
+        notify("Checked " + suffix + " prepared. Save study JSON to keep the full evidence and review notes.");
+      }
+    } catch (error) { notify("Export failed. " + error.message, "error"); }
+    finally { button.disabled = false; }
   }
   function setBusy(value) {
     busy = value;
@@ -672,7 +809,7 @@
     if (busy || !$("study-form").reportValidity() || !await confirmReplace()) return;
     const data = new FormData($("study-form"));
     const args = Object.fromEntries(data.entries());
-    for (const key of ["latitude", "longitude", "radius_km", "limit_per_source", "max_borehole_pages", "max_groundwater_measures"]) args[key] = Number(args[key]);
+    for (const key of ["latitude", "longitude", "radius_km", "limit_per_source", "max_borehole_pages", "max_nearby_pages", "max_groundwater_measures", "groundwater_history_days"]) args[key] = Number(args[key]);
     const start = Date.now();
     setBusy(true);
     const message = () => notify(`Gathering official public evidence… ${Math.floor((Date.now() - start) / 1000)}s elapsed. Bounded pages and provider timeouts may make a study take a few minutes.`, "loading");
@@ -701,34 +838,18 @@
     setBusy(true);
     try {
       if (file.size > 10_000_000) throw new Error("Study JSON files must be 10 MB or smaller.");
-      const value = checkReport(JSON.parse(await file.text()));
+      const value = await file.text();
       if (await confirmReplace()) await setReport(value, { imported: true });
     } catch (error) { notify(`Study file not opened: ${error.message}`, "error"); }
     finally { $("workspace-file").value = ""; setBusy(false); }
   });
-  $("download-workspace").addEventListener("click", () => {
-    if (!report) return;
-    download(JSON.stringify(report, null, 2) + "\n", filename("study.json"), "application/json;charset=utf-8");
-    dirty = false;
-    $("unsaved-indicator").hidden = true;
-    notify("Study JSON download prepared, including source evidence and your review notes. Check your browser’s downloads to keep the file.");
-  });
-  $("export-report").addEventListener("click", async () => {
-    if (!report) return;
-    const button = $("export-report");
-    button.disabled = true;
-    try {
-      const response = await fetch("/api/export/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
-      if (!response.ok) { await responseJSON(response); return; }
-      download(await response.blob(), filename("report.html"), "text/html;charset=utf-8");
-      notify("Printable report download prepared. Open the HTML file in a browser to read it or print to PDF.");
-    } catch (error) { notify(`Report export failed: ${error.message}`, "error"); }
-    finally { button.disabled = false; }
-  });
-  $("export-investigations").addEventListener("click", exportCandidates);
-  $("export-gaps").addEventListener("click", exportGaps);
+  for (const [id, kind, suffix] of [
+    ["download-workspace", "workspace", "study.json"], ["export-report", "report", "report.html"],
+    ["export-investigations", "investigations", "investigations.csv"], ["export-gaps", "gaps", "gi-gaps.csv"],
+  ]) $(id).addEventListener("click", () => saveOutput(id, kind, suffix));
   $("candidate-search").addEventListener("input", renderCandidates);
   $("candidate-collection").addEventListener("change", renderCandidates);
+  $("candidate-radius").addEventListener("change", renderCandidates);
   $("candidate-review").addEventListener("change", renderCandidates);
   $("gap-filter").addEventListener("change", renderGaps);
   $("close-record").addEventListener("click", () => $("record-dialog").close());

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from ..geo import validate_limit, validate_point
@@ -295,11 +295,16 @@ async def hydrology_stations(
 
 
 async def hydrology_readings(
-    client: HttpClient, measure_id: str, limit: int = 20, *, metadata_only: bool = False
+    client: HttpClient, measure_id: str, limit: int = 20, *, metadata_only: bool = False,
+    history_days: int = 0,
 ) -> dict[str, Any]:
-    """Latest reading for one hydrology series, with the series' explicit unit metadata."""
+    """Latest, metadata, or one bounded inclusive date window for an EA series."""
     measure_id = _identifier(measure_id, "measure_id")
-    limit = validate_limit(limit)
+    if type(history_days) is not int or not 0 <= history_days <= 366:
+        raise ValueError("history_days must be an integer from 0 to 366.")
+    if metadata_only and history_days:
+        raise ValueError("Metadata only and history_days cannot be combined.")
+    limit = validate_limit(limit, maximum=400 if history_days else 100)
     if not isinstance(metadata_only, bool):
         raise ValueError("metadata_only must be a boolean.")
     # The desk-study composer can inspect a compact station's unknown series
@@ -320,9 +325,22 @@ async def hydrology_readings(
             metadata={"measure": measure_records[0], "observation_type": "measure_metadata"},
             warnings=["Series metadata only; no water-level observations were retrieved."],
         )
+    query = {"measure_id": measure_id, "limit": limit}
+    params = {"_limit": limit, "_view": "full"}
+    if history_days:
+        end = date.fromisoformat(measure_result.retrieved_at[:10])
+        start = end - timedelta(days=history_days - 1)
+        query.update(history_days=history_days, start_date=start.isoformat(), end_date=end.isoformat())
+        params.update({"mineq-date": start.isoformat(), "maxeq-date": end.isoformat()})
+        # EA recommends a consistent 09:00 sample for mixed-interval logged groundwater.
+        # Keep dips at their actual times. Do not infer the method from an identifier.
+        if str(measure_records[0].get("qualifier", "")).strip().lower() == "groundwater logged":
+            params["time"] = query["time"] = "09:00:00"
+    else:
+        query["latest"] = True
+        params["latest"] = ""
     result = await client.get_json(
-        f"{HYDROLOGY_BASE}/id/measures/{measure_id}/readings.json",
-        params={"latest": "", "_limit": limit, "_view": "full"},
+        f"{HYDROLOGY_BASE}/id/measures/{measure_id}/readings.json", params=params
     )
     records, partial, pagination = _page(result, limit, 0)
     warnings = _reading_warnings(records, result.retrieved_at)
@@ -334,13 +352,16 @@ async def hydrology_readings(
         "ea_hydrology",
         records,
         requests=[measure_result, result],
-        query={"measure_id": measure_id, "limit": limit, "latest": True},
-        warnings=warnings,
+        query=query,
+        warnings=warnings + ([
+            "One bounded historical page. Missing observations are not interpolated. "
+            "Logged groundwater sampled at 09:00 can miss shorter peaks."
+        ] if history_days else []),
         truncated=partial,
         metadata={
             "measure": measure_records[0],
             "upstream_metadata": _meta(result),
             "pagination": pagination,
-            "observation_type": "latest_readings",
+            "observation_type": "history" if history_days else "latest_readings",
         },
     )

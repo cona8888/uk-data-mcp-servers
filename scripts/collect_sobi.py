@@ -45,7 +45,17 @@ def index_pages(report):
     return [
         e["result"]
         for e in report["evidence"]
-        if e["tool"] == "bgs_features" and e["arguments"].get("collection") == INDEX
+        if e["tool"] == "bgs_features"
+        and e["arguments"].get("collection") == INDEX
+        and e.get("search_area") != "nearby"
+    ]
+
+
+def nearby_pages(report):
+    return [
+        e
+        for e in report["evidence"]
+        if e["arguments"].get("collection") == INDEX and e.get("search_area") == "nearby"
     ]
 
 
@@ -74,12 +84,19 @@ async def capture(directory, cases):
             if nation == "Northern Ireland":
                 continue
             outer = bbox_around(lat, lon, 1)
-            inner = await call(
-                "bgs_features",
-                collection=INDEX,
-                bbox=bbox_around(lat, lon, 0.1),
-                limit=10,
-                include_geometry=True,
+            # Reuse the actual 100 m page. A complete wide search needs no close
+            # pass, but the original comparator still needs its own 100 m sample.
+            close = nearby_pages(report)
+            inner = (
+                close[0]["result"]
+                if close
+                else await call(
+                    "bgs_features",
+                    collection=INDEX,
+                    bbox=bbox_around(lat, lon, 0.1),
+                    limit=10,
+                    include_geometry=True,
+                )
             )
             write(directory / f"inner-{place}.json", inner)
             pages = []
@@ -108,6 +125,20 @@ async def capture(directory, cases):
                     include_geometry=True,
                 )
                 write(directory / f"fourth-{place}.json", fourth)
+            # Match the actual number of nearby calls with wide pages under
+            # the same cap. Stop if the wider box has already been exhausted.
+            for offset in range(
+                40, min(30 + 10 * len(close), pages[0]["data"]["numberMatched"]), 10
+            ):
+                extra = await call(
+                    "bgs_features",
+                    collection=INDEX,
+                    bbox=outer,
+                    offset=offset,
+                    limit=10,
+                    include_geometry=True,
+                )
+                write(directory / f"outer{offset // 10 + 1}-{place}.json", extra)
 
 
 def key_and_position(feature):
@@ -219,6 +250,26 @@ def context(report):
             d["value"] is None for d in report["design_parameters"].values()
         ),
         "groundwater_series_offsets_m": offsets,
+        **(
+            {
+                "station_scopes": [s["scope"] for s in report["groundwater_stations"]],
+                "history_rows": [
+                    g["history"]["returned"] if g["history"] else None
+                    for g in report["groundwater"]
+                ],
+                "history_good": [
+                    g["history"]["bands"]["Good"]["count"] if g["history"] else None
+                    for g in report["groundwater"]
+                ],
+                "history_unchecked": [
+                    g["history"]["bands"]["Unchecked"]["count"] if g["history"] else None
+                    for g in report["groundwater"]
+                ],
+                "validated": True,
+            }
+            if report["schema_version"] == "1.1"
+            else {}
+        ),
     }
 
 
@@ -235,17 +286,46 @@ def compare(place, lat, lon, folder, report):
     require(len(outer) == max(1, min(3, math.ceil(size / 10))), "Unexpected default page count")
     if size > 30:
         outer.append(read(folder / f"fourth-{place}.json"))
+    for offset in range(40, min(30 + 10 * len(nearby_pages(report)), size), 10):
+        outer.append(read(folder / f"outer{offset // 10 + 1}-{place}.json"))
     pages = {}
     for page, result in enumerate(outer, 1):
         ids = members(result, points, big, (page - 1) * 10, size)
         require(not ids.intersection(pages), "Repeated ID on next page")
         pages.update(dict.fromkeys(ids, page))
+    expected = {k for k in pages if pages[k] <= 3}
+    close = nearby_pages(report)
+    extra = []
+    for e in close:
+        r = e["search_radius_km"]
+        query = e["arguments"]
+        box = bbox_around(lat, lon, r)
+        count = sum(inside(xy, box) for xy, _ in points.values())
+        found = members(e["result"], points, box, query["offset"], count)
+        expected.update(found)
+        extra.append(
+            {
+                "radius_m": r * 1000,
+                "offset": query["offset"],
+                "rows": len(found),
+                "box_count": count,
+                "response": provenance(e["result"]),
+            }
+        )
     defaults = [r for r in report["investigations"] if r["collection"] == INDEX]
     actual = {r["provider_id"]: r for r in defaults}
     require(
-        len(actual) == len(defaults) and set(actual) == {k for k in pages if pages[k] <= 3},
+        len(actual) == len(defaults) and set(actual) == expected,
         "Displayed list does not match fetched SOBI pages",
     )
+    improved = report["schema_version"] == "1.1"
+    if improved:
+        distances = [distance(report["site"], points[k][0]) for k in actual]
+        require(distances == sorted(distances), "Records not ordered by unrounded distance")
+        require(
+            size <= 30 or (extra and extra[0]["radius_m"] == 100 and extra[0]["offset"] == 0),
+            "Missing first nearby page",
+        )
     rows, differences = [], []
     for key, (point, precision) in points.items():
         d = distance(report["site"], point)
@@ -254,9 +334,21 @@ def compare(place, lat, lon, folder, report):
             require(point == (row["longitude"], row["latitude"]), "Displayed position changed")
             if row["within_radius"] != (d <= 1000):
                 differences.append([row["distance_m"], round(d, 3), precision])
-        rows.append([place, d, precision, pages.get(key, ""), int(key in focus) or ""])
+            if improved:
+                require(
+                    row["distance_m"] == round(d, 1)
+                    and row["within_100m"] == (d <= 100)
+                    and row["precision_m"] == precision,
+                    "Incorrect distance or precision",
+                )
+        row = [place, d, precision, pages.get(key, ""), int(key in focus) or ""]
+        if improved:
+            row.append(int(key in actual))
+        rows.append(row)
+    require(not improved or not differences, "Incorrect radius flag")
     return {
         "box_count": size,
+        **({"nearby_pages": extra, "p1_rows": len(actual)} if improved else {}),
         "inner_count": len(focus),
         "inner_box_count": inner_total,
         "radius_disagreements_m": differences,
@@ -279,10 +371,27 @@ def reduce_capture(folder, destination, plan, cases):
         "cases": {},
     }
     all_rows = []
+    version = None
     years = set()
     for name, (lat, lon, nation) in cases.items():
         try:
             report = read(folder / f"default-{name}.json")
+            version = version or report["schema_version"]
+            require(report["schema_version"] == version, "Mixed study versions")
+            if version == "1.1":
+                from uk_data_mcp.reporting import prepare_report
+
+                require(prepare_report(report) == report, "Saved report did not validate unchanged")
+                require(
+                    report["request_limits"]["max_nearby_pages"] == 3
+                    and report["request_limits"]["groundwater_history_days"] == 365,
+                    "P1 defaults changed",
+                )
+                require(
+                    all(g["reliability"]["within_radius"] is True for g in report["groundwater"]),
+                    "Out-of-radius series followed",
+                )
+                receipt["study_schema"] = "1.1"
             site = report["site"]
             require(
                 (site["latitude"], site["longitude"], site["nation"], site["radius_km"])
@@ -316,7 +425,7 @@ def reduce_capture(folder, destination, plan, cases):
             raise ValueError(f"Cannot score {name}. No comparison issued. {error}") from error
     with (destination / "offsets.csv").open("x", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(FIELDS)
+        writer.writerow((*FIELDS, "p1") if version == "1.1" else FIELDS)
         writer.writerows(all_rows)
     receipt["attribution"] = (
         "Contains British Geological Survey materials © UKRI " + ", ".join(sorted(years)) + ". "

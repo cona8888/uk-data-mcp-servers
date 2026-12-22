@@ -32,10 +32,12 @@ On Windows PowerShell with the repository virtual environment:
 ```
 
 Load the **public Birmingham example** to explore the interface without live
-provider requests. Its evidence was retrieved on **27 October 2026**, and the
-display preserves that date. It contains bounded SOBI results and a groundwater
-follow-up; the original snapshot did not query the AGS index. Missing queries
-remain explicit. The example is not a defined construction project.
+provider requests. The [22 December 2026 demo](../src/uk_data_mcp/demo_groundwork_1_1.json)
+has three wide candidates and six additional nearby records, one groundwater
+series and two recorded flood-service timeouts. It uses smaller limits than
+the [16-site benchmark](GROUNDWORK_P1.md). The
+[archived October demo](../src/uk_data_mcp/demo_desk_study.json) remains available.
+The examples use public points without defined construction boundaries.
 
 A [draft desk-study report](desk-studies/birmingham-draft-geotechnical-desk-study.pdf)
 and its [editable Markdown source](desk-studies/birmingham-draft-geotechnical-desk-study.md)
@@ -68,9 +70,10 @@ design parameters. It does not identify a real development parcel.
 
 The [validation record](../examples/leeds_small_house_validation_2026-10-29.json)
 retains the tested code commit, request trace, hashes, coverage and limitations.
-It records two confirmed presentation/export issues: missing alluvium lithology
-text where a source field is whitespace, and extra blank lines in Windows CSV
-files. The source evidence remains intact. No original logs or AGS files were
+The revised app resolves the two presentation issues recorded in October.
+When the BGS lithology field is blank it labels the fallback from `rock_d`.
+The CLI also preserves CSV line endings on Windows. The archived source
+evidence remains intact. No original logs or AGS files were
 downloaded, and the groundwater search returned no stations. This example
 therefore checks empty groundwater discovery rather than a populated reading
 selection. Load the workspace using **Open saved study**.
@@ -94,6 +97,53 @@ source attribution and licence scope, request URL, retrieval time, response hash
 pagination, warnings and available observation metadata. The Sources view and
 the exported report expose this register. An empty result and a failed request
 remain different outcomes.
+
+### Finding nearby records
+
+The wide search is retained. When it reaches the page limit with a valid
+continuation, the extra search starts with the 100 m enclosing box. It follows
+crowded pages first. If a box is exhausted without a point in its circle, the
+next box doubles in radius, staying smaller than the wide search. The additional
+budget applies separately to SOBI and AGS. Complete, failed and stalled wide
+searches do not trigger extra pages. A 100 m wide search needs no duplicate pass.
+
+**Nearest records retrieved** gives each index's unique count, reported wide
+box total, additional candidates, positions within 100 m, inside or outside
+the search radius, and missing positions. A percentage needs a consistent,
+positive total and identifiable records. It describes the sampled index box.
+The denominator for the circle is unknown. The **Historic investigations**
+filters use the unrounded WGS84 geodesic distance. A boundary flag marks
+where reported precision could change membership. Unknown precision stays
+unknown. If repeated positions disagree, check the retained sources.
+
+### Reading water observations
+
+In England, the study ranks stations by nominal distance within the specified
+radius. It retains out-of-radius and unresolved stations as context. Explicit
+groundwater metadata takes precedence over unclassified references. Compact
+references may need a description lookup, capped at twice the series budget
+and at most ten. Conflicting or missing identities and other parameters are
+excluded from observations. Check the source register and omissions.
+
+Each verified series keeps the latest result and an optional history query.
+The [EA Hydrology API](https://environment.data.gov.uk/hydrology/doc/reference)
+window ends on the UTC date of the measure lookup and is inclusive. Logged
+groundwater is sampled at 09:00. Dips retain their recorded times. One page
+returns at most 400 rows per series. A failed or empty history leaves the
+latest result visible. Direct MCP calls to `hydrology_readings` default to
+latest only. Set `history_days` from 1 to 366 and, for a year, `limit` to 400.
+
+Read **Good** and **Unchecked** separately. Only finite mAOD samples with
+a valid time in the requested window and a unique timestamp enter those
+ranges. Other qualities and missing readings remain in the source data.
+Seasonal groups are Dec–Feb, Mar–May, Jun–Aug and Sep–Nov. They can cross
+years, omit months and miss peaks. A reading older than 90 days at retrieval
+is flagged for review. This threshold is a display aid. Check the aquifer,
+screen interval, ground and water datums, station status and monitoring
+period before using evidence. No aquifer is inferred from regional geology.
+Neither elevation nor nearby depth establishes the site's design water level.
+
+### Human review
 
 Historic investigation records have four human review states:
 
@@ -136,7 +186,8 @@ The planner does not set investigation locations, quantities, depths or test
 frequencies. Agree those with the geotechnical engineer after reviewing the
 proposed works and conceptual ground model.
 
-Gap tasks can be **open**, **in progress** or **closed**, with notes. Closing a
+Gap tasks can be **open**, **in progress** or **closed**. Record a non-blank
+review note before closure. Removing it reopens the task in the app. Closing a
 task records a workflow decision; it does not certify that the underlying
 engineering issue is resolved. Strength, stiffness, permeability, design water
 level, allowable bearing pressure and utility clearance remain unknown in the
@@ -145,11 +196,21 @@ report even after tasks are closed.
 ## Save and export
 
 Review edits remain in browser memory. Download the JSON workspace to save the
-evidence and decisions, then use Open saved JSON to restore it. Refreshing or
+evidence and decisions, then use **Open saved study** to restore it. Refreshing or
 closing the tab before saving loses unsaved edits. The server does not store
 project names, notes or completed workspaces.
 
-Available exports are:
+**Validation is local.** Version 1.1 stores a SHA-256 checksum of the project,
+site, limits, timestamps, evidence and omissions. The app, CLI and offline
+checker compare retained queries, source details, pagination and station
+identities, then rebuild candidates, water observations, warnings and GI tasks.
+Only human review fields are editable. Display counts are recalculated.
+Version 1.0 files use the original distance and register rules and lack a
+checksum. A mismatch blocks opening or export. Preserve the original file
+for comparison. A checksum detects accidental changes and cannot authenticate
+the provider, the author or the engineering judgement behind a note.
+
+### Available exports
 
 - An editable JSON workspace containing the evidence and review states.
 - CSV investigation and GI gap registers, with spreadsheet formula prefixes
@@ -172,7 +233,7 @@ evidence only.
 Generate a small fresh study and export five artifacts:
 
 ```text
-uk-data-mcp desk-study --latitude 52.45 --longitude -1.93 --nation England --project-name "Birmingham example" --development-type general --radius-km 1 --limit 3 --max-borehole-pages 2 --max-groundwater-measures 1 --output-dir reports/birmingham
+uk-data-mcp desk-study --latitude 52.45 --longitude -1.93 --nation England --project-name "Birmingham example" --development-type general --radius-km 1 --limit 3 --max-borehole-pages 2 --max-nearby-pages 3 --max-groundwater-measures 1 --groundwater-history-days 365 --output-dir reports/birmingham
 ```
 
 The directory receives `desk-study.json`, `desk-study.html`, `desk-study.md`,
@@ -198,7 +259,9 @@ An MCP client can call `desk_study` with:
   "radius_km": 1,
   "limit_per_source": 3,
   "max_borehole_pages": 2,
-  "max_groundwater_measures": 1
+  "max_nearby_pages": 3,
+  "max_groundwater_measures": 1,
+  "groundwater_history_days": 365
 }
 ```
 
@@ -208,12 +271,14 @@ An MCP client can call `desk_study` with:
 |---|---|---|
 | Radius | 0.1 to 20 km | 1 km |
 | Records per source page | 1 to 20 | 10 |
-| Pages per investigation index | 1 to 5, including the first page | 3 |
+| Wide pages per investigation index | 1 to 5, including the first page | 3 |
+| Additional nearby pages per index | 0 to 5, zero disables the pass | 3 |
+| Groundwater history days | 0 to 366, zero requests latest only | 365 |
 | Groundwater measures followed | 0 to 5 | 3 |
 | Project name | 1 to 120 characters | Untitled project |
 | Proposed works description | Up to 2000 characters | Empty |
 
-At the maximum budget, at most 100 records per investigation index are requested
+At the maximum budget, at most 200 records per investigation index are requested
 before deduplication. The workflow follows validated advancing offsets and stops
 at its page limit; it never crawls arbitrary provider URLs. Other source results
 are bounded pages. The register flags unresolved pagination instead of presenting
@@ -245,8 +310,9 @@ coverage in England.
 `server.py` exposes the read-only `desk_study` MCP tool. `webapp.py` invokes that
 tool through the official MCP client and serves the local buildless interface.
 `reporting.py` validates workspaces and renders the exports; both the CLI and
-browser use it. The packaged demo is rebuilt by `scripts/build_demo.py` from the
-dated public snapshot without network requests.
+browser use it. The packaged December example is a dated study with public
+source records. `scripts/build_demo.py` rebuilds the archived October example
+from its original public snapshot offline.
 
 The app has no server-side project database, remote file ingestion, automatic
 log interpretation or statistical parameter estimation. These are explicit

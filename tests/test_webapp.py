@@ -34,7 +34,13 @@ def test_dated_demo_and_assets_require_no_live_requests():
             assert response.headers["x-content-type-options"] == "nosniff"
         report = client.get("/api/demo").json()
         assert report["demo"] is True
-        assert report["generated_at_utc"].startswith("2026-10-27")
+        assert report["generated_at_utc"].startswith("2026-12-22")
+        assert report["schema_version"] == "1.1"
+        assert report["index_coverage"][0]["nearby_added"] == 6
+        assert report["groundwater"][0]["history"]["bands"]["Unchecked"]["count"] == 10
+        assert client.post("/api/validate-report", json=report).json() == report
+        assert demo_report()["generated_at_utc"].startswith("2026-10-27")
+        assert client.post("/api/validate-report", json=demo_report()).status_code == 200
         assert client.get("/api/health").json()["version"] == "0.2.0"
 
 

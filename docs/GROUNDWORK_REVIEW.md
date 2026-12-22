@@ -2,7 +2,7 @@
 
 **A practical exercise for teaching and project teams** · 22 December 2026
 
-Reviewed [application revision 2f5b762](https://github.com/cona8888/uk-data-mcp-servers/tree/2f5b762039588571c6d7157f996da8e7f6f6f72d) on Windows. The review scripts run separately. The current application still uses provider order.
+Reviewed [application revision 2f5b762](https://github.com/cona8888/uk-data-mcp-servers/tree/2f5b762039588571c6d7157f996da8e7f6f6f72d) on Windows. The table below describes the earlier revision. See the [new search, groundwater checks and saved-report validation](GROUNDWORK_P1.md) for the revised implementation and rerun.
 
 Groundwork is useful for collecting public evidence and deciding what to check next. A short result list can miss nearby records. **Check the original source, the search limits and the distance before using any result.** Keep uncertainty visible when a study changes hands.
 
@@ -17,7 +17,7 @@ Start with the [quick start](QUICKSTART.md). Both exercises work offline after i
 <details>
 <summary>Compare your answers with the dated evidence</summary>
 
-- **Birmingham**. The bundled study contains three SOBI index candidates and no AGS search. Query 009 records 129.14 mAOD at Birmingham University on 16 June 2026, flagged *Unchecked*. The bundle dates from 27 October. The observation is the water level above Ordnance Datum at that station. The excavation level, relevant aquifer, station construction and seasonal site water levels still need verification. Do not subtract it from an unrelated ground level.
+- **Birmingham**. The 22 December demo contains nine SOBI candidates. Six came from the extra search. Query 014 records 129.24 mAOD on 16 November at Birmingham University, 200.7 m from the point. All ten samples in query 015 are *Unchecked*. A site depth or design level cannot be established. The aquifer, screen and site monitoring remain unresolved. The [October version](../src/uk_data_mcp/demo_desk_study.json) retains its three candidates and older reading.
 - **Leeds**. Ten Single Onshore Borehole Index (SOBI) records are inside the radius. All ten AGS index records shown are outside. The enclosing rectangle had reported totals of 1,981 and 26 respectively, with only two five-record pages examined per index. Four pages were partial. After following the first page of each, two continuations remained outstanding. A record in each index could describe the same physical hole.
 - **A defensible next action**. Ask the project geotechnical engineer to retrieve a permitted original log, check its position, datum, date, methods and relevance to the proposed footprint, and record the source page and limitations. Keep gaps open where evidence is unavailable or insufficient. An empty groundwater result cannot exclude groundwater.
 
@@ -31,10 +31,10 @@ From the repository root, with the project installed in your active Python envir
 
 ```sh
 python scripts/check_groundwork.py examples/leeds_small_house_example_2026-10-29.json
-python scripts/replay_sobi.py
+python scripts/replay_sobi.py --folder docs/validation/sobi-p1-2026-12-22
 ```
 
-The first command compares the retained evidence with the candidate list, groundwater observations and GI tasks regenerated using the installed rules. It also checks the site against the saved search box, selected source metadata and whether closed tasks have notes. A note alone cannot justify closure. The script reports study coverage separately and never writes to the input. The second command replays the [16-location comparison](SOBI_BENCHMARK.md) and only needs Python 3.11+.
+The first command compares the retained evidence with the candidate list, groundwater observations and GI tasks regenerated using the installed rules. It also checks the site against the saved search box, selected source metadata and whether closed tasks have notes. A note alone cannot justify closure. The script reports study coverage separately and never writes to the input. The second command replays the [16-location comparison](GROUNDWORK_P1.md) and only needs Python 3.11+.
 
 | Checker exit | Meaning | What to do |
 |---|---|---|
@@ -42,9 +42,9 @@ The first command compares the retained evidence with the candidate list, ground
 | 1 | A difference or review issue was found | Compare with the original study and the software version that created it. Preserve both copies. |
 | 2 | The checker could not read or validate the file | Check the file type, 10 MB limit, Groundwork schema and software revision. |
 
-This supplementary check uses the application's own assembly rules. Older versions can disagree. Changes made consistently to both the evidence and the derived fields may go undetected. It cannot authenticate a file, resolve missing pages, verify the declared nation, judge a note or assess engineering safety.
+The checker, importer and exporters share the same reconciliation rules. Older versions can disagree. Changes made consistently to both the evidence and the derived fields may go undetected. It cannot authenticate a file, resolve missing pages, verify the declared nation, judge a note or assess engineering safety.
 
-## What changed the reviewer's decision
+## What changed the reviewer's decision on the earlier revision
 
 | Observation at the reviewed revision | Practical response now | Recommended product change |
 |---|---|---|

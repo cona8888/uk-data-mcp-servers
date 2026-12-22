@@ -156,9 +156,11 @@ def create_server(http_client: HttpClient | None = None) -> MCPServer:
         )
 
     @mcp.tool(annotations=READ_ONLY)
-    async def hydrology_readings(measure_id: str, limit: int = 20) -> CallToolResult:
-        """Latest available hydrology reading for a measure ID (not URL), preserving units, quality and date. Elevation mAOD is not depth below ground."""
-        return await call("hydrology_readings", measure_id=measure_id, limit=limit)
+    async def hydrology_readings(
+        measure_id: str, limit: int = 20, history_days: int = 0
+    ) -> CallToolResult:
+        """Read an EA measure ID with units, dates and quality. history_days=0 requests latest, 1–366 a bounded window (up to 400 rows, logged groundwater sampled at 09:00). mAOD is elevation."""
+        return await call("hydrology_readings", measure_id=measure_id, limit=limit, history_days=history_days)
 
     @mcp.tool(annotations=READ_ONLY)
     async def planning_entities(
@@ -245,8 +247,10 @@ def create_server(http_client: HttpClient | None = None) -> MCPServer:
         limit_per_source: int = 10,
         max_borehole_pages: int = 3,
         max_groundwater_measures: int = 3,
+        max_nearby_pages: int = 3,
+        groundwater_history_days: int = 365,
     ) -> CallToolResult:
-        """Build a preliminary desk-study evidence register and GI gap plan using existing public-data tools. Pages and groundwater follow-ups are bounded. Historic records remain unreviewed candidates; missing design values stay unknown. Does not download logs or prescribe investigation spacing/depth."""
+        """Build a preliminary desk-study evidence register and GI gap plan using existing public-data tools. Up to 1–5 wide and 0–5 extra nearby pages per index. In-radius EA series include 0–366 days of history. Zero disables each optional step. Historic records remain unreviewed candidates; missing design values stay unknown. Does not download logs or prescribe investigation spacing/depth."""
         return await call(
             "desk_study",
             latitude=latitude,
@@ -259,6 +263,8 @@ def create_server(http_client: HttpClient | None = None) -> MCPServer:
             limit_per_source=limit_per_source,
             max_borehole_pages=max_borehole_pages,
             max_groundwater_measures=max_groundwater_measures,
+            max_nearby_pages=max_nearby_pages,
+            groundwater_history_days=groundwater_history_days,
         )
 
     @mcp.resource("ukdata://sources", mime_type="application/json")

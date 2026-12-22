@@ -1,5 +1,7 @@
 # Which nearby records does a bounded search return?
 
+> **Earlier search method.** See the [Groundwork 1.1 rerun](GROUNDWORK_P1.md) for the current default, an equal-budget comparison and new replay files. The original receipt and results below are unchanged.
+
 **Groundwork · 22 December 2026** · [Reviewed application](https://github.com/cona8888/uk-data-mcp-servers/tree/2f5b762039588571c6d7157f996da8e7f6f6f72d) · [Practical exercise](GROUNDWORK_REVIEW.md) · [Data and methods](validation/sobi-2026-12-22/)
 
 The first three pages included the nearest mapped Single Onshore Borehole Index (SOBI) record at **one of 16** Great Britain points. Replacing one of those pages with a smaller search found it at **11 of 16**, while returning fewer records overall inside 1 km. A fourth, additional local page preserved the original list and improved nearby coverage. It still missed the nearest record at five points.

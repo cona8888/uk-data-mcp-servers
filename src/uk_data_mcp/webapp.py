@@ -29,6 +29,8 @@ INPUT_FIELDS = {
     "limit_per_source",
     "max_borehole_pages",
     "max_groundwater_measures",
+    "max_nearby_pages",
+    "groundwater_history_days",
 }
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -97,7 +99,7 @@ def create_app(run_study: Callable[[dict], Awaitable[dict]] | None = None) -> St
         return JSONResponse({"status": "ok", "version": __version__, "mode": "local"})
 
     async def demo(request: Request) -> Response:
-        resource = files("uk_data_mcp").joinpath("demo_desk_study.json")
+        resource = files("uk_data_mcp").joinpath("demo_groundwork_1_1.json")
         if not resource.is_file():
             return JSONResponse({"error": "The bundled example is unavailable."}, status_code=503)
         return Response(resource.read_bytes(), media_type="application/json")
@@ -147,10 +149,19 @@ def create_app(run_study: Callable[[dict], Awaitable[dict]] | None = None) -> St
         return JSONResponse(prepared)
 
     async def export_report(request: Request) -> Response:
-        from .reporting import render_html
+        from .reporting import export_csv, render_html
 
         try:
             report = await _json_body(request, 10_000_000)
+            kind = request.path_params.get("kind", "report")
+            if kind in ("investigations", "gaps"):
+                name = "investigations.csv" if kind == "investigations" else "gi-gaps.csv"
+                return Response(
+                    "\ufeff" + export_csv(report, kind), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="{name}"'},
+                )
+            if kind != "report":
+                raise ValueError("Unknown export type.")
             rendered = render_html(report)
         except (ValueError, TypeError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)
@@ -169,7 +180,7 @@ def create_app(run_study: Callable[[dict], Awaitable[dict]] | None = None) -> St
             Route("/api/demo", demo),
             Route("/api/desk-study", desk_study, methods=["POST"]),
             Route("/api/validate-report", validate_workspace, methods=["POST"]),
-            Route("/api/export/report", export_report, methods=["POST"]),
+            Route("/api/export/{kind}", export_report, methods=["POST"]),
         ],
         middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])],
     )

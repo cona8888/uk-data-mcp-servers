@@ -7,11 +7,13 @@ import csv
 import io
 import json
 import math
+from datetime import date, timedelta
 from html import escape
 from typing import Any
 from urllib.parse import quote, urlsplit
 
 from .json_safety import validate_json_tree
+from .reconciliation import reconcile
 from .report_contract import derived_fields, validate_integrity
 
 _DESIGN_PARAMETERS = {
@@ -49,6 +51,15 @@ def _strings(value: Any, path: str) -> list[str]:
 
 
 def validate_report(report: Any) -> dict:
+    """Reconcile immutable records on every import and export without network access."""
+    validate_structure(report)
+    issues, _, _ = reconcile(report)
+    if issues:
+        raise ValueError("Saved study failed validation. " + ". ".join(issues[:3]) + ".")
+    return report
+
+
+def validate_structure(report: Any) -> dict:
     """Validate imported/exported report structure without filling in missing evidence.
 
     Review statuses and notes are user decisions. They do not allow this exporter
@@ -57,8 +68,8 @@ def validate_report(report: Any) -> dict:
     """
     validate_json_tree(report)
     _mapping(report, "Report")
-    if report.get("kind") != "geotechnical_desk_study" or report.get("schema_version") != "1.0":
-        raise ValueError("Expected a geotechnical_desk_study report with schema_version 1.0.")
+    if report.get("kind") != "geotechnical_desk_study" or report.get("schema_version") not in ("1.0", "1.1"):
+        raise ValueError("Expected a geotechnical_desk_study report with schema_version 1.0 or 1.1.")
     if report.get("status") not in ("ok", "partial", "error"):
         raise ValueError("Report status must be ok, partial or error.")
     if not isinstance(report.get("generated_at_utc"), str):
@@ -261,9 +272,83 @@ footer{border-top:1px solid #dce4df;margin-top:32px;padding-top:18px;font-size:1
 dd{margin-bottom:10px}.source,.gap{padding:12px}}
 @media print{body{background:white}main{max-width:none;margin:0;padding:0;box-shadow:none}
 a{color:inherit}.table-wrap{overflow:visible}thead{display:table-header-group}
+table{font-size:9pt;table-layout:fixed}th,td{padding:4px;overflow-wrap:anywhere}.badge{white-space:normal}
 tr{break-inside:avoid}h2,h3{break-after:avoid}.raw{display:none}.source{break-inside:auto}
 @page{margin:18mm}}
 """
+
+
+def _coverage_rows(report):
+    for row in report.get("index_coverage", []):
+        pct = row["box_percent_retrieved"]
+        yield [
+            "SOBI" if row["collection"] == "onshoreboreholeindex" else "AGS",
+            row["nearest_retrieved_m"], row["retrieved"], row["box_total"],
+            f"{pct}%" if pct is not None else "Unavailable",
+            row["nearby_added"], row["within_100m"], row["within_radius"],
+            row["outside_radius"], row["position_unknown"], row["boundary_sensitive"],
+            row["precision_unknown"],
+        ]
+
+
+_COVERAGE_LABELS = [
+    "Index", "Nearest retrieved (m)", "Records", "Box total", "Box share",
+    "Added nearby", "≤100 m", "Inside", "Beyond", "Unlocated", "Boundary sensitive",
+    "Precision unknown",
+]
+
+
+def _history_rows(history):
+    for quality, band in history["bands"].items():
+        for name, period in [("All", band), *band["seasons"].items()]:
+            yield [quality, name, period["count"], period["min"], period["max"]]
+
+
+_HISTORY_LABELS = ["EA quality", "Season", "Samples", "Low (mAOD)", "High (mAOD)"]
+_HISTORY_NOTE = (
+    "Observed samples only. Winter is Dec–Feb, spring Mar–May, summer Jun–Aug and autumn Sep–Nov. "
+    "Samples from different years may be grouped. Missing dates are not interpolated. "
+    "Unchecked values remain provisional. Ranges cannot establish seasonal extremes or design levels."
+)
+
+
+def _missing_months(history):
+    # Include partial first and last months, as labelled in the report.
+    start, end = (date.fromisoformat(history[key]) for key in ("start_date", "end_date"))
+    months = {(start + timedelta(days=i)).strftime("%Y-%m") for i in range((end - start).days + 1)}
+    return sorted(months.difference(history["months_observed"]))
+
+
+def _water_context(item):
+    info = item.get("reliability")
+    if not info:
+        return ["Archived study. Check station distance, aquifer, screen and observation dates."]
+    notes = [
+        f"Station {_text(info['station_status'])} · {_text(info['distance_m'])} m from the point · within radius",
+        f"Aquifer {_text(info['aquifer'], 'unconfirmed')} · screen interval {_text(info['screen_interval'], 'unconfirmed')}",
+    ]
+    if info["age_days_at_retrieval"]:
+        notes.append("Age in days at retrieval · " + ", ".join(_text(a) for a in info["age_days_at_retrieval"]))
+    notes.extend(info["flags"])
+    history = item.get("history")
+    if history:
+        notes.append(
+            f"{history['evidence_id']} · {history['start_date']} to {history['end_date']} · "
+            f"{history['status']} · {history['returned']} returned · {history['excluded']} excluded"
+            + (f" · sample time {history['sample_time']}" if history["sample_time"] else "")
+        )
+        if missing := _missing_months(history):
+            notes.append("Months without a sample in either range, including partial months · " + ", ".join(missing))
+        for quality, band in history["bands"].items():
+            notes.append(f"{quality} months · " + (", ".join(band["months"]) or "none"))
+    return notes
+
+
+def _station_notes(report):
+    return [
+        f"{_text(row['name'])} · {_text(row['distance_m'])} m · {row['scope']}"
+        for row in report.get("groundwater_stations", [])
+    ]
 
 
 def render_html(report: dict) -> str:
@@ -292,6 +377,8 @@ def render_html(report: dict) -> str:
         ("Nation", site.get("nation")),
         ("Search radius (km)", site.get("radius_km")),
         ("BGS query rectangle (CRS84)", site.get("bgs_bbox_crs84")),
+        ("Study schema", report["schema_version"]),
+        ("Saved inputs SHA-256", report.get("evidence_sha256", "Unavailable for archived studies")),
     ):
         parts.append(f"<dt>{escape(label)}</dt><dd>{_html(value)}</dd>")
     parts.extend([
@@ -329,15 +416,28 @@ def render_html(report: dict) -> str:
             props = record.get("properties")
             if not isinstance(props, dict):
                 continue
+            lithology = _text(props.get("rcs_d"), "").strip()
+            rock = _text(props.get("rock_d"), "").strip()
+            if not lithology and rock:
+                lithology = f"{rock} (rock_d)"
             geological.append([
                 _html(collection), _html(props.get("lex_d") or props.get("name")),
-                _html(props.get("rcs_d") or props.get("description")),
+                _html(lithology or props.get("description")),
                 _html(_date_fields(props), "Unknown"), _refs([entry["id"]], anchors),
             ])
     parts.append(_table(
         ["Mapped collection", "Source formation label", "Source lithology", "Record dates", "Evidence"],
         geological, "No regional geological records were returned. See query outcomes and gaps.",
     ))
+    if report.get("index_coverage"):
+        parts.extend([
+            "<h2>Search coverage by index</h2>",
+            "<p>The denominator is the reported wide box total. A closer record may exist. "
+            "Boundary-sensitive positions have stated precision overlapping the radius.</p>",
+            _table(_COVERAGE_LABELS[:6], [[_html(v) for v in row[:6]] for row in _coverage_rows(report)], ""),
+            _table([_COVERAGE_LABELS[0], *_COVERAGE_LABELS[6:]],
+                   [[_html(row[0]), *[_html(v) for v in row[6:]]] for row in _coverage_rows(report)], ""),
+        ])
     candidate_rows = []
     for item in report["investigations"]:
         review = item.get("review") or {}
@@ -347,6 +447,8 @@ def render_html(report: dict) -> str:
             f"Position precision: {_html(item.get('position_precision'))}<br>"
             f"Approx. distance (m): {_html(item.get('distance_m'))}<br>"
             f"Within nominated radius: {_html(item.get('within_radius'))}"
+            + ("<br>Boundary sensitive" if item.get("boundary_sensitive") else "")
+            + ("<br>Conflicting positions" if item.get("position_conflict") else "")
         )
         candidate_rows.append([
             _html(item.get("reference")) + "<br>" + _html(item.get("name")) + "<br>" + links,
@@ -371,6 +473,8 @@ def render_html(report: dict) -> str:
         "measure metadata and each reading's quality flag. mAOD is elevation relative to "
         "Ordnance Datum, not depth below ground. A nearby station can monitor a different aquifer.</p>",
     ])
+    if _station_notes(report):
+        parts.extend(["<h3>Station search</h3>", _list_html(_station_notes(report))])
     if not report["groundwater"]:
         parts.append("<p>No groundwater reading follow-up is included. See coverage and GI gaps.</p>")
     for item in report["groundwater"]:
@@ -388,10 +492,17 @@ def render_html(report: dict) -> str:
             f"evidence: {_refs([item.get('evidence_id')], anchors)}</p>",
             _table(["Observation time", "Recorded value", "Source unit", "Reading quality"], rows,
                    "No readings returned for this measure."),
+            _list_html(_water_context(item)),
             _list_html(item.get("warnings", [])),
             '<details class="raw"><summary>Measure metadata and original readings</summary><pre>'
             + escape(_json({"measure": measure, "readings": readings})) + "</pre></details>",
         ])
+        if history := item.get("history"):
+            parts.extend([
+                "<h4>Observed ranges by season</h4>",
+                f"<p>{_html(_HISTORY_NOTE)} {_refs([history['evidence_id']], anchors)}</p>",
+                _table(_HISTORY_LABELS, [[_html(v, "—") for v in row] for row in _history_rows(history)], ""),
+            ])
     parts.extend([
         "<h2>Ground investigation gap register</h2>",
         "<p>Priorities organise evidence acquisition. Actions are investigation questions and "
@@ -484,6 +595,7 @@ def render_markdown(report: dict) -> str:
         "absence of hazards. Closed GI tasks are human review decisions.", "",
         "## Project scope", "",
         _md(report["project"]), "", _md(report["site"]), "",
+        f"Study schema {_md(report['schema_version'])} · saved inputs SHA-256 {_md(report.get('evidence_sha256'), 'unavailable for archived studies')}", "",
         "## Coverage and warnings", "",
     ]
     for entry in report["evidence"]:
@@ -496,23 +608,39 @@ def render_markdown(report: dict) -> str:
         )
     for text in report["warnings"] + report["omitted_queries"]:
         lines.append(f"- {_md(text)}")
+    if report.get("index_coverage"):
+        lines.extend(["", "## Search coverage by index", "", " | ".join(_COVERAGE_LABELS),
+                      " | ".join(["---"] * len(_COVERAGE_LABELS))])
+        lines.extend(" | ".join(_md(cell) for cell in row) for row in _coverage_rows(report))
     lines.extend([
         "", "## Historic investigation candidates", "",
         "Index records require original-log and relevance review. Source length is not founding depth.", "",
-        "| Reference | Index | Recorded depth m | Source year | Human review | Notes | Evidence |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Reference | Index | Recorded depth m | Source year | Distance m | In radius | Precision | Boundary sensitive | Human review | Notes | Evidence |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ])
     for item in report["investigations"]:
         review = item.get("review") or {}
         cells = [item.get("reference"), item.get("collection"), item.get("depth_m"), item.get("year"),
-                 review.get("status", "unreviewed"), review.get("notes"), item.get("evidence_ids")]
+                 item.get("distance_m"), item.get("within_radius"), item.get("position_precision"),
+                 item.get("boundary_sensitive"), review.get("status", "unreviewed"), review.get("notes"), item.get("evidence_ids")]
         lines.append("| " + " | ".join(_md(cell) for cell in cells) + " |")
     lines.extend([
         "", "## Groundwater observations", "",
         "Latest observations may be stale. mAOD is elevation, not depth below ground. "
         "Source units, datum and per-reading quality are retained in the evidence appendix.", "",
-        _md(report["groundwater"]), "", "## GI gap register", "",
     ])
+    lines.extend(f"- {_md(text)}" for text in _station_notes(report))
+    if not report["groundwater"]:
+        lines.extend(["", "No groundwater follow-up included. Review the omissions and GI tasks."])
+    for item in report["groundwater"]:
+        lines.extend(["", f"### {_md(item['station_name'])}", "", _md(item["measure_id"]), "",
+                      _md(item["readings"]), "", _md(item["measure"].get("unitName")), ""])
+        lines.extend(f"- {_md(text)}" for text in _water_context(item))
+        if history := item.get("history"):
+            lines.extend(["", _HISTORY_NOTE, "", " | ".join(_HISTORY_LABELS),
+                          " | ".join(["---"] * len(_HISTORY_LABELS))])
+            lines.extend(" | ".join(_md(cell, "—") for cell in row) for row in _history_rows(history))
+    lines.extend(["", "## GI gap register", ""])
     for gap in report["gaps"]:
         lines.extend([
             f"### {_md(gap.get('id'))}: {_md(gap.get('title'))}", "",
@@ -568,13 +696,14 @@ def export_csv(report: dict, kind: str = "investigations") -> str:
         headers = [
             "id", "collection", "reference", "name", "depth_m", "year", "updated_at",
             "position_precision", "latitude", "longitude", "distance_m", "within_radius",
+            "precision_m", "within_100m", "boundary_sensitive", "position_conflict",
             "review_status", "review_notes", "evidence_ids", "source_links",
         ]
         rows = []
         for item in report["investigations"]:
             review = item.get("review") or {}
             rows.append([
-                *(item.get(key) for key in headers[:12]),
+                *(item.get(key) for key in headers[:-4]),
                 review.get("status", "unreviewed"), review.get("notes", ""),
                 "; ".join(item.get("evidence_ids", [])),
                 "; ".join(url for link in item.get("links", []) if (url := _safe_url(link.get("url")))),

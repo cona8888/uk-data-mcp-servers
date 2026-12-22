@@ -6,10 +6,57 @@ from .corridor_policy import PRODUCTS
 from .utility_handoff import NATIONS, intent_domains, tokens
 
 
+def _groundwork_intent(query, nation):
+    """Keep specific study and water-level requests out of the utility router."""
+    words = tokens(query)
+    if words & {'leakage', 'leak', 'sewer', 'sewers', 'capacity', 'supply'}:
+        return None
+    if ({'desk', 'study'} <= words or {'ground', 'investigation'} <= words
+            or ('gi' in words and words & {'gap', 'gaps', 'plan', 'planner'})
+            or 'groundwork' in words):
+        examples = {
+            'England': (52.45, -1.93), 'Scotland': (55.86, -4.25),
+            'Wales': (51.48, -3.18), 'Northern Ireland': (54.60, -5.93),
+        }
+        lat, lon = examples[nation or 'England']
+        return route('ground', 'Groundwork desk study and GI gap planner', 'query',
+                     'UK point study with nation-specific omissions',
+                     'https://github.com/cona8888/uk-data-mcp-servers/blob/main/docs/GROUNDWORK.md',
+                     'Replace the example point and confirm nation. EA follow-up is England only. '
+                     'Northern Ireland requires GSNI records. Index search is bounded.',
+                     'desk_study', latitude=lat, longitude=lon, nation=nation or 'England')
+    groundwater = 'groundwater' in words or {'water', 'table'} <= words or {'ground', 'water'} <= words
+    if not groundwater and not ('water' in words and words & {'level', 'levels'}):
+        return None
+    if not groundwater:
+        return route('water level', 'Clarify the water level required', 'discovery',
+                     'Confirm nation and location', 'https://environment.data.gov.uk/hydrology/doc/reference',
+                     'Is this groundwater, river level, tidal level or flood depth? Confirm the datum.')
+    other = {
+        'Scotland': ('SEPA', 'https://timeseriesdoc.sepa.org.uk/'),
+        'Wales': ('NRW', 'https://api-portal.naturalresources.wales/'),
+        'Northern Ireland': ('GSNI', 'https://www.gsni.gov.uk/'),
+    }
+    if nation in other:
+        holder, url = other[nation]
+        return route('groundwater', holder + ' groundwater enquiry', 'discovery', nation, url,
+                     'Confirm local network, availability and rights. The EA adapter is England only.')
+    return route('groundwater', 'EA groundwater monitoring stations', 'query', 'England',
+                 'https://environment.data.gov.uk/hydrology/doc/reference',
+                 'Replace the example point. Check station distance, aquifer, date, quality and datum.',
+                 'hydrology_stations', latitude=52.45, longitude=-1.93,
+                 radius_km=1, observed_property='groundwaterLevel')
+
+
 def civil_coverage(query='', nation=None):
     result = _base(query)  # also validates query type/length
     if nation is not None and nation not in NATIONS:
         raise ValueError('Use a UK nation or leave nation unspecified.')
+    intent = _groundwork_intent(query, nation)
+    if intent:
+        result.update(data=[intent], count=1, status='ok', nation_filter=nation,
+                      nation_filter_note='Confirm location and coverage before using example arguments.')
+        return result
     words = query.casefold().replace('_', ' ').split()
     selected = intent_domains(query) if query else set()
     existing = {(r['domain'], r['product']) for r in result['data']}

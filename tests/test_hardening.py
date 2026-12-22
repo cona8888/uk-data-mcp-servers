@@ -5,6 +5,7 @@ import json
 
 import httpx
 import pytest
+from study_examples import SITE, index_page, rebuild, sample_report
 
 from uk_data_mcp import results
 from uk_data_mcp.deskstudy import _measures, build_desk_study
@@ -13,30 +14,6 @@ from uk_data_mcp.json_safety import loads_json, validate_json_tree
 from uk_data_mcp.reporting import prepare_report, render_html, validate_report
 from uk_data_mcp.transport import HttpClient
 from uk_data_mcp.webapp import create_app
-
-PARAMETERS = (
-    "effective_stress_friction_angle_deg", "undrained_shear_strength_kPa",
-    "soil_stiffness_MPa", "permeability_m_per_s", "design_groundwater_level_mAOD",
-    "allowable_bearing_pressure_kPa", "buried_utility_clearance_m",
-)
-SITE = {"latitude": 52.45, "longitude": -1.93, "nation": "England"}
-
-
-def sample_report():
-    return {
-        "kind": "geotechnical_desk_study", "schema_version": "1.0", "status": "ok",
-        "generated_at_utc": "2026-10-29T00:00:00Z",
-        "project": {"project_name": "Synthetic study", "development_type": "general", "works_description": ""},
-        "site": {**SITE, "radius_km": 1}, "summary": {},
-        "evidence": [{
-            "id": "query-001", "tool": "bgs_features", "topic": "regional_geology",
-            "arguments": {}, "status": "empty",
-            "result": {"status": "empty", "data": [], "pagination": {}, "provenance": [], "warnings": []},
-        }],
-        "investigations": [], "groundwater": [], "gaps": [],
-        "warnings": ["Synthetic test only"], "omitted_queries": [],
-        "design_parameters": {key: {"value": None, "reason": "Unknown"} for key in PARAMETERS},
-    }
 
 
 @pytest.mark.parametrize("raw", [
@@ -97,8 +74,10 @@ def test_summary_and_aggregate_status_are_recomputed_without_mutating_evidence()
     entry = report["evidence"][0]
     entry["status"] = entry["result"]["status"] = "error"
     entry["result"]["error"] = {"code": "synthetic", "message": "Unavailable"}
+    report = rebuild([entry])
     report["summary"] = {"query_count": 900, "failed_query_count": 0, "open_gap_count": 900}
-    report["gaps"] = [{"id": "gap", "status": "closed", "notes": "Human note", "evidence_ids": ["query-001"]}]
+    for gap in report["gaps"]:
+        gap.update(status="closed", notes="Human note")
     original = copy.deepcopy(report)
     prepared = prepare_report(report)
     assert prepared["status"] == "error"
@@ -116,24 +95,22 @@ def test_a_claimed_followed_page_without_its_response_is_still_incomplete():
     entry = report["evidence"][0]
     entry.update(status="partial", pagination_followed=True)
     entry["result"].update(status="partial", data=[{}], pagination={"next_page": {"offset": 1}})
-    prepared = prepare_report(report)
+    assert rebuild([entry])["summary"]["incomplete_query_count"] == 1
+    with pytest.raises(ValueError):
+        prepare_report(report)
+    entry["pagination_followed"] = False
+    entry["result"]["pagination"]["returned"] = 1
+    prepared = prepare_report(rebuild([entry]))
     assert prepared["status"] == "partial"
     assert prepared["summary"]["incomplete_query_count"] == 1
 
 
 def test_complete_contiguous_pages_are_not_reported_as_unresolved_coverage():
-    report = sample_report()
-    first = report["evidence"][0]
-    first.update(status="partial", pagination_followed=True,
-                 arguments={"collection": "onshoreboreholeindex", "offset": 0, "limit": 1})
-    first["result"].update(status="partial", data=[{"id": 1}],
-                           pagination={"next_page": {"offset": 1}, "total_reported_by_provider": 2})
-    final = copy.deepcopy(first)
-    final.update(id="query-002", pagination_followed=False)
-    final["arguments"]["offset"] = 1
-    final["result"].update(data=[{"id": 2}], pagination={"next_page": None, "total_reported_by_provider": 2})
-    report["evidence"].append(final)
-    prepared = prepare_report(report)
+    first = index_page([{"id": 1}], total=2, next_page={"offset": 1})
+    first["pagination_followed"] = True
+    final = index_page([{"id": 2}], seq=2, offset=1, total=2)
+    final["status"] = final["result"]["status"] = "partial"
+    prepared = prepare_report(rebuild([first, final]))
     assert prepared["summary"]["incomplete_query_count"] == 0
     assert prepared["status"] == "ok"
 
@@ -176,9 +153,9 @@ def workflow_call(station_measures, returned_measure, calls):
         data = []
         metadata = {}
         if tool == "hydrology_stations":
-            data = [{"label": "Synthetic station", "measures": station_measures}]
+            data = [{"label": "Synthetic station", "notation": "s", "lat": 52.45, "long": -1.93, "measures": station_measures}]
         if tool == "hydrology_readings":
-            data = [{"dateTime": "2020-01-01T00:00:00Z", "value": 12.3, "quality": "Unchecked"}]
+            data = [{"measure": {"notation": "gw"}, "dateTime": "2020-01-01T00:00:00Z", "value": 12.3, "quality": "Unchecked"}]
             metadata = {"measure": returned_measure}
         return results.envelope("synthetic", data, metadata=metadata, query=arguments)
     return call
@@ -191,8 +168,8 @@ async def test_followup_filters_before_budget_and_preserves_quality(monkeypatch)
     series = [{"notation": "rain", "parameterName": "Rainfall"},
               {"notation": "unknown"},
               {"notation": "gw", "parameterName": "GroundwaterLevel"}]
-    measure = {"notation": "gw", "parameterName": "GroundwaterLevel", "unitName": "mAOD"}
-    report = await build_desk_study(workflow_call(series, measure, calls), **SITE, max_groundwater_measures=1)
+    measure = {"notation": "gw", "station": {"notation": "s"}, "parameterName": "GroundwaterLevel", "unitName": "mAOD"}
+    report = await build_desk_study(workflow_call(series, measure, calls), **SITE, max_groundwater_measures=1, groundwater_history_days=0)
     follows = [args["measure_id"] for tool, args in calls if tool == "hydrology_readings"]
     assert follows == ["gw"]
     assert report["groundwater"][0]["readings"][0]["quality"] == "Unchecked"
@@ -295,17 +272,17 @@ async def test_compact_station_series_are_resolved_before_reading_budget(monkeyp
     async def call(tool, arguments):
         calls.append((tool, arguments))
         if tool == "hydrology_stations":
-            return results.envelope("synthetic", [{"label": "Compact station", "measures": [
+            return results.envelope("synthetic", [{"label": "Compact station", "notation": "s", "lat": 52.45, "long": -1.93, "measures": [
                 {"notation": "rain"}, {"notation": "gw"},
             ]}])
         if tool == "hydrology_readings":
             identifier = arguments["measure_id"]
-            measure = {"notation": identifier, "parameterName": "Rainfall" if identifier == "rain" else "GroundwaterLevel"}
-            data = [measure] if arguments.get("metadata_only") else [{"value": 12.3, "quality": "Unchecked"}]
+            measure = {"notation": identifier, "station": {"notation": "s"}, "parameterName": "Rainfall" if identifier == "rain" else "GroundwaterLevel"}
+            data = [measure] if arguments.get("metadata_only") else [{"measure": {"notation": identifier}, "value": 12.3, "quality": "Unchecked"}]
             return results.envelope("synthetic", data, metadata={"measure": measure})
         return results.envelope("synthetic", [])
 
-    report = await build_desk_study(call, **SITE, max_groundwater_measures=1)
+    report = await build_desk_study(call, **SITE, max_groundwater_measures=1, groundwater_history_days=0)
     metadata = [args["measure_id"] for tool, args in calls if args.get("metadata_only")]
     readings = [args["measure_id"] for tool, args in calls if tool == "hydrology_readings" and not args.get("metadata_only")]
     assert metadata == ["rain", "gw"]

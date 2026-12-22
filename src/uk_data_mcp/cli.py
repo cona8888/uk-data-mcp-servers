@@ -14,7 +14,10 @@ from .transport import HttpClient
 
 
 def emit(value):
-    print(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False))
+    try:
+        print(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False))
+    except UnicodeEncodeError:
+        print(json.dumps(value, ensure_ascii=True, indent=2, allow_nan=False))
 
 
 async def _call(name, arguments):
@@ -37,7 +40,7 @@ def save_report(report: dict, output_directory: str) -> dict:
     directory = Path(output_directory).expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
-        (directory / name).write_text(content, encoding="utf-8")
+        (directory / name).write_text(content, encoding="utf-8", newline="")
     return {
         "status": report["status"],
         "output_directory": str(directory),
@@ -97,6 +100,8 @@ def main():
     study.add_argument("--limit", type=int, default=10, help="Records per source page, 1..20")
     study.add_argument("--max-borehole-pages", type=int, default=3)
     study.add_argument("--max-groundwater-measures", type=int, default=3)
+    study.add_argument("--max-nearby-pages", type=int, default=3, help="Extra pages per incomplete index (0–5)")
+    study.add_argument("--groundwater-history-days", type=int, default=365, help="EA history (0–366 days, 0 for latest only)")
     study.add_argument("--output-dir", help="Save HTML, JSON, Markdown and two CSV registers")
     report = commands.add_parser("report", help="Export a saved, locally reviewed workspace")
     report.add_argument("--input", required=True, help="Saved desk-study JSON")
@@ -180,6 +185,8 @@ def main():
                 "limit_per_source": args.limit,
                 "max_borehole_pages": args.max_borehole_pages,
                 "max_groundwater_measures": args.max_groundwater_measures,
+                "max_nearby_pages": args.max_nearby_pages,
+                "groundwater_history_days": args.groundwater_history_days,
             }
         elif args.command == "brief":
             name = "site_context"

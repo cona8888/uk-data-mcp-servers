@@ -1,4 +1,4 @@
-"""Semantic integrity rules for Groundwork report schema 1.0.
+"""Semantic integrity rules for Groundwork report schemas 1.0 and 1.1.
 
 Used by the authoritative Python validator for CLI, browser imports and exports.
 Source evidence is never repaired, replaced or assigned invented observations.

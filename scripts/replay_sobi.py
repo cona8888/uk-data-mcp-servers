@@ -21,6 +21,10 @@ PLANS = {
 
 
 def selected(row, plan):
+    if plan == "matched":
+        return 0 < row["outer_page"] <= row["wide_budget"]
+    if plan == "p1":
+        return row["p1"] == 1
     pages, inner = PLANS[plan]
     if pages is None:
         return True
@@ -58,7 +62,8 @@ def load_receipt(folder=RECEIPT):
         raise ValueError("No scored sites")
     with (folder / "offsets.csv").open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
-        if tuple(reader.fieldnames or []) != FIELDS:
+        improved = manifest.get("study_schema") == "1.1"
+        if tuple(reader.fieldnames or []) != ((*FIELDS, "p1") if improved else FIELDS):
             raise ValueError("Unexpected offset columns")
         for row in reader:
             site = row["place"]
@@ -71,13 +76,19 @@ def load_receipt(folder=RECEIPT):
                 raise ValueError(f"Invalid offset at line {reader.line_num}")
             if (
                 precision not in {None, 1, 10, 100, 1000}
-                or outer not in range(5)
+                or outer not in range(7 if improved else 5)
                 or inner not in (0, 1)
             ):
                 raise ValueError(f"Invalid precision or page at line {reader.line_num}")
-            groups[site].append(
-                dict(offset_m=offset, precision_m=precision, outer_page=outer, inner_page=inner)
+            record = dict(
+                offset_m=offset, precision_m=precision, outer_page=outer, inner_page=inner
             )
+            if improved:
+                if row["p1"] not in {"0", "1"} or (row["p1"] == "0" and (inner or 0 < outer <= 3)):
+                    raise ValueError(f"Invalid P1 membership at line {reader.line_num}")
+                record["p1"] = int(row["p1"])
+                record["wide_budget"] = 3 + len(manifest["cases"][site]["nearby_pages"])
+            groups[site].append(record)
     for place, rows in groups.items():
         meta = manifest["cases"][place]
         if (
@@ -85,7 +96,17 @@ def load_receipt(folder=RECEIPT):
             or sum(r["inner_page"] for r in rows) != meta["inner_count"]
         ):
             raise ValueError(f"Unexpected number of records for {place}")
-        for page in range(1, 5):
+        if improved and (
+            sum(r["p1"] for r in rows) != meta["p1_rows"]
+            or not meta["validated"]
+            or len(meta["nearby_pages"]) > 3
+            or meta["radius_disagreements_m"]
+        ):
+            raise ValueError(f"Invalid P1 receipt for {place}")
+        budget = max(4, 3 + len(meta.get("nearby_pages", [])))
+        if any(r["outer_page"] > budget for r in rows):
+            raise ValueError(f"Unexpected outer page for {place}")
+        for page in range(1, budget + 1):
             expected = max(0, min(10, len(rows) - (page - 1) * 10))
             if sum(r["outer_page"] == page for r in rows) != expected:
                 raise ValueError(f"Unexpected number of rows on {place} page {page}")
@@ -98,7 +119,10 @@ def summarise(groups, manifest):
         phases[manifest["cases"][place]["phase"]].append(rows)
     phases["all"] = list(groups.values())
     for phase, cases in phases.items():
-        for plan in PLANS:
+        plans = list(PLANS)
+        if manifest.get("study_schema") == "1.1":
+            plans.extend(["matched", "p1"])
+        for plan in plans:
             scores = [metrics(rows, plan) for rows in cases]
             distances = [s["nearest_m"] for s in scores if s["nearest_m"] is not None]
             yield {
@@ -136,6 +160,9 @@ def main():
             f" {s['inside_100']:7} {s['inside_1000']:7} {d:10}"
         )
     print("Outer pages use the 1 km box. Focus swaps one page for a 100 m box.")
+    if manifest.get("study_schema") == "1.1":
+        print("Matched spends the same page budget on wide pages until exhausted.")
+        print("P1 is the actual study list, including up to three additional nearby pages.")
     print("Medians exclude sites with no retained point inside 1 km.")
     print("These are index records. The results cannot establish site conditions.")
     print(manifest["attribution"])

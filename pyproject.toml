@@ -24,7 +24,7 @@ uk-civil-data = "uk_data_mcp.civil_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-uk_data_mcp = ["sources.json", "demo_desk_study.json", "web/*.html", "web/*.css", "web/*.js"]
+uk_data_mcp = ["sources.json", "demo_desk_study.json", "demo_groundwork_1_1.json", "web/*.html", "web/*.css", "web/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

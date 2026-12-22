@@ -8,30 +8,12 @@ import sys
 
 import httpx
 import pytest
+from study_examples import sample_report as report_fixture
 
 from uk_data_mcp.deskstudy import _measures
 from uk_data_mcp.reporting import validate_report
 from uk_data_mcp.transport import DataAccessError, HttpClient
 
-DESIGN_KEYS = (
-    'effective_stress_friction_angle_deg', 'undrained_shear_strength_kPa',
-    'soil_stiffness_MPa', 'permeability_m_per_s', 'design_groundwater_level_mAOD',
-    'allowable_bearing_pressure_kPa', 'buried_utility_clearance_m',
-)
-
-def report_fixture():
-    return {
-        'kind': 'geotechnical_desk_study', 'schema_version': '1.0',
-        'status': 'ok', 'generated_at_utc': '2026-10-29T00:00:00Z',
-        'project': {'project_name': 'Synthetic review fixture', 'development_type': 'general', 'works_description': ''},
-        'site': {'latitude': 52.45, 'longitude': -1.93, 'nation': 'England', 'radius_km': 1},
-        'summary': {'investigation_count': 0, 'query_count': 1, 'failed_query_count': 0, 'incomplete_query_count': 0, 'open_gap_count': 0},
-        'evidence': [{'id':'query-001', 'topic':'regional_geology', 'tool':'bgs_features', 'status':'empty', 'arguments':{},
-                      'result': {'status':'empty', 'data':[], 'pagination':{'returned':0}, 'warnings':[], 'provenance':[]}}],
-        'investigations': [], 'groundwater': [], 'gaps': [],
-        'warnings': ['Synthetic fixture, not an engineering report'], 'omitted_queries': [],
-        'design_parameters': {k: {'value':None, 'reason':'Not established'} for k in DESIGN_KEYS}
-    }
 
 @pytest.mark.asyncio
 async def test_overflowed_json_number_is_provider_error():
