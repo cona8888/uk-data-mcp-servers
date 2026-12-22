@@ -39,6 +39,10 @@ For the small-house scenario, save the [Leeds JSON](https://raw.githubuserconten
 to your computer and choose **Open saved study**. It is a hypothetical project,
 with the source date and outstanding questions kept visible.
 
+Use the [ten-minute review exercise](GROUNDWORK_REVIEW.md) to check the
+search radius, a dated water level and whether your saved study still agrees
+with its evidence. A short list can miss nearby records.
+
 For a new study, enter the project name, WGS84 latitude/longitude, UK nation and
 proposed works. The point is a search location, not a surveyed site boundary.
 Use the request limits to keep live searches small, then select **Gather site evidence**.

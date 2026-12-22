@@ -7,6 +7,7 @@
 | [Civil gateway: setup, coverage and Birmingham example](docs/CIVIL_GATEWAY.md) | One MCP connection. Use `uk-civil-data prepare ts001 stats19-2025` to enable an offline comparison of census population and reported road collisions. Optionally include an explicitly dated house price. |
 | [UK Public Data: tools, source coverage and examples](docs/PUBLIC_DATA.md) | Search data.gov.uk and ONS, read a regional house price or social time series, retrieve published leakage indicators, find NISTA documents or resolve a dataset to its resources. Run `uk-public-data serve` for the narrower profile. |
 | [Groundwork quick start](docs/QUICKSTART.md) | Launch the local browser app, gather ground evidence, review records and plan what to investigate. Existing `uk-data-mcp` commands are unchanged. |
+| [Teaching and project review](docs/GROUNDWORK_REVIEW.md) | Try a ten-minute exercise, check a saved study offline and compare search coverage at 16 locations. |
 
 [![Offline validation](https://github.com/cona8888/uk-data-mcp-servers/actions/workflows/ci.yml/badge.svg)](https://github.com/cona8888/uk-data-mcp-servers/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/code-MIT-18746b.svg)](LICENSE)
@@ -67,7 +68,9 @@ it as a `.json` file. Explore **Overview**, **Historic investigations**,
 This is a hypothetical project using public evidence retrieved on **29 October
 2026**, not an identified development parcel. Candidates include results from an
 enclosing search rectangle; they are not a count of distinct boreholes at the site.
-Read the [validation findings](examples/leeds_small_house_validation_2026-10-29.json).
+In this saved study, **10 of 20 records fall within 1 km**. More pages remain.
+See the [validation findings](examples/leeds_small_house_validation_2026-10-29.json)
+and [why the nearest record can be missing](docs/SOBI_BENCHMARK.md).
 
 ## Where does it work?
 
@@ -93,6 +96,7 @@ See [sources, coverage and data licences](docs/DATA_SOURCES.md).
 | Use an AI assistant or automate queries | [MCP, command line and Docker reference](docs/REFERENCE.md) |
 | See an original-log desk-study example | [Birmingham draft report](docs/desk-studies/birmingham-draft-geotechnical-desk-study.pdf) |
 | Explore groundwater monitoring points | [Birmingham observation map and data](docs/maps/README.md) |
+| Reproduce or cite a study | [Offline benchmark](docs/SOBI_BENCHMARK.md) · [Partner pilot](docs/REVIEW_PILOT.md) · [Software citation](CITATION.cff) |
 | Check known issues and software validation | [Review notes](docs/REVIEW_FIXES.md) · [Leeds validation](examples/leeds_small_house_validation_2026-10-29.json) |
 | Improve the project | [Contributing](CONTRIBUTING.md) · [Open an issue](https://github.com/cona8888/uk-data-mcp-servers/issues/new) |
 
@@ -100,4 +104,7 @@ See [sources, coverage and data licences](docs/DATA_SOURCES.md).
 
 ## Evidence integrity
 
-Country coverage is verified before corridor asset searches. Saved exports and prepared indexes are checked for internal consistency; utility requests receive official evidence-holder guidance. See [the integrity milestone](docs/EVIDENCE_INTEGRITY.md), including cache migration and remaining limits.
+Corridor searches verify country coverage before checking assets. Groundwork
+point studies use the nation you enter. Check [saved studies and known limits](docs/GROUNDWORK_REVIEW.md)
+before sharing them. See [the integrity milestone](docs/EVIDENCE_INTEGRITY.md)
+for corridor exports, prepared indexes and utility guidance.

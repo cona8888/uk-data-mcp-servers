@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software with the exact Git revision you used. Cite the original datasets separately with their editions, access dates and required acknowledgements."
+title: "UK Civil and Public Data MCP Servers and Groundwork"
+type: software
+authors:
+  - name: "UK Infrastructure MCP contributors"
+repository-code: "https://github.com/cona8888/uk-data-mcp-servers"
+url: "https://github.com/cona8888/uk-data-mcp-servers"
+license: MIT
+keywords:
+  - "geotechnical engineering"
+  - "ground investigation"
+  - "civil engineering"
+  - "Model Context Protocol"
+  - "open data"
+  - "United Kingdom"

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "base": "2f5b762039588571c6d7157f996da8e7f6f6f72d",
+  "exploratory": {
+    "Birmingham": [
+      52.45,
+      -1.93,
+      "England"
+    ],
+    "Leeds": [
+      53.797,
+      -1.543,
+      "England"
+    ],
+    "Cardiff": [
+      51.4816,
+      -3.1791,
+      "Wales"
+    ],
+    "Glasgow": [
+      55.858,
+      -4.25,
+      "Scotland"
+    ],
+    "Norwich": [
+      52.629,
+      1.297,
+      "England"
+    ],
+    "Brecon": [
+      51.947,
+      -3.391,
+      "Wales"
+    ],
+    "Penrith": [
+      54.665,
+      -2.753,
+      "England"
+    ],
+    "Pitlochry": [
+      56.704,
+      -3.735,
+      "Scotland"
+    ],
+    "Belfast": [
+      54.597,
+      -5.93,
+      "Northern Ireland"
+    ]
+  },
+  "repeat": {
+    "Manchester": [
+      53.4808,
+      -2.2426,
+      "England"
+    ],
+    "Liverpool": [
+      53.4084,
+      -2.9916,
+      "England"
+    ],
+    "Swansea": [
+      51.6214,
+      -3.9436,
+      "Wales"
+    ],
+    "Edinburgh": [
+      55.9533,
+      -3.1883,
+      "Scotland"
+    ],
+    "Hexham": [
+      54.971,
+      -2.101,
+      "England"
+    ],
+    "Kendal": [
+      54.328,
+      -2.746,
+      "England"
+    ],
+    "Newtown": [
+      52.514,
+      -3.315,
+      "Wales"
+    ],
+    "Aviemore": [
+      57.188,
+      -3.828,
+      "Scotland"
+    ]
+  },
+  "population": "Fixed convenience points. Belfast is a coverage control only.",
+  "reference": "BGS SOBI full same 1 km enclosing box, up to 4 pages of 1000. Require equal stable totals, unique IDs, valid locations and matching retrieved IDs. Separate pyproj Geod WGS84 distance on returned locations. Exclude and flag incomplete comparisons. No tuning on repeat.",
+  "default": "Actual desk_study defaults, 3 x 10 SOBI records as available, in provider order.",
+  "nearby": "MCP bgs_features first page of 10 in 0.1 km enclosing box plus first two outer SOBI pages from default run. Deduplicate by ID. Maximum three logical page requests each, no refill.",
+  "measures": [
+    "Closest location hit if any tied for minimum exact offset within 1 km.",
+    "IDs retained within 100 m and within 1 km across cases.",
+    "Cases without records in 1 km separate.",
+    "Within 10 m of 100 m or 1000 m as descriptive sensitivity.",
+    "Report failures, statuses and omissions separately."
+  ],
+  "created_utc": "2026-12-22T15:28:37.725484+00:00"
+}

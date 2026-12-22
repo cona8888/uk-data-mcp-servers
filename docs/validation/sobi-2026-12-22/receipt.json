@@ -1,0 +1,786 @@
+{
+  "index": "https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items",
+  "attribution": "Contains British Geological Survey materials © UKRI 2026. Contains Environment Agency information licensed under the Open Government Licence v3.0.",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "distance": "Metres from centre to supplied point, WGS84 ellipsoid. No ground verification.",
+  "responses": "Each pair gives UTC retrieval time and SHA-256 of provider response bytes.",
+  "disagreements": "Each triple gives app distance, reference distance and reported precision in metres.",
+  "cases": {
+    "Birmingham": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:26:55.501578Z",
+      "study_status": "partial",
+      "queries": 13,
+      "errors": [
+        [
+          "current_flood_warnings",
+          "timeout"
+        ]
+      ],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [
+        200.7
+      ],
+      "box_count": 423,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:44.660019Z",
+            "ce5cd417b892d2fd5e544dc3103560950b91ec46148411c6a3b477951ec8fe96"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:26:28.580145Z",
+            "59b1866c73b4a72447e25c8ade07f309bd8b8b4163b0a7e5e563483f47bac024"
+          ],
+          [
+            "2026-12-22T15:26:29.607073Z",
+            "23d9c9d7de22703f9d65709c680ff47626839f59d59575766f370237c93123dd"
+          ],
+          [
+            "2026-12-22T15:26:30.594567Z",
+            "b304d92ea41f00fde2e75ad46d46cfa7b7a868082b5fb52004037a568e286a4f"
+          ],
+          [
+            "2026-12-22T15:32:20.447918Z",
+            "a72f85f9943508ab3cd5d002145d73bcc1d6bc9250e4f5767f2defc898d8bb67"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:44.142519Z",
+          "173b7cff08f1fd274e276d197a84a720f22a5d75043a28e73e036c2575f0265f"
+        ]
+      }
+    },
+    "Leeds": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:27:06.997563Z",
+      "study_status": "partial",
+      "queries": 13,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 1981,
+      "inner_count": 10,
+      "inner_box_count": 10,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:46.240155Z",
+            "ba1d1aa348e0e30599a4a3e32df201f6092c12f9a7084e8dffec654e2033a14b"
+          ],
+          [
+            "2026-12-22T15:27:47.057784Z",
+            "f4489fa19fd973409c14e09d397e1f560f66d35d1f81b672ae177707e2c67224"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:26:57.650216Z",
+            "8def029ea83b66e4e346a63e97f1d32a2561dbef2d1f1dc36a0a33ce60ae1bb6"
+          ],
+          [
+            "2026-12-22T15:26:59.194280Z",
+            "3076474805b1879460762d59d9bad3f87df91b41d98dcd03752dab0f1cda27f6"
+          ],
+          [
+            "2026-12-22T15:26:59.671626Z",
+            "0da912b2363a0f5d867a4564cf672c37fb7cf4505de31d436c8585b3aad9b20b"
+          ],
+          [
+            "2026-12-22T15:32:21.346883Z",
+            "3175c8d80e78414ab7c689bd023e3417a3afdc55f80b8abd96560d402cb778c0"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:44.954605Z",
+          "6211d8c41facbeaff680d7fe06311054e89ab563910e5a78533deec6e94fbd5b"
+        ]
+      }
+    },
+    "Cardiff": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:27:13.330611Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 767,
+      "inner_count": 9,
+      "inner_box_count": 9,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:47.946033Z",
+            "f8393a6a17e2b3e16869b2b175e4b6fd9f83ec0ea26535210b123865fcf24928"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:27:09.135875Z",
+            "25a4670e38bb552069e79a911a398b40fcb5c53eab3632af30df66a14cb705f1"
+          ],
+          [
+            "2026-12-22T15:27:10.240459Z",
+            "3027c568120d2faf6ee14735f526149b866d54689c043d85541668843bfb9207"
+          ],
+          [
+            "2026-12-22T15:27:11.165349Z",
+            "293f0fb7d26f53d3d032804e4317141f5fc8d64790faecdb2b35f5dd0edd5f16"
+          ],
+          [
+            "2026-12-22T15:32:22.307282Z",
+            "2cb1602787fc52ca4ae6f622b98e3aec6e93ab3f61bfab0d0db295b00c89544c"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:47.165189Z",
+          "2651b2dd941d37b7e73af3cca92dca267a5f620acdc1cc3c3b5b77a0b77118c3"
+        ]
+      }
+    },
+    "Glasgow": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:27:20.242928Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 1898,
+      "inner_count": 9,
+      "inner_box_count": 9,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:49.209247Z",
+            "49d69afe7bef69cf3d9e7aefe9fa4b8537d1fd51aa21b9a3ce6ddf7b88080ecf"
+          ],
+          [
+            "2026-12-22T15:27:49.978875Z",
+            "9185487b27e2e212b5bb9d0349fe0702fc85c88cda7655baaac679cff4c510fa"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:27:16.252968Z",
+            "5fa463ab06b379f3aae0a4e64deff8019f5393b62abf56dd97a7b465ff918ccf"
+          ],
+          [
+            "2026-12-22T15:27:17.414133Z",
+            "01c9c2d601ad9ad40ea7df488c96bd961ea9ed08c49a62cbc8fa081bada7c054"
+          ],
+          [
+            "2026-12-22T15:27:18.389815Z",
+            "5fceb727bd5806a816869d9b68d64f41f39aaebe3f9ee1104e2f190e414bd2b4"
+          ],
+          [
+            "2026-12-22T15:32:23.393661Z",
+            "66f02d2914df177df2c6461b081e376938fbef11f062db328e45d3db2224ef58"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:48.164740Z",
+          "d2e045156271fcbedb0886114e4c241f993ed6419f1c3630f04c45e5c9752264"
+        ]
+      }
+    },
+    "Norwich": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:27:39.319770Z",
+      "study_status": "partial",
+      "queries": 13,
+      "errors": [],
+      "incomplete_queries": 2,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 499,
+      "inner_count": 3,
+      "inner_box_count": 3,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:51.110002Z",
+            "102bd4c72df39cfe7b435e0651b2265a24ad4349adfe9fe5439215ed4549fe48"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:27:23.303198Z",
+            "6d1cd8540d55c6f7faf82e196095ca3394a5f9dad6ea3e4fb62d800dc45f3212"
+          ],
+          [
+            "2026-12-22T15:27:24.301013Z",
+            "07a430aa8dea1c88909a2cc39271cec02420e87429e2e67677aae05428a0e61b"
+          ],
+          [
+            "2026-12-22T15:27:25.303447Z",
+            "dc22bde73b2a58a876f39cd3982706e6dc18fd1af5731ae4eb9f8d97e1df4a4f"
+          ],
+          [
+            "2026-12-22T15:32:24.309869Z",
+            "97a46622783da3810d00bc028d67bd0ddef3d7dc20a3f8c076ee57848bc8bf61"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:50.093463Z",
+          "1c4c73f92c7b4145f6e7c8c4659e1a0a771999d636dcf89a5de6de54a424c2ca"
+        ]
+      }
+    },
+    "Brecon": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:27:45.651795Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 0,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 21,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:51.479462Z",
+            "7ec0281bab83888bb0ca753c45a9a9af767e773f3b634c8aeb595f786b4bb52f"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:27:41.844236Z",
+            "0171abe1da79cabcce57eb916bdbdb0d832a9ecc073fca80ec4a1e720c2e69a7"
+          ],
+          [
+            "2026-12-22T15:27:42.574528Z",
+            "a6cd3d56d83b678919ae7a327155b90fd1f430b8a983fdd2b13b0b48a7a7e903"
+          ],
+          [
+            "2026-12-22T15:27:43.477753Z",
+            "4e33ab3c20f9a0b35e0ad022cfbdd43f746729bd265335a66777c75d7356f923"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:51.194837Z",
+          "0e0f4ba5ad9ce48c06dc862cd4622009f1b454ebb98e712dcb820f0bf8317fb5"
+        ]
+      }
+    },
+    "Penrith": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:28:00.508232Z",
+      "study_status": "partial",
+      "queries": 11,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 123,
+      "inner_count": 7,
+      "inner_box_count": 7,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:52.901590Z",
+            "a8e257f85c7452ab4d9ad3c5308d1add66a9c7bac46840db7ae709edbfae63a4"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:27:48.759966Z",
+            "a3fcabca2c5714ab1205a5af32c306184c40932b846bb53f92f336ec7486373f"
+          ],
+          [
+            "2026-12-22T15:27:49.594623Z",
+            "62ace95893b2f286efff6db9623052dab38e9ec9593a33114dd8c534a3e444ae"
+          ],
+          [
+            "2026-12-22T15:27:51.071922Z",
+            "223b7b88dd82fdbfa6807d61ccf0cab8473ad1fc45ab8d8c4149ea62c6a5e6ba"
+          ],
+          [
+            "2026-12-22T15:32:25.611570Z",
+            "ba72e9cedce05f14888dfd3a6872dc889a71262e0dd644d9ca8bf83d5afa7263"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:52.542590Z",
+          "3e3f19359c53a5eb0dacec1f97654619cb422ef82e1b6fe3e58e38b1543c30a4"
+        ]
+      }
+    },
+    "Pitlochry": {
+      "phase": "exploratory",
+      "generated_utc": "2026-12-22T15:28:08.727353Z",
+      "study_status": "partial",
+      "queries": 9,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 126,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:27:53.950295Z",
+            "4c131dcdd27eccbe5a54401d7faf724006a5981bcd3a20e492aa870804f1ee0e"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:28:02.644104Z",
+            "a7dae3f47c7afef33717387493f472ca70539ca27f81336d0df797100a6b2e11"
+          ],
+          [
+            "2026-12-22T15:28:03.756819Z",
+            "636f5c26725d97364231712a43e0ecd37ae7a24e709dfc8db15a05fe60d05dea"
+          ],
+          [
+            "2026-12-22T15:28:04.665911Z",
+            "14b1b24d5bb3b94e3d0240f916375f5b390e36d220f946824adba14e5019d135"
+          ],
+          [
+            "2026-12-22T15:32:26.320082Z",
+            "2d2316c0ff3ccfec088b9b542d9f758281ab76f4a75935f22c9b1198263c16e5"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:27:53.220203Z",
+          "d15233966676e77b53bc80dbf1b6a35036e442fa4a0adb718fe4e85f1b7b1d84"
+        ]
+      }
+    },
+    "Manchester": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:29:06.396942Z",
+      "study_status": "partial",
+      "queries": 15,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [
+        666.9,
+        1227.7
+      ],
+      "box_count": 1044,
+      "inner_count": 10,
+      "inner_box_count": 17,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:30:57.775013Z",
+            "d5ff147ea4e426bedd08c8aa465546a46fc8a7b43d4ae93f0fccf05d8346415c"
+          ],
+          [
+            "2026-12-22T15:30:57.897752Z",
+            "4e6e2d56aa37f27d4c7e16db1019f5e3365a4ba98f8372a9de7b5d55c26bf96c"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:28:46.461647Z",
+            "35ad48e8d0e01d237764299dc929d0a1e104dd86e06115526d6803a3e44f60fc"
+          ],
+          [
+            "2026-12-22T15:28:47.480641Z",
+            "c30d167077dc330aa9dce4150dffefe1155573e9dcde6fef2245588c0241fdb1"
+          ],
+          [
+            "2026-12-22T15:28:48.450227Z",
+            "b12914ff1f3e107497a3d9ca280402b17e8106ef36421b8a5a04ac93dba40187"
+          ],
+          [
+            "2026-12-22T15:32:27.428111Z",
+            "1ff37f6f6355e72f0236a463fdd38911584f30ca1207bbe88424638b728ac36a"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:30:56.407734Z",
+          "1fa54e143bb9d0db6b8a2efe529949f73c5e41e9c7b83a4e1be719492aa786dc"
+        ]
+      }
+    },
+    "Liverpool": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:29:25.336857Z",
+      "study_status": "partial",
+      "queries": 15,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [
+        553.1,
+        1595.1
+      ],
+      "box_count": 835,
+      "inner_count": 3,
+      "inner_box_count": 3,
+      "radius_disagreements_m": [
+        [
+          999.7,
+          1000.879,
+          10
+        ]
+      ],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:30:59.963386Z",
+            "5459d864b7b319fc04c580d64c81419e3b9b72a3468e0f5b0d9fb3b72ce8252d"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:29:08.513270Z",
+            "e8fba421539999c06b6dd77af9e731952bca6afe3a8cedd6aa5d3f53ebeb626e"
+          ],
+          [
+            "2026-12-22T15:29:09.516336Z",
+            "27390bc54489e957c1a050b4218e3b0c3bffb36dd7b37c7ee76407793614a350"
+          ],
+          [
+            "2026-12-22T15:29:10.524239Z",
+            "6dc22e398e93cdfe954aa1b47320ca58f676408c2d8490e70727cc64db441554"
+          ],
+          [
+            "2026-12-22T15:32:28.349314Z",
+            "96b3ff4810e457062e9598e23b0582f15736324c96f89e9364c526d46357d6e2"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:30:59.294488Z",
+          "22bd1194496e10c2e3fea0d7c2e94321900168c5f4be3fc4d3bbbea00923c6ac"
+        ]
+      }
+    },
+    "Swansea": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:29:31.867139Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 353,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:00.726790Z",
+            "13b58a65d27f0f0e4dad3daf7cff06becd77db8057144460bf5c5f73fc10007c"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:29:27.465843Z",
+            "273e4a7611c1eb7dac817f79e095e60b128d4bcd192b72a152e5cb183e522428"
+          ],
+          [
+            "2026-12-22T15:29:28.522728Z",
+            "22eaa7f2372668cf82c4914dad101327cf819985f6c8a701d26ced22d45a2c98"
+          ],
+          [
+            "2026-12-22T15:29:29.470336Z",
+            "9d71be2c019c60934dc85cd9ea672b77ee44b428871680736b539cf6adfd8b38"
+          ],
+          [
+            "2026-12-22T15:32:29.320253Z",
+            "215715860bfc1ce207e75704db88204e3970c2bb1e23c14417f1c9f26360df96"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:00.064241Z",
+          "a05b6075cc5fb52f3ebc35107fb512d0cde64f9ac9573045c20dc7285b9d0e58"
+        ]
+      }
+    },
+    "Edinburgh": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:29:38.526267Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 1817,
+      "inner_count": 4,
+      "inner_box_count": 4,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:02.390963Z",
+            "1008688beeccfb061922947914613f4e96c1d1938c8da80025bc9246f241b66f"
+          ],
+          [
+            "2026-12-22T15:31:02.959646Z",
+            "c2254d4ba79671f7eced0fcea1531dc24e8b73ccc37ebf370d1429d4b8f7af1f"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:29:34.614950Z",
+            "57a8205adfa64324d81a53720f0028066e8f5db43bf90fb763d42590c3382ef2"
+          ],
+          [
+            "2026-12-22T15:29:35.550478Z",
+            "6e81881e087415a497a0d08b714ba5a0db2565548c8d641ce3c2b7ab608b5576"
+          ],
+          [
+            "2026-12-22T15:29:36.537430Z",
+            "a88dc3b5cd0ba979df4f35ec8c5232557cedb6d7b2134f6d1679f83441bf11c0"
+          ],
+          [
+            "2026-12-22T15:32:30.338682Z",
+            "2b052175a4f037302ddf66c16905e07733d541864a0b797d7f725ab94468e148"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:01.047911Z",
+          "4b95a7d5da7ea1dacb1726c86d56eb802161bb98d25f9f71e022866c2a57f38d"
+        ]
+      }
+    },
+    "Hexham": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:30:03.996873Z",
+      "study_status": "partial",
+      "queries": 11,
+      "errors": [
+        [
+          "surface_water_stations",
+          "timeout"
+        ]
+      ],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 183,
+      "inner_count": 2,
+      "inner_box_count": 2,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:03.612580Z",
+            "40b34d4d40e687cd8d01266f330c95be204609ed6a885e641cf9bf7039183d17"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:29:41.619744Z",
+            "5054f263b4b69513e812d3950845403d896c8ec83642870aaf5743ef0b3084c5"
+          ],
+          [
+            "2026-12-22T15:29:42.579644Z",
+            "7a76cb073be5c853a2af5e78537e2d605e67ea61eae75dab6e6e4c5327d044a5"
+          ],
+          [
+            "2026-12-22T15:29:43.575444Z",
+            "bcf311d875d31c3fb0d795d38ff149e64b7b190f8987333604db657042ed8304"
+          ],
+          [
+            "2026-12-22T15:32:31.404781Z",
+            "5b1aa2da95bf9932f1c2897066edfb506690f57dc180edfb3612953827f62e42"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:03.084478Z",
+          "daff87beef4ec759f558ef62659f11fac6fbcfc7d7490b84c2053f881ab06163"
+        ]
+      }
+    },
+    "Kendal": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:30:42.112440Z",
+      "study_status": "partial",
+      "queries": 13,
+      "errors": [
+        [
+          "surface_water_stations",
+          "timeout"
+        ]
+      ],
+      "incomplete_queries": 1,
+      "omission_notes": 0,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [
+        1602.9
+      ],
+      "box_count": 43,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:06.581079Z",
+            "1a56c192f0db33997609db3039a3e0fa4d8cb6950a89665ea012b4017f62ed17"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:30:06.105971Z",
+            "89e746f9751d14eac14220b4e411b8c121fc042aff9b888e345ae285dad88c0a"
+          ],
+          [
+            "2026-12-22T15:30:07.119367Z",
+            "464ed3078ba10b74f76d18b94532e7f6b7cbdb85e7549ba918ef137fb6f48dc4"
+          ],
+          [
+            "2026-12-22T15:30:08.159883Z",
+            "9a5e081bbd47bd2f52dd98d1586f12deb34313d6c37731b0a675a0e7af8be0b5"
+          ],
+          [
+            "2026-12-22T15:32:32.350452Z",
+            "ee68dcd12f392ca75a1a18a0e5432c72570f0071830b832551979106ae7c9fd3"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:06.462608Z",
+          "a36c623df351b32fe52209347c173ee8a1985a100f7fa90f0c5189d138806aa8"
+        ]
+      }
+    },
+    "Newtown": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:30:48.292808Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 69,
+      "inner_count": 0,
+      "inner_box_count": 0,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:07.965731Z",
+            "fabc6895d0898f75efa1530946eec6a7eb1250b7720ab3fe8321f058b432d1a5"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:30:44.319530Z",
+            "b64f2a11bf00af53838d76a77a3990ec3c0ff2d44e1e1e996aace326f290dc3d"
+          ],
+          [
+            "2026-12-22T15:30:45.280162Z",
+            "a1b3c0138cec83a885b2b50aa08c8e538a6694dffe6dbe2678e44ba934e6c04e"
+          ],
+          [
+            "2026-12-22T15:30:46.274534Z",
+            "95fb3c773942567ff8383fdb395b18ca66ca4c1e4b8dd1a1d4b4779584b8b864"
+          ],
+          [
+            "2026-12-22T15:32:33.349195Z",
+            "f9cd47ed1c87c0fc1e770c39a2033c4639032d7581d9b7e31dfb1b5810c565bd"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:06.713615Z",
+          "2cad60c6ccdeab803696b81c3ab700eca9be2d58329033de09af80f5b7e5f01b"
+        ]
+      }
+    },
+    "Aviemore": {
+      "phase": "repeat",
+      "generated_utc": "2026-12-22T15:30:55.364167Z",
+      "study_status": "partial",
+      "queries": 7,
+      "errors": [],
+      "incomplete_queries": 1,
+      "omission_notes": 1,
+      "unknown_design_fields": 7,
+      "groundwater_series_offsets_m": [],
+      "box_count": 111,
+      "inner_count": 2,
+      "inner_box_count": 2,
+      "radius_disagreements_m": [],
+      "responses": {
+        "reference": [
+          [
+            "2026-12-22T15:31:08.722759Z",
+            "80d6fa54fef64484ac7070ad1554608a8191b17a2058ead6556409e6625df0f1"
+          ]
+        ],
+        "outer": [
+          [
+            "2026-12-22T15:30:51.389412Z",
+            "21594b7f041336ef1ce3d88bb3752f1734491e2af4e603a1cf6f5a4d0f66cd91"
+          ],
+          [
+            "2026-12-22T15:30:52.346539Z",
+            "5fe07b123711d5a918bedfd7ffe936b998e778f7d61700f0e3e8b9fc87ae8f11"
+          ],
+          [
+            "2026-12-22T15:30:53.332401Z",
+            "55ede1415e3b1b5330aa3f20530d470377411206d2477ebeb079847a4f862a60"
+          ],
+          [
+            "2026-12-22T15:32:34.424769Z",
+            "e1145eb4d4efd1d7e0ed406705b53b2c92592058f0b0fdc47ef61f6584215fd6"
+          ]
+        ],
+        "inner": [
+          "2026-12-22T15:31:08.064927Z",
+          "98b14b396386a2a8293031d4ef866a266dbd61bf456f4865f62ca1c4fe423136"
+        ]
+      }
+    }
+  },
+  "control": {
+    "place": "Belfast",
+    "generated_utc": "2026-12-22T15:28:10.899391Z",
+    "study_status": "partial",
+    "queries": 2,
+    "errors": [],
+    "incomplete_queries": 0,
+    "omission_notes": 2,
+    "unknown_design_fields": 7,
+    "groundwater_series_offsets_m": [],
+    "sobi_omitted": true
+  },
+  "offsets_sha256_lf": "c31f4c981cb014cd15d6e0c0712afed0656bdcbca07fa1d68977d5c06ea55ecb"
+}

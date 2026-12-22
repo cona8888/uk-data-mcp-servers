@@ -1,0 +1,22 @@
+{
+  "matrix": "Secondary exploratory comparison on existing Great Britain cases. Maximum four logical page requests for standard 4 x 10 vs 3 x 10 plus 1 x 10 targeting 100 m. Reuse default and inner pages. Request offset 30 only if more than 30 SOBI records. Require ID coverage, coordinate and total consistency. Report cases with ties, missing results and all objective metrics. Exclude Northern Ireland.",
+  "cases": [
+    "Birmingham",
+    "Leeds",
+    "Cardiff",
+    "Glasgow",
+    "Norwich",
+    "Brecon",
+    "Penrith",
+    "Pitlochry",
+    "Manchester",
+    "Liverpool",
+    "Swansea",
+    "Edinburgh",
+    "Hexham",
+    "Kendal",
+    "Newtown",
+    "Aviemore"
+  ],
+  "created_utc": "2026-12-22T15:32:09.698076+00:00"
+}
