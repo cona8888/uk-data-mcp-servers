@@ -169,6 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         "unchanged installations can open saved examples offline."
     )
     parser.add_argument("--no-browser", action="store_true", help="Print the URL without opening it")
+    parser.add_argument("--assurance", action="store_true", help="Open Infrastructure Asset Assurance")
     parser.add_argument("--port", type=port_argument, help="Local port (default: 8765, with fallback)")
     parser.add_argument("--reinstall", action="store_true", help="Run local installation again")
     args = parser.parse_args(argv)
@@ -187,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             [str(python), "-I", "-m", "uk_data_mcp.cli", "app", "--port", str(port)], cwd=root
         )
         wait_for_server(process, port)
-        url = f"http://127.0.0.1:{port}/"
+        url = f"http://127.0.0.1:{port}/" + ("assurance" if args.assurance else "")
         print(f"Groundwork is ready: {url}\nLeave this terminal open. Press Ctrl+C to stop.",
               flush=True)
         if not args.no_browser:

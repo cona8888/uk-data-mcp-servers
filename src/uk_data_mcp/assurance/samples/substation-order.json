@@ -1,0 +1,16 @@
+{
+  "work_order": "WO-41",
+  "asset_id": "P-17",
+  "drawing_id": "D-21",
+  "issued_revision": "C",
+  "issued_date": "2026-09-08",
+  "return_date": "2026-09-14",
+  "basis": "Outer faces A to B",
+  "measurements": [
+    "width"
+  ],
+  "required_evidence": [
+    "inspection",
+    "survey"
+  ]
+}

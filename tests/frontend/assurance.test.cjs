@@ -1,0 +1,170 @@
+/* Exercise the actual workspace controller with the identifiers from its HTML. */
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const vm = require("node:vm");
+
+const asset = suffix => fs.readFileSync(path.join(__dirname, "../../src/uk_data_mcp/web/assurance." + suffix), "utf8");
+const source = asset("js"), html = asset("html");
+const file = content => new Blob([content]);
+const receipt = JSON.parse(fs.readFileSync(path.join(__dirname,
+  "../../docs/validation/asset-assurance-2026-12-22.json"), "utf8"));
+const raw = "<img src=x onerror=bad()>";
+const drawing = {
+  source:"issued", fields:{asset_id:{value:"P-17", state:"candidate",
+    occurrences:[{raw,page:1,line:3}]}}, callouts:[], problems:[], sha256:"abc", parser:"test"
+};
+function response(body) {
+  const run = receipt.runs.find(x => x.case === (body.case || "substation") && x.stage === (body.stage || "first"));
+  const details = run.measurements.map(r => ({...r, display:r, sources:["issued p.1"],
+    issued_mm:r.issued, register_mm:r.register, returned_mm:r.returned, baseline_comparable:true}));
+  return {
+    order:{...run, issued_date:"2026-09-08", basis:"Outer faces", return_date:"2026-09-14"},
+    example:body.case ? body : null,
+    register:{record_ref:"R-1",row:2}, comparisons:details, summary:run, documents:{issued:drawing},
+    checks:[{role:"inspection",required:true,status:"missing",reasons:["not supplied"]}],
+    queries:run.query_codes.map((code,i) => ({id:"Q"+i,code,reviewer:"Owner",sources:["issued p.1"],
+      detail:raw,query:"Check the record"})),
+  };
+}
+async function harness() {
+  const requests = [], downloads = [], faults = [];
+  class Element {
+    constructor(tag) {
+      this.tag = tag;
+      this.children = []; this.attrs = {}; this.handlers = {};
+      this.files = []; this.elements = [];
+      const set = new Set();
+      this.classList = {toggle:(v,on)=>on?set.add(v):set.delete(v),add:v=>set.add(v),
+        remove:v=>set.delete(v),contains:v=>set.has(v)};
+    }
+    set textContent(value) { this.children = [String(value)]; }
+    get textContent() { return this.children.map(x=>typeof x==="string"?x:x.textContent).join(" "); }
+    set innerHTML(value) { throw new Error("Unexpected HTML injection"); }
+    setAttribute(k,v) { this.attrs[k]=v; }
+    append(...items) { this.children.push(...items); }
+    replaceChildren(...items) { this.children=items; }
+    reset() { for (const n of this.elements) n.files=[]; }
+    remove() {}
+    addEventListener(k,callback) { this.handlers[k]=callback; }
+    async emit(k) { assert.ok(!this.disabled); return this.handlers[k]({preventDefault(){}}); }
+    click() { return this.tag==="a" ? downloads.push(this.download) : this.emit("click"); }
+  }
+  const ids = Array.from(html.matchAll(/<([a-z0-9]+)[^>]*\sid="([^"]+)"/g));
+  const nodes = Object.fromEntries(ids.map(([,tag,id])=>[id,new Element(tag)]));
+  assert.equal(Object.keys(nodes).length,ids.length);
+  for (const [,id,body] of html.matchAll(/<form id="([^"]+)"[^>]*>([\s\S]+?)<\/form>/g)) {
+    nodes[id].elements=Array.from(body.matchAll(/<input id="([^"]+)"/g),m=>nodes[m[1]]);
+  }
+  const document = {body:new Element("body"), getElementById:id=>{
+    assert.ok(nodes[id],"missing HTML control "+id);return nodes[id];}, createElement:tag=>new Element(tag)};
+  const fetch=async (url,options)=>{
+    assert.match(url,/^\/api\/assurance\/(review|extract|report|queries|evidence)$/);
+    assert.equal(options.method,"POST");
+    const body=JSON.parse(options.body);
+    requests.push({url,body});
+    if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
+    const result=url.endsWith("extract")?{...drawing,limitations:["Check source"]}:response(body);
+    return {ok:true, json:async()=>result, blob:async()=>file("example")};
+  };
+  vm.runInNewContext(source,{document,fetch,TextDecoder,btoa,Uint8Array,
+    URL:{createObjectURL:()=>"blob:test", revokeObjectURL(){}}, setTimeout:fn=>fn()});
+  await new Promise(setImmediate);
+  assert.equal(nodes.review.hidden,false,nodes.message.textContent);
+  const mode=async name=>{nodes.mode.value=name;await nodes.mode.emit("change");};
+  return {n:nodes,requests,downloads,mode,faults};
+}
+
+test("Both stages show the correct owner decision, issue counts and download paths",async()=>{
+  const {n,requests,downloads}=await harness();
+  assert.equal(n.headline.textContent,"5 questions to resolve");
+  assert.match(n.action.textContent,/200 mm/);
+  assert.ok(n.lead.classList.contains("hold"));
+  assert.ok(n.questions.textContent.includes(raw));
+  assert.equal(n.questions.children.length,5);
+  assert.equal(n.inputs.href,"/api/assurance/examples/substation/first");
+  await n.revised.click();
+  assert.equal(n.headline.textContent,"1 question remains");
+  assert.match(n.action.textContent,/register differs/);
+  assert.match(n.differences.textContent,/from 2,000 mm to 2,200 mm/);
+  await n.road.click();
+  assert.equal(n.headline.textContent,"Ready for owner review");
+  assert.equal(n.road.attrs["aria-pressed"],"true");
+  assert.ok(!n.lead.classList.contains("hold"));
+  assert.match(n.action.textContent,/owner still needs to verify/);
+  assert.equal(n.inputs.href,"/api/assurance/examples/highways/revised");
+  await n.first.click();
+  assert.equal(n.questions.children.length,4);
+  assert.match(n.action.textContent,/3 m/);
+  n.headline.textContent="edited text";
+  for(const kind of ["report","queries","evidence"]) {
+    await n[kind].click();
+    assert.deepEqual(requests.at(-1),{url:"/api/assurance/"+kind,body:{case:"highways",stage:"first"}});
+  }
+  assert.deepEqual(downloads,["highways-first-report.html","highways-first-queries.csv","highways-first-evidence.json"]);
+});
+
+test("Private uploads send exact text and PDF bytes and changing files clears all exports",async()=>{
+  const {n,mode,requests,downloads}=await harness();
+  await mode("own");
+  assert.equal(n.exports.hidden,true);
+  assert.equal(n.questions.children.length,0);
+  for(const id of ["order","register","issued","returned","photo_record"]) n[id].files=[file(id)];
+  await n.package.emit("submit");
+  const expected={order:"order",register_csv:"register",documents:{issued:btoa("issued"),
+    returned:btoa("returned"),photo_record:btoa("photo_record")}};
+  assert.equal(n.review.hidden,false,n.message.textContent);
+  assert.equal(n.stamp.textContent,"Local work package");
+  assert.deepEqual(requests.at(-1).body,expected);
+  await n.queries.click();
+  assert.deepEqual(downloads,["assurance-queries.csv"]);
+  assert.deepEqual(requests.at(-1).body,expected);
+  await n.package.emit("change");
+  assert.equal(n.exports.hidden,true);
+  assert.equal(n.sources.children.length,0);
+  await n.report.click();
+  assert.equal(downloads.length,1);
+  await n.clear.click();
+  assert.equal(n.order.files.length,0);
+  assert.equal(n.issued.files.length,0);
+});
+
+test("One PDF inspection keeps HTML-like text inert, excludes pack data and handles limits",async()=>{
+  const {n,mode,requests}=await harness();
+  await mode("extract");
+  n.pdf.files=[file("%PDF-1.7")];
+  await n.single.emit("submit");
+  assert.deepEqual(requests.at(-1),{url:"/api/assurance/extract",body:{pdf_base64:btoa("%PDF-1.7")}});
+  assert.equal(n.review.hidden,true);
+  assert.equal(n.exports.hidden,true);
+  assert.equal(n.trace.hidden,false,n.message.textContent);
+  assert.ok(n.sources.textContent.includes(raw));
+  assert.match(n.sources.textContent,/p.1 line 3/);
+  n.pdf.files=[{size:3*1024*1024+1}];
+  const count=requests.length;
+  await n.single.emit("submit");
+  assert.equal(requests.length,count);
+  assert.equal(n.trace.hidden,true);
+  assert.match(n.message.textContent,/3 MiB/);
+  await mode("demo");
+  assert.equal(n.pdf.files.length,0);
+  assert.equal(n.review.hidden,false);
+});
+
+test("Server errors discard stale results, release controls and never trigger downloads",async()=>{
+  const {n,faults,downloads}=await harness();
+  faults.push("Check the asset ID");
+  await n.revised.click();
+  assert.match(n.message.textContent,/Check the asset ID/);
+  assert.equal(n.review.hidden,true);
+  assert.equal(n.exports.hidden,true);
+  assert.equal(n.results.attrs["aria-busy"],"false");
+  assert.equal(n.mode.disabled,false);
+  await n.first.click();
+  faults.push("Cannot regenerate");
+  await n.evidence.click();
+  assert.equal(downloads.length,0);
+  assert.match(n["export-message"].textContent,/Cannot regenerate/);
+});

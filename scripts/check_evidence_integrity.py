@@ -16,6 +16,7 @@ from pathlib import Path
 from mcp import Client, StdioServerParameters
 
 from uk_data_mcp import civil_tables
+from uk_data_mcp.civil_server import NAMES
 from uk_data_mcp.corridor_contract import validate_corridor_report
 from uk_data_mcp.corridor_schedule import write_schedule
 
@@ -83,7 +84,9 @@ async def main():
                 tools=await client.list_tools()
                 tools=getattr(tools,'tools',tools)
                 cold.append((time.perf_counter()-start)*1000)
-                assert len(tools)==29 and all(t.annotations.read_only_hint for t in tools)
+                assert len(tools) == len(NAMES) == 31
+                assert {t.name for t in tools} == set(NAMES)
+                assert all(t.annotations.read_only_hint for t in tools)
         outcome['cold_start_ms']=cold
         async with Client(parameters, read_timeout_seconds=120) as client:
             async def call(tool,args):

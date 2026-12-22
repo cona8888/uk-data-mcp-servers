@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Infrastructure Asset Assurance | Groundwork</title>
+  <link rel="stylesheet" href="/assurance.css">
+  <script defer src="/assurance.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to review</a>
+  <header class="bar"><div class="frame">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Groundwork</a>
+    <div class="local"><span aria-hidden="true">●</span> Local review</div>
+    <a class="back" href="/" target="_blank" rel="noopener">Desk study ↗</a>
+  </div></header>
+  <main class="frame">
+    <div class="mast">
+      <p class="kicker">Infrastructure Asset Assurance</p>
+      <h1>Check a contractor’s handback</h1>
+      <p>Compare the asset register, issued drawing and contractor’s return. Trace differences to the original documents before deciding what should change.</p>
+    </div>
+    <div class="layout">
+      <aside>
+        <div class="panel controls">
+          <h2>Review inputs</h2>
+          <label class="field">Source
+            <select id="mode">
+              <option value="demo">Fictional examples</option>
+              <option value="own">My work package</option>
+              <option value="extract">Inspect one PDF</option>
+            </select>
+          </label>
+          <section id="demo-inputs">
+            <h3 class="label">Choose a work order</h3>
+            <div role="group" aria-label="Work order" class="cases">
+              <button id="grid" class="case" type="button" aria-pressed="true">
+                <svg aria-hidden="true" viewBox="0 0 76 48"><rect x="8" y="9" width="60" height="28"/><rect x="14" y="14" width="48" height="18"/><path d="M3 23H73 M38 4V42" stroke-dasharray="4 3"/><path d="M8 41V47 M68 41V47 M6 44H70"/><circle cx="21" cy="23" r="2"/><circle cx="55" cy="23" r="2"/></svg>
+                <span><strong>Substation plinth</strong><small>National Grid example</small></span>
+              </button>
+              <button id="road" class="case" type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 76 48"><rect x="3" y="8" width="70" height="20"/><path d="M3 18H73" stroke-dasharray="5 4"/><path d="M12 6V41H62V6 M15 40L20 30 M25 40L30 30 M35 40L40 30 M45 40L50 30 M55 40L60 30"/></svg>
+                <span><strong>Embankment</strong><small>National Highways example</small></span>
+              </button>
+            </div>
+            <h3 class="label">Contractor submission</h3>
+            <div class="switch" role="group" aria-label="Submission">
+              <button type="button" id="first" aria-pressed="true">First</button>
+              <button type="button" id="revised" aria-pressed="false">Revised</button>
+            </div>
+            <p class="quiet" id="case-note"></p>
+            <a id="inputs" class="file-link" download href="/api/assurance/examples/substation/first">Download input files (.zip)</a>
+          </section>
+          <section id="own-inputs" hidden>
+            <p class="quiet">Use the JSON and CSV templates from an example ZIP. Choose the issued and returned drawings separately. Each attachment is one PDF.</p>
+            <form id="package" autocomplete="off">
+              <label class="field">Owner work order · JSON<input id="order" type="file" accept=".json,application/json" required></label>
+              <label class="field">Asset register · CSV<input id="register" type="file" accept=".csv,text/csv" required></label>
+              <label class="field">Issued as-built<input id="issued" type="file" accept=".pdf,application/pdf" required></label>
+              <label class="field">Contractor return<input id="returned" type="file" accept=".pdf,application/pdf" required></label>
+              <h3 class="label">Available attachments</h3>
+              <p class="quiet">Leave absent items blank. The work order sets which ones are required.</p>
+              <label class="field">Inspection<input id="inspection" type="file" accept=".pdf,application/pdf"></label>
+              <label class="field">Survey<input id="survey" type="file" accept=".pdf,application/pdf"></label>
+              <label class="field">Test certificate<input id="test_certificate" type="file" accept=".pdf,application/pdf"></label>
+              <label class="field">Photo record index<input id="photo_record" type="file" accept=".pdf,application/pdf"></label>
+              <button type="submit" class="primary">Review work package</button>
+            </form>
+          </section>
+          <section id="extract-inputs" hidden>
+            <form id="single" autocomplete="off">
+              <label class="field">Drawing or evidence PDF<input id="pdf" type="file" accept=".pdf,application/pdf" required></label>
+              <button type="submit" class="primary">Extract labelled fields</button>
+            </form>
+            <p class="quiet">Looks for explicit labels such as Asset ID, Revision, Width and End chainage. Check the extracted text against the original.</p>
+          </section>
+          <button type="button" id="clear" class="reset" hidden>Clear files and results</button>
+        </div>
+        <details class="panel help">
+          <summary>File limits and privacy</summary>
+          <p>Selectable text only. No OCR, drawing scale or digital signature checks. Up to 3 MiB and 12 pages per PDF, 9 MiB across PDFs. Use one asset per review.</p>
+          <p>Only use authorised files on a trusted computer. The local server reads these inputs in memory and makes no external calls. Keep downloads under your own document controls.</p>
+          <p>Check every result against the source. The software cannot accept work, update a register or authorise site activity.</p>
+        </details>
+      </aside>
+      <div id="results" tabindex="-1">
+        <div id="message" role="status" aria-live="polite" class="panel" hidden></div>
+        <section id="review" hidden>
+          <div id="lead" class="panel lead">
+            <div class="row"><span id="stamp" class="tag"></span><span class="meta" id="ref"></span></div>
+            <h2 id="headline"></h2>
+            <p id="action"></p>
+            <div id="summary"></div>
+          </div>
+          <div class="panel compare">
+            <h2>Record comparison</h2>
+            <p class="meta" id="scope"></p>
+            <div id="differences"></div>
+            <p class="quiet">Difference is the return minus the target. An approved change can alter the target. Check the original authorisation.</p>
+          </div>
+          <div class="panel">
+            <div class="row"><h2>Draft technical queries</h2><span class="meta">For review only</span></div>
+            <div id="questions"></div>
+          </div>
+          <div class="panel">
+            <h2>Supporting evidence</h2>
+            <div id="checks"></div>
+            <p class="quiet">“Present” means the expected fields were found. It does not verify the signature, test result or physical work.</p>
+          </div>
+        </section>
+        <section id="trace" class="panel" hidden>
+          <h2>Source fields</h2>
+          <p class="quiet" id="trace-note"></p>
+          <div id="sources"></div>
+        </section>
+        <section class="panel" id="exports" hidden>
+          <h2>Save the review</h2>
+          <p class="quiet">Each export rechecks the original files. Keep the source documents with your report.</p>
+          <div class="downloads">
+            <button id="report" class="primary" type="button">Printable report</button>
+            <button id="queries" type="button">Queries CSV</button>
+            <button id="evidence" type="button">Evidence JSON</button>
+          </div>
+          <p id="export-message" role="status"></p>
+        </section>
+        <p class="footnote">Document review only. No technical acceptance, register changes or permission to start work.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

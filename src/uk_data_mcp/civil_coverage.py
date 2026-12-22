@@ -52,6 +52,24 @@ def civil_coverage(query='', nation=None):
     result = _base(query)  # also validates query type/length
     if nation is not None and nation not in NATIONS:
         raise ValueError('Use a UK nation or leave nation unspecified.')
+    w = tokens(query)
+    asset_review = route('asset assurance', 'Infrastructure Asset Assurance', 'local',
+                         'Caller-supplied work order and documents',
+                         'https://github.com/cona8888/uk-data-mcp-servers/blob/main/docs/ASSET_ASSURANCE.md',
+                         'Fictional example. No access to owner records or safety approval.',
+                         'asset_assurance', case='highways' if w & {'highway','highways','embankment'}
+                         else 'substation', stage='first')
+    result['access_key']['local'] = 'Offline review of supplied records or synthetic examples'
+    if (w & {'asbuilt','handback','handover'} or {'as','built'} <= w
+            or ('asset' in w and w & {'assurance','register'})
+            or ('contractor' in w and w & {'maintenance','return','submission'})):
+        if w & {'extract','extraction','parse'}:
+            asset_review['next_call']['tool'] = 'extract_asset_drawing'
+        result.update(data=[asset_review], count=1, status='ok', nation_filter=nation,
+                      nation_filter_note='User-supplied evidence. No owner records retrieved.')
+        return result
+    if not query.strip():
+        result['data'].append(asset_review)
     intent = _groundwork_intent(query, nation)
     if intent:
         result.update(data=[intent], count=1, status='ok', nation_filter=nation,
@@ -70,7 +88,6 @@ def civil_coverage(query='', nation=None):
             result['data'].append(route(domain, title, 'query', area, url, terms, 'corridor_screen',
                 alignment={'type': 'LineString', 'coordinates': [[-1.888, 52.4728], [-1.8856, 52.47515]]},
                 nation='England', radius_m=250, layers=[key]))
-    w = tokens(query)
     for row in result['data']:
         domain = row['domain']
         if domain not in ('utilities', 'energy', 'water'):

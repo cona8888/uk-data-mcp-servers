@@ -13,6 +13,16 @@ REQUIRED = (
     "uk_data_mcp/reconciliation.py", "uk_data_mcp/study_snapshot.py",
     "uk_data_mcp/adapters/environment.py", "uk_data_mcp/webapp.py",
     "uk_data_mcp/web/index.html", "uk_data_mcp/web/app.js", "uk_data_mcp/web/styles.css",
+    "uk_data_mcp/web/assurance.html", "uk_data_mcp/web/assurance.css", "uk_data_mcp/web/assurance.js",
+    "uk_data_mcp/civil_server.py", "uk_data_mcp/civil_coverage.py",
+    *(f"uk_data_mcp/assurance/{module}.py" for module in (
+        "__init__", "_pdf_worker", "cli", "drawing", "examples", "exports", "inputs",
+        "review", "tools", "web")),
+    *(f"uk_data_mcp/assurance/samples/{case}-{file}" for case in ("substation", "highways")
+      for file in ("order.json", "register.csv", "issued.pdf", "first.pdf", "revised.pdf",
+                   "inspection.pdf", "survey.pdf")),
+    "uk_data_mcp/assurance/samples/substation-wrong-tag.pdf",
+    "uk_data_mcp/assurance/samples/highways-test.pdf",
 )
 
 

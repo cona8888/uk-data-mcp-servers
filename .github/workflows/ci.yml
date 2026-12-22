@@ -53,10 +53,18 @@ jobs:
         run: python -m ruff check .
       - name: Offline Python and MCP protocol tests
         run: python -m pytest -q -m "not live" --junitxml=ci-results/tests.xml
+      - name: Replay both fictional handbacks over MCP stdio
+        run: >-
+          python scripts/check_asset_assurance.py
+          --check docs/validation/asset-assurance-2026-12-22.json
+          --out ci-results/asset-assurance.json
+          --pack ci-results/assurance-examples.zip
       - name: Browser source syntax
-        run: node --check src/uk_data_mcp/web/app.js
+        run: |
+          node --check src/uk_data_mcp/web/app.js
+          node --check src/uk_data_mcp/web/assurance.js
       - name: Browser validation unit tests (synthetic DOM)
-        run: node --test tests/frontend/report-validation.test.cjs
+        run: node --test tests/frontend/report-validation.test.cjs tests/frontend/assurance.test.cjs
       - name: Build distributions
         run: python -m build
       - name: Verify packaged code and browser resources

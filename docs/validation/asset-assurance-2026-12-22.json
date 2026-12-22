@@ -1,0 +1,219 @@
+{
+  "transport": "stdio",
+  "input": "Bundled fictional records only",
+  "checks": [
+    "tool discovery",
+    "read-only annotations",
+    "labelled return extraction",
+    "example and supplied bytes agree",
+    "CSV, HTML and JSON exports",
+    "no technical acceptance or register write"
+  ],
+  "runs": [
+    {
+      "case": "substation",
+      "stage": "first",
+      "work_order": "WO-41",
+      "asset_id": "P-17",
+      "drawing_id": "D-21",
+      "issued_revision": "C",
+      "open_queries": 5,
+      "required_records": 2,
+      "required_present": 0,
+      "submission": "HB-01",
+      "return_revision": "B",
+      "decision": "resolve_queries",
+      "technical_acceptance": null,
+      "register_updated": false,
+      "measurements": [
+        {
+          "field": "width",
+          "register": "2,000 mm",
+          "issued": "2,200 mm",
+          "target": "2,200 mm",
+          "returned": "2,000 mm",
+          "survey": "unknown",
+          "delta": "-200 mm",
+          "result": "difference",
+          "proposed_edit": null
+        }
+      ],
+      "query_codes": [
+        "evidence_mismatch",
+        "missing_evidence",
+        "revision_mismatch",
+        "register_conflict",
+        "return_difference"
+      ],
+      "parser": "pypdf 7.4.2",
+      "order_sha256": "6de3985c00a62e937d4bbf31a7146f6784d0861d75da217c6e736a14d8a8546f",
+      "register_text_sha256": "660e7079edca5bfbced2483a5c20151cc9526d6b311fac713fafee0f966c2ce0",
+      "pdf_sha256": {
+        "issued": "c9f99edcfd17023acdad1413c933baf8802d1c43435f390323cefbd3a8da4cf8",
+        "returned": "e054205da499ab2f2f5f4f0e8c9326e8b6ede7620c0dc5f8fefb258e7ec05e66",
+        "inspection": "30955898dbee74cfaa56f20870576e66239595687514c6e87bd527efc5a43d0d"
+      }
+    },
+    {
+      "case": "substation",
+      "stage": "revised",
+      "work_order": "WO-41",
+      "asset_id": "P-17",
+      "drawing_id": "D-21",
+      "issued_revision": "C",
+      "open_queries": 1,
+      "required_records": 2,
+      "required_present": 2,
+      "submission": "HB-02",
+      "return_revision": "C",
+      "decision": "resolve_queries",
+      "technical_acceptance": null,
+      "register_updated": false,
+      "measurements": [
+        {
+          "field": "width",
+          "register": "2,000 mm",
+          "issued": "2,200 mm",
+          "target": "2,200 mm",
+          "returned": "2,200 mm",
+          "survey": "2,200 mm",
+          "delta": "0 mm",
+          "result": "matches_drawing",
+          "proposed_edit": {
+            "before": "2,000 mm",
+            "proposed": "2,200 mm",
+            "reason": "baseline_correction",
+            "state": "owner_review_only"
+          }
+        }
+      ],
+      "query_codes": [
+        "register_conflict"
+      ],
+      "parser": "pypdf 7.4.2",
+      "order_sha256": "3d04d74b6592f4730f0f43ab9deb9a5ed3ff2a1d2b23e580d1620682c27d40dd",
+      "register_text_sha256": "660e7079edca5bfbced2483a5c20151cc9526d6b311fac713fafee0f966c2ce0",
+      "pdf_sha256": {
+        "issued": "c9f99edcfd17023acdad1413c933baf8802d1c43435f390323cefbd3a8da4cf8",
+        "returned": "86dde33448433c5a4818a7f5cf2f6c420c43a48cbd34c244ac33c6b002c720dc",
+        "inspection": "9ab16dae68401429ef922c9683920e8cd552e8a1dd6e901a4e8bd0d4adcc9c1d",
+        "survey": "c46acc1a52b07f1b764662b4b2e8247edcd6429fcf519ea3bc6e4c088d4fbfab"
+      }
+    },
+    {
+      "case": "highways",
+      "stage": "first",
+      "work_order": "WO-82",
+      "asset_id": "EW-04",
+      "drawing_id": "EW-31",
+      "issued_revision": "D",
+      "open_queries": 4,
+      "required_records": 3,
+      "required_present": 2,
+      "submission": "EW-H1",
+      "return_revision": "D",
+      "decision": "resolve_queries",
+      "technical_acceptance": null,
+      "register_updated": false,
+      "measurements": [
+        {
+          "field": "chainage_start",
+          "register": "1,200 m",
+          "issued": "1,200 m",
+          "target": "1,200 m",
+          "returned": "1,200 m",
+          "survey": "1,200 m",
+          "delta": "0 m",
+          "result": "matches_drawing",
+          "proposed_edit": null
+        },
+        {
+          "field": "chainage_end",
+          "register": "1,400 m",
+          "issued": "1,400 m",
+          "target": "1,412 m",
+          "returned": "1,415 m",
+          "survey": "1,412 m",
+          "delta": "3 m",
+          "result": "difference",
+          "proposed_edit": null
+        }
+      ],
+      "query_codes": [
+        "missing_evidence",
+        "change_reference",
+        "return_difference",
+        "survey_conflict"
+      ],
+      "parser": "pypdf 7.4.2",
+      "order_sha256": "b17d999965dc91b72c85e4b7fb9465e760c77896057ae6ab45825cd7cfe7002f",
+      "register_text_sha256": "a1a698c87123b843bc55c1e5940647059b63dbadd3e0d0a0b48e2723deb21917",
+      "pdf_sha256": {
+        "issued": "e4228b489cdaf76961083eb052a9e69b1775694774cfdc622e00a7cc5356156b",
+        "returned": "f3c5f2a2aa22b82006775b779c64894d6e535822b6f581879dea43d7032dcd20",
+        "inspection": "490e9c2b76eeb7c4ee25f3ae155d20fa268aab9bf9213011bf10fb2afc8d8117",
+        "survey": "bbe02fca5c9048349eab3da62e1865a00fe8da62cca76b20197aaca3d03801cb"
+      }
+    },
+    {
+      "case": "highways",
+      "stage": "revised",
+      "work_order": "WO-82",
+      "asset_id": "EW-04",
+      "drawing_id": "EW-31",
+      "issued_revision": "D",
+      "open_queries": 0,
+      "required_records": 3,
+      "required_present": 3,
+      "submission": "EW-H2",
+      "return_revision": "D",
+      "decision": "owner_review",
+      "technical_acceptance": null,
+      "register_updated": false,
+      "measurements": [
+        {
+          "field": "chainage_start",
+          "register": "1,200 m",
+          "issued": "1,200 m",
+          "target": "1,200 m",
+          "returned": "1,200 m",
+          "survey": "1,200 m",
+          "delta": "0 m",
+          "result": "matches_drawing",
+          "proposed_edit": null
+        },
+        {
+          "field": "chainage_end",
+          "register": "1,400 m",
+          "issued": "1,400 m",
+          "target": "1,412 m",
+          "returned": "1,412 m",
+          "survey": "1,412 m",
+          "delta": "0 m",
+          "result": "matches_change",
+          "proposed_edit": {
+            "before": "1,400 m",
+            "proposed": "1,412 m",
+            "reason": "approved_change",
+            "state": "owner_review_only"
+          }
+        }
+      ],
+      "query_codes": [],
+      "parser": "pypdf 7.4.2",
+      "order_sha256": "353005a52426ceae240ad3c558e32e8548cfd54edd0cd220aa5c88bfd5def0ab",
+      "register_text_sha256": "a1a698c87123b843bc55c1e5940647059b63dbadd3e0d0a0b48e2723deb21917",
+      "pdf_sha256": {
+        "issued": "e4228b489cdaf76961083eb052a9e69b1775694774cfdc622e00a7cc5356156b",
+        "returned": "c037e46b191cdd4f1cbc58e372dc99b2ad2700ca2f6067e0edac168cdda3e71c",
+        "inspection": "490e9c2b76eeb7c4ee25f3ae155d20fa268aab9bf9213011bf10fb2afc8d8117",
+        "survey": "bbe02fca5c9048349eab3da62e1865a00fe8da62cca76b20197aaca3d03801cb",
+        "test_certificate": "36e0ce277ad49428597af1c87acd4725621b7b7f3be17d194546cfd932babb67"
+      }
+    }
+  ],
+  "tools": [
+    "extract_asset_drawing",
+    "asset_assurance"
+  ]
+}

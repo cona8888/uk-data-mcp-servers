@@ -1,10 +1,18 @@
 # UK civil engineering data gateway
 
-`uk-civil-data serve` exposes 29 tools in one read-only stdio MCP connection: the original Groundwork and public-data tools plus civil coverage, local-authority census, collision counts, area comparison and corridor screening. The original CLI, GUI and narrower profiles still work. Install from this repository (`python -m pip install .`, Python 3.11+).
+`uk-civil-data serve` exposes 31 read-only tools over one stdio MCP connection. It combines Groundwork and public data with civil coverage, local-authority statistics, corridor screening and asset assurance. Install from the repository using `python -m pip install .` with Python 3.11 or newer.
 
 ```json
 {"mcpServers":{"uk-civil":{"command":"/absolute/path/.venv/bin/python","args":["-m","uk_data_mcp.civil_server","serve"]}}}
 ```
+
+## Check a contractor’s return
+
+Use [Infrastructure Asset Assurance](ASSET_ASSURANCE.md) for a local review of documents.
+Try `asset_assurance` with `{"case":"substation","stage":"first"}` or
+`{"case":"highways","stage":"revised"}`. Use `extract_asset_drawing` to inspect one
+PDF. The examples are fictional. The tools cannot obtain owner records, accept work
+or update an asset register. Use only authorised files and clients.
 
 ## Screen a proposed route
 
@@ -17,7 +25,7 @@ python scripts/corridor_view.py report.json map.html
 
 ## Find the right source
 
-`uk-civil-data tools` lists the callable tools. Run `uk-civil-data call civil_coverage` for the coverage matrix, or use `--json '{"query":"bridges"}'`. Each entry names the product, geography, access mode, official source, limitations and an example next call where meaningful. Modes: direct **query**, numerical data from a **prepared** official release, **metadata**, publisher/catalogue **discovery**, and **restricted**. A sector can span different modes. The catalogue is not exhaustive and metadata access is not permission to download an underlying asset record. Use national and ONS catalogue search for topics outside the reviewed matrix.
+`uk-civil-data tools` lists the callable tools. Run `uk-civil-data call civil_coverage` for the coverage matrix, or use `--json '{"query":"bridges"}'`. Each entry names the product, geography, access mode, official source, limitations and an example next call where meaningful. Modes include **local** document review, direct **query**, numerical data from a **prepared** official release, **metadata**, publisher/catalogue **discovery**, and **restricted**. A sector can span different modes. The catalogue is not exhaustive and metadata access is not permission to download an underlying asset record. Use national and ONS catalogue search for topics outside the reviewed matrix.
 
 The register spans ground investigation; surveying and terrain; bridges, tunnels and structural assets; buildings; highways and road safety; public transport and rail; airports, ports and coasts; water, wastewater, hydrology and flood defences; energy, underground utilities and digital infrastructure; climate, pollution, waste, planning and heritage; construction materials, safety, costs and procurement; population, labour markets and housing. Maintenance or condition records are distinguished from assessed capacity and as-built drawings.
 

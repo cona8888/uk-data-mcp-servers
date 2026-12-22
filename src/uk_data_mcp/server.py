@@ -21,8 +21,10 @@ Do not infer that an empty/failed/incomplete query means no hazard or no asset. 
 is regional context, not site-scale geology. A nearby borehole/groundwater station may be irrelevant.
 Do not infer soil strength, stiffness, permeability, design water levels, safety to excavate, buried
 utility absence or design compliance from these queries. Catalogue visibility is not a data licence.
-The server never downloads linked reports, scans or bulk files automatically. All built-in tools
-are no-key public-data operations. Call site_context with an explicit caller-supplied UK nation;
+The server never downloads linked reports, scans or bulk files automatically. If asset_assurance
+is available, use it offline for authorised documents only. Never send private records or derived
+identifiers to public services. Text matches do not establish work acceptance or permission to dig.
+Call site_context with an explicit caller-supplied UK nation;
 it omits England-only services elsewhere. Report coverage gaps and failed providers prominently.
 Use desk_study to build a source-linked evidence register, bounded historic-investigation
 inventory and GI gap plan. Review tasks do not establish design parameters or site safety.

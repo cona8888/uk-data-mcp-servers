@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{name = "UK Infrastructure MCP contributors"}]
-dependencies = ["mcp==2.3.0", "httpx==0.28.1", "starlette==1.10.0", "uvicorn==0.54.0", "pyproj==3.7.2", "shapely==2.1.2"]
+dependencies = ["mcp==2.3.0", "httpx==0.28.1", "starlette==1.10.0", "uvicorn==0.54.0", "pyproj==3.7.2", "shapely==2.1.2", "pypdf==7.4.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=9.0,<10", "pytest-asyncio>=1.0,<2", "ruff>=0.17,<0.18", "build>=1.0,<2"]
@@ -25,6 +25,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 uk_data_mcp = ["sources.json", "demo_desk_study.json", "demo_groundwork_1_1.json", "web/*.html", "web/*.css", "web/*.js"]
+"uk_data_mcp.assurance" = ["samples/*.pdf", "samples/*.json", "samples/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

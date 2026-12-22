@@ -11,7 +11,7 @@ from pathlib import Path
 def main():
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     versions = {}
-    for name in ("uk-data-mcp-servers", "mcp", "httpx", "starlette", "uvicorn", "pytest", "ruff"):
+    for name in ("uk-data-mcp-servers", "mcp", "httpx", "starlette", "uvicorn", "pypdf", "pytest", "ruff"):
         try:
             versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:

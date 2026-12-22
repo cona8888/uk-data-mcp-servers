@@ -1,12 +1,13 @@
 # UK Civil and Public Data MCP Servers and Groundwork
 
-**Use one civil-engineering MCP connection:** `uk-civil-data serve`. It includes the existing ground and public-data tools, a map of civil source coverage and local-authority census and road-safety queries. Start with `civil_coverage`. A named sector is not a claim that all its records are open or queryable. Groundwork remains the specialist browser application; both original MCP profiles still work.
+Use **Groundwork** to plan a ground investigation or check a contractor’s handback. Connect an MCP client with `uk-civil-data serve` to use the same checks alongside UK public data. Start with `civil_coverage` to see which records are available.
 
 | Start here | What you get |
 |---|---|
 | [Civil gateway: setup, coverage and Birmingham example](docs/CIVIL_GATEWAY.md) | One MCP connection. Use `uk-civil-data prepare ts001 stats19-2025` to enable an offline comparison of census population and reported road collisions. Optionally include an explicitly dated house price. |
 | [UK Public Data: tools, source coverage and examples](docs/PUBLIC_DATA.md) | Search data.gov.uk and ONS, read a regional house price or social time series, retrieve published leakage indicators, find NISTA documents or resolve a dataset to its resources. Run `uk-public-data serve` for the narrower profile. |
 | [Groundwork quick start](docs/QUICKSTART.md) | Launch the local browser app, gather ground evidence, review records and plan what to investigate. Existing `uk-data-mcp` commands are unchanged. |
+| [Infrastructure Asset Assurance](docs/ASSET_ASSURANCE.md) | Run `py launch.py --assurance` on Windows or `python3 launch.py --assurance` on macOS or Linux. Compare fictional substation and highways returns, check the evidence and export draft technical queries. |
 | [Teaching and project review](docs/GROUNDWORK_REVIEW.md) | Try a ten-minute exercise, check a saved study offline and compare search coverage at 16 locations. |
 
 [![Offline validation](https://github.com/cona8888/uk-data-mcp-servers/actions/workflows/ci.yml/badge.svg)](https://github.com/cona8888/uk-data-mcp-servers/actions/workflows/ci.yml)
@@ -21,6 +22,12 @@ Groundwork is a free, open-source desk-study assistant and ground investigation
 geotechnical engineers, architects, planners, students and people researching a site.
 
 ![Four steps: enter a location and proposed works, gather public evidence, review records and gaps, then save the study.](docs/images/groundwork-workflow.png)
+
+For maintenance work, the [asset assurance workspace](docs/ASSET_ASSURANCE.md)
+checks an issued drawing, asset register and contractor’s return on your computer.
+Try the [substation plinth](src/uk_data_mcp/assurance/samples/substation-issued.pdf)
+or [embankment repair](src/uk_data_mcp/assurance/samples/highways-first.pdf).
+The examples are fictional. The owner decides whether to accept work or change a record.
 
 ## What you can do
 

@@ -26,6 +26,13 @@ The first installation needs internet access. Later launches reuse the installed
 environment when application files are unchanged. Fresh provider queries need
 internet; saved examples can be opened offline after installation.
 
+## Check a contractor’s handback
+
+Select **Infrastructure Asset Assurance** in Groundwork, or add `--assurance`
+to the launch command above. Switch between **First** and **Revised** for
+the fictional substation and highway examples. [Try the four reviews](ASSET_ASSURANCE.md)
+or download the templates and try authorised documents locally.
+
 ## Your first study
 
 1. Choose **Explore Birmingham demo**. Look for **Nearest records retrieved**

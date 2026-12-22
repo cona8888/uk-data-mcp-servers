@@ -16,6 +16,7 @@ from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
 from . import __version__
+from .assurance.web import routes as assurance_routes
 from .json_safety import loads_json
 
 INPUT_FIELDS = {
@@ -174,6 +175,7 @@ def create_app(run_study: Callable[[dict], Awaitable[dict]] | None = None) -> St
     app = Starlette(
         routes=[
             Route("/", static_asset),
+            *assurance_routes(_json_body),
             Route("/app.js", static_asset),
             Route("/styles.css", static_asset),
             Route("/api/health", health),

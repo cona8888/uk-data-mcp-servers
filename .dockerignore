@@ -10,3 +10,6 @@ build
 *.zip
 *.env
 data
+output
+reports
+tmp

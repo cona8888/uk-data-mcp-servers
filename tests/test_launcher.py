@@ -175,7 +175,8 @@ def test_readiness_polls_until_server_answers(monkeypatch):
 
 
 @pytest.mark.parametrize("no_browser", [False, True])
-def test_browser_opens_only_after_readiness_and_headless_mode_never_opens(no_browser, monkeypatch):
+@pytest.mark.parametrize("assurance", [False, True])
+def test_browser_opens_only_after_readiness_and_headless_mode_never_opens(no_browser, assurance, monkeypatch):
     events = []
     process = Mock()
     process.wait.return_value = 0
@@ -187,7 +188,11 @@ def test_browser_opens_only_after_readiness_and_headless_mode_never_opens(no_bro
     monkeypatch.setattr(launcher, "wait_for_server", lambda *args: events.append("ready"))
     browser = Mock(side_effect=lambda *args, **kwargs: events.append("browser") or True)
     monkeypatch.setattr(launcher.webbrowser, "open", browser)
-    assert launcher.main(["--no-browser"] if no_browser else []) == 0
+    args = ["--assurance"] if assurance else []
+    assert launcher.main(args + (["--no-browser"] if no_browser else [])) == 0
+    if not no_browser:
+        route = "assurance" if assurance else ""
+        browser.assert_called_once_with("http://127.0.0.1:8766/" + route, new=2)
     assert events == (["ready"] if no_browser else ["ready", "browser"])
     command = popen.call_args.args[0]
     assert command[1:] == ["-I", "-m", "uk_data_mcp.cli", "app", "--port", "8766"]

@@ -1,0 +1,25 @@
+{
+  "work_order": "WO-82",
+  "asset_id": "EW-04",
+  "drawing_id": "EW-31",
+  "issued_revision": "D",
+  "issued_date": "2026-10-02",
+  "return_date": "2026-10-14",
+  "basis": "Local chainage from origin F, increasing east",
+  "measurements": [
+    "chainage_start",
+    "chainage_end"
+  ],
+  "required_evidence": [
+    "inspection",
+    "survey",
+    "test_certificate"
+  ],
+  "approved_change": {
+    "reference": "CR-12",
+    "approved_date": "2026-10-08",
+    "values": {
+      "chainage_end": "1412 m"
+    }
+  }
+}

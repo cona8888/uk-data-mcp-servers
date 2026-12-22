@@ -15,15 +15,18 @@ import httpx
 from . import civil_housing as housing
 from . import civil_tables as tables
 from . import public_server
+from .assurance import tools as assurance
+from .assurance.drawing import MAX_REQUEST
 from .civil_coverage import civil_coverage
 from .corridor import corridor_query
+from .json_safety import loads_json
 from .service import TOOLS, DataService
 from .transport import DataAccessError, HttpClient
 from .utility_handoff import utility_handoff as handoff
 
 GROUND = ('list_sources', 'source_details', *TOOLS, 'site_context', 'desk_study')
 CIVIL = ('civil_coverage', 'area_census', 'road_collisions', 'civil_area_context', 'corridor_screen', 'utility_handoff')
-NAMES = (*GROUND, *public_server.TOOL_NAMES, *CIVIL)
+NAMES = (*GROUND, *public_server.TOOL_NAMES, *CIVIL, *assurance.TOOLS)
 HPI_AREAS = {'E08000025': 'birmingham', 'E08000035': 'leeds', 'W06000015': 'cardiff'}
 
 
@@ -69,6 +72,8 @@ async def invoke(http, name, args):
     if name not in NAMES or not isinstance(args, dict):
         raise ValueError('Unknown tool or invalid argument object.')
     try:
+        if name in assurance.TOOLS:
+            return await asyncio.to_thread(assurance.run, name, args)
         if name in public_server.TOOL_NAMES:
             return await public_server.invoke(http, name, args)
         if name in GROUND:
@@ -98,6 +103,7 @@ def create_server(http=None):
     client = http if http is not None else HttpClient(public_data=True)
     server = ground_server(client)
     public_server.register_tools(server, lambda: client)
+    assurance.register(server)
 
     @server.tool(name='civil_coverage', annotations=READ_ONLY)
     def coverage(query: str = '', nation: Literal['England','Scotland','Wales','Northern Ireland'] | None = None):
@@ -144,6 +150,9 @@ def main():
     sub = p.add_subparsers(dest='cmd', required=True)
     sub.add_parser('serve', help='Start one read-only stdio gateway')
     sub.add_parser('tools', help='List registered tools')
+    from .assurance.cli import add_options, run_local
+
+    add_options(sub)
     prep = sub.add_parser('prepare', help='Download a specified public edition to a local aggregate index')
     prep.add_argument('editions', nargs='+', choices=(*tables.DATASETS,housing.KEY))
     call = sub.add_parser('call')
@@ -162,14 +171,19 @@ def main():
     async def run():
         if args.cmd == 'prepare':
             return [await housing.prepare() if key == housing.KEY else await tables.prepare(key) for key in dict.fromkeys(args.editions)]
+        if args.cmd == 'assure':
+            return await asyncio.to_thread(run_local, args)
         if args.json_file:
+            limit = MAX_REQUEST if args.tool in assurance.TOOLS else 32768
             with args.json_file.open('rb') as fh:
-                raw = fh.read(32769)
-            if len(raw)>32768:
-                raise ValueError('CLI argument file exceeds 32 KiB.')
-            params = json.loads(raw)
+                raw = fh.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError(f'CLI argument file exceeds {limit // 1024} KiB.')
+            params = loads_json(raw)
         else:
-            params = json.loads(args.json)
+            params = loads_json(args.json)
+        if args.tool in assurance.TOOLS:
+            return await invoke(None, args.tool, params)
         async with HttpClient(public_data=True) as http:
             return await invoke(http, args.tool, params)
 
