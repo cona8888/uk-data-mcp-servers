@@ -176,6 +176,12 @@ technical issue remains open.
   `register_updated` always stays false. Only an authorised reviewer can
   close issues, release the work or amend the owner’s record.
 
+## Compare review methods
+
+The [100-case benchmark](ASSURANCE100.md) covers electricity, highways,
+rail and water. It includes a manual test pack generator, a scoring tool
+and a paired Codex pilot with and without the civil MCP.
+
 ## Reproduce the check
 
 From an installed checkout, run the command below. It starts the civil server

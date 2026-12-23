@@ -1,6 +1,7 @@
 include requirements-runtime.txt Dockerfile compose.yaml .dockerignore
 include CITATION.cff NOTICE.md
 include docs/validation/sobi-2026-12-22/offsets.csv examples/review_pilot_template.csv
+include examples/assurance100-manual.zip
 recursive-include docs *.md *.json
 recursive-include examples *.py *.json
 recursive-include scripts *.py
