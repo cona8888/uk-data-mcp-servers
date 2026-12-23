@@ -4,9 +4,10 @@ Use Groundwork to compare a contractor’s handback with the owner’s work orde
 asset register and issued drawing. It records discrepancies, checks the
 specified attachments and drafts questions for the next reviewer.
 
-**The examples use fictional records.** No asset owner supplied data, approved
-a workflow or participated in the tests. All work orders, identifiers, dates,
-dimensions and evidence requirements in the examples were created for training.
+**The two training examples use fictional records.** No asset owner participated
+in these reviews. In a separate [public highways test](validation/public-highways.md),
+the extractor missed all seven as-built drawing numbers. Check each field
+against the original sheet, including when **Inspect one PDF** reports `ok`.
 
 ## Try both examples
 
@@ -182,7 +183,7 @@ The [100-case benchmark](ASSURANCE100.md) covers electricity, highways,
 rail and water. It includes a manual test pack generator, a scoring tool
 and a paired Codex pilot with and without the civil MCP.
 
-## Reproduce the check
+## Reproduce the training check
 
 From an installed checkout, run the command below. It starts the civil server
 over stdio, checks both tools, replays every example as supplied files and

@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-23",
+  "baseline": "edb045f4ada93045dd243559387d5a116847ab53",
+  "sources": {
+    "a303": {
+      "label": "A303 drainage layout, EIR2026/00290",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/1c0123e8-d095-480f-a129-8cfb1634cd0b"
+    },
+    "a34": {
+      "label": "A34 drainage, EIR2024/00734",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/2fad5c53-dab2-4dd3-b3e1-68addd6569f0"
+    },
+    "bean": {
+      "label": "A2 Bean, DfT 5353",
+      "release": "https://assets.dft.gov.uk/trafficauths/case-5353.pdf"
+    },
+    "cantley": {
+      "label": "A47 Cantley Lane, EIR2026/00413",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/09cbb992-06a6-4e52-9c64-a052b8dadf10"
+    },
+    "dene": {
+      "label": "A1 North Dene, TR010031-000917",
+      "release": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000917-Appendix%202.0%20I%20-%20North%20Dene%20Footbridge%20%28WQ%202.0.4%20%26%20WQ%202.0.5%29%20%5B0.1%5D.pdf"
+    },
+    "handy": {
+      "label": "M40 Handy Cross, EIR 18772901",
+      "release": "https://www.gov.uk/government/publications/handy-cross-m40a404a410-wycombe-road-junction"
+    },
+    "stoke": {
+      "label": "M5 Stoke Orchard, EIR2026/00521",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/0732c29f-d2a6-412b-a901-f6499908e603"
+    },
+    "swin": {
+      "label": "M1 Swinford Road, EIR2026/00399",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/a9bdd9a5-5e4c-4466-81a6-237f0346892c"
+    }
+  },
+  "files": {
+    "a303": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/c9cbdfd8-5bf7-48f2-9271-d475b5a484de",
+      "bytes": 243216,
+      "sha256": "7386f0e7372c06ca45715a17ab63d5748540ad40d869395ae4d7fa2a96d89bfd",
+      "kind": "drawing"
+    },
+    "a34-616": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/7c13cc39-8f4a-4b6c-9f4f-fe11cb02d1c9",
+      "bytes": 789146,
+      "sha256": "20d90807f5d5def2ee842672b300a173727664cd1e17a9505306338fd84d10e4",
+      "kind": "tiff"
+    },
+    "a34-665": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/12b8ba25-033f-44cf-ab38-3e7c0591d49f",
+      "bytes": 462070,
+      "sha256": "fc9672c074c56c75f75c0e60a71043ef0d313c4b0f107d84e17bdc2bd38b1373",
+      "kind": "tiff"
+    },
+    "a34-679": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5a5da9d1-a8d9-4873-b11d-7b4b1618a216",
+      "bytes": 607310,
+      "sha256": "93e7578ce4e28ce5bcac6e76079983d3dfba4489d8d56d6f2f3a3a025230ab6c",
+      "kind": "tiff"
+    },
+    "bean": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5353.pdf",
+      "bytes": 5726566,
+      "sha256": "2cca90e01641907f8313a6467e996d19dd1adbcb29c7e78f107d8c8a80199ab4",
+      "kind": "packet",
+      "pages": [
+        9
+      ]
+    },
+    "cantley-c": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/27c161f7-3ddb-448c-96a8-1fe07e59d420",
+      "bytes": 868596,
+      "sha256": "761abe0cd5b06a373dc8ec887d360b91cd4c17b9584060646f71073d3782c9b6",
+      "kind": "drawing"
+    },
+    "cantley-c50007": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/21e912c0-f0fa-4276-b5f4-c4ecf89b0600",
+      "bytes": 583976,
+      "sha256": "501ca9986ff67a40dfba835e141b1070c77a21a0112f775837cf6c9d92713a70",
+      "kind": "drawing"
+    },
+    "cantley-c50015": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/03204dca-dd0a-4375-b255-0461c7cb291a",
+      "bytes": 1012884,
+      "sha256": "9f1f424cd8cbc64c706985612fa4973d72a9acae0a33fad9e44ac9e1357b2dae",
+      "kind": "drawing"
+    },
+    "cantley-c50018": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5a7166f7-2010-4ff3-9fd7-9280206a95f1",
+      "bytes": 1008504,
+      "sha256": "b059079a48634bd6bae5a5c92445ea208c257a5390abea813fae032d33d44257",
+      "kind": "drawing"
+    },
+    "cantley-c50020": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/e06acf37-cd72-4ea6-96fd-e610e6985d47",
+      "bytes": 1028971,
+      "sha256": "72a7607714ae86e5d773392ffa727f5c709d1c7bf56b2ee2539043ae4b1e249d",
+      "kind": "drawing"
+    },
+    "cantley-p": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/4ded14cd-45cd-4b49-8586-d6f1533382ba",
+      "bytes": 1234438,
+      "sha256": "414dcfa6bb6fb0501243f7df03bd4629c91b35779a8edd42b544dc3ab19020eb",
+      "kind": "drawing"
+    },
+    "cantley-p50007": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/0261acdb-4ff3-4a96-8394-916ad8449785",
+      "bytes": 688660,
+      "sha256": "644192f98ca8a0fe38dac5833fe8da2f28a5e989e7e209c449228e91a1d2389b",
+      "kind": "drawing"
+    },
+    "cantley-p50015": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/2a63dc3f-79d7-4157-8ab5-d9414be25091",
+      "bytes": 1239665,
+      "sha256": "84462e09419682026d8dc2cf9a6ac473a2d5da77c7376eac318d7381fba65bcf",
+      "kind": "drawing"
+    },
+    "cantley-p50018": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/e3c7267a-ed83-4ccc-981d-34d3c16455ba",
+      "bytes": 1072812,
+      "sha256": "ca65c7ffc613613d5d441512cdb4429e687141d020fbc4f1a925c1e49c64297a",
+      "kind": "drawing"
+    },
+    "dene": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000917-Appendix%202.0%20I%20-%20North%20Dene%20Footbridge%20%28WQ%202.0.4%20%26%20WQ%202.0.5%29%20%5B0.1%5D.pdf",
+      "bytes": 11340987,
+      "sha256": "d8ea7464fc7ece1934ad9086c29b899d29502d9496a047d703d871c70f4d6679",
+      "kind": "packet",
+      "pages": [
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        10,
+        44
+      ]
+    },
+    "handy-letter": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae044ed915d0b81e00468/EIR_18772901_M40-A404_Handy_Cross-Wycombe_Road_Roundabout_Redacted.pdf",
+      "bytes": 124477,
+      "sha256": "466835a41b5e8a61ed8f3465fdb45ddf9a5527f4f0c93e446c15dc492a3fa906",
+      "kind": "correspondence"
+    },
+    "handy-proposal": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae0f1e5274a3fd4524483/Handy_Cross_-_SCOOT_TP_Redacted.pdf",
+      "bytes": 482328,
+      "sha256": "ac047d4b281ed592bdf66bde7e5741859868ee5e7993f8c3dba06d1031ba96e9",
+      "kind": "proposal"
+    },
+    "handy-support": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae07fed915d0b81e00469/2016-04-05_-_Handy_Cross_modelling_note_v2_Redacted.pdf",
+      "bytes": 739299,
+      "sha256": "30b17df478835eb519c06d3f40fbcc2f33f1efe52d1e5c739f1b56ad4fd5c7b1",
+      "kind": "model",
+      "pages": [
+        12
+      ]
+    },
+    "handy-validation": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae11840f0b633a4313df3/SCOOT_Handy_X_Technical_Report___Redacted.pdf",
+      "bytes": 54691,
+      "sha256": "04153426ce20bad0f2adcc96d9182c13bac7187a5700f331d1eb434bdf2d117d",
+      "kind": "operations"
+    },
+    "handy": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae0ae40f0b633b1dae3eb/AsBuilt_Handy_Cross_Rbt_-_General_Layout_Redacted.pdf",
+      "bytes": 784648,
+      "sha256": "d3016cff12904598d0367be235a95fe1fd8d681f27c3b25a63ef366a78fed8df",
+      "kind": "drawing"
+    },
+    "stoke-1995": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/878a849c-41d7-42a0-b600-3565d43becea",
+      "bytes": 1460641,
+      "sha256": "4c90e8216c6dfceace8dc62cd265064dcab01eb9ef79e433a12a42a708aab004",
+      "kind": "drawing"
+    },
+    "stoke-deck": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5f93d1f1-c977-4df9-aca2-bbc32e9403bc",
+      "bytes": 415590,
+      "sha256": "13c7aa20946c34d9c31f0cb1ab504e0f3731e17870908060694f1cd759c319e9",
+      "kind": "drawing"
+    },
+    "stoke-ga1": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/c2fff44a-373b-4f81-8fb3-991a4eb0f75e",
+      "bytes": 96902,
+      "sha256": "d68241f29aaaa8fee0174e10c88816430fe04ad4fa16ecb7a89582d8161640f6",
+      "kind": "drawing"
+    },
+    "stoke-ga2": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/c61eb63b-1603-496b-adb5-a3c0bec505c8",
+      "bytes": 529784,
+      "sha256": "d518005e57b73d738eecd91815f99ab87ea6a0455c92ba3dc2c6299992bb2102",
+      "kind": "drawing"
+    },
+    "swin-1989": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/7ff3824a-8afd-4bb1-9677-6bffa211e899",
+      "bytes": 761110,
+      "sha256": "aaed56099a44e5bc351efaa9793cd57cfd5827ddfb6b0e1c36a86d3e6ef98bf4",
+      "kind": "drawing"
+    },
+    "swin-ga": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/0e0f916d-c5fd-4068-8048-27ecafefa308",
+      "bytes": 264340,
+      "sha256": "a7847a5328117d551a6fc7701d3955a5f9aacd8f034043034883cd7cb6ebaa84",
+      "kind": "drawing"
+    },
+    "swin-inspection": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/cac9ec50-ec5f-4c3a-96ef-568b3af29931",
+      "bytes": 10196260,
+      "sha256": "6100c404523e69653bf5beb31feef0ef2629a5293c1bf5d7466b2b1abc0a8f82",
+      "kind": "inspection",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    "swin-letter": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/2a9793cc-fd1b-4de1-8f2b-ff481f6aee5f",
+      "bytes": 143247,
+      "sha256": "efdd7a24efec35911e366c5ac0e1869bde2f7d579da1fe9fcd8a3e04f5cf7fb5",
+      "kind": "correspondence"
+    }
+  },
+  "targets": {
+    "a303": {
+      "drawing_id": "268/R/3102",
+      "revision": "AB",
+      "document_type": "as-built"
+    },
+    "a34-616@pdf": {
+      "drawing_id": "0003/RC/C/616/AB",
+      "revision": null,
+      "document_type": "as-built"
+    },
+    "a34-665@pdf": {
+      "drawing_id": "0003/RC/C/665/AB",
+      "revision": null,
+      "document_type": "as-built"
+    },
+    "a34-679@pdf": {
+      "drawing_id": "0003/RC/C/679/AB",
+      "revision": null,
+      "document_type": "as-built"
+    },
+    "handy": {
+      "drawing_id": "3/15004/DR/1200/010",
+      "revision": "G",
+      "document_type": "as-built"
+    },
+    "dene@36": {
+      "drawing_id": "HE547323-AONE-SBR-8886-DE-C-001",
+      "revision": "AB",
+      "document_type": "as-built",
+      "width": "2286"
+    },
+    "dene@37": {
+      "drawing_id": "HE547323-AONE-SBR-8886-DE-C-002",
+      "revision": "AB",
+      "document_type": "as-built"
+    },
+    "cantley-c": {
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50005",
+      "revision": "C01",
+      "suitability": "A5"
+    },
+    "cantley-c50007": {
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50007",
+      "revision": "C01",
+      "suitability": "A5"
+    },
+    "cantley-c50015": {
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50015",
+      "revision": "C01",
+      "suitability": "A5"
+    },
+    "cantley-c50018": {
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50018",
+      "revision": "C02",
+      "suitability": "A5"
+    },
+    "cantley-c50020": {
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50020",
+      "revision": "C02",
+      "suitability": "A5"
+    },
+    "cantley-p": {
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50005",
+      "revision": "P02",
+      "suitability": "S3"
+    },
+    "cantley-p50007": {
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50007",
+      "revision": "P03",
+      "suitability": "S3"
+    },
+    "cantley-p50015": {
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50015",
+      "revision": "P07",
+      "suitability": "S3"
+    },
+    "cantley-p50018": {
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50018",
+      "revision": "P04",
+      "suitability": "S3"
+    }
+  }
+}
