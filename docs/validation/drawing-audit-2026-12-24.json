@@ -1,0 +1,677 @@
+{
+  "release": "2026-12-24",
+  "reader_commit": "71860e4ce90d2650d2344a00719314c5966a8363",
+  "scope": "One new page per file. Last page of 25 DfT direction sign cases for the National Highways applicant group plus 15 other public pages. Manual review before extraction. Preserve zeros and case, join title components with hyphens. Exclude issue-only numbers, project references and unused as-built boxes. See title-blocks.md for the selection, limitations and exclusions.",
+  "selection_sha256": "7d069fc887ebe80dd9d0b65e5824e0be49ec1b124e3698023780f0138ea76dde",
+  "notice": "Links and scoring references only. Respect source terms, copyright and markings. No owner verification.",
+  "files": {
+    "sign-5414": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5414.pdf",
+      "pages": [
+        9
+      ],
+      "bytes": 2603295,
+      "sha256": "3a5ab8fc601f54bef6d002b0d0c1f5ebdebad59a81dd64dc4cde1635773a4948",
+      "total": 9,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-5372": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5372.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 9341065,
+      "sha256": "beb7c3262947a4e58c7fb9d36d6f60e82baa17a2676816fc92646a03f701f26f",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-5319": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5319.pdf",
+      "pages": [
+        12
+      ],
+      "bytes": 4936302,
+      "sha256": "94512907e01e9e6143ee4ab74cf6b7b36fe0ed4b569cfb0ba637d6225dbe4819",
+      "total": 12,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-5294": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5294.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 1143442,
+      "sha256": "6b2bfaab04766cbe4ecb87688b910ea78498621bb3f37778844afc74e9909256",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-5265": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5265.pdf",
+      "pages": [
+        12
+      ],
+      "bytes": 2075364,
+      "sha256": "22ebfe37c6e92d3026f351af7a6795c0310e07fb421b1348bd81a3b3de335b43",
+      "total": 12,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-5183": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5183.pdf",
+      "pages": [
+        22
+      ],
+      "bytes": 2797270,
+      "sha256": "442825df406a612cca45fcedf91de872d0ed60220914dd057e802abeccee90c3",
+      "total": 22,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-5130": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5130.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 442647,
+      "sha256": "07f967c29ab5566529e1a9b25f4b37306ff9b5d21744f83d0d09f3c86d5a4ac2",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4987": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4987.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 1430086,
+      "sha256": "1c372cc8be827824545fabd7685b17cf3b9aa33fd16d803b3dfedecf4a66353e",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-4967": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4967.pdf",
+      "pages": [
+        21
+      ],
+      "bytes": 3279394,
+      "sha256": "0e8e49eb8e8484a263de74c9e65b19108aaf4e84d7ba9ad03cdf82c836a9b236",
+      "total": 21,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4966": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4966.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 2688373,
+      "sha256": "eb4e94a7b68f51718565ab0b8deaa72370974e0ae963efa79c47da35cd994c00",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "sign-4965": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4965.pdf",
+      "pages": [
+        25
+      ],
+      "bytes": 6182746,
+      "sha256": "558e84eaa284d4737ef38e455c75c1cd3236473746a68af526f393048eeb0fe8",
+      "total": 25,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4908": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4908.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 3109230,
+      "sha256": "03a151af7372c73ec27ac91be457acc14a9a7fc240ad79a4a5e8af6385c6124c",
+      "total": 11,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4878": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4878.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 8581432,
+      "sha256": "43d375e1f0707a6c63e91241f3c4f21321f97584afb3c72cb55e932333195cf4",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4785": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4785.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 4460308,
+      "sha256": "4c51dd202546d824fd1b1a67f9840a954843ba3e1c56aa2b2048d2cd008277a6",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4759": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4759.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 5014184,
+      "sha256": "ee82b7ec0d47be5021b62f6816fbde9fd193c251f5b6a2d80ed22aa0dea23e2d",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4555": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4555.pdf",
+      "pages": [
+        7
+      ],
+      "bytes": 4414008,
+      "sha256": "69ba4ca1766d866bb1afca25293c1abc8ac8b31b5f24ee1b97aa2061caa5148b",
+      "total": 7,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4541": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4541.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 2490439,
+      "sha256": "ac9f7d4395226a4eeee0b452857983e1d016afed080bd52a0a0f19aa592cbdcd",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4540": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4540.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 5110626,
+      "sha256": "9cf973121442a54a653dab20f9f21a8f3b55466055a810b6ba56edc0f055669b",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4539": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4539.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 7809245,
+      "sha256": "a937425b2286451d532b4aeca15f4e1fd6d65df228b6c663614e28a669ce3fff",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4435": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4435.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 2426715,
+      "sha256": "0ba0d9460f7002f7ccd691926ce3ec74afdad9ef5b179d3066bd64e40d12be79",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4344": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4344.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 1327157,
+      "sha256": "c33f4d2a426954f72029da19d2f350d1b352bab399383a9e723273ff34934452",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4330": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4330.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 3328898,
+      "sha256": "d078e83c0fd48e4100b33e1bb4236e80a7d7a8e8a52c36de6e8183732013caff",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4329": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4329.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 6491918,
+      "sha256": "53c0ceedcf206c48bd258e8c8d9986600e55984c75d97fde1b95b67a0d6a4afe",
+      "total": 11,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4295": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4295.pdf",
+      "pages": [
+        7
+      ],
+      "bytes": 3416909,
+      "sha256": "31b39eae991b6d84c43b0f54f8ef6ee74096030712b8f044f086c9050e308e4c",
+      "total": 7,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "sign-4102": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4102.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 4193807,
+      "sha256": "c26d76b7d87bb8ae4aade5aab8f73fb73ffe1fbc3723d3233f2fec29475b05d3",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "m3-plan": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000256-M3J9_2-5_General_Arrange.pdf",
+      "pages": [
+        7
+      ],
+      "bytes": 14211766,
+      "sha256": "2e4f712b04d92b556c34a4ac47d8a45d7acc8ac7855ae1d84e19531c62aa2971",
+      "total": 12,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "m3-structure": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000258-M3J9_2-7_Structures_Plan.pdf",
+      "pages": [
+        24
+      ],
+      "bytes": 19269570,
+      "sha256": "a1fa17714e35e11e5fef8207b068954b4515cecf716fbfca7e1f4a33d1727834",
+      "total": 24,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "m3-section": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000257-M3J9_2-6_Engineering_Pla.pdf",
+      "pages": [
+        33
+      ],
+      "bytes": 18521503,
+      "sha256": "21422235f90f427a4b8b2a612748271fd50be5f1011ad0643b1259c3056765c6",
+      "total": 41,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a47-eng": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010038-001350-2-7-Engineering-Drawings-and-Sections-Rev-1-6439-6.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 21980056,
+      "sha256": "93ca6adbb713f068e4dafe6042efc0723ebf0830aa87744061dc67c0f623d418",
+      "total": 64,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a47-traffic": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010038-001659-2-6-Traffic-Regulation-Plans-Rev-4-7971-34.pdf",
+      "pages": [
+        24
+      ],
+      "bytes": 33520342,
+      "sha256": "7b9681aeaadb631de151d6abe1dccb5d0f4157be89968aeed4534830f88cd532",
+      "total": 31,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a12-eng2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-002621-TR010060-000335-2-11-Eng-Sect-Dwgs-Part-2-17270-5.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 46955836,
+      "sha256": "cc22f0c274ce37139ba8be010a6ab8b8bd2682f62a2091adab6061338f33c87f",
+      "total": 28,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a12-eng1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-003115-2.11%20Highways%20Engineering%20Sections%20Drawings%20-%20Part%201%20-%20CLEAN.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 43674938,
+      "sha256": "199d8949268a6c3f3d3531f4269f69ccf85686b05348f40af9fb931fd928c5f1",
+      "total": 30,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a38-plan": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010022-000412-TR010022_A38_2.6_General_Arrangement_Plans.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 20429233,
+      "sha256": "08363af66c3eccae8dfd5784c73f7f756b7312334260d783b25707accd9883f0",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "m27": {
+      "url": "https://assets.publishing.service.gov.uk/media/6017b841d3bf7f70c3a495a5/M27_J3-12_Schematic_Layout.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 1404473,
+      "sha256": "09fb60e3fe8500fcdb9a830b8aadd9a7ad041c76cae15c0436494a354bf91d1c",
+      "total": 7,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "rockingham": {
+      "url": "https://planningexplorer.barnsley.gov.uk/Home/FileDownload/01GEE4NBZNBLCI4TNSNZCI63HICRT54GHN?ApplicationNumber=2021%2F0610",
+      "pages": [
+        1
+      ],
+      "bytes": 347225,
+      "sha256": "8cdfb8642469476e1fb64b7e7e1dc4043c7be91546e96af15ac4cd5857566490",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "exeter": {
+      "url": "https://planningdocs.exeter.gov.uk/servlets/direct/KEanan0iviehtFLnl1iQxC99/2/868601/1/1/AS_PDF_FILE",
+      "pages": [
+        1
+      ],
+      "bytes": 156735,
+      "sha256": "7e119a5031d681b882943151521135f37743186cc48feedf9566a9f334c2e134",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "clipston": {
+      "url": "https://clipstonparishcouncil.gov.uk/wp-content/uploads/2025/02/WNC.24.00043.WASVOC-Engineering-Layout-Sheet-1.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 2447533,
+      "sha256": "e00192031ad0d8040ba17bcf4c5cf3c307026a92d95da3e8687323a53219d211",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "chilgrove": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=HEYF-5-1659+D.pdf&imageId=187879&isPlan=True&module=PLA&planId=177879&recordNumber=167973",
+      "pages": [
+        1
+      ],
+      "bytes": 752374,
+      "sha256": "8fccfa6510d351af977378ee3ace26692f5099c1da18e69c5daca466f8d83988",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "welsh-2": {
+      "url": "https://www.gov.wales/sites/default/files/publications/2023-11/atisn19195doc2.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 2217675,
+      "sha256": "cfee1f8235c7063124695f34e7b7db45d5bfedae59e56c17b5de5da55a294a3e",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "welsh-3": {
+      "url": "https://www.gov.wales/sites/default/files/publications/2023-11/atisn19195doc3.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1989072,
+      "sha256": "5b831b7c9a25c485db3fdeb7bc5a0fdedea20061610ef99e5d40e2d1db6c8583",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true
+    }
+  },
+  "targets": {
+    "sign-5414@9": {
+      "drawing_id": "HE551473-BBA-HSN-S1_ML_N0100-DR-CH-001203",
+      "revision": "P02",
+      "as_built": false
+    },
+    "sign-5372@6": {
+      "drawing_id": "NH613121-WSP-HSN-A27_M27-DR-CH-01212",
+      "revision": "P04",
+      "as_built": false
+    },
+    "sign-5319@12": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Sign artwork only."
+    },
+    "sign-5294@6": {
+      "drawing_id": "HE614830-JAC-HGN-P004_AL_ALLGENR-DR-CH-0022",
+      "revision": "P02",
+      "as_built": false
+    },
+    "sign-5265@12": {
+      "drawing_id": null,
+      "revision": "P02",
+      "as_built": false,
+      "note": "Contractor and document references only. Latest row in the revision schedule."
+    },
+    "sign-5183@22": {
+      "drawing_id": "HSN-S1_ML000000_Z-DR-CH-1141",
+      "revision": "C03",
+      "as_built": false,
+      "note": "Only the explicitly labelled drawing number. The project number and originator are in another row. Verify the run of zeros."
+    },
+    "sign-5130@5": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Sign artwork only."
+    },
+    "sign-4987@8": {
+      "drawing_id": "HE549345-AMY-HSN-JCN6-DR-CH-000001",
+      "revision": "P04",
+      "as_built": false
+    },
+    "sign-4967@21": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Symbol artwork, also present in another case."
+    },
+    "sign-4966@10": {
+      "drawing_id": "JNY9426-RPS-1200-2102",
+      "revision": "F",
+      "as_built": false
+    },
+    "sign-4965@25": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Symbol artwork, also present in another case."
+    },
+    "sign-4908@11": {
+      "drawing_id": "Z03100_MAY_NA_BRI_DR_D_0901",
+      "revision": "P5",
+      "as_built": false
+    },
+    "sign-4878@10": {
+      "drawing_id": "HA549337-JAJV-HSN-SG_MULTI-SK-C-0001",
+      "revision": "P04",
+      "as_built": false
+    },
+    "sign-4785@4": {
+      "drawing_id": "HWM(TM) Euro Tunnel Symbol",
+      "revision": null,
+      "as_built": false,
+      "note": "Descriptive drawing-number cell. Revision marked N/A."
+    },
+    "sign-4759@3": {
+      "drawing_id": "HE556304-ACM-HML-J9-DR-HY-01204",
+      "revision": "P04",
+      "as_built": false
+    },
+    "sign-4555@7": {
+      "drawing_id": "M32-116166-SIG-AP-12202",
+      "revision": "A7",
+      "as_built": false,
+      "note": "Title block controls. The file path differs."
+    },
+    "sign-4541@3": {
+      "drawing_id": "5128891/200/003",
+      "revision": "D",
+      "as_built": false
+    },
+    "sign-4540@8": {
+      "drawing_id": "1043388/1200/GS/118",
+      "revision": null,
+      "as_built": false,
+      "note": "Issue 5, no revision label."
+    },
+    "sign-4539@10": {
+      "drawing_id": "HA514445-ATK-HSN-ZZ-DR-D-0103",
+      "revision": "P04",
+      "as_built": false
+    },
+    "sign-4435@5": {
+      "drawing_id": "47065129-URS-06-DR-RS-25.003-7A",
+      "revision": "7",
+      "as_built": false,
+      "note": "Latest numbered revision in the schedule. A is the approval status."
+    },
+    "sign-4344@3": {
+      "drawing_id": "70003501-1200-009",
+      "revision": "P01",
+      "as_built": false,
+      "note": "Sideways sheet."
+    },
+    "sign-4330@3": {
+      "drawing_id": "HE542221-AONE-HAC-NBSOUTHJ50-DR-D-TS01",
+      "revision": "A",
+      "as_built": false,
+      "note": "Empty as-built sign-off row. Current revision reflects comments, no confirmed as-built issue."
+    },
+    "sign-4329@11": {
+      "drawing_id": "47063587-URS-06-DR-RS-00.DS21-1A",
+      "revision": "1",
+      "as_built": false,
+      "note": "Latest numbered revision in the schedule. A is the approval status."
+    },
+    "sign-4295@7": {
+      "drawing_id": "MMDH-M1J3942-12-DRG1297",
+      "revision": "04",
+      "as_built": false
+    },
+    "sign-4102@3": {
+      "drawing_id": "461757-M275-1200-SK-0064",
+      "revision": "03",
+      "as_built": false
+    },
+    "m3-plan@7": {
+      "drawing_id": "HE551511-VFK-LSI-X_XXXX_XX-DR-ZL-3005",
+      "revision": "0",
+      "as_built": false,
+      "note": "Explicit REV 0 in the status box."
+    },
+    "m3-structure@24": {
+      "drawing_id": "HE551511-VFK-LSI-X_XXXX_XX-DR-CB-8035",
+      "revision": "0",
+      "as_built": false,
+      "note": "Explicit REV 0 in the status box."
+    },
+    "m3-section@33": {
+      "drawing_id": "HE551511-VFK-LSI-X_XXXX_XX-DR-ZL-4002",
+      "revision": "0",
+      "as_built": false,
+      "note": "Explicit REV 0 in the status box."
+    },
+    "a47-eng@6": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Schedule of multiple drawings. No single sheet number or revision."
+    },
+    "a47-traffic@24": {
+      "drawing_id": "HE551489-GTY-LSI-000-DR-CH-35016",
+      "revision": "C04",
+      "as_built": false
+    },
+    "a12-eng2@5": {
+      "drawing_id": "HE551497-JAC-LDC-S1_J19-DR-C-0102",
+      "revision": "P02",
+      "as_built": false
+    },
+    "a12-eng1@10": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Schedule of multiple drawings. No single sheet number or revision."
+    },
+    "a38-plan@5": {
+      "drawing_id": "HE514503-ACM-DCO-A38_SW_PR_ZZ-DR-DC-0021",
+      "revision": "C01",
+      "as_built": false,
+      "note": "Title block viewed with PDFium. Poppler rejected a large annotation array."
+    },
+    "m27@3": {
+      "drawing_id": "HA5446451302-MMGJV-GEN-M27-DR-D-00103",
+      "revision": "P3",
+      "as_built": false,
+      "note": "Sideways title block. A general note mentions as-built information."
+    },
+    "rockingham@1": {
+      "drawing_id": "11700-S278-011",
+      "revision": "B",
+      "as_built": true,
+      "note": "Stamp and revision log agree."
+    },
+    "exeter@1": {
+      "drawing_id": "2302",
+      "revision": "PL01",
+      "as_built": false,
+      "note": "Planning issue. Record is an option in the legend."
+    },
+    "clipston@1": {
+      "drawing_id": "9459/102/01",
+      "revision": "A",
+      "as_built": false,
+      "note": "Approval selected. As built is an unselected option."
+    },
+    "chilgrove@1": {
+      "drawing_id": "HEYF-5-1659",
+      "revision": "D",
+      "as_built": false,
+      "note": "Preliminary selected. As built is an unselected option."
+    },
+    "welsh-2@1": {
+      "drawing_id": "70018812-WSP-HSN-S2_29-DR-CH-00001",
+      "revision": "AB01",
+      "as_built": true,
+      "note": "Suitability text is plural. Status and revision log agree."
+    },
+    "welsh-3@1": {
+      "drawing_id": "70018812-WSP-HSN-S6_91-DR-CH-00001",
+      "revision": "AB01",
+      "as_built": true,
+      "note": "Suitability, status and revision log agree."
+    }
+  }
+}
