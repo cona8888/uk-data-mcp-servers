@@ -203,7 +203,12 @@ def html_report(report):
                         [
                             _location(v)
                             + (f" / line {v['line_bbox']}" if "line_bbox" in v else ""),
-                            "Unassigned" if v["kind"] == "unassigned" else v["label"],
+                            (
+                                "Unassigned · " + v["label"]
+                                if v["kind"] == "unassigned"
+                                else v["label"]
+                            )
+                            + (" · " + v["context"] if v.get("context") else ""),
                             v["raw"],
                             v["value_mm"],
                             _unit_location(v),
@@ -225,7 +230,8 @@ def html_report(report):
 def _unit_location(item):
     if item.get("unit_note"):
         note = item["unit_note"]
-        return f"{note['raw']} · {note['method']} · box {note['bbox']}"
+        basis = "Table heading" if item["unit_basis"] == "table_heading" else "Unit note"
+        return f"{basis} · {note['raw']} · {note['method']} · box {note['bbox']}"
     if item["unit_basis"] == "label":
         return f"Label ({item['printed_unit']}) · box {item['label_bbox']}"
     return "Printed with the value"

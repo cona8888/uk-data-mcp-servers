@@ -327,10 +327,16 @@ def segmented(words):
                     x
                     for x in words
                     if (w.left - 3 if i else min(w.left - 3, headers[0].left - 30)) <= x.cx < limit
-                    and 0.45 * w.height < (x.cy - w.cy) * direction < max(2.7 * w.height, 7)
+                    and 0.45 * w.height
+                    < (x.cy - w.cy) * direction
+                    < max(
+                        2.7 * w.height,
+                        2.2 * min(x.height, 1.6 * w.height) if w.confidence is not None else 0,
+                        7,
+                    )
                     and (len(group) != 3 or x.cy < min(v.cy for v in headers[3:]))
                     and (not parts or x.cy > max(v.cy for v in parts) + w.height * 0.5)
-                    and re.fullmatch("[A-Z0-9_]{1,22}", x.text)
+                    and re.fullmatch("[A-Z0-9][A-Z0-9_]{0,21}", x.text)
                     and not heading(x.text)
                 ]
                 if len(candidates) == 2 and i == 0 and len(group) == 4:
@@ -428,6 +434,25 @@ def _status_choice(words, stamp):
 
 STAMP = {"ASBUILT", "ASBUILTS", "ASCONSTRUCTED"}
 BUILT = {"BUILT", "BUILTS", "CONSTRUCTED"}
+_REQUEST = {
+    "REQUIRED",
+    "REQUIREMENT",
+    "REQUIREMENTS",
+    "REQUEST",
+    "REQUESTED",
+    "BRIEF",
+    "SPECIFICATION",
+    "SPECIFICATIONS",
+    "SCOPE",
+    "PROPOSED",
+    "DRAFT",
+    "NOT",
+    "VOID",
+    "CANCELLED",
+    "SUPERSEDED",
+    "WITHDRAWN",
+    "OBSOLETE",
+}
 
 
 def _stamp_words(row, i):
@@ -448,6 +473,65 @@ def _stamp_words(row, i):
     return []
 
 
+def _record_heading(row, i, parts, stamp, words):
+    """Recognise a self-contained issue mark or an explicitly titled record survey."""
+    if stamp.height < 8 or not reliable(stamp, 82):
+        return
+    before, after = row[:i], row[i + len(parts) :]
+    if (
+        before
+        and before[-1].token == "ISSUED"
+        and reliable(before[-1], 85)
+        and 0 <= stamp.left - before[-1].right <= stamp.height
+        and 0.72 < before[-1].height / stamp.height < 1.35
+        and not any(q.token and 0 <= q.left - stamp.right < 1.6 * stamp.height for q in after)
+    ):
+        mark = join([before[-1], *parts])
+        # Check negation, qualifiers, and revision-table entries to the left
+        # of the whole phrase. An incomplete crop is checked separately.
+        if not any(
+            q.token
+            and (
+                (
+                    abs(q.cy - mark.cy) < 0.7 * mark.height
+                    and -1 <= mark.left - q.right < max(32, 3 * mark.height)
+                )
+                or (
+                    q.token in {"NOT", "NO", "VOID", "CANCELLED", "DRAFT", "PROPOSED"}
+                    and mark.left - 5 <= q.cx <= mark.right + 5
+                    and -0.2 * mark.height <= mark.top - q.bottom < mark.height
+                )
+            )
+            for q in words
+        ):
+            return mark
+    if (
+        len(before) >= 2
+        and [w.token for w in before[-2:]] == ["DRAWING", "TITLE"]
+        and 0 <= stamp.left - before[-1].right < stamp.height
+        and before[-1].left - before[-2].right < stamp.height
+        and len(after) >= 1
+        and after[0].token in {"STORM", "FOUL", "WATER", "DRAINAGE", "TOPOGRAPHICAL", "SURVEY"}
+        and 0 <= after[0].left - stamp.right < stamp.height
+        and all(reliable(w, 82) for w in before[-2:] + after[:1])
+    ):
+        # Only an explicit survey title is enough. A brief asking for a
+        # future as-built drawing, or a reference to one, is not evidence.
+        # Check the rest of the title, including a qualifier after a long
+        # survey name or on the next line. A fixed crop after "built" can
+        # cut off the word "required".
+        title = [
+            v
+            for v in words
+            if before[-2].left - 3 <= v.left <= stamp.right + max(125, 14 * stamp.height)
+            and -0.6 * stamp.height <= v.cy - stamp.cy <= 2.3 * stamp.height
+        ]
+        if any(v.token == "SURVEY" and reliable(v, 82) for v in title) and not any(
+            v.token in _REQUEST or v.token == "FOR" for v in title
+        ):
+            return stamp
+
+
 def status_hits(words, labels, method):
     found = []
     # A form can have both a checklist and a larger, separate record mark.
@@ -463,6 +547,15 @@ def status_hits(words, labels, method):
             rest = row[:i] + row[i + len(parts) :]
             # A mention in the revision history, a note or a filename is not a status.
             if not reliable(stamp, 65) or _status_choice(words, stamp):
+                continue
+            # A wrapped request or cancellation can appear directly below
+            # a would-be mark. Never promote the heading in isolation.
+            if any(
+                v.token in _REQUEST
+                and stamp.left - stamp.height <= v.left <= stamp.right + 3 * stamp.height
+                and -0.55 * stamp.height <= v.cy - stamp.cy <= 2.1 * stamp.height
+                for v in words
+            ):
                 continue
             if any(
                 v.token
@@ -492,7 +585,7 @@ def status_hits(words, labels, method):
                     or (
                         v.token in {"NOT", "NO", "VOID", "SUPERSEDED", "CANCELLED", "WITHDRAWN"}
                         and abs(v.cx - stamp.cx) < max(8, (stamp.right - stamp.left) / 2)
-                        and 0 < stamp.top - v.bottom < 0.95 * stamp.height
+                        and -0.2 * stamp.height <= stamp.top - v.bottom < 0.95 * stamp.height
                     )
                 )
                 for v in words
@@ -545,7 +638,10 @@ def status_hits(words, labels, method):
                     )
                 )
             )
-            if not title and any(x.token not in {"STATUS", "STAGE"} for x in adjacent):
+            explicit = _record_heading(row, i, parts, stamp, words)
+            if not (explicit or title) and any(
+                x.token not in {"STATUS", "STAGE"} for x in adjacent
+            ):
                 continue
             below = any(
                 stamp.left >= q.left - 8 and stamp.left - q.left < 53 and 0 < stamp.cy - q.cy < 30
@@ -586,7 +682,7 @@ def status_hits(words, labels, method):
             # A distant, labelled status cell is a separate piece of evidence.
             labelled_status = (
                 below
-                and not adjacent
+                and (not adjacent or title)
                 and reliable(stamp, 80)
                 and any(
                     v.token in {"STATUS", "STAGE", "SUITABILITY"}
@@ -605,6 +701,7 @@ def status_hits(words, labels, method):
             )
             if (
                 below
+                or explicit
                 or inline
                 or title
                 or separate
@@ -612,8 +709,12 @@ def status_hits(words, labels, method):
                 or (stacked and stamp.height >= 5 and not adjacent)
                 or (stamp.height >= 8 and not adjacent and (stamp.left > 530 or stamp.height >= 14))
             ):
-                item = hit("document_type", stamp, "As-built stamp", method, value="as-built")
-                item["source_text"] = stamp.text
+                item = hit(
+                    "document_type", explicit or stamp, "As-built stamp", method, value="as-built"
+                )
+                item["source_text"] = (explicit or stamp).text
+                if explicit is stamp:
+                    item["label"] = "As-built survey title"
                 if separate or labelled_status:
                     item["separate_mark"] = True
                 found.append(item)
@@ -733,12 +834,15 @@ def _short_code(words, label):
         and w.height >= 0.8 * label.height
         and reliable(w, 78)
     ]
+    if below:
+        top = min(w.cy for w in below)
+        below = [w for w in below if w.cy - top < 0.55 * label.height]
     if len(below) == 2:
         a, b = sorted(below, key=lambda x: x.left)
         if (
             re.fullmatch("[A-Z]{2,4}", a.text)
             and not heading(a.text)
-            and re.fullmatch("[0-9]{3,6}", b.text)
+            and re.fullmatch(r"[0-9]{3,6}(?:-\d{2,4}){0,3}", b.text)
             and abs(a.cy - b.cy) < min(a.height, b.height) * 0.35
             and 0 < b.left - a.right < max(a.height, b.height)
         ):
@@ -870,6 +974,41 @@ def scan_warnings(words):
     return warnings
 
 
+def conflicts_with_history(value, words):
+    """Veto a confusable OCR glyph when a dated issue column contradicts it.
+
+    Never use the last row in a revision history to *supply* a current revision.
+    """
+    other = {"0": "O", "O": "0", "1": "I", "I": "1", "8": "B", "B": "8"}.get(value)
+    if not other:
+        return False
+    dates = [
+        w
+        for w in words
+        if w.left > 530 and w.cy > 300 and re.fullmatch(r"\d{1,4}[-./]\d{1,2}[-./]\d{1,4}", w.text)
+    ]
+    if not dates:
+        return False
+    for code in words:
+        if code.text != other or code.left < 500 or code.cy < 300:
+            continue
+        if not any(
+            8 < date.left - code.right < 195 and abs(date.cy - code.cy) < code.height * 0.6
+            for date in dates
+        ):
+            continue
+        if any(
+            abs(v.cx - code.cx) < max(2.2, code.height * 0.6)
+            and 0.85 < abs(v.cy - code.cy) / code.height < 5
+            and len(v.text) == 1
+            and v.text.isalpha() == other.isalpha()
+            and abs(ord(v.text) - ord(other)) == 1
+            for v in words
+        ):
+            return True
+    return False
+
+
 def uncertain_stamp(words):
     """Point a reviewer to damaged lettering. Never autocorrect a status."""
     for row in lines(words):
@@ -912,11 +1051,52 @@ def _valid_revision(word, method):
     )
 
 
+def _sheet_identifier(words):
+    """A sheet serial can also be the project-prefixed, seven-part drawing code."""
+    projects = []
+    sheets = []
+    for row in lines([w for w in words if w.left > 650 and w.top > 715]):
+        for left, right in zip(row, row[1:]):
+            if right.token != "NUMBER" or right.left - left.right > left.height:
+                continue
+            if left.token == "PROJECT":
+                projects.append(left)
+            if left.token == "SHEET":
+                sheets.append(left)
+    if len(projects) != 1 or len(sheets) != 1:
+        return
+    project, sheet = projects[0], sheets[0]
+    if not (abs(project.left - sheet.left) < 5 and 15 < sheet.cy - project.cy < 200):
+        return
+    refs = [
+        w
+        for w in words
+        if abs(w.left - project.left) < 4
+        and 0 < w.cy - project.cy < 25
+        and re.fullmatch("[A-Z0-9]{5,12}", w.text)
+        and not heading(w.text)
+    ]
+    if len(refs) != 1:
+        return
+    codes = [
+        w
+        for w in words
+        if abs(w.left - sheet.left) < 4
+        and 0 < w.cy - sheet.cy < 25
+        and w.text.startswith(refs[0].text + "-")
+        and re.fullmatch(r"[A-Z0-9]{5,12}(?:-[A-Z0-9_]{1,18}){5}-\d{4,7}", w.text)
+    ]
+    if len(codes) == 1:
+        return codes[0]
+
+
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
     ids, revs, status = anchors(words)
     hits = []
     tables = []
+    if method == "layout" and not ids and (sheet := _sheet_identifier(words)):
+        hits.append(hit("drawing_id", sheet, "Sheet number (project prefix)", method))
     for label, code in _compact_table(words):
         tables.append(label)
         hits.append(hit("drawing_id", code, "Drawing number (components)", method))
@@ -984,6 +1164,28 @@ def recognise(words, method, extra_cells=()):
             )
         if split:
             hits.append(hit("drawing_id", split, "Drawing number (components)", method))
+            # In two-tier blocks the issue sits at the bottom of the full
+            # component grid, far below a small revision heading.
+            for label in neighbours:
+                if not (
+                    abs(label.cy - ident.cy) <= 8
+                    and label.left > split.right
+                    and split.height > 2 * label.height
+                    and reliable(label, 75)
+                ):
+                    continue
+                codes = [
+                    w
+                    for w in words
+                    if w.left >= label.left - 3
+                    and w.right <= label.right + 12
+                    and split.top <= w.cy < min(ident.cy + 85, split.bottom + 2 * label.height)
+                    and abs(w.cx - label.cx) < max(9, label.height * 1.3)
+                    and _valid_revision(w, method)
+                    and reliable(w, 82)
+                ]
+                if len(codes) == 1:
+                    hits.append(hit("revision", codes[0], "Revision", method))
             continue
         if sum(w.token in {"ORIGINATOR", "LOCATION", "VOLUME", "ROLE"} for w in scope) >= 2:
             continue
@@ -1000,7 +1202,15 @@ def recognise(words, method, extra_cells=()):
         choices = [
             w
             for w in near_words(ident, words, stop)
-            if drawing_number(w.text) and reliable(w, 70) and w.height >= ident.height * 0.60
+            if drawing_number(w.text)
+            and reliable(w, 70)
+            and w.height >= ident.height * 0.60
+            and not any(
+                v.token in {"SHEET", "SHEETS", "PAGE"}
+                and abs(v.cy - w.cy) < 0.5 * w.height
+                and 0 < w.left - v.right < 2.5 * w.height
+                for v in words
+            )
         ]
         if ident.token in {"DRAWING", "DRAWI", "ORGNO"}:
             choices = [w for w in choices if len(w.text) >= 7 and re.search(r"[/_-]", w.text)]
@@ -1036,6 +1246,16 @@ def recognise(words, method, extra_cells=()):
                 and w.height >= anchor.height * 0.7
                 and w.left < anchor.right + max(20, anchor.height * 3)
             ]
+            if (
+                len(options) > 1
+                and anchor.token == "REVISION"
+                and any(
+                    w.right <= anchor.right + 3 and w.left >= anchor.left - 2 and reliable(w, 85)
+                    for w in options
+                )
+            ):
+                # Exclude border grid references one column beyond the printed label.
+                options = [w for w in options if w.left - anchor.right < max(14, 3 * anchor.height)]
             for w in _pick(options)[:3]:
                 hits.append(hit("revision", w, "Revision", method))
         hits.extend(status_hits(words, status, method))

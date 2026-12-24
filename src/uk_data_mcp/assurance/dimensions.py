@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from dataclasses import replace
 
 from PIL import Image
@@ -55,6 +56,10 @@ QUALIFIERS = {
     "kerb",
     "post",
     "vehicle",
+    "track",
+    "ground",
+    "body",
+    "turning",
     "outside",
     "inside",
 }
@@ -76,37 +81,53 @@ def _segments(words):
     """Split columns before seeking a value. Preserve nearby punctuation and qualifiers."""
     # A small 'm' can sit lower than a number. Match against the neighbouring
     # word instead of a baseline determined on the far side of the sheet.
-    runs = []
+    # Expire and compare only rows in nearby vertical bands. A dense map can
+    # have hundreds of unrelated labels sharing an easting.
+    bands = defaultdict(list)
     for w in sorted(words, key=lambda a: (a.left, a.top)):
-        live = []
+        band = int(w.cy // 10)
+        reach = 1 + int(w.height * 0.53 / 10)
         best = None
         dist = float("inf")
-        for seq in runs:
-            tail = seq[-1]
-            dx = w.left - tail.right
-            if dx > max(5, tail.height * 3.25):
-                yield seq
-                continue
-            live.append(seq)
-            small = min(w.height, tail.height)
-            dy = abs(w.cy - tail.cy)
-            if (
-                dx >= -0.25 * small
-                and dx <= max(5, small * 3.25)
-                and dy <= max(0.6, small * 0.53)
-                and max(w.height, tail.height) <= 2.45 * small
-                and dy < dist
-            ):
-                dist = dy
-                best = seq
+        for key in range(band - reach, band + reach + 1):
+            live = []
+            for seq in bands[key]:
+                tail = seq[-1]
+                dx = w.left - tail.right
+                if dx > max(5, tail.height * 3.25):
+                    yield seq
+                    continue
+                live.append(seq)
+                small = min(w.height, tail.height)
+                dy = abs(w.cy - tail.cy)
+                if (
+                    dx >= -0.25 * small
+                    and dx <= max(5, small * 3.25)
+                    and dy <= max(0.6, small * 0.53)
+                    and (
+                        max(w.height, tail.height) <= 2.45 * small
+                        or (
+                            w.text.lower() in {"mm", "cm", "km", "m"}
+                            and tail.text[:1].isdigit()
+                            and 0 <= dx < small
+                            and tail.height < 3.5 * w.height
+                        )
+                    )
+                    and dy < dist
+                ):
+                    dist = dy
+                    best = key, len(live) - 1
+            bands[key] = live
         if best is not None:
-            best.append(w)
+            seq = bands[best[0]].pop(best[1])
+            seq.append(w)
+            bands[band].append(seq)
         else:
-            live.append([w])
-        if len(live) > 256:
+            bands[band].append([w])
+        if len(bands[band]) > 256:
             raise ValueError("Too many overlapping dimension rows")
-        runs = live
-    yield from runs
+    for group in bands.values():
+        yield from group
 
 
 def unit_notes(words, method):
@@ -124,10 +145,15 @@ def unit_notes(words, method):
             if j + 1 >= len(row) or row[j].token != "IN":
                 continue
             unit = UNITS.get(row[j + 1].token.lower())
-            if not unit or (
-                start
-                and row[start - 1].token
-                not in {"NOTES", "1", "01", "GENERAL", "OTHERWISE", "STATED", "NOTED"}
+            if (
+                not unit
+                or not re.fullmatch(r"[A-Za-z]+[.,:;]?", row[j + 1].text)
+                or (
+                    start
+                    and row[start - 1].token
+                    not in {"NOTES", "GENERAL", "OTHERWISE", "STATED", "NOTED"}
+                    and not re.fullmatch(r"0?[1-9]", row[start - 1].token)
+                )
             ):
                 continue
             tail = row[j + 2 : j + 5]
@@ -167,6 +193,9 @@ def _candidate(kind, label, fig, number, unit, basis, method, *, note=None, ref=
         "confidence": fig.confidence,
         "review_required": True,
     }
+    x, y, r, b = out["bbox"]
+    if x >= r or y >= b:
+        return
     if ref:
         out["label_bbox"] = bbox(ref)
         if ref.confidence is not None:
@@ -190,9 +219,14 @@ def _label_readings(row, method, note, threshold):
             continue
         key = NAMES[match[1].lower()]
         start = i
-        while start > 0 and i - start < 2 and row[start - 1].text.lower() in QUALIFIERS:
+        while start > 0 and i - start < 3 and row[start - 1].text.lower() in QUALIFIERS:
             start -= 1
-        if start and _unsafe(row[start - 1]):
+        if start and (
+            _unsafe(row[start - 1])
+            or any(
+                RESTRICT.fullmatch(v.text.strip("()[]: ")) for v in row[max(0, start - 3) : start]
+            )
+        ):
             continue
         j = i + 1
         unit = match[2].lower() if match[2] else None
@@ -254,13 +288,217 @@ def _label_readings(row, method, note, threshold):
             yield record
 
 
+def _header_pairs(rows, method, threshold):
+    """A Dimensions (mm) heading belongs only to the adjacent Width / Height line."""
+    headers = [
+        (join(row), m[1].lower())
+        for row in rows
+        if len(row) == 2
+        and row[0].token == "DIMENSIONS"
+        and (m := re.fullmatch(r"\((mm|cm|m|km)\):?", row[1].text, re.I))
+        and reliable(join(row), 86)
+    ][:24]
+    if not headers:
+        return
+    for row in rows:
+        if len(row) != 4 or row[0].token != "WIDTH" or row[2].token != "HEIGHT":
+            continue
+        left, first, right, second = row
+        if not (left.text.endswith(":") and right.text.endswith(":") and first.text.endswith(",")):
+            continue
+        candidates = [
+            (head, unit)
+            for head, unit in headers
+            if abs(left.left - head.left) <= head.height
+            and 0.7 * head.height <= left.cy - head.cy <= 2.1 * head.height
+            and 0.6 < left.height / head.height < 1.8
+        ]
+        if len(candidates) != 1 or not reliable(join(row), min(threshold, 78)):
+            continue
+        head, unit = candidates[0]
+        figures = (replace(first, text=first.text[:-1]), second)
+        if any(
+            not (m := VALUE.fullmatch(w.text)) or m[2] or not reliable(w, threshold)
+            for w in figures
+        ):
+            continue
+        note = {
+            "unit": unit,
+            "raw": head.text,
+            "bbox": bbox(head),
+            "method": method,
+            "confidence": head.confidence,
+        }
+        for label, figure in zip((left, right), figures):
+            item = _candidate(
+                label.token.lower(),
+                label.text[:-1],
+                figure,
+                figure.text,
+                unit,
+                "table_heading",
+                method,
+                ref=label,
+                note=note,
+            )
+            if item:
+                yield item
+
+
+def _postfix(row, method, threshold):
+    """Keep units and the named object in callouts such as '130mm diameter bit'."""
+    for i, fig in enumerate(row[:-1]):
+        number = VALUE.fullmatch(fig.text)
+        if not number or not number[2] or not reliable(fig, threshold):
+            continue
+        word = row[i + 1]
+        if word.text.lower() not in {"deep", "diameter", "thick", "wide", "long", "high"}:
+            continue
+        key = {
+            "deep": "depth",
+            "thick": "thickness",
+            "wide": "width",
+            "long": "length",
+            "high": "height",
+            "diameter": "diameter",
+        }[word.text.lower()]
+        before = row[i - 1] if i else None
+        after = row[i + 2] if i + 2 < len(row) else None
+        if (before and (_unsafe(before) or LABEL.fullmatch(before.text))) or (
+            after and (_unsafe(after) or after.token in {"BY", "TYP"})
+        ):
+            continue
+        if before and before.token in {"HOLE", "BORE", "TRENCH", "SLOT", "RECESS"}:
+            label, first, last = before.token.title() + " " + key, i - 1, i + 1
+        elif after and after.token in {
+            "BIT",
+            "TUBE",
+            "PIPE",
+            "DUCT",
+            "HOLE",
+            "SLAB",
+            "PLATE",
+            "STRIP",
+            "WALL",
+            "BEAM",
+            "PILE",
+            "LANE",
+        }:
+            label, first, last = after.token.title() + " " + key, i + 1, i + 2
+        else:
+            continue
+        if first and first < i and _unsafe(row[first - 1]):
+            continue
+        if last + 1 < len(row) and _unsafe(row[last + 1]):
+            continue
+        ref = join(row[first : last + 1])
+        if not reliable(ref, 82):
+            continue
+        item = _candidate(key, label, fig, number[1], number[2].lower(), "value", method, ref=ref)
+        if item:
+            item["context"] = "Printed description or instruction"
+            yield item
+
+
+def _table_pairs(rows, method, threshold):
+    """Bridge a column gap only with two aligned, named and unit-bearing rows."""
+    headers = {
+        "overalllength": "length",
+        "overallwidth": "width",
+        "overallbodyheight": "height",
+        "width": "width",
+        "height": "height",
+    }
+    names = []
+    values = []
+    for row in rows:
+        name = "".join(w.text for w in row).lower()
+        if not name[:1].isdigit():
+            name = name.rstrip(":")
+        if name in headers and reliable(join(row), 78):
+            names.append((name, join(row)))
+        elif (
+            len(row) <= 2
+            and (m := VALUE.fullmatch(name))
+            and m[2]
+            and reliable(join(row), threshold)
+        ):
+            # Do not join two distinct numbers split across neighbouring cells.
+            if len(row) == 1 or row[1].text.lower() == m[2]:
+                values.append((join(row), m[1], m[2]))
+    if not names or len(names) > 60 or len(values) > 500:
+        return
+    matches = []
+    for name, label in names:
+        h = label.height
+        aligned = [
+            (fig, value, unit)
+            for fig, value, unit in values
+            if 0 < fig.left - label.right < min(180, 18 * h)
+            and abs(fig.cy - label.cy) <= 0.43 * h
+            and 0.5 < fig.height / h < 1.75
+        ]
+        if len(aligned) != 1:
+            continue
+        fig, value, unit = aligned[0]
+        if any(
+            w.text.strip("|")
+            and abs(w.cy - label.cy) <= 0.45 * h
+            and (
+                label.right < w.cx < fig.left
+                or (0 <= label.left - w.right < 3 * h and _unsafe(w))
+                or (0 <= w.left - fig.right < 3 * h and _unsafe(w))
+            )
+            for row in rows
+            for w in row
+        ):
+            continue
+        matches.append((name, label, fig, value, unit))
+    neighbours = {
+        "overalllength": "overallwidth",
+        "overallwidth": "overalllength",
+        "overallbodyheight": "overallwidth",
+        "width": "height",
+        "height": "width",
+    }
+    for name, label, fig, value, unit in matches:
+        if (
+            sum(
+                key == neighbours[name]
+                and unit == u
+                and 0.62 * label.height < abs(word.cy - label.cy) < 2.7 * label.height
+                and abs(word.left - label.left) < label.height * 0.65
+                and min(abs(fig.left - other.left), abs(fig.right - other.right))
+                < label.height * 0.8
+                for key, word, other, _, u in matches
+            )
+            != 1
+        ):
+            continue
+        candidate = _candidate(
+            headers[name], label.text, fig, value, unit, "value", method, ref=label
+        )
+        if candidate:
+            yield candidate
+
+
 def labelled(words, method, note=None, *, threshold=85):
     """Read explicit label-value pairs on one line, including a unit on the label."""
     seen = set()
-    for row in _segments(words):
+    rows = list(_segments(words))
+    yield from _header_pairs(rows, method, threshold)
+    yield from _table_pairs(rows, method, threshold)
+    for row in rows:
+        yield from _postfix(row, method, threshold)
         # Allow unambiguous compact labels such as Width=2.4m.
         seq = []
         for w in row:
+            if method == "ocr":
+                # A vertical cell boundary can become a standalone divider.
+                if w.text == "|" and seq and re.fullmatch(r"\((mm|cm|m|km)\)", seq[-1].text, re.I):
+                    continue
+                if re.fullmatch(r"[‘|](Width|Height)", w.text, re.I):
+                    w = replace(w, text=w.text[1:])
             split = re.fullmatch(r"([a-z]+[:=])([0-9][0-9,.]*(?:mm|m|cm|km)?)", w.text, re.I)
             if split and LABEL.fullmatch(split[1]):
                 seq.extend((replace(w, text=split[1]), replace(w, text=split[2])))
@@ -385,6 +623,63 @@ def callout(fig, note, rule, method):
     if reading:
         reading["line_bbox"] = rule
         return reading
+
+
+def inline_figures(words, image):
+    """Find explicit metric text interrupting a horizontal rule on both sides."""
+    w, h = image.size
+    remaining = 64
+    for fig in words:
+        m = VALUE.fullmatch(fig.text)
+        if not m or not m[2] or not 2 < fig.height < 30:
+            continue
+        remaining -= 1
+        if remaining < 0:
+            return
+        # A note or dimension range on the same line is not isolated.
+        if any(
+            v is not fig
+            and abs(v.cy - fig.cy) < 0.75 * fig.height
+            and max(fig.left - v.right, v.left - fig.right) < 2.6 * fig.height
+            for v in words
+        ):
+            continue
+        margin = max(18, round(1.8 * fig.height * h / 1000))
+        left, right = round(fig.left * w / 1000), round(fig.right * w / 1000)
+        gap = max(4, round(fig.height * h / 2500))
+        if left < margin + gap or right + margin + gap >= w:
+            continue
+        top = max(0, round((fig.cy - 0.32 * fig.height) * h / 1000))
+        bottom = min(h, round((fig.cy + 0.32 * fig.height) * h / 1000))
+        if bottom - top < 4:
+            continue
+        marks = []
+        for y in range(top, bottom):
+            ink = image.crop((left - margin - gap, y, right + gap + margin, y + 1)).tobytes()
+            if max(ink[:margin] + ink[-margin:]) < 122:
+                marks.append(y)
+        if not marks or marks[-1] - marks[0] > 2:
+            continue
+        # Verify light paper on either side. Solid fills and hatching can
+        # otherwise look like a leader.
+        if not all(
+            min(image.crop((u, y, v, y + 1)).tobytes()) > 142
+            for y in (top, bottom - 1)
+            for u, v in ((left - margin - gap, left - gap), (right + gap, right + margin + gap))
+        ):
+            continue
+        item = _candidate(
+            "unassigned", "Horizontal dimension", fig, m[1], m[2].lower(), "value", "layout"
+        )
+        if item:
+            y = round(marks[0] * 1000 / h)
+            item["line_bbox"] = [
+                round((left - margin - gap) * 1000 / w),
+                y,
+                round((right + margin + gap) * 1000 / w),
+                y,
+            ]
+            yield item
 
 
 def centre_word(words, x, y):

@@ -96,7 +96,7 @@ def drawing_identifier(value):
         and (
             " " not in value
             or value.count("-") >= 3
-            or re.fullmatch("[A-Z]{2,4} [0-9]{3,6}", value) is not None
+            or re.fullmatch(r"[A-Z]{2,4} [0-9]{3,6}(?:-\d{2,4}){0,3}", value) is not None
         )
     )
 

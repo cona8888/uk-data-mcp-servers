@@ -192,12 +192,12 @@ def check_trace(item):
         raise ValueError("Invalid measurement") from None
     nh.require(
         item["method"] in {"layout", "ocr"}
-        and item["unit_basis"] in {"value", "sheet_note", "label"},
+        and item["unit_basis"] in {"value", "sheet_note", "table_heading", "label"},
         "Missing source",
     )
     x, y, r, b = item["bbox"]
     nh.require(0 <= x < r <= 1000 and 0 <= y < b <= 1000, "Invalid figure box")
-    if item["unit_basis"] == "sheet_note":
+    if item["unit_basis"] in ("sheet_note", "table_heading"):
         note = item["unit_note"]
         nh.require(
             note["bbox"] and note["raw"] and note["unit"] == item["printed_unit"],

@@ -107,7 +107,7 @@ def read_one(encoded, reader, show):
         result = _strict(data)
     except pypdf.errors.PdfReadError as exc:
         # Some CAD exports repeat a dictionary key. A second reader can offer
-        # visual metadata, never trusted text or dimensions, on this narrow failure.
+        # review-only observations on this narrow failure. No trusted text or edits.
         if "Multiple definitions in dictionary" not in str(exc):
             raise
         result = {"problem": "strict_pdf_rejected"}
@@ -128,7 +128,16 @@ def read_one(encoded, reader, show):
                     possible_scan = len((content or "").strip()) < 150
                     image, full_scan = _large_image(page)
                     empty = not (content or "").strip()
-                    has_content = image or (empty and next(page.get_objects(), None) is not None)
+                    # A handful of selectable characters can sit on top of an
+                    # otherwise outlined CAD sheet. Don't OCR plain text forms.
+                    outlined = (
+                        possible_scan
+                        and next(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_PATH]), None)
+                        is not None
+                    )
+                    has_content = (
+                        image or outlined or (empty and next(page.get_objects(), None) is not None)
+                    )
                     info = reader.examine(
                         page,
                         allow_ocr=has_content and (possible_scan or full_scan),

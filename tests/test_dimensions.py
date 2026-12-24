@@ -19,6 +19,8 @@ from uk_data_mcp.assurance.review import review
 from uk_data_mcp.assurance.title_block import (
     Word,
     anchors,
+    conflicts_with_history,
+    recognise,
     status_hits,
     status_warnings,
     uncertain_stamp,
@@ -74,6 +76,8 @@ def test_printed_metric_dimensions_are_reversible(text, label, value, basis):
         "Height 2 m ± 50 mm",
         "Depth 20mm MIN.",
         "Minimum cover 50mm",
+        "Maximum structural opening width 5m",
+        "Min. long section length 25m",
         "Maximum overall width 2.0 m",
         "Length 12-15m",
         "Length 12m to 16m",
@@ -316,3 +320,170 @@ def test_pale_skew_real_ocr_never_promotes_dimensions_to_fields():
     assert all(d["method"] == "ocr" and d["review_required"] for d in r["dimensions"])
     assert "check_dimension" in problems(r)
     assert json.dumps(r).count("preview_png") <= rec.MAX_PREVIEWS
+
+
+def test_heading_supplies_units_only_on_its_own_row_pair():
+    head = line("Dimensions (mm):", y=194)
+    data = line("Width: 1,246, Height: 581", y=206)
+    other = line("Width: 520, Height: 410", y=255)
+    items = list(dim.labelled(head + data + other, "layout"))
+    assert [(v["kind"], v["value_mm"]) for v in items] == [("width", "1246"), ("height", "581")]
+    for item in items:
+        assert item["unit_basis"] == "table_heading"
+        assert item["unit_note"]["bbox"] == [80, 194, 143, 203]
+    assert not list(dim.labelled(head + line("Width: 900, Height: 800 cm", y=206), "layout"))
+    assert not list(dim.labelled(head + line("Width: 900, Height: 8OO", y=206), "layout"))
+    assert not list(dim.labelled(head + line("Width: 900, Height: 800", x=200, y=206), "layout"))
+    assert not dim.unit_notes(line("Dimensions in mm²"), "layout")
+    assert dim.unit_notes(line("2. All dimensions are in millimetres"), "layout")
+
+
+def test_wide_columns_require_aligned_pairs_and_printed_units():
+    labels = line("Overall Length", x=410) + line("Overall W i dth", x=410, y=228)
+    top = line("12.100m", x=550)
+    lower = line("2.490m", x=550, y=228)
+    readings = list(dim.labelled(labels + top + lower, "layout"))
+    assert {r["value_mm"] for r in readings} == {"12100", "2490"}
+    assert all(r["label_bbox"][0] == 410 and r["bbox"][0] == 550 for r in readings)
+    for values in (
+        top,
+        lower,
+        top + line("2.490", x=550, y=228),
+        top + line("2.490m", x=588, y=228),
+        top + lower + line("MIN", x=499),
+    ):
+        assert not list(dim.labelled(labels + values, "layout"))
+    assert not list(dim.labelled(line("Min Body Ground Clearance 0.43m"), "layout"))
+    assert not list(dim.labelled(line("Max Track Width 2.55m"), "layout"))
+
+
+def test_instruction_keeps_tool_and_work_separate():
+    items = list(dim.labelled(line("Drill hole 80mm deep using a 130mm diameter bit."), "layout"))
+    assert [(r["label"], r["value_mm"]) for r in items] == [
+        ("Hole depth", "80"),
+        ("Bit diameter", "130"),
+    ]
+    assert all(r["context"] and r["review_required"] for r in items)
+    for text in (
+        "Minimum hole 80mm deep",
+        "Up to 100mm diameter pipe",
+        "80mm deep",
+        "hole 82mm deep +/- 3mm",
+        "350mm diameter pipe max",
+        "2m high x 3m wide",
+    ):
+        assert not list(dim.labelled(line(text), "layout"))
+
+
+def test_native_figure_must_interrupt_a_rule_on_both_sides():
+    page = Image.new("L", (1000, 1000), 255)
+    draw = ImageDraw.Draw(page)
+    word = Word("2m", 500, 400, 515, 410)
+    draw.line((380, 405, 498, 405), fill=0)
+    assert not list(dim.inline_figures([word], page))
+    draw.line((516, 405, 632, 405), fill=0)
+    [item] = dim.inline_figures([word], page)
+    assert item["review_required"] and item["kind"] == "unassigned"
+    assert item["value_mm"] == "2000" and item["line_bbox"][1] == 405
+    assert not list(dim.inline_figures([word, Word("MIN", 480, 400, 498, 410)], page))
+    assert not list(dim.inline_figures([word], Image.new("L", page.size, 0)))
+
+
+def test_vertical_figure_maps_back_to_original_page(monkeypatch):
+    source = Image.new("L", (500, 400), 255)
+    note = {
+        "unit": "mm",
+        "raw": "Dimensions in mm",
+        "method": "ocr",
+        "bbox": [825, 25, 944, 35],
+        "confidence": 96,
+    }
+    monkeypatch.setattr(dim, "unit_notes", lambda *args: [note])
+    monkeypatch.setattr(
+        dim, "rules", lambda im: [(280, 440, [150, 440, 410, 440])] if im.height > im.width else []
+    )
+    monkeypatch.setattr(rec, "_figure_words", lambda *args: [Word("521", 272, 429, 288, 437, 94)])
+    [item] = rec._dimensions(source, [], object(), [])
+    assert item["rotate_ccw"] == 270 and item["label"] == "Vertical dimension"
+    assert item["bbox"] == [429, 712, 437, 728] and item["line_bbox"] == [440, 590, 440, 850]
+    assert item["unit_note"] == note
+
+
+@pytest.mark.parametrize("text", ["ISSUED AS BUILT", "Drawing Title: As Built Drainage Survey"])
+def test_explicit_record_titles(text):
+    words = line(text, x=714, y=865, height=12)
+    [mark] = status_hits(words, [], "layout")
+    assert mark["value"] == "as-built" and mark["source_text"] in text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "NOT ISSUED AS BUILT",
+        "ISSUED AS BUILT FOR REVIEW",
+        "DRAFT ISSUED AS BUILT",
+        "Drawing Title: As Built Drainage Survey Required",
+        "Drawing Title: As Built Topographical Survey Requirements",
+        "Drawing Title: As Built Drainage Survey (DRAFT)",
+        "Drawing Title: As Built Drainage Requirements",
+        "Drawing Title: Proposed As Built Survey",
+        "C01 ISSUED AS BUILT 22/12/24",
+        "ISSUED AS BUILT DRAWING REQUIRED",
+    ],
+)
+def test_no_adverse_partial_or_historical_title(text):
+    words = line(text, x=716, y=864, height=12)
+    assert not status_hits(words, [], "layout")
+
+
+@pytest.mark.parametrize("note", ["REQUIRED", "VOID", "SUPERSEDED", "BRIEF"])
+def test_wrapped_request_or_cancellation_below_stamp(note):
+    words = line("AS BUILT", x=741, y=860, height=12) + line(note, x=741, y=877)
+    assert not status_hits(words, [], "layout")
+
+
+def test_dated_revision_history_only_vetoes_confusable_characters():
+    column = line("O", x=841, y=585, height=5) + line("N", x=841, y=593, height=5)
+    assert not conflicts_with_history("0", column)
+    column += line("04/04/22", x=946, y=585, height=5)
+    assert conflicts_with_history("0", column)
+    assert not conflicts_with_history("O", column)
+    assert not conflicts_with_history("P04", column)
+    assert not recognise(column, "layout")
+
+
+def test_seven_part_sheet_number_needs_its_matching_project():
+    sheet = line("Sheet Number", x=777, y=915) + line("112233-AAA-ZZ-ZZ-DR-ZZ-1234", x=777, y=930)
+    project = line("Project Number", x=777, y=828)
+    assert not recognise(sheet + project, "layout")
+    assert not recognise(sheet + project + line("122133", x=777, y=844), "layout")
+    [item] = recognise(sheet + project + line("112233", x=777, y=844), "layout")
+    assert item["key"] == "drawing_id" and item["value"] == "112233-AAA-ZZ-ZZ-DR-ZZ-1234"
+
+
+def test_divider_and_issue_needed_for_lost_headers():
+    code = Word("X2458-AAA-XXX-ALL-DR-XX-1018", 740, 898, 891, 908, 93)
+    divider = Word("|", 897, 894, 898, 912, 90)
+    rev = Word("P03", 903, 898, 917, 908, 91)
+    assert not rec._divided_pair([code, rev])
+    assert not rec._divided_pair([code, divider])
+    assert {q["value"] for q in rec._divided_pair([code, divider, rev])} == {code.text, rev.text}
+    assert not rec._divided_pair([Word("PREFIX", 713, 898, 739, 908, 87), code, divider, rev])
+
+
+def test_weak_code_requires_two_agreeing_full_rechecks(monkeypatch):
+    hit = {
+        "key": "drawing_id",
+        "value": "AB443-XXX-ABC-AS5-DR-ZZ-0528",
+        "label": "Drawing number (components)",
+        "bbox": [791, 922, 941, 949],
+        "confidence": 60,
+    }
+    monkeypatch.setattr(rec, "tess_words", lambda *args: [])
+    source = Image.new("L", (1024, 768), 255)
+    for issue, expected in [(hit["value"], True), (hit["value"].replace("AS5", "A55"), False)]:
+        values = iter([hit["value"], issue])
+        monkeypatch.setattr(
+            rec, "recognise", lambda *args: [{**hit, "value": next(values), "confidence": 96}]
+        )
+        assert rec._confirm_components(source, None, hit) is expected

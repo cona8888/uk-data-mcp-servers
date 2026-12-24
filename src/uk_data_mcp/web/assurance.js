@@ -93,6 +93,7 @@
     check_dimension_units: "Conflicting unit notes. Figures without an explicit unit were withheld.",
     check_dimension_limit: "Only part of the dimension list is shown. Review the remaining figures on the original.",
     check_dimension_unreadable: "Dimension details could not be read. Check the sheet manually.",
+    check_dense_title: "Dense map lettering limited the title search. Inspect the entire title block.",
     ocr_detail_limit: "The scan contains too much detail for a full-page text check.",
     check_superseded: "The word ‘superseded’ appears on this page. Check the owner’s issue history.",
     check_preliminary: "A preliminary marking may be present. Check the issue history.",
@@ -105,7 +106,8 @@
     const score = hit.confidence == null ? "" : "recognition score " + hit.confidence + "/100 · engine score only";
     const turn = [90,270].includes(hit.rotate_ccw) ? "Read " + hit.rotate_ccw + "° anticlockwise" : "";
     const pass = {enhanced: "Contrast adjusted", footer: "Footer rechecked", stamp: "Stamp area",
-      sharpen: "Sharpened", smooth: "Smoothed", detail: "Value rechecked"}[hit.pass];
+      sharpen: "Sharpened", smooth: "Smoothed", detail: "Value rechecked",
+      table: "Table rechecked"}[hit.pass];
     const angle = hit.deskew_degrees ? "Deskewed " + hit.deskew_degrees + "°" : "";
     el.append(make("small", join([method, pass, score, turn, angle, "Verify on original"])));
     if (expanded && typeof hit.preview_png === "string" &&
@@ -162,17 +164,20 @@
           make("small", join(["Printed “" + reading.raw + "”", "p." + reading.page])));
         const note = reading.unit_note;
         if (note) {
-          amount.append(make("small", join(["Unit note “" + note.raw + "”",
+          const kind = reading.unit_basis === "table_heading" ? "Table heading" : "Unit note";
+          amount.append(make("small", join([kind + " “" + note.raw + "”",
             note.method === "ocr" ? "OCR" : "PDF layout",
             "across " + note.bbox[0] / 10 + "%, down " + note.bbox[1] / 10 + "%"])));
         } else if (reading.unit_basis === "label") {
           amount.append(make("small", "Unit in label (" + reading.printed_unit + ")"));
         }
+        if (reading.context) amount.append(make("small", reading.context));
         amount.append(titleEvidence(reading, name, expanded));
-          if (reading.line_bbox) {
-            amount.append(make("small", "Dimension line on page " + reading.page + " · " +
-              reading.line_bbox.map(v => v / 10 + "%").join(", ") + " (left, top, right, bottom)"));
-          }
+        if (reading.line_bbox) {
+          amount.append(make("small", "Dimension line on page " + reading.page + " · " +
+            (reading.label === "Vertical dimension" ? "vertical · " : "") +
+            reading.line_bbox.map(v => v / 10 + "%").join(", ") + " (left, top, right, bottom)"));
+        }
         dims.append(make("dt", name), amount);
       }
       source.append(dims);
