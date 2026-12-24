@@ -528,3 +528,51 @@ def test_only_the_drawing_number_allows_structured_extended_ids(code):
         check_order({**order, "asset_id": code})
     with pytest.raises(ValueError):
         check_order({**order, "drawing_id": "=UNTRUSTED()"})
+
+
+@pytest.mark.parametrize("bad", ["Revision History", "REVISION SCHEDULE", "ISSUE/REVISION"])
+def test_revision_headers_are_not_values(bad):
+    doc = _extract({"pages": [bad]}, "issued", "hash", "synthetic")
+    assert doc["status"] == "partial"
+    assert not any(field["value"] for field in doc["fields"].values())
+
+
+@pytest.mark.parametrize("label", ["Rev. C03", "Revision C03", "REVISIONC03"])
+def test_real_revision_next_to_title_survives(label):
+    doc = _extract({"pages": ["Z-541 / " + label]}, "issued", "hash", "synthetic")
+    assert doc["fields"]["revision"]["value"] == "C03"
+    assert doc["fields"]["drawing_id"]["value"] == "Z-541"
+
+
+def test_wrapped_code_must_include_prefix_and_keep_the_revision_separate():
+    words = [
+        Word("Drawing Number", 820, 900, 862, 906),
+        Word("Rev", 947, 900, 959, 906),
+        Word("Project", 820, 907, 840, 913),
+        Word("RD228-", 820, 914, 849, 924),
+        Word("X4-BV-000-DR-PL-987", 820, 925, 922, 935),
+        Word("R02", 947, 914, 965, 924),
+    ]
+    hits = recognise(words, "layout")
+    assert [v["value"] for v in hits] == ["RD228-X4-BV-000-DR-PL-987", "R02"]
+    assert hits[0]["bbox"] == [820, 914, 922, 935]
+    # The same continuation off the left edge of its column is unsafe.
+    words[4] = Word("X4-BV-000-DR-PL-987", 839, 925, 942, 935)
+    assert [v["value"] for v in recognise(words, "layout")] == ["R02"]
+
+
+def test_spaced_hyphens_do_not_yield_an_interior_fragment():
+    words = [
+        Word("Drawing Number", 800, 900, 840, 905),
+        Word("Rev", 945, 900, 959, 905),
+        Word("ABC-12-", 800, 910, 832, 918),
+        Word("004-DR-Q", 834, 910, 873, 918),
+        Word("-", 875, 910, 878, 918),
+        Word("870", 879, 910, 891, 918),
+        Word("C2", 945, 910, 955, 918),
+    ]
+    hits = recognise(words, "layout")
+    assert [v["value"] for v in hits] == ["ABC-12-004-DR-Q-870", "C2"]
+    assert hits[0]["bbox"] == [800, 910, 891, 918]
+    words.pop(5)
+    assert [v["value"] for v in recognise(words, "layout")] == ["C2"]

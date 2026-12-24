@@ -153,8 +153,10 @@ def _normalise(key: str, value: str) -> str:
     return value
 
 
+# Consume the entire REVISION header, even when its value is missing. Otherwise
+# the optional suffix can backtrack and turn the end of the header into a code.
 _TITLE = re.compile(
-    r"(?P<drawing>[a-z0-9][\w.-]{0,79})\s*[/|]\s*rev(?:ision)?\.?\s*(?P<rev>[\w.-]+)"
+    r"(?P<drawing>[a-z0-9][\w.-]{0,79})\s*[/|]\s*rev(?:ision)?+\.?\s*(?P<rev>[\w.-]+)"
     r"(?:\s*[/|]\s*(?:sheet|sht)\s*[\w.-]+)?",
     re.I | re.ASCII,
 )

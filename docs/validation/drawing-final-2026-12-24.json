@@ -600,7 +600,8 @@
     "barnsley@1": {
       "drawing_id": "11700-S278-001",
       "revision": "J",
-      "as_built": false
+      "as_built": true,
+      "note": "Correction after the first 41-page run. A separate as-built stamp above the client panel agrees with revision J. Original scores retained in abf33bd."
     },
     "nh-4427@4": {
       "drawing_id": "Wicket VMSC option 2 Revise",

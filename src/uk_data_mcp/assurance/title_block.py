@@ -91,6 +91,7 @@ HEADINGS = frozenset(
     ref no id nr drg dwg date drawn checked designed approved authorised description
     plan details amendments amendment by chk check app appd drn chkd type role volume
     zone level file cad for pin north england revisionno suit purposeofissue
+    history schedule log table changes change
     """.split()
 )
 
@@ -503,6 +504,64 @@ def _compact_table(words):
                     yield heading, replace(w, text=value)
 
 
+def _continued_number(scope, label, stop):
+    """Follow only explicit hyphens within one native title cell.
+
+    A split prefix or dangling separator rules out returning an interior
+    fragment. Withhold the number if the rest is missing or another cell
+    intervenes. Never infer a missing separator from whitespace.
+    """
+    words = [
+        w
+        for w in scope
+        if w.left >= label.left - 3
+        and w.right < stop
+        and w.height >= label.height * 0.75
+        and re.fullmatch(r"[A-Za-z0-9_./-]+", w.text)
+        and not heading(w.text)
+    ]
+    markers = [w for w in words if w.text.endswith("-") or w.text.startswith("-")]
+    if not markers:
+        return False, None
+    if len(markers) > 10:
+        return True, None
+    height = max(w.height for w in markers)
+    words = [
+        w
+        for w in words
+        if w.height >= 0.72 * height and any(abs(w.cy - m.cy) < 1.8 * height for m in markers)
+    ]
+    if not 2 <= len(words) <= 10:
+        return True, None
+    runs = lines(words)
+    if len(runs) > 2:
+        return True, None
+    first = runs[0][0]
+    if abs(first.left - label.left) > max(8, label.height) or first.cy - label.cy > 25:
+        return True, None
+    parts = []
+    for row in runs:
+        for i, w in enumerate(row):
+            if not 0.70 <= w.height / first.height <= 1.40:
+                return True, None
+            if parts:
+                prev = parts[-1]
+                if not (prev.text.endswith("-") or w.text.startswith("-")):
+                    return True, None
+                if i:
+                    if not -1 <= w.left - prev.right < 0.7 * first.height:
+                        return True, None
+                elif (
+                    abs(w.left - first.left) > 4 or not 0.5 < (w.cy - first.cy) / first.height < 1.8
+                ):
+                    return True, None
+            parts.append(w)
+    code = join(parts, "")
+    if "--" in code.text or not drawing_number(code.text):
+        return True, None
+    return True, code
+
+
 def _short_code(words, label):
     """Some drawing-number boxes contain a letter prefix and a separate numeric serial."""
     if label.token not in {"DRAWINGNO", "DWGNO", "DRGNO", "DRAWINGNUMBER"}:
@@ -701,6 +760,12 @@ def recognise(words, method, extra_cells=()):
             continue
         if sum(w.token in {"ORIGINATOR", "LOCATION", "VOLUME", "ROLE"} for w in scope) >= 2:
             continue
+        if method == "layout":
+            continued, code = _continued_number(scope, ident, stop)
+            if continued:
+                if code:
+                    hits.append(hit("drawing_id", code, "Drawing number (continued)", method))
+                continue
         prefix_code = _short_code(words, ident)
         if prefix_code:
             hits.append(hit("drawing_id", prefix_code, "Drawing number (components)", method))
