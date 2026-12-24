@@ -772,6 +772,7 @@
       },
       "headings": {},
       "issues": [
+        "check_status_options",
         "verify_title_block"
       ],
       "queries": {
