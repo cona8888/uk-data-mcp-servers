@@ -10,7 +10,7 @@ const asset = suffix => fs.readFileSync(path.join(__dirname, "../../src/uk_data_
 const source = asset("js"), html = asset("html");
 const file = content => new Blob([content]);
 const receipt = JSON.parse(fs.readFileSync(path.join(__dirname,
-  "../../docs/validation/asset-assurance-2026-12-22.json"), "utf8"));
+  "../../docs/validation/asset-assurance-2026-12-24.json"), "utf8"));
 const raw = "<img src=x onerror=bad()>";
 const drawing = {
   source:"issued", fields:{asset_id:{value:"P-17", state:"candidate",

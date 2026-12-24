@@ -56,7 +56,7 @@ jobs:
       - name: Replay both fictional handbacks over MCP stdio
         run: >-
           python scripts/check_asset_assurance.py
-          --check docs/validation/asset-assurance-2026-12-22.json
+          --check docs/validation/asset-assurance-2026-12-24.json
           --out ci-results/asset-assurance.json
           --pack ci-results/assurance-examples.zip
       - name: Browser source syntax

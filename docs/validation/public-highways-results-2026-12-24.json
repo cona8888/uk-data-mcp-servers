@@ -1,0 +1,1171 @@
+{
+  "fictional_control": "owner_review",
+  "missing_owner_data": "invalid_assurance_input",
+  "parser": "7.4.2",
+  "rows": {
+    "a303": {
+      "bytes": 243216,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "7386f0e7372c06ca45715a17ab63d5748540ad40d869395ae4d7fa2a96d89bfd",
+      "source": "original",
+      "status": "partial"
+    },
+    "a34-616": {
+      "bytes": 789146,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "image_only",
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "20d90807f5d5def2ee842672b300a173727664cd1e17a9505306338fd84d10e4",
+      "source": "original",
+      "status": "partial"
+    },
+    "a34-616@pdf": {
+      "bytes": 976908,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "blank"
+      },
+      "sha256": "e582d9df7e48082720421e469769e268c175b18e72d26e2a894b22ce62f2dced",
+      "source": "wrapped",
+      "status": "partial"
+    },
+    "a34-665": {
+      "bytes": 462070,
+      "field_states": {
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "image_only",
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "fc9672c074c56c75f75c0e60a71043ef0d313c4b0f107d84e17bdc2bd38b1373",
+      "source": "original",
+      "status": "partial"
+    },
+    "a34-665@pdf": {
+      "bytes": 660160,
+      "field_states": {
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "unresolved",
+        "drawing_id": "correct",
+        "revision": "blank"
+      },
+      "sha256": "6de210d491618d87234207f90cf59ebbd9e684da83887462f59cf9692697d761",
+      "source": "wrapped",
+      "status": "partial"
+    },
+    "a34-679": {
+      "bytes": 607310,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "image_only",
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "93e7578ce4e28ce5bcac6e76079983d3dfba4489d8d56d6f2f3a3a025230ab6c",
+      "source": "original",
+      "status": "partial"
+    },
+    "a34-679@pdf": {
+      "bytes": 427121,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "blank"
+      },
+      "sha256": "17a8bd9eb3613587cf8246bf6210e51f7d5e1fca4be4cbdb864dde87df6ae9cd",
+      "source": "wrapped",
+      "status": "partial"
+    },
+    "bean": {
+      "bytes": 5726566,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "size_limit"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "2cca90e01641907f8313a6467e996d19dd1adbcb29c7e78f107d8c8a80199ab4",
+      "source": "original",
+      "status": "error"
+    },
+    "bean@9": {
+      "bytes": 2888453,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "page_unreadable",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "7170ff1b00b501b2fc509cd055e6757bddbeae61057fbfe278421472b2f6900e",
+      "source": "page",
+      "status": "partial"
+    },
+    "cantley-c": {
+      "bytes": 868596,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "761abe0cd5b06a373dc8ec887d360b91cd4c17b9584060646f71073d3782c9b6",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-c50007": {
+      "bytes": 583976,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "501ca9986ff67a40dfba835e141b1070c77a21a0112f775837cf6c9d92713a70",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-c50015": {
+      "bytes": 1012884,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "9f1f424cd8cbc64c706985612fa4973d72a9acae0a33fad9e44ac9e1357b2dae",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-c50018": {
+      "bytes": 1008504,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "b059079a48634bd6bae5a5c92445ea208c257a5390abea813fae032d33d44257",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-c50020": {
+      "bytes": 1028971,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "72a7607714ae86e5d773392ffa727f5c709d1c7bf56b2ee2539043ae4b1e249d",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-p": {
+      "bytes": 1234438,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "414dcfa6bb6fb0501243f7df03bd4629c91b35779a8edd42b544dc3ab19020eb",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-p50007": {
+      "bytes": 688660,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "page_unreadable",
+        "strict_pdf_rejected",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "644192f98ca8a0fe38dac5833fe8da2f28a5e989e7e209c449228e91a1d2389b",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-p50015": {
+      "bytes": 1239665,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "page_unreadable",
+        "strict_pdf_rejected",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "84462e09419682026d8dc2cf9a6ac473a2d5da77c7376eac318d7381fba65bcf",
+      "source": "original",
+      "status": "partial"
+    },
+    "cantley-p50018": {
+      "bytes": 1072812,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "page_unreadable",
+        "strict_pdf_rejected",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "ca65c7ffc613613d5d441512cdb4429e687141d020fbc4f1a925c1e49c64297a",
+      "source": "original",
+      "status": "partial"
+    },
+    "dene": {
+      "bytes": 11340987,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "size_limit"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "d8ea7464fc7ece1934ad9086c29b899d29502d9496a047d703d871c70f4d6679",
+      "source": "original",
+      "status": "error"
+    },
+    "dene@10": {
+      "bytes": 15031,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels"
+      ],
+      "queries": {
+        "inspection": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "9514724346540afd069796524379cfcd53a98a5fdb7a9e3264b4e2a28a7ebc31",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@36": {
+      "bytes": 660496,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "correct",
+        "width": "unresolved"
+      },
+      "sha256": "0eb6d9cceb6d1813018c527a3f78a3f9e770f6978912edecb685f5764e0e96cb",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@37": {
+      "bytes": 710878,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "758ebb401b1ec9a0dec119b9619b2f4dcd64d4105983f583df9b951b39b77e0b",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@39": {
+      "bytes": 261594,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "71e20ac2a0617571f53e3f1707d5d7355b7bd29ce529e89966b4cba8bb4932b0",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@40": {
+      "bytes": 88237,
+      "field_states": {
+        "drawing_id": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "6039578cce5f2fb61dde1cf73780524b27f8ae3cc569288dd4916e66c2ea0dc9",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@41": {
+      "bytes": 47601,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "347849e5c0f1f2651213b5758926030c4aaae85e63d902034d08bf966d181143",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@42": {
+      "bytes": 46473,
+      "field_states": {
+        "drawing_id": "candidate",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "no_text",
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "1ddbc3ecdb25b2e8e4aeda8b5de65a509eadefcee5545b8d3b5acf7a3a36bca6",
+      "source": "page",
+      "status": "partial"
+    },
+    "dene@44": {
+      "bytes": 1716861,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels"
+      ],
+      "queries": {
+        "inspection": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "49a6b286a1db77bcf0a689721aa159041f73eb31fd6438d579da5d675b717a4f",
+      "source": "page",
+      "status": "partial"
+    },
+    "handy": {
+      "bytes": 784648,
+      "field_states": {
+        "document_type": "candidate",
+        "drawing_id": "candidate",
+        "record_date": "invalid",
+        "revision": "candidate"
+      },
+      "headings": {},
+      "issues": [
+        "verify_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {
+        "document_type": "correct",
+        "drawing_id": "correct",
+        "revision": "correct"
+      },
+      "sha256": "d3016cff12904598d0367be235a95fe1fd8d681f27c3b25a63ef366a78fed8df",
+      "source": "original",
+      "status": "partial"
+    },
+    "handy-letter": {
+      "bytes": 124477,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "466835a41b5e8a61ed8f3465fdb45ddf9a5527f4f0c93e446c15dc492a3fa906",
+      "source": "original",
+      "status": "partial"
+    },
+    "handy-proposal": {
+      "bytes": 482328,
+      "field_states": {
+        "record_date": "invalid"
+      },
+      "headings": {},
+      "issues": [
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "ac047d4b281ed592bdf66bde7e5741859868ee5e7993f8c3dba06d1031ba96e9",
+      "source": "original",
+      "status": "partial"
+    },
+    "handy-support": {
+      "bytes": 739299,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "page_limit_or_empty"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "30b17df478835eb519c06d3f40fbcc2f33f1efe52d1e5c739f1b56ad4fd5c7b1",
+      "source": "original",
+      "status": "partial"
+    },
+    "handy-support@12": {
+      "bytes": 31810,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "544e433d9a3b6878dabad6b212f4b9e84f9d91b7b2a22aaf0a9dd7d9a8817379",
+      "source": "page",
+      "status": "partial"
+    },
+    "handy-validation": {
+      "bytes": 54691,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "04153426ce20bad0f2adcc96d9182c13bac7187a5700f331d1eb434bdf2d117d",
+      "source": "original",
+      "status": "partial"
+    },
+    "stoke-1995": {
+      "bytes": 1460641,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "4c90e8216c6dfceace8dc62cd265064dcab01eb9ef79e433a12a42a708aab004",
+      "source": "original",
+      "status": "partial"
+    },
+    "stoke-deck": {
+      "bytes": 415590,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "13c7aa20946c34d9c31f0cb1ab504e0f3731e17870908060694f1cd759c319e9",
+      "source": "original",
+      "status": "partial"
+    },
+    "stoke-ga1": {
+      "bytes": 96902,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "d68241f29aaaa8fee0174e10c88816430fe04ad4fa16ecb7a89582d8161640f6",
+      "source": "original",
+      "status": "partial"
+    },
+    "stoke-ga2": {
+      "bytes": 529784,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "d518005e57b73d738eecd91815f99ab87ea6a0455c92ba3dc2c6299992bb2102",
+      "source": "original",
+      "status": "partial"
+    },
+    "swin-1989": {
+      "bytes": 761110,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "pdf_raster_limit"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "aaed56099a44e5bc351efaa9793cd57cfd5827ddfb6b0e1c36a86d3e6ef98bf4",
+      "source": "original",
+      "status": "partial"
+    },
+    "swin-ga": {
+      "bytes": 264340,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "pdf_raster_limit"
+      ],
+      "queries": {
+        "issued": [
+          "document_mismatch",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ],
+        "returned": [
+          "document_mismatch",
+          "revision_mismatch",
+          "change_reference",
+          "measurement_unresolved",
+          "measurement_unresolved"
+        ]
+      },
+      "score": {},
+      "sha256": "a7847a5328117d551a6fc7701d3955a5f9aacd8f034043034883cd7cb6ebaa84",
+      "source": "original",
+      "status": "partial"
+    },
+    "swin-inspection": {
+      "bytes": 10196260,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "size_limit"
+      ],
+      "queries": {},
+      "score": {},
+      "sha256": "6100c404523e69653bf5beb31feef0ef2629a5293c1bf5d7466b2b1abc0a8f82",
+      "source": "original",
+      "status": "error"
+    },
+    "swin-inspection@1": {
+      "bytes": 202253,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "inspection": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "9a59e2b1d940fe46238ad2d0001518073c7cdb6ada4c0b557847d806d460922e",
+      "source": "page",
+      "status": "partial"
+    },
+    "swin-inspection@2": {
+      "bytes": 272326,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "no_supported_labels",
+        "no_text",
+        "ocr_no_title_block"
+      ],
+      "queries": {
+        "inspection": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "9a74a30785981d92acb99ff35a0889d0374f4ef78ba6034fa1d1c7a6f29fb4e9",
+      "source": "page",
+      "status": "partial"
+    },
+    "swin-letter": {
+      "bytes": 143247,
+      "field_states": {},
+      "headings": {},
+      "issues": [
+        "check_superseded",
+        "no_supported_labels"
+      ],
+      "queries": {
+        "test_certificate": [
+          "evidence_mismatch"
+        ]
+      },
+      "score": {},
+      "sha256": "efdd7a24efec35911e366c5ac0e1869bde2f7d579da1fe9fcd8a3e04f5cf7fb5",
+      "source": "original",
+      "status": "partial"
+    }
+  },
+  "summary": {
+    "as-built": {
+      "document_type": {
+        "correct": 6,
+        "unresolved": 1
+      },
+      "drawing_id": {
+        "correct": 7
+      },
+      "revision": {
+        "blank": 3,
+        "correct": 4
+      },
+      "sheets": 7,
+      "width": {
+        "unresolved": 1
+      }
+    },
+    "comparison": {
+      "drawing_id": {
+        "correct": 9
+      },
+      "revision": {
+        "correct": 9
+      },
+      "sheets": 9
+    },
+    "original": {
+      "error": 3,
+      "partial": 25
+    },
+    "page": {
+      "partial": 12
+    },
+    "substitutions": {
+      "inspection": 4,
+      "issued": 27,
+      "returned": 27,
+      "test_certificate": 6
+    },
+    "wrapped": {
+      "partial": 3
+    }
+  },
+  "transport": "stdio"
+}

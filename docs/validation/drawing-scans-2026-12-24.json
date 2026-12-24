@@ -1,0 +1,196 @@
+{
+  "release": "2026-12-24",
+  "scope": "Supplementary scan test after freezing the reader. First matching page per new DfT PDF. One visual reading. Score explicit revisions including labelled title text or the latest entry in a labelled revision schedule. Preserve the entire printed drawing number. Exclude issue numbers and dashes. No as-built positives.",
+  "selection_sha256": "5b4d52d080e966edd1d106d2f485f8e401ff60e84671610e6ab07bc28201434c",
+  "files": {
+    "dft-2363": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-2363.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 5494503,
+      "sha256": "92d3aab84729668a4d96c297c20ddeb5f0bc3efea9e744a1b317517c3f70139d",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4037": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4037.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 5301667,
+      "sha256": "ed668c90ecee41a710a796becfcec04f415c54c1ec1fc8604d466d117fcac2d0",
+      "total": 15,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-5286": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5286.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 3319950,
+      "sha256": "2579b03f4af44385d89f5c70f99ce3a047c8bfa19bbeb5eef8d052550a1adc9f",
+      "total": 12,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4405": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4405.pdf",
+      "pages": [
+        9
+      ],
+      "bytes": 4472447,
+      "sha256": "92ce13b93445b05a5b3afda6236cdd4b4784c16ba11dd92c893afb4a8e876afd",
+      "total": 11,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4748": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4748.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 2195429,
+      "sha256": "91d91bd840869c827fad9c80e6cf4b1fe7f11834f9285c84834b88432914337a",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-5425": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5425.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 2753223,
+      "sha256": "d8dca9c36a4013cde3205c45f6ee1bb02a4a387cca3a2d289816e040131bb271",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-2380": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-2380.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 2385974,
+      "sha256": "f697167c9ef4739d4f5f71a7a96671dba0ff4ce59708867cdcabf61b0b5542a6",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4061": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4061.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 1995564,
+      "sha256": "e8cd9766dd834db6756263a874f0096273ba784cdfae858b152a9d18df270ac5",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-3766": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3766.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 1449901,
+      "sha256": "7f09139a375b1debf083cfe50afcaf8d2ff174be8ff13889d44e5e3a9320e24b",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4249": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4249.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 1776615,
+      "sha256": "b29c370f6ffe7a15d9d7b34296f0a2ee03b6795da74ea13dbcd1ed94f0f72551",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-4789": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4789.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 3775212,
+      "sha256": "c1403a2d13830cc6da95185609c7837a5ebf356dde856fc64f83168a7d54e530",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false
+    }
+  },
+  "targets": {
+    "dft-2363@4": {
+      "drawing_id": "1027679/1200/02",
+      "revision": null,
+      "as_built": false,
+      "note": "Rotated sheet. Dash in revision box."
+    },
+    "dft-4037@8": {
+      "drawing_id": "PRO/05/000027/06",
+      "revision": null,
+      "as_built": false,
+      "note": "Visual reading of a low-resolution prefix. The O could be zero. Keep this sensitivity separate."
+    },
+    "dft-5286@10": {
+      "drawing_id": "210288H-WCL-XX-A2-DR-CH-1203",
+      "revision": "C7",
+      "as_built": false,
+      "note": "For construction."
+    },
+    "dft-4405@9": {
+      "drawing_id": "TS68-ADS5",
+      "revision": "D",
+      "as_built": false,
+      "note": "Explicit Rev D in the title."
+    },
+    "dft-4748@3": {
+      "drawing_id": "HS/TRSS/41112/15B/RS",
+      "revision": "B",
+      "as_built": false,
+      "note": "Last entry in the labelled revision schedule."
+    },
+    "dft-5425@8": {
+      "drawing_id": "SLD/03/000310/05",
+      "revision": "05",
+      "as_built": false,
+      "note": "Last entry in the labelled revision schedule. The printed number also contains /05."
+    },
+    "dft-2380@3": {
+      "drawing_id": "DC0490-590",
+      "revision": "C",
+      "as_built": false,
+      "note": "Joined project and drawing cells. As Built box unticked."
+    },
+    "dft-4061@3": {
+      "drawing_id": "TS-118-06",
+      "revision": "B",
+      "as_built": false,
+      "note": "Faint number. Rechecked enlarged."
+    },
+    "dft-3766@3": {
+      "drawing_id": null,
+      "revision": null,
+      "as_built": false,
+      "note": "Number and revision cells empty. Ignore the authorisation stamp."
+    },
+    "dft-4249@4": {
+      "drawing_id": "855282639/D/001",
+      "revision": null,
+      "as_built": false,
+      "note": "Draft. Separate issue history, no explicit revision. Small print."
+    },
+    "dft-4789@3": {
+      "drawing_id": "1000003556-4-SK10-01",
+      "revision": null,
+      "as_built": false,
+      "note": "Dash in revision box."
+    }
+  }
+}

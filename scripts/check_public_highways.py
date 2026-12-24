@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import logging
+import ssl
 import sys
 from collections import Counter
 from pathlib import Path
@@ -45,23 +46,23 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inputs(spec, cache, fetch):
+def inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
     """Validate exact originals before any parsing. Never overwrite a different file."""
     originals = {}
     if fetch:
         cache.mkdir(exist_ok=True, parents=True)
-    with httpx.Client(timeout=60) as client:
+    with httpx.Client(timeout=60, verify=ssl.create_default_context()) as client:
         for key, info in spec["files"].items():
             path = cache / (key + (".tif" if info["kind"] == "tiff" else ".pdf"))
             require(path.parent == cache and not path.is_symlink(), f"Unsafe cache path for {key}")
-            require(0 < info["bytes"] <= 12 * 1024**2, f"Unexpected size for {key}")
+            require(0 < info["bytes"] <= max_bytes, f"Unexpected size for {key}")
             if path.exists():
                 require(path.stat().st_size == info["bytes"], f"Size mismatch for {key}")
                 data = path.read_bytes()
             else:
                 require(fetch, f"Missing {path}. See --fetch.")
                 url = urlsplit(info["url"])
-                require(url.scheme == "https" and url.netloc in HOSTS, "Unexpected source")
+                require(url.scheme == "https" and url.netloc in hosts, "Unexpected source")
                 buf = bytearray()
                 with client.stream("GET", info["url"]) as response:
                     response.raise_for_status()

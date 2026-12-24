@@ -1,0 +1,317 @@
+{
+  "release": "2026-12-24",
+  "scope": "Final untouched set, one visual reading before scoring. Join divided codes with hyphens. Preserve zeros, spaces within cells and punctuation. Score only explicit revision boxes. Record markings are labels on sheets, not proof of a current issue.",
+  "selection_sha256": "149e9d52706638e94ec18d8dc1d4609caf6de8b06700d9d636c8609dc5ece517",
+  "files": {
+    "rochester": {
+      "url": "https://foi.tfl.gov.uk/FOI-2230-2122/A2%20Rochester%20Way%20Asbuilts.pdf",
+      "bytes": 1644139,
+      "sha256": "81e00be3d153a21fc081d029ce9c5f32b70e73a41965f3f0a885c4a74cd335b3",
+      "total": 7,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "tfl-street": {
+      "url": "https://foi.tfl.gov.uk/FOI-1731-2627/STPJ274-TFL-010-26_01-DRG-TR-00001.pdf",
+      "bytes": 341333,
+      "sha256": "975b6cbc8618fcf8d1e1cc806576ed1dc66967176f18c2b84ea96bd8601551cf",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "link-engineering": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010034-000133-2-7_Engineering_Drawings.pdf",
+      "bytes": 7585884,
+      "sha256": "5ba00bb07c4715aaf7f9630ddd54d43e398daa1b666365ac81f48ed3e4ae0947",
+      "total": 15,
+      "pages": [
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "link-works": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010034-000129-2-3_Work_Plans.pdf",
+      "bytes": 16962459,
+      "sha256": "749336bfb9b66cfc8b6c854912759054e8335bb8682823cc11235ca579daac17",
+      "total": 18,
+      "pages": [
+        8,
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5019": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5019.pdf",
+      "bytes": 1694261,
+      "sha256": "b58f861e07f1b664dd34d7cca2c8b4b4bed471b1ad55d105c61e1e39af0009d0",
+      "total": 8,
+      "pages": [
+        7
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5144": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5144.pdf",
+      "bytes": 8568292,
+      "sha256": "4a0084304bff3dcd926512cd897b613264e040ee115afc1fc57df9b97be34d09",
+      "total": 18,
+      "pages": [
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "structures": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-003089-TR010060-002626-National%20Highways%20-%202.12%20Structures%20Engineering%20Drawings%20and%20Sections%20-%20Part%202%20P03.pdf",
+      "bytes": 30566560,
+      "sha256": "3f9efcc52b3e37452eadcb8bfd47c1fc4febe892d0c58767b45bd9a92bfbe870",
+      "total": 32,
+      "pages": [
+        20,
+        21
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "testos": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010024-000146-TR010024_APP_7.5%20-%20Revised%20Plans%20for%20A19_A184%20Testo%E2%80%99s%20Scheme.pdf",
+      "bytes": 29100355,
+      "sha256": "c149a02174fe6cfbed1431e429eefe38ea178aed70a5adc557cf14480bea4fd9",
+      "total": 54,
+      "pages": [
+        40,
+        41
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "arrangement": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010025-000164-2-9-GeneralArrangementPlans.pdf",
+      "bytes": 20735272,
+      "sha256": "69b2c7054b012bb595fc6beb23298cff709efa1c8af18395fc862d216b0a0770",
+      "total": 17,
+      "pages": [
+        14,
+        15
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5094": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5094.pdf",
+      "bytes": 5013120,
+      "sha256": "ee8087119168b97b21acfba6c98049c1b34fc46b31081d4dd092e86b2498349d",
+      "total": 14,
+      "pages": [
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-2155": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-2155.pdf",
+      "bytes": 8093772,
+      "sha256": "8cfd4a58a0dc90c60f335e915e7d318b5d2efa0804373c058a9013bbf3ac0cf8",
+      "total": 14,
+      "pages": [
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "wales-26": {
+      "url": "https://www.gov.wales/sites/default/files/publications/2026-11/atisn26-0105doc2_0.pdf",
+      "bytes": 11235683,
+      "sha256": "0a81ecbc050eed3234adbc80dc5a361350a8e49e996ff3a9e351c08367a4740f",
+      "total": 73,
+      "pages": [
+        18,
+        19
+      ],
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "wales-23": {
+      "url": "https://www.gov.wales/sites/default/files/publications/2023-11/atisn19195doc1.pdf",
+      "bytes": 2738815,
+      "sha256": "d2d4b3dc7f21b2360af91f053cd9f34b0b704b36c758296d628eef6b5d49089c",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "tfl-east": {
+      "url": "https://foi.tfl.gov.uk/FOI-2520-2526/STPJ274-TFL-010-27_10-DRG-TR-00004.pdf",
+      "bytes": 371000,
+      "sha256": "5d91605500474f1662b6450086e84c16b4509a54576bda931802fb698d81332e",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "tfl-west": {
+      "url": "https://foi.tfl.gov.uk/FOI-3602-2425/STPJ274-TFL-010-26_01-DRG-TR-00003.pdf",
+      "bytes": 348777,
+      "sha256": "76c3ef0f2200a911b3f153a1ae31e584b81cdefde4d663ccd52ce3d356bf79a8",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    }
+  },
+  "targets": {
+    "rochester@1": {
+      "drawing_id": "CSTFLH1011-002-100-001",
+      "revision": "B",
+      "as_built": true
+    },
+    "rochester@2": {
+      "drawing_id": "N2021_0204P-TKJV-HGN-A2-DR-CH-010001",
+      "revision": "Z",
+      "as_built": true,
+      "note": "As-built box ticked and suitability line confirms."
+    },
+    "rochester@3": {
+      "drawing_id": "N2021_0204P-TKJV-HGN-A2-DR-CH-010002",
+      "revision": "Z",
+      "as_built": true,
+      "note": "As-built box ticked and suitability line confirms."
+    },
+    "rochester@4": {
+      "drawing_id": "CSTFL1078-100-004",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-street@1": {
+      "as_built": true,
+      "drawing_id_sha256": "ac7d2922f7edd9306cd0570ee350a4c4ebf0e690a92451ce224cee0fb5ad3670",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71"
+    },
+    "link-engineering@9": {
+      "drawing_id": "HE551473-BBA-LDC-A57_AL_SCHEME-DR-ZL-020723",
+      "revision": "P01",
+      "as_built": false
+    },
+    "link-engineering@10": {
+      "drawing_id": "HE551473-BBA-LDC-A57_AL_SCHEME-DR-ZL-020731",
+      "revision": "P01",
+      "as_built": false
+    },
+    "link-works@8": {
+      "drawing_id": "HE551473-BBA-LDC-A57_AL_SCHEME-DR-ZL-020301",
+      "revision": "P01",
+      "as_built": false
+    },
+    "link-works@10": {
+      "drawing_id": "HE551473-BBA-LDC-A57_AL_SCHEME-DR-ZL-020303",
+      "revision": "P01",
+      "as_built": false
+    },
+    "dft-5019@7": {
+      "drawing_id": "HE549339-ACM-HSN-L5_ZZ_GY21_ZZ-DR-CH-0001",
+      "revision": "P06",
+      "as_built": false
+    },
+    "dft-5144@9": {
+      "drawing_id": "HE551464-BWB-HGN-XX-SK-CH-0156",
+      "revision": "P04",
+      "as_built": false
+    },
+    "dft-5144@10": {
+      "drawing_id": "HE551464-BWB-HGN-XX-SK-CH-0116",
+      "revision": "P05",
+      "as_built": false
+    },
+    "structures@20": {
+      "drawing_id": "HE551497-JAC-LDC-SCHW-DR-S-0018",
+      "revision": "P02",
+      "as_built": false
+    },
+    "structures@21": {
+      "drawing_id": "HE551497-JAC-LDC-SCHW-DR-S-0019",
+      "revision": "P01",
+      "as_built": false
+    },
+    "testos@40": {
+      "drawing_id": "TR010020/APP/23.1(B)",
+      "revision": "2",
+      "as_built": false
+    },
+    "testos@41": {
+      "drawing_id": "TR010020/APP/23.1(C)",
+      "revision": "2",
+      "as_built": false
+    },
+    "arrangement@14": {
+      "drawing_id": null,
+      "revision": "P02",
+      "as_built": false,
+      "note": "Only application document number shown, shared by adjacent sheets. No separate drawing ID."
+    },
+    "arrangement@15": {
+      "drawing_id": null,
+      "revision": "P02",
+      "as_built": false,
+      "note": "Only application document number shown, shared by adjacent sheets. No separate drawing ID."
+    },
+    "dft-5094@10": {
+      "drawing_id": "HE551461-JAC-HAC-SNB_MLT-DR-C-0006",
+      "revision": "P04",
+      "as_built": false
+    },
+    "dft-2155@10": {
+      "drawing_id": "NP 420",
+      "revision": null,
+      "as_built": false,
+      "note": "Issue A has a date. No separate Rev heading."
+    },
+    "wales-26@18": {
+      "drawing_id": "07244-32-A",
+      "revision": null,
+      "as_built": true,
+      "note": "Three labelled drawing-number cells. No separate Rev heading. The last letter may be an amendment suffix. Also report sensitivity excluding both IDs."
+    },
+    "wales-26@19": {
+      "drawing_id": "07244-05-B",
+      "revision": null,
+      "as_built": true,
+      "note": "Three labelled drawing-number cells. No separate Rev heading. The last letter may be an amendment suffix. Also report sensitivity excluding both IDs."
+    },
+    "wales-23@1": {
+      "drawing_id": "70018812-WSP-HSN-S1_00-DR-CH-00001",
+      "revision": "AB01",
+      "as_built": true
+    },
+    "tfl-east@1": {
+      "as_built": true,
+      "drawing_id_sha256": "c0d62015ab6d7bbd33c9f1444e401614ebbb7a18126fdf6b183dc1affac48060",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71"
+    },
+    "tfl-west@1": {
+      "as_built": true,
+      "drawing_id_sha256": "fc9d66ff1fc2ef1a98e6dbdf0c959fe7d5cc9ba5c0b67854f2205212b2729f9d",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71"
+    }
+  },
+  "notice": "Follow provider terms. No source pages included. Three pages bearing restrictive markings have hash-only reference fields (exact UTF-8)."
+}
