@@ -42,6 +42,8 @@ def _location(hit):
     if not hit.get("method"):
         return f"p.{hit['page']} line {hit['line']}"
     method = "OCR" if hit["method"] == "ocr" else "PDF layout"
+    if hit.get("rotate_ccw") in {90, 270}:
+        method += f" (read {hit['rotate_ccw']}° anticlockwise)"
     score = f" / OCR score {hit['confidence']}" if hit.get("confidence") is not None else ""
     return f"p.{hit['page']} {method}{score} / check box {hit['bbox']} (top left, 0-1000)"
 

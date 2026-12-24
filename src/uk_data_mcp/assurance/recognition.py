@@ -7,9 +7,18 @@ import io
 import os
 from contextlib import chdir, closing
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
-from .title_block import Word, anchors, recognise, status_hits, status_warnings, words_from_glyphs
+from .title_block import (
+    Word,
+    ambiguous_ocr_number,
+    anchors,
+    recognise,
+    scan_warnings,
+    status_hits,
+    status_warnings,
+    words_from_glyphs,
+)
 
 # Coordinates for every format use the visible page, top left to bottom right.
 CORNER = (780, 610, 1000, 1000)
@@ -38,7 +47,7 @@ def transform(rect, bounds, rotation):
     return (1000 * x0, 1000 * t, 1000 * r, 1000 * b)
 
 
-def native_words(page):
+def _glyphs(page):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -60,7 +69,7 @@ def native_words(page):
                 if len(chars) > 12000:
                     raise ValueError("Dense title area")
     w, h = page.get_size()
-    return words_from_glyphs(chars, h / w)
+    return chars, h / w
 
 
 def region(source, rect, edge=6000):
@@ -156,11 +165,43 @@ def component_pass(api, im, words):
     return []
 
 
+def _turned_box(box, turn):
+    """Return a box on the supplied sheet, before our reading rotation."""
+    x, y, r, b = box
+    if turn == 90:
+        return [1000 - b, x, 1000 - y, r]
+    if turn == 270:
+        return [y, 1000 - r, b, 1000 - x]
+    raise ValueError("Unsupported reading rotation")
+
+
+def _sideways(source, api):
+    """Read sideways landscape scans stored on portrait pages. Keep page coordinates."""
+    width, height = source.size if isinstance(source, Image.Image) else source.get_size()
+    if height < 1.13 * width:
+        return [], []
+    rect = (680, 790, 1000, 1000)
+    for angle, rotation in ((90, Image.Transpose.ROTATE_90), (270, Image.Transpose.ROTATE_270)):
+        patch = region(source, _turned_box(rect, angle), 6000)
+        if patch.getextrema()[0] >= 244:
+            continue
+        upright = patch.transpose(rotation).filter(ImageFilter.GaussianBlur(1.05))
+        words = tess_words(api, upright, rect)
+        readings = recognise(words, "ocr")
+        # No guessing orientation from a stray revision or note alone.
+        if any(h["key"] == "drawing_id" and h["confidence"] >= 80 for h in readings):
+            for item in readings:
+                item["bbox"] = _turned_box(item["bbox"], angle)
+                item["rotate_ccw"] = angle
+            return readings, [*scan_warnings(words), "check_orientation"]
+    return [], []
+
+
 def scan(source, api):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
     hits = recognise(words, "ocr", component_pass(api, im, words))
-    warnings = status_warnings(words)
+    warnings = scan_warnings(words)
 
     def has(name):
         return any(v["key"] == name for v in hits)
@@ -170,7 +211,7 @@ def scan(source, api):
         if patch.getextrema()[0] >= 244:
             return []
         extra = tess_words(api, patch, rect)
-        warnings.extend(status_warnings(extra))
+        warnings.extend(scan_warnings(extra))
         for item in recognise(extra, "ocr"):
             if not any((x["key"], x["value"]) == (item["key"], item["value"]) for x in hits):
                 hits.append(item)
@@ -199,22 +240,32 @@ def scan(source, api):
                         x = max(0, round(name.left) - 8)
                         y = max(0, round(name.cy) - 8)
                         inspect((x, y, min(1000, x + 170), min(1000, y + 49)), 8400)
-    if has("drawing_id") and not has("document_type"):
+    if not hits:
+        rotated, flagged = _sideways(source, api)
+        if rotated:
+            hits = rotated
+            warnings.extend(flagged)
+    if has("drawing_id") and not has("document_type") and "check_orientation" not in warnings:
         # Older record stamps are often to the left of the drawing number.
         foot = tess_words(api, region(source, FOOT), FOOT)
         hits.extend(status_hits(foot, anchors(foot)[2], "ocr"))
         warnings.extend(status_warnings(foot))
+    if any(item["key"] == "drawing_id" and ambiguous_ocr_number(item["value"]) for item in hits):
+        warnings.append("check_ocr_number")
+        hits = [item for item in hits if item["key"] != "drawing_id"]
+    if "check_ocr_revision" in warnings:
+        hits = [item for item in hits if item["key"] != "revision"]
     return hits, sorted(set(warnings))
 
 
-def preview(source, rect):
+def preview(source, rect, turn=0):
     """A small lossless visual reference from a single value, with the value outlined."""
     x0, t, r, b = rect
     if r <= x0 or b <= t:
         return None
     crop = (max(0, x0 - 9), max(0, t - max(12, b - t)), min(1000, r + 9), min(1000, b + 6))
     img = region(source, crop)
-    img.thumbnail((760, 150))
+    img.thumbnail((150, 760) if turn else (760, 150))
     img = img.convert("RGB")
     x, y, u, v = crop
     sx, sy = img.width / (u - x), img.height / (v - y)
@@ -223,6 +274,8 @@ def preview(source, rect):
         outline="#00736b",
         width=2,
     )
+    if turn:
+        img = img.transpose(Image.Transpose.ROTATE_90 if turn == 90 else Image.Transpose.ROTATE_270)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     if buf.tell() > 44000:
@@ -262,8 +315,20 @@ class Reader:
         ocr = None
         raster = isinstance(source, Image.Image)
         if not raster:
-            words = native_words(source)
+            glyphs, aspect = _glyphs(source)
+            words = words_from_glyphs(glyphs, aspect)
             hits = recognise(words, "layout")
+            # A narrow gap between two columns can merge a location and a type.
+            # Retry only a labelled component table and require a complete code.
+            if not any(h["key"] == "drawing_id" for h in hits) and any(
+                w.token == "ORIGINATOR" for w in words
+            ):
+                tighter = words_from_glyphs(glyphs, aspect, spacing=0.08)
+                hits.extend(
+                    h
+                    for h in recognise(tighter, "layout")
+                    if h["label"] == "Drawing number (components)"
+                )
             issues.extend(status_warnings(words))
         if not hits and allow_ocr:
             if self.remaining <= 0:
@@ -290,7 +355,7 @@ class Reader:
                 if self.previews <= 0:
                     break
                 try:
-                    view = preview(source, result["bbox"])
+                    view = preview(source, result["bbox"], result.get("rotate_ccw", 0))
                 except Exception:
                     continue
                 if view:

@@ -9,7 +9,7 @@ import json
 from datetime import date
 
 from ..json_safety import validate_json_tree
-from .drawing import MEASURES, identifier, iso_date, measurement, mm, safe_line
+from .drawing import MEASURES, drawing_identifier, identifier, iso_date, measurement, mm, safe_line
 
 EVIDENCE = ("inspection", "survey", "test_certificate", "photo_record")
 MAX_REGISTER = 300_000
@@ -56,7 +56,8 @@ def check_order(order):
     validate_json_tree(order, max_depth=5, max_nodes=100)
     _object(order, REQUIRED, {"approved_change"}, "owner work order")
     for key in ("work_order", "asset_id", "drawing_id", "issued_revision"):
-        if not identifier(order[key]):
+        valid = drawing_identifier if key == "drawing_id" else identifier
+        if not valid(order[key]):
             raise ValueError(f"Use a short unambiguous identifier for {key}.")
     if (
         not isinstance(order["basis"], str)

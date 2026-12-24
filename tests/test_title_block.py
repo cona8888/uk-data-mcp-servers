@@ -24,6 +24,7 @@ from uk_data_mcp.assurance.title_block import (
     drawing_number,
     recognise,
     revision,
+    scan_warnings,
     segmented,
     status_hits,
     status_warnings,
@@ -397,3 +398,133 @@ def test_raster_with_misleading_text_layer_is_flagged():
     record = extract_documents({"issue": encoded(b.getvalue())})["issue"]
     assert record["status"] == "partial" and "verify_image_text" in problems(record)
     assert record["fields"]["width"]["review_required"]
+
+
+def test_map_text_overlapping_the_number_does_not_create_an_extra_component():
+    words = []
+    for xs, headings, codes, y, dy in [
+        ([800, 850, 890], "Scheme Originator Volume", "TX21 TST FL", 900, 9),
+        ([800, 852, 870, 890], "Location Type Role Number", "AL_04 DR S 0002", 930, -9),
+    ]:
+        for x, h, v in zip(xs, headings.split(), codes.split(), strict=True):
+            x0 = x + 8 if h == "Location" else x
+            words.extend([Word(h, x, y, x + 10, y + 5), Word(v, x0, y + dy, x0 + 12, y + dy + 8)])
+    words.append(Word("UV", 798, 923, 802, 927))
+    assert segmented(words).text == "TX21-TST-FL-AL_04-DR-S-0002"
+
+
+def test_complete_component_header_accepts_a_single_identifier_and_never_a_fragment():
+    columns = "Project Originator Zone Level Type Role Number Status Rev".split()
+    row = [Word(k, 790 + i * 20, 950, 805 + i * 20, 956) for i, k in enumerate(columns)]
+    row.extend(Word("-", 806 + i * 20, 950, 808 + i * 20, 956) for i in range(6))
+    code = "XX82-XYZ-HWY-L1-DR-H-0112"
+    result = recognise(
+        row + [Word(code, 792, 960, 926, 968), Word("P01", 951, 960, 969, 968)], "layout"
+    )
+    assert [(v["key"], v["value"]) for v in result] == [("drawing_id", code), ("revision", "P01")]
+    assert not recognise(row + [Word("XX82-XYZ-L1-DR-H-0112", 792, 960, 926, 968)], "layout")
+    assert not recognise(row[1:] + [Word(code, 792, 960, 926, 968)], "layout")
+
+
+def test_short_no_needs_a_scale_and_date_and_a_structured_serial():
+    data = [
+        Word("No.", 835, 930, 847, 936, 96),
+        Word("ZZ/10/012345/05", 854, 930, 933, 936, 94),
+        Word("Scale", 910, 910, 932, 915, 91),
+        Word("Date", 831, 910, 851, 915, 93),
+    ]
+    assert not recognise(data[:-1], "ocr")
+    assert recognise(data, "ocr")[0]["value"] == "ZZ/10/012345/05"
+    assert not recognise(data[:1] + [Word("10/01/2025", 854, 930, 933, 936, 94)] + data[2:], "ocr")
+
+
+def test_revision_shaped_suffix_is_kept_inside_the_identifier():
+    assert drawing_number("PRJ07/APP/12.0(B)")
+    assert not drawing_number("PRJ07/APP/12.0(B")
+    assert not drawing_number("PRJ07/APP/12.0(TITLE)")
+    inputs = [Word("Drawing No", 812, 920, 860, 926), Word("PRJ07/APP/12.0(B)", 817, 932, 901, 939)]
+    hit = recognise(inputs, "layout")
+    r = _extract(
+        {"pages": [""], "regions": [{"issues": ["verify_title_block"], "hits": hit}]},
+        "test",
+        "hash",
+        "test",
+    )
+    assert r["fields"]["drawing_id"]["value"] == "PRJ07/APP/12.0(B)"
+    assert "revision" not in r["fields"]
+
+
+@pytest.mark.parametrize("ambiguous", ["PO7", "ABO1", "ATI3", "PI2"])
+def test_confusable_ocr_revision_demands_a_check(ambiguous):
+    words = [
+        Word("Drawing No", 820, 900, 860, 906, 96),
+        Word("Rev", 940, 900, 958, 906, 91),
+        Word("B-901", 820, 911, 863, 918, 97),
+        Word(ambiguous, 941, 912, 957, 919, 94),
+    ]
+    assert "check_ocr_revision" in scan_warnings(words)
+    assert [r["key"] for r in recognise(words, "ocr")] == ["drawing_id"]
+
+
+def test_sideways_crop_keeps_original_coordinates(monkeypatch):
+    from uk_data_mcp.assurance import recognition
+
+    im = Image.new("L", (780, 1160), 0)
+    words = [
+        Word("Drawing Number", 820, 900, 868, 906, 93),
+        Word("NX-34567", 821, 913, 876, 922, 92),
+    ]
+    monkeypatch.setattr(recognition, "tess_words", lambda *args: words)
+    results, warnings = recognition._sideways(im, None)
+    assert "check_orientation" in warnings
+    assert results[0]["rotate_ccw"] == 90
+    assert results[0]["bbox"] == [78, 821, 87, 876]
+    assert recognition._turned_box(results[0]["bbox"], 270) == [821, 913, 876, 922]
+    assert recognition._sideways(Image.new("L", (1200, 760)), None) == ([], [])
+
+
+def test_ocr_heading_attached_to_number_retains_raw_characters():
+    words = [Word("Drawing", 710, 940, 758, 951, 96), Word("NoAB38—AS03", 765, 940, 863, 952, 85)]
+    hits = recognise(words, "ocr")
+    assert hits[0]["value"] == "AB38-AS03" and hits[0]["source_text"] == "NoAB38—AS03"
+    assert not recognise(words[1:], "ocr")
+    assert not recognise([words[0], Word("NoAB38—AS03", 765, 940, 863, 952, 45)], "ocr")
+
+
+@pytest.mark.parametrize("code", ["XYO14002/APP/22.1(A)", "N23I77", "RD-42O08"])
+def test_suspect_drawing_letters_are_withheld_only_on_scans(monkeypatch, code):
+    from uk_data_mcp.assurance import recognition
+
+    words = [Word("Drawing Number", 805, 900, 850, 906, 91), Word(code, 805, 910, 924, 919, 93)]
+    assert recognise(words, "layout")[0]["value"] == code
+    monkeypatch.setattr(recognition, "tess_words", lambda *args: words)
+    hits, issues = recognition.scan(Image.new("L", (1300, 900), 0), None)
+    assert not hits
+    assert "check_ocr_number" in issues
+
+
+def test_three_project_columns_are_distinct_from_a_revision():
+    words = [
+        Word("Drawing", 892, 930, 910, 935, 93),
+        Word("Number", 913, 930, 939, 935, 94),
+        Word("Project", 865, 943, 881, 949, 95),
+        Word("Number", 885, 943, 900, 949, 93),
+        Word("Drawing", 910, 943, 925, 949, 96),
+        Word("Revision", 942, 943, 958, 949, 97),
+        Word("FP016", 868, 952, 895, 961, 93),
+        Word("413", 912, 952, 925, 961, 96),
+        Word("A", 944, 952, 955, 961, 51),
+    ]
+    assert [v["value"] for v in recognise(words, "ocr")] == ["FP016-413"]
+
+
+@pytest.mark.parametrize("code", ["AA-02/78(B)", "XR21-A1-B9-J2 BRIDGE-DR-Z-009", "RT 341"])
+def test_only_the_drawing_number_allows_structured_extended_ids(code):
+    from uk_data_mcp.assurance.inputs import check_order
+
+    order = example("highways", "revised")["order"]
+    check_order({**order, "drawing_id": code})
+    with pytest.raises(ValueError):
+        check_order({**order, "asset_id": code})
+    with pytest.raises(ValueError):
+        check_order({**order, "drawing_id": "=UNTRUSTED()"})

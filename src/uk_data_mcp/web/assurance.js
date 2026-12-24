@@ -83,6 +83,9 @@
     tiff_raster_limit: "Image dimensions or colour mode are unsupported.",
     verify_image_text: "Selectable text overlays a scan. Compare it with the visible sheet.",
     pdf_raster_limit: "Images exceed the page budget. Read the original or provide a smaller copy.",
+    check_orientation: "A sideways scan was turned to read its title. Check the position on the original page.",
+    check_ocr_number: "A letter may be a digit in the drawing number. Read the full code from the original.",
+    check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
     check_status_options: "Several issue options appear together. Check which one is marked.",
     check_superseded: "The word ‘superseded’ appears on this page. Check the owner’s issue history.",
     check_preliminary: "A preliminary marking may be present. Check the issue history.",
@@ -93,7 +96,8 @@
     const el = make("div", undefined, "title-reading");
     const method = hit.method === "ocr" ? "OCR" : "PDF layout";
     const score = hit.confidence == null ? "" : "recognition score " + hit.confidence + "/100 · engine score only";
-    el.append(make("small", join([method, score, "Verify on original"])));
+    const turn = [90,270].includes(hit.rotate_ccw) ? "Read " + hit.rotate_ccw + "° anticlockwise" : "";
+    el.append(make("small", join([method, score, turn, "Verify on original"])));
     if (expanded && typeof hit.preview_png === "string" &&
         /^iVBORw0KGgo[A-Za-z0-9+/]{1,59000}={0,2}$/.test(hit.preview_png)) {
       const img = make("img");

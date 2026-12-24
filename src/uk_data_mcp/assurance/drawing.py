@@ -83,6 +83,24 @@ def identifier(value):
     return isinstance(value, str) and _ID.fullmatch(value) and value.casefold() not in PLACEHOLDERS
 
 
+def drawing_identifier(value):
+    """Also accept bracketed drawing suffixes and spaces inside a divided identifier."""
+    if identifier(value):
+        return not heading(value)
+    return (
+        isinstance(value, str)
+        and len(value) <= 80
+        and re.fullmatch(r"[A-Za-z0-9_./-]+ [A-Za-z0-9_./-]+|\S+\([A-Z0-9]{1,3}\)", value)
+        is not None
+        and drawing_number(value.replace(" ", "_"))
+        and (
+            " " not in value
+            or value.count("-") >= 3
+            or re.fullmatch("[A-Z]{2,4} [0-9]{3,6}", value) is not None
+        )
+    )
+
+
 def iso_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
         raise ValueError("Use a calendar date in YYYY-MM-DD format.")
@@ -126,7 +144,11 @@ def _normalise(key: str, value: str) -> str:
         )
     if key in {"basis", "signed"}:
         return value.casefold()
-    if not identifier(value) or (key in {"drawing_id", "revision"} and heading(value)):
+    if key == "drawing_id":
+        if not drawing_identifier(value):
+            raise ValueError
+        return value
+    if not identifier(value) or (key == "revision" and heading(value)):
         raise ValueError
     return value
 
@@ -240,18 +262,16 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             if key not in {"drawing_id", "revision", "document_type"}:
                 raise ValueError("Only title metadata can be read from a region.")
             try:
-                if (
-                    key == "drawing_id"
-                    and hit["label"] == "Drawing number (components)"
-                    and drawing_number(value.replace(" ", "_"))
-                ):
-                    normalised = value
-                else:
-                    normalised = _normalise(key, value)
+                normalised = _normalise(key, value)
             except ValueError:
                 normalised = None
             occurrence = {k: v for k, v in hit.items() if k not in {"key", "value"}}
-            occurrence.update(page=page, line=None, raw=value, normalised=normalised)
+            occurrence.update(
+                page=page,
+                line=None,
+                raw=occurrence.pop("source_text", value),
+                normalised=normalised,
+            )
             occurrences.setdefault(key, []).append(occurrence)
         if count > MAX_FIELDS:
             break
