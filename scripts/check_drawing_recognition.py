@@ -31,12 +31,15 @@ HOSTS = nh.HOSTS | {
     "moderngov.rotherham.gov.uk",
     "www.monmouthshire.gov.uk",
     "www.gov.wales",
+    "www.hull.gov.uk",
+    "planningexplorer.barnsley.gov.uk",
 }
 CASES = {
     "national": (nh.SAMPLE, "highways-20261223"),
     "scans": (PUBLIC / "drawing-scans-2026-12-24.json", "highways-scans-20261224"),
     "holdout": (PUBLIC / "drawing-holdout-2026-12-24.json", "highways-holdout-20261224"),
     "test": (PUBLIC / "drawing-test-2026-12-24.json", "highways-test-20261224"),
+    "final": (PUBLIC / "drawing-final-2026-12-24.json", "highways-final-20261224"),
 }
 CASES["raster"] = CASES["test"]
 CASES["raster_6k"] = CASES["test"]
