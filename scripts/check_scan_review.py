@@ -122,7 +122,17 @@ def variants():
 def tiff(im):
     buf = io.BytesIO()
     im.save(buf, format="TIFF", compression="tiff_deflate", dpi=(200, 200))
-    return buf.getvalue()
+    data = buf.getvalue()
+    # Some libtiff builds leave the optional byte between the final strip
+    # and the aligned directory unspecified. Canonicalise only this padding
+    # on our own generated, little-endian, single-frame fixture.
+    nh.require(data[:4] == b"II*\0", "Expected a little-endian TIFF")
+    offset = int.from_bytes(data[4:8], "little")
+    with Image.open(buf) as original:
+        end = original.tag_v2[273][-1] + original.tag_v2[279][-1]
+        nh.require(offset - end in (0, 1), "Unexpected TIFF layout")
+        nh.require(original.tobytes() == im.tobytes(), "Lossy test conversion")
+    return data[:end] + bytes(offset - end) + data[offset:]
 
 
 def samples(case, cache, fetch):
@@ -291,7 +301,9 @@ async def run(args):
     return {
         "transport": "stdio",
         "sets": sets,
-        "sources_sha256": {p.name: nh.digest(p.read_bytes()) for p in (PANEL, SOURCE)},
+        "sources_sha256": {
+            p.name: nh.digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in (PANEL, SOURCE)
+        },
     }
 
 
