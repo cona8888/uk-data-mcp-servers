@@ -63,7 +63,9 @@ def review(order, register_csv, documents):
     sources = extract_documents(documents)
     # A spatial or OCR reading still needs a human, even in an optional attachment.
     title_review = any(
-        p["problem"] == "verify_title_block" or p["problem"].startswith(("ocr_", "check_"))
+        p["problem"]
+        in {"verify_title_block", "verify_image_text", "title_area_unreadable", "pdf_raster_limit"}
+        or p["problem"].startswith(("ocr_", "check_"))
         for doc in sources.values()
         for p in doc["problems"]
     )

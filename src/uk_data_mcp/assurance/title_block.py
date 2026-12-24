@@ -7,7 +7,7 @@ No drawing identifiers, client templates or file names are used for matching.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from statistics import median
 
 
@@ -52,16 +52,18 @@ def join(words, sep=" "):
 def lines(words):
     """Group by vertical centre. Ignore isolated specks when estimating the baseline."""
     rows = []
-    baseline = None
-    for w in sorted(words, key=lambda t: t.cy):
-        # Tiny symbols elsewhere on a plan must not split a long identifier
-        # between two rows. Anchor each row to its tallest glyph.
-        if baseline is None or w.cy - baseline.cy > 0.58 * max(baseline.height, w.height):
-            rows.append([])
-            baseline = w
-        elif w.height > baseline.height:
-            baseline = w
-        rows[-1].append(w)
+    # Match compatible baselines, not just the preceding item in the PDF.
+    # Tall symbols on the plan must not fuse two lines of smaller lettering.
+    for w in sorted(words, key=lambda t: (t.cy, t.left)):
+        for row in reversed(rows[-8:]):
+            anchor = row[0]
+            if w.cy - anchor.cy <= max(0.65, 0.61 * min(anchor.height, w.height)) and max(
+                anchor.height, w.height
+            ) <= 2.6 * min(anchor.height, w.height):
+                row.append(w)
+                break
+        else:
+            rows.append([w])
     return [sorted(row, key=lambda w: w.left) for row in rows]
 
 
@@ -94,7 +96,18 @@ HEADINGS = frozenset(
 
 
 def heading(value):
-    return re.sub(r"[^a-z0-9]", "", value.casefold()) in HEADINGS
+    token = re.sub(r"[^a-z0-9]", "", value.casefold())
+    if token in HEADINGS:
+        return True
+    if not token.isalpha() or len(token) > 80:
+        return False
+    # Extraction may remove whitespace between two or more table headings.
+    # Dynamic programming bounds the work even for a long row of short labels.
+    ends = {0}
+    for i in range(len(token)):
+        if i in ends:
+            ends.update(i + len(part) for part in HEADINGS if token.startswith(part, i))
+    return len(token) in ends
 
 
 def revision(value):
@@ -193,9 +206,68 @@ def anchors(words):
     return ids, revs, status
 
 
+def _one_row(words, headers):
+    """Some footers put all seven codes across a single row, separated by rules."""
+    if sorted(headers, key=lambda w: w.left) != headers:
+        return
+    top = min(x.cy for x in headers)
+    bottom = max(x.cy for x in headers)
+    height = median(x.height for x in headers)
+    if bottom - top >= height:
+        return
+    candidates = [
+        x
+        for x in words
+        if bottom + height * 0.45 < x.cy < bottom + height * 2.8
+        and x.height >= 0.7 * height
+        and re.fullmatch("[A-Z0-9_-]{1,32}", x.text)
+        and not heading(x.text)
+        and reliable(x, 65)
+    ]
+    if not 3 <= len(candidates) <= 8:
+        return
+    if max(x.cy for x in candidates) - min(x.cy for x in candidates) > height * 0.6:
+        return
+    cells = [[] for _ in headers]
+    for word in sorted(candidates, key=lambda w: w.left):
+        bits = word.text.split("-")
+        if any(not bit for bit in bits):
+            return
+        # Dividers sometimes touch the text in the OCR stream. Only split at a
+        # visible separator, with one resulting value per labelled column.
+        matching = [i for i, v in enumerate(headers) if word.left - 3 <= v.cx <= word.right + 3]
+        if len(bits) > 1:
+            if len(bits) != len(matching):
+                return
+            for i, bit in zip(matching, bits, strict=True):
+                cells[i].append(replace(word, text=bit))
+        else:
+            ix = min(range(7), key=lambda i: abs(headers[i].cx - word.cx))
+            if abs(headers[ix].cx - word.cx) > max(30 if ix == 3 else 18, word.right - word.left):
+                return
+            cells[ix].append(word)
+    if len(cells[3]) == 2:
+        left, right = cells[3]
+        if 0 < right.left - left.right < height:
+            cells[3] = [join(cells[3])]
+    if any(len(cell) != 1 for cell in cells):
+        return
+    return [cell[0] for cell in cells]
+
+
+def _component_code(parts):
+    if not parts or not re.search(r"\d", parts[0].text) or not parts[-1].text.isdigit():
+        return
+    composed = join(parts, "-")
+    if drawing_number(composed.text.replace(" ", "_")):
+        return composed
+
+
 def segmented(words):
-    """Read divided UK drawing numbers only when both labelled component rows exist."""
-    words = [w for w in words if w.text and (w.confidence is None or w.confidence >= 45)]
+    """Read a divided number only when all seven component headers and codes exist."""
+    words = [
+        replace(w, text=w.text.strip("-")) for w in words if w.text.strip("-") and reliable(w, 45)
+    ]
     labels = [
         {"PIN", "PROJECT", "PROJECTID"},
         {"ORIGINATOR"},
@@ -207,10 +279,17 @@ def segmented(words):
     ]
     headers = []
     for alternatives in labels:
-        match = [w for w in words if w.token in alternatives]
+        match = [
+            w
+            for w in words
+            if w.token in alternatives
+            or (w.confidence is not None and "LOCATION" in alternatives and w.token == "OCATION")
+        ]
         if len(match) != 1:
             return
         headers.append(match[0])
+    if max(w.cy for w in headers) - min(w.cy for w in headers) < median(w.height for w in headers):
+        return _component_code(_one_row(words, headers))
     if max(w.cy for w in headers[:3]) >= min(w.cy for w in headers[3:]):
         return
     parts = []
@@ -227,13 +306,23 @@ def segmented(words):
                 candidates = [
                     x
                     for x in words
-                    if w.left - 3 <= x.cx < limit
+                    if (w.left - 3 if i else min(w.left - 3, headers[0].left - 30)) <= x.cx < limit
                     and 0.45 * w.height < (x.cy - w.cy) * direction < max(2.7 * w.height, 7)
                     and (len(group) != 3 or x.cy < min(v.cy for v in headers[3:]))
                     and (not parts or x.cy > max(v.cy for v in parts) + w.height * 0.5)
                     and re.fullmatch("[A-Z0-9_]{1,22}", x.text)
                     and not heading(x.text)
                 ]
+                if len(candidates) == 2 and i == 0 and len(group) == 4:
+                    # A location may include a space. It still has to be a single cell.
+                    a, b = sorted(candidates, key=lambda q: q.left)
+                    if (
+                        0 < b.left - a.right < max(a.height, b.height)
+                        and abs(a.cy - b.cy) < min(a.height, b.height) * 0.4
+                        and a.left >= w.left - 20
+                        and b.right < limit
+                    ):
+                        candidates = [join([a, b])]
                 if len(candidates) != 1:
                     break
                 row.append(candidates[0])
@@ -244,11 +333,7 @@ def segmented(words):
         if len(options) != 1:
             return
         parts.extend(options[0])
-    if not re.search(r"\d", parts[0].text) or not parts[-1].text.isdigit():
-        return
-    composed = join(parts, "-")
-    if drawing_number(composed.text):
-        return composed
+    return _component_code(parts)
 
 
 def near_words(anchor, words, limit):
@@ -283,6 +368,20 @@ def _pick(choices):
     return list(by_text.values())
 
 
+def _status_choice(words, stamp):
+    # A column or row of issue options needs a human to read its tick or highlight.
+    alternatives = {"PRELIMINARY", "CONSTRUCTION", "TENDER", "DRAFT", "PROPOSED", "APPROVAL"}
+    return any(
+        w.token in alternatives
+        and reliable(w, 65)
+        and (
+            (abs(stamp.left - w.left) < 15 and abs(stamp.cy - w.cy) < 28)
+            or (abs(stamp.cy - w.cy) < 5 and abs(stamp.left - w.left) < 95)
+        )
+        for w in words
+    )
+
+
 def status_hits(words, labels, method):
     found = []
     # Small, low-confidence flecks under scan lettering can split a stamp.
@@ -302,7 +401,7 @@ def status_hits(words, labels, method):
             else:
                 continue
             # A mention in the revision history, a note or a filename is not a status.
-            if not reliable(stamp, 65):
+            if not reliable(stamp, 65) or _status_choice(words, stamp):
                 continue
             adjacent = [
                 v
@@ -311,13 +410,34 @@ def status_hits(words, labels, method):
                 and min(abs(v.right - stamp.left), abs(v.left - stamp.right))
                 < max(8, stamp.height * 1.2)
             ]
-            if any(x.token not in {"STATUS", "STAGE"} for x in adjacent):
+            title = (
+                len(adjacent) == 1
+                and adjacent[0].token == "DRAWING"
+                and adjacent[0].left >= stamp.right
+                and any(
+                    w.token == "TITLE"
+                    and abs(w.left - stamp.left) < 40
+                    and 0 < stamp.cy - w.cy < 15
+                    for w in words
+                )
+            )
+            if not title and any(x.token not in {"STATUS", "STAGE"} for x in adjacent):
                 continue
             below = any(
                 stamp.left >= q.left - 8 and stamp.left - q.left < 53 and 0 < stamp.cy - q.cy < 30
                 for q in labels
             )
-            if below or (stamp.height >= 9 and not adjacent and stamp.left > 530):
+            inline = (
+                len(adjacent) == 1
+                and adjacent[0].token in {"STATUS", "STAGE"}
+                and adjacent[0].left < stamp.left
+            )
+            if (
+                below
+                or inline
+                or title
+                or (stamp.height >= 9 and not adjacent and stamp.left > 530)
+            ):
                 found.append(
                     hit("document_type", stamp, "As-built stamp", method, value="as-built")
                 )
@@ -334,17 +454,38 @@ def recognise(words, method, extra_cells=()):
         neighbours = [w for w in revs if w.left > ident.right and abs(w.cy - ident.cy) < 42]
         if ident.token in {"DRAWING", "DRAWI"} and not neighbours:
             continue
-        stop = min([w.left for w in neighbours if abs(w.cy - ident.cy) < 8] or [1000])
-        scope = [
-            w for w in words if ident.left - 5 <= w.cx < stop and ident.cy < w.cy < ident.cy + 44
+        stop = min(
+            [
+                w.left
+                for w in neighbours
+                if abs(w.cy - ident.cy) < 8 or (w.cy > ident.cy and w.left > ident.right + 60)
+            ]
+            or [1000]
+        )
+        # Project reference columns can sit above the revision, outside the drawing ID.
+        reference = [
+            w.left
+            for w in words
+            if w.token == "PROJECT" and w.left > ident.right + 50 and abs(w.cy - ident.cy) < 6
         ]
-        split = segmented(scope) if 7 <= len(scope) < 130 else None
+        if reference:
+            stop = min(stop, *reference)
+        scope = [
+            w
+            for w in words
+            if ident.left - 5 <= w.cx < stop and ident.cy + 1 < w.cy < ident.cy + 53
+        ]
+        component_scope = [w for w in scope if w.cy < ident.cy + 44]
+        # Keep all bottom-row headers if a taller layout has room for two lines.
+        if not any(w.token == "ROLE" for w in component_scope):
+            component_scope = scope
+        split = segmented(component_scope) if 7 <= len(component_scope) < 130 else None
         if not split and extra_cells:
             split = segmented(
                 [
                     w
                     for w in extra_cells
-                    if ident.left - 5 <= w.cx < stop and ident.cy < w.cy < ident.cy + 44
+                    if ident.left - 5 <= w.cx < stop and ident.cy + 1 < w.cy < ident.cy + 53
                 ]
             )
         if split:
@@ -363,13 +504,20 @@ def recognise(words, method, extra_cells=()):
             hits.append(hit("drawing_id", w, "Drawing number", method))
     if ids or hits:
         for anchor in revs[:15]:
-            if not any(abs(anchor.cy - a.cy) < 55 and abs(anchor.left - a.left) < 340 for a in ids):
+            if not any(
+                abs(anchor.cy - a.cy) < 55
+                and abs(anchor.left - a.left) < 340
+                and (a.token not in {"DRAWING", "DRAWI"} or a.left < anchor.left)
+                for a in ids
+            ):
                 continue
             options = [
                 w
                 for w in near_words(anchor, words, 1000)
                 if revision(w.text)
                 and reliable(w, 75)
+                # High-risk O/0 and I/1 pairs are left for review, never silently corrected.
+                and not (method == "ocr" and re.fullmatch(r"[A-Z][OI][0-9]+", w.text))
                 and w.height >= anchor.height * 0.7
                 and w.left < anchor.right + max(20, anchor.height * 3)
             ]
@@ -388,13 +536,18 @@ def recognise(words, method, extra_cells=()):
 
 def status_warnings(words):
     """Surface literal adverse issue marks. Absence never certifies a current issue."""
+    options = any(
+        w.token in {"ASBUILT", "ASCONSTRUCTED"} and _status_choice(words, w) for w in words
+    )
     return sorted(
-        {
+        ({"check_status_options"} if options else set())
+        | {
             "check_" + w.token.lower()
             for w in words
             if w.token
             in {"SUPERSEDED", "WITHDRAWN", "OBSOLETE", "CANCELLED", "PRELIMINARY", "VOID"}
             and reliable(w, 75)
+            and not (options and w.token == "PRELIMINARY")
             and w.height >= 5
         }
     )

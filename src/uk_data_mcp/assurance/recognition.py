@@ -14,6 +14,8 @@ from .title_block import Word, anchors, recognise, status_hits, status_warnings,
 # Coordinates for every format use the visible page, top left to bottom right.
 CORNER = (780, 610, 1000, 1000)
 FOOT = (580, 880, 1000, 1000)
+DETAIL = (780, 850, 1000, 985)
+LOWER = (510, 875, 1000, 955)
 WIDE = (450, 740, 1000, 1000)
 MAX_PIXELS = 72_000_000
 MAX_OCR_PAGES = 4
@@ -157,24 +159,48 @@ def component_pass(api, im, words):
 def scan(source, api):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
-    more = component_pass(api, im, words)
-    hits = recognise(words, "ocr", more)
+    hits = recognise(words, "ocr", component_pass(api, im, words))
     warnings = status_warnings(words)
-    if not any(x["key"] == "drawing_id" for x in hits):
-        # Some templates run across the foot of the sheet. A wider pass can
-        # recover labels clipped by the first crop. Preserve both readings
-        # if they disagree. Never fill a cell from a different page.
-        wide = region(source, WIDE, edge=5200)
-        if wide.getextrema()[0] < 244:
-            alt = tess_words(api, wide, WIDE)
-            warnings.extend(status_warnings(alt))
-            for alt_hit in recognise(alt, "ocr"):
-                if not any(
-                    alt_hit["key"] == v["key"] and alt_hit["value"] == v["value"] for v in hits
+
+    def has(name):
+        return any(v["key"] == name for v in hits)
+
+    def inspect(rect, edge):
+        patch = region(source, rect, edge)
+        if patch.getextrema()[0] >= 244:
+            return []
+        extra = tess_words(api, patch, rect)
+        warnings.extend(status_warnings(extra))
+        for item in recognise(extra, "ocr"):
+            if not any((x["key"], x["value"]) == (item["key"], item["value"]) for x in hits):
+                hits.append(item)
+        return extra
+
+    if not has("drawing_id"):
+        # First try small labels at higher resolution, then a wide footer.
+        # A wide template starting outside this crop must not contribute a
+        # truncated revision. A complete drawing heading is required.
+        fine = inspect(DETAIL, 8500)
+        if not has("drawing_id"):
+            wide = inspect(WIDE, 5200)
+            if not has("drawing_id"):
+                # Re-read compact divided blocks within a tighter crop.
+                labels = anchors(words)[0] + anchors(fine)[0] + anchors(wide)[0]
+                headings = [
+                    w for w in labels if w.top > 865 and w.token not in ("DRAWING", "DRAWI")
+                ]
+                if headings and any(
+                    w.token in {"ORIGINATOR", "VOLUME", "LOCATION"} for w in words + wide + fine
                 ):
-                    hits.append(alt_hit)
-    elif not any(x["key"] == "document_type" for x in hits):
-        # Older sheets often place a record stamp along the footer, left of the ID column.
+                    name = min(headings, key=lambda w: w.left)
+                    if name.left < 740:
+                        inspect(LOWER, 9500)
+                    else:
+                        x = max(0, round(name.left) - 8)
+                        y = max(0, round(name.cy) - 8)
+                        inspect((x, y, min(1000, x + 170), min(1000, y + 49)), 8400)
+    if has("drawing_id") and not has("document_type"):
+        # Older record stamps are often to the left of the drawing number.
         foot = tess_words(api, region(source, FOOT), FOOT)
         hits.extend(status_hits(foot, anchors(foot)[2], "ocr"))
         warnings.extend(status_warnings(foot))

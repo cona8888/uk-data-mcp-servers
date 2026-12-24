@@ -1,0 +1,299 @@
+{
+  "release": "2026-12-24",
+  "scope": "Single manual reading of 25 previously unused pages. Adjacent component codes joined with hyphens. Preserve leading zeros, underscores and spaces inside a cell. As-built means a visible record mark or explicit title. An unticked option is negative.",
+  "selection_sha256": "f7b956d6ed7f174dd39db978c1d82aa898c69d33794e023631e167d0e0b77d6b",
+  "files": {
+    "a66-a": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002538-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301402_P02.pdf",
+      "bytes": 2028754,
+      "sha256": "1b0d67f6c2e80d83e7a84cf08f9ac246650146fc0530d8dd109f2de804399760",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a66-b": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002566-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301004_P02.pdf",
+      "bytes": 1534482,
+      "sha256": "43243ded12299a0efccfd812375ba226a5528215a3fa3135b5223f7eafbc5f4e",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "a66-c": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002569-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301009_P02.pdf",
+      "bytes": 1332968,
+      "sha256": "40f6429066c173b968217b1a1d4b9e95f7b77dd3ae85e1b0917a37eb6cee9aec",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "derby-a": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010022-000639-TR010022_A38_6.3_Environmental_Statement_Appendices_Appendix_13.2C.pdf",
+      "bytes": 44081414,
+      "sha256": "85850b2ea996c471e186fb3004e45ded94f56358b626480bc9ba3bf4ec351c0a",
+      "total": 83,
+      "pages": [
+        38
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "derby-b": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010022-000662-TR010022_A38_7.4_Traffic_Management_Plan.pdf",
+      "bytes": 30673455,
+      "sha256": "4c64af3dee15f06c148e58fbd11767e807fd41c1c158baec823d2d0207a5b8ea",
+      "total": 56,
+      "pages": [
+        44
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5301": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5301.pdf",
+      "bytes": 5006116,
+      "sha256": "f76825261eebcde9af34c84ad496816ffefadc29dfb6bd392e2947b6b0b5d3ea",
+      "total": 10,
+      "pages": [
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5251": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5251.pdf",
+      "bytes": 1323927,
+      "sha256": "1420a132788c053f99cdfb73290d6b6da3b1c04aa88dc4c9a597587b206bbebf",
+      "total": 6,
+      "pages": [
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "dft-5185": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5185.pdf",
+      "bytes": 3141265,
+      "sha256": "2436d5d9018bfce7b3d919289dfde4d38b79372fc461bcc426f0d203f0266a7a",
+      "total": 17,
+      "pages": [
+        10
+      ],
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "dft-5371": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5371.pdf",
+      "bytes": 14554627,
+      "sha256": "e49c1609101129c5979ca44f671188ce04422e296db8b51cc720ccc25f15ee74",
+      "total": 8,
+      "pages": [
+        5
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "tfl-cycle": {
+      "url": "https://foi.tfl.gov.uk/FOI-1137-2627/CSTFLH1295-001-1200_Redacted.pdf",
+      "bytes": 10171354,
+      "sha256": "33ca3f9ca4fe43c2ee52e49e8be5742f82e68c9f38a787c4a5eac54bd2a0be82",
+      "total": 8,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "tfl-roundabout": {
+      "url": "https://foi.tfl.gov.uk/FOI-2183-2526/2183-2526-Elephant%20%26%20Castle%20Roundabout%20Removal%20RSA%204b%20Final%20Signed_Redacted.pdf",
+      "bytes": 21876422,
+      "sha256": "3274069d193b7f958c3e918babc2f7d1f4ead55232b6e505336f226a86f84bc8",
+      "total": 76,
+      "pages": [
+        46,
+        48,
+        49,
+        51
+      ],
+      "kind": "drawing",
+      "text_layer": false
+    },
+    "tfl-bow": {
+      "url": "https://foi.tfl.gov.uk/FOI-2056-2425/L1_CON999-TKJV-HGN-BOW%20ROUNDABOUT-DR-CH-0100-002.pdf",
+      "bytes": 786647,
+      "sha256": "62d30617f51397ddec940451b5c92499c05c2aa7f4711a5a5c984ef6156c7f8b",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "rotherham": {
+      "url": "https://moderngov.rotherham.gov.uk/documents/s147302/Appendix%20A.pdf",
+      "bytes": 2085933,
+      "sha256": "39c9d90966b7c42efca17ead89da285ac0bdc6987c683bbd555b9d559812c742",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    },
+    "monmouth": {
+      "url": "https://www.monmouthshire.gov.uk/app/uploads/2018/12/M043-AS-BUILT-Portrait.pdf",
+      "bytes": 704898,
+      "sha256": "01911731698645ab1b201228d7a7b4f4dc90a8528164501b47e0db45e5097a78",
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "text_layer": true
+    }
+  },
+  "targets": {
+    "a66-a@1": {
+      "drawing_id": "HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301402",
+      "revision": "P02",
+      "as_built": false
+    },
+    "a66-b@1": {
+      "drawing_id": "HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301004",
+      "revision": "P02",
+      "as_built": false
+    },
+    "a66-c@1": {
+      "drawing_id": "HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301009",
+      "revision": "P02",
+      "as_built": false
+    },
+    "derby-a@38": {
+      "drawing_id": "HE514503-ACM-DCO-A38_SW_PR_ZZ-DR-DC-0023",
+      "revision": "P02",
+      "as_built": false
+    },
+    "derby-b@44": {
+      "drawing_id": "HE514503-ACM-GEN-Z1_ZZ_ZZ_ZZ-DR-CH-0004",
+      "revision": "P01",
+      "as_built": false
+    },
+    "dft-5301@9": {
+      "drawing_id": "HE551485-MOTG-HSN-M42ML_M421-DR-CH-12002",
+      "revision": "P07",
+      "as_built": false
+    },
+    "dft-5301@10": {
+      "drawing_id": "HE551485-MOTG-HSN-M42ML_M421-DR-CH-12003",
+      "revision": "P07",
+      "as_built": false
+    },
+    "dft-5251@5": {
+      "drawing_id": "HE614830-WSP-HSN-P006_S1_ALLGENR-DR-CH-0001",
+      "revision": "P05",
+      "as_built": false
+    },
+    "dft-5251@6": {
+      "drawing_id": "HE614830-WSP-HSN-P006_S1_ALLGENR-DR-CH-0002",
+      "revision": "P05",
+      "as_built": false
+    },
+    "dft-5185@10": {
+      "drawing_id": "HE611010-AONE-HSN-M606 J3-DE-CH-1202",
+      "revision": "08",
+      "as_built": false
+    },
+    "dft-5371@5": {
+      "drawing_id": "25-DO-EXT-2468-1201",
+      "revision": "0",
+      "as_built": false
+    },
+    "tfl-cycle@1": {
+      "drawing_id": "CSTFLH1295-001-1200-001",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@2": {
+      "drawing_id": "CSTFLH1295-001-1200-002",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@3": {
+      "drawing_id": "CSTFLH1295-001-1200-003",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@4": {
+      "drawing_id": "CSTFLH1295-001-1200-004",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@5": {
+      "drawing_id": "CSTFLH1295-001-1200-005",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@6": {
+      "drawing_id": "CSTFLH1295-001-1200-006",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-cycle@7": {
+      "drawing_id": "CSTFLH1295-001-1200-007",
+      "revision": "Z",
+      "as_built": true
+    },
+    "tfl-roundabout@46": {
+      "drawing_id": "AB-GA-001",
+      "revision": "01",
+      "as_built": true
+    },
+    "tfl-roundabout@48": {
+      "drawing_id": "AB-GA-003",
+      "revision": "01",
+      "as_built": true
+    },
+    "tfl-roundabout@49": {
+      "drawing_id": "AB-GA-004",
+      "revision": "01",
+      "as_built": true
+    },
+    "tfl-roundabout@51": {
+      "drawing_id": "AB-GA-006",
+      "revision": "01",
+      "as_built": true
+    },
+    "tfl-bow@1": {
+      "drawing_id": "L1_CON999-TKJV-HGN-BOW ROUNDABOUT-DR-CH-0100002",
+      "revision": "C2",
+      "as_built": false
+    },
+    "rotherham@1": {
+      "drawing_id": "200750-N-1200-001",
+      "revision": "C2",
+      "as_built": false
+    },
+    "monmouth@1": {
+      "drawing_id": "M043/CON/AB",
+      "revision": null,
+      "as_built": true
+    }
+  }
+}

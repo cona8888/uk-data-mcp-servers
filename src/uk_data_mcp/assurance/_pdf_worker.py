@@ -71,6 +71,10 @@ def _strict(data):
     return {"pages": pages}
 
 
+class RasterLimit(ValueError):
+    pass
+
+
 def _large_image(page):
     """Check raster dimensions before allocating an OCR crop or a preview."""
     import pypdfium2 as pdf
@@ -78,12 +82,16 @@ def _large_image(page):
     from .recognition import MAX_PIXELS
 
     pixels = 0
+    area = 0
+    wide, high = page.get_size()
     for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
         w, h = image.get_px_size()
         pixels += w * h
+        left, bottom, right, top = image.get_bounds()
+        area = max(area, abs((right - left) * (top - bottom)))
         if i >= 90 or max(w, h) > 24000 or pixels > MAX_PIXELS:
-            raise ValueError("Raster budget")
-    return pixels >= 320 * 200
+            raise RasterLimit("Raster budget")
+    return pixels >= 320 * 200, area >= 0.80 * wide * high
 
 
 def read_one(encoded, reader, show):
@@ -118,20 +126,21 @@ def read_one(encoded, reader, show):
             try:
                 with closing(document[i]) as page:
                     possible_scan = len((content or "").strip()) < 150
-                    image = _large_image(page)
+                    image, full_scan = _large_image(page)
+                    empty = not (content or "").strip()
+                    has_content = image or (empty and next(page.get_objects(), None) is not None)
                     info = reader.examine(
                         page,
-                        allow_ocr=possible_scan
-                        and (
-                            image
-                            or (
-                                not (content or "").strip()
-                                and next(page.get_objects(), None) is not None
-                            )
-                        ),
+                        allow_ocr=has_content and (possible_scan or full_scan),
                         show=show,
                     )
+                    if full_scan and not empty:
+                        # Selectable text over a raster can be an unverified or
+                        # misaligned OCR layer. Keep it out of register proposals.
+                        info["issues"].append("verify_image_text")
                     regions.append(info)
+            except RasterLimit:
+                regions.append({"issues": ["pdf_raster_limit"]})
             except Exception:
                 regions.append({"issues": ["title_area_unreadable"]})
         result.update(regions=regions, format="PDF")

@@ -111,6 +111,9 @@ def test_reading_order_cannot_supply_headings_or_lose_valid_values():
         "By",
         "Suitability",
         "Approved",
+        "No.DateDescriptionDrawnChkd",
+        "DetailsDate",
+        "DateRev",
     ],
 )
 def test_heading_is_never_an_id_or_revision(name):
@@ -323,3 +326,74 @@ def test_wrong_key_from_title_reader_never_becomes_a_measurement():
             "hash",
             "synthetic",
         )
+
+
+def test_status_option_list_requires_checking_the_mark():
+    choices = [
+        Word("Status", 806, 845, 830, 852),
+        Word("PRELIMINARY", 806, 853, 870, 859),
+        Word("CONSTRUCTION", 806, 861, 888, 868),
+        Word("AS-BUILT", 806, 869, 866, 876),
+    ]
+    assert status_warnings(choices) == ["check_status_options"]
+    assert not status_hits(choices, choices[:1], "layout")
+    assert status_hits([choices[0], choices[-1]], choices[:1], "layout")
+
+
+def test_ocr_does_not_substitute_zero_for_a_letter():
+    words = [
+        Word("Drawing No", 820, 900, 860, 906, 93),
+        Word("Rev", 941, 900, 958, 906, 91),
+        Word("AA-5680", 820, 911, 863, 919, 96),
+        Word("PO7", 941, 911, 957, 919, 90),
+    ]
+    assert [v["key"] for v in recognise(words, "ocr")] == ["drawing_id"]
+    assert len(recognise(words, "layout")) == 2
+
+
+def test_single_component_row_accepts_explicit_hyphens_and_two_word_location():
+    labels = "PIN Originator Volume Location Type Role Number".split()
+    words = [
+        Word(label, x, 920, x + 10, 926, 95)
+        for label, x in zip(labels, [521, 570, 598, 647, 716, 738, 756], strict=True)
+    ]
+    words.extend(
+        Word(value, x, 932, end, 941, 92)
+        for value, x, end in [
+            ("EX7218", 521, 558),
+            ("-AAA-TSN-", 567, 617),
+            ("R1", 643, 654),
+            ("J2", 656, 663),
+            ("-DR-CH-", 714, 752),
+            ("0722", 756, 777),
+        ]
+    )
+    assert segmented(words).text == "EX7218-AAA-TSN-R1 J2-DR-CH-0722"
+    assert not segmented(words[1:])
+
+
+def test_raster_with_misleading_text_layer_is_flagged():
+    # A full-sheet raster can already contain hidden or misleading selectable text.
+    raster = tiff_pdf(tiff(Image.new("1", (1500, 1000), 1)))
+    writer = PdfWriter(clone_from=io.BytesIO(raster))
+    doc = writer.pages[0]
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    doc["/Resources"][NameObject("/Font")] = DictionaryObject(
+        {NameObject("/F"): writer._add_object(font)}
+    )
+    content = DecodedStreamObject()
+    content.set_data(
+        doc.get_contents().get_data() + b"\nBT /F 10 Tf 40 200 Td 3 Tr (Width: 20 m) Tj ET"
+    )
+    doc[NameObject("/Contents")] = writer._add_object(content)
+    b = io.BytesIO()
+    writer.write(b)
+    record = extract_documents({"issue": encoded(b.getvalue())})["issue"]
+    assert record["status"] == "partial" and "verify_image_text" in problems(record)
+    assert record["fields"]["width"]["review_required"]

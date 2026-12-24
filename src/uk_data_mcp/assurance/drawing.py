@@ -13,7 +13,7 @@ import threading
 from datetime import date
 from decimal import Decimal
 
-from .title_block import heading
+from .title_block import drawing_number, heading
 
 MAX_PDF = 3 * 1024**2
 MAX_TOTAL = 9 * 1024**2
@@ -240,7 +240,14 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             if key not in {"drawing_id", "revision", "document_type"}:
                 raise ValueError("Only title metadata can be read from a region.")
             try:
-                normalised = _normalise(key, value)
+                if (
+                    key == "drawing_id"
+                    and hit["label"] == "Drawing number (components)"
+                    and drawing_number(value.replace(" ", "_"))
+                ):
+                    normalised = value
+                else:
+                    normalised = _normalise(key, value)
             except ValueError:
                 normalised = None
             occurrence = {k: v for k, v in hit.items() if k not in {"key", "value"}}
@@ -293,7 +300,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             "value": hits[0]["normalised"] if state == "candidate" else None,
             "unit": "mm" if key in MEASURES else None,
             "occurrences": hits,
-            "review_required": any(h.get("method") for h in hits) or state != "candidate",
+            "review_required": bool(issues) or state != "candidate",
         }
     if pages and not fields:
         issues.append({"problem": "no_supported_labels", "page": None})
