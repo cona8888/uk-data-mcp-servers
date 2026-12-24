@@ -31,6 +31,7 @@ else:
 nh = check.nh
 SOURCE = check.PUBLIC / "scan-holdout-2026-12-24.json"
 PANEL = check.PUBLIC / "scan-north-dene-2026-12-24.json"
+UNSEEN = check.PUBLIC / "scan-panel-2026-12-24.json"
 HOSTS = check.HOSTS | {
     "www1.arun.gov.uk",
     "www.warwickdc.gov.uk",
@@ -40,6 +41,11 @@ HOSTS = check.HOSTS | {
     "www.lincolnshire.gov.uk",
     "democracy.kent.gov.uk",
     "www.telford.gov.uk",
+    "democracy.huntingdonshire.gov.uk",
+    "www.kirklees.gov.uk",
+    "www.north-herts.gov.uk",
+    "www2.richmond.gov.uk",
+    "www.hounslow.gov.uk",
 }
 GROUPS = ("new", "dene", "stress", "controls")
 DIMENSIONS = (
@@ -136,6 +142,11 @@ def tiff(im):
 
 
 def samples(case, cache, fetch):
+    if case == "unseen":
+        yield from check.sheets(
+            case, cache, fetch, source=(UNSEEN, "highways-panel-20261224"), hosts=HOSTS
+        )
+        return
     if case == "new":
         yield from check.sheets(
             "new", cache, fetch, source=(SOURCE, "highways-more-20261224"), hosts=HOSTS
@@ -147,6 +158,7 @@ def samples(case, cache, fetch):
             if key in panel:
                 yield key, data, {**ref, "dimensions": panel[key]}
         return
+    nh.require(case in {"stress", "controls"}, "Unknown scan group")
     for name, im, truth in variants():
         if truth != (case == "stress"):
             continue
@@ -226,6 +238,29 @@ def value_candidates(doc):
     return result
 
 
+def mark_evidence(doc, ref):
+    """Keep page identification and locating an actual mark as distinct outcomes."""
+    boxes = []
+    if check.candidate(doc["fields"], "document_type") == "as-built":
+        boxes = [
+            o["bbox"]
+            for o in doc["fields"]["document_type"]["occurrences"]
+            if o.get("page") == 1 and o.get("bbox") and o.get("normalised") == "as-built"
+        ]
+    for x, y, r, b in boxes:
+        nh.require(0 <= x < r <= 1000 and 0 <= y < b <= 1000, "Invalid mark box")
+    found = sorted(
+        {p["kind"] for p in ref["marks"] if any(contains(b, p["centre"]) for b in boxes)}
+    )
+    return {
+        "mark_boxes": boxes,
+        "mark_matches": found,
+        "has_stamp": any(p["kind"] in ("stamp", "watermark") for p in ref["marks"]),
+        "non_drawing": bool(ref.get("non_drawing")),
+        "title_only": bool(ref.get("title_only")),
+    }
+
+
 def extras(doc, ref):
     nh.require("preview_png" not in json.dumps(doc), "Unrequested image")
     readings = [check_trace(item) for item in doc.get("dimensions", [])]
@@ -234,6 +269,9 @@ def extras(doc, ref):
             doc["status"] == "partial" or all(d.get("also_in_text") for d in doc["dimensions"]),
             "Missing hold",
         )
+    if ref.get("title_only"):
+        nh.require(not ref["dimensions"], "Title-only case has dimension targets")
+        readings = []
     free = set(range(len(readings)))
     vals = value_candidates(doc)
     targets = []
@@ -254,21 +292,40 @@ def extras(doc, ref):
             free.remove(nearby[0])
         targets.append({"kind": target["kind"], "located": outcome, "value_only": value})
     return {
+        **(mark_evidence(doc, ref) if "marks" in ref else {}),
         "duplicate": bool(ref.get("duplicate_of")),
         "targets": targets,
         "readings": readings,
         "off_panel": sorted(free),
         "hint_only": bool(doc.get("stamp_hints")),
-        "form_width_mm": check.candidate(doc["fields"], "width"),
+        "form_width_mm": None if ref.get("title_only") else check.candidate(doc["fields"], "width"),
     }
 
 
 def summary(group):
-    rows = {k: v for k, v in group.items() if not v["duplicate"]}
+    rows = {k: v for k, v in group.items() if not v["duplicate"] and not v.get("non_drawing")}
     references = [t for r in rows.values() for t in r["targets"]]
+    extra = {}
+    if any("mark_matches" in v for v in rows.values()):
+        support = {k: v for k, v in group.items() if v.get("non_drawing")}
+        repeats = {k: v for k, v in group.items() if v["duplicate"]}
+        stamps = [v for v in rows.values() if v["has_stamp"]]
+        extra = {
+            "support": check.summarize(support),
+            "repeats": check.summarize(repeats),
+            "excluded_support": len(support),
+            "title_only": sum(v["title_only"] for v in rows.values()),
+            "marks_located": sum(bool(v["mark_matches"]) for v in rows.values()),
+            "stamp_pages": len(stamps),
+            "stamps_located": sum(
+                bool(set(v["mark_matches"]) & {"stamp", "watermark"}) for v in stamps
+            ),
+            "held_all": sum(bool(v["queries"]) for v in group.values()),
+        }
     return {
+        **extra,
         "included": len(rows),
-        "excluded_duplicates": len(group) - len(rows),
+        "excluded_duplicates": sum(v["duplicate"] for v in group.values()),
         "title": check.summarize(rows),
         "located": dict(Counter(t["located"] for t in references)),
         "value_only": sum(t["value_only"] for t in references),
@@ -298,18 +355,21 @@ async def run(args):
             rows = result["rows"]
             sets[case] = {"summary": summary(rows), "rows": rows}
             print(case, sets[case]["summary"], flush=True)
+    sources = [
+        f for f, case in [(PANEL, "dene"), (SOURCE, "new"), (UNSEEN, "unseen")] if case in sets
+    ]
     return {
         "transport": "stdio",
         "sets": sets,
         "sources_sha256": {
-            p.name: nh.digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in (PANEL, SOURCE)
+            p.name: nh.digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in sources
         },
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sets", choices=GROUPS, nargs="+", default=GROUPS)
+    parser.add_argument("--sets", choices=(*GROUPS, "unseen"), nargs="+", default=GROUPS)
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument(
         "--fetch", action="store_true", help="Retrieve missing public PDFs from the listed hosts"
