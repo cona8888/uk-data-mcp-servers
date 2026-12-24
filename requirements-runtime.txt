@@ -23,6 +23,12 @@ pydantic==2.14.1
 pydantic-core==2.50.1
 pyjwt==2.15.1
 pypdf==7.4.2
+pypdfium2==5.16.0
+pillow==12.3.0
+# The Linux image includes the same local OCR engine as launch.py --assurance.
+tesserocr==2.13.0
+tessdata==1.0.0
+tessdata-fast-eng==1.0.0
 python-multipart==0.0.32
 referencing==0.37.0
 rpds-py==2026.9.1

@@ -46,7 +46,7 @@ def venv_python(root: Path) -> Path:
     return root / ".venv" / directory / executable
 
 
-def ensure_environment(root: Path, *, reinstall: bool = False) -> Path:
+def ensure_environment(root: Path, *, reinstall: bool = False, ocr: bool = False) -> Path:
     """Mark installation only after pip succeeds, so interrupted setup can be retried."""
     fingerprint = source_fingerprint(root)
     python = venv_python(root)
@@ -76,12 +76,23 @@ def ensure_environment(root: Path, *, reinstall: bool = False) -> Path:
         installed = stamp.read_text(encoding="utf-8").strip()
     except (OSError, UnicodeError):
         installed = ""
-    if reinstall or installed != fingerprint:
+    has_ocr = installed == fingerprint + "+ocr"
+    if reinstall or (not has_ocr and (installed != fingerprint or ocr)):
         print("Installing Groundwork and its pinned dependencies. Internet is needed for setup "
               "and updates...", flush=True)
         try:
-            subprocess.run([str(python), "-I", "-m", "pip", "install", "."],
-                           cwd=root, check=True)
+            install = [str(python), "-I", "-m", "pip", "install"]
+            if ocr or has_ocr:
+                try:
+                    subprocess.run([*install, "--only-binary=tesserocr", ".[ocr]"],
+                                   cwd=root, check=True)
+                    fingerprint += "+ocr"
+                except subprocess.CalledProcessError:
+                    print("OCR setup failed. Trying the text and layout reader only. "
+                          "Run --assurance again to retry OCR setup.", flush=True)
+                    subprocess.run([*install, "."], cwd=root, check=True)
+            else:
+                subprocess.run([*install, "."], cwd=root, check=True)
         except subprocess.CalledProcessError as exc:
             raise LaunchError(
                 "Setup did not finish. Check the pip message above and your internet connection, "
@@ -178,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         if sys.version_info < (3, 11):
             raise LaunchError("Install Python 3.11 or newer, then run this command again.")
         root = Path(__file__).resolve().parent
-        python = ensure_environment(root, reinstall=args.reinstall)
+        python = ensure_environment(root, reinstall=args.reinstall, ocr=args.assurance)
         preferred = DEFAULT_PORT if args.port is None else args.port
         port = choose_port(preferred, allow_fallback=args.port is None)
         if preferred and port != preferred:

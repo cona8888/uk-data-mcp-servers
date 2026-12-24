@@ -29,7 +29,7 @@
             <select id="mode">
               <option value="demo">Fictional examples</option>
               <option value="own">My work package</option>
-              <option value="extract">Inspect one PDF</option>
+              <option value="extract">Inspect a drawing</option>
             </select>
           </label>
           <section id="demo-inputs">
@@ -53,33 +53,39 @@
             <a id="inputs" class="file-link" download href="/api/assurance/examples/substation/first">Download input files (.zip)</a>
           </section>
           <section id="own-inputs" hidden>
-            <p class="quiet">Use the JSON and CSV templates from an example ZIP. Choose the issued and returned drawings separately. Each attachment is one PDF.</p>
+            <p class="quiet">Use the JSON and CSV templates from an example ZIP. Choose the issued and returned drawings separately. Attach one PDF or single-page TIFF for each role.</p>
             <form id="package" autocomplete="off">
               <label class="field">Owner work order · JSON<input id="order" type="file" accept=".json,application/json" required></label>
               <label class="field">Asset register · CSV<input id="register" type="file" accept=".csv,text/csv" required></label>
-              <label class="field">Issued as-built<input id="issued" type="file" accept=".pdf,application/pdf" required></label>
-              <label class="field">Contractor return<input id="returned" type="file" accept=".pdf,application/pdf" required></label>
+              <label class="field">Issued as-built<input id="issued" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff" required></label>
+              <label class="field">Contractor return<input id="returned" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff" required></label>
               <h3 class="label">Available attachments</h3>
               <p class="quiet">Leave absent items blank. The work order sets which ones are required.</p>
-              <label class="field">Inspection<input id="inspection" type="file" accept=".pdf,application/pdf"></label>
-              <label class="field">Survey<input id="survey" type="file" accept=".pdf,application/pdf"></label>
-              <label class="field">Test certificate<input id="test_certificate" type="file" accept=".pdf,application/pdf"></label>
-              <label class="field">Photo record index<input id="photo_record" type="file" accept=".pdf,application/pdf"></label>
+              <label class="field">Inspection<input id="inspection" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff"></label>
+              <label class="field">Survey<input id="survey" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff"></label>
+              <label class="field">Test certificate<input id="test_certificate" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff"></label>
+              <label class="field">Photo record index<input id="photo_record" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff"></label>
               <button type="submit" class="primary">Review work package</button>
             </form>
           </section>
           <section id="extract-inputs" hidden>
+            <h3 class="label">Try a fictional footway drawing</h3>
+            <div class="title-examples">
+              <button id="try-layout" type="button">Read PDF</button>
+              <button id="try-scan" type="button">Read scan</button>
+            </div>
+            <p class="quiet">Both versions show the same drawing. Compare their results or choose your own file below.</p>
             <form id="single" autocomplete="off">
-              <label class="field">Drawing or evidence PDF<input id="pdf" type="file" accept=".pdf,application/pdf" required></label>
-              <button type="submit" class="primary">Extract labelled fields</button>
+              <label class="field">PDF or single-page TIFF<input id="pdf" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff" required></label>
+              <button type="submit" class="primary">Read drawing</button>
             </form>
-            <p class="quiet">Looks for explicit labels such as Asset ID, Revision, Width and End chainage. Check the extracted text against the original.</p>
+            <p class="quiet">Check the drawing number, revision and as-built marking against the highlighted areas. Use the original sheet if a crop is missing.</p>
           </section>
           <button type="button" id="clear" class="reset" hidden>Clear files and results</button>
         </div>
         <details class="panel help">
           <summary>File limits and privacy</summary>
-          <p>Selectable text only. No OCR, drawing scale or digital signature checks. Up to 3 MiB and 12 pages per PDF, 9 MiB across PDFs. Use one asset per review.</p>
+          <p>Local OCR can check up to four scanned title blocks per review. Dimensions require labelled PDF text. Up to 3 MiB per file, 12 pages per PDF and 9 MiB in total. Use one asset per review.</p>
           <p>Only use authorised files on a trusted computer. The local server reads these inputs in memory and makes no external calls. Keep downloads under your own document controls.</p>
           <p>Check every result against the source. The software cannot accept work, update a register or authorise site activity.</p>
         </details>

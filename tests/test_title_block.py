@@ -1,0 +1,325 @@
+"""Synthetic sheets exercise the local worker without licensed owner documents."""
+
+from __future__ import annotations
+
+import base64
+import io
+import json
+
+import pypdfium2 as pdfium
+import pytest
+from PIL import Image
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+from starlette.testclient import TestClient
+
+from scripts.check_public_highways import tiff_pdf
+from uk_data_mcp.assurance.drawing import _extract, extract_documents
+from uk_data_mcp.assurance.examples import example
+from uk_data_mcp.assurance.exports import export
+from uk_data_mcp.assurance.recognition import Reader, region, transform
+from uk_data_mcp.assurance.review import review
+from uk_data_mcp.assurance.title_block import (
+    Word,
+    drawing_number,
+    recognise,
+    revision,
+    segmented,
+    status_hits,
+    status_warnings,
+    words_from_glyphs,
+)
+from uk_data_mcp.assurance.tools import run
+from uk_data_mcp.webapp import create_app
+
+
+def encoded(blob):
+    return base64.b64encode(blob).decode("ascii")
+
+
+def sheet(*codes, extra=()):
+    """Paint values and headings deliberately out of text-stream order."""
+    doc = PdfWriter()
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    fonts = DictionaryObject({NameObject("/F1"): doc._add_object(font)})
+    for code in codes:
+        p = doc.add_blank_page(width=2000, height=1400)
+        p[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): fonts})
+        content = DecodedStreamObject()
+        stream = []
+        positions = [
+            (1620, 106, 16, code),
+            (1620, 132, 11, "Drawing Number"),
+            (1880, 132, 11, "Revision"),
+            (1620, 290, 18, "AS BUILT"),
+            (1850, 365, 11, "SCALE"),
+            (1880, 106, 16, "C03"),
+            *extra,
+        ]
+        for x, y, sz, s in positions:
+            stream.append(f"BT /F1 {sz} Tf {x} {y} Td <{s.encode('ascii').hex()}> Tj ET")
+        content.set_data("\n".join(stream).encode("ascii"))
+        p[NameObject("/Contents")] = doc._add_object(content)
+    b = io.BytesIO()
+    doc.write(b)
+    return b.getvalue()
+
+
+def tiff(im, **kw):
+    b = io.BytesIO()
+    im.save(b, format="TIFF", compression="tiff_deflate", dpi=(200, 200), **kw)
+    return b.getvalue()
+
+
+def problems(doc):
+    return {p["problem"] for p in doc["problems"]}
+
+
+def test_reading_order_cannot_supply_headings_or_lose_valid_values():
+    result = extract_documents({"single": encoded(sheet("BX-7216"))})["single"]
+    assert result["status"] == "partial" and "verify_title_block" in problems(result)
+    assert "preview_png" not in json.dumps(result)
+    for k, expected in {
+        "drawing_id": "BX-7216",
+        "revision": "C03",
+        "document_type": "as-built",
+    }.items():
+        field = result["fields"][k]
+        assert field["value"] == expected
+        hit = field["occurrences"][0]
+        assert hit["method"] == "layout" and hit["confidence"] is None
+        assert hit["line"] is None and hit["page"] == 1
+        assert 790 < hit["bbox"][0] < 980 and 765 < hit["bbox"][1] < 970
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "SCALE",
+        "Status",
+        "Drawing",
+        "REV.",
+        "Sheet",
+        "ISSUE",
+        "Date",
+        "By",
+        "Suitability",
+        "Approved",
+    ],
+)
+def test_heading_is_never_an_id_or_revision(name):
+    assert not drawing_number(name) and not revision(name)
+    for sep in ("\n", ": ", " = "):
+        doc = _extract(
+            {"pages": [f"Drawing No{sep}{name}\nRevision{sep}{name}"]},
+            "drawing",
+            "hash",
+            "synthetic",
+        )
+        assert not any(v["value"] for v in doc["fields"].values())
+        assert doc["status"] == "partial"
+
+
+def test_conflicting_explicit_and_spatial_fields_never_select_a_winner():
+    docs = extract_documents(
+        {
+            "separate": encoded(sheet("BX-7216", "BX-7217")),
+            "same": encoded(sheet("BX-7216", extra=[(50, 1100, 14, "Drawing No: BX-7217")])),
+        },
+        include_previews=True,
+    )
+    for doc in docs.values():
+        f = doc["fields"]["drawing_id"]
+        assert f["state"] == "ambiguous" and f["value"] is None
+        assert {h["raw"] for h in f["occurrences"]} == {"BX-7216", "BX-7217"}
+        assert doc["status"] == "partial"
+    assert docs["separate"]["fields"]["revision"]["value"] == "C03"
+    assert json.dumps(docs).count("preview_png") == 5
+
+
+def test_local_inspector_shows_bounded_pixels_while_mcp_defaults_to_no_pixels():
+    payload = {"pdf_base64": encoded(sheet("BX-7216"))}
+    assert "preview_png" not in json.dumps(run("extract_asset_drawing", payload))
+    with TestClient(create_app(), base_url="http://127.0.0.1") as client:
+        response = client.post("/api/assurance/extract", json=payload)
+        assert response.status_code == 200 and "no-store" in response.headers["cache-control"]
+        out = response.json()
+        assert out["fields"]["revision"]["value"] == "C03"
+        for field in out["fields"].values():
+            if (occ := field["occurrences"][0]).get("method"):
+                blob = base64.b64decode(occ["preview_png"], validate=True)
+                assert len(blob) <= 44000
+                with Image.open(io.BytesIO(blob)) as im:
+                    assert im.format == "PNG" and im.width <= 760 and im.height <= 150
+                    assert im.getextrema()[0][0] < 100
+        assert (
+            client.post(
+                "/api/assurance/extract", json={**payload, "include_previews": True}
+            ).status_code
+            == 400
+        )
+    assert run("extract_asset_drawing", {**payload, "include_previews": "yes"})["status"] == "error"
+
+
+@pytest.mark.parametrize("role", ["issued", "returned", "inspection", "photo_record"])
+def test_unverified_title_blocks_never_clear_decision_or_propose_edits(role):
+    pack = example("highways", "revised")
+    pack["documents"][role] = encoded(sheet("EW-31", extra=[(1620, 430, 16, "SUPERSEDED")]))
+    report = review(**pack)
+    doc = report["documents"][role]
+    assert {"verify_title_block", "check_superseded"} <= problems(doc)
+    assert report["decision"] == "resolve_queries"
+    assert report["technical_acceptance"] is None and not report["register_updated"]
+    assert all(c["proposed_edit"] is None for c in report["comparisons"])
+    html = export(report, "report")
+    assert b"PDF layout" in html and b"line None" not in html
+    assert b"preview_png" not in export(report, "evidence")
+
+
+def test_cropped_and_rotated_pdf_coordinates():
+    expected = {
+        0: (100, 500, 300, 900),
+        90: (100, 100, 500, 300),
+        180: (700, 100, 900, 500),
+        270: (500, 700, 900, 900),
+    }
+    for rotation, rect in expected.items():
+        assert transform((20, 25, 40, 45), (10, 20, 110, 70), rotation) == pytest.approx(rect)
+    with pytest.raises(ValueError):
+        region(Image.new("L", (20, 10)), (10, 20, 1040, 50))
+
+
+def test_small_plan_annotations_do_not_split_a_row_of_larger_glyphs():
+    glyphs = [Word(".", 400, 940, 401, 941), Word(".", 405, 940.4, 406, 941.4)]
+    glyphs.extend(
+        Word(c, 820 + 5 * i, 936 + (i % 2) * 0.07, 825 + 5 * i, 946 + (i % 2) * 0.07)
+        for i, c in enumerate("TX34-BB-12345")
+    )
+    assert "TX34-BB-12345" in [w.text for w in words_from_glyphs(glyphs, 0.7)]
+
+
+@pytest.mark.parametrize("below", [False, True])
+def test_seven_cell_numbers_need_every_component(below):
+    words = []
+    for xs, headings, codes, y, dy in [
+        ([802, 840, 876], "Project Originator Volume", "TX21 KLJ FL", 900, 9),
+        (
+            [802, 832, 850, 870],
+            "Location Type Role Number",
+            "XX DR S 0002",
+            930 if below else 920,
+            -9 if below else 9,
+        ),
+    ]:
+        for x, h, v in zip(xs, headings.split(), codes.split(), strict=True):
+            words.extend((Word(h, x, y, x + 10, y + 5), Word(v, x, y + dy, x + 9, y + dy + 5, 91)))
+    assert segmented(words).text == "TX21-KLJ-FL-XX-DR-S-0002"
+    assert segmented(words[:-1]) is None
+    assert segmented(words + [words[-1]]) is None
+
+
+def test_notes_low_scores_and_suffixes_do_not_invent_status_or_revision():
+    title = [
+        Word("Dwg", 805, 890, 820, 896),
+        Word("No.", 823, 890, 835, 896),
+        Word("REV", 940, 890, 955, 896),
+        Word("BX-7216/AB", 806, 903, 858, 914, 88),
+    ]
+    note = [
+        Word("NOT", 800, 810, 816, 824),
+        Word("AS", 818, 810, 830, 824),
+        Word("BUILT", 833, 810, 855, 824),
+    ]
+    assert [x["key"] for x in recognise(title + note, "ocr")] == ["drawing_id"]
+    assert not status_hits([Word("AS-BUILT", 802, 843, 849, 858, 62)], [], "ocr")
+    assert status_warnings([Word("OBSOLETE", 820, 770, 860, 786, 95)]) == ["check_obsolete"]
+    assert not recognise(title[:-1] + [Word("AB-230", 805, 903, 850, 912, 24)], "ocr")
+
+
+def test_one_frame_only_and_bounded_ocr(monkeypatch):
+    im = Image.new("1", (256, 200), 1)
+    files = {
+        "multi": encoded(tiff(im, save_all=True, append_images=[im])),
+        "wide": encoded(tiff(Image.new("L", (25000, 25)))),
+    }
+    result = extract_documents(files)
+    assert problems(result["multi"]) == {"tiff_single_page_required"}
+    assert problems(result["wide"]) == {"tiff_raster_limit"}
+
+    def unavailable(self):
+        raise ImportError
+
+    monkeypatch.setattr(Reader, "engine", unavailable)
+    reader = Reader()
+    assert reader.examine(im, allow_ocr=True, show=False)["issues"] == ["ocr_unavailable"]
+    reader.remaining = 0
+    assert reader.examine(im, allow_ocr=True, show=False)["issues"] == ["ocr_page_limit"]
+
+
+def test_tiff_wrapper_really_renders_pixels_with_fractional_dpi():
+    im = Image.new("1", (1573, 1117), 1)
+    im.paste(0, (1110, 903, 1390, 1040))
+    data = tiff_pdf(tiff(im))
+    with pdfium.PdfDocument(data) as doc:
+        rendered = doc[0].render(scale=1, grayscale=True).to_pil()
+        assert rendered.getextrema() == (0, 255)
+
+
+def test_ocr_real_pixels_only_extract_sheet_metadata():
+    pytest.importorskip("tesserocr")
+    pytest.importorskip("tessdata")
+    with pdfium.PdfDocument(sheet("BX-7216", extra=[(1650, 450, 17, "Width: 22 m")])) as doc:
+        im = doc[0].render(scale=2, grayscale=True).to_pil().convert("1")
+    raw = tiff(im)
+    result = extract_documents(
+        {"scan": encoded(raw), "copy": encoded(tiff_pdf(raw))}, include_previews=True
+    )
+    for record in result.values():
+        assert record["status"] == "partial"
+        assert "verify_title_block" in problems(record)
+        assert "tesseract" in record["parser"].lower()
+        fields = record["fields"]
+        assert set(fields) <= {"drawing_id", "revision", "document_type"}
+        assert fields["drawing_id"]["value"] == "BX-7216"
+        hit = fields["drawing_id"]["occurrences"][0]
+        assert hit["method"] == "ocr" and 0 <= hit["confidence"] <= 100
+        assert hit["preview_png"]
+
+
+@pytest.mark.parametrize("kind", ["layout", "scan"])
+def test_shipped_title_examples_over_local_mcp(kind):
+    if kind == "scan":
+        pytest.importorskip("tesserocr")
+        pytest.importorskip("tessdata")
+    with TestClient(create_app(), base_url="http://127.0.0.1") as client:
+        assert client.get("/api/assurance/title-example/unknown").status_code == 404
+        sheet = client.get(f"/api/assurance/title-example/{kind}")
+        assert sheet.status_code == 200 and sheet.content.startswith(b"%PDF-")
+        doc = client.post(
+            "/api/assurance/extract", json={"pdf_base64": encoded(sheet.content)}
+        ).json()
+        assert doc["status"] == "partial" and "verify_title_block" in problems(doc)
+        expected = {"drawing_id": "BX-7216", "revision": "C03", "document_type": "as-built"}
+        for key, value in expected.items():
+            item = doc["fields"][key]
+            assert item["review_required"] and item["value"] == value
+            hit = item["occurrences"][0]
+            assert hit["method"] == ("ocr" if kind == "scan" else "layout")
+            assert hit["preview_png"] and hit["page"] == 1
+        assert "length" not in doc["fields"]
+
+
+def test_wrong_key_from_title_reader_never_becomes_a_measurement():
+    with pytest.raises(ValueError, match="title metadata"):
+        _extract(
+            {"pages": [""], "regions": [{"hits": [{"key": "width", "value": "98 m"}]}]},
+            "drawing",
+            "hash",
+            "synthetic",
+        )

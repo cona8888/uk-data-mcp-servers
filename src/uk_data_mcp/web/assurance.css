@@ -55,6 +55,8 @@ input::file-selector-button{border-radius:5px;padding:8px;background:#eef4ed;bor
 .switch button[aria-pressed=true],.primary{background:var(--dark);color:white}
 .primary:hover:not(:disabled){background:var(--green)}
 form .primary{margin-top:14px;width:100%}
+.title-examples{display:flex;flex-wrap:wrap;gap:6px}
+.title-examples button{flex:1 1 auto;background:var(--tint);color:var(--dark)}
 .reset{margin-top:15px;width:100%;font-weight:500}
 .quiet,.meta,.footnote,.help p{font-size:13px;color:var(--muted);line-height:1.55}
 .quiet,.help p{margin-top:12px}
@@ -86,7 +88,10 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 .source summary{padding:2px 0}
 .source dl{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:6px 14px}
 .source dd,.source dt{font-size:13px;margin:0}
-.source dd{font-weight:500}
+.source dd{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.title-reading{padding:7px 10px;margin:5px 0 12px;border-left:3px solid var(--green);background:var(--paper)}
+.title-reading small:first-child{margin-top:0}
+.title-reading img{display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line)}
 .source .hash{font:12px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .downloads{gap:10px;flex-wrap:wrap;margin-top:16px}
 #export-message:not(:empty){font-size:13px;margin-top:12px}
@@ -105,6 +110,8 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 }
 @media(max-width:580px){
  .local,.case svg{display:none}
+ .source dl{grid-template-columns:1fr;gap:2px}
+ .source dt{margin-top:9px;font-weight:700}
  .case{padding:10px}.brand{font-size:19px}.mast>p:last-child{font-size:15px}
  .case small{font-size:11px}.bar .frame{gap:7px}.back{font-size:13px}
  .measure dl{grid-template-columns:repeat(2,minmax(0,1fr))}

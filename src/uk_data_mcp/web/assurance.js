@@ -39,7 +39,7 @@
   }
   function busy(value) {
     active = value;
-    for (const id of ["mode", "first", "revised", "grid", "road", "clear", ...Object.keys(outputs)]) {
+    for (const id of ["mode", "first", "revised", "grid", "road", "clear", "try-layout", "try-scan", ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
     for (const form of [get("package"), get("single")]) {
@@ -71,6 +71,38 @@
     }
     return el;
   }
+  const guidance = {
+    verify_title_block: "Compare title-block candidates with the original. These readings keep the review open.",
+    ocr_unavailable: "OCR unavailable. Restart with launch.py --assurance to install local English OCR.",
+    ocr_no_title_block: "OCR found no reliable title block. Read the original manually.",
+    ocr_page_limit: "OCR reached its four-page limit. Inspect this page separately.",
+    ocr_unreadable: "OCR could not read this page. Check the original.",
+    title_area_unreadable: "The drawing layout could not be read. Check the original.",
+    strict_pdf_rejected: "PDF structure failed validation. Only visual metadata may be shown.",
+    tiff_single_page_required: "Select a single-page TIFF.",
+    tiff_raster_limit: "Image dimensions or colour mode are unsupported.",
+    no_text: "No selectable text",
+    image_only: "Image evidence only"
+  };
+  function titleEvidence(hit, key, expanded) {
+    const el = make("div", undefined, "title-reading");
+    const method = hit.method === "ocr" ? "OCR" : "PDF layout";
+    const score = hit.confidence == null ? "" : "recognition score " + hit.confidence + "/100";
+    el.append(make("small", join([method, score, "Verify on original"])));
+    if (expanded && typeof hit.preview_png === "string" &&
+        /^iVBORw0KGgo[A-Za-z0-9+/]{1,59000}={0,2}$/.test(hit.preview_png)) {
+      const img = make("img");
+      img.alt = label(key) + " highlighted on page " + hit.page;
+      img.src = "data:image/png;base64," + hit.preview_png;
+      el.append(img);
+    }
+    if (hit.bbox?.length === 4) {
+      const [left, top, right, bottom] = hit.bbox.map(x => x / 10 + "%");
+      el.append(make("small", "From top left · across " + left + "–" + right +
+        " · down " + top + "–" + bottom));
+    }
+    return el;
+  }
   function drawSource(doc, expanded) {
     const source = make("details", undefined, "source");
     source.open = expanded;
@@ -78,16 +110,17 @@
       doc.fields.reference?.value, doc.fields.submission_id?.value,
       doc.status === "partial" && "Check original"])));
     for (const p of doc.problems) {
-      source.append(make("p", join([label(p.problem), p.page && "Page " + p.page]), "exception"));
+      source.append(make("p", join([guidance[p.problem] || label(p.problem), p.page && "Page " + p.page]), "exception"));
     }
     const dl = make("dl");
     for (const [key, item] of Object.entries(doc.fields)) {
       for (const hit of item.occurrences) {
+        const location = "p." + hit.page + (hit.line == null ? "" : " line " + hit.line);
         const evidence = join([hit.raw || "Empty", item.unit && hit.normalised !== null
-          && hit.normalised + " " + item.unit, "p." + hit.page + " line " + hit.line,
-          item.state !== "candidate" && label(item.state)]);
-        dl.append(make("dt", label(key)), make("dd", evidence,
-          item.state !== "candidate" ? "exception" : ""));
+          && hit.normalised + " " + item.unit, location, item.state !== "candidate" && label(item.state)]);
+        const value = make("dd", evidence, item.state !== "candidate" ? "exception" : "");
+        if (hit.method) value.append(titleEvidence(hit, key, expanded));
+        dl.append(make("dt", label(key)), value);
       }
     }
     for (const hit of doc.callouts || []) {
@@ -95,7 +128,7 @@
         "p." + hit.page + " line " + hit.line, "Check manually"])));
     }
     source.append(dl, make("small", "SHA-256 " + doc.sha256, "hash"),
-      make("small", doc.parser + " · Verify the original PDF."));
+      make("small", doc.parser + " · Verify the original document."));
     return source;
   }
   function drawReview(report) {
@@ -147,7 +180,7 @@
     }));
     get("trace-note").textContent = join([
       "Register " + (r.record_ref || "unresolved"), r.row && "row " + r.row, r.record_date,
-      "PDF lines refer to extracted text. Confirm them against the drawing."]);
+      "Use Inspect a drawing to check recognised values against image crops."]);
     get("sources").replaceChildren(...Object.values(report.documents).map(doc => drawSource(doc, false)));
     get("trace").hidden = false;
   }
@@ -163,7 +196,7 @@
     return response;
   }
   async function pdfBytes(file) {
-    if (!file?.size || file.size > 3 * MiB) throw new Error("Choose a non-empty PDF up to 3 MiB.");
+    if (!file?.size || file.size > 3 * MiB) throw new Error("Choose a non-empty PDF or single-page TIFF up to 3 MiB.");
     const bytes = new Uint8Array(await file.arrayBuffer());
     let data = "";
     for (let i=0; i<bytes.length; i+=16384) data += String.fromCharCode(...bytes.subarray(i,i+16384));
@@ -181,7 +214,7 @@
       const file = get(role).files[0];
       if (!file) continue;
       size += file.size;
-      if (size > 9 * MiB) throw new Error("All PDFs together must fit within 9 MiB.");
+      if (size > 9 * MiB) throw new Error("All documents together must fit within 9 MiB.");
       documents[role] = await pdfBytes(file);
     }
     if (!documents.issued || !documents.returned) throw new Error("Choose both drawings.");
@@ -189,13 +222,22 @@
     // Send raw JSON text so the server can detect duplicate keys.
     return {order:await decode(order), register_csv:await decode(register), documents};
   }
-  async function run() {
+  async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;
     busy(true);
-    message("Checking the documents…", "Reading labelled text on this computer.");
+    message("Checking the documents…", "Reading the source on this computer. Scans can take a few seconds.");
     try {
-      const body = mode === "demo" ? {case:selected, stage} : await localInputs(mode);
+      const sampleURL = "/api/assurance/title-example/" + sample;
+      let body;
+      if (mode === "extract" && ["layout","scan"].includes(sample)) {
+        get("single").reset();
+        const sheet = await fetch(sampleURL);
+        if (!sheet.ok) throw new Error("The fictional drawing could not be loaded.");
+        body = {pdf_base64:await pdfBytes(await sheet.blob())};
+      } else {
+        body = mode === "demo" ? {case:selected, stage} : await localInputs(mode);
+      }
       const result = await (await post(mode === "extract" ? "extract" : "review", body)).json();
       if (requestId !== generation) return;
       get("message").hidden = true;
@@ -203,6 +245,13 @@
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
         get("sources").replaceChildren(drawSource(result, true));
+        if (sample) {
+          const link = make("a", "Open the fictional " + (sample === "layout" ? "PDF" : "scan") + " ↗", "file-link");
+          link.href = sampleURL;
+          link.target = "_blank";
+          link.rel = "noopener";
+          get("sources").append(link);
+        }
       } else {
         drawReview(result);
         lastRequest = body;
@@ -272,6 +321,8 @@
       message("Inputs changed", "Run a new check to review these files.");
     });
   }
+  get("try-layout").addEventListener("click",()=>run("layout"));
+  get("try-scan").addEventListener("click",()=>run("scan"));
   get("grid").addEventListener("click",()=>demo("substation",stage));
   get("road").addEventListener("click",()=>demo("highways",stage));
   get("first").addEventListener("click",()=>demo(selected,"first"));

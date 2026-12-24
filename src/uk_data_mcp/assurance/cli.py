@@ -24,7 +24,9 @@ def add_options(sub):
     cmd.add_argument("--stage", choices=STAGES, default="first", help="Fictional cases only")
     cmd.add_argument("--register", type=Path, help="Local owner register CSV")
     for role in TYPES:
-        cmd.add_argument("--" + role.replace("_", "-"), type=Path, help=f"Local {role} PDF")
+        cmd.add_argument(
+            "--" + role.replace("_", "-"), type=Path, help=f"Local {role} PDF or single-page TIFF"
+        )
     cmd.add_argument("--out", type=Path, help="Create this new directory for HTML, CSV and JSON")
 
 

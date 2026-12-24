@@ -210,3 +210,25 @@ def test_startup_failure_stops_owned_child_without_opening_browser(monkeypatch):
     assert launcher.main([]) == 1
     process.terminate.assert_called_once()
     browser.assert_not_called()
+
+
+def test_assurance_setup_adds_ocr_and_retries_after_wheel_failure(tmp_path, monkeypatch):
+    root = project(tmp_path)
+    installed_python(root)
+    calls = []
+
+    def run(command, **kwargs):
+        if "pip" in command:
+            calls.append(command[-1])
+            if len(calls) == 1:
+                raise subprocess.CalledProcessError(1, command)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(launcher.subprocess, "run", run)
+    launcher.ensure_environment(root, ocr=True)
+    assert calls == [".[ocr]", "."]
+    launcher.ensure_environment(root, ocr=True)
+    assert calls == [".[ocr]", ".", ".[ocr]"]
+    launcher.ensure_environment(root)
+    launcher.ensure_environment(root, ocr=True)
+    assert len(calls) == 3

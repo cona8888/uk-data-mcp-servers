@@ -38,6 +38,14 @@ def esc(x):
     return escape("Unknown" if x is None else str(x), quote=True)
 
 
+def _location(hit):
+    if not hit.get("method"):
+        return f"p.{hit['page']} line {hit['line']}"
+    method = "OCR" if hit["method"] == "ocr" else "PDF layout"
+    score = f" / OCR score {hit['confidence']}" if hit.get("confidence") is not None else ""
+    return f"p.{hit['page']} {method}{score} / check box {hit['bbox']} (top left, 0-1000)"
+
+
 def _table(head, rows):
     parts = ['<div class="scroll"><table><thead><tr>']
     parts.extend(f'<th scope="col">{esc(v)}</th>' for v in head)
@@ -169,9 +177,9 @@ def html_report(report):
         if doc["fields"]:
             parts.append(
                 _table(
-                    ["PDF page / text line", "Label", "Extracted text", "State"],
+                    ["Page and source", "Label", "Extracted text", "State"],
                     [
-                        [f"{v['page']} / {v['line']}", v["label"], v["raw"], item["state"]]
+                        [_location(v), v["label"], v["raw"], item["state"]]
                         for item in doc["fields"].values()
                         for v in item["occurrences"]
                     ],

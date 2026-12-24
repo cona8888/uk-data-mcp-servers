@@ -15,3 +15,14 @@ not relicense provider data, BGS reports, OS products, third-party geospatial
 material, restricted utility records or any model-generated analysis. Provider
 licences and attributions are recorded in `src/uk_data_mcp/sources.json` and
 returned with data. Current provider terms govern use.
+
+Groundwork uses [pypdf](https://pypi.org/project/pypdf/),
+[pypdfium2 and PDFium](https://pypi.org/project/pypdfium2/), and
+[Pillow](https://pypi.org/project/Pillow/) for local document reading and crops.
+The optional OCR installation uses [tesserocr](https://pypi.org/project/tesserocr/),
+[Tesseract](https://github.com/tesseract-ocr/tesseract),
+[tessdata](https://pypi.org/project/tessdata/) and the
+[English fast language data](https://github.com/tesseract-ocr/tessdata_fast)
+packaged by [tessdata.fast-eng](https://pypi.org/project/tessdata.fast-eng/).
+Their distributions include separate licences and third-party notices.
+No OCR service or runtime model download is needed during review.

@@ -1,4 +1,4 @@
-"""Extract only explicit, labelled PDF text. Never scale a drawing or infer a unit."""
+"""Extract explicit labels and review-only title metadata. Never infer dimensions."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ import sys
 import threading
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
+
+from .title_block import heading
 
 MAX_PDF = 3 * 1024**2
 MAX_TOTAL = 9 * 1024**2
@@ -73,8 +74,8 @@ _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,79}")
 PLACEHOLDERS = {"na", "n/a", "none", "unknown", "unspecified", "tbc", "tbd", "null", "missing"}
 FACTORS = {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}
 REVIEW_NOTE = (
-    "Text candidates only. Check the original drawing, dimensions, revision and evidence in context. "
-    "No optical character recognition, scaling, signature authentication or physical acceptance."
+    "Check all candidates against the original. Title-block and OCR readings require manual "
+    "verification. No drawing scaling, signature authentication or physical acceptance."
 )
 
 
@@ -125,7 +126,7 @@ def _normalise(key: str, value: str) -> str:
         )
     if key in {"basis", "signed"}:
         return value.casefold()
-    if not identifier(value):
+    if not identifier(value) or (key in {"drawing_id", "revision"} and heading(value)):
         raise ValueError
     return value
 
@@ -147,7 +148,7 @@ _SPLIT = re.compile(
 )
 
 
-def _lines(content):
+def _lines(content, spatial=False):
     """Preserve page-relative text line numbers even for split label/value cells."""
     lines = content.splitlines()
     for i, raw in enumerate(lines, start=1):
@@ -161,6 +162,13 @@ def _lines(content):
             # A label may be a separate text object just above its value.
             label = line.rstrip(":.=").strip().casefold()
             if label in NAMES:
+                # PDF reading order often places another column after a bare title header.
+                if (
+                    spatial
+                    and NAMES[label] in {"drawing_id", "revision"}
+                    and not line.endswith((":", "="))
+                ):
+                    continue
                 other = " ".join(lines[i].split()) if i < len(lines) else ""
                 # An adjacent heading or a second column cannot supply a missing value.
                 if (
@@ -192,6 +200,9 @@ def _lines(content):
             value = match[3].strip()
             # Distinguish unpunctuated labels from sentences such as "Revision identifies...".
             if not match[2]:
+                if spatial and key in {"drawing_id", "revision"} and heading(value):
+                    # Two adjacent headers flattened into one line have no field value.
+                    continue
                 if key in MEASURES:
                     if not re.match(r"[+\-0-9.]", value):
                         continue
@@ -210,14 +221,39 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
     pages = document.get("pages", [])
     if document.get("problem"):
         issues.append({"problem": document["problem"], "page": None})
+    regions = document.get("regions") or []
+    engines = set()
     count = 0
     for page, content in enumerate(pages, start=1):
+        info = regions[page - 1] if regions else {}
+        for problem in info.get("issues", []):
+            issues.append({"problem": problem, "page": page})
+        if info.get("ocr"):
+            engines.add(info["ocr"])
+        hits = info.get("hits", [])
+        for hit in hits:
+            count += 1
+            if count > MAX_FIELDS:
+                issues.append({"problem": "too_many_labels", "page": page})
+                break
+            key, value = hit["key"], hit["value"]
+            if key not in {"drawing_id", "revision", "document_type"}:
+                raise ValueError("Only title metadata can be read from a region.")
+            try:
+                normalised = _normalise(key, value)
+            except ValueError:
+                normalised = None
+            occurrence = {k: v for k, v in hit.items() if k not in {"key", "value"}}
+            occurrence.update(page=page, line=None, raw=value, normalised=normalised)
+            occurrences.setdefault(key, []).append(occurrence)
+        if count > MAX_FIELDS:
+            break
         if content is None or not content.strip():
             issues.append(
                 {"problem": "page_unreadable" if content is None else "no_text", "page": page}
             )
             continue
-        for number, key, label, value in _lines(content):
+        for number, key, label, value in _lines(content, spatial=bool(hits)):
             if key == "problem":
                 if not any(v["problem"] == label for v in issues):
                     issues.append({"problem": label, "page": page})
@@ -257,6 +293,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             "value": hits[0]["normalised"] if state == "candidate" else None,
             "unit": "mm" if key in MEASURES else None,
             "occurrences": hits,
+            "review_required": any(h.get("method") for h in hits) or state != "candidate",
         }
     if pages and not fields:
         issues.append({"problem": "no_supported_labels", "page": None})
@@ -264,7 +301,8 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
         "source": source,
         "sha256": digest,
         "page_count": len(pages) if pages else None,
-        "parser": parser,
+        "format": document.get("format", "PDF"),
+        "parser": " / ".join([document.get("parser", parser), *sorted(engines)]),
         "problems": issues,
         "fields": fields,
         "callouts": callouts,
@@ -274,29 +312,30 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
     }
 
 
-def extract_documents(documents: dict[str, str]) -> dict:
+def extract_documents(documents: dict[str, str], *, include_previews: bool = False) -> dict:
     if not 1 <= len(documents) <= MAX_DOCUMENTS:
-        raise ValueError("Supply one to six PDF documents.")
+        raise ValueError("Supply one to six PDF or single-page TIFF documents.")
     hashes = {}
     total = 0
     for name, data in documents.items():
         if not isinstance(data, str) or not 0 < len(data) <= 4 * MAX_PDF // 3:
-            raise ValueError(f"{name} must be PDF bytes as base64, up to 3 MiB.")
+            raise ValueError(f"{name} must be PDF or TIFF bytes as base64, up to 3 MiB.")
         try:
             raw = base64.b64decode(data, validate=True)
         except (binascii.Error, ValueError):
             raise ValueError(f"Invalid base64 for {name}.") from None
         total += len(raw)
         if total > MAX_TOTAL:
-            raise ValueError("The PDF bundle exceeds 9 MiB.")
+            raise ValueError("The document bundle exceeds 9 MiB.")
         hashes[name] = hashlib.sha256(raw).hexdigest()
     if not MAX_WORKERS.acquire(blocking=False):
         raise ValueError("Two extraction jobs are active. Retry after one finishes.")
     try:
-        worker = Path(__file__).with_name("_pdf_worker.py")
         result = subprocess.run(
-            [sys.executable, "-I", "-B", str(worker)],
-            input=json.dumps(list(documents.values())).encode("ascii"),
+            [sys.executable, "-I", "-B", "-m", "uk_data_mcp.assurance._pdf_worker"],
+            input=json.dumps({"files": list(documents.values()), "show": include_previews}).encode(
+                "ascii"
+            ),
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             timeout=25,
@@ -306,7 +345,7 @@ def extract_documents(documents: dict[str, str]) -> dict:
         decoded = json.loads(result.stdout)
     except (OSError, subprocess.SubprocessError, ValueError):
         raise ValueError(
-            "PDF extraction stopped. Check the documents and try a smaller pack."
+            "Document extraction stopped. Check the documents and try a smaller pack."
         ) from None
     finally:
         MAX_WORKERS.release()

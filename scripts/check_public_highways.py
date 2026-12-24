@@ -86,7 +86,7 @@ def write_pdf(writer):
     return stream.getvalue()
 
 
-def tiff_pdf(data):
+def tiff_pdf(data, *, legacy=False):
     """Preserve every original 1-bit pixel. No OCR or resampling."""
     from PIL import Image
 
@@ -111,20 +111,36 @@ def tiff_pdf(data):
         }
     )
     content = DecodedStreamObject()
-    content.set_data(f"q {w * scale} 0 0 {h * scale} 0 0 cm /Scan Do Q".encode("ascii"))
+    # Pillow DPI can be rational. Printing it directly gives e.g. "85113/25",
+    # a number followed by a PDF name. That keeps the pixels but hides the image.
+    wide, high = w * scale, h * scale
+    if not legacy:
+        wide, high = f"{float(wide):.6f}", f"{float(high):.6f}"
+    content.set_data(f"q {wide} 0 0 {high} 0 0 cm /Scan Do Q".encode("ascii"))
     page[NameObject("/Contents")] = writer._add_object(content)
     pdf = write_pdf(writer)
     decoded = pypdf.PdfReader(io.BytesIO(pdf)).pages[0]["/Resources"]["/XObject"]["/Scan"]
     require(decoded.get_data() == pixels, "Raster changed")
+    if not legacy:
+        import pypdfium2 as pdfium
+
+        with pdfium.PdfDocument(pdf) as doc:
+            sheet = doc[0]
+            image = next(sheet.get_objects())
+            bounds = image.get_bounds()
+            require(
+                all(abs(a - b) < 0.01 for a, b in zip(bounds, sheet.get_bbox(), strict=True)),
+                "Scan does not cover the visible page",
+            )
     return pdf
 
 
-def variants(spec, originals):
+def variants(spec, originals, *, legacy=False):
     for key, data in originals.items():
         info = spec["files"][key]
         yield key, data, "original"
         if info["kind"] == "tiff":
-            yield key + "@pdf", tiff_pdf(data), "wrapped"
+            yield key + "@pdf", tiff_pdf(data, legacy=legacy), "wrapped"
         if info.get("pages"):
             reader = pypdf.PdfReader(io.BytesIO(data))
             for number in info["pages"]:
@@ -185,7 +201,7 @@ def summarize(spec, rows):
     return result
 
 
-async def measure(spec, originals):
+async def measure(spec, originals, *, legacy=False):
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
@@ -222,7 +238,7 @@ async def measure(spec, originals):
             and "decision" not in missing,
             "Uncontrolled review",
         )
-        for name, data, source in variants(spec, originals):
+        for name, data, source in variants(spec, originals, legacy=legacy):
             encoded = encode(data)
             r = await invoke("extract_asset_drawing", {"pdf_base64": encoded})
             if r["status"] == "error":
@@ -281,12 +297,19 @@ def main():
     p.add_argument(
         "--fetch", action="store_true", help="Download missing sources from the named public hosts"
     )
+    p.add_argument(
+        "--legacy-wrappers",
+        action="store_true",
+        help="Replay the historical, non-rendering TIFF wrappers for comparison only",
+    )
     p.add_argument("--out", type=Path, help="Save a new diagnostic receipt")
     p.add_argument("--check", type=Path, help="Compare with a previous local receipt")
     args = p.parse_args()
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     spec = json.loads(SAMPLE.read_bytes())
-    report = asyncio.run(measure(spec, inputs(spec, args.cache, args.fetch)))
+    report = asyncio.run(
+        measure(spec, inputs(spec, args.cache, args.fetch), legacy=args.legacy_wrappers)
+    )
     print(json.dumps(report["summary"], indent=2))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

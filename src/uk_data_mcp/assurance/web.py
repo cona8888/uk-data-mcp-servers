@@ -81,6 +81,18 @@ def routes(json_body):
             headers={"Content-Disposition": f'attachment; filename="{case}-{stage}.zip"'},
         )
 
+    async def title_example(request):
+        kind = request.path_params["kind"]
+        if kind not in {"layout", "scan"}:
+            return Response(status_code=404)
+        name = f"title-{kind}.pdf"
+        sheet = files("uk_data_mcp.assurance").joinpath("samples", name)
+        return Response(
+            sheet.read_bytes(),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'inline; filename="{name}"'},
+        )
+
     async def analyse(request):
         if lock.locked():
             return JSONResponse(
@@ -103,6 +115,9 @@ def routes(json_body):
                     else {"case", "stage", "order", "register_csv", "documents"}
                 ):
                     raise ValueError("Supply original inputs. Reports and paths are not accepted.")
+                if action == "extract" and params.get("pdf_base64"):
+                    # Only the local, single-document inspector asks for source pixels.
+                    params["include_previews"] = True
                 async with asyncio.timeout(55):
                     result = await _call(tool, params)
                 if action in FORMAT:
@@ -132,5 +147,6 @@ def routes(json_body):
     return [
         *(Route(path, static) for path in STATIC),
         Route("/api/assurance/examples/{case}/{stage}", bundle),
+        Route("/api/assurance/title-example/{kind}", title_example),
         Route("/api/assurance/{action}", analyse, methods=["POST"]),
     ]

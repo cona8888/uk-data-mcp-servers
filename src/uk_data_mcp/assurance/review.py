@@ -54,13 +54,19 @@ def review(order, register_csv, documents):
     """Accept only caller-supplied inputs. All derived checks are rebuilt on each call."""
     check_order(order)
     if not isinstance(documents, dict) or not {"issued", "returned"} <= documents.keys():
-        raise ValueError("Provide issued and returned PDFs. Evidence may be left missing.")
+        raise ValueError("Provide issued and returned documents. Evidence may be left missing.")
     if set(documents) - TYPES.keys():
         raise ValueError(
             "Use issued, returned, inspection, survey, test_certificate or photo_record."
         )
     register = parse_register(register_csv, order)
     sources = extract_documents(documents)
+    # A spatial or OCR reading still needs a human, even in an optional attachment.
+    title_review = any(
+        p["problem"] == "verify_title_block" or p["problem"].startswith(("ocr_", "check_"))
+        for doc in sources.values()
+        for p in doc["problems"]
+    )
     asset = order["asset_id"]
     scope = order["measurements"]
     required = order["required_evidence"]
@@ -348,6 +354,7 @@ def review(order, register_csv, documents):
         if (
             register_ok
             and comparable
+            and not title_review
             and target != reg
             and ret == target == survey
             and survey_ok

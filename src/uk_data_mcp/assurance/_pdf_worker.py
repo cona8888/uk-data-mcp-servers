@@ -1,4 +1,4 @@
-"""Short-lived local worker. Only bounded PDF bytes in, page text out."""
+"""Short-lived document reader. Bounded local bytes only, no shared recognition state."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import sys
+from contextlib import closing
 
 MAX_PAGES = 12
 MAX_CHARS = 160_000
@@ -25,12 +26,31 @@ def _limits():
         pass
 
 
-def read_one(encoded):
+def _tiff(data, reader, show):
+    from PIL import Image
+
+    from .recognition import MAX_PIXELS
+
+    with Image.open(io.BytesIO(data), formats=("TIFF",)) as image:
+        if getattr(image, "is_animated", False):
+            return {"problem": "tiff_single_page_required"}
+        w, h = image.size
+        if (
+            w * h > MAX_PIXELS
+            or max(w, h) > 24000
+            or not 0.2 <= w / h <= 5
+            or image.mode not in ("1", "L", "RGB")
+        ):
+            return {"problem": "tiff_raster_limit"}
+        # A TIFF is image evidence only. Never interpret metadata as trusted fields.
+        image.load()
+        record = reader.examine(image, allow_ocr=True, show=show)
+    return {"pages": [""], "regions": [record], "format": "TIFF", "problem": "image_only"}
+
+
+def _strict(data):
     import pypdf
 
-    data = base64.b64decode(encoded, validate=True)
-    if not data.startswith(b"%PDF-"):
-        return {"problem": "invalid_pdf"}
     reader = pypdf.PdfReader(io.BytesIO(data), strict=True)
     if reader.is_encrypted:
         return {"problem": "encrypted_pdf"}
@@ -51,21 +71,95 @@ def read_one(encoded):
     return {"pages": pages}
 
 
+def _large_image(page):
+    """Check raster dimensions before allocating an OCR crop or a preview."""
+    import pypdfium2 as pdf
+
+    from .recognition import MAX_PIXELS
+
+    pixels = 0
+    for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
+        w, h = image.get_px_size()
+        pixels += w * h
+        if i >= 90 or max(w, h) > 24000 or pixels > MAX_PIXELS:
+            raise ValueError("Raster budget")
+    return pixels >= 320 * 200
+
+
+def read_one(encoded, reader, show):
+    import pypdf
+    import pypdfium2 as pdf
+
+    data = base64.b64decode(encoded, validate=True)
+    if data.startswith((b"II*\x00", b"MM\x00*")):
+        return _tiff(data, reader, show)
+    if not data.startswith(b"%PDF-"):
+        return {"problem": "invalid_pdf"}
+    try:
+        result = _strict(data)
+    except pypdf.errors.PdfReadError as exc:
+        # Some CAD exports repeat a dictionary key. A second reader can offer
+        # visual metadata, never trusted text or dimensions, on this narrow failure.
+        if "Multiple definitions in dictionary" not in str(exc):
+            raise
+        result = {"problem": "strict_pdf_rejected"}
+    if "problem" in result and result["problem"] != "strict_pdf_rejected":
+        return result
+    with pdf.PdfDocument(data) as document:
+        if pdf.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
+            return {"problem": "encrypted_pdf"}
+        if not 1 <= len(document) <= MAX_PAGES:
+            return {"problem": "page_limit_or_empty"}
+        pages = result.setdefault("pages", [None] * len(document))
+        if len(document) != len(pages):
+            return {"problem": "pdf_page_count_mismatch"}
+        regions = []
+        for i, content in enumerate(pages):
+            try:
+                with closing(document[i]) as page:
+                    possible_scan = len((content or "").strip()) < 150
+                    image = _large_image(page)
+                    info = reader.examine(
+                        page,
+                        allow_ocr=possible_scan
+                        and (
+                            image
+                            or (
+                                not (content or "").strip()
+                                and next(page.get_objects(), None) is not None
+                            )
+                        ),
+                        show=show,
+                    )
+                    regions.append(info)
+            except Exception:
+                regions.append({"issues": ["title_area_unreadable"]})
+        result.update(regions=regions, format="PDF")
+    return result
+
+
 def main():
     _limits()
     logging.disable(logging.CRITICAL)
     import pypdf
+    import pypdfium2 as pdf
+    from PIL import __version__ as pillow_version
 
+    from .recognition import Reader
+
+    reader = Reader()
     results = []
-    for item in json.load(sys.stdin.buffer):
+    request = json.load(sys.stdin.buffer)
+    for item in request["files"]:
         try:
-            results.append(read_one(item))
+            result = read_one(item, reader, request["show"])
+            if result.get("format") == "TIFF":
+                result["parser"] = f"Pillow {pillow_version}"
+            results.append(result)
         except Exception:
-            # Do not put untrusted object names, contents or tracebacks in the MCP response.
-            results.append({"problem": "unreadable_pdf"})
-    sys.stdout.buffer.write(
-        json.dumps({"parser": f"pypdf {pypdf.__version__}", "documents": results}).encode("ascii")
-    )
+            results.append({"problem": "unreadable_document"})
+    parser = f"pypdf {pypdf.__version__} / pypdfium2 {pdf.PYPDFIUM_INFO}"
+    sys.stdout.buffer.write(json.dumps({"parser": parser, "documents": results}).encode("ascii"))
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ function response(body) {
       detail:raw,query:"Check the record"})),
   };
 }
-async function harness() {
+async function harness(inspect=drawing) {
   const requests = [], downloads = [], faults = [];
   class Element {
     constructor(tag) {
@@ -61,12 +61,16 @@ async function harness() {
   const document = {body:new Element("body"), getElementById:id=>{
     assert.ok(nodes[id],"missing HTML control "+id);return nodes[id];}, createElement:tag=>new Element(tag)};
   const fetch=async (url,options)=>{
+    if (url.startsWith("/api/assurance/title-example/")) {
+      assert.match(url,/\/(scan|layout)$/);
+      return {ok:true,blob:async()=>file(url.split("/").at(-1))};
+    }
     assert.match(url,/^\/api\/assurance\/(review|extract|report|queries|evidence)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     requests.push({url,body});
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
-    const result=url.endsWith("extract")?{...drawing,limitations:["Check source"]}:response(body);
+    const result=url.endsWith("extract")?{...inspect,limitations:["Check source"]}:response(body);
     return {ok:true, json:async()=>result, blob:async()=>file("example")};
   };
   vm.runInNewContext(source,{document,fetch,TextDecoder,btoa,Uint8Array,
@@ -167,4 +171,42 @@ test("Server errors discard stale results, release controls and never trigger do
   await n.evidence.click();
   assert.equal(downloads.length,0);
   assert.match(n["export-message"].textContent,/Cannot regenerate/);
+});
+
+test("OCR shows the page, source crop and review limits without trusting arbitrary images",async()=>{
+  const item = src => ({state:"candidate",value:"RW-5123",occurrences:[
+    {raw:"RW-5123",page:1,line:null,method:"ocr",confidence:82,bbox:[825,901,908,924],preview_png:src}
+  ]});
+  const {n,mode}=await harness({...drawing,problems:[{problem:"verify_title_block",page:1}],
+    fields:{drawing_id:item("iVBORw0KGgoAAA=="),revision:item("https://invalid.example/") }});
+  await mode("extract");
+  n.pdf.files=[file("synthetic TIFF")];
+  await n.single.emit("submit");
+  assert.match(n.sources.textContent,/OCR.*recognition score 82\/100/);
+  assert.match(n.sources.textContent,/across 82.5%/);
+  assert.match(n.sources.textContent,/keep the review open/);
+  assert.doesNotMatch(n.sources.textContent,/line null|invalid\.example/);
+  function images(node) {
+    if (node.tag==="img") return [node];
+    return (node.children || []).flatMap(images);
+  }
+  const imgs=images(n.sources);
+  assert.equal(imgs.length,1);
+  assert.ok(imgs[0].src.startsWith("data:image/png;base64,"));
+  assert.match(imgs[0].alt,/Drawing id highlighted on page 1/);
+  await n.clear.click();
+  assert.equal(images(n.sources).length,0);
+});
+
+test("Switching to a title example clears the private upload and reads only the example",async()=>{
+  const {n,mode,requests}=await harness();
+  await mode("extract");
+  for (const kind of ["layout","scan"]) {
+    n.pdf.files=[file("private")];
+    await n["try-"+kind].click();
+    assert.equal(n.pdf.files.length,0);
+    assert.deepEqual(requests.at(-1).body,{pdf_base64:btoa(kind)});
+    assert.equal(n.sources.children.at(-1).href,"/api/assurance/title-example/"+kind);
+    assert.equal(n.exports.hidden,true);
+  }
 });

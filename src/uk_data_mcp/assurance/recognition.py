@@ -1,0 +1,273 @@
+"""Spatial and OCR evidence, used only in the time-limited document subprocess."""
+
+from __future__ import annotations
+
+import base64
+import io
+import os
+from contextlib import chdir, closing
+
+from PIL import Image, ImageDraw
+
+from .title_block import Word, anchors, recognise, status_hits, status_warnings, words_from_glyphs
+
+# Coordinates for every format use the visible page, top left to bottom right.
+CORNER = (780, 610, 1000, 1000)
+FOOT = (580, 880, 1000, 1000)
+WIDE = (450, 740, 1000, 1000)
+MAX_PIXELS = 72_000_000
+MAX_OCR_PAGES = 4
+MAX_PREVIEWS = 5
+MAX_GLYPHS = 80000
+
+
+def transform(rect, bounds, rotation):
+    """Convert PDF user space to displayed page coordinates, including non-zero crop origins."""
+    left, bottom, right, top = bounds
+    x1, y1, x2, y2 = rect
+    x0, r = (x1 - left) / (right - left), (x2 - left) / (right - left)
+    t, b = (top - y2) / (top - bottom), (top - y1) / (top - bottom)
+    if rotation == 90:
+        x0, t, r, b = 1 - b, x0, 1 - t, r
+    elif rotation == 180:
+        x0, t, r, b = 1 - r, 1 - b, 1 - x0, 1 - t
+    elif rotation == 270:
+        x0, t, r, b = t, 1 - r, b, 1 - x0
+    return (1000 * x0, 1000 * t, 1000 * r, 1000 * b)
+
+
+def native_words(page):
+    import pypdfium2 as pdf
+
+    bounds = page.get_bbox()
+    rotation = page.get_rotation()
+    chars = []
+    with closing(page.get_textpage()) as text:
+        if text.count_chars() > MAX_GLYPHS:
+            raise ValueError("Too many glyphs")
+        for i in range(text.count_chars()):
+            char = chr(pdf.raw.FPDFText_GetUnicode(text, i))
+            if not char.isprintable() or char.isspace():
+                continue
+            try:
+                x, y, r, b = transform(text.get_charbox(i, loose=True), bounds, rotation)
+            except pdf.PdfiumError:
+                continue
+            if 430 <= x < r <= 1001 and 530 <= y < b <= 1001 and b - y < 70:
+                chars.append(Word(char, x, y, r, b))
+                if len(chars) > 12000:
+                    raise ValueError("Dense title area")
+    w, h = page.get_size()
+    return words_from_glyphs(chars, h / w)
+
+
+def region(source, rect, edge=6000):
+    """Render only the requested crop. Never rasterise a sheet at its native physical scale."""
+    x0, t, r, b = (v / 1000 for v in rect)
+    if not (0 <= x0 < r <= 1 and 0 <= t < b <= 1):
+        raise ValueError("Outside page")
+    if isinstance(source, Image.Image):
+        w, h = source.size
+        patch = source.crop((round(x0 * w), round(t * h), round(r * w), round(b * h))).convert("L")
+        scale = edge / max(w, h)
+        return patch.resize((max(1, int(scale * w * (r - x0))), max(1, int(scale * h * (b - t)))))
+    w, h = source.get_size()
+    if not (1 < w < 100000 and 1 < h < 100000) or not 0.12 < w / h < 9:
+        raise ValueError("Unsupported page")
+    if edge**2 * (r - x0) * (b - t) > 5_000_000:
+        raise ValueError("Crop too large")
+    with closing(
+        source.render(
+            scale=edge / max(w, h),
+            crop=(x0 * w, (1 - b) * h, (1 - r) * w, t * h),
+            grayscale=True,
+            may_draw_forms=False,
+            draw_annots=True,
+        )
+    ) as bmp:
+        return bmp.to_pil().copy()
+
+
+def tess_words(api, img, rect, mode=11):
+    x0, t, r, b = rect
+    sx, sy = (r - x0) / img.width, (b - t) / img.height
+    api.SetPageSegMode(mode)
+    api.SetImage(img)
+    api.SetSourceResolution(250)
+    api.Recognize()
+    result = []
+    for line in api.GetTSVText(0).splitlines():
+        cols = line.split("\t")
+        if len(cols) != 12 or cols[0] != "5" or not (0 < len(cols[-1]) <= 100):
+            continue
+        x, y, w, h = map(int, cols[6:10])
+        if w > 0 and h > 0:
+            result.append(
+                Word(
+                    cols[-1],
+                    x0 + x * sx,
+                    t + y * sy,
+                    x0 + (x + w) * sx,
+                    t + (y + h) * sy,
+                    round(float(cols[10])),
+                )
+            )
+        if len(result) >= 1000:
+            raise ValueError("Dense OCR area")
+    return result
+
+
+def component_pass(api, im, words):
+    """Re-segment a multi-cell number below the detected label, before the revision column."""
+    ids, revs, _ = anchors(words)
+    x0, t, r, b = CORNER
+    for label in ids:
+        if label.token in ("DRAWING", "DRAWI"):
+            continue
+        right = [w for w in revs if abs(w.cy - label.cy) < 6 and w.left > label.right]
+        if not right:
+            continue
+        end = min(w.left for w in right)
+        nearby = [
+            w for w in words if label.left - 4 < w.cx < end and label.cy < w.cy < label.cy + 36
+        ]
+        if sum(w.token in {"LOCATION", "ROLE", "TYPE", "ORIGINATOR", "VOLUME"} for w in nearby) < 2:
+            continue
+        rect = (
+            max(x0, label.left - 2),
+            max(t, label.top - 1),
+            min(r, end - 2),
+            min(b, label.top + 30),
+        )
+        x, y, u, v = rect
+        if u - x < 30 or v - y < 12:
+            continue
+        patch = im.crop(
+            (
+                round((x - x0) * im.width / (r - x0)),
+                round((y - t) * im.height / (b - t)),
+                round((u - x0) * im.width / (r - x0)),
+                round((v - t) * im.height / (b - t)),
+            )
+        )
+        return tess_words(api, patch.resize((2 * patch.width, 2 * patch.height)), rect, 6)
+    return []
+
+
+def scan(source, api):
+    im = region(source, CORNER)
+    words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
+    more = component_pass(api, im, words)
+    hits = recognise(words, "ocr", more)
+    warnings = status_warnings(words)
+    if not any(x["key"] == "drawing_id" for x in hits):
+        # Some templates run across the foot of the sheet. A wider pass can
+        # recover labels clipped by the first crop. Preserve both readings
+        # if they disagree. Never fill a cell from a different page.
+        wide = region(source, WIDE, edge=5200)
+        if wide.getextrema()[0] < 244:
+            alt = tess_words(api, wide, WIDE)
+            warnings.extend(status_warnings(alt))
+            for alt_hit in recognise(alt, "ocr"):
+                if not any(
+                    alt_hit["key"] == v["key"] and alt_hit["value"] == v["value"] for v in hits
+                ):
+                    hits.append(alt_hit)
+    elif not any(x["key"] == "document_type" for x in hits):
+        # Older sheets often place a record stamp along the footer, left of the ID column.
+        foot = tess_words(api, region(source, FOOT), FOOT)
+        hits.extend(status_hits(foot, anchors(foot)[2], "ocr"))
+        warnings.extend(status_warnings(foot))
+    return hits, sorted(set(warnings))
+
+
+def preview(source, rect):
+    """A small lossless visual reference from a single value, with the value outlined."""
+    x0, t, r, b = rect
+    if r <= x0 or b <= t:
+        return None
+    crop = (max(0, x0 - 9), max(0, t - max(12, b - t)), min(1000, r + 9), min(1000, b + 6))
+    img = region(source, crop)
+    img.thumbnail((760, 150))
+    img = img.convert("RGB")
+    x, y, u, v = crop
+    sx, sy = img.width / (u - x), img.height / (v - y)
+    ImageDraw.Draw(img).rectangle(
+        ((x0 - x) * sx - 2, (t - y) * sy - 2, (r - x) * sx + 2, (b - y) * sy + 2),
+        outline="#00736b",
+        width=2,
+    )
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    if buf.tell() > 44000:
+        # Keep a dense background legible at reduced resolution.
+        img.thumbnail((474, 96))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+    if buf.tell() <= 44000:
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+class Reader:
+    """One short-lived instance per bundle. Never reuse an OCR engine between requests."""
+
+    def __init__(self):
+        self.api = None
+        self.remaining = MAX_OCR_PAGES
+        self.previews = MAX_PREVIEWS
+        self.version = None
+
+    def engine(self):
+        if self.api is None:
+            os.environ["OMP_THREAD_LIMIT"] = "1"
+            import tessdata
+            import tesserocr
+
+            # A relative model path supports Unicode Windows user directories.
+            # This single-threaded worker restores its cwd before reading a sheet.
+            with chdir(tessdata.data_path()):
+                self.api = tesserocr.PyTessBaseAPI(path="./", lang="eng", psm=11)
+            self.version = tesserocr.tesseract_version().splitlines()[0]
+        return self.api
+
+    def examine(self, source, *, allow_ocr, show):
+        hits = []
+        issues = []
+        ocr = None
+        raster = isinstance(source, Image.Image)
+        if not raster:
+            words = native_words(source)
+            hits = recognise(words, "layout")
+            issues.extend(status_warnings(words))
+        if not hits and allow_ocr:
+            if self.remaining <= 0:
+                issues.append("ocr_page_limit")
+            else:
+                self.remaining -= 1
+                try:
+                    api = self.engine()
+                    ocr = self.version
+                except (ImportError, OSError, RuntimeError, ValueError):
+                    issues.append("ocr_unavailable")
+                else:
+                    try:
+                        hits, warnings = scan(source, api)
+                        issues.extend(v for v in warnings if v not in issues)
+                        if not hits:
+                            issues.append("ocr_no_title_block")
+                    except Exception:
+                        issues.append("ocr_unreadable")
+        if hits:
+            issues.append("verify_title_block")
+        if show:
+            for result in hits:
+                if self.previews <= 0:
+                    break
+                try:
+                    view = preview(source, result["bbox"])
+                except Exception:
+                    continue
+                if view:
+                    result["preview_png"] = view
+                    self.previews -= 1
+        return {"hits": hits, "issues": issues, "ocr": ocr}
