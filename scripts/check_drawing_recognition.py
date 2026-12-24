@@ -67,8 +67,8 @@ def render_scan(data, edge=3000):
     return nh.tiff_pdf(out.getvalue())
 
 
-def sheets(case, root, fetch):
-    path, folder = CASES[case]
+def sheets(case, root, fetch, *, source=None, hosts=HOSTS):
+    path, folder = source or CASES[case]
     spec = json.loads(path.read_bytes())
     # Only fetch originals used by this split. The full 43-input replay is separate.
     names = {name.split("@")[0] for name in spec["targets"]}
@@ -77,7 +77,7 @@ def sheets(case, root, fetch):
         for key, info in spec["files"].items()
         if key in names and (case not in SCAN_EDGES or info["text_layer"])
     }
-    sources = nh.inputs({"files": files}, root / folder, fetch, hosts=HOSTS, max_bytes=48 * 1024**2)
+    sources = nh.inputs({"files": files}, root / folder, fetch, hosts=hosts, max_bytes=48 * 1024**2)
     readers = {}
     for name, ref in spec["targets"].items():
         key, _, part = name.partition("@")
@@ -147,10 +147,10 @@ def summarize(rows):
     }
 
 
-async def measure(client, case, root, fetch):
+async def measure(client, case, root, fetch, *, sample=None, extras=None):
     pack = nh.example("highways", "revised")
     rows = {}
-    for name, data, ref in sheets(case, root, fetch):
+    for name, data, ref in sample if sample is not None else sheets(case, root, fetch):
         encoded = nh.encode(data)
         reply = await client.call_tool("extract_asset_drawing", {"pdf_base64": encoded})
         result = reply.structured_content
@@ -185,6 +185,8 @@ async def measure(client, case, root, fetch):
             "issues": sorted({p["problem"] for p in result["problems"]}),
             "queries": sorted({q["code"] for q in check["queries"]}),
         }
+        if extras is not None:
+            rows[name].update(extras(result, ref))
         print(case, name, rows[name]["score"], flush=True)
     nh.require(rows, f"No rows in {case}")
     summary = summarize(rows)

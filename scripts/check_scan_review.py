@@ -1,0 +1,321 @@
+"""Test scan and dimension handling over stdio. No downloads without --fetch.
+
+See docs/validation/scan-review.md for definitions. Keep private files out of this runner.
+The paired stress tests are transformations of one practice sheet, not independent examples.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import io
+import json
+import logging
+import sys
+from collections import Counter
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+import pypdf
+import pypdfium2 as pdfium
+from mcp import Client, StdioServerParameters
+from PIL import Image, ImageFilter
+
+from uk_data_mcp.assurance.drawing import measurement, mm
+
+if __package__:
+    from . import check_drawing_recognition as check
+else:
+    import check_drawing_recognition as check
+
+nh = check.nh
+SOURCE = check.PUBLIC / "scan-holdout-2026-12-24.json"
+PANEL = check.PUBLIC / "scan-north-dene-2026-12-24.json"
+HOSTS = check.HOSTS | {
+    "www1.arun.gov.uk",
+    "www.warwickdc.gov.uk",
+    "planning.welhat.gov.uk",
+    "www.sandwell.gov.uk",
+    "www.milton-keynes.gov.uk",
+    "www.lincolnshire.gov.uk",
+    "democracy.kent.gov.uk",
+    "www.telford.gov.uk",
+}
+GROUPS = ("new", "dene", "stress", "controls")
+DIMENSIONS = (
+    "width",
+    "length",
+    "depth",
+    "height",
+    "thickness",
+    "diameter",
+    "clearance",
+    "span",
+    "radius",
+    "bore",
+    "cover",
+)
+
+
+def variant(data, stamp):
+    writer = pypdf.PdfWriter(clone_from=io.BytesIO(data))
+    page = writer.pages[0]
+    stream = page.get_contents()
+    original = stream.get_data()
+    assert original.count(b"(AS BUILT)") == 1
+    stream.set_data(original.replace(b"(AS BUILT)", stamp))
+    page.replace_contents(stream)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def make_scan(data):
+    with pdfium.PdfDocument(data) as doc:
+        return doc[0].render(scale=1.5, grayscale=True).to_pil().convert("L")
+
+
+def variants():
+    data = (nh.ROOT / "src/uk_data_mcp/assurance/samples/title-layout.pdf").read_bytes()
+    base = make_scan(data)
+    for k in ("plain", "pale", "skew", "fax", "uneven", "pale_skew", "low", "lower", "blur", "ccw"):
+        im = base.copy()
+        if k == "fax":
+            im = im.resize((1320, 924)).convert("1", dither=Image.Dither.NONE).convert("L")
+        if k in ("low", "lower"):
+            w = 1040 if k == "low" else 800
+            im = im.resize((w, 7 * w // 10))
+        if k == "uneven":
+            shade = (
+                Image.linear_gradient("L")
+                .resize(im.size)
+                .rotate(180)
+                .point(lambda p: 133 + round(p * 0.46))
+            )
+            im = Image.composite(shade, shade.point(lambda p: p - 42), im)
+        if k == "blur":
+            im = im.filter(ImageFilter.GaussianBlur(1.7))
+        if k in ("skew", "pale_skew"):
+            im = im.rotate(-1.65, Image.Resampling.BICUBIC, fillcolor=255)
+        if k in ("pale", "pale_skew"):
+            im = im.point(lambda v: 245 + round(v * 10 / 255))
+        if k == "ccw":
+            im = im.transpose(Image.Transpose.ROTATE_90)
+        yield k, im, True
+    for key, mark in {
+        "empty": b"()",
+        "draft": b"(DRAFT)",
+        "negation": b"(NOT AS BUILT)",
+        "superseded": b"(SUPERSEDED AS BUILT)",
+        "instruction": b"(AS BUILT DRAWING REQUIRED)",
+        "filename": b"(AS-BUILT.dwg)",
+        "suffix": b"(AB)",
+        "misspelt": b"(AS BULT)",
+        "options": b"(PRELIMINARY) Tj 0 -23 Td (CONSTRUCTION) Tj 0 -23 Td (AS BUILT)",
+        "status_date": b"(AS BUILT   24/10/2025)",
+        "wrapped_no": b"(NOT) Tj 0 -22 Td (AS BUILT)",
+        "clip_negation": b"() Tj 1 0 0 1 1520 290 Tm (NOT AS BUILT)",
+    }.items():
+        yield key, make_scan(variant(data, mark)), False
+
+
+def tiff(im):
+    buf = io.BytesIO()
+    im.save(buf, format="TIFF", compression="tiff_deflate", dpi=(200, 200))
+    return buf.getvalue()
+
+
+def samples(case, cache, fetch):
+    if case == "new":
+        yield from check.sheets(
+            "new", cache, fetch, source=(SOURCE, "highways-more-20261224"), hosts=HOSTS
+        )
+        return
+    if case == "dene":
+        panel = json.loads(PANEL.read_bytes())
+        for key, data, ref in check.sheets("national", cache, fetch):
+            if key in panel:
+                yield key, data, {**ref, "dimensions": panel[key]}
+        return
+    for name, im, truth in variants():
+        if truth != (case == "stress"):
+            continue
+        positions = []
+        for kind, value, x, y in (("width", "1800", 183, 392), ("length", "24000", 426, 585)):
+            if name == "ccw":
+                x, y = y, 1000 - x
+            if name in {"skew", "pale_skew"}:
+                # The practice drawing is 10:7, rotated clockwise by 1.65 degrees.
+                x, y = round(x - (y - 500) * 0.7 * 0.0288), round(y + (x - 500) * 0.0288 / 0.7)
+            positions.append({"kind": kind, "value_mm": value, "centre": [x, y]})
+        yield (
+            name,
+            tiff(im),
+            {
+                "drawing_id": "BX-7216",
+                "revision": "C03",
+                "as_built": truth,
+                "dimensions": positions,
+            },
+        )
+
+
+def contains(box, centre):
+    """Allow three thousandths for manual point selection and page rendering."""
+    x, y, r, b = box
+    u, v = centre
+    return x - 3 <= u <= r + 3 and y - 3 <= v <= b + 3
+
+
+def same_figure(d, ref):
+    return d["kind"] == ref["kind"] and d["value_mm"] == ref["value_mm"]
+
+
+def check_trace(item):
+    nh.require(
+        item["page"] == 1 and item["review_required"] and item["unit"] == "mm", "Unsafe dimension"
+    )
+    try:
+        n = Decimal(item["value_mm"])
+        nh.require(n.is_finite() and n > 0, "Invalid value")
+    except InvalidOperation:
+        raise ValueError("Invalid measurement") from None
+    nh.require(
+        item["method"] in {"layout", "ocr"}
+        and item["unit_basis"] in {"value", "sheet_note", "label"},
+        "Missing source",
+    )
+    x, y, r, b = item["bbox"]
+    nh.require(0 <= x < r <= 1000 and 0 <= y < b <= 1000, "Invalid figure box")
+    if item["unit_basis"] == "sheet_note":
+        note = item["unit_note"]
+        nh.require(
+            note["bbox"] and note["raw"] and note["unit"] == item["printed_unit"],
+            "Missing unit note",
+        )
+    if item["kind"] == "unassigned":
+        nh.require(item.get("line_bbox"), "Missing reference line")
+    elif not item.get("also_in_text"):
+        nh.require(item.get("label_bbox"), "Missing label")
+    return {k: item[k] for k in ("kind", "value_mm", "bbox", "method", "unit_basis")}
+
+
+def value_candidates(doc):
+    """A less strict secondary comparison accommodates the original text-only interface."""
+    result = [(d["kind"], d["value_mm"]) for d in doc.get("dimensions", [])]
+    for kind in DIMENSIONS:
+        value = check.candidate(doc["fields"], kind)
+        if value is not None:
+            result.append((kind, value))
+    for item in doc.get("callouts", []):
+        if item.get("label") == "Unassigned dimension":
+            try:
+                result.append(("unassigned", mm(measurement(item["raw"], "unassigned"))))
+            except ValueError:
+                continue
+    return result
+
+
+def extras(doc, ref):
+    nh.require("preview_png" not in json.dumps(doc), "Unrequested image")
+    readings = [check_trace(item) for item in doc.get("dimensions", [])]
+    if readings:
+        nh.require(
+            doc["status"] == "partial" or all(d.get("also_in_text") for d in doc["dimensions"]),
+            "Missing hold",
+        )
+    free = set(range(len(readings)))
+    vals = value_candidates(doc)
+    targets = []
+    for target in ref["dimensions"]:
+        nearby = [i for i in sorted(free) if contains(readings[i]["bbox"], target["centre"])]
+        matched = [i for i in nearby if same_figure(readings[i], target)]
+        exact = (target["kind"], target["value_mm"])
+        value = exact in vals
+        if value:
+            vals.remove(exact)
+        if len(nearby) == len(matched) == 1:
+            outcome = "correct"
+        elif not nearby:
+            outcome = "unresolved"
+        else:
+            outcome = "wrong" if not matched else "ambiguous"
+        if len(nearby) == 1:
+            free.remove(nearby[0])
+        targets.append({"kind": target["kind"], "located": outcome, "value_only": value})
+    return {
+        "duplicate": bool(ref.get("duplicate_of")),
+        "targets": targets,
+        "readings": readings,
+        "off_panel": sorted(free),
+        "hint_only": bool(doc.get("stamp_hints")),
+        "form_width_mm": check.candidate(doc["fields"], "width"),
+    }
+
+
+def summary(group):
+    rows = {k: v for k, v in group.items() if not v["duplicate"]}
+    references = [t for r in rows.values() for t in r["targets"]]
+    return {
+        "included": len(rows),
+        "excluded_duplicates": len(group) - len(rows),
+        "title": check.summarize(rows),
+        "located": dict(Counter(t["located"] for t in references)),
+        "value_only": sum(t["value_only"] for t in references),
+        "targets": len(references),
+        "returned": sum(len(r["readings"]) for r in rows.values()),
+        "off_panel": sum(len(r["off_panel"]) for r in rows.values()),
+        "hint_only": sum(r["hint_only"] for r in rows.values()),
+        "held": sum(bool(r["queries"]) for r in rows.values()),
+    }
+
+
+async def run(args):
+    server = StdioServerParameters(
+        command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
+    )
+    sets = {}
+    async with Client(server, read_timeout_seconds=95) as client:
+        for case in args.sets:
+            result = await check.measure(
+                client,
+                case,
+                args.cache,
+                args.fetch,
+                sample=samples(case, args.cache, args.fetch),
+                extras=extras,
+            )
+            rows = result["rows"]
+            sets[case] = {"summary": summary(rows), "rows": rows}
+            print(case, sets[case]["summary"], flush=True)
+    return {
+        "transport": "stdio",
+        "sets": sets,
+        "sources_sha256": {p.name: nh.digest(p.read_bytes()) for p in (PANEL, SOURCE)},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sets", choices=GROUPS, nargs="+", default=GROUPS)
+    parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
+    parser.add_argument(
+        "--fetch", action="store_true", help="Retrieve missing public PDFs from the listed hosts"
+    )
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--check", type=Path)
+    args = parser.parse_args()
+    logging.getLogger("pypdf").setLevel(logging.ERROR)
+    report = asyncio.run(run(args))
+    if args.out:
+        args.out.parent.mkdir(exist_ok=True, parents=True)
+        with args.out.open("x", encoding="utf8", newline="\n") as out:
+            json.dump(report, out, sort_keys=True, indent=2)
+            out.write("\n")
+    if args.check:
+        nh.require(report == json.loads(args.check.read_bytes()), "Receipt differs. Investigate.")
+        print("Matches the previous receipt.")
+
+
+if __name__ == "__main__":
+    main()

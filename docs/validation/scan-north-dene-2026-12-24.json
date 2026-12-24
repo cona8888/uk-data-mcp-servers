@@ -1,0 +1,94 @@
+{
+  "dene@36": [
+    {
+      "kind": "unassigned",
+      "value_mm": "15585",
+      "centre": [
+        253,
+        69
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "15525",
+      "centre": [
+        437,
+        69
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "15550",
+      "centre": [
+        619,
+        69
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1994",
+      "centre": [
+        669,
+        595
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1829",
+      "centre": [
+        672,
+        671
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1245",
+      "centre": [
+        672,
+        757
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "2286",
+      "centre": [
+        672,
+        772
+      ]
+    }
+  ],
+  "dene@37": [
+    {
+      "kind": "unassigned",
+      "value_mm": "10454",
+      "centre": [
+        433,
+        281
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1675",
+      "centre": [
+        306,
+        184
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1130",
+      "centre": [
+        604,
+        545
+      ]
+    },
+    {
+      "kind": "unassigned",
+      "value_mm": "1105",
+      "centre": [
+        599,
+        834
+      ]
+    }
+  ]
+}
