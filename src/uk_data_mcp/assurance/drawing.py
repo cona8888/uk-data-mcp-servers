@@ -1,4 +1,4 @@
-"""Extract explicit labels and review-only title metadata. Never infer dimensions."""
+"""Read explicit form fields. Keep spatial title and dimension evidence for review."""
 
 from __future__ import annotations
 
@@ -74,8 +74,8 @@ _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,79}")
 PLACEHOLDERS = {"na", "n/a", "none", "unknown", "unspecified", "tbc", "tbd", "null", "missing"}
 FACTORS = {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}
 REVIEW_NOTE = (
-    "Check all candidates against the original. Title-block and OCR readings require manual "
-    "verification. No drawing scaling, signature authentication or physical acceptance."
+    "Check all candidates against the original. Verify title blocks, stamps and dimensions manually. "
+    "A callout does not establish the measurement basis. No drawing scaling, signature authentication or physical acceptance."
 )
 
 
@@ -194,6 +194,12 @@ def _lines(content, spatial=False):
                 ):
                     continue
                 other = " ".join(lines[i].split()) if i < len(lines) else ""
+                if (
+                    spatial
+                    and NAMES[label] in {"drawing_id", "revision"}
+                    and (heading(other) or re.fullmatch(r"scale\s*@\s*A\d\s*:?", other, re.I))
+                ):
+                    continue
                 # An adjacent heading or a second column cannot supply a missing value.
                 if (
                     not other
@@ -222,6 +228,13 @@ def _lines(content, spatial=False):
                 continue
             key = NAMES[match[1].lower()]
             value = match[3].strip()
+            if (
+                spatial
+                and key == "drawing_id"
+                and re.match(r"^(?:[A-Z]:\\|\\\\).+\.dwg$", value, re.I)
+            ):
+                # A plotter path in the margin cannot supply a number.
+                continue
             # Distinguish unpunctuated labels from sentences such as "Revision identifies...".
             if not match[2]:
                 if spatial and key in {"drawing_id", "revision"} and heading(value):
@@ -239,9 +252,13 @@ def _lines(content, spatial=False):
 
 
 def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
+    from .dimensions import MAX_PER_DOCUMENT
+
     occurrences = {}
     issues = []
     callouts = []
+    dimensions = []
+    hints = []
     pages = document.get("pages", [])
     if document.get("problem"):
         issues.append({"problem": document["problem"], "page": None})
@@ -254,6 +271,14 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             issues.append({"problem": problem, "page": page})
         if info.get("ocr"):
             engines.add(info["ocr"])
+        for hint in info.get("stamp_hints", [])[:1]:
+            hints.append({**hint, "page": page})
+        for item in info.get("dimensions", []):
+            if len(dimensions) >= MAX_PER_DOCUMENT:
+                if not any(v["problem"] == "check_dimension_limit" for v in issues):
+                    issues.append({"problem": "check_dimension_limit", "page": page})
+                break
+            dimensions.append({**item, "page": page, "review_required": True})
         hits = info.get("hits", [])
         for hit in hits:
             count += 1
@@ -312,6 +337,26 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             )
         if count > MAX_FIELDS:
             break
+    # Pre-existing labelled PDF form values remain the source for the handback.
+    # Skip exact native duplicates. A spatial-only or OCR reading is always a
+    # review lead, even if its digits happen to agree with the register.
+    review_pages = set()
+    for d in dimensions:
+        if (
+            d["method"] == "layout"
+            and d["unit_basis"] == "value"
+            and any(
+                o["page"] == d["page"]
+                and o["normalised"] == d["value_mm"]
+                and o["line"] is not None
+                and o["label"].lower() == d["label"].lower()
+                for o in occurrences.get(d["kind"], [])
+            )
+        ):
+            d["also_in_text"] = True
+        else:
+            review_pages.add(d["page"])
+    issues.extend({"problem": "check_dimension", "page": p} for p in sorted(review_pages))
     fields = {}
     for key, hits in occurrences.items():
         distinct = {hit["normalised"] for hit in hits}
@@ -324,7 +369,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             "occurrences": hits,
             "review_required": bool(issues) or state != "candidate",
         }
-    if pages and not fields:
+    if pages and not fields and not dimensions:
         issues.append({"problem": "no_supported_labels", "page": None})
     return {
         "source": source,
@@ -335,6 +380,8 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
         "problems": issues,
         "fields": fields,
         "callouts": callouts,
+        "dimensions": dimensions,
+        "stamp_hints": hints,
         "status": "partial"
         if issues or any(v["state"] != "candidate" for v in fields.values())
         else "ok",

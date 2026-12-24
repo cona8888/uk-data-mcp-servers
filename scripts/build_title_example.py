@@ -62,7 +62,8 @@ def original():
         line(x - 11, 550, x + 11, 572)
     for x in range(224, 1360, 135):
         line(x, 453, x + 68, 453, 5)
-    text(739, 575, "24 000", 20, bold)
+    text(680, 575, "Footway length 24 m", 20, bold)
+    text(190, 844, "Footway width 1.80 m", 20, bold)
     text(194, 793, "Paved strip", 22)
     text(194, 394, "Carriageway", 22)
     text(100, 237, "Reading exercise", 24, bold, GREEN)
@@ -75,7 +76,7 @@ def original():
     text(
         100,
         153,
-        "The dimension above is unassigned. A record mark alone does not certify the work.",
+        "Check the printed dimensions and units. A record mark alone does not certify the work.",
         21,
     )
     line(1560, 48, 1560, 1352)

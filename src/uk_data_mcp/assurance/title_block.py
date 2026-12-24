@@ -196,9 +196,26 @@ def anchors(words):
                 "DWGID",
             }:
                 ids.append(w)
-            elif norm in {"DRAWING", "DWG", "DRG", "DRWG", "DRAWINGN", "DRAWI", "ORG"}:
+            elif norm in {
+                "DRAWING",
+                "DRAWINGFIGURE",
+                "DWG",
+                "DRG",
+                "DRWG",
+                "DRAWINGN",
+                "DRAWI",
+                "ORG",
+            }:
                 if following and following.token in {"NO", "N0", "ID", "NUMBER", "REF", "NR"}:
                     if norm == "ORG" and (w.confidence is None or not i):
+                        continue
+                    if (
+                        norm == "DRAWINGFIGURE"
+                        and i
+                        and row[i - 1].text.isupper()
+                        and w.left - row[i - 1].right < w.height
+                    ):
+                        ids.append(join([row[i - 1], w, following]))
                         continue
                     ids.append(
                         join([row[i - 1], w, following] if norm == "ORG" else [w, following])
@@ -388,7 +405,16 @@ def _pick(choices):
 
 def _status_choice(words, stamp):
     # A column or row of issue options needs a human to read its tick or highlight.
-    alternatives = {"PRELIMINARY", "CONSTRUCTION", "TENDER", "DRAFT", "PROPOSED", "APPROVAL"}
+    alternatives = {
+        "PRELIMINARY",
+        "CONSTRUCTION",
+        "TENDER",
+        "DRAFT",
+        "PROPOSED",
+        "APPROVAL",
+        "COMMENT",
+        "INFORMATION",
+    }
     return any(
         w.token in alternatives
         and reliable(w, 65)
@@ -400,43 +426,123 @@ def _status_choice(words, stamp):
     )
 
 
+STAMP = {"ASBUILT", "ASBUILTS", "ASCONSTRUCTED"}
+BUILT = {"BUILT", "BUILTS", "CONSTRUCTED"}
+
+
+def _stamp_words(row, i):
+    w = row[i]
+    # Do not turn the end of a path or a sentence into a stamp.
+    if re.fullmatch(r"as[-‐‑–— ]?(?:builts?|constructed)", w.text, re.I):
+        return [w]
+    if w.token == "AS" and i + 1 < len(row):
+        end = i + 1
+        if row[end].text in {"-", "–", "—", "‑"} and end + 1 < len(row):
+            end += 1
+        if (
+            re.fullmatch(r"builts?|constructed", row[end].text, re.I)
+            and row[end].left - w.right <= max(8, 1.35 * w.height)
+            and w.text.upper().rstrip("-–—‑") == "AS"
+        ):
+            return row[i : end + 1]
+    return []
+
+
 def status_hits(words, labels, method):
     found = []
+    # A form can have both a checklist and a larger, separate record mark.
+    # Never read the option itself as selected, even when its text is large.
+    options = [w for w in words if w.token in STAMP and _status_choice(words, w)]
     # Small, low-confidence flecks under scan lettering can split a stamp.
     for row in lines([w for w in words if w.height > 1.5 or reliable(w, 45)]):
         for i, w in enumerate(row):
-            if w.token in {"ASBUILT", "ASCONSTRUCTED"}:
-                stamp = w
-                rest = row[:i] + row[i + 1 :]
-            elif (
-                w.token == "AS"
-                and i + 1 < len(row)
-                and row[i + 1].token in {"BUILT", "CONSTRUCTED"}
-                and row[i + 1].left - w.right <= max(8, w.height)
-            ):
-                stamp = join(row[i : i + 2])
-                rest = row[:i] + row[i + 2 :]
-            else:
+            parts = _stamp_words(row, i)
+            if not parts:
                 continue
+            stamp = join(parts)
+            rest = row[:i] + row[i + len(parts) :]
             # A mention in the revision history, a note or a filename is not a status.
             if not reliable(stamp, 65) or _status_choice(words, stamp):
+                continue
+            if any(
+                v.token
+                in {
+                    "NOT",
+                    "NO",
+                    "NON",
+                    "ISNT",
+                    "EXCEPT",
+                    "NOTAN",
+                    "NOTAS",
+                    "VOID",
+                    "SUPERSEDED",
+                    "CANCELLED",
+                    "WITHDRAWN",
+                    "OBSOLETE",
+                    "DRAFT",
+                    "PRELIMINARY",
+                    "PROPOSED",
+                    "FOR",
+                }
+                and (
+                    (
+                        abs(v.cy - stamp.cy) < stamp.height * 0.7
+                        and -2 < stamp.left - v.right < max(24, stamp.height * 3)
+                    )
+                    or (
+                        v.token in {"NOT", "NO", "VOID", "SUPERSEDED", "CANCELLED", "WITHDRAWN"}
+                        and abs(v.cx - stamp.cx) < max(8, (stamp.right - stamp.left) / 2)
+                        and 0 < stamp.top - v.bottom < 0.95 * stamp.height
+                    )
+                )
+                for v in words
+            ):
+                continue
+            # Issue logs often contain a literal "As built" next to initials and a date.
+            if any(
+                abs(v.cy - stamp.cy) < stamp.height * 0.65
+                and re.fullmatch(r"\d{1,4}[-./]\d{1,2}[-./]\d{1,4}", v.text)
+                and abs(v.cx - stamp.cx) < 130
+                for v in rest
+            ):
                 continue
             adjacent = [
                 v
                 for v in rest
                 if v.token
+                and not (
+                    v.token == "AB"
+                    and v.right <= stamp.left
+                    and reliable(v, 80)
+                    and (
+                        any(
+                            q.token == "SUITABILITY"
+                            and abs(q.left - v.left) < 12
+                            and 0 < stamp.cy - q.cy < 20
+                            for q in labels
+                        )
+                        or any(q.text == "|" and v.right <= q.cx <= stamp.left for q in rest)
+                    )
+                )
                 and min(abs(v.right - stamp.left), abs(v.left - stamp.right))
                 < max(8, stamp.height * 1.2)
             ]
             title = (
                 len(adjacent) == 1
-                and adjacent[0].token == "DRAWING"
+                and adjacent[0].token in {"DRAWING", "DRAWINGS"}
                 and adjacent[0].left >= stamp.right
-                and any(
-                    w.token == "TITLE"
-                    and abs(w.left - stamp.left) < 40
-                    and 0 < stamp.cy - w.cy < 15
-                    for w in words
+                and not any(
+                    q.token and 0 <= q.left - adjacent[0].right < max(10, stamp.height * 1.3)
+                    for q in rest
+                )
+                and (
+                    stamp.height >= 8
+                    or any(
+                        w.token == "TITLE"
+                        and abs(w.left - stamp.left) < 40
+                        and 0 < stamp.cy - w.cy < 15
+                        for w in words
+                    )
                 )
             )
             if not title and any(x.token not in {"STATUS", "STAGE"} for x in adjacent):
@@ -445,20 +551,72 @@ def status_hits(words, labels, method):
                 stamp.left >= q.left - 8 and stamp.left - q.left < 53 and 0 < stamp.cy - q.cy < 30
                 for q in labels
             )
+            coded = any(
+                v.token == "AB"
+                and reliable(v, 80)
+                and 0 <= stamp.left - v.right <= 12
+                and any(q.text == "|" and v.right <= q.cx <= stamp.left for q in rest)
+                for v in rest
+            )
             inline = (
                 len(adjacent) == 1
                 and adjacent[0].token in {"STATUS", "STAGE"}
                 and adjacent[0].left < stamp.left
             )
+            stacked = any(
+                v.token in {"DRAWING", "DRAWINGS"}
+                and abs(v.cx - stamp.cx) <= max(5, 0.22 * (stamp.right - stamp.left))
+                and 0.65 * stamp.height < v.cy - stamp.cy < 1.95 * stamp.height
+                and 0.6 < v.height / stamp.height < 1.65
+                and reliable(v, 75)
+                for v in words
+            )
+            separate = (
+                stamp.height >= 8
+                and reliable(stamp, 85)
+                and not adjacent
+                and any(
+                    1.2 * w.height < stamp.cy - w.cy < 40
+                    and abs(stamp.cx - w.cx) < 38
+                    and stamp.height >= w.height * 1.13
+                    for w in options
+                )
+            )
+            # A nearby issue log can also contain "as built" and "construction".
+            # A distant, labelled status cell is a separate piece of evidence.
+            labelled_status = (
+                below
+                and not adjacent
+                and reliable(stamp, 80)
+                and any(
+                    v.token in {"STATUS", "STAGE", "SUITABILITY"}
+                    and abs(stamp.left - v.left) <= 8
+                    and 0 < stamp.cy - v.cy < 17
+                    for v in labels
+                )
+                and any(w.token in STAMP | BUILT and _status_choice(words, w) for w in words)
+                and not any(
+                    w.token in STAMP | BUILT
+                    and _status_choice(words, w)
+                    and abs(w.cy - stamp.cy) < 75
+                    and abs(w.cx - stamp.cx) < 112
+                    for w in words
+                )
+            )
             if (
                 below
                 or inline
                 or title
-                or (stamp.height >= 9 and not adjacent and stamp.left > 530)
+                or separate
+                or (coded and not adjacent and reliable(stamp, 75))
+                or (stacked and stamp.height >= 5 and not adjacent)
+                or (stamp.height >= 8 and not adjacent and (stamp.left > 530 or stamp.height >= 14))
             ):
-                found.append(
-                    hit("document_type", stamp, "As-built stamp", method, value="as-built")
-                )
+                item = hit("document_type", stamp, "As-built stamp", method, value="as-built")
+                item["source_text"] = stamp.text
+                if separate or labelled_status:
+                    item["separate_mark"] = True
+                found.append(item)
     return found
 
 
@@ -669,6 +827,40 @@ def _confusable(text):
     return bool(re.fullmatch(r"[A-Z]{1,2}[OI]\d+[A-Z]?", text))
 
 
+def _divided_rows(scope, method):
+    """Read two rows with complete separators, including codes printed across cells."""
+    headers = {"ORIGINATOR", "VOLUME", "LOCATION", "TYPE", "ROLE", "NUMBER"}
+    if sum(w.token in headers for w in scope) < 4:
+        return
+    runs = []
+    for row in lines(scope):
+        values = [w for w in row if re.fullmatch("[A-Z0-9_–-]+", w.text) and not heading(w.text)]
+        if not values or not any("-" in w.text or "–" in w.text for w in values):
+            continue
+        if any(not reliable(w, 72) and w.token for w in values):
+            return
+        if len(values) > 11 or any(
+            not (a.text.endswith(("-", "–")) or b.text.startswith(("-", "–")))
+            for a, b in zip(values, values[1:])
+        ):
+            return
+        runs.append(join(values, ""))
+    if len(runs) != 2 or not runs[0].text.endswith(("-", "–")):
+        return
+    a, b = runs
+    if abs(a.left - b.left) > 16 or not 0.6 < (b.cy - a.cy) / a.height < 2.4:
+        return
+    code = join(runs, "")
+    parts = code.text.replace("–", "-").split("-")
+    if not (
+        len(parts) == 7 and all(parts) and re.search("[0-9]", parts[0]) and parts[-1].isdigit()
+    ):
+        return
+    if method == "ocr" and ambiguous_ocr_number(code.text):
+        return
+    return replace(code, text="-".join(parts))
+
+
 def scan_warnings(words):
     warnings = status_warnings(words)
     for anchor in anchors(words)[1][:15]:
@@ -676,6 +868,39 @@ def scan_warnings(words):
             warnings.append("check_ocr_revision")
             break
     return warnings
+
+
+def uncertain_stamp(words):
+    """Point a reviewer to damaged lettering. Never autocorrect a status."""
+    for row in lines(words):
+        for a, b in zip(row, row[1:]):
+            if not (
+                a.token == "AS"
+                and reliable(a, 45)
+                and a.left > 610
+                and a.cy > 635
+                and 4 <= a.height < 29
+                and 0 <= b.left - a.right < max(8, a.height)
+                and re.fullmatch(r"B[UIVL1]{1,3}[LAI1]?T", b.token)
+                and b.token != "BUT"
+                and reliable(b, 25)
+            ):
+                continue
+            stamp = join([a, b])
+            if _status_choice(words, stamp) or any(
+                t is not a
+                and t is not b
+                and t.token
+                and min(abs(t.right - a.left), abs(t.left - b.right)) < max(13, a.height * 2)
+                for t in row
+            ):
+                continue
+            return {
+                "bbox": bbox(stamp),
+                "method": "ocr",
+                "confidence": stamp.confidence,
+                "review_required": True,
+            }
 
 
 def _valid_revision(word, method):
@@ -737,6 +962,8 @@ def recognise(words, method, extra_cells=()):
         if not any(w.token == "ROLE" for w in component_scope):
             component_scope = scope
         split = segmented(component_scope) if 7 <= len(component_scope) < 130 else None
+        if not split and 7 <= len(component_scope) < 130:
+            split = _divided_rows(component_scope, method)
         # On tall cells the lower headings can sit well below the codes. Require
         # an originator header and an aligned lower row before extending the search.
         if not split and any(w.token == "ORIGINATOR" for w in scope):
@@ -782,6 +1009,19 @@ def recognise(words, method, extra_cells=()):
     ids.extend(tables)
     if ids or hits:
         for anchor in revs[:15]:
+            # Exclude history rows with approval columns when another revision
+            # label is inside the number block. Initials are valid-looking codes.
+            if any(
+                abs(anchor.cy - v.cy) < anchor.height
+                and v.token in {"DRAWN", "AUTHORISED", "REVIEWED", "DESCRIPTION"}
+                and 0 < v.left - anchor.right < 95
+                for v in words
+            ) and any(
+                abs(v.left - i.left) < abs(anchor.left - i.left) and abs(v.cy - i.cy) < 55
+                for i in ids
+                for v in revs
+            ):
+                continue
             if not any(
                 abs(anchor.cy - a.cy) < 55
                 and abs(anchor.left - a.left) < 340
@@ -811,10 +1051,7 @@ def recognise(words, method, extra_cells=()):
 
 def status_warnings(words):
     """Surface literal adverse issue marks. Absence never certifies a current issue."""
-    options = any(
-        w.token in {"ASBUILT", "ASCONSTRUCTED", "BUILT", "CONSTRUCTED"} and _status_choice(words, w)
-        for w in words
-    )
+    options = any(w.token in STAMP | BUILT and _status_choice(words, w) for w in words)
     return sorted(
         ({"check_status_options"} if options else set())
         | {

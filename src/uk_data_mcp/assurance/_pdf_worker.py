@@ -132,6 +132,7 @@ def read_one(encoded, reader, show):
                     info = reader.examine(
                         page,
                         allow_ocr=has_content and (possible_scan or full_scan),
+                        mixed_image=image and not (possible_scan or full_scan),
                         show=show,
                     )
                     if full_scan and not empty:

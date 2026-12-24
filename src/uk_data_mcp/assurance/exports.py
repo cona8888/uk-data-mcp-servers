@@ -187,6 +187,31 @@ def html_report(report):
                     ],
                 )
             )
+        for hint in doc.get("stamp_hints", []):
+            parts.append(f"<p>Unclear stamp · no status assigned · {esc(_location(hint))}</p>")
+        if doc.get("dimensions"):
+            parts.append(
+                "<h4>Printed dimensions for review</h4>"
+                "<p>Check the units, detail and endpoints on the original. "
+                "Unassigned figures have no verified measurement basis. "
+                "These readings cannot authorise an edit.</p>"
+            )
+            parts.append(
+                _table(
+                    ["Page and figure box", "Label", "Printed", "In mm", "Unit evidence"],
+                    [
+                        [
+                            _location(v)
+                            + (f" / line {v['line_bbox']}" if "line_bbox" in v else ""),
+                            "Unassigned" if v["kind"] == "unassigned" else v["label"],
+                            v["raw"],
+                            v["value_mm"],
+                            _unit_location(v),
+                        ]
+                        for v in doc["dimensions"]
+                    ],
+                )
+            )
         if doc["callouts"]:
             parts.append(
                 _table(
@@ -195,6 +220,15 @@ def html_report(report):
                 )
             )
     return "".join(parts) + "</body></html>"
+
+
+def _unit_location(item):
+    if item.get("unit_note"):
+        note = item["unit_note"]
+        return f"{note['raw']} · {note['method']} · box {note['bbox']}"
+    if item["unit_basis"] == "label":
+        return f"Label ({item['printed_unit']}) · box {item['label_bbox']}"
+    return "Printed with the value"
 
 
 def queries_csv(report):

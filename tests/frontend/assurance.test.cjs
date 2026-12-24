@@ -198,6 +198,29 @@ test("OCR shows the page, source crop and review limits without trusting arbitra
   assert.equal(images(n.sources).length,0);
 });
 
+test("Dimension evidence and uncertain stamps remain review-only with the original boxes",async()=>{
+  const note={raw:"All dimensions in mm",method:"layout",bbox:[822,25,900,40]};
+  const evidence={page:2,method:"ocr",confidence:91,review_required:true,
+    bbox:[668,769,677,774],preview_png:"iVBORw0KGgoAAA=="};
+  const {n,mode}=await harness({...drawing,stamp_hints:[evidence],
+    problems:[{problem:"check_dimension",page:2},{problem:"check_stamp_text",page:2}],
+    dimensions:[
+      {...evidence,kind:"unassigned",raw:"2286",value_mm:"2286",unit_basis:"sheet_note",
+        unit_note:note,line_bbox:[605,775,739,775]},
+      {...evidence,kind:"width",label:"Footway width",raw:"1.8",value_mm:"1800",
+        unit_basis:"label",printed_unit:"m",pass:"detail"}
+    ]});
+  await mode("extract");
+  n.pdf.files=[file("synthetic TIFF")];
+  await n.single.emit("submit");
+  assert.match(n.sources.textContent,/Unclear stamp · no status assigned/);
+  assert.match(n.sources.textContent,/Unassigned figure.*2286 mm.*All dimensions in mm/);
+  assert.match(n.sources.textContent,/Dimension line on page 2.*60.5%/);
+  assert.match(n.sources.textContent,/1800 mm.*Unit in label \(m\).*Value rechecked/);
+  assert.match(n.sources.textContent,/cannot trigger a register edit/);
+  assert.equal(n.exports.hidden,true);
+});
+
 test("Switching to a title example clears the private upload and reads only the example",async()=>{
   const {n,mode,requests}=await harness();
   await mode("extract");
