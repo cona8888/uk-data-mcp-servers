@@ -29,6 +29,13 @@ Try the [substation plinth](src/uk_data_mcp/assurance/samples/substation-issued.
 or [embankment repair](src/uk_data_mcp/assurance/samples/highways-first.pdf).
 The examples are fictional. The owner decides whether to accept work or change a record.
 
+To try title-block recognition, launch with `--assurance`, choose **Inspect a
+drawing**, then **Read PDF** or **Read scan**. Groundwork highlights the
+drawing number, revision and as-built marking for you to check. In a
+[40-page test](docs/validation/title-blocks.md), it read both number and
+revision correctly on 15 of 31 eligible drawings. Check the original,
+especially for scans and as-built status.
+
 ## What you can do
 
 - Find nearby borehole records, sorted by distance, with links and position precision.

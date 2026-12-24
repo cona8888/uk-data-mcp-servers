@@ -5,9 +5,12 @@ asset register and issued drawing. It records discrepancies, checks the
 specified attachments and drafts questions for the next reviewer.
 
 **The two training examples use fictional records.** No asset owner participated
-in these reviews. In a separate [public highways test](validation/public-highways.md),
-the extractor missed all seven as-built drawing numbers. Check each field
-against the original sheet, including when **Inspect one PDF** reports `ok`.
+in these reviews. Groundwork now suggests drawing numbers, revisions and
+as-built markings from title blocks. It read all seven drawing numbers on
+the familiar as-built sample. On [40 new pages](validation/title-blocks.md),
+it found 22 of 33 numbers and 19 of 32 revisions. It missed two of the three
+as-built markings. Check each candidate against the original, even when
+extraction reports `ok`.
 
 ## Try both examples
 
@@ -26,11 +29,32 @@ key, AI subscription or data download is needed.
    see the effect of the owner’s change and the missing test certificate.
 4. Use **Download input files** to get the current stage. Extract the ZIP
    into its own folder. Choose **My work package** and select those files to
-   reproduce the review. Leave missing attachments blank. **Inspect one PDF**
-   shows only the extracted fields and their sources.
+   reproduce the review. Leave missing attachments blank.
 
 If Groundwork is already running, follow **Infrastructure Asset Assurance**
 from its sidebar. Restart after updating the installation.
+
+### Inspect a drawing
+
+Select **Inspect a drawing**. Use **Read PDF**, then **Read scan** to try
+the same fictional title block with and without selectable text. Expect
+`BX-7216`, `C03` and an as-built marking. The second example needs OCR.
+You can also select one authorised PDF or single-page TIFF and click
+**Read drawing**. No work order is needed for this check.
+
+1. Compare each highlighted area with the full original sheet. Confirm
+   the whole identifier, including prefixes, suffixes and leading zeros.
+   A code may wrap onto another line. Inspect the area outside the highlight.
+2. Match the current revision cell to the revision history and owner’s
+   register. Check supersession, approval and unticked status options by eye.
+3. Leave gaps open. Ask for the native issue, current transmittal or a
+   clearer scan if the text is missing, conflicting or unclear.
+
+**Layout** uses text positions on the PDF. **OCR** reads image regions
+locally with the English Tesseract model. An engine score measures character
+recognition and cannot tell you the probability that the field is correct.
+Groundwork flags spatial and OCR suggestions for manual review. They keep
+register proposals on hold. Inspecting a sheet never accepts work.
 
 ### Expected decisions
 
@@ -60,18 +84,22 @@ reports 1.412 km. The revised return is ready for owner review. Verify the
 actual authorisation, survey, [certificate](../src/uk_data_mcp/assurance/samples/highways-test.pdf)
 and physical work before making any decision.
 
-The [validation record](validation/asset-assurance-2026-12-22.json) lists
+The [validation record](validation/asset-assurance-2026-12-24.json) lists
 the measurements, query codes and input fingerprints for all four runs.
 
 ## Use the MCP or command line
 
-Install the checkout with `python -m pip install .` in an activated virtual
-environment. Start the [civil gateway](CIVIL_GATEWAY.md) with
+In an activated virtual environment, run
+`python -m pip install --only-binary=tesserocr ".[ocr]"` for scan support.
+The assurance launcher tries this automatically. If an OCR wheel is unavailable,
+`python -m pip install .` still supports PDF text and layout. A scan that
+needs the missing engine reports `ocr_unavailable`.
+Start the [civil gateway](CIVIL_GATEWAY.md) with
 `uk-civil-data serve`. Both tools are read-only.
 
 | Tool | Example arguments | Result |
 |---|---|---|
-| `extract_asset_drawing` | `{"case":"substation","document":"issued"}` | Text candidates, ambiguities, page and extracted line numbers, PDF fingerprint |
+| `extract_asset_drawing` | `{"case":"substation","document":"issued"}` | Candidates, method, page, line or bounding box, SHA-256 fingerprint |
 | `asset_assurance` | `{"case":"highways","stage":"revised"}` | Comparison, evidence checklist, draft queries and proposed edits for review |
 
 Choose `substation` or `highways`. Stage defaults to `first` and extraction
@@ -102,7 +130,12 @@ inside a drawing or send asset identifiers to a public search service.
 The MCP tools accept bytes and text only. Omit the example selectors. For
 extraction, pass `pdf_base64`. For a review, pass the `order` JSON object,
 the literal UTF-8 text as `register_csv` and a `documents` object mapping
-role names to standard base64 PDF strings without a data URL prefix.
+role names to standard base64 strings without a data URL prefix.
+Both accept PDFs and single-page TIFFs. The existing `pdf_base64` parameter
+name also applies to TIFFs. Only extraction accepts `include_previews: true`
+to request up to five small base64 PNG crops. Leave this off for sensitive
+files. Boxes use [left, top, right, bottom] in thousandths of the displayed
+page from its top left. The review exports omit the crops.
 No tool accepts URLs or local paths. The tools cannot retrieve protected owner records.
 
 ## Prepare one work package
@@ -132,7 +165,10 @@ Keep the baseline and evidence requirements under owner control.
   return minus target. Any nonzero difference raises a query. No engineering
   tolerance is assumed.
 
-### PDF labels
+### Labels for a complete comparison
+
+The title block alone cannot supply the full set of fields. The comparison
+below still needs labelled PDF text and authorised supporting records.
 
 Use one clearly labelled field per line, for example `Asset ID: P-17`,
 `Drawing no.: D-21`, `Revision: C`, `Overall width: 2,200 mm`,
@@ -156,22 +192,26 @@ technical issue remains open.
 
 ### Limits and interpretation
 
-- Use authorised, trusted, text-based PDFs. A separate local parser has a
-  timeout and size limits. It is not a security sandbox. This version uses
-  [pypdf text extraction](https://pypdf.readthedocs.io/en/stable/user/extract-text.html).
-  It cannot read pixels, infer drawing scale, interpret CAD geometry or
-  authenticate signatures. PDF text order and an existing OCR layer can
-  be wrong. Inspect every original page and revision history.
-- One asset and one PDF per role. Up to 3 MiB and 12 pages per PDF, 9 MiB
-  across PDFs, 32 KiB for the order file and 300,000 bytes or 2,000 data
+- Use only authorised, trusted documents. The separate local parser has
+  a 25-second timeout and size limits. It is not a security sandbox.
+  An existing OCR layer can be misaligned. The scan reader checks up to
+  four pages per bundle, mainly the bottom right and footer. A sideways
+  scan can trigger an orientation check. Very large rasters (over 72
+  megapixels), faint scans, handwriting, rotated text and
+  unusual layouts may be unresolved. Check each page of the original.
+- OCR does not measure dimensions, read checkboxes, interpret CAD geometry,
+  authenticate signatures or infer approval from a stamp. A warning about
+  supersession can also be triggered by an instruction to check for it.
+- One asset and one file per role. Up to 3 MiB per file, 12 pages per PDF,
+  one page per TIFF, 9 MiB in total, 32 KiB for the order file and 300,000 bytes or 2,000 data
   rows for the register. Local JSON requests are limited to 13 MiB.
   Ambiguous, missing or unsupported evidence is left for review. Unassigned
   callouts and view references are displayed separately.
 - The printable report includes the source register. The CSV contains open
   draft questions, reviewer roles and references. The JSON preserves extracted
-  candidates, original PDF fingerprints and comparison details. Treat all
+  candidates, original file fingerprints and comparison details. Treat all
   three as sensitive when reviewing live material. Retain the original files.
-- `partial` means queries remain. `ok` means the specified text checks
+- `partial` means review is needed. `ok` means the specified text checks
   found no open queries. `error` means the review could not run. A proposed
   edit is advisory. `technical_acceptance` always stays null and
   `register_updated` always stays false. Only an authorised reviewer can
@@ -191,7 +231,7 @@ checks the exports against the review. The optional ZIP includes an offline
 index, source documents and all four reports. Use a new ZIP filename each time.
 
 ```sh
-python scripts/check_asset_assurance.py --check docs/validation/asset-assurance-2026-12-22.json --pack output/assurance-examples.zip
+python scripts/check_asset_assurance.py --check docs/validation/asset-assurance-2026-12-24.json --pack output/assurance-examples.zip
 ```
 
 The bundled PDFs are generated by [a maintainer script](../scripts/build_asset_examples.py)

@@ -219,6 +219,7 @@ def test_assurance_setup_adds_ocr_and_retries_after_wheel_failure(tmp_path, monk
 
     def run(command, **kwargs):
         if "pip" in command:
+            assert command[1:4] == ["-I", "-X", "utf8"]
             calls.append(command[-1])
             if len(calls) == 1:
                 raise subprocess.CalledProcessError(1, command)

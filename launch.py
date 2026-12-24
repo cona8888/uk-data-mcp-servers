@@ -81,7 +81,9 @@ def ensure_environment(root: Path, *, reinstall: bool = False, ocr: bool = False
         print("Installing Groundwork and its pinned dependencies. Internet is needed for setup "
               "and updates...", flush=True)
         try:
-            install = [str(python), "-I", "-m", "pip", "install"]
+            # Isolated Python ignores PYTHONUTF8. Piped Windows logs can otherwise
+            # fail to encode a checkout path containing international characters.
+            install = [str(python), "-I", "-X", "utf8", "-m", "pip", "install"]
             if ocr or has_ocr:
                 try:
                     subprocess.run([*install, "--only-binary=tesserocr", ".[ocr]"],

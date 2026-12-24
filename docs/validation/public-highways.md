@@ -2,6 +2,14 @@
 
 **23 December 2026 · [Infrastructure Asset Assurance](../ASSET_ASSURANCE.md)**
 
+> **Update, 24 December.** See the [title-block and OCR comparison](title-blocks.md)
+> for the current reader and a separate unseen test. The three historical
+> TIFF-to-PDF copies kept their pixels but rendered blank because their
+> placement used fractional text where PDF requires decimals. The original
+> TIFFs were unaffected. The corrected copies are now checked for visible
+> placement. Replaying the old reader on the corrected copies left its scores
+> unchanged. The findings below describe the original run.
+
 Check the original title block before relying on any suggested field.
 Groundwork recovered **0 of 7 as-built drawing numbers** in this sample.
 It raised queries in **64 of 64 deliberately mismatched reviews**. These
@@ -120,14 +128,13 @@ defects, false alerts, abstentions and review time.
 
 ## Reproduce the public-file run
 
-Use a clean environment with the project installed. Pillow is only used
-to wrap the three pinned TIFFs for this benchmark. Read the public release
-terms and inspect the manifest before downloading. The first command below
-installs the benchmark dependency. The next downloads about 44 MB into
-ignored `data/raw/` storage. The remaining checks use that cache offline.
+For the updated reader, start in a clean environment. Read the public release
+terms and inspect the manifest before downloading. The first command installs
+Groundwork and its local English OCR engine. The second downloads about 44 MB
+into ignored `data/raw/` storage. The remaining checks use that cache offline.
 
 ```sh
-python -m pip install Pillow==12.3.0
+python -m pip install --only-binary=tesserocr ".[ocr]"
 python scripts/check_public_highways.py --fetch --out output/highways-first.json
 python scripts/check_public_highways.py --check output/highways-first.json
 python scripts/check_public_width.py --out output/width-controls.json
@@ -138,7 +145,9 @@ its pinned hash and stops on a changed source. Receipts include derived PDF
 hashes, field states and query codes. This run used Windows, Python 3.12.14,
 MCP 2.3.0 and pypdf 7.4.2. Compare repeated runs in the same environment.
 The public run is opt-in. The normal test suite needs no public downloads.
-The OCR and title-block experiments are separate from these commands.
+These commands now use the installed reader and corrected wrappers. For the
+original scores use the [historical checkout](https://github.com/cona8888/uk-data-mcp-servers/tree/78d06ddf499f1cc6b2d3678f4897eac9e4bf1001)
+or follow the [paired replay instructions](title-blocks.md) with `--legacy-wrappers`.
 
 Public access does not transfer copyright. The source organisations and
 third parties retain their rights. The repository contains references,

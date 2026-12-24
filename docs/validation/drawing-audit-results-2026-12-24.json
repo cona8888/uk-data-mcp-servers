@@ -1,0 +1,928 @@
+{
+  "parser": "7.4.2",
+  "sets": {
+    "audit": {
+      "rows": {
+        "a12-eng1@10": {
+          "issues": [
+            "no_supported_labels"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "1a9e691d8b998446baf05c84d71cbce251d33363e1f600178b9480c1515a6c3d",
+          "status": "partial"
+        },
+        "a12-eng2@5": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "c8e48bad08e54d3a16ca444e65cfad11601453c4c12790895f0743fa34c5ac35",
+          "status": "partial"
+        },
+        "a38-plan@5": {
+          "issues": [
+            "page_unreadable",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "07d443c78dfd8d571ea8216f06890fbc1aae0307aa33d603a83ac19760bdba58",
+          "status": "partial"
+        },
+        "a47-eng@6": {
+          "issues": [
+            "no_supported_labels"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "9d3d2a4ed4c821959a4fdcf895fb1214fdad787342bbb87ab51a440d264d5131",
+          "status": "partial"
+        },
+        "a47-traffic@24": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "726d97cecbe3aa3f419dc6e9bfe8a18c596772be4e6645dd67ecccad366739a8",
+          "status": "partial"
+        },
+        "chilgrove@1": {
+          "issues": [
+            "check_status_options",
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "8fccfa6510d351af977378ee3ace26692f5099c1da18e69c5daca466f8d83988",
+          "status": "partial"
+        },
+        "clipston@1": {
+          "issues": [
+            "check_status_options",
+            "page_unreadable",
+            "strict_pdf_rejected",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "e00192031ad0d8040ba17bcf4c5cf3c307026a92d95da3e8687323a53219d211",
+          "status": "partial"
+        },
+        "exeter@1": {
+          "issues": [
+            "check_status_options",
+            "page_unreadable",
+            "strict_pdf_rejected",
+            "verify_title_block"
+          ],
+          "methods": {
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "correct"
+          },
+          "sha256": "7e119a5031d681b882943151521135f37743186cc48feedf9566a9f334c2e134",
+          "status": "partial"
+        },
+        "m27@3": {
+          "issues": [],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "b53008ab863f071ebee98ecfd4955d8806e16dc3c1e8273aaa4a48a7f508d130",
+          "status": "partial"
+        },
+        "m3-plan@7": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "7ac607862e0311534391c688e6fb16e91c25bc6d607c4874060ee6bd97687e18",
+          "status": "partial"
+        },
+        "m3-section@33": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "62ceceaea780c7695b76a3eba8e97433293c5348ffa2759c154d1eac7369ece6",
+          "status": "partial"
+        },
+        "m3-structure@24": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "2c8f610413eeb7bc0dd9e9906da3a82674d01b0149e6f6ad5158a1b95b475090",
+          "status": "partial"
+        },
+        "rockingham@1": {
+          "issues": [
+            "page_unreadable",
+            "strict_pdf_rejected",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ],
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "unresolved",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "8cdfb8642469476e1fb64b7e7e1dc4043c7be91546e96af15ac4cd5857566490",
+          "status": "partial"
+        },
+        "sign-4102@3": {
+          "issues": [
+            "page_unreadable",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ],
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "31d7e3ea3b30070f1e741ae3952232722984ba459a9eaf556fb196fdeef542d4",
+          "status": "partial"
+        },
+        "sign-4295@7": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "cb5da3da58821d4d212223559db87efef135254b78b67dc06d44ae3d194402f2",
+          "status": "partial"
+        },
+        "sign-4329@11": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "5005f48dd11dc625342c4adf86413b5265eafbf300a648ab5b957cd63d67b5fe",
+          "status": "partial"
+        },
+        "sign-4330@3": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "correct"
+          },
+          "sha256": "39fed7ec7d57c78d5025964b24e596d615a9118c5f81c95b2cec7b2058c74b01",
+          "status": "partial"
+        },
+        "sign-4344@3": {
+          "issues": [
+            "check_orientation",
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "292bf6dd8c0eaaca2aeb545e21275cb0e8c20eb374a67eb6a33d95c6396c63d5",
+          "status": "partial"
+        },
+        "sign-4435@5": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "7efc72cb70e83eced48eb5ec20f1a52741179d68196ed01281578d330b098ebd",
+          "status": "partial"
+        },
+        "sign-4539@10": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "correct"
+          },
+          "sha256": "18846942edb60df60e420701f544461a1587901a26e92735ed1448d748bc42db",
+          "status": "partial"
+        },
+        "sign-4540@8": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "revision": "blank"
+          },
+          "sha256": "4f7e240f32ef8d3c519e8c7cacbbcbde4026c2102b99aa73cea78a3aeffcb931",
+          "status": "partial"
+        },
+        "sign-4541@3": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "correct"
+          },
+          "sha256": "74a5d34403efae97f4576e2dbae8549279c531985e5560aaaa6ec3574cf14373",
+          "status": "partial"
+        },
+        "sign-4555@7": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ],
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "4a55985f4a6f79282b01b10fa9be36e1fb6ddaa09ca28ebbe9379276fe00c315",
+          "status": "partial"
+        },
+        "sign-4759@3": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ],
+            "revision": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "a7db917fdbb9af6d2473956205a48c539a4e6e252a76d6977b627d2d23391391",
+          "status": "partial"
+        },
+        "sign-4785@4": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "revision": "blank"
+          },
+          "sha256": "ba5800fb2e0e84b43e52b362841ed27a65db9bb4789ad0cc72bfdcd411608ba5",
+          "status": "partial"
+        },
+        "sign-4878@10": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "be6823d4aa0a25587680c7796daa8c57032ead7e711bee853d9d8903e8aee676",
+          "status": "partial"
+        },
+        "sign-4908@11": {
+          "issues": [
+            "no_text",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "ocr"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "ce89b51315c05bce5d8e5ea18ef27ae96b9bb27bb30a2b8e8a9745a33e03c9f0",
+          "status": "partial"
+        },
+        "sign-4965@25": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "be90cdd6931b53d19b71e8e526c8a1faa87c8ffd6fe2be29cde3819fbf349f27",
+          "status": "partial"
+        },
+        "sign-4966@10": {
+          "issues": [],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "38322518939f611a6f003aeda962f248632f55ecc560298e9db6dde8a6644171",
+          "status": "partial"
+        },
+        "sign-4967@21": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "be90cdd6931b53d19b71e8e526c8a1faa87c8ffd6fe2be29cde3819fbf349f27",
+          "status": "partial"
+        },
+        "sign-4987@8": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "c0b1c538380c500963782a261d9a141a10553da95f67c58e635a72105d786680",
+          "status": "partial"
+        },
+        "sign-5130@5": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "ocr_no_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "cd60753dbbbf0ffb9608a138d48157cbaefdca9d6db6c09411a76ee7ca0d4c30",
+          "status": "partial"
+        },
+        "sign-5183@22": {
+          "issues": [
+            "no_supported_labels",
+            "no_text",
+            "pdf_raster_limit"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "d1139122ddb89914432e8de23a377b0c0e209ae42453533e32b69e1491be851f",
+          "status": "partial"
+        },
+        "sign-5265@12": {
+          "issues": [],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "unresolved"
+          },
+          "sha256": "a8c2faae9ad9d6f680d7f80f28a022660668d97d1ee6bd001c211dc508dc921f",
+          "status": "partial"
+        },
+        "sign-5294@6": {
+          "issues": [
+            "check_preliminary",
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "1c2a2bbca1f31ba89a4d870c8e205af62469d3d059393861ba118468a11fdb71",
+          "status": "partial"
+        },
+        "sign-5319@12": {
+          "issues": [
+            "no_supported_labels",
+            "ocr_no_title_block",
+            "verify_image_text"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "blank",
+            "revision": "blank"
+          },
+          "sha256": "f93f725c32429cf26578d32b0bf598d42175657233e95a4e771ff8f9af21f850",
+          "status": "partial"
+        },
+        "sign-5372@6": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {},
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "unresolved",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "6775de7e02040b5975d024c7868b572cf26936521a63e690a7bb1037a25e036e",
+          "status": "partial"
+        },
+        "sign-5414@9": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "f6a10ef8c2b19162478176c351e6da2f369abd3acd4ea9bc0173cd0d5c0cc9f4",
+          "status": "partial"
+        },
+        "welsh-2@1": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "unresolved",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "cfee1f8235c7063124695f34e7b7db45d5bfedae59e56c17b5de5da55a294a3e",
+          "status": "partial"
+        },
+        "welsh-3@1": {
+          "issues": [
+            "verify_title_block"
+          ],
+          "methods": {
+            "document_type": [
+              "layout"
+            ],
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "score": {
+            "as_built": "correct",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "5b831b7c9a25c485db3fdeb7bc5a0fdedea20061610ef99e5d40e2d1db6c8583",
+          "status": "partial"
+        }
+      },
+      "summary": {
+        "as_built": {
+          "correct": 1,
+          "negative": 37,
+          "unresolved": 2
+        },
+        "drawing_id": {
+          "blank": 7,
+          "correct": 22,
+          "unresolved": 11
+        },
+        "pair": {
+          "correct": 15,
+          "unresolved": 16
+        },
+        "revision": {
+          "blank": 8,
+          "correct": 19,
+          "unresolved": 13
+        }
+      }
+    }
+  },
+  "transport": "stdio"
+}
