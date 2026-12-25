@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import csv
+import hashlib
 import io
 import json
 
@@ -16,7 +18,7 @@ from starlette.testclient import TestClient
 from scripts.check_public_highways import tiff_pdf
 from uk_data_mcp.assurance.drawing import _extract, extract_documents
 from uk_data_mcp.assurance.examples import example
-from uk_data_mcp.assurance.exports import export
+from uk_data_mcp.assurance.exports import dimensions_csv, export
 from uk_data_mcp.assurance.recognition import Reader, region, transform
 from uk_data_mcp.assurance.review import review
 from uk_data_mcp.assurance.title_block import (
@@ -296,9 +298,9 @@ def test_ocr_real_pixels_only_extract_sheet_metadata():
         assert hit["preview_png"]
 
 
-@pytest.mark.parametrize("kind", ["layout", "scan"])
+@pytest.mark.parametrize("kind", ["layout", "scan", "faded"])
 def test_shipped_title_examples_over_local_mcp(kind):
-    if kind == "scan":
+    if kind != "layout":
         pytest.importorskip("tesserocr")
         pytest.importorskip("tessdata")
     with TestClient(create_app(), base_url="http://127.0.0.1") as client:
@@ -314,9 +316,69 @@ def test_shipped_title_examples_over_local_mcp(kind):
             item = doc["fields"][key]
             assert item["review_required"] and item["value"] == value
             hit = item["occurrences"][0]
-            assert hit["method"] == ("ocr" if kind == "scan" else "layout")
+            assert hit["method"] == ("layout" if kind == "layout" else "ocr")
             assert hit["preview_png"] and hit["page"] == 1
-        assert "length" not in doc["fields"]
+        assert not doc["fields"].keys() & {"length", "width"}
+        assert {d["kind"]: d["value_mm"] for d in doc["dimensions"]} == {
+            "length": "24000",
+            "width": "1800",
+        }
+        assert all(d["review_required"] for d in doc["dimensions"])
+        if kind == "faded":
+            assert all(
+                d["contrast_adjusted"] and 1.2 < d["page_deskew_degrees"] < 2
+                for d in doc["dimensions"]
+            )
+        if kind == "layout":
+            csv_file = client.post(
+                "/api/assurance/dimensions", json={"pdf_base64": encoded(sheet.content)}
+            )
+            assert csv_file.status_code == 200
+            assert csv_file.headers["content-type"].startswith("text/csv")
+            assert csv_file.content == dimensions_csv(doc)
+            rows = list(csv.DictReader(io.StringIO(csv_file.content.decode("utf-8-sig"))))
+            assert len(rows) == 2
+            assert {r["source_sha256"] for r in rows} == {hashlib.sha256(sheet.content).hexdigest()}
+            assert {r["printed_unit"] for r in rows} == {"m"}
+            assert {r["status"] for r in rows} == {"verify_on_original"}
+            assert all(r["page"] == "1" and r["label_box_1000"] for r in rows)
+            assert "preview_png" not in csv_file.text
+            for params in (doc, {"case": "highways"}, {"dimensions": doc["dimensions"]}):
+                assert client.post("/api/assurance/dimensions", json=params).status_code == 400
+
+
+def test_csv_handles_untrusted_captions_and_unassigned_figures():
+    doc = {
+        "kind": "asset_drawing_extraction",
+        "sha256": "ab" * 32,
+        "problems": [],
+        "dimensions": [
+            {
+                "kind": "unassigned",
+                "label": " =1+1",
+                "raw": "204",
+                "unit_basis": "sheet_note",
+                "page": 2,
+                "bbox": [100, 300, 120, 320],
+                "method": "ocr",
+                "value_mm": "204",
+                "printed_unit": "mm",
+                "line_bbox": [75, 310, 135, 310],
+                "unit_note": {"raw": "mm", "method": "layout", "bbox": [5, 5, 20, 20]},
+                "context": "@unsafe",
+                "confidence": 81,
+                "preview_png": "private",
+            }
+        ],
+    }
+    text = dimensions_csv(doc).decode("utf-8-sig")
+    [r] = csv.DictReader(io.StringIO(text))
+    assert r["label"].startswith("'") and r["context"] == "'@unsafe"
+    assert r["kind"] == "unassigned" and r["value_mm"] == "204" and r["ocr_score"] == "81"
+    assert r["line_box_1000"] == "[75, 310, 135, 310]"
+    assert "Unit note" in r["unit_evidence"] and "private" not in text
+    with pytest.raises(ValueError, match="No printed"):
+        dimensions_csv({**doc, "dimensions": []})
 
 
 def test_wrong_key_from_title_reader_never_becomes_a_measurement():

@@ -255,6 +255,67 @@ def _unit_location(item):
     return "Printed with the value"
 
 
+def dimensions_csv(doc):
+    """One row per review observation, without image data or register proposals."""
+    if doc.get("kind") != "asset_drawing_extraction" or not doc.get("dimensions"):
+        raise ValueError("No printed dimensions available. Check the original drawing.")
+    out = io.StringIO(newline="")
+    writer = csv.writer(out)
+    writer.writerow(
+        [
+            "status",
+            "page",
+            "kind",
+            "label",
+            "printed",
+            "printed_unit",
+            "value_mm",
+            "context",
+            "unit_basis",
+            "unit_evidence",
+            "method",
+            "ocr_score",
+            "box_left_1000",
+            "box_top_1000",
+            "box_right_1000",
+            "box_bottom_1000",
+            "label_box_1000",
+            "line_box_1000",
+            "contrast_adjusted",
+            "page_deskew_degrees",
+            "page_warnings",
+            "source_sha256",
+        ]
+    )
+    for item in doc["dimensions"]:
+        warnings = sorted(
+            {v["problem"] for v in doc["problems"] if v["page"] in (None, item["page"])}
+        )
+        cells = [
+            "verify_on_original",
+            item["page"],
+            item["kind"],
+            item["label"],
+            item["raw"],
+            item["printed_unit"],
+            item["value_mm"],
+            item.get("context"),
+            item["unit_basis"],
+            _unit_location(item),
+            item["method"],
+            item.get("confidence"),
+            *item["bbox"],
+            item.get("label_bbox"),
+            item.get("line_bbox"),
+            "yes" if item.get("contrast_adjusted") else "",
+            item.get("page_deskew_degrees"),
+            " | ".join(warnings),
+            doc["sha256"],
+        ]
+        writer.writerow([_csv_cell(v) for v in cells])
+    return ("\ufeff" + out.getvalue()).encode("utf-8")
+
+
 def queries_csv(report):
     out = io.StringIO(newline="")
     writer = csv.writer(out)

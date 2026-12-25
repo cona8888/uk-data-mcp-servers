@@ -6,6 +6,7 @@ import io
 from pathlib import Path
 
 import pypdfium2 as pdfium
+from PIL import Image
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
@@ -111,11 +112,19 @@ def original():
     return buf.getvalue()
 
 
-def scanned(data):
+def scanned(data, *, faded=False):
     buf, c = canvas()
     with pdfium.PdfDocument(data) as doc:
-        image = doc[0].render(scale=2, grayscale=True).to_pil().convert("1")
-        c.drawImage(ImageReader(image.convert("L")), 0, 0, *SIZE)
+        bitmap = doc[0].render(scale=1.75 if faded else 2, grayscale=True)
+        try:
+            image = bitmap.to_pil().convert("1").convert("L")
+        finally:
+            bitmap.close()
+    if faded:
+        # One controlled, poor reproduction of the same practice sheet.
+        image = image.rotate(-1.65, Image.Resampling.BICUBIC, fillcolor=255)
+        image = image.point(lambda x: 210 + 15 * round(x / 85))
+    c.drawImage(ImageReader(image), 0, 0, *SIZE)
     c.showPage()
     c.save()
     return buf.getvalue()
@@ -125,3 +134,4 @@ if __name__ == "__main__":
     data = original()
     (DEST / "title-layout.pdf").write_bytes(data)
     (DEST / "title-scan.pdf").write_bytes(scanned(data))
+    (DEST / "title-faded.pdf").write_bytes(scanned(data, faded=True))

@@ -64,6 +64,7 @@ REQUIRED = (
     "uk_data_mcp/assurance/samples/highways-test.pdf",
     "uk_data_mcp/assurance/samples/title-layout.pdf",
     "uk_data_mcp/assurance/samples/title-scan.pdf",
+    "uk_data_mcp/assurance/samples/title-faded.pdf",
 )
 
 

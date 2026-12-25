@@ -15,7 +15,7 @@ from starlette.routing import Route
 from ..json_safety import loads_json
 from .drawing import MAX_REQUEST
 from .examples import example
-from .exports import FORMAT, export
+from .exports import FORMAT, dimensions_csv, export
 
 STATIC = {
     "/assurance": ("assurance.html", "text/html"),
@@ -83,7 +83,7 @@ def routes(json_body):
 
     async def title_example(request):
         kind = request.path_params["kind"]
-        if kind not in {"layout", "scan"}:
+        if kind not in {"layout", "scan", "faded"}:
             return Response(status_code=404)
         name = f"title-{kind}.pdf"
         sheet = files("uk_data_mcp.assurance").joinpath("samples", name)
@@ -101,17 +101,20 @@ def routes(json_body):
         async with lock:
             try:
                 action = request.path_params["action"]
-                if action not in {"extract", "review", *FORMAT}:
+                if action not in {"extract", "dimensions", "review", *FORMAT}:
                     raise ValueError("Unknown asset review action.")
                 params = await json_body(request, MAX_REQUEST)
                 if isinstance(params.get("order"), str):
                     if len(params["order"]) > 32768:
                         raise ValueError("Use a work order up to 32 KiB.")
                     params["order"] = loads_json(params["order"], max_depth=5, max_nodes=100)
-                tool = "extract_asset_drawing" if action == "extract" else "asset_assurance"
+                inspect = action in {"extract", "dimensions"}
+                tool = "extract_asset_drawing" if inspect else "asset_assurance"
+                if action == "dimensions" and set(params) != {"pdf_base64"}:
+                    raise ValueError("Supply the original drawing to export its dimensions.")
                 if set(params) - (
                     {"pdf_base64", "case", "stage", "document"}
-                    if action == "extract"
+                    if inspect
                     else {"case", "stage", "order", "register_csv", "documents"}
                 ):
                     raise ValueError("Supply original inputs. Reports and paths are not accepted.")
@@ -120,6 +123,14 @@ def routes(json_body):
                     params["include_previews"] = True
                 async with asyncio.timeout(55):
                     result = await _call(tool, params)
+                if action == "dimensions":
+                    return Response(
+                        dimensions_csv(result),
+                        media_type="text/csv",
+                        headers={
+                            "Content-Disposition": 'attachment; filename="drawing-dimensions.csv"'
+                        },
+                    )
                 if action in FORMAT:
                     name, mime = FORMAT[action]
                     return Response(

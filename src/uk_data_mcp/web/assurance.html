@@ -73,8 +73,9 @@
             <div class="title-examples">
               <button id="try-layout" type="button">Read PDF</button>
               <button id="try-scan" type="button">Read scan</button>
+              <button id="try-faded" type="button">Read faded scan</button>
             </div>
-            <p class="quiet">Both versions show the same drawing. Compare their results or choose your own file below.</p>
+            <p class="quiet">The faded copy is tilted. Compare the footway width and length across all three versions, or choose a file below.</p>
             <form id="single" autocomplete="off">
               <label class="field">PDF or single-page TIFF<input id="pdf" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff" required></label>
               <button type="submit" class="primary">Read drawing</button>
@@ -118,6 +119,10 @@
         <section id="trace" class="panel" hidden>
           <h2>Source fields</h2>
           <p class="quiet" id="trace-note"></p>
+          <div id="dimension-export" hidden>
+            <button id="dimensions" type="button">Download dimensions CSV</button>
+            <p id="dimensions-message" class="quiet" role="status"></p>
+          </div>
           <div id="sources"></div>
         </section>
         <section class="panel" id="exports" hidden>

@@ -62,10 +62,10 @@ async function harness(inspect=drawing) {
     assert.ok(nodes[id],"missing HTML control "+id);return nodes[id];}, createElement:tag=>new Element(tag)};
   const fetch=async (url,options)=>{
     if (url.startsWith("/api/assurance/title-example/")) {
-      assert.match(url,/\/(scan|layout)$/);
+      assert.match(url,/\/(scan|layout|faded)$/);
       return {ok:true,blob:async()=>file(url.split("/").at(-1))};
     }
-    assert.match(url,/^\/api\/assurance\/(review|extract|report|queries|evidence)$/);
+    assert.match(url,/^\/api\/assurance\/(review|extract|report|queries|evidence|dimensions)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     requests.push({url,body});
@@ -245,12 +245,37 @@ test("Dimension evidence and uncertain stamps remain review-only with the origin
 test("Switching to a title example clears the private upload and reads only the example",async()=>{
   const {n,mode,requests}=await harness();
   await mode("extract");
-  for (const kind of ["layout","scan"]) {
+  for (const kind of ["layout","scan","faded"]) {
     n.pdf.files=[file("private")];
     await n["try-"+kind].click();
     assert.equal(n.pdf.files.length,0);
     assert.deepEqual(requests.at(-1).body,{pdf_base64:btoa(kind)});
     assert.equal(n.sources.children.at(-1).href,"/api/assurance/title-example/"+kind);
+    assert.equal(n["dimension-export"].hidden,true);
     assert.equal(n.exports.hidden,true);
   }
+});
+
+test("Dimension CSV rechecks only the selected drawing and clears on input changes", async()=>{
+  const {n,mode,requests,downloads,faults}=await harness({...drawing,dimensions:[
+    {kind:"width",label:"Width",value_mm:"1800",raw:"1.80 m",method:"layout",page:1}
+  ]});
+  await mode("extract");
+  await n["try-faded"].click();
+  assert.equal(n["dimension-export"].hidden,false);
+  assert.match(n["dimensions-message"].textContent,/1 figure for manual review/);
+  await n.report.click();
+  assert.equal(downloads.length,0);
+  await n.dimensions.click();
+  assert.deepEqual(requests.at(-1),{url:"/api/assurance/dimensions",body:{pdf_base64:btoa("faded")}});
+  assert.deepEqual(downloads,["drawing-dimensions.csv"]);
+  faults.push("No printed dimensions available");
+  await n.dimensions.click();
+  assert.match(n["dimensions-message"].textContent,/No printed/);
+  await n.single.emit("change");
+  assert.equal(n["dimension-export"].hidden,true);
+  await n.dimensions.click();
+  await mode("demo");
+  await n.dimensions.click();
+  assert.equal(downloads.length,1);
 });

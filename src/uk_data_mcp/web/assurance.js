@@ -5,6 +5,7 @@
   const roles = ["issued", "returned", "inspection", "survey", "test_certificate", "photo_record"];
   const modes = ["demo", "own", "extract"];
   const outputs = { report: "report.html", queries: "queries.csv", evidence: "evidence.json" };
+  const examples = {layout:"PDF", scan:"scan", faded:"faded scan"};
   const MiB = 1024 * 1024;
   let selected = "substation", stage = "first", generation = 0, lastRequest = null, active = false;
   const words = value => String(value ?? "unknown").replaceAll("_", " ");
@@ -30,16 +31,17 @@
   function resetView() {
     generation++;
     lastRequest = null;
-    for (const key of ["review", "trace", "exports", "message"]) get(key).hidden = true;
+    for (const key of ["review", "trace", "exports", "dimension-export", "message"]) get(key).hidden = true;
     for (const key of ["stamp", "ref", "headline", "action", "scope", "sources", "summary",
-      "differences", "questions", "checks", "trace-note", "export-message", "message"]) {
+      "differences", "questions", "checks", "trace-note", "export-message", "dimensions-message", "message"]) {
       get(key).replaceChildren();
     }
     return generation;
   }
   function busy(value) {
     active = value;
-    for (const id of ["mode", "first", "revised", "grid", "road", "clear", "try-layout", "try-scan", ...Object.keys(outputs)]) {
+    for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions",
+      ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
     for (const form of [get("package"), get("single")]) {
@@ -78,7 +80,7 @@
     ocr_page_limit: "OCR reached its four-page limit. Inspect this page separately.",
     ocr_unreadable: "OCR could not read this page. Check the original.",
     title_area_unreadable: "The drawing layout could not be read. Check the original.",
-    strict_pdf_rejected: "PDF structure failed validation. Only visual metadata may be shown.",
+    strict_pdf_rejected: "PDF structure failed validation. Check every reading against the original.",
     tiff_single_page_required: "Select a single-page TIFF.",
     tiff_raster_limit: "Image dimensions or colour mode are unsupported.",
     verify_image_text: "Selectable text overlays a scan. Compare it with the visible sheet.",
@@ -298,7 +300,7 @@
     try {
       const sampleURL = "/api/assurance/title-example/" + sample;
       let body;
-      if (mode === "extract" && ["layout","scan"].includes(sample)) {
+      if (mode === "extract" && Object.hasOwn(examples, sample)) {
         get("single").reset();
         const sheet = await fetch(sampleURL);
         if (!sheet.ok) throw new Error("The fictional drawing could not be loaded.");
@@ -313,8 +315,15 @@
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
         get("sources").replaceChildren(drawSource(result, true));
+        if (result.dimensions?.length) {
+          lastRequest = body;
+          get("dimension-export").hidden = false;
+          const count = result.dimensions.length;
+          get("dimensions-message").textContent = count + (count === 1 ? " figure" : " figures") +
+            " for manual review. The export rechecks the file and excludes images.";
+        }
         if (sample) {
-          const link = make("a", "Open the fictional " + (sample === "layout" ? "PDF" : "scan") + " ↗", "file-link");
+          const link = make("a", "Open the fictional " + examples[sample] + " ↗", "file-link");
           link.href = sampleURL;
           link.target = "_blank";
           link.rel = "noopener";
@@ -335,7 +344,9 @@
   }
   async function download(kind) {
     if (!lastRequest || active) return;
-    const status = get("export-message");
+    const single = kind === "dimensions";
+    if (single !== (get("mode").value === "extract")) return;
+    const status = get(single ? "dimensions-message" : "export-message");
     const id = generation;
     busy(true);
     status.classList.remove("error");
@@ -345,7 +356,8 @@
       if (id !== generation) return;
       const a = make("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (lastRequest.case ? selected + "-" + stage : "assurance") + "-" + outputs[kind];
+      a.download = single ? "drawing-dimensions.csv" :
+        (lastRequest.case ? selected + "-" + stage : "assurance") + "-" + outputs[kind];
       document.body.append(a);
       a.click();
       a.remove();
@@ -389,8 +401,8 @@
       message("Inputs changed", "Run a new check to review these files.");
     });
   }
-  get("try-layout").addEventListener("click",()=>run("layout"));
-  get("try-scan").addEventListener("click",()=>run("scan"));
+  for (const k of Object.keys(examples)) get("try-" + k).addEventListener("click",()=>run(k));
+  get("dimensions").addEventListener("click",()=>download("dimensions"));
   get("grid").addEventListener("click",()=>demo("substation",stage));
   get("road").addEventListener("click",()=>demo("highways",stage));
   get("first").addEventListener("click",()=>demo(selected,"first"));

@@ -57,6 +57,9 @@ input::file-selector-button{border-radius:5px;padding:8px;background:#eef4ed;bor
 form .primary{margin-top:14px;width:100%}
 .title-examples{display:flex;flex-wrap:wrap;gap:6px}
 .title-examples button{flex:1 1 auto;background:var(--tint);color:var(--dark)}
+#try-faded{flex-basis:100%}
+#dimension-export{margin-top:15px}
+#dimensions-message.error{color:var(--gold)}
 .reset{margin-top:15px;width:100%;font-weight:500}
 .quiet,.meta,.footnote,.help p{font-size:13px;color:var(--muted);line-height:1.55}
 .quiet,.help p{margin-top:12px}
