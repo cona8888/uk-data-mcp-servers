@@ -250,16 +250,21 @@ def copier_sample(case):
             draw.point(
                 (rng.randrange(im.width), rng.randrange(im.height)), fill=rng.randrange(10, 84)
             )
-    targets = rotated_targets(
+    return tiff(im), copier_targets(case, im.size)
+
+
+def copier_targets(case, expanded=None):
+    """Map the same two printed dimensions and the status cell for offline checks."""
+    nh.require(case in COPIER, "Unknown copier effect")
+    return rotated_targets(
         {
             "dimensions": practice_targets("plain"),
             "marks": [{"kind": "status", "centre": [829, 787]}],
         },
         (3400, 2380),
-        im.size,
-        angle=tilt,
+        expanded,
+        angle=-1.35 if case == "dust" else 1.35,
     )
-    return tiff(im), targets
 
 
 def tiff(im):
