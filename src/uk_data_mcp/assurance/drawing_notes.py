@@ -81,6 +81,41 @@ def _pattern(expression, kind, label):
 
 _NOTES = (
     _pattern(
+        rf"(?:type |existing )?[a-z]{{1,3}}\d? kerb with {_MM} upstand(?: at(?: crossings?)?)?",
+        "height",
+        "Kerb upstand",
+    ),
+    _pattern(
+        rf"(?:single|double) yellow lines? ?\({_MM}\)",
+        "width",
+        "Yellow line width in key",
+    ),
+    _pattern(
+        rf"bund {_UNIT} high",
+        "height",
+        "Bund height",
+    ),
+    _pattern(
+        rf"{_MM} deep frame\.(?: mortar haunch is to stop)?",
+        "depth",
+        "Frame depth",
+    ),
+    _pattern(
+        rf"{_MM} in[- ]situ concrete surround(?: - gen\d)?",
+        "thickness",
+        "Concrete surround thickness",
+    ),
+    _pattern(
+        rf"{_MM} (?:permeable )?block paving(?: to bs en \d+(?: &)?)?",
+        "thickness",
+        "Block paving thickness",
+    ),
+    _pattern(
+        rf"{_MM} (?:coarse )?sand laying course(?: to bs \d+(?:-\d+)?(?: category [ivx]+)?)?",
+        "thickness",
+        "Laying course thickness",
+    ),
+    _pattern(
         rf"(?:[a-zŵŷ]+ )?peipiau {_MM} (?:plastic|plastig|concrit)",
         "diameter",
         "Pipe size (peipiau), check diameter basis",

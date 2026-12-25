@@ -183,7 +183,12 @@ def review(order, register_csv, documents):
             codes = {p["problem"] for p in doc["problems"]}
             if "check_record_basis" in codes:
                 request += " Confirm the basis of the as-built information and identify any independent survey and its coverage."
-            if codes & {"check_issue_conflict", "check_mixed_title", "check_watermark"}:
+            if codes & {
+                "check_issue_conflict",
+                "check_mixed_title",
+                "check_watermark",
+                "check_draft_text",
+            }:
                 request += " Reconcile the title and issue markings with the authorised issue history and confirm which features were recorded."
             flag(
                 "document_mismatch" if role not in EVIDENCE else "evidence_mismatch",

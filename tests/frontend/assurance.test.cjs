@@ -222,7 +222,8 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
 test("Faded ink contrast is reversible, local and leaves the preview bytes alone",async()=>{
   const evidence={page:2,method:"ocr",review_required:true,contrast_adjusted:true,
     bbox:[523,829,651,899],label:"Possible oval stamp, check curved lettering",
-    confidence:null,preview_png:"iVBORw0KGgoAAA=="};
+    confidence:null,preview_png:"iVBORw0KGgoAAA==",
+    shape:"oval",arc_preview_png:"iVBORw0KGgoBBB=="};
   const {n,mode,requests}=await harness({...drawing,stamp_hints:[evidence]});
   await mode("extract");
   await n["try-faded"].click();
@@ -233,6 +234,8 @@ test("Faded ink contrast is reversible, local and leaves the preview bytes alone
   assert.equal(button.attrs["aria-pressed"],"true");
   assert.equal(img.classList.contains("boost-ink"),true);
   assert.match(n.sources.textContent,/Possible oval stamp.*no status assigned.*Visual hint/);
+  assert.match(n.sources.textContent,/Lower rim straightened for review/);
+  assert.equal(find(n.sources,"img")[1].src,"data:image/png;base64,"+evidence.arc_preview_png);
   await button.click();
   assert.equal(button.attrs["aria-pressed"],"false");
   assert.equal(img.classList.contains("boost-ink"),false);

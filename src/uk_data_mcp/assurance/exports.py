@@ -248,7 +248,9 @@ def html_report(report):
 def _unit_location(item):
     if item.get("unit_note"):
         note = item["unit_note"]
-        basis = "Table heading" if item["unit_basis"] == "table_heading" else "Unit note"
+        basis = {"table_heading": "Table heading", "row_unit": "Row unit"}.get(
+            item["unit_basis"], "Unit note"
+        )
         return f"{basis} · {note['raw']} · {note['method']} · box {note['bbox']}"
     if item["unit_basis"] == "label":
         return f"Label ({item['printed_unit']}) · box {item['label_bbox']}"
@@ -281,6 +283,8 @@ def dimensions_csv(doc):
             "box_bottom_1000",
             "label_box_1000",
             "line_box_1000",
+            "position_method",
+            "text_layer_box_1000",
             "contrast_adjusted",
             "page_deskew_degrees",
             "page_warnings",
@@ -307,6 +311,8 @@ def dimensions_csv(doc):
             *item["bbox"],
             item.get("label_bbox"),
             item.get("line_bbox"),
+            item.get("position_method", item["method"]),
+            item.get("text_layer_bbox"),
             "yes" if item.get("contrast_adjusted") else "",
             item.get("page_deskew_degrees"),
             " | ".join(warnings),

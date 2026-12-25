@@ -1,4 +1,4 @@
-"""Locate possible oval office stamps on scan footers without assigning a record status."""
+"""Read explicit record wording and keep visual stamp hints separate from status."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import math
 import re
 from collections import Counter
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 from .title_block import bbox, hit, join, lines, reliable, status_warnings
 
@@ -85,6 +85,201 @@ def dated_stamp(words):
             return {**item, "source_text": heading.text, "pass": "stamp", "separate_mark": True}
 
 
+def _explicit_pair(a, b):
+    return (
+        (a.text.upper(), b.text.upper()) in {("AS", "BUILT"), ("(AS", "BUILT)")}
+        and 0 <= b.left - a.right < 1.3 * a.height
+        and abs(a.cy - b.cy) < 0.45 * a.height
+        and min(a.confidence or 0, b.confidence or 0) >= 70
+    )
+
+
+def _title_mark(mark):
+    item = hit("document_type", mark, "As-built drawing title", "ocr", value="as-built")
+    return {**item, "source_text": mark.text, "pass": "outline"}
+
+
+def stacked_title(words):
+    """Require an isolated 'Drawing title / As built / Drawing' stack."""
+    if len(words) > 100 or status_warnings(words):
+        return
+    rows = list(lines([w for w in words if w.token]))
+    for head, pair, tail in zip(rows, rows[1:], rows[2:]):
+        if not (
+            [w.token for w in head] == ["DRAWING", "TITLE"]
+            and len(pair) == 2
+            and _explicit_pair(*pair)
+            and [w.token for w in tail] == ["DRAWING"]
+            and all(reliable(w, 85) for w in head + tail)
+        ):
+            continue
+        mark = join(pair)
+        below = tail[0]
+        if (
+            head[0].top > 850
+            and 5 <= mark.height < 24
+            and -6 < mark.left - head[-1].left < 58
+            and abs(mark.left - below.left) < 6
+            and 0.5 < below.height / mark.height < 1.6
+            and 0 < mark.top - head[0].bottom < mark.height * 1.8
+            and 0 < below.top - mark.bottom < mark.height * 1.6
+            and not any(w.token and below.bottom < w.cy < below.bottom + 20 for w in words)
+        ):
+            return _title_mark(mark)
+
+
+def classification(words):
+    """Read a boxed classification with its paper and revision headings."""
+    if len(words) > 180 or status_warnings(words):
+        return
+    labels = [w for w in words if w.token == "CLASSIFICATION" and w.top > 830 and reliable(w, 83)]
+    if len(labels) != 1:
+        return
+    label = labels[0]
+    sides = [
+        v
+        for v in words
+        if v.token == "PAPER"
+        and reliable(v, 85)
+        and 12 < v.left - label.right < 63
+        and abs(v.cy - label.cy) < 3
+    ]
+    if len(sides) != 1 or not any(
+        w.token == "REVISION"
+        and reliable(w, 60)
+        and w.left > sides[0].left
+        and 4 < w.cy - label.cy < 35
+        for w in words
+    ):
+        return
+    cell = sorted(
+        (
+            w
+            for w in words
+            if label.left - 5 <= w.cx < sides[0].left
+            and label.bottom < w.cy < label.bottom + min(15, 5 * label.height)
+            and w.token
+        ),
+        key=lambda w: w.left,
+    )
+    if len(cell) != 2 or not _explicit_pair(*cell):
+        return
+    mark = join(cell)
+    if (
+        mark.left > label.left + 1
+        and mark.right < sides[0].left - 2
+        and mark.height >= 2.2
+        and reliable(mark, 78)
+        and not any(
+            w.token and label.right < w.cx < sides[0].left and abs(w.cy - label.cy) < label.height
+            for w in words
+        )
+    ):
+        item = hit("document_type", mark, "Classification", "ocr", value="as-built")
+        return {**item, "source_text": mark.text, "pass": "outline"}
+
+
+def outlined_title(words):
+    """Match explicit as-built wording within a self-contained drawing-title row.
+
+    CAD exports can encode every character as a path. Require the heading,
+    a separate drawing-number row and surrounding issue context. A caller
+    must also confirm the same words in a second rendering.
+    """
+    if len(words) > 160 or status_warnings(words):
+        return
+
+    def matching(token):
+        return [w for w in words if w.token == token and reliable(w, 80)]
+
+    drawings = matching("DRAWING")
+    titles = matching("TITLE")
+    numbers = matching("NUMBER")
+    if not (drawings and titles and numbers):
+        return
+    for row in lines(words):
+        for a, b in zip(row, row[1:]):
+            if not _explicit_pair(a, b):
+                continue
+            mark = join([a, b])
+            if not 5 <= mark.height <= 23 or mark.top < 836:
+                continue
+            label = [
+                t
+                for t in titles
+                if 8 < mark.left - t.left < 110
+                and -15 < t.cy - mark.cy < 12
+                and any(abs(v.left - t.left) < 4 and 3 < t.cy - v.cy < 19 for v in drawings)
+            ]
+            if len(label) != 1:
+                continue
+            title = label[0]
+            if not any(
+                n.left > title.left + 52
+                and 6 < n.cy - mark.cy < 75
+                and any(abs(v.cy - n.cy) < 16 and -3 < n.left - v.left < 48 for v in drawings)
+                for n in numbers
+            ):
+                continue
+            nearby = [v for v in words if v.left >= title.left - 32 and -28 < v.cy - mark.cy < 32]
+            if any(
+                v.token
+                in {
+                    "NOT",
+                    "NO",
+                    "FOR",
+                    "VOID",
+                    "CANCELLED",
+                    "ISSUED",
+                    "DRAFT",
+                    "PRELIMINARY",
+                    "PROPOSED",
+                    "SUBMIT",
+                    "REQUESTED",
+                    "REQUIRED",
+                    "SUPERSEDED",
+                    "WITHDRAWN",
+                    "FUTURE",
+                    "EXAMPLE",
+                    "SAMPLE",
+                    "OPTION",
+                    "OBSOLETE",
+                    "REFERENCE",
+                    "SURVEY",
+                    "UNVERIFIED",
+                    "DESIGN",
+                    "ONLY",
+                    "TO",
+                    "BY",
+                    "APPROVAL",
+                }
+                for v in nearby
+            ):
+                continue
+            if any(
+                w.token and w.left >= mark.right and abs(w.cy - mark.cy) < 0.75 * mark.height
+                for w in nearby
+            ):
+                continue
+            prefix = [
+                w
+                for w in nearby
+                if w.left > title.right
+                and w.right <= mark.left
+                and abs(w.cy - mark.cy) < 0.75 * mark.height
+                and w.token
+            ]
+            if prefix and (
+                len(prefix) > 2
+                or any(
+                    not re.fullmatch(r"[A-Z0-9]{1,4}", v.text) or not reliable(v, 85)
+                    for v in prefix
+                )
+            ):
+                continue
+            return _title_mark(mark)
+
+
 def amendment_hint(words):
     """An amendment may be historic. Never classify the drawing from this."""
     for row in lines(words):
@@ -118,6 +313,7 @@ def oval_hint(foot):
         "confidence": None,
         "review_required": True,
         "label": "Possible oval stamp, check curved lettering",
+        "shape": "oval",
         "bbox": [
             round(left * 1000 / foot.width),
             round(705 + t * 295 / foot.height),
@@ -126,6 +322,39 @@ def oval_hint(foot):
         ],
         "pass": "stamp",
     }
+
+
+def lower_arc(image):
+    """Show the lower rim of an oval as a strip, for human inspection only.
+
+    Step along normals to the ellipse to preserve the direction of the
+    lettering. The resampled strip has no coordinates or status of its own.
+    """
+    width, height = image.size
+    if min(width, height) < 20 or not 1.07 < width / height < 2.3:
+        return
+    out_w, out_h = 560, 58
+
+    def sample(x, radius):
+        angle = (x * 2 / out_w - 1) * 1.40
+        sx, cy = math.sin(angle), math.cos(angle)
+        nx = sx * height / width
+        along = height * (radius - 1) / (2 * math.hypot(nx, cy))
+        return (width * (1 + sx) / 2 + along * nx, height * (1 + cy) / 2 + along * cy)
+
+    mesh = []
+    for x in range(0, out_w, 5):
+        points = (
+            sample(x, 0.53),
+            sample(x, 0.95),
+            sample(x + 5, 0.95),
+            sample(x + 5, 0.53),
+        )
+        mesh.append(((x, 0, x + 5, out_h), tuple(c for point in points for c in point)))
+    strip = image.transform(
+        (out_w, out_h), Image.Transform.MESH, mesh, Image.Resampling.BICUBIC, fillcolor=255
+    )
+    return ImageOps.expand(strip, 8, fill=255)
 
 
 def ovals(foot):

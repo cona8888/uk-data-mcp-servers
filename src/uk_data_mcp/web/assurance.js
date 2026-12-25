@@ -92,10 +92,12 @@
     check_record_basis: "The as-built mark has a qualification. Confirm the survey basis and scope with the owner.",
     check_mixed_title: "A proposed title and an as-built mark appear together. Verify which features are recorded.",
     check_issue_conflict: "The issue cell conflicts with the as-built mark. Obtain the authorised revision and issue history.",
+    check_draft_text: "Draft wording appears nearby. Check the issue panel and confirm the current revision with the owner.",
     check_watermark: "A diagonal as-built watermark is visible in the PDF text. Check its scope and the signed issue.",
     check_cad_text_limit: "Dense CAD linework prevented a complete text check. Only review evidence is available for this page.",
     check_ocr_conflict: "OCR passes disagree. Read the missing field on the original.",
     check_stamp_text: "Part of a possible stamp is unclear. Read the original and confirm its status with the owner.",
+    check_dimension_position: "The PDF text may be offset from the drawing. Verify the highlighted number and its neighbours on the original.",
     check_dimension: "Check the printed dimensions, units and endpoints on the original.",
     check_dimension_units: "Conflicting unit notes. Figures without an explicit unit were withheld.",
     check_dimension_limit: "Only part of the dimension list is shown. Review the remaining figures on the original.",
@@ -147,6 +149,13 @@
         toggle.addEventListener("click", () => contrast(!img.classList.contains("boost-ink")));
         el.append(toggle);
       }
+      if (hit.shape === "oval" && typeof hit.arc_preview_png === "string" &&
+          /^iVBORw0KGgo[A-Za-z0-9+/]{1,59000}={0,2}$/.test(hit.arc_preview_png)) {
+        const strip = make("img");
+        strip.alt = "Lower rim of the possible stamp on page " + hit.page;
+        strip.src = "data:image/png;base64," + hit.arc_preview_png;
+        el.append(make("small", "Lower rim straightened for review. Check the lettering on the original."), strip);
+      }
     }
     if (hit.bbox?.length === 4) {
       const [left, top, right, bottom] = hit.bbox.map(x => x / 10 + "%");
@@ -195,7 +204,8 @@
           make("small", join(["Printed “" + reading.raw + "”", "p." + reading.page])));
         const note = reading.unit_note;
         if (note) {
-          const kind = reading.unit_basis === "table_heading" ? "Table heading" : "Unit note";
+          const kind = reading.unit_basis === "table_heading" ? "Table heading" :
+            reading.unit_basis === "row_unit" ? "Row unit" : "Unit note";
           amount.append(make("small", join([kind + " “" + note.raw + "”",
             note.method === "ocr" ? "OCR" : "PDF layout",
             "across " + note.bbox[0] / 10 + "%, down " + note.bbox[1] / 10 + "%"])));
@@ -203,6 +213,10 @@
           amount.append(make("small", "Unit in label (" + reading.printed_unit + ")"));
         }
         if (reading.context) amount.append(make("small", reading.context));
+        if (reading.text_layer_bbox?.length === 4 && reading.position_method === "ocr") {
+          amount.append(make("small", "The highlight follows the printed ink. PDF text box " +
+            reading.text_layer_bbox.map(v => v / 10 + "%").join(", ") + " (left, top, right, bottom)."));
+        }
         amount.append(titleEvidence(reading, name, expanded));
         if (reading.line_bbox) {
           amount.append(make("small", "Dimension line on page " + reading.page + " · " +

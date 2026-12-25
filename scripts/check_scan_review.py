@@ -312,12 +312,12 @@ def check_trace(item):
         raise ValueError("Invalid measurement") from None
     nh.require(
         item["method"] in {"layout", "ocr"}
-        and item["unit_basis"] in {"value", "sheet_note", "table_heading", "label"},
+        and item["unit_basis"] in {"value", "sheet_note", "table_heading", "label", "row_unit"},
         "Missing source",
     )
     x, y, r, b = item["bbox"]
     nh.require(0 <= x < r <= 1000 and 0 <= y < b <= 1000, "Invalid figure box")
-    if item["unit_basis"] in ("sheet_note", "table_heading"):
+    if item["unit_basis"] in ("sheet_note", "table_heading", "row_unit"):
         note = item["unit_note"]
         nh.require(
             note["bbox"] and note["raw"] and note["unit"] == item["printed_unit"],
@@ -399,6 +399,10 @@ def mark_evidence(doc, ref):
 
 def extras(doc, ref):
     nh.require("preview_png" not in json.dumps(doc), "Unrequested image")
+    nh.require(
+        not any(p["problem"] == "ocr_unavailable" for p in doc.get("problems", [])),
+        "Missing OCR. Install the project with [ocr] and rerun the scan benchmark.",
+    )
     readings = [check_trace(item) for item in doc.get("dimensions", [])]
     if readings:
         nh.require(

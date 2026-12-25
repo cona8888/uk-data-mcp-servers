@@ -139,8 +139,14 @@ def unit_notes(words, method):
                 continue
             start = i - 1 if i and row[i - 1].token == "ALL" else i
             j = i + 1
-            for option in ({"ARE", "GIVEN", "SHOWN"}, {"GIVEN", "SHOWN"}):
-                if j < len(row) and row[j].token in option:
+            if j < len(row) and row[j].token in {"ARE", "GIVEN", "SHOWN"}:
+                first = row[j].token
+                j += 1
+                # Both "are shown in" and "shown are in" occur in general notes.
+                if j < len(row) and (
+                    (first == "ARE" and row[j].token in {"GIVEN", "SHOWN"})
+                    or (first in {"GIVEN", "SHOWN"} and row[j].token == "ARE")
+                ):
                     j += 1
             if j + 1 >= len(row) or row[j].token != "IN":
                 continue
@@ -811,6 +817,15 @@ def _table_pairs(rows, method, threshold):
         # Adjacent schedules often place the next label immediately after
         # the preceding table's numeric column.
         if (
+            len(row) == 7
+            and [w.token for w in row[:3]] == ["OVERALL", "BODY", "HEIGHT"]
+            and [w.token for w in row[4:]] == ["OVERALL", "BODY", "HEIGHT"]
+            and (m := VALUE.fullmatch(row[3].text))
+            and m[2]
+            and min(row[3].left - row[2].right, row[4].left - row[3].right) >= row[3].height
+        ):
+            cells.extend((row[:3], row[3:4], row[4:]))
+        elif (
             len(row) == 3
             and row[0].token in {"MOUNT", "MOUNTING"}
             and row[1].token == "HEIGHT"
@@ -866,6 +881,19 @@ def _table_pairs(rows, method, threshold):
             and abs(fig.cy - label.cy) <= 0.43 * h
             and 0.5 < fig.height / h < 1.75
         ]
+        if len(aligned) > 1 and name.startswith("overall"):
+            # A second aligned vehicle schedule is not an alternative
+            # value for this vehicle. Never bridge its repeated heading.
+            aligned = [
+                item
+                for item in aligned
+                if not any(
+                    k == name
+                    and label.right < other.left < item[0].left
+                    and abs(other.cy - label.cy) < 0.45 * h
+                    for k, other in names
+                )
+            ]
         if len(aligned) != 1:
             continue
         fig, value, unit = aligned[0]
@@ -899,6 +927,7 @@ def _table_pairs(rows, method, threshold):
         "height": "width",
     }
     for name, label, fig, value, unit in matches:
+        h = label.height
         if name in {"trackwidth", "walltowallturningradius"}:
             # Vehicle envelopes contain several widths and sometimes a minimum
             # ground clearance. Keep the distinct labels, omit qualified values.
@@ -953,7 +982,132 @@ def _table_pairs(rows, method, threshold):
             headers[name], label.text, fig, value, unit, "value", method, ref=label
         )
         if candidate:
+            if name.startswith("overall") and any(
+                k == "overallbodyheight"
+                and abs(w.left - label.left) < h
+                and abs(w.cy - label.cy) < 5 * h
+                and abs(q.left - fig.left) < h
+                for k, w, q, _, _ in matches
+            ):
+                candidate["context"] = "Vehicle schedule, verify the vehicle and swept path"
             yield candidate
+
+
+def sign_grid(words):
+    """Read a post and foundation schedule with a separate units column.
+
+    A repeated label such as Length has different meanings in the two
+    sections. Require both sections and a common numeric and units column.
+    The caller must confirm each result on a separate rendering.
+    """
+
+    def heading(token):
+        found = [w for w in words if w.token == token and reliable(w, 85)]
+        return found[0] if len(found) == 1 else None
+
+    post = heading("POSTS")
+    base = heading("FOUNDATIONS")
+    if not (post and base and 4 < post.height < 20):
+        return
+    h = post.height
+    if not (abs(post.left - base.left) < h and 4 * h < base.cy - post.cy < 16 * h):
+        return
+
+    # Only complete label, value and unit cells on a single baseline.
+    def row(word, end=None):
+        right = end or word.left + min(350, 48 * h)
+        if any(
+            v.token in {"MIN", "MAX", "MINIMUM", "MAXIMUM", "APPROX", "NOMINAL", "NOT"}
+            and abs(v.cy - word.cy) < 0.5 * h
+            and 0 <= word.left - v.right < 3 * h
+            for v in words
+        ):
+            return []
+        return sorted(
+            [
+                v
+                for v in words
+                if v.text.strip("|")
+                and abs(v.cy - word.cy) < 0.49 * word.height
+                and word.left - 2 < v.cx < right
+            ],
+            key=lambda v: v.left,
+        )
+
+    def read(label, cells, kind, name):
+        if len(cells) != 2:
+            return
+        fig, unit = cells
+        if not (
+            unit.text.lower() == "mm"
+            and re.fullmatch(r"[1-9]\d{0,5}(?:\.\d{1,2})?", fig.text)
+            and min(fig.left - label.right, unit.left - fig.right) > h
+            and all(reliable(w, 82) and 0.5 < w.height / h < 1.7 for w in (label, fig, unit))
+        ):
+            return
+        note = {
+            "unit": "mm",
+            "raw": unit.text,
+            "method": "ocr",
+            "bbox": bbox(unit),
+            "confidence": unit.confidence,
+        }
+        return _candidate(kind, name, fig, fig.text, "mm", "row_unit", "ocr", note=note, ref=label)
+
+    sections = {"Post": {}, "Foundation": {}}
+    for word in words:
+        key = word.text.lower().rstrip(":")
+        if key not in {"diameter", "length", "width", "depth"} or not (
+            post.cy + h < word.cy < base.cy + 7 * h
+            and base.right + h < word.left < base.right + 24 * h
+        ):
+            continue
+        section = "Post" if word.cy < base.cy - h else "Foundation"
+        if key in sections[section]:
+            return
+        parts = row(word)
+        if not parts or parts[0] != word:
+            continue
+        result = read(word, parts[1:], key, f"{section} {key}")
+        if result:
+            sections[section][key] = result
+    posts, bases = sections.values()
+    if not (
+        {"diameter", "length"} <= posts.keys() and {"length", "width", "depth"} <= bases.keys()
+    ):
+        return
+    matched = [posts["diameter"], posts["length"], bases["length"], bases["width"], bases["depth"]]
+    if any(
+        max(col) - min(col) >= h * 0.8
+        for col in (
+            [item["bbox"][0] for item in matched],
+            [item["label_bbox"][0] for item in matched],
+            [item["unit_note"]["bbox"][0] for item in matched],
+        )
+    ) or any(
+        not 0.8 * h < b["bbox"][1] - a["bbox"][1] < 5 * h for a, b in zip(matched, matched[1:])
+    ):
+        return
+    for item in matched:
+        yield {**item, "context": "Sign support schedule, check the post and foundation detail"}
+    height = [
+        a
+        for a in words
+        if a.token == "MOUNTING" and abs(a.left - post.left) < h and 2 * h < post.cy - a.cy < 15 * h
+    ]
+    if len(height) != 1:
+        return
+    cells = row(height[0], matched[0]["unit_note"]["bbox"][2] + h)
+    if (
+        len(cells) == 4
+        and cells[0] == height[0]
+        and cells[1].token == "HEIGHT"
+        and 0 <= cells[1].left - cells[0].right < h
+        and abs(cells[3].left - matched[0]["unit_note"]["bbox"][0]) < h
+    ):
+        result = read(join(cells[:2]), cells[2:], "height", "Mounting height")
+        if result:
+            yield {**result, "context": "Sign mounting height"}
 
 
 def _scheduled(kind, label, fig, name):
@@ -1365,7 +1519,12 @@ def labelled(words, method, note=None, *, threshold=85):
     yield from _plates(rows, method, threshold)
     yield from _header_pairs(rows, method, threshold)
     yield from _stacked_pairs(rows, method, threshold)
-    yield from _table_pairs(rows, method, threshold)
+    for pair in _table_pairs(rows, method, threshold):
+        if pair.get("context"):
+            # Keep the schedule type when a compact cell also parses
+            # as a stand-alone label and figure.
+            seen.add((pair["kind"], tuple(pair["bbox"])))
+        yield pair
     if method == "layout":
         from .drawing_notes import note_readings
 
@@ -1638,6 +1797,23 @@ def rules(image):
 
 
 def callout(fig, note, rule, method):
+    if method == "layout" and note["unit"] == "mm":
+        diameter = re.fullmatch(r"(?:[Øø⌀∅]([1-9][0-9]{1,4})|([1-9][0-9]{1,4})[Øø⌀∅])", fig.text)
+        if diameter:
+            item = _candidate(
+                "diameter",
+                "Diameter symbol on dimension line",
+                fig,
+                diameter[1] or diameter[2],
+                "mm",
+                "sheet_note",
+                method,
+                ref=fig,
+                note=note,
+            )
+            if item:
+                item["line_bbox"] = rule
+            return item
     if not re.fullmatch(r"[1-9][0-9]{2,5}", fig.text) or not reliable(fig, 87):
         return
     reading = _candidate(
@@ -1721,7 +1897,11 @@ def centre_word(words, x, y):
     if len(matches) != 1:
         return
     fig = matches[0]
-    if not fig.text.isdigit() or not reliable(fig, 87):
+    if not (
+        fig.text.isdigit()
+        or fig.confidence is None
+        and re.fullmatch(r"[Øø⌀∅][1-9][0-9]{1,4}|[1-9][0-9]{1,4}[Øø⌀∅]", fig.text)
+    ) or not reliable(fig, 87):
         return
     if any(
         v is not fig

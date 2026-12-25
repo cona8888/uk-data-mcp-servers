@@ -176,6 +176,17 @@ def anchors(words):
     for row in lines(words):
         for i, w in enumerate(row):
             norm = w.token
+            if norm.startswith(("DRAWING", "DWG", "DRG")) and i:
+                # A note saying "refer to drawing no." can be in the same
+                # corner as the title. It identifies another document.
+                prior = row[i - 1]
+                if w.left - prior.right <= max(6, w.height * 1.6) and (
+                    prior.token in {"SEE", "REFER", "PER", "TO", "WITH", "FROM", "RELATED"}
+                    or prior.token == "ON"
+                    and i > 1
+                    and row[i - 2].token in {"SHOWN", "SEE"}
+                ):
+                    continue
             following = (
                 row[i + 1]
                 if i + 1 < len(row) and row[i + 1].left - w.right <= max(7, w.height * 1.6)
@@ -843,7 +854,7 @@ def _labelled_description(words, row, i, parts, stamp):
         not before
         and after
         and after[0].token
-        in {"SURCHARGE", "DRAINAGE", "RETAINING", "FOUL", "ROAD", "BRIDGE", "CULVERT"}
+        in {"SURCHARGE", "DRAINAGE", "RETAINING", "FOUL", "ROAD", "BRIDGE", "CULVERT", "LAYOUT"}
         and 0 <= after[0].left - stamp.right < h
         and reliable(after[0], 87)
     ):
@@ -1176,6 +1187,25 @@ def _continued_number(scope, label, stop):
         and not heading(w.text)
     ]
     markers = [w for w in words if w.text.endswith("-") or w.text.startswith("-")]
+    if markers and all(w.text == "-" for w in markers):
+        # A separate client-number row can contain a dash for "none".
+        # It cannot extend a complete, inline structured serial across a new heading.
+        if any(
+            w.left > label.right
+            and abs(w.cy - label.cy) < w.height * 0.5
+            and re.fullmatch(r"[A-Z0-9_]{2,16}(?:-[A-Z0-9_]{1,16}){3,9}-\d{2,7}", w.text)
+            and all(
+                any(
+                    v.token in {"CLIENT", "PURPOSE", "INTERNAL"}
+                    and w.cy + w.height * 0.6 < v.cy <= mark.cy
+                    and v.left < mark.left
+                    for v in scope
+                )
+                for mark in markers
+            )
+            for w in words
+        ):
+            return False, None
     if not markers:
         return False, None
     if len(markers) > 10:
@@ -1659,6 +1689,57 @@ def _component_columns(words):
                     yield hit("revision", values[-1], "Revision", "layout")
 
 
+def wide_footer(words):
+    """Wide drawing cells can start left of the conventional title crop.
+
+    Require a single centred structured number and an aligned, labelled
+    revision and scale. Do not read project references or the history.
+    """
+    lower = [w for w in words if w.top > 825 and w.left > 80 and w.token]
+    if len(lower) > 400:
+        return []
+    ids, revs, _ = anchors(lower)
+    for name in ids:
+        if name.left >= 430 or name.token not in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO"}:
+            continue
+        labels = [w for w in revs if abs(w.cy - name.cy) < 5 and w.left - name.left > 260]
+        if len(labels) != 1:
+            continue
+        rev = labels[0]
+        scales = [
+            w for w in lower if w.token == "SCALE" and w.left > rev.right and abs(w.cy - rev.cy) < 4
+        ]
+        if len(scales) != 1:
+            continue
+        cells = [
+            w
+            for w in lower
+            if name.left - 3 <= w.cx < scales[0].left
+            and 3 < w.cy - name.cy <= 35
+            and w.height > 0.8 * name.height
+        ]
+        if len(cells) != 2:
+            continue
+        number, issue = sorted(cells, key=lambda v: v.left)
+        if not (
+            drawing_number(number.text)
+            and re.fullmatch(r"[A-Z0-9]{1,15}(?:[-/][A-Z0-9_]{1,15}){2,8}", number.text)
+            and abs(number.cx - (name.left + rev.left) / 2) < 16
+            and number.right < rev.left
+            and issue.left > rev.left
+            and issue.right < scales[0].left
+            and abs(number.cy - issue.cy) < 3
+            and _valid_revision(issue, "layout")
+            and 0.75 < issue.height / number.height < 1.35
+        ):
+            continue
+        return [
+            hit("drawing_id", number, "Drawing number", "layout"),
+            hit("revision", issue, "Revision", "layout"),
+        ]
+    return []
+
+
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
     ids, revs, status = anchors(words)
@@ -1993,6 +2074,12 @@ def recognise(words, method, extra_cells=()):
                 if _valid_revision(w, method)
                 and w.height >= anchor.height * 0.7
                 and w.left < anchor.right + max(20, anchor.height * 3)
+                and not any(
+                    s.token in {"SUITABILITY", "STATUS"}
+                    and abs(s.left - anchor.left) < max(3, anchor.height)
+                    and anchor.cy + anchor.height < s.cy < w.cy + 0.2 * w.height
+                    for s in status
+                )
             ]
             if (
                 len(options) > 1

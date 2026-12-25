@@ -167,8 +167,8 @@ async def measure(client, case, root, fetch, *, sample=None, extras=None):
         reply = await client.call_tool("extract_asset_drawing", {"pdf_base64": encoded})
         result = reply.structured_content
         sha = nh.digest(data)
-        if extras and interrupted(result):
-            # The scan stress test counts worker stops in the denominator.
+        if interrupted(result):
+            # All panels count worker stops in the denominator.
             # Do not invent a reader-side hash, a successful read or a query.
             result = {
                 "status": "stopped",
@@ -182,7 +182,7 @@ async def measure(client, case, root, fetch, *, sample=None, extras=None):
             )
         args = {**pack, "documents": {**pack["documents"], "issued": encoded}}
         check = (await client.call_tool("asset_assurance", args)).structured_content
-        if extras and interrupted(check):
+        if interrupted(check):
             queries = []
         else:
             nh.require(
@@ -209,6 +209,7 @@ async def measure(client, case, root, fetch, *, sample=None, extras=None):
             },
             "issues": sorted({p["problem"] for p in result["problems"]}),
             "queries": queries,
+            **({"assurance_stopped": True} if not queries and extras is None else {}),
         }
         if extras is not None:
             rows[name].update(extras(result, ref))
