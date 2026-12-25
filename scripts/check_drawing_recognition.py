@@ -71,30 +71,35 @@ def sheets(case, root, fetch, *, source=None, hosts=HOSTS):
     path, folder = source or CASES[case]
     spec = json.loads(path.read_bytes())
     # Only fetch originals used by this split. The full 43-input replay is separate.
-    names = {name.split("@")[0] for name in spec["targets"]}
-    files = {
-        key: info
-        for key, info in spec["files"].items()
-        if key in names and (case not in SCAN_EDGES or info["text_layer"])
-    }
-    sources = nh.inputs({"files": files}, root / folder, fetch, hosts=hosts, max_bytes=48 * 1024**2)
-    readers = {}
+    pages = {}
     for name, ref in spec["targets"].items():
-        key, _, part = name.partition("@")
-        if key not in files:
-            continue
-        info = files[key]
-        data = sources[key]
+        key = name.partition("@")[0]
+        if case not in SCAN_EDGES or spec["files"][key]["text_layer"]:
+            pages.setdefault(key, []).append((name, ref))
+    files = {k: spec["files"][k] for k in pages}
+    for key, source_bytes in nh.iter_inputs(
+        {"files": files}, root / folder, fetch, hosts=hosts, max_bytes=48 * 1024**2
+    ):
+        yield from _sheets_in_file(case, files[key], pages[key], source_bytes)
+        del source_bytes
+
+
+def _sheets_in_file(case, info, targets, source_bytes):
+    reader = None
+    for name, ref in targets:
+        part = name.partition("@")[2]
+        data = source_bytes
         if case == "national":
             # Retain the old label key. Test TIFF bytes directly, without any PDF wrapper.
             ref = {**ref, "as_built": ref.get("document_type") == "as-built"}
             name = name.removesuffix("@pdf")
         if part.isdigit() and info.get("total") != 1:
-            if key not in readers:
-                readers[key] = pypdf.PdfReader(io.BytesIO(data))
+            if reader is None:
+                reader = pypdf.PdfReader(io.BytesIO(data))
             writer = pypdf.PdfWriter()
-            writer.add_page(readers[key].pages[int(part) - 1])
+            writer.add_page(reader.pages[int(part) - 1])
             data = nh.write_pdf(writer)
+            del writer
         if case != "national":
             with pdfium.PdfDocument(data) as doc:
                 nh.require(len(doc) == 1, f"Unexpected page count in {name}")
@@ -106,6 +111,8 @@ def sheets(case, root, fetch, *, source=None, hosts=HOSTS):
             data = render_scan(data, SCAN_EDGES[case])
         nh.require(len(data) <= nh.MAX_PDF, f"Oversized sheet {name}")
         yield name, data, ref
+    if reader is not None:
+        reader.close()
 
 
 def candidate(fields, key):

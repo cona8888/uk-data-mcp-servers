@@ -48,7 +48,11 @@ def digest(data):
 
 def inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
     """Validate exact originals before any parsing. Never overwrite a different file."""
-    originals = {}
+    return dict(iter_inputs(spec, cache, fetch, hosts=hosts, max_bytes=max_bytes))
+
+
+def iter_inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
+    """Check each original before use. Large panels need only one source in memory."""
     if fetch:
         cache.mkdir(exist_ok=True, parents=True)
     with httpx.Client(timeout=60, verify=ssl.create_default_context()) as client:
@@ -70,6 +74,7 @@ def inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
                         buf.extend(chunk)
                         require(len(buf) <= info["bytes"], f"Size changed for {key}")
                 data = bytes(buf)
+                del buf
             require(
                 len(data) == info["bytes"] and digest(data) == info["sha256"],
                 f"Source changed for {key}. Inspect the release before reusing the labels.",
@@ -77,8 +82,8 @@ def inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
             if not path.exists():
                 with path.open("xb") as f:
                     f.write(data)
-            originals[key] = data
-    return originals
+            yield key, data
+            del data
 
 
 def write_pdf(writer):

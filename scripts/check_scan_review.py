@@ -214,6 +214,36 @@ def tiff(im):
     return data[:end] + bytes(offset - end) + data[offset:]
 
 
+TILT = 1.5
+
+
+def rotated_targets(ref, size, expanded=None):
+    """Move the printed reference points with a clockwise expanded scan.
+
+    Reconstruct the expanded raster bounds when checking scores offline. Each
+    edge rounds outwards by a whole pixel about the original page centre.
+    """
+    w, h = size
+    c, s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
+    width = w + 2 * math.ceil((c * w + s * h - w) / 2)
+    height = h + 2 * math.ceil((s * w + c * h - h) / 2)
+    if expanded is not None:
+        nh.require(expanded == (width, height), "Changed rotation bounds")
+
+    def rotate(item):
+        u, v = item["centre"]
+        x, y = (u - 500) * w, (v - 500) * h
+        return {
+            **item,
+            "centre": [
+                round(500 + (c * x - s * y) / width),
+                round(500 + (s * x + c * y) / height),
+            ],
+        }
+
+    return {**ref, **{k: [rotate(p) for p in ref[k]] for k in ("marks", "dimensions")}}
+
+
 def scanned_copy(data, ref, case):
     """Stress the same drawings with fixed, reproducible degradations.
 
@@ -229,25 +259,11 @@ def scanned_copy(data, ref, case):
             bitmap.close()
     nh.require(image.getextrema() == (0, 255), "Blank scan stress case")
     if case == "degraded":
-        angle = 1.5
-        w, h = image.size
+        size = image.size
         image = image.filter(ImageFilter.GaussianBlur(0.65)).rotate(
-            -angle, resample=Image.Resampling.BILINEAR, expand=True, fillcolor=255
+            -TILT, resample=Image.Resampling.BILINEAR, expand=True, fillcolor=255
         )
-        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-
-        def rotate(item):
-            u, v = item["centre"]
-            x, y = (u - 500) * w, (v - 500) * h
-            return {
-                **item,
-                "centre": [
-                    round(500 + (c * x - s * y) / image.width),
-                    round(500 + (s * x + c * y) / image.height),
-                ],
-            }
-
-        ref = {**ref, **{k: [rotate(p) for p in ref[k]] for k in ("marks", "dimensions")}}
+        ref = rotated_targets(ref, size, image.size)
         # Quantise after softening to keep lossless TIFFs within the usual input cap.
         image = image.point(lambda p: 230 + 5 * round(p / 51))
     elif case == "faded":
@@ -270,10 +286,10 @@ def continuation(cache, fetch):
     files = nh.inputs(spec, cache / folder, fetch, hosts=HOSTS, max_bytes=48 * 1024**2)
     for key, ref in spec["targets"].items():
         name, part = key.split("@")
-        reader = pypdf.PdfReader(io.BytesIO(files[name]))
-        writer = pypdf.PdfWriter()
-        writer.add_page(reader.pages[int(part) - 1])
-        data = nh.write_pdf(writer)
+        with pypdf.PdfReader(io.BytesIO(files[name])) as reader:
+            writer = pypdf.PdfWriter()
+            writer.add_page(reader.pages[int(part) - 1])
+            data = nh.write_pdf(writer)
         nh.require(len(data) == ref["page_bytes"], f"Changed extract for {key}")
         if len(data) > nh.MAX_PDF:
             nh.require(ref["review_input"] == "mono", "Unexpected oversized sheet")
