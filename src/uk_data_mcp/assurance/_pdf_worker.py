@@ -104,7 +104,19 @@ def _large_image(page):
     for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
         w, h = image.get_px_size()
         pixels += w * h
-        left, bottom, right, top = image.get_bounds()
+        # Images in a PDF Form XObject have form-local coordinates. Walk
+        # each enclosing transform before applying page crop and rotation.
+        # Limits continue to use the original decoded pixel dimensions.
+        rect = image.get_bounds()
+        container = getattr(image, "container", None)
+        depth = 0
+        while container is not None:
+            depth += 1
+            if depth > 12:
+                raise RasterLimit("Form depth")
+            rect = container.get_matrix().on_rect(*rect)
+            container = container.container
+        left, bottom, right, top = rect
         area = abs((right - left) * (top - bottom))
         largest = max(largest, area)
         if i >= 90 or max(w, h) > 24000 or pixels > MAX_PIXELS:

@@ -309,7 +309,17 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
                 if (
                     key == "drawing_id"
                     and hit.get("method") == "layout"
-                    and re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{2}", value)
+                    and (
+                        re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{2}", value)
+                        or (
+                            hit.get("label") == "Repeated drawing number"
+                            and re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{3}", value)
+                        )
+                        or (
+                            hit.get("label") == "Drawing number (spaced)"
+                            and re.fullmatch(r"\d{3,6} [A-Z]\d{1,2}\.\d{1,3}", value)
+                        )
+                    )
                 ):
                     # Only the paired native title cell supports this syntax.
                     # A colon in a general form remains ambiguous with a ratio.

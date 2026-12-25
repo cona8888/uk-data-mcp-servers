@@ -459,6 +459,92 @@ def pipe_details(words, method):
             yield from _pipe_detail(row, method)
 
 
+def course_stack(words):
+    """Thickness with an aligned pavement layer heading and a material description.
+
+    Use within a paired OCR read. Avoid inferring thickness from aggregate
+    sizes, pen grades, a conditional CBR schedule or a stated minimum.
+    """
+    names = {
+        "SURFACE": ("Surface course", r"(?:of )?(?:ac\d+ dense surf|hra (?:\(black\) )?\d+/\d+)"),
+        "BINDER": ("Binder course", r"ac\d+ dense bin"),
+        "BASE": ("Base", r"(?:ac\d+ dense base|lean mix concrete)"),
+        "SUBBASE": ("Sub-base", r"type 1 granular material"),
+        "CAPPING": ("Capping", r"(?:site sourced )?[1-9]f[1-9] category material"),
+    }
+    reject = r"\b(?:min(?:imum)?|max(?:imum)?|approx|typical|or|less|more|variable|nominal|if|unless|not)\b|[~<>≤≥±%]"
+    for heading in [v for v in words if v.token in names and reliable(v, 85)][:32]:
+        label, description = names[heading.token]
+        heads = [heading]
+        if heading.token in {"BINDER", "SURFACE"}:
+            course = [
+                w
+                for w in words
+                if w.token == "COURSE"
+                and reliable(w, 85)
+                and abs(w.cy - heading.cy) < heading.height * 0.45
+                and -1 < w.left - heading.right < heading.height
+            ]
+            if len(course) != 1:
+                continue
+            heads.extend(course)
+        values = [
+            w
+            for w in words
+            if abs(w.left - heading.left) < 4
+            and 0.8 * heading.height < w.cy - heading.cy < 2.3 * heading.height
+            and re.fullmatch(r"[1-9]\d{0,2}mm", w.text, re.I)
+            and reliable(w, 88)
+        ]
+        if len(values) != 1:
+            continue
+        fig = values[0]
+        row = sorted(
+            (
+                w
+                for w in words
+                if abs(w.cy - fig.cy) < 0.48 * fig.height and -12 < w.left - fig.left < 95
+            ),
+            key=lambda v: v.left,
+        )
+        if row[0] != fig:
+            continue
+        phrase = []
+        for w in row[1:]:
+            prev = phrase[-1] if phrase else fig
+            if not -1 < w.left - prev.right < 1.1 * fig.height:
+                break
+            phrase.append(w)
+        if not phrase or any(not reliable(w, 82) for w in phrase[:3]):
+            continue
+        text = join(phrase).text.lower()
+        if not re.match(description + r"\b", text) or re.search(reject, text):
+            continue
+        if any(
+            heading.left - 18 < w.left < heading.left + 52
+            and abs(w.cy - heading.cy) < heading.height * 0.5
+            and re.search(reject, w.text, re.I)
+            for w in words
+        ):
+            continue
+        item = _candidate(
+            "thickness",
+            label + " thickness",
+            fig,
+            fig.text[:-2],
+            "mm",
+            "value",
+            "ocr",
+            ref=join(heads),
+        )
+        if item:
+            yield {
+                **item,
+                "context": "Layer specification, confirm the installed thickness",
+                "pass": "detail",
+            }
+
+
 def _course(row, method):
     """A material designation is not a second size. Keep all layers as specifications."""
     if method != "layout" or len(row) < 3:
@@ -482,6 +568,10 @@ def _course(row, method):
         return
     description = " ".join(text[start + 1 :])
     layers = (
+        (r"(?:of )?(?:surface|binder|base|surfacing|wearing) course", "Pavement course"),
+        (r"(?:of )?hot rolled asphalt", "Hot rolled asphalt"),
+        (r"imported type 1", "Imported Type 1"),
+        (r"c\d{2}/\d{2} concrete(?: slab)?", "Concrete layer"),
         (
             r"(?:thick )?ac ?\d{1,2} (?:(?:hdm|dense) )?(?:surf(?:ace)?|bin(?:der)?|base)"
             r"(?: course)?(?: \d{1,3}/\d{1,3})?",
@@ -1277,6 +1367,11 @@ def labelled(words, method, note=None, *, threshold=85):
     yield from _stacked_pairs(rows, method, threshold)
     yield from _table_pairs(rows, method, threshold)
     if method == "layout":
+        from .drawing_notes import note_readings
+
+        for detail in note_readings(rows, _candidate):
+            seen.add((detail["kind"], tuple(detail["bbox"])))
+            yield detail
         yield from _mounting_height(words)
         yield from _manholes(words)
         yield from _wrapped_drainage(rows)
