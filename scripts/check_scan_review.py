@@ -33,7 +33,17 @@ nh = check.nh
 SOURCE = check.PUBLIC / "scan-holdout-2026-12-24.json"
 PANEL = check.PUBLIC / "scan-north-dene-2026-12-24.json"
 UNSEEN = check.PUBLIC / "scan-panel-2026-12-24.json"
+BLIND = check.PUBLIC / "scan-blind-2026-12-25.json"
 HOSTS = check.HOSTS | {
+    "www.suffolk.gov.uk",
+    "www.inverclyde.gov.uk",
+    "data.london.gov.uk",
+    "www.slough.gov.uk",
+    "www.bathnes.gov.uk",
+    "www.darlington.gov.uk",
+    "services.southwark.gov.uk",
+    "docs.adur-worthing.gov.uk",
+    "www.wolverhampton.gov.uk",
     "www1.arun.gov.uk",
     "www.warwickdc.gov.uk",
     "planning.welhat.gov.uk",
@@ -50,6 +60,7 @@ HOSTS = check.HOSTS | {
 }
 GROUPS = ("new", "dene", "stress", "controls")
 RENDERS = ("mono", "faded", "degraded")
+BLIND_SETS = ("blind", "blind_mono", "blind_faded", "blind_degraded")
 DIMENSIONS = (
     "width",
     "length",
@@ -189,14 +200,18 @@ def scanned_copy(data, ref, case):
 
 
 def samples(case, cache, fetch):
-    if case == "unseen" or case in RENDERS:
-        for key, data, ref in check.sheets(
-            case, cache, fetch, source=(UNSEEN, "highways-panel-20261224"), hosts=HOSTS
-        ):
-            if case in RENDERS:
+    if case == "unseen" or case in RENDERS or case in BLIND_SETS:
+        source = (
+            (BLIND, "highways-blind-20261225")
+            if case in BLIND_SETS
+            else (UNSEEN, "highways-panel-20261224")
+        )
+        render = case.removeprefix("blind_")
+        for key, data, ref in check.sheets(case, cache, fetch, source=source, hosts=HOSTS):
+            if render in RENDERS:
                 if ref.get("duplicate_of") or ref.get("non_drawing"):
                     continue
-                data, ref = scanned_copy(data, ref, case)
+                data, ref = scanned_copy(data, ref, render)
             yield key, data, ref
         return
     if case == "new":
@@ -307,6 +322,17 @@ def mark_evidence(doc, ref):
     return {
         "mark_boxes": boxes,
         "mark_matches": found,
+        **(
+            {
+                "basis_boxes": [
+                    o["record_note"]["bbox"]
+                    for o in doc["fields"].get("document_type", {}).get("occurrences", [])
+                    if o.get("record_note")
+                ]
+            }
+            if "basis_target" in ref
+            else {}
+        ),
         "has_stamp": any(p["kind"] in ("stamp", "watermark") for p in ref["marks"]),
         "non_drawing": bool(ref.get("non_drawing")),
         "title_only": bool(ref.get("title_only")),
@@ -415,6 +441,8 @@ async def run(args):
     sources = [f for f, case in [(PANEL, "dene"), (SOURCE, "new")] if case in sets]
     if "unseen" in sets or any(case in sets for case in RENDERS):
         sources.append(UNSEEN)
+    if any(case in sets for case in BLIND_SETS):
+        sources.append(BLIND)
     return {
         "transport": "stdio",
         "sets": sets,
@@ -426,7 +454,9 @@ async def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sets", choices=(*GROUPS, "unseen", *RENDERS), nargs="+", default=GROUPS)
+    parser.add_argument(
+        "--sets", choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS), nargs="+", default=GROUPS
+    )
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument(
         "--fetch", action="store_true", help="Retrieve missing public PDFs from the listed hosts"
