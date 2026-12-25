@@ -130,10 +130,46 @@ def _segments(words):
         yield from group
 
 
+def _wrapped_units(row, starts):
+    """Join a general unit note across a line break only with an explicit ending."""
+    if (
+        len(row) < 4
+        or row[-1].token != "IN"
+        or not re.search(
+            r"(?:^|(?:\d+\.|therefore|notes:?) )all dimensions (?:are )?(?:shown |given )?in$",
+            " ".join(v.text for v in row),
+            re.I,
+        )
+    ):
+        return row
+    h = row[0].height
+    ends = [
+        line
+        for line in starts
+        if abs(line[0].left - row[0].left) < 2 * h
+        and 0.7 * h < line[0].cy - row[0].cy < 1.7 * h
+        and 0.75 * h < line[0].height < 1.3 * h
+    ]
+    return row + ends[0] if len(ends) == 1 else row
+
+
 def unit_notes(words, method):
     """Only a general dimensions note can supply the unit on a separate figure."""
     notes = []
-    for row in _segments(words):
+    rows = list(_segments(words))
+    starts = [
+        row
+        for row in rows
+        if method == "layout"
+        and len(row) == 4
+        and row[0].text.lower() in UNITS
+        and re.fullmatch(
+            r"unless (?:shown|stated|noted) otherwise[.]?", " ".join(v.text for v in row[1:]), re.I
+        )
+    ]
+    for row in rows:
+        if 0 < len(starts) < 20:
+            row = _wrapped_units(row, starts)
         for i, word in enumerate(row):
             if word.token not in {"DIMENSIONS", "DIMS"}:
                 continue
@@ -157,7 +193,7 @@ def unit_notes(words, method):
                 or (
                     start
                     and row[start - 1].token
-                    not in {"NOTES", "GENERAL", "OTHERWISE", "STATED", "NOTED"}
+                    not in {"NOTES", "GENERAL", "OTHERWISE", "STATED", "NOTED", "THEREFORE"}
                     and not re.fullmatch(r"0?[1-9]", row[start - 1].token)
                 )
             ):
@@ -229,8 +265,12 @@ def _label_readings(row, method, note, threshold):
             continue
         short_dia = match[1].lower() == "dia"
         key = NAMES[match[1].lower()]
-        if key == "height" and i and row[i - 1].token in {"TREE", "CANOPY", "TOP"}:
-            # Topographical plans often give elevations in this column.
+        if (
+            key == "height"
+            and i
+            and row[i - 1].token in {"TREE", "CANOPY", "TOP", "LETTER", "LETTERING", "FONT", "TEXT"}
+        ):
+            # A level or lettering size is not a feature height.
             continue
         if short_dia and any(
             v.token in {"TSRGD", "TSM", "SIGN", "SIGNS", "DIAGRAM", "DWG", "DRG"}

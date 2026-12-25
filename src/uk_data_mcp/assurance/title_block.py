@@ -960,6 +960,11 @@ def status_hits(words, labels, method, *, framed=False):
     for row in lines([w for w in words if w.height > 1.5 or reliable(w, 45)]):
         for i, w in enumerate(row):
             parts = _stamp_words(row, i)
+            parenthesis = method == "layout" and re.fullmatch(
+                r"\(as[-‐‑–—](?:built|constructed)\)", w.text, re.I
+            )
+            if parenthesis:
+                parts = [w]
             if not parts:
                 continue
             stamp = join(parts)
@@ -1043,6 +1048,10 @@ def status_hits(words, labels, method, *, framed=False):
                 item = hit("document_type", mark, label, method, value="as-built")
                 item["source_text"] = mark.text
                 found.append(item)
+                continue
+            if parenthesis:
+                # Brackets can denote a reference or an option. Accept them
+                # only as part of the complete, labelled title tested above.
                 continue
             adjacent = [
                 v
@@ -1865,6 +1874,37 @@ def wide_footer(words):
     return []
 
 
+def _paired_serial(words, ident, neighbours, scope):
+    """A short serial needs its own labelled cell beside a printed issue code."""
+    if ident.token not in {"DRGNO", "DWGNO", "DRAWINGNO"} or len(scope) != 1:
+        return
+    serial = scope[0]
+    if (
+        not re.fullmatch(r"[0-9]{3}", serial.text)
+        or not 1 < (serial.cy - ident.cy) / max(1, ident.height) < 5
+        or not 1.2 * ident.height < serial.height < 6 * ident.height
+        or serial.left < ident.left - 2
+    ):
+        return
+    heads = [v for v in neighbours if abs(v.cy - ident.cy) < 0.5 * ident.height]
+    if len(heads) != 1 or heads[0].left <= serial.right:
+        return
+    rev = heads[0]
+    if abs(serial.cx - (ident.left + rev.left) / 2) > 0.4 * serial.height:
+        return
+    partner = [
+        w
+        for w in words
+        if serial.right <= w.left < rev.right + 8 and abs(w.cy - serial.cy) < 0.3 * serial.height
+    ]
+    if len(partner) == 1 and (
+        re.fullmatch(r"[A-Z]\d{1,2}", partner[0].text)
+        and abs(partner[0].cx - rev.cx) < 0.45 * serial.height
+        and abs(partner[0].height - serial.height) < 0.2 * serial.height
+    ):
+        return serial
+
+
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
     from .issue_cells import wrapped_reference
@@ -1921,6 +1961,9 @@ def recognise(words, method, extra_cells=()):
             for w in words
             if ident.left - 5 <= w.cx < stop and ident.cy + 1 < w.cy < ident.cy + 53
         ]
+        if method == "layout" and (serial := _paired_serial(words, ident, neighbours, scope)):
+            hits.append(hit("drawing_id", serial, "Drawing number", method))
+            continue
         if method == "layout" and neighbours and ident.token == "DRAWINGNO" and len(scope) >= 2:
             below = sorted(
                 [w for w in scope if w.cy < ident.cy + 2.15 * ident.height],

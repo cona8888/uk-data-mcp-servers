@@ -46,6 +46,32 @@ def explicit_issue(words, row, i, parts, stamp):
         for v in before + after
     ):
         return
+    if stamp.text.startswith("("):
+        # An existing-condition title can contain a parenthesised status.
+        # Keep the source box on the actual wording, even within a long row.
+        titles = [
+            word
+            for word in words
+            if word.token == "TITLE"
+            and stamp.left - 14 * h <= word.left < stamp.left
+            and 0.5 * h < stamp.cy - word.cy < 2 * h
+        ]
+        if len(titles) != 1:
+            return
+        title = titles[0]
+        line = [w for w in row if title.left - 2 * h <= w.cx <= stamp.right + 10 * h]
+        if (
+            3 <= len(line) <= 9
+            and line[0].token == "EXISTING"
+            and line[-1].token in {"PLANS", "PLAN", "ELEVATIONS", "SECTIONS", "LAYOUT"}
+            and not any(
+                w.token in {"PROPOSED", "NOT", "DRAFT", "AND", "OR", "REQUIRED"} for w in line
+            )
+            and all(b.left - a.right < h for a, b in zip(line, line[1:]))
+            and all(abs(w.height - h) < 0.3 * h for w in line)
+        ):
+            return stamp, "As-built drawing title"
+        return
     if after:
         if (
             len(after) != 1

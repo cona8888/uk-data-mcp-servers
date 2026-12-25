@@ -1780,6 +1780,41 @@ def _left_stamp(source, api, words, hits, issues):
                 return
 
 
+def _upper_stamp(source, api, hits, issues):
+    """A boxed issue stamp may sit above the drawing, away from the title."""
+    if "check_status_options" in issues or any(h["key"] == "document_type" for h in hits):
+        return
+    rect = (725, 0, 1000, 185)
+    patch = region(source, rect, 3570)
+    if len(_rulings(patch, 0.22)) < 2:
+        return
+    wide = tess_words(api, patch, rect)
+    for mark in _boxed_marks(patch, rect, wide)[:2]:
+        x, y, r, b = mark["bbox"]
+        if mark["confidence"] < 90:
+            continue
+        # Confirm at a second scale. Leave room for a qualifier on either
+        # side or immediately above the mark, even when the frame is tight.
+        box = (max(0, x - 62), max(0, y - 34), min(1000, r + 62), min(1000, b + 34))
+        detail = tess_words(api, region(source, box, 4870), box)
+        flags = status_warnings(detail)
+        if "check_status_options" in flags or any(
+            w.token in {"NOT", "NO", "VOID", "CANCELLED", "SUPERSEDED", "DRAFT", "PROPOSED"}
+            and x - 62 <= w.cx <= r + 62
+            and y - 34 <= w.cy <= b + 34
+            for w in [*wide, *detail]
+        ):
+            continue
+        other = status_hits(detail, anchors(detail)[2], "ocr", framed=True)
+        if any(
+            h["label"] == mark["label"] and h["confidence"] >= 90 and _same_hit(h, mark)
+            for h in _in_context(other, box)
+        ):
+            issues.extend(flags)
+            hits.append({**mark, "pass": "stamp"})
+            return
+
+
 def _check_disclaimer(source, api, hits, words):
     """Associate a separate contractor qualification only with an actual mark."""
     mark = next((h for h in hits if h["key"] == "document_type"), None)
@@ -2517,6 +2552,7 @@ def scan(source, api, hints=None):
     if not turn:
         try:
             _left_stamp(source, api, words, hits, warnings)
+            _upper_stamp(source, api, hits, warnings)
             _check_disclaimer(source, api, hits, words)
         except ValueError:
             warnings.append("ocr_detail_limit")
@@ -2985,6 +3021,35 @@ def _stack_details(source, api, turn):
     ]
 
 
+def _figure_visible(overview, item):
+    """Reject an empty text-layer box. Ink alone cannot confirm the numeral."""
+    rect = tuple(round(v * overview.size[i % 2] / 1000) for i, v in enumerate(item["bbox"]))
+    left, top, right, bottom = rect
+    if not (0 <= left < right <= overview.width and 0 <= top < bottom <= overview.height):
+        return False
+    dark, light = overview.crop(rect).getextrema()
+    return light - dark >= 8
+
+
+def _same_figure(a, b):
+    """Coalesce the same occurrence, not identical measurements in different rows."""
+    if a["kind"] != b["kind"]:
+        return False
+    if a["method"] != b["method"]:
+        for axis in (0, 1):
+            x, r = a["bbox"][axis::2]
+            u, z = b["bbox"][axis::2]
+            if min(r, z) - max(x, u) < 0.72 * min(r - x, z - u):
+                break
+        else:
+            return True
+    return (
+        max(abs(x - y) for x, y in zip(a["bbox"], b["bbox"])) < 5
+        and abs(sum(a["bbox"][1::2]) - sum(b["bbox"][1::2])) < 4
+        and a.get("context") == b.get("context")
+    )
+
+
 def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -2996,6 +3061,7 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
     scan_words = []
     details = []
     rules = []
+    overview = None
     if api is not None:
         overview = _upright(source, (0, 0, 1000, 1000), 2100, turn)
         rules = dim.rules(overview)
@@ -3095,7 +3161,9 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                 issues.append("ocr_detail_limit")
     if source is not None and note and note["unit"] == "mm":
         if api is None:
-            rules = dim.rules(region(source, (0, 0, 1000, 1000), 2100))
+            if overview is None:
+                overview = region(source, (0, 0, 1000, 1000), 2100)
+            rules = dim.rules(overview)
         elif not words and note["method"] == "ocr":
             rules.extend(_faint_rules(overview, rules))
         for x, y, rule in rules[:12]:
@@ -3124,6 +3192,13 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                         reading[field] = _turned_box(reading[field], 270)
                     reading["rotate_ccw"] = 270
                     results.append(reading)
+    if source is not None and not turn and any(h["method"] == "layout" for h in results):
+        if overview is None:
+            overview = region(source, (0, 0, 1000, 1000), 2100)
+        visible = [h for h in results if h["method"] != "layout" or _figure_visible(overview, h)]
+        if len(visible) != len(results):
+            issues.append("check_dimension_position")
+        results = visible
     # Prefer a spread of annotations over many repeated schedule rows.
     # Keep the original evidence order within a kind and review the cap.
     if len(results) > dim.MAX_PER_PAGE:
@@ -3135,6 +3210,7 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             ordered.append((counts[kind], item))
         results = [item for _, item in sorted(ordered, key=lambda pair: pair[0])]
     unique = []
+    conflicts = []
     for hit in results:
         if turn:
             for field in ("bbox", "line_bbox", "label_bbox"):
@@ -3146,15 +3222,17 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                     "bbox": _turned_box(hit["unit_note"]["bbox"], turn),
                 }
             hit["rotate_ccw"] = turn
-        if not any(
-            hit["kind"] == old["kind"]
-            and hit["value_mm"] == old["value_mm"]
-            and max(abs(a - b) for a, b in zip(hit["bbox"], old["bbox"])) < 5
-            and abs(sum(hit["bbox"][1::2]) - sum(old["bbox"][1::2])) < 4
-            and hit.get("context") == old.get("context")
-            for old in unique
-        ):
+        if any(_same_figure(hit, v) for v in conflicts):
+            continue
+        previous = next((v for v in unique if _same_figure(hit, v)), None)
+        if previous is None:
             unique.append(hit)
+        elif previous["value_mm"] != hit["value_mm"]:
+            unique.remove(previous)
+            conflicts.extend((previous, hit))
+            issues.append("check_dimension_conflict")
+        elif hit["method"] == "layout" and previous["method"] != "layout":
+            unique[unique.index(previous)] = hit
         if len(unique) > dim.MAX_PER_PAGE:
             issues.append("check_dimension_limit")
             break

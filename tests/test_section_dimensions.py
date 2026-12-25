@@ -54,6 +54,31 @@ def test_inline_sections_need_parallel_captioned_widths():
     ]
 
 
+def test_widths_below_stacked_captions_need_a_series():
+    words = []
+    for x, number in [(80, "1"), (135, "2")]:
+        words += line("LANE", x=x, y=120) + line(number, x=x + 6, y=131)
+        words += line("3.25m", x=x - 2, y=142)
+    assert not read(words[:3])
+    assert not read(words + line("MIN", x=135, y=154))
+    assert [(v["value_mm"], v["unit_basis"]) for v in read(words)] == [("3250", "value")] * 2
+    assert not list(dim.labelled(words, "ocr"))
+
+
+def test_wrapped_general_note_needs_one_matching_line_and_no_conflict():
+    intro = line("ALL DIMENSIONS ARE SHOWN IN", x=750, y=22)
+    ending = line("METRES UNLESS SHOWN OTHERWISE.", x=750, y=33)
+    words = line("LANE 1", x=110, y=140) + line("LANE 2", x=167, y=140)
+    words += line("3.225", x=111, y=170) + line("3.500", x=168, y=170)
+    assert not read(words + intro)
+    assert not read(words + intro + line("METRES UNLESS SHOWN OTHERWISE.", x=500, y=33))
+    assert not read(words + intro + ending + line("All dimensions in mm", y=60))
+    first, second = read(words + intro + ending)
+    assert first["unit_note"]["raw"] == "ALL DIMENSIONS ARE SHOWN IN METRES"
+    assert first["unit_note"]["bbox"][3] > 33
+    assert [first["value_mm"], second["value_mm"]] == ["3225", "3500"]
+
+
 @pytest.mark.parametrize(
     ("text", "kind", "value"),
     [
@@ -78,6 +103,8 @@ def test_dimension_is_a_single_observation_not_a_total(text, kind, value):
     "text",
     [
         "Tree Height 118.6m",
+        "ZEV letter height 50mm",
+        "Text height 10mm",
         "Canopy height 126m",
         "Minimum 100mm thick concrete slab",
         "75mm thick concrete slab ±10mm",

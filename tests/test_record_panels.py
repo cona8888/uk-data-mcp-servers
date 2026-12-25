@@ -121,6 +121,50 @@ def test_double_checked_lower_left_mark_needs_rules_and_clear_context(monkeypatc
     assert not hits
 
 
+def test_upper_corner_mark_is_boxed_and_repeated_with_context(monkeypatch):
+    im = Image.new("L", (1000, 1000), "white")
+    ws = row("AS BUILT", 880, 60, 18)
+
+    def marks(other, flags=()):
+        hits = []
+        scans = iter([ws, other])
+        monkeypatch.setattr(rec, "tess_words", lambda *_: next(scans))
+        rec._upper_stamp(im, None, hits, list(flags))
+        return hits
+
+    assert not marks(ws)
+    for y in (49, 88):
+        ImageDraw.Draw(im).line((842, y, 946, y), fill=0, width=2)
+    [hit] = marks(ws)
+    assert hit["pass"] == "stamp" and hit["bbox"][:2] == [880, 60]
+    assert not marks(ws, ["check_status_options"])
+    assert not marks(ws + row("VOID", 870, 35, 8))
+    assert not marks(row("AS BUILT", 880, 71, 18))
+    assert not marks(row("AS BUILT", 880, 60, 18, 70))
+    assert not marks([])
+
+
+def test_parenthesised_record_requires_complete_existing_drawing_title():
+    labels = row("Drawing Title", 810, 899, 4, None)
+    title = row("Existing building (as-built) floor plans", 810, 906, 8, None)
+    [mark] = status_hits(labels + title, [], "layout")
+    assert mark["label"] == "As-built drawing title"
+    assert mark["source_text"] == "(as-built)"
+    assert not status_hits(title, [], "layout")
+    assert not status_hits(labels + title, [], "ocr")
+    assert not status_hits(labels + [replace(title[0], text="Proposed")] + title[1:], [], "layout")
+    assert not status_hits(labels + title[2:3], [], "layout")
+
+
+def test_short_serial_beside_revision_excludes_project_above():
+    top = row("Project No.", 900, 902, 4, None) + row("64354", 927, 909, 8, None)
+    heads = row("DRG. No.", 900, 920, 4, None) + row("Rev", 940, 920, 4, None)
+    cells = row("253", 914, 926, 12, None) + row("B7", 942, 926, 12, None)
+    data = {v["key"]: v["value"] for v in recognise(top + heads + cells, "layout")}
+    assert data == {"drawing_id": "253", "revision": "B7"}
+    assert not any(v["key"] == "drawing_id" for v in recognise(top + heads + cells[:1], "layout"))
+
+
 def test_contractor_sentence_needs_its_verification_clause_and_a_separate_record_mark():
     text = row("THIS DRAWING HAS BEEN", 36, 681)
     text += row("PRODUCED FROM AS-BUILT INFORMATION", 36, 692)

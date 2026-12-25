@@ -18,7 +18,7 @@ _BLOCK = re.compile(
     re.I,
 )
 _CAPTION = re.compile(
-    r"(?:lane ?\d{1,2}|hard (?:strip|shoulder)|central reserve|footway|cycleway|"
+    r"(?:lane ?\d{1,2}|hard ?(?:strip|shoulder)|central reserve|footway|cycleway|"
     r"carriageway|verge|maintenance berm|shared use path|access road)",
     re.I,
 )
@@ -29,6 +29,7 @@ def _captions(rows):
     # The general note must cover all dimensions. Captions can share a line,
     # so splitting a row at every character-sized gap loses valid pairs.
     partial = {
+        "LANE": set("123456789"),
         "HARD": {"STRIP", "SHOULDER"},
         "CENTRAL": {"RESERVE"},
         "MAINTENANCE": {"BERM"},
@@ -39,7 +40,10 @@ def _captions(rows):
         if len(row) > 40:
             continue
         for word in row:
-            if word.token in {"STRIP", "SHOULDER", "RESERVE", "BERM", "ROAD"}:
+            if (
+                word.token in {"STRIP", "SHOULDER", "RESERVE", "BERM", "ROAD"}
+                or word.token in partial["LANE"]
+            ):
                 below[word.token].append(word)
     for row in rows:
         if len(row) > 40:
@@ -68,19 +72,114 @@ def _captions(rows):
                     yield first, label
 
 
+def _widths_below(words, labels, note, varying_verge, candidate):
+    """Read a series of widths *below* their captions in a road section."""
+    values = [
+        w
+        for w in words
+        if 1.5 <= w.height <= 18
+        and (re.fullmatch(r"\d{1,2}(?:\.\d{1,3})?m", w.text) or (note and _SIZE.fullmatch(w.text)))
+    ]
+    if not 2 <= len(values) <= 200:
+        return
+    pairs = []
+    for fig in values:
+        h = fig.height
+        explicit = fig.text.endswith("m")
+        matches = [
+            label
+            for first, label in labels
+            if 0.75 < first.height / h < 1.35
+            and abs(label.cx - fig.cx) <= 0.42 * h
+            and 0.28 < (fig.cy - label.bottom) / h < (1.8 if explicit else 9)
+            and label.token != "CARRIAGEWAY"
+        ]
+        if len(matches) != 1:
+            continue
+        label = matches[0]
+        if varying_verge and label.token == "VERGE":
+            continue
+        # Reject a break in the column or an adjoining qualifier/range.
+        if any(
+            w != fig
+            and (
+                (abs(w.cx - fig.cx) < 0.8 * h and label.bottom < w.cy < fig.cy - 0.4 * h)
+                or (
+                    abs(w.cx - fig.cx) < 2 * h
+                    and label.top - h < w.cy < fig.bottom + h
+                    and (
+                        _BLOCK.search(w.text.strip("()."))
+                        or w.token in {"NOTE", "SEE", "TO"}
+                        or w.text in {"+", "-", "–", "*"}
+                    )
+                )
+                or (
+                    abs(w.cy - fig.cy) < 0.55 * h
+                    and max(fig.left - w.right, w.left - fig.right) < 0.25 * h
+                )
+            )
+            for w in words
+        ):
+            continue
+        pairs.append((fig, label))
+    anchors = []
+    for fig, label in pairs:
+        if not label.token.startswith("LANE"):
+            continue
+        peers = {
+            ref.token
+            for other, ref in pairs
+            if other != fig
+            and other.text.endswith("m") == fig.text.endswith("m")
+            and abs(other.cy - fig.cy) < fig.height * 0.45
+            and 1.75 * fig.height < abs(other.cx - fig.cx) < 16 * fig.height
+        }
+        if (
+            any(t.startswith("LANE") and t != label.token for t in peers)
+            or {"HARDSHOULDER", "VERGE"} <= peers
+        ):
+            anchors.append(fig)
+    for fig, label in sorted(pairs, key=lambda pair: (pair[0].cy // 2, pair[0].cx)):
+        explicit = fig.text.endswith("m")
+        if not any(
+            a.text.endswith("m") == explicit
+            and abs(a.cx - fig.cx) < 16 * fig.height
+            and abs(a.cy - fig.cy) < 4 * fig.height
+            for a in anchors
+        ):
+            continue
+        item = candidate(
+            "width",
+            label.text.title() + " width",
+            fig,
+            fig.text.removesuffix("m"),
+            "m",
+            "value" if explicit else "sheet_note",
+            "layout",
+            note=None if explicit else note,
+            ref=label,
+        )
+        if item:
+            yield {
+                **item,
+                "context": "Cross-section width, confirm the caption, section and chainage",
+            }
+
+
 def road_widths(rows, note, candidate):
     """Read dimension strings over aligned lane captions, excluding qualified sizes."""
-    if not note or note["unit"] != "m" or note["method"] != "layout":
-        return
-    if not re.fullmatch(
-        r"all dimensions (?:are )?(?:shown |given )?in (?:metres|meters|m)[.,]?", note["raw"], re.I
+    if note and (
+        note["unit"] != "m"
+        or note["method"] != "layout"
+        or not re.fullmatch(
+            r"all dimensions (?:are )?(?:shown |given )?in (?:metres|meters|m)[.,]?",
+            note["raw"],
+            re.I,
+        )
     ):
-        return
+        note = None
     words = [w for row in rows for w in row]
     if len(words) > 5000:
-        return
-    values = [w for w in words if _SIZE.fullmatch(w.text) and 1.5 <= w.height <= 18]
-    if not 2 <= len(values) <= 200:
         return
     labels = list(_captions(rows))
     if not 2 <= len(labels) <= 180:
@@ -90,6 +189,12 @@ def road_widths(rows, note, candidate):
         re.search(r"\bverge widths?.*\bvar(?:y|ies|iable)\b", " ".join(w.text for w in row), re.I)
         for row in rows
     )
+    yield from _widths_below(words, labels, note, varying_verge, candidate)
+    if not note:
+        return
+    values = [w for w in words if _SIZE.fullmatch(w.text) and 1.5 <= w.height <= 18]
+    if not 2 <= len(values) <= 200:
+        return
     pairs = []
     for v in values:
         h = v.height

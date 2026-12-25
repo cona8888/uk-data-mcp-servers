@@ -33,6 +33,29 @@ from uk_data_mcp.assurance.title_block import (
 SAMPLE = Path(rec.__file__).parent / "samples/title-layout.pdf"
 
 
+def test_blank_pdf_layer_dimension_is_withheld_and_flagged():
+    im = Image.new("L", (1000, 1000), "white")
+    words = line("Width 720mm")
+    issues = []
+    assert not rec._dimensions(im, words, None, issues)
+    assert issues == ["check_dimension_position"]
+    ImageDraw.Draw(im).text((words[1].left, words[1].top), "720mm", fill="black")
+    [present] = rec._dimensions(im, words, None, [])
+    assert present["value_mm"] == "720"
+
+
+def test_same_figure_different_read_methods_and_disagreement(monkeypatch):
+    first = dict(kind="width", method="layout", value_mm="120", bbox=[300, 40, 333, 52])
+    copy = dict(first, method="ocr", bbox=[295, 42, 331, 51], context="Schedule")
+    adjacent = dict(copy, bbox=[295, 53, 331, 63])
+    monkeypatch.setattr(dim, "labelled", lambda *_: [first, copy, adjacent])
+    assert rec._dimensions(None, [], None, []) == [first, adjacent]
+    copy["value_mm"] = "720"
+    issues = []
+    assert rec._dimensions(None, [], None, issues) == [adjacent]
+    assert issues == ["check_dimension_conflict"]
+
+
 def line(text, *, x=80, y=215, height=9, score=None):
     words = []
     for part in text.split():
