@@ -97,16 +97,44 @@ def _large_image(page):
     from .recognition import MAX_PIXELS
 
     pixels = 0
-    area = 0
+    largest = 0
+    inset = None
+    strips = []
     wide, high = page.get_size()
     for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
         w, h = image.get_px_size()
         pixels += w * h
         left, bottom, right, top = image.get_bounds()
-        area = max(area, abs((right - left) * (top - bottom)))
+        area = abs((right - left) * (top - bottom))
+        largest = max(largest, area)
         if i >= 90 or max(w, h) > 24000 or pixels > MAX_PIXELS:
             raise RasterLimit("Raster budget")
-    return pixels >= 320 * 200, area >= 0.80 * wide * high
+        if w * h >= 60_000:
+            from .recognition import transform
+
+            x, y, r, b = transform((left, bottom, right, top), page.get_bbox(), page.get_rotation())
+            # Some scanners encode one sheet in overlapping horizontal
+            # strips. Measure the union of rows, not the sum of areas.
+            if x <= 45 and r >= 955 and b - y < 250:
+                strips.append((max(0, y), min(1000, b)))
+            if (
+                area >= 0.38 * wide * high
+                and w * h >= 800_000
+                and 0 < x < r < 1000
+                and 0 < y < b < 1000
+                and r - x > 575
+                and b - y > 480
+                and r > 670
+                and b > 660
+                and (r - x) * wide > (b - y) * high
+            ):
+                inset = tuple(round(n) for n in (x, y, r, b))
+    covered = end = 0
+    for start, stop in sorted(strips):
+        covered += max(0, stop - max(end, start))
+        end = max(stop, end)
+    full = largest >= 0.80 * wide * high or covered >= 850
+    return pixels >= 320 * 200, full, None if full else inset
 
 
 def read_one(encoded, reader, show):
@@ -145,7 +173,7 @@ def read_one(encoded, reader, show):
                     if i in limited:
                         with closing(page.get_textpage()) as layer:
                             possible_scan = layer.count_chars() < 150
-                    image, full_scan = _large_image(page)
+                    image, full_scan, inset = _large_image(page)
                     empty = not (content or "").strip()
                     # A handful of selectable characters can sit on top of an
                     # otherwise outlined CAD sheet. Don't OCR plain text forms.
@@ -161,6 +189,7 @@ def read_one(encoded, reader, show):
                         page,
                         allow_ocr=has_content and (possible_scan or full_scan),
                         mixed_image=image and not (possible_scan or full_scan),
+                        inset=inset,
                         show=show,
                     )
                     if full_scan and not empty:

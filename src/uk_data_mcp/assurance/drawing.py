@@ -194,6 +194,12 @@ def _lines(content, spatial=False):
                 ):
                     continue
                 other = " ".join(lines[i].split()) if i < len(lines) else ""
+                if NAMES[label] == "drawing_id" and re.fullmatch(r"A[0-9]", other, re.I):
+                    # PDF content order can put the paper size after a bare
+                    # heading. Preserve the missing field for review.
+                    if not spatial:
+                        yield i, "drawing_id", line, ""
+                    continue
                 if (
                     spatial
                     and NAMES[label] in {"drawing_id", "revision"}

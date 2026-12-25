@@ -699,6 +699,8 @@ def _second_title_line(words, stamp):
 
 def _subject_title(words, row, i, parts, stamp):
     """An explicit drawing title ending in 'as builts', with no following instruction."""
+    if _labelled_description(words, row, i, parts, stamp):
+        return True
     if not i or row[i - 1].token not in {"DRAINAGE", "SURVEY", "HIGHWAY", "DRAIN", "WATER"}:
         return False
     subject = row[i - 1]
@@ -738,6 +740,82 @@ def _subject_title(words, row, i, parts, stamp):
                 and reliable(b, 83)
             ):
                 return True
+    return False
+
+
+def _labelled_description(words, row, i, parts, stamp):
+    """Only beneath a complete heading in the lower title block, away from revision text."""
+    h = stamp.height
+    if h < 5 or stamp.top < 680 or stamp.left < 580 or not reliable(stamp, 88):
+        return False
+    before = [v for v in row[:i] if v.token and stamp.left - v.right < h * 4]
+    after = [v for v in row[i + len(parts) :] if v.token and v.left - stamp.right < h * 9]
+    # Section number followed by a mark, or the named subject of a record.
+    if (
+        len(before) == 1
+        and re.fullmatch(r"[S$]\d{2,3}", before[0].text, re.I)
+        and reliable(before[0], 85)
+        and 0 <= stamp.left - before[0].right < h
+        and not after
+    ):
+        x = before[0].left
+        headers = {"DRAWINGDETAIL", "DRAWINGTITLE"}
+    elif (
+        not before
+        and after
+        and after[0].token
+        in {"SURCHARGE", "DRAINAGE", "RETAINING", "FOUL", "ROAD", "BRIDGE", "CULVERT"}
+        and 0 <= after[0].left - stamp.right < h
+        and reliable(after[0], 87)
+    ):
+        x = stamp.left
+        headers = {"DESCRIPTION", "DRAWINGTITLE"}
+    else:
+        return False
+    context = [
+        v
+        for v in words
+        if x - 24 <= v.left <= stamp.right + max(136, h * 16)
+        and -2.8 * h < v.cy - stamp.cy <= 2.5 * h
+    ]
+    if any(
+        v.token
+        in _REQUEST
+        | {
+            "NOT",
+            "DRAFT",
+            "CANCELLED",
+            "VOID",
+            "PROPOSED",
+            "FOR",
+            "PRELIMINARY",
+            "DATE",
+            "BY",
+            "SUBMIT",
+            "PROVIDE",
+            "FUTURE",
+            "REFERENCE",
+            "EXAMPLE",
+            "SUPERSEDED",
+        }
+        for v in context
+    ):
+        return False
+    above = [
+        v for v in context if 0.65 * h < stamp.cy - v.cy < 2.6 * h and -2.1 * h < v.left - x < 5 * h
+    ]
+    for group in lines(above):
+        for j, v in enumerate(group):
+            if -2 <= x - v.left < 2.1 * h and reliable(v, 85):
+                if v.token in headers:
+                    return True
+                if (
+                    j + 1 < len(group)
+                    and v.token + group[j + 1].token in headers
+                    and 0 <= group[j + 1].left - v.right < h
+                    and reliable(group[j + 1], 85)
+                ):
+                    return True
     return False
 
 
@@ -839,7 +917,7 @@ def status_hits(words, labels, method, *, framed=False):
                     and (
                         any(
                             q.token == "SUITABILITY"
-                            and abs(q.left - v.left) < 12
+                            and abs(q.left - v.left) < (24 if method == "layout" else 12)
                             and 0 < stamp.cy - q.cy < 20
                             for q in labels
                         )
@@ -1221,7 +1299,8 @@ def _fused_number(words):
 def ambiguous_ocr_number(text):
     """Withhold high-risk letters at prefix/serial boundaries and between digits."""
     return bool(
-        re.search(r"^[A-Z]{1,3}[OI][0-9]{2,}", text)
+        re.search(r"^[A-Z]{1,3}[OI][0-9]+(?:-|/|[0-9])", text)
+        or re.fullmatch(r"[0-9]+of[0-9]*", text, re.I)
         or re.search(r"[0-9][OI][0-9]", text)
         # A slash followed by a word may be just the first part of a description.
         or re.search(r"[/_-][A-Za-z][a-z]{3,}$", text)
@@ -1394,11 +1473,63 @@ def _sheet_identifier(words):
         return codes[0]
 
 
+def _named_code(words):
+    """A drawing can be filed under a structured Name, near Rev and Suitability.
+
+    Do not accept a job number, file name or a generic Name on its own.
+    """
+    footer = [v for v in words if v.top > 720 and v.left > 625]
+    names = [v for v in footer if v.token == "NAME"]
+    if len(names) != 1:
+        return
+    label = names[0]
+    if (
+        not any(
+            w.token == "SUITABILITY" and abs(w.left - label.left) < 8 and 0 < label.cy - w.cy < 65
+            for w in footer
+        )
+        or not any(
+            w.token == "TITLE"
+            and label.left < w.left < label.left + 55
+            and 0 < label.cy - w.cy < 160
+            for w in footer
+        )
+        or any(
+            abs(w.cy - label.cy) < label.height and 0 <= label.left - w.right < 25 for w in footer
+        )
+    ):
+        return
+    codes = [
+        v
+        for v in footer
+        if re.fullmatch(
+            r"[A-Z0-9_]{2,15}(?:-[A-Z0-9_]{1,12}){3,6}-DR(?:-[A-Z]{1,2})?-\d{4,7}", v.text
+        )
+        and abs(v.left - label.left) < 3
+        and 0.5 < (v.cy - label.cy) / v.height < 2.5
+        and drawing_number(v.text)
+    ]
+    if len(codes) != 1:
+        return
+    code = codes[0]
+    if any(
+        0 <= w.left - code.right < code.height and abs(w.cy - code.cy) < code.height * 0.5
+        for w in footer
+    ):
+        return
+    return label, code
+
+
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
     ids, revs, status = anchors(words)
     hits = []
     tables = []
+    if method == "layout" and not ids and revs and (named := _named_code(words)):
+        label, code = named
+        if any(w.left >= code.right and 0 < label.cy - w.cy < 40 for w in revs):
+            tables.append(label)
+            hits.append(hit("drawing_id", code, "Drawing name (structured number)", method))
     if method == "layout" and not ids and (sheet := _sheet_identifier(words)):
         hits.append(hit("drawing_id", sheet, "Sheet number (project prefix)", method))
     for label, code in _compact_table(words):
@@ -1518,7 +1649,7 @@ def recognise(words, method, extra_cells=()):
         if prefix_code:
             hits.append(hit("drawing_id", prefix_code, "Drawing number (components)", method))
             continue
-        if method == "layout" and neighbours and ident.token in {"DRAWINGNO", "DRAWINGNUMBER"}:
+        if neighbours and ident.token in {"DRAWINGNO", "DRAWINGNUMBER"}:
             # A short numerical serial needs a separate sheet counter,
             # a drawing heading, and an aligned revision column.
             sheets = [
@@ -1530,7 +1661,9 @@ def recognise(words, method, extra_cells=()):
                 cells = [
                     v
                     for v in near_words(ident, words, sheets[0].left)
-                    if re.fullmatch("[0-9]{3,4}", v.text) and abs(v.left - ident.left) < 4
+                    if re.fullmatch("[0-9]{3,4}", v.text)
+                    and abs(v.left - ident.left) < 4
+                    and reliable(v, 90)
                 ]
                 if len(cells) == 1:
                     num = cells[0]
@@ -1543,7 +1676,11 @@ def recognise(words, method, extra_cells=()):
                         ],
                         key=lambda v: v.left,
                     )
-                    if re.fullmatch(r"\d{1,3} of \d{1,3}", " ".join(w.text for w in counter), re.I):
+                    if (
+                        re.fullmatch(r"\d{1,3}of\d{1,3}", "".join(w.token for w in counter), re.I)
+                        and reliable(sheets[0], 85)
+                        and all(reliable(w, 80) for w in counter if w.token)
+                    ):
                         hits.append(
                             hit(
                                 "drawing_id", num, "Drawing number (sheet counter separate)", method
@@ -1575,6 +1712,26 @@ def recognise(words, method, extra_cells=()):
         ]
         if ident.token in {"DRAWING", "DRAWI", "ORGNO"}:
             choices = [w for w in choices if len(w.text) >= 7 and re.search(r"[/_-]", w.text)]
+        if method == "layout" and ident.token in {"DRAWINGNO", "DRAWINGNUMBER"}:
+            # A small unlabelled code at the far right of the heading can
+            # share this cell. Only take a complete serial aligned below.
+            aligned = [
+                q
+                for q in near_words(ident, words, stop)
+                if re.fullmatch(r"[1-9]\d{2}-\d{1,2}-\d{3,4}", q.text)
+                and abs(q.left - ident.left) < 2
+                and 1 < (q.cy - ident.cy) / q.height < 3
+                and q.height >= 1.25 * ident.height
+                and not any(
+                    v.token
+                    and v != q
+                    and abs(q.cy - v.cy) <= q.height * 0.5
+                    and -3 <= v.left - q.right < q.height
+                    for v in scope
+                )
+            ]
+            if not choices and len(aligned) == 1:
+                choices = aligned
         for w in _pick(choices)[:3]:
             # A detached single-letter prefix is still part of the
             # printed number. Withhold it rather than losing the letter.
@@ -1588,12 +1745,20 @@ def recognise(words, method, extra_cells=()):
                 continue
             if method == "ocr" and any(
                 v != w
-                and (v.text.startswith("-") or v.text.endswith("-"))
+                and (
+                    v.text.startswith("-")
+                    or v.text.endswith("-")
+                    or (
+                        len(w.text) >= 7
+                        and -0.5 * w.height < v.left - w.right < 0.85 * w.height
+                        and re.fullmatch(r"\d{1,3}|[A-Z0-9]+(?:[-/][A-Z0-9_]+)+", v.text)
+                    )
+                )
                 and abs(v.cy - w.cy) <= w.height * 0.6
                 and min(abs(w.left - v.right), abs(w.right - v.left)) < w.height
-                for v in scope
+                for v in words
             ):
-                # An OCR'd prefix next to a separator is not a complete number.
+                # An OCR'd prefix next to a separator or detached suffix is incomplete.
                 continue
             hits.append(hit("drawing_id", w, "Drawing number", method))
     ids.extend(tables)
@@ -1668,6 +1833,29 @@ def recognise(words, method, extra_cells=()):
             ):
                 # Exclude border grid references one column beyond the printed label.
                 options = [w for w in options if w.left - anchor.right < max(14, 3 * anchor.height)]
+            if (
+                method == "layout"
+                and len(options) == 2
+                and anchor.token == "REVISION"
+                and any(
+                    h["key"] == "drawing_id"
+                    and h["bbox"][2] < anchor.left
+                    and abs(h["bbox"][1] - options[0].top) < 3
+                    for h in hits
+                )
+            ):
+                # Tracking can split the two glyphs centred under a revision heading.
+                first, last = sorted(options, key=lambda t: t.left)
+                if (
+                    re.fullmatch("[A-Z]", first.text)
+                    and re.fullmatch("[0-9]", last.text)
+                    and first.left >= anchor.left - 1
+                    and last.right <= anchor.right + 1
+                    and abs(first.cy - last.cy) < 1
+                    and abs(first.height - last.height) < 1
+                    and 0 < last.left - first.right < first.height * 0.35
+                ):
+                    options = [join([first, last], "")]
             for w in _pick(options)[:3]:
                 hits.append(hit("revision", w, "Revision", method))
         hits.extend(status_hits(words, status, method))

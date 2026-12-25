@@ -221,7 +221,14 @@ def _label_readings(row, method, note, threshold):
         match = LABEL.fullmatch(w.text)
         if not match:
             continue
+        short_dia = match[1].lower() == "dia"
         key = NAMES[match[1].lower()]
+        if short_dia and any(
+            v.token in {"TSRGD", "TSM", "SIGN", "SIGNS", "DIAGRAM", "DWG", "DRG"}
+            for v in row[max(0, i - 4) : i]
+        ):
+            # "Dia" also introduces traffic sign and road marking references.
+            continue
         start = i
         while start > 0 and i - start < 3 and row[start - 1].text.lower() in QUALIFIERS:
             start -= 1
@@ -274,7 +281,9 @@ def _label_readings(row, method, note, threshold):
             continue
         desc = " ".join(x.text for x in row[start:i] + [replace(w, text=match[1])]).strip()
         basis = "value" if suffix else "label" if unit else "sheet_note"
-        if basis == "sheet_note" and (key in {"span", "bore", "cover"} or len(number[1]) < 2):
+        if basis == "sheet_note" and (
+            short_dia or key in {"span", "bore", "cover"} or len(number[1]) < 2
+        ):
             # A label such as "Span 3" is often an identifier.
             continue
         record = _candidate(
@@ -452,30 +461,68 @@ def pipe_details(words, method):
 
 def _course(row, method):
     """A material designation is not a second size. Keep all layers as specifications."""
-    if method != "layout" or len(row) < 4:
+    if method != "layout" or len(row) < 3:
         return
-    fig = row[0]
+    text = [v.text.lower().rstrip(":") for v in row]
+    # A list bullet is accepted only for a complete specification with
+    # both a course name and material, never a signed measurement alone.
+    bullet = text[0] in {"-", "•", "–"}
+    start = int(bullet)
+    if text[:2] in (["surface", "course"], ["binder", "course"], ["surfacing", "course"]):
+        start = 2
+    elif text[0] in {"base", "sub-base", "capping"}:
+        start = 1
+    if start and start < len(row) and text[start] == "-":
+        start += 1
+    if start >= len(row):
+        return
+    fig = row[start]
     size = re.fullmatch(r"(\d{1,3}(?:\.\d+)?)mm", fig.text, re.I)
     if not size:
         return
-    description = " ".join(v.text.casefold() for v in row[1:])
-    if not re.fullmatch(
-        r"(?:thick )?ac ?\d{1,2} (?:dense )?(?:surf(?:ace)?|bin(?:der)?|base)"
-        r"(?: course)? \d{1,3}/\d{1,3}",
-        description,
-    ):
+    description = " ".join(text[start + 1 :])
+    layers = (
+        (
+            r"(?:thick )?ac ?\d{1,2} (?:(?:hdm|dense) )?(?:surf(?:ace)?|bin(?:der)?|base)"
+            r"(?: course)?(?: \d{1,3}/\d{1,3})?",
+            "Asphalt course",
+        ),
+        (
+            r"hra \d{1,2}/\d{1,2}c? (?:c )?surf(?: pmb)? \d{1,3}/\d{1,3}(?: des \d+\+ psv)?",
+            "Hot rolled asphalt",
+        ),
+        (r"type 1 sub[- ]?base", "Sub-base"),
+        (r"capping class ['’]?[0-9][a-z][0-9]['’]?", "Capping"),
+    )
+    name = next(
+        (
+            label
+            for pattern, label in layers
+            if re.fullmatch(
+                pattern
+                + r"(?: to bs en ?\d{4,5}-\d| clause \d{2,4}(?: \(laid in two layers?\)?| \(laid in two)?)?",
+                description,
+            )
+        ),
+        None,
+    )
+    if not name and text[0] == "sub-base" and description == "type 1":
+        name = "Sub-base"
+    if not name and start == 2 and not description and row[1].text.endswith(":"):
+        name = row[0].text.capitalize() + " course"
+    if not name:
         return
     if any(b.left - a.right > 1.5 * fig.height for a, b in zip(row, row[1:])):
         return
     item = _candidate(
         "thickness",
-        "Asphalt course thickness",
+        name + " thickness",
         fig,
         size[1],
         "mm",
         "value",
         method,
-        ref=join(row[1:]),
+        ref=join(row[:start] + row[start + 1 :]),
     )
     if item:
         item["context"] = "Layer specification, confirm the installed thickness"
@@ -660,6 +707,8 @@ def _table_pairs(rows, method, threshold):
         "overalllength": "length",
         "overallwidth": "width",
         "overallbodyheight": "height",
+        "trackwidth": "width",
+        "walltowallturningradius": "radius",
         "width": "width",
         "height": "height",
         "mountheight": "height",
@@ -718,10 +767,12 @@ def _table_pairs(rows, method, threshold):
     matches = []
     for name, label in names:
         h = label.height
+        vehicle = name.startswith("overall") or name in {"trackwidth", "walltowallturningradius"}
+        reach = min(180, (29 if method == "layout" and vehicle else 18) * h)
         aligned = [
             (fig, value, unit)
             for fig, value, unit in values
-            if 0 < fig.left - label.right < min(180, 18 * h)
+            if 0 < fig.left - label.right < reach
             and abs(fig.cy - label.cy) <= 0.43 * h
             and 0.5 < fig.height / h < 1.75
         ]
@@ -758,6 +809,25 @@ def _table_pairs(rows, method, threshold):
         "height": "width",
     }
     for name, label, fig, value, unit in matches:
+        if name in {"trackwidth", "walltowallturningradius"}:
+            # Vehicle envelopes contain several widths and sometimes a minimum
+            # ground clearance. Keep the distinct labels, omit qualified values.
+            aligned = {
+                k
+                for k, w, q, _, u in matches
+                if k in {"overalllength", "overallwidth", "overallbodyheight"}
+                and u == unit
+                and abs(w.left - label.left) < label.height
+                and abs(q.left - fig.left) < label.height
+                and 0.5 * label.height < label.cy - w.cy < 11 * label.height
+            }
+            if len(aligned) == 3:
+                item = _candidate(
+                    headers[name], label.text, fig, value, unit, "value", method, ref=label
+                )
+                if item:
+                    yield {**item, "context": "Vehicle schedule, verify the vehicle and swept path"}
+            continue
         if name in {"mountheight", "mountingheight"}:
             aligned = {
                 k
@@ -886,6 +956,318 @@ def _mounting_height(words):
             yield item
 
 
+def _drainage_schedules(words):
+    """Read the output column of a two-column size table and retain its condition."""
+    if not any(v.token in {"EFFECTIVE", "INTERNAL"} for v in words):
+        return
+    heads = []
+    for row in lines(words):
+        for a, b in zip(row, row[1:]):
+            name = (a.token, b.token)
+            if (
+                name in (("EFFECTIVE", "LENGTH"), ("INTERNAL", "DIAMETER"))
+                and 0 < b.left - a.right < a.height
+            ):
+                heads.append((name, join([a, b])))
+    for name, head in heads[:6]:
+        h = head.height
+        area = [
+            v
+            for v in words
+            if head.left - 13 * h < v.cx < head.right + h and -6 * h < v.cy - head.cy < 14 * h
+        ]
+        length = name[0] == "EFFECTIVE"
+        own = "ROCKER" if length else "CHAMBER"
+        if not any(
+            v.token == own and v.cy < head.cy and head.left - 8 * h < v.left < head.right
+            for v in area
+        ):
+            continue
+        units = [
+            v
+            for v in area
+            if v.text.casefold() == "(mm)"
+            and abs(v.left - head.left) < h
+            and 0.6 * h < v.cy - head.cy < 3.6 * h
+        ]
+        if len(units) != 1:
+            continue
+        unit = units[0]
+        if not length:
+            if not any(
+                q.token == "MANHOLE" and head.left < q.cx < head.right and head.cy < q.cy < unit.cy
+                for q in area
+            ):
+                continue
+        elif not any(
+            q.token == "SEWER"
+            and 0 < head.left - q.left < 12 * h
+            and abs(q.cy - head.cy) < h * 0.35
+            for q in area
+        ):
+            continue
+        # The condition column must also state its unit. Never infer a
+        # chamber or pipe size from a threshold alone.
+        inputs = [
+            v
+            for v in area
+            if v.text.casefold() == "(mm)"
+            and 3 * h < head.left - v.left < 13 * h
+            and abs(v.cy - unit.cy) < h * 0.6
+        ]
+        if len(inputs) != 1:
+            continue
+        data = [
+            w
+            for w in area
+            if 0.7 * h < w.cy - unit.cy < 10 * h
+            and inputs[0].left - 1 < w.cx < head.right + h * 0.5
+        ]
+        results = []
+        for row in lines(data):
+            if (
+                not 3 <= len(row) <= 4
+                or not re.fullmatch(r"[1-9]\d{1,4}", row[-1].text)
+                or abs(row[-1].cx - head.cx) > 1.2 * h
+                or row[-2].right > head.left
+                or any(not 0.75 * h < w.height < 1.3 * h for w in row)
+            ):
+                break
+            condition = join(row[:-1]).text
+            if not re.fullmatch(r"(?:\d{1,4} to |over |less than |up to )\d{1,4}", condition, re.I):
+                break
+            kind, label = (
+                ("length", "Rocker pipe effective length")
+                if length
+                else ("diameter", "Internal manhole diameter")
+            )
+            if item := _scheduled(kind, join([head, unit]), row[-1], label):
+                item["context"] = (
+                    ("Sewer" if length else "Largest pipe")
+                    + " diameter "
+                    + condition.lower()
+                    + " mm"
+                )
+                results.append(item)
+        if len(results) >= 2:
+            yield from results
+
+
+def _wrapped_drainage(rows):
+    """Require both halves of a wrapped road gully instruction."""
+    for first in [r for r in rows if any(w.token in {"GULLY", "GULLIES"} for w in r)][:12]:
+        words = first[1:] if re.fullmatch(r"\d+\.", first[0].text) else first
+        if len(words) < 5:
+            continue
+        lead = join(words)
+        following = [
+            r
+            for r in rows
+            if abs(r[0].left - lead.left) < lead.height
+            and 0.7 * lead.height < r[0].cy - lead.cy < 1.95 * lead.height
+        ]
+        if len(following) != 1:
+            continue
+        row = following[0]
+        subject = " ".join(w.text.lower() for w in words[:5])
+        values = []
+        if (
+            subject == "road gully connections shall be"
+            and len(words) == 5
+            and len(row) >= 3
+            and row[1].token == "DIAMETER"
+            and row[2].token in {"AND", "WITH"}
+        ):
+            values = [("diameter", "Gully connection diameter", row[0], row[1])]
+        elif (
+            subject == "road gullies shall be trapped"
+            and len(words) == 6
+            and len(row) >= 5
+            and row[0].token == "DIAMETER"
+            and row[1].text.lower() in {"x", "×"}
+            and row[3].token == "DEEP"
+            and row[4].token == "WITH"
+        ):
+            values = [
+                ("diameter", "Gully diameter", words[-1], row[0]),
+                ("depth", "Gully depth", row[2], row[3]),
+            ]
+        if all(re.fullmatch(r"\d{2,4}mm", v.text, re.I) for _, _, v, _ in values):
+            for kind, label, fig, ref in values:
+                item = _candidate(kind, label, fig, fig.text[:-2], "mm", "value", "layout", ref=ref)
+                if item:
+                    yield {
+                        **item,
+                        "context": "Road drainage specification, confirm site conditions",
+                    }
+
+
+def _specifications(rows):
+    """Short, anchored notes printed in metric units, with a clear object or schedule."""
+    ends = [r[0] for r in rows if r[0].text.lower() == "long."][:48]
+    for row in rows:
+        if not 2 <= len(row) <= 32:
+            continue
+        if (size := re.fullmatch(r"\d{2,4}[x×]\d{2,4}[x×](\d{1,3})mm", row[0].text, re.I)) and (
+            row[1].token == "THICK" and not any(_unsafe(q) for q in row[2:])
+        ):
+            item = _candidate(
+                "thickness",
+                "Third size marked thick",
+                row[0],
+                size[1],
+                "mm",
+                "value",
+                "layout",
+                ref=row[1],
+            )
+            if item:
+                yield {**item, "context": "Thickness only, verify orientation and specification"}
+        if (
+            len(row) == 8
+            and [w.token for w in row[:2]] == ["BEAMS", ""]
+            and row[1].text in {"-", "–"}
+            and row[3].token == "THICK"
+            and row[4].token == "STEEL"
+            and row[5].token == "WITH"
+            and row[7].token == "LONG"
+            and all(re.fullmatch(r"\d+mm", v.text, re.I) for v in row[2:7:4])
+        ):
+            for kind, label, num, ref in (
+                ("thickness", "Beam steel thickness", row[2], join(row[3:5])),
+                ("length", "Beam length", row[6], row[7]),
+            ):
+                item = _candidate(kind, label, num, num.text[:-2], "mm", "value", "layout", ref=ref)
+                if item:
+                    yield {**item, "context": "Beam specification"}
+        for i, fig in enumerate(row):
+            m = re.fullmatch(r"([1-9]\d{0,5}(?:\.\d+)?)\s*(mm|m|cm)", fig.text, re.I)
+            if not m:
+                continue
+            left = [w.token for w in row[:i]]
+            right = [w.token for w in row[i + 1 :]]
+            # Reject numerical qualifications, inequalities and tolerances.
+            if any(_unsafe(w) for w in row[max(0, i - 2) : i] if w.token not in {"TO", "BE"}):
+                continue
+            if any(_unsafe(w) for w in row[i + 1 : i + 4] if w.token not in {"WITH", "AND"}):
+                continue
+            if (
+                any(
+                    v.token in {"MINIMUM", "MIN", "MAX", "MAXIMUM", "NOM", "APPROX", "TYP", "NOT"}
+                    for v in row[max(0, i - 4) : i + 5]
+                )
+                or i
+                and row[i - 1].token in {"TO", "AT"}
+            ):
+                continue
+            if left[-3:] == ["DEPTH", "TO", "SUMP"] and not right:
+                kind, name, ref = "depth", "Depth to sump", row[i - 3 : i]
+                if i >= 4 and _unsafe(row[i - 4]):
+                    continue
+            elif (
+                right[:3] in (["THICK", "INSITU", "CONCRETE"], ["THICK", "PRECAST", "CONCRETE"])
+                and not left
+            ):
+                kind, name, ref = "thickness", "Concrete thickness", row[i + 1 : i + 4]
+            elif left[-1:] == ["BEAMS"] and right[:2] == ["THICK", "STEEL"]:
+                kind, name, ref = "thickness", "Beam steel thickness", row[i + 1 : i + 3]
+            elif (
+                right[:3] in (["TALL", "DOUBLE", "BEAMS"], ["TALL", "SINGLE", "BEAMS"]) and not left
+            ):
+                kind, name, ref = "height", "Beam height", row[i + 1 : i + 4]
+            elif (
+                len(left) >= 3
+                and left[-2:] == ["SHALL", "BE"]
+                and left[-3] in {"MOTORWAY", "SIGNS", "PIPES", "DUCTS", "POSTS"}
+                and right[:1] == ["DIAMETER"]
+            ):
+                kind, name, ref = "diameter", "Specified diameter", row[i + 1 : i + 2]
+            else:
+                continue
+            item = _candidate(kind, name, fig, m[1], m[2].lower(), "value", "layout", ref=join(ref))
+            if item:
+                yield {**item, "context": "Drawing note, verify the item and issue"}
+        # A single named foundation length can wrap to a second line.
+        if len(row) == 4 and [w.token for w in row[:3]] == ["FOUNDATION", "TO", "BE"]:
+            fig = row[-1]
+            n = VALUE.fullmatch(fig.text)
+            if (
+                n
+                and n[2]
+                and any(
+                    abs(other.left - row[0].left) < 2
+                    and 0.7 * fig.height < other.cy - fig.cy < 1.6 * fig.height
+                    for other in ends
+                )
+            ):
+                item = _candidate(
+                    "length",
+                    "Foundation length",
+                    fig,
+                    n[1],
+                    n[2].lower(),
+                    "value",
+                    "layout",
+                    ref=row[0],
+                )
+                if item:
+                    yield {
+                        **item,
+                        "context": "Foundation specification, check the installed length",
+                    }
+
+
+def _size_columns(words):
+    """Position multiple schedule entries below adjacent Width (mm) and Height (mm) headings."""
+    if not any(w.token == "WIDTH" for w in words):
+        return
+    for row in lines(words):
+        for j in range(len(row) - 3):
+            a, b, c, d = row[j : j + 4]
+            if not (
+                a.token == "WIDTH"
+                and c.token == "HEIGHT"
+                and b.text.lower() == d.text.lower() == "(mm)"
+                and 0 < c.left - b.right < a.height * 1.5
+                and 0 < b.left - a.right < a.height
+                and 0 < d.left - c.right < a.height
+                and not (j and _unsafe(row[j - 1]) and a.left - row[j - 1].right < a.height)
+            ):
+                continue
+            x, y = join([a, b]), join([c, d])
+            h = max(x.height, y.height)
+            if not 1.6 * h < y.cx - x.cx < 9 * h:
+                continue
+            panels = [
+                v
+                for v in words
+                if a.left - h * 0.15 < v.cx < d.right + h * 0.15 and h * 0.65 < v.cy - x.cy < h * 12
+            ]
+            pairs = []
+            for cells in lines(panels):
+                if (
+                    len(cells) != 2
+                    or any(
+                        abs(t.cx - label.cx) > h * 0.65
+                        or not re.fullmatch(r"[1-9]\d{1,4}", t.text)
+                        or not 0.48 * h < t.height < 1.5 * h
+                        for t, label in zip(cells, [x, y])
+                    )
+                    or pairs
+                    and cells[0].cy - pairs[-1][0].cy > h * 2.3
+                ):
+                    break
+                pairs.append(cells)
+            if len(pairs) >= 2 and pairs[0][0].cy - x.cy < 3 * h:
+                for cells in pairs[:6]:
+                    for label, fig, kind in zip([x, y], cells, ["width", "height"]):
+                        if result := _scheduled(
+                            kind, label, fig, kind.capitalize() + " in schedule"
+                        ):
+                            yield result
+            return
+
+
 def labelled(words, method, note=None, *, threshold=85):
     """Read explicit label-value pairs on one line, including a unit on the label."""
     seen = set()
@@ -897,6 +1279,10 @@ def labelled(words, method, note=None, *, threshold=85):
     if method == "layout":
         yield from _mounting_height(words)
         yield from _manholes(words)
+        yield from _wrapped_drainage(rows)
+        yield from _specifications(rows)
+        yield from _drainage_schedules(words)
+        yield from _size_columns(words)
     for row in rows:
         yield from _course(row, method)
         yield from _pipe_detail(row, method)
@@ -919,6 +1305,19 @@ def labelled(words, method, note=None, *, threshold=85):
                 if re.fullmatch(r"[‘|](Width|Height)", w.text, re.I):
                     w = replace(w, text=w.text[1:])
             split = re.fullmatch(r"([a-z]+[:=])([0-9][0-9,.]*(?:mm|m|cm|km)?)", w.text, re.I)
+            if (
+                split
+                and method == "layout"
+                and split[1].lower() in {"dia:", "diameter:"}
+                and split[2].lower().endswith("mm")
+                and seq
+                and len(seq[-1].text) == 1
+                and seq[-1].token.isalpha()
+                and w.left - seq[-1].right >= w.height * 0.4
+            ):
+                # A lone vertical table border letter may precede a
+                # self-contained label, figure and unit on a single glyph run.
+                seq = []
             if split and LABEL.fullmatch(split[1]):
                 seq.extend((replace(w, text=split[1]), replace(w, text=split[2])))
             else:

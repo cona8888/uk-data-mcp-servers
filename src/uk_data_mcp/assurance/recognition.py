@@ -22,6 +22,7 @@ from .title_block import (
     contractor_disclaimer,
     drawing_number,
     join,
+    lines,
     proposed_title,
     recognise,
     reliable,
@@ -487,6 +488,94 @@ def _safe_stamps(reads, issues):
     if "check_status_options" not in issues:
         return reads
     return [h for h in reads if h["key"] != "document_type" or h.get("separate_mark")]
+
+
+def _grey_overprint(source, api, status):
+    """Locate a large grey overprint only alongside explicit, independent status text."""
+    x, y, r, b = status["bbox"]
+    rect = max(0, x - 60), max(0, y - 80), min(1000, r + 78), min(1000, b + 55)
+    if (rect[2] - rect[0]) * (rect[3] - rect[1]) > 95_000:
+        return
+    images = []
+    for edge in (6000, 4350):
+        image = region(source, rect, edge)
+        hist = image.histogram()
+        shade = max(range(95, 225), key=hist.__getitem__)
+        if hist[shade] < 0.014 * sum(hist):
+            return
+        # Isolate the ink of the overprint behind black table rules.
+        image = image.point(lambda p: 0 if abs(p - shade) <= 7 else 255)
+        words = tess_words(api, image, rect)
+        matches = [
+            h
+            for h in _in_context(status_hits(words, anchors(words)[2], "ocr"), rect)
+            if h["confidence"] >= 85
+            and h["bbox"][3] - h["bbox"][1] > max(12, b - y + 4)
+            and h["bbox"][0] < r
+            and h["bbox"][2] > x
+            and h["bbox"][3] < y
+        ]
+        if len(matches) != 1 or status_warnings(words):
+            return
+        images.append(matches[0])
+    if _same_hit(*images, tolerance=7):
+        return {**images[0], "label": "Grey as-built overprint", "separate_mark": True}
+
+
+def _inset_record(source, api, frame, hints):
+    """A drawing embedded in a report may contain an unlabelled mark at a smaller scale."""
+    x, y, r, b = frame
+    rect = round(r - (r - x) * 0.38), round(b - (b - y) * 0.23), r, b
+    matches = []
+    flags = []
+    for edge in (4850, 5530):
+        words = tess_words(api, region(source, rect, edge), rect)
+        flags.extend(status_warnings(words))
+        if flags:
+            break
+        marks = []
+        for row in lines(words):
+            for first, second in zip(row, row[1:]):
+                if first.text.upper() != "AS" or second.text.upper() != "BUILT":
+                    continue
+                w = join([first, second])
+                if (
+                    w.height >= 3.5
+                    and reliable(w, 90)
+                    and 0 < second.left - first.right < w.height
+                    and w.top - rect[1] >= 12
+                    and b - w.bottom >= 20
+                    and w.left - rect[0] >= 35
+                    and r - w.right >= 25
+                    and not any(
+                        q not in (first, second)
+                        and q.token
+                        and w.left - 19 < q.cx < w.right + 19
+                        and abs(q.cy - w.cy) < 1.6 * w.height
+                        for q in words
+                    )
+                ):
+                    marks.append(w)
+        if len(marks) != 1:
+            break
+        matches.append(marks[0])
+    # A small 'as built' on an inset with an unreadable suitability label
+    # could be in a history table. Keep it only as a pointer for review.
+    if (
+        len(matches) == 2
+        and abs(matches[0].cx - matches[1].cx) < 2
+        and abs(matches[0].cy - matches[1].cy) < 2
+    ):
+        hints.append(
+            {
+                "method": "ocr",
+                "bbox": title_hit("document_type", matches[0], "Inset", "ocr")["bbox"],
+                "confidence": min(m.confidence for m in matches),
+                "review_required": True,
+                "label": "Small as-built wording in an embedded drawing",
+            }
+        )
+    return [], sorted(set(flags))
 
 
 def _outlined_status(page, api):
@@ -1258,6 +1347,47 @@ def _grid_fields(source, api, words, hits, issues):
         issues.append("check_ocr_number")
 
 
+def _serial_extent(source, api, hit):
+    """Veto a clipped identifier when a second scale shows it continues in the same cell."""
+    value = hit["value"]
+    x, y, r, b = hit["bbox"]
+    if (
+        hit.get("rotate_ccw")
+        or hit["label"] != "Drawing number"
+        or len(value) < 7
+        or value.count("/") < 2
+        and value.count("-") < 3
+        or b - y > 24
+        or r - x > 330
+    ):
+        return True
+    rect = max(0, x - 26), max(0, y - 37), min(1000, r + 74), min(1000, b + 26)
+    for edge in (4900, 6850):
+        ws = tess_words(api, region(source, rect, edge), rect)
+        row = [
+            w
+            for w in ws
+            if abs(w.cy - (y + b) / 2) < max(2, (b - y) * 0.45)
+            and 0.55 < w.height / max(1, b - y) < 1.8
+            and reliable(w, 58)
+        ]
+        if any(
+            (
+                abs(w.left - x) < 4
+                and w.right > r + 2
+                and w.text.startswith(value)
+                and drawing_number(w.text)
+            )
+            or (
+                -1 <= w.left - r <= 0.85 * (b - y)
+                and re.fullmatch(r"[0-9]{1,3}|[A-Z0-9_]+(?:[-/][A-Z0-9_]+)+", w.text)
+            )
+            for w in row
+        ):
+            return False
+    return True
+
+
 def scan(source, api, hints=None):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
@@ -1412,7 +1542,11 @@ def scan(source, api, hints=None):
     ):
         if hint := _framed_hint(source, api):
             hints.append(hint)
-    if any(item["key"] == "drawing_id" and ambiguous_ocr_number(item["value"]) for item in hits):
+    serials = [h for h in hits if h["key"] == "drawing_id"]
+    if len(serials) > 4 or any(
+        ambiguous_ocr_number(item["value"]) or not _serial_extent(source, api, item)
+        for item in serials
+    ):
         warnings.append("check_ocr_number")
         hits = [item for item in hits if item["key"] != "drawing_id"]
     if "check_ocr_revision" in warnings:
@@ -1805,6 +1939,16 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                         reading[field] = _turned_box(reading[field], 270)
                     reading["rotate_ccw"] = 270
                     results.append(reading)
+    # Prefer a spread of annotations over many repeated schedule rows.
+    # Keep the original evidence order within a kind and review the cap.
+    if len(results) > dim.MAX_PER_PAGE:
+        counts = {}
+        ordered = []
+        for item in results:
+            kind = item["kind"]
+            counts[kind] = counts.get(kind, 0) + 1
+            ordered.append((counts[kind], item))
+        results = [item for _, item in sorted(ordered, key=lambda pair: pair[0])]
     unique = []
     for hit in results:
         if turn:
@@ -1883,7 +2027,7 @@ class Reader:
             self.version = tesserocr.tesseract_version().splitlines()[0]
         return self.api
 
-    def examine(self, source, *, allow_ocr, show, mixed_image=False):
+    def examine(self, source, *, allow_ocr, show, mixed_image=False, inset=None):
         hits = []
         watermarks = []
         columns = []
@@ -1896,6 +2040,7 @@ class Reader:
         angle = 0
         adjusted = False
         outlined = False
+        garbled = False
         raster = isinstance(source, Image.Image)
         if not raster:
             glyphs_all, aspect = _glyphs(source, watermarks, columns)
@@ -1921,6 +2066,16 @@ class Reader:
                     if h["label"] == "Drawing number (components)"
                 )
             sheet_words = words_from_glyphs(glyphs_all, aspect)
+            # Broken PDF character maps can leave hundreds of selectable
+            # punctuation marks where the oriented sheet actually has type.
+            garbled = (
+                not allow_ocr
+                and not hits
+                and aspect > 1.13
+                and 150 <= len(glyphs_all) <= 12000
+                and sum(c.text in "$%/!#@^*" for c in glyphs_all) >= len(glyphs_all) * 0.08
+                and sum(len(v.token) <= 1 for v in sheet_words) >= len(sheet_words) * 0.65
+            )
             if any(re.search(r"\d\d\.\.\d\d|\bOOvveerr", v.text) for v in sheet_words):
                 # Very loose font bounds can interleave adjacent schedule
                 # rows. Retry only the dimensions, preserving title context.
@@ -1951,11 +2106,30 @@ class Reader:
                 or (any(v["key"] == "document_type" for v in hits) and anchors(words)[0])
             )
         )
-        if (allow_ocr or mixed_title or outlined) and not {
-            "drawing_id",
-            "revision",
-            "document_type",
-        } <= {v["key"] for v in hits}:
+        embedded = bool(inset and not hits and len(sheet_words) <= 180)
+        status_cell = next(
+            (
+                h
+                for h in hits
+                if h["key"] == "document_type" and h["method"] == "layout" and h["bbox"][0] > 600
+            ),
+            None,
+        )
+        tonal = status_cell and any(
+            v.token == "SUITABILITY"
+            and 0 < status_cell["bbox"][0] - v.left < 60
+            and 0 < status_cell["bbox"][3] - v.cy < 21
+            for v in sheet_words
+        )
+        if (allow_ocr or mixed_title or outlined or garbled or embedded or tonal) and (
+            tonal
+            or not {
+                "drawing_id",
+                "revision",
+                "document_type",
+            }
+            <= {v["key"] for v in hits}
+        ):
             if self.remaining <= 0:
                 issues.append("ocr_page_limit")
             else:
@@ -1969,7 +2143,19 @@ class Reader:
                     try:
                         if allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
-                        if outlined and not hits:
+                        if tonal:
+                            extra, warnings = [], []
+                            if mark := _grey_overprint(source, api, status_cell):
+                                hits.append(mark)
+                                issues.append("check_watermark")
+                        elif embedded:
+                            extra, warnings = _inset_record(source, api, inset, hints)
+                        elif garbled:
+                            # Render the visible ink once, independent of the broken font map.
+                            source = _scan_image(source).point(lambda v: 0 if v < 128 else 255)
+                            extra, warnings = scan(source, api, hints)
+                            warnings.append("verify_image_text")
+                        elif outlined and not hits:
                             extra, warnings = _outlined_status(source, api)
                         elif any(v["key"] == "drawing_id" for v in hits):
                             extra, warnings = scan_stamp(source, api)
@@ -1989,6 +2175,7 @@ class Reader:
             and h["method"] == "ocr"
             and (
                 conflicts_with_history(h["value"], sheet_words)
+                or re.fullmatch(r"[A-Z][OI]", h["value"])
                 # A three-digit OCR revision can hide the letter in an
                 # issue such as Z01. Multiple scales can agree on the
                 # same misread. Require independent, positioned text.
@@ -2005,8 +2192,8 @@ class Reader:
             turn = next((h["rotate_ccw"] for h in hits if h.get("rotate_ccw")), 0)
             dimensions = _dimensions(
                 source,
-                separate_rows if not raster else [],
-                api if allow_ocr else None,
+                separate_rows if not raster and not garbled else [],
+                api if allow_ocr or garbled else None,
                 issues,
                 turn,
                 hits,
