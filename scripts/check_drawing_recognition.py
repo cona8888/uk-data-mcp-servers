@@ -147,6 +147,17 @@ def summarize(rows):
     }
 
 
+def interrupted(result):
+    """Only the worker's explicit stop response is a measurable abstention."""
+    return (
+        result
+        and result.get("status") == "error"
+        and result.get("error", {}).get("code") == "invalid_assurance_input"
+        and result["error"]["message"]
+        == "Document extraction stopped. Check the documents and try a smaller pack."
+    )
+
+
 async def measure(client, case, root, fetch, *, sample=None, extras=None):
     pack = nh.example("highways", "revised")
     rows = {}
@@ -155,22 +166,35 @@ async def measure(client, case, root, fetch, *, sample=None, extras=None):
         reply = await client.call_tool("extract_asset_drawing", {"pdf_base64": encoded})
         result = reply.structured_content
         sha = nh.digest(data)
-        nh.require(
-            result and result.get("sha256") == sha and result["status"] in {"ok", "partial"},
-            f"Unexpected extraction for {name}",
-        )
+        if extras and interrupted(result):
+            # The scan stress test counts worker stops in the denominator.
+            # Do not invent a reader-side hash, a successful read or a query.
+            result = {
+                "status": "stopped",
+                "fields": {},
+                "problems": [{"problem": "worker_stopped"}],
+            }
+        else:
+            nh.require(
+                result and result.get("sha256") == sha and result["status"] in {"ok", "partial"},
+                f"Unexpected extraction for {name}",
+            )
         args = {**pack, "documents": {**pack["documents"], "issued": encoded}}
         check = (await client.call_tool("asset_assurance", args)).structured_content
-        nh.require(
-            check
-            and check.get("decision") == "resolve_queries"
-            and check["queries"]
-            and check["technical_acceptance"] is None
-            and check["register_updated"] is False
-            and all(c["proposed_edit"] is None for c in check["comparisons"])
-            and check["documents"]["issued"]["sha256"] == sha,
-            f"Unexpected decision for {name}",
-        )
+        if extras and interrupted(check):
+            queries = []
+        else:
+            nh.require(
+                check
+                and check.get("decision") == "resolve_queries"
+                and check["queries"]
+                and check["technical_acceptance"] is None
+                and check["register_updated"] is False
+                and all(c["proposed_edit"] is None for c in check["comparisons"])
+                and check["documents"]["issued"]["sha256"] == sha,
+                f"Unexpected decision for {name}",
+            )
+            queries = sorted({q["code"] for q in check["queries"]})
         fields = result["fields"]
         # Retain diagnostic codes, never arbitrary OCR text or copies of the pages.
         rows[name] = {
@@ -183,7 +207,7 @@ async def measure(client, case, root, fetch, *, sample=None, extras=None):
                 if candidate(fields, k) is not None
             },
             "issues": sorted({p["problem"] for p in result["problems"]}),
-            "queries": sorted({q["code"] for q in check["queries"]}),
+            "queries": queries,
         }
         if extras is not None:
             rows[name].update(extras(result, ref))

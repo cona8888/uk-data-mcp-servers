@@ -11,6 +11,7 @@ import asyncio
 import io
 import json
 import logging
+import math
 import sys
 from collections import Counter
 from decimal import Decimal, InvalidOperation
@@ -48,6 +49,7 @@ HOSTS = check.HOSTS | {
     "www.hounslow.gov.uk",
 }
 GROUPS = ("new", "dene", "stress", "controls")
+RENDERS = ("mono", "faded", "degraded")
 DIMENSIONS = (
     "width",
     "length",
@@ -141,11 +143,61 @@ def tiff(im):
     return data[:end] + bytes(offset - end) + data[offset:]
 
 
-def samples(case, cache, fetch):
-    if case == "unseen":
-        yield from check.sheets(
-            case, cache, fetch, source=(UNSEEN, "highways-panel-20261224"), hosts=HOSTS
+def scanned_copy(data, ref, case):
+    """Stress the same drawings with fixed, reproducible degradations.
+
+    Keep the entire page and rotate the reference points with the ink.
+    In all three cases the OCR input is an image with no PDF text layer.
+    """
+    with pdfium.PdfDocument(data) as doc:
+        page = doc[0]
+        bitmap = page.render(scale=4200 / max(page.get_size()), grayscale=True, draw_annots=True)
+        try:
+            image = bitmap.to_pil().convert("1", dither=Image.Dither.NONE).convert("L")
+        finally:
+            bitmap.close()
+    nh.require(image.getextrema() == (0, 255), "Blank scan stress case")
+    if case == "degraded":
+        angle = 1.5
+        w, h = image.size
+        image = image.filter(ImageFilter.GaussianBlur(0.65)).rotate(
+            -angle, resample=Image.Resampling.BILINEAR, expand=True, fillcolor=255
         )
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+
+        def rotate(item):
+            u, v = item["centre"]
+            x, y = (u - 500) * w, (v - 500) * h
+            return {
+                **item,
+                "centre": [
+                    round(500 + (c * x - s * y) / image.width),
+                    round(500 + (s * x + c * y) / image.height),
+                ],
+            }
+
+        ref = {**ref, **{k: [rotate(p) for p in ref[k]] for k in ("marks", "dimensions")}}
+        # Quantise after softening to keep lossless TIFFs within the usual input cap.
+        image = image.point(lambda p: 230 + 5 * round(p / 51))
+    elif case == "faded":
+        image = image.point(lambda p: 245 if p == 0 else 255)
+    else:
+        nh.require(case == "mono", "Unknown render")
+    data = tiff(image)
+    nh.require(len(data) <= nh.MAX_PDF, "Scan copy exceeded the input limit")
+    return data, ref
+
+
+def samples(case, cache, fetch):
+    if case == "unseen" or case in RENDERS:
+        for key, data, ref in check.sheets(
+            case, cache, fetch, source=(UNSEEN, "highways-panel-20261224"), hosts=HOSTS
+        ):
+            if case in RENDERS:
+                if ref.get("duplicate_of") or ref.get("non_drawing"):
+                    continue
+                data, ref = scanned_copy(data, ref, case)
+            yield key, data, ref
         return
     if case == "new":
         yield from check.sheets(
@@ -306,11 +358,16 @@ def summary(group):
     rows = {k: v for k, v in group.items() if not v["duplicate"] and not v.get("non_drawing")}
     references = [t for r in rows.values() for t in r["targets"]]
     extra = {}
+    stops = sum(r["status"] == "stopped" for r in group.values())
+    stopped_checks = sum(not r["queries"] for r in group.values())
+    if stops or stopped_checks:
+        extra.update(extraction_stops=stops, assurance_stops=stopped_checks)
     if any("mark_matches" in v for v in rows.values()):
         support = {k: v for k, v in group.items() if v.get("non_drawing")}
         repeats = {k: v for k, v in group.items() if v["duplicate"]}
         stamps = [v for v in rows.values() if v["has_stamp"]]
         extra = {
+            **extra,
             "support": check.summarize(support),
             "repeats": check.summarize(repeats),
             "excluded_support": len(support),
@@ -355,9 +412,9 @@ async def run(args):
             rows = result["rows"]
             sets[case] = {"summary": summary(rows), "rows": rows}
             print(case, sets[case]["summary"], flush=True)
-    sources = [
-        f for f, case in [(PANEL, "dene"), (SOURCE, "new"), (UNSEEN, "unseen")] if case in sets
-    ]
+    sources = [f for f, case in [(PANEL, "dene"), (SOURCE, "new")] if case in sets]
+    if "unseen" in sets or any(case in sets for case in RENDERS):
+        sources.append(UNSEEN)
     return {
         "transport": "stdio",
         "sets": sets,
@@ -369,7 +426,7 @@ async def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sets", choices=(*GROUPS, "unseen"), nargs="+", default=GROUPS)
+    parser.add_argument("--sets", choices=(*GROUPS, "unseen", *RENDERS), nargs="+", default=GROUPS)
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument(
         "--fetch", action="store_true", help="Retrieve missing public PDFs from the listed hosts"
