@@ -109,12 +109,14 @@
   };
   function titleEvidence(hit, key, expanded) {
     const el = make("div", undefined, "title-reading");
-    const method = hit.method === "ocr" ? "OCR" : "PDF layout";
+    const method = hit.method === "ocr" ? (hit.confidence == null && hit.review_required && key === "Possible stamp"
+      ? "Visual hint" : "OCR") : "PDF layout";
     const score = hit.confidence == null ? "" : "recognition score " + hit.confidence + "/100 · engine score only";
     const turn = [90,270].includes(hit.rotate_ccw) ? "Read " + hit.rotate_ccw + "° anticlockwise" : "";
     const pass = {enhanced: "Contrast adjusted", footer: "Footer rechecked", stamp: "Stamp area",
       sharpen: "Sharpened", smooth: "Smoothed", detail: "Value rechecked",
-      table: "Table rechecked", sideways: "Sideways title rechecked", outline: "Outlined lettering"}[hit.pass];
+      table: "Table rechecked", sideways: "Sideways title rechecked", outline: "Outlined lettering",
+      ocr_heading: "Heading checked with OCR"}[hit.pass];
     const angle = hit.deskew_degrees ? "Crop deskewed " + hit.deskew_degrees + "°" : "";
     const pageAngle = hit.page_deskew_degrees ? "Page deskewed " + hit.page_deskew_degrees + "°" : "";
     const corrected = hit.contrast_adjusted ? "Faint ink enhanced" : "";
@@ -131,6 +133,20 @@
       img.alt = label(key) + " highlighted on page " + hit.page;
       img.src = "data:image/png;base64," + hit.preview_png;
       el.append(img);
+      if (hit.contrast_adjusted) {
+        // The user can compare the faint ink with the unfiltered crop.
+        // Do not alter the original pixels or send a new request.
+        const toggle = make("button", "Boost preview contrast", "preview-contrast");
+        toggle.type = "button";
+        toggle.title = "Display only. The source file and readings stay unchanged.";
+        const contrast = on => {
+          img.classList.toggle("boost-ink", on);
+          toggle.setAttribute("aria-pressed", String(on));
+        };
+        contrast(true);
+        toggle.addEventListener("click", () => contrast(!img.classList.contains("boost-ink")));
+        el.append(toggle);
+      }
     }
     if (hit.bbox?.length === 4) {
       const [left, top, right, bottom] = hit.bbox.map(x => x / 10 + "%");

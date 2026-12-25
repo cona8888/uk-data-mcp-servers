@@ -45,6 +45,8 @@ REQUIRED = (
             "title_block",
             "recognition",
             "dimensions",
+            "drawing_notes",
+            "stamps",
         )
     ),
     *(

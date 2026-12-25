@@ -219,6 +219,28 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
   assert.match(n.sources.textContent,/across 75.1%/);
 });
 
+test("Faded ink contrast is reversible, local and leaves the preview bytes alone",async()=>{
+  const evidence={page:2,method:"ocr",review_required:true,contrast_adjusted:true,
+    bbox:[523,829,651,899],label:"Possible oval stamp, check curved lettering",
+    confidence:null,preview_png:"iVBORw0KGgoAAA=="};
+  const {n,mode,requests}=await harness({...drawing,stamp_hints:[evidence]});
+  await mode("extract");
+  await n["try-faded"].click();
+  const find=(node,tag)=>node.tag===tag?[node]:(node.children||[]).flatMap(x=>find(x,tag));
+  const [button]=find(n.sources,"button"),[img]=find(n.sources,"img");
+  const before=requests.length;
+  assert.equal(button.type,"button");
+  assert.equal(button.attrs["aria-pressed"],"true");
+  assert.equal(img.classList.contains("boost-ink"),true);
+  assert.match(n.sources.textContent,/Possible oval stamp.*no status assigned.*Visual hint/);
+  await button.click();
+  assert.equal(button.attrs["aria-pressed"],"false");
+  assert.equal(img.classList.contains("boost-ink"),false);
+  await button.click();
+  assert.equal(img.src,"data:image/png;base64,"+evidence.preview_png);
+  assert.equal(requests.length,before);
+});
+
 test("Dimension evidence and uncertain stamps remain review-only with the original boxes",async()=>{
   const note={raw:"All dimensions in mm",method:"layout",bbox:[822,25,900,40]};
   const evidence={page:2,method:"ocr",confidence:91,review_required:true,

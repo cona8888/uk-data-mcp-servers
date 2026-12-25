@@ -95,6 +95,10 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 .title-reading{padding:7px 10px;margin:5px 0 12px;border-left:3px solid var(--green);background:var(--paper)}
 .title-reading small:first-child{margin-top:0}
 .title-reading img{display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line)}
+.title-reading img.boost-ink{filter:brightness(.5625) contrast(9)}
+.preview-contrast{margin-top:7px;min-height:36px;padding:6px 10px;font-size:13px}
+.preview-contrast[aria-pressed=true]{background:var(--dark);color:var(--white)}
+.preview-contrast[aria-pressed=true]::before{content:"✓ ";font-weight:700}
 .source .hash{font:12px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .downloads{gap:10px;flex-wrap:wrap;margin-top:16px}
 #export-message:not(:empty){font-size:13px;margin-top:12px}
