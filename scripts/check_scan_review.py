@@ -43,6 +43,7 @@ VERIFY = check.PUBLIC / "scan-verify-2026-12-25.json"
 A38 = check.PUBLIC / "scan-a38-2026-12-25.json"
 RELEASE = check.PUBLIC / "scan-release-2026-12-25.json"
 DETAIL = check.PUBLIC / "scan-detail-2026-12-25.json"
+FIELD = check.PUBLIC / "scan-field-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -60,8 +61,10 @@ HOSTS = check.HOSTS | {
     "richmond.gov.uk",
     "wandsworth.gov.uk",
     "www.derby.gov.uk",
+    "www.derbyshire.gov.uk",
     "www.lambeth.gov.uk",
     "www.richmond.gov.uk",
+    "www.southlakeland.gov.uk",
     "www.staffordshire.gov.uk",
     "www.stalbans.gov.uk",
     "www.wandsworth.gov.uk",
@@ -118,6 +121,7 @@ FRESH_SETS = ("fresh", "fresh_mono", "fresh_faded", "fresh_degraded")
 CHECK_SETS = ("check", "check_mono", "check_faded", "check_degraded")
 VERIFY_SETS = ("verify", "verify_mono", "verify_faded", "verify_degraded")
 RELEASE_SETS = ("release", "release_mono", "release_faded", "release_degraded")
+FIELD_SETS = ("field", "field_mono", "field_faded", "field_degraded")
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
     CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
@@ -125,6 +129,7 @@ PANELS = {
     CHECK_SETS: (CHECK, "highways-check-20261225"),
     VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
     RELEASE_SETS: (RELEASE, "highways-release-20261225"),
+    FIELD_SETS: (FIELD, "highways-field-20261225"),
     ("a38",): (A38, "highways-blind-20261225"),
     ("detail",): (DETAIL, "highways-detail-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),

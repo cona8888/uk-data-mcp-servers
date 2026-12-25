@@ -1,0 +1,3655 @@
+{
+  "files": {
+    "field-nh9c-2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-000117-TR010065_A46%20Newark%20Bypass_2.6%20Engineering%20Plans%20and%20Sections%20Part%201%20-%20Typical%20Cross%20Sections.pdf",
+      "pages": [
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "bytes": 15276306,
+      "sha256": "8a3d8cc3fab902d4662cf262f7e5432ff6acf80c68ff6d030343b9075231e4d1",
+      "total": 13,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-nh9d-1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-004701-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20B%20%28A122%20LTC%20cross%20sections%29_v4.0_tracked%20changes.pdf",
+      "pages": [
+        18,
+        19
+      ],
+      "bytes": 23387827,
+      "sha256": "28ba76a9fdba652a87676c0ed50e197da11dad14277df6f75935a19604f975b0",
+      "total": 38,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-nh9c-3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000661-M3J9_2.6_Engineering%20Plans%20and%20Sections_Rev%201.pdf",
+      "pages": [
+        29,
+        30
+      ],
+      "bytes": 18893214,
+      "sha256": "3e93dd3fa9718608af93eb565d9f565f54b9b8a3fbb53b09777c9c20a8e7d911",
+      "total": 41,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false
+    },
+    "field-fw91-0": {
+      "url": "https://docs.planning.org.uk/20251217/238/T75WHTTYKDU00/8nt1o99sanzwvvok.pdf",
+      "pages": [
+        15
+      ],
+      "bytes": 9610948,
+      "sha256": "bdd5ca402faa655e8285837c0066a5cf1a16756e90064222cb159cb0d10e4537",
+      "total": 17,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 649420
+    },
+    "field-fw91-1": {
+      "url": "https://docs.planning.org.uk/20240312/142/SA1E14FOIE400/cfmd4nyoesusyevt.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 526044,
+      "sha256": "e731316785ddcb8e138ad6f6c201322bc71cc0a469117c0fbee1bdcd751c70aa",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 526044
+    },
+    "field-fw91-2": {
+      "url": "https://docs.planning.org.uk/20210705/127/QSA08KPJJ0T00/ojh9sgc39mb8s9eu.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 651176,
+      "sha256": "e83ea228b144b75863ea9337a6b9dc5478aa95e318096031e4aef9ec93bc0bfc",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 651176
+    },
+    "field-fw91-4": {
+      "url": "https://docs.planning.org.uk/20251010/60/T2SJP3MKGLB00/axz18brvm09xny37.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 337104,
+      "sha256": "93d4dcdafd255602b02b8e07f94631e4b35db035c2303bc75f4f4d62fd670e82",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 337104
+    },
+    "field-fw91-5": {
+      "url": "https://docs.planning.org.uk/20210308/105/QOX77EQHIE200/wdpxqv15803zdlru.pdf",
+      "pages": [
+        72
+      ],
+      "bytes": 10506312,
+      "sha256": "c6f37936209777d0b4839b0098efadb286e6a228272ae56b826636cc7ad1c544",
+      "total": 227,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 80126
+    },
+    "field-fw92-4": {
+      "url": "https://docs.planning.org.uk/20250131/208/SQR077JYKSA00/n5vxqi5u1lvh7qce.pdf",
+      "pages": [
+        72,
+        73,
+        85,
+        86
+      ],
+      "bytes": 27537878,
+      "sha256": "2a6640b265b1174c500e84c7ed0add61d7061bce41a8ac3430598b433821b235",
+      "total": 86,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-fw93-0": {
+      "url": "https://docs.planning.org.uk/20241219/121/SOLGQDGLK6900/epq68mt7hdjrapd1.pdf",
+      "pages": [
+        144
+      ],
+      "bytes": 8186569,
+      "sha256": "564ac72540fc613349155590385c992018b9991188db7f5f465785a317105e9a",
+      "total": 149,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 2079150
+    },
+    "field-fw93-1": {
+      "url": "https://docs.planning.org.uk/20210222/171/QO2CMUCSMJR00/44kv5dl59ecr6xkd.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 694932,
+      "sha256": "a1d70993c6a0e5fd8960697f945931c5cb937302f6d6ac18023a73e2aa44f3ac",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 694932
+    },
+    "field-fw93-2": {
+      "url": "https://docs.planning.org.uk/20251107/53/_GRNW_DCAPR_126433/34tpl0nt7d27uf20.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 405880,
+      "sha256": "8cbdd264cb16b65c0bcb239cc054a5020b4badd1aa9959f3d87449dd90bc3686",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 237480
+    },
+    "field-fw93-3": {
+      "url": "https://docs.planning.org.uk/20260423/63/_WARWI_DCAPR_99827/e5ch7c3mv11phxm2.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 5484088,
+      "sha256": "6b9dfc9011950f185117d255ad42d200330b5dc65e9ea1aa983472a53fbf9844",
+      "total": 80,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 1717015
+    },
+    "field-fw93-5": {
+      "url": "https://docs.planning.org.uk/20250718/20/SZ8EQOOQLBX00/9k6g93vtyrrah7gt.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 4251799,
+      "sha256": "2265a6d515f46ad09d48a2801b8ca95a1a40cfca52bc72af700d458b02a42c61",
+      "total": 47,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 576933
+    },
+    "field-fw94-1": {
+      "url": "https://docs.planning.org.uk/20251124/81/_CARLI_DCAPR_89275/ronir6gofnsljce4.pdf",
+      "pages": [
+        24
+      ],
+      "bytes": 12731775,
+      "sha256": "657e0342980f7414056a9f30de20cb0ff28e72e2b7f5598fc088eac92c65f256",
+      "total": 27,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 450426
+    },
+    "field-fw94-2": {
+      "url": "https://docs.planning.org.uk/20251003/28/T3FYDNTYIQP00/n8pcl503a1l1h32v.pdf",
+      "pages": [
+        91
+      ],
+      "bytes": 9214301,
+      "sha256": "ba475d8399b8e5f3e2faf6727e63d296fd98c7369f57e98aead1419c247dc491",
+      "total": 94,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 1569627
+    },
+    "field-fw97-0": {
+      "url": "https://docs.planning.org.uk/20250922/56/T2GVMOPDMP400/rmu25g3sacmo3ktk.pdf",
+      "pages": [
+        30,
+        31
+      ],
+      "bytes": 10065609,
+      "sha256": "7e0b0f5a7dcdd60873f96fc0bfa76958f2cbd294ad31c1210d7b43492627af4c",
+      "total": 38,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-fw97-4": {
+      "url": "https://docs.planning.org.uk/20220501/110/R69W26BBHWV00/iqqh3wnvu8avvyxw.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 320369,
+      "sha256": "84a2ad83937ba3b0f45c81e2bc020bd452627f00eca955ea9c30e828c6e94deb",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 320369
+    },
+    "field-fw97-5": {
+      "url": "https://docs.planning.org.uk/20250923/97/T2SNI3QSFJD00/imei3lhugrjj2p77.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 320783,
+      "sha256": "bdb788a4c9a864b431f49d63a2ac4779f1097768cd7176432e7a064f2b79d7cc",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 320783
+    },
+    "field-fd94-0": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5029.pdf",
+      "pages": [
+        7
+      ],
+      "bytes": 557823,
+      "sha256": "767240324a1a7d07ba0a9e2470a8f70527aac7c5abc6251b6e7807c0f6890477",
+      "total": 7,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 75688
+    },
+    "field-fd95-0": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4979.pdf",
+      "pages": [
+        9
+      ],
+      "bytes": 1946705,
+      "sha256": "53166ce460762a33a1180e63298dd074d4bb79a22758052dfdba813403e23e8b",
+      "total": 9,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 326094
+    },
+    "field-fd96-0": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3369.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 3618559,
+      "sha256": "a6150c102a1585755735e9421b44af5e8b5d8da47cf7c03ff5960065ab20066b",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 187520
+    },
+    "field-fd97-2": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4988.pdf",
+      "pages": [
+        7,
+        8,
+        11
+      ],
+      "bytes": 3344476,
+      "sha256": "e45b170dc0d36d43a28b59d65319c95e0d771e4fba96ba459c7899b93fe8b7a6",
+      "total": 12,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-fd97-5": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-2471.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 5555805,
+      "sha256": "e9bb2318ede5e9c89bb8e40aecc41b124357ca8b550e05c31bf66b3c0078d1e8",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 450386
+    },
+    "fnh-5-2": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/bd5c0bdb-9d22-417d-936c-010bef518f83",
+      "pages": [
+        27
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/de54ee7b-b694-4038-83a9-9031bb277376",
+      "bytes": 5144975,
+      "sha256": "08f31d918f5bf975545822102c379ba3c110c7baf347e75643ca301140e2b00e",
+      "total": 28,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 437832
+    },
+    "fnh-5-4": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5aefedaf-24fe-407d-bfda-fc5443adf052",
+      "pages": [
+        27
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/de54ee7b-b694-4038-83a9-9031bb277376",
+      "bytes": 4632060,
+      "sha256": "95b7ae2ba59419857b56c58beda86c2248915bdd256a9d5ecb89ca43dbf86e7f",
+      "total": 28,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 428848
+    },
+    "fnh-5-5": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/ee6661bc-9d6e-40a1-ba0f-856b054b7ac9",
+      "pages": [
+        27
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/de54ee7b-b694-4038-83a9-9031bb277376",
+      "bytes": 1482819,
+      "sha256": "a5018fabc2bf58a47dbb4e78a01a0599deb6d5b64d2ef223f590c24380e1662b",
+      "total": 28,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 522102
+    },
+    "fnh-5-6": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/da789e53-571b-4cfe-b49e-855098c75486",
+      "pages": [
+        28
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/de54ee7b-b694-4038-83a9-9031bb277376",
+      "bytes": 2290086,
+      "sha256": "3dbb94c7813656dc3895485cf2e0de6cfa2a3e71b393ec13393c2abc062093f4",
+      "total": 29,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 883673
+    },
+    "fnh-13-0": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/d8a67492-0cc8-4280-b08d-306aa6e06459",
+      "pages": [
+        222,
+        223,
+        224
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/3d08cdb7-f7b3-47c5-a379-6e324db8f106",
+      "bytes": 2946663,
+      "sha256": "7991e8e329bb51e2d16da2e72605838c120d55cf71dd94b64fe3d27979c455fc",
+      "total": 224,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-fp91-2": {
+      "url": "https://docs.planning.org.uk/20220722/65/RD5FOUDNHG500/jyz5b9c522sz806z.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 132782,
+      "sha256": "d33dae3d39978c81eebca2fdcf8e04d619374cd1c4d488cb978021b37c7dc2f7",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 132782
+    },
+    "field-fp91-4": {
+      "url": "https://docs.planning.org.uk/20210817/22/QSC2VMBEM7D00/vyn90tg4buc3zi62.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 239616,
+      "sha256": "7e22daa567821ef94afc7a9707240badcee81dde7a547718a16dd600b81264e0",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 239616
+    },
+    "field-fp91-5": {
+      "url": "https://docs.planning.org.uk/20240213/3/_BLCKP_DCAPR_67611/r4gc9bzjphtd1unp.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 256124,
+      "sha256": "83706b66de824223e796ea675444afd2d84019529962e00fb48098e3e564463b",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 256124
+    },
+    "field-fp94-0": {
+      "url": "https://docs.planning.org.uk/20210118/172/QMMKN6DDKLR00/5766t6cyltoc6f1f.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 236792,
+      "sha256": "4e176f5d8758429be5923bf48ca56b1d6d6ce9edff72da81c534b1d5eabffc74",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 236792
+    },
+    "field-fp94-1": {
+      "url": "https://docs.planning.org.uk/20210730/226/QWX0OYNDMWO00/m3227trgzwueipjz.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 254160,
+      "sha256": "a2fbaeffc3e4337a0dc34712dfbd2ebe64feb83d65d1967435c8f1ea3b20762a",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 254160
+    },
+    "field-fp94-2": {
+      "url": "https://docs.planning.org.uk/20210603/79/QTUWUNBFLNK00/m5pajctniflsstxu.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 945721,
+      "sha256": "b71d3fdc07e5d5410a41136092ab8b0aa75fb5a4814ba400967c2bbcb838d88d",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 945721
+    },
+    "field-fp94-3": {
+      "url": "https://docs.planning.org.uk/20240321/235/SALR75PHIRJ00/4083t22w0hkea0dy.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 425676,
+      "sha256": "da63a6027cb9982d7a4080ebbc70d38df2d2f240aeb6a003d98fb21e17c904b9",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 425676
+    },
+    "field-fp94-4": {
+      "url": "https://docs.planning.org.uk/20240903/20/SI3YYAOQLAD00/mn1vt8qf0odtv0dq.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 443527,
+      "sha256": "a01092952ab470e65182918b0bc8323d3c126d576fcb01dca86adb10c55aadbf",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 443527
+    },
+    "field-fp94-5": {
+      "url": "https://docs.planning.org.uk/20240418/87/SBZRA0GDH9K00/rjziyvhsbbf54anc.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 603193,
+      "sha256": "a263d22e1cce1479bb2892421cf09adcd5c7fcb07ce1e1589dca6ea51b8fd42d",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 603193
+    },
+    "field-fp95-0": {
+      "url": "https://www.nottinghamshire.gov.uk/media/3764377/sd_11_03-safety-kerbs-and-footway-edgings.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 329548,
+      "sha256": "e9851b0679cb329f7fd2eeb0df515358a43bf725d023181988154df06ea926a9",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 329548
+    },
+    "field-fp95-4": {
+      "url": "https://www.derbyshire.gov.uk/site-elements/documents/pdf/transport-roads/roads-traffic/licences-enforcements/vehicular-access-to-public-highway-specification.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 972834,
+      "sha256": "83cd9ea2afd5d7419bbd5fd73ddd339a4531a7fad6f59aa67b5657e1df2e8a18",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 132377
+    },
+    "field-fp96-4": {
+      "url": "https://docs.planning.org.uk/20250916/137/T2GRJJEAIUW00/5gid9dusc27qar9b.pdf",
+      "pages": [
+        9
+      ],
+      "bytes": 3485960,
+      "sha256": "bb85e6267506db6787b0b2ac679805eac6de24709ace877741bdd1cf12cb3575",
+      "total": 39,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 397668
+    },
+    "field-fp97-5": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5313.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 11233920,
+      "sha256": "8d23799fd1e24cce24198b08e7806754185f1fd5ef198c471ec2ee8f19b6bb3a",
+      "total": 17,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 53972
+    },
+    "field-fp98-1": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4933.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 2733273,
+      "sha256": "c23238a6e946465f972ba36aab9b3075855a3a18df0d6398de6f693f12b7c93d",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 475442
+    },
+    "field-fp98-4": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5029.pdf",
+      "pages": [
+        7
+      ],
+      "bytes": 557823,
+      "sha256": "767240324a1a7d07ba0a9e2470a8f70527aac7c5abc6251b6e7807c0f6890477",
+      "total": 7,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 75688
+    },
+    "field-fq90-0": {
+      "url": "https://docs.planning.org.uk/20250714/39/SZDWALSHFKK00/xltfzb4x77l2qj20.pdf",
+      "pages": [
+        30
+      ],
+      "bytes": 9637010,
+      "sha256": "0332c9d86d6d84c5eeb4a81d4554121363ff87a32fb4b8b8dc1e9c4b840fdd83",
+      "total": 181,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 387553
+    },
+    "field-fq90-1": {
+      "url": "https://docs.planning.org.uk/20251112/189/T5BBYRGGLD800/wqf9tbc46hgp3d4x.pdf",
+      "pages": [
+        13
+      ],
+      "bytes": 8124206,
+      "sha256": "6c78c2acb445404215c425e63eea7d6b73ec6d6870e26ef5fc61110ea4cde777",
+      "total": 28,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 718323
+    },
+    "field-fq90-2": {
+      "url": "https://docs.planning.org.uk/20250731/64/T074OJNLHU900/idxgz272yeefgvmb.pdf",
+      "pages": [
+        36
+      ],
+      "bytes": 7206290,
+      "sha256": "4fb02efd846bc998bbd570d44974c9b88a65875212689ad0a94a5acf607fc98b",
+      "total": 46,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 347676
+    },
+    "field-fq91-0": {
+      "url": "https://docs.planning.org.uk/20251218/21/T7EI5FIVFW100/uecpd6mbuives05w.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1882247,
+      "sha256": "56e1d4f18f88610e33f374382b01876941406c43fa927adb69d0ac94ecf6102c",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1882247
+    },
+    "field-fq91-1": {
+      "url": "https://docs.planning.org.uk/20240127/111/S7RWHWDEHM500/q54yecjogcxyd9j5.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 8983831,
+      "sha256": "18a9c5ee4b3af32dbdca474cc21e5589e5343d4d028fc1f19389ae04310b59b8",
+      "total": 36,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 426947
+    },
+    "field-fq91-2": {
+      "url": "https://docs.planning.org.uk/20250808/54/T0B5KCKB0C900/spn3b63a38s3fxt7.pdf",
+      "pages": [
+        25
+      ],
+      "bytes": 25957552,
+      "sha256": "e98323de48bbf199e3ed92c99f0631ef26b22d5f1b977cbb903b66ba29e9d3f6",
+      "total": 30,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1495958
+    },
+    "field-fq91-3": {
+      "url": "https://docs.planning.org.uk/20250604/56/SWIMWYPDK2B00/1tmc613p4gy5e7mt.pdf",
+      "pages": [
+        94
+      ],
+      "bytes": 7600304,
+      "sha256": "ba5a9d6eb82f6d99096864d0eba0df0d5f89376d2ab748ff8ae7db450820d358",
+      "total": 105,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1383255
+    },
+    "field-fq92-3": {
+      "url": "https://docs.planning.org.uk/20251016/78/T45KEBJIK2T00/kjtcw2crhz4kun1t.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 79062,
+      "sha256": "ee4b7aa83b0cabefc76dede05e833f443c96e29be194574a5c7274583a6579f9",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 79062
+    },
+    "field-fq93-0": {
+      "url": "https://docs.planning.org.uk/20240926/58/SKBNPAJNJEX00/cahorv3f76x81xta.pdf",
+      "pages": [
+        36
+      ],
+      "bytes": 3165611,
+      "sha256": "92794819f26ac01bcd06597560ef192db07c3d5a68f1110a739a6a02d2fb1fda",
+      "total": 38,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 269891
+    },
+    "field-fq93-2": {
+      "url": "https://docs.planning.org.uk/20240416/72/SAC0J0TUMQG00/93c2de9y68dh9ovr.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 630865,
+      "sha256": "5be9161ac70f635b8fb5b26eb7a85c66d2384da0410344cd86ffc34e102c759a",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 630865
+    },
+    "field-fq93-3": {
+      "url": "https://docs.planning.org.uk/20250522/2/SUPR2DGYGUE00/ewgkxfn5eenqorp9.pdf",
+      "pages": [
+        42
+      ],
+      "bytes": 5688314,
+      "sha256": "c8c09c380bc15326941b3e36141d8aafa3ae913688bbb824626a6ce73acf9c26",
+      "total": 42,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 774793
+    },
+    "field-fq93-4": {
+      "url": "https://docs.planning.org.uk/20250930/100/T2SJ5QQLMNF00/cergkqhzcvim48n1.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 2183955,
+      "sha256": "b7d6ce0817141ab87b272d09cb55d91ee06b12256b0a076eae3213135312ce9f",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 2183955
+    },
+    "field-fq93-5": {
+      "url": "https://docs.planning.org.uk/20240821/84/SH4Y7BERK6900/nzp7w5l65mp8h8fl.pdf",
+      "pages": [
+        18
+      ],
+      "bytes": 3555121,
+      "sha256": "5785db1d38f89818ea1bce6f4e6403d06cd6e81cb225bdcbaa8c23c2e8712292",
+      "total": 40,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 511088
+    },
+    "field-fq94-0": {
+      "url": "https://docs.planning.org.uk/20250122/131/SPVU8SSJL2G00/dxtp3g5q9pl7l4fy.pdf",
+      "pages": [
+        22
+      ],
+      "bytes": 9292154,
+      "sha256": "ce37e3fb02a05c1a97ca527f426f7a8f7ddb70a10b4a6eeedf22cffd104a5285",
+      "total": 112,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 325747
+    },
+    "field-fq94-1": {
+      "url": "https://docs.planning.org.uk/20251022/130/T3V077PN0B900/69ucin9xef7mujj4.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 302838,
+      "sha256": "b157c79c17c7210afb14e47fbc75f092493a7292e5b722b62b95f1d9f16bfc93",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 302838
+    },
+    "field-fq94-2": {
+      "url": "https://docs.planning.org.uk/20211231/233/R45L7SOPM7Y00/r496m76vdxu45aa7.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1230270,
+      "sha256": "c7bf37bc3e8bbb2b8e4de67ccd039c667931a57b4d66e2f2e9fe451143d64803",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1230270
+    },
+    "field-fq94-3": {
+      "url": "https://docs.planning.org.uk/20211231/233/R45L7EOPM7S00/kof5i6jp87sb75du.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 948176,
+      "sha256": "cf5ad343f12507ab818bf0cc972a763321908713e3dc41da86255cf63058b2e3",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 948176
+    },
+    "field-fq94-4": {
+      "url": "https://docs.planning.org.uk/20251204/12/T6OP01NIIV500/kc3nyz2fbuvb2j3z.pdf",
+      "pages": [
+        34
+      ],
+      "bytes": 3488280,
+      "sha256": "f807e7de1f7dc5a8616b4a715d3173689a2a769cb4f5b011c06f130eb2990ae1",
+      "total": 34,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 406677
+    },
+    "field-fq94-5": {
+      "url": "https://docs.planning.org.uk/20220719/61/REMYY5NYKAY00/yxoi0lyxol42znc1.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 1737086,
+      "sha256": "d35b3c442a9182d3943dd82eb56a9a07e51089e35229c07fe38e886bd6d5884f",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 497252
+    },
+    "field-fq96-3": {
+      "url": "https://www.southlakeland.gov.uk/media/7612/pl-a-041141-cark-manor-grange-over-sands-premises-licence-application_redacted.pdf",
+      "pages": [
+        27
+      ],
+      "bytes": 12391628,
+      "sha256": "3c71e74c166b7bb86d8b1465471298181af117493c9c40e9f3d67d83bd555d68",
+      "total": 34,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 767072
+    },
+    "field-fq97-0": {
+      "url": "https://docs.planning.org.uk/20250821/14/T0Z1HIRUG8K00/921h1y6ea5sd28w4.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 183416,
+      "sha256": "4f9e1e9091a07742e617d3897397a1511ecf2c5b5700838e3d49d417281b34b0",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 183416
+    },
+    "field-fq97-2": {
+      "url": "https://docs.planning.org.uk/20251022/130/T3V077PN0B900/1tt2oreb80lvv1sq.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 967444,
+      "sha256": "5c162abdeb229f0212a2102c539778e17ca0ab1493a8d286f8e46b435dda2c69",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 967444
+    },
+    "field-fq97-3": {
+      "url": "https://docs.planning.org.uk/20230903/239/S08P3KQWJSQ00/20qdi6jkibj2onln.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 272296,
+      "sha256": "8a6ff193239e7e9aa3709284c877b4d019ccdaca1248e2090b1b2e13afcaa503",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 272296
+    },
+    "field-fq97-5": {
+      "url": "https://docs.planning.org.uk/20251010/5/T35F0PFGHX400/upr6mr4t5zqd5248.pdf",
+      "pages": [
+        17
+      ],
+      "bytes": 8097493,
+      "sha256": "42f0e5dc304d2321735fb73be47889cf25c85e37c7a89b26aab4a231be2ec43f",
+      "total": 22,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 80555
+    },
+    "field-fq99-4": {
+      "url": "https://docs.planning.org.uk/20240304/131/S9H3B5SJH3J00/gh0cb1ydlkwqgddj.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 572141,
+      "sha256": "5a88d7a00851726f2d2f876329b32b4b92fe13be61f66b1417d0a6560d439c74",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 572141
+    },
+    "field-setd9-14": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3744.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 3308621,
+      "sha256": "05abf0b9056727d774a282c4a73286ba045c9febe3addd2706af1399fff32b38",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 22393
+    },
+    "field-setd9-16": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-2128.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 3777651,
+      "sha256": "057178ba82fd4da61ab1de01e61a5f539eb35139107e92368c7598e719cc5bf7",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 424630
+    },
+    "field-west9-0": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4472.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 2538393,
+      "sha256": "570779c7954890f4b2cb19bce71420e2698ac88a94fd1d2ada9fd9dd31fa19ca",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 298318
+    },
+    "field-west9-1": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4460.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 1145513,
+      "sha256": "b4d56d78a85ee6bab3bafe8a8e42e8d3e68993e43c464c144abaef72cd15d8e9",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 50464
+    },
+    "field-west9-2": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4168.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 801519,
+      "sha256": "f33e341050bbeadb02811b10c8e434255b722983114c0609157c437b7ce3618b",
+      "total": 2,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 243448
+    },
+    "field-west9-3": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4166.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 493033,
+      "sha256": "a92e26facc9acd13ebbd75ee32eb82b439896dd9282bcc769b56018b951b520c",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 493033
+    },
+    "field-west9-4": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3919.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 1892451,
+      "sha256": "dcaf0e17eb8c9b145f2866b4d03cdf5b73e1254c70cb2f3bf3e7438652aeb0c7",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 163679
+    },
+    "field-west9-5": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3903.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 1260462,
+      "sha256": "b8fffb349bf8e18830e67a7c7d7e0a3a66c550025fdea3c6d719a7090d9408fe",
+      "total": 2,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 295158
+    },
+    "field-west9-6": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3897.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 3240355,
+      "sha256": "fd4985a070580a3896938e54ce57b0dd7fd035930cc69cc60ceeb41d89ae0a3b",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 558452
+    },
+    "field-west9-7": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3812.pdf",
+      "pages": [
+        20
+      ],
+      "bytes": 8715439,
+      "sha256": "32166dc6c928251a131c79cc81ac411cb1409d581ca913d597f71fa13708be04",
+      "total": 20,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 14014
+    },
+    "field-west9-8": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3772.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 2115563,
+      "sha256": "cc78b370b6c02943c28535125f64b24c0958f7ab88eb0098f1431330a7410dca",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": false,
+      "page_bytes": 57035
+    },
+    "field-west9-11": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3532.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 2938100,
+      "sha256": "feac26a70ef4a1e8738752ad2da7558af9d9bd554223fa0d670912bee318972a",
+      "total": 2,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 530810
+    },
+    "field-west9-12": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3517.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 3334228,
+      "sha256": "913b105229b6e478fc6f5f14c0233d1c71a67f2e431141c48da858b5c44713f9",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 437221
+    },
+    "field-west9-13": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3504.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 321840,
+      "sha256": "1b9ad6bced2ab0409d79a9cfb60923d3688cee406530ffe1d3470727450412eb",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 113240
+    },
+    "field-west9-18": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-3393.pdf",
+      "pages": [
+        3
+      ],
+      "bytes": 2322919,
+      "sha256": "cac569daf31205df7b9020f84c034b7a8f6b23b0a0fa3d6c4222ff41cafceb1f",
+      "total": 3,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 461561
+    },
+    "field-fr92-0": {
+      "url": "https://docs.planning.org.uk/20240104/184/S6N30HFFJ2O00/6s70hv7gwdzdsit1.pdf",
+      "pages": [
+        12,
+        15
+      ],
+      "bytes": 3530146,
+      "sha256": "b264c6998315d90d218bdf5e998159c14381e9010333ad8fa55c7a758bd11c69",
+      "total": 15,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false
+    },
+    "field-fr95-0": {
+      "url": "https://docs.planning.org.uk/20250930/97/T3732KQSFST00/82rxobhusdqb8csi.pdf",
+      "pages": [
+        15,
+        16
+      ],
+      "bytes": 12129191,
+      "sha256": "4817d43313518454137a8c2c94e641121ce5e73617a2cb8dfd5571db41dcbb10",
+      "total": 21,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "field-fr95-2": {
+      "url": "https://docs.planning.org.uk/20250707/14/SYGX94RUMW800/4k86y27t0zixw5ke.pdf",
+      "pages": [
+        24
+      ],
+      "bytes": 6706489,
+      "sha256": "2bf433508c94136c28b23ab69866b523129f569efcb7b3c34b1a77667d0880a9",
+      "total": 71,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 461844
+    },
+    "field-fr99-0": {
+      "url": "https://docs.planning.org.uk/20210325/78/QQHDB2JIKW200/j8yqkppvawpekcie.pdf",
+      "pages": [
+        4,
+        5
+      ],
+      "bytes": 9590810,
+      "sha256": "efde8948646531748cd70e0ba7c47c02f04339aa4b729f379903aba80c089535",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    }
+  },
+  "targets": {
+    "field-nh9c-2@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Index of drawings.",
+      "non_drawing": true,
+      "text_layer": true
+    },
+    "field-nh9c-2@8": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Index of drawings.",
+      "non_drawing": true,
+      "text_layer": true
+    },
+    "field-nh9c-2@10": {
+      "drawing_id_sha256": "c1cf4bd300345c529140ec1a1076d9eea15fbc7a8fbda99f2abe9c3edb39189a",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            366,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            388,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            457,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            479,
+            91
+          ]
+        }
+      ],
+      "note": "Widths per sheet note in metres. Four labelled lanes on upper section. Drawing components in two rows, joined with hyphens per drawing index.",
+      "highways": true,
+      "series": "a46",
+      "text_layer": true
+    },
+    "field-nh9c-2@11": {
+      "drawing_id_sha256": "1e84da888cf6569c0492ba4403e6d2886a65ffbf81c16febfe3aa8502d122ab2",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            376,
+            89
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            397,
+            89
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            438,
+            89
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            460,
+            89
+          ]
+        }
+      ],
+      "note": "Widths per sheet note in metres. Four labelled lanes on upper section. Drawing components in two rows, joined with hyphens per drawing index.",
+      "highways": true,
+      "series": "a46",
+      "text_layer": true
+    },
+    "field-nh9c-2@12": {
+      "drawing_id_sha256": "9b87c7dd52cd5d63a3c7674052a9b12650a49f39bb0aeeb914ea88203216459f",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            345,
+            75
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            367,
+            75
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            434,
+            75
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            456,
+            75
+          ]
+        }
+      ],
+      "note": "Widths per sheet note in metres. Four labelled lanes on upper section. Drawing components in two rows, joined with hyphens per drawing index.",
+      "highways": true,
+      "series": "a46",
+      "text_layer": true
+    },
+    "field-nh9d-1@18": {
+      "drawing_id_sha256": "d50e93c255e9865f2c92dc5c2293f149bbc0c56941f746175eee991554c95c08",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            373,
+            546
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            511,
+            546
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            380,
+            569
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            455,
+            569
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            472,
+            569
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            490,
+            569
+          ]
+        }
+      ],
+      "note": "Section labels in metres. Plan levels excluded.",
+      "highways": true,
+      "series": "ltc",
+      "text_layer": true
+    },
+    "field-nh9d-1@19": {
+      "drawing_id_sha256": "3d5240cfc9ebb38a6cb4ff426a1a3e3393dc2416d4fa1ef51fa94a5cbe20b844",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            377,
+            506
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            439,
+            506
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            295,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            363,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5450",
+          "centre": [
+            578,
+            530
+          ]
+        }
+      ],
+      "note": "Section labels in metres. Plan levels excluded.",
+      "highways": true,
+      "series": "ltc",
+      "text_layer": true
+    },
+    "field-nh9c-3@29": {
+      "drawing_id_sha256": "cf601a23d30b0749b2931d0fd4b67ed6c5f8c575877a1404ae0fa9e36c768f80",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            99,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            130,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            172,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            212,
+            110
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            219,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12500",
+          "centre": [
+            161,
+            176
+          ]
+        }
+      ],
+      "note": "Upper left section. Widths in metres per note 1.",
+      "highways": true,
+      "series": "m3",
+      "text_layer": true
+    },
+    "field-nh9c-3@30": {
+      "drawing_id_sha256": "52a333ebfd5008ad4e07ea95242862bfc3d6d585699032913a31f91b237af284",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            142,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            185,
+            117
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8500",
+          "centre": [
+            164,
+            190
+          ]
+        }
+      ],
+      "note": "Upper left bridge section. Widths in metres per note 1.",
+      "highways": true,
+      "series": "m3",
+      "text_layer": true
+    },
+    "field-fw91-0@15": {
+      "drawing_id_sha256": "b75962f56906998be1ce3219485bd863a60de6353be2b4270b9cfc6aa305a153",
+      "revision_sha256": "e0a64b0b6d837fa4edc328ab9ddea0e3e7e0e4f715304c1d6bf3d0adc9d5292a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Record issue. Text refers to contractor information without a separate as-built mark.",
+      "conditional_or_legend": true
+    },
+    "field-fw91-1@1": {
+      "drawing_id_sha256": "415a55b08dd2312022a82b562dea54a9aba91a6fa64e0d479b223016fa83d63a",
+      "revision_sha256": "34a44366294a5bf0e0fe5fb5137ccb36063e93aafb0ac25437ced4ee9937fe0d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            246,
+            457
+          ]
+        }
+      ],
+      "note": "Construction record. Qualification explains the source. No as-built status or stamp.",
+      "conditional_or_legend": true
+    },
+    "field-fw91-2@1": {
+      "drawing_id_sha256": "d0228b2b3ec697520a39cd0ef4e86b3aa72cd2e86cc9e1fd4f11313ebbff4f16",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary selected. Approximate heights excluded.",
+      "unselected_option": true
+    },
+    "field-fw91-4@1": {
+      "drawing_id_sha256": "72dea0255aeb3cc11d7a0919b0b744953d1a2adde1f6b484c0aa08767b0174da",
+      "revision_sha256": "a791366f6f6201254edcac9ec72017b12d8a69513b5e1e29a29a4048ffb16e27",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            884,
+            831
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            823,
+            420
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Suffix printed as part of the number. Dated revision row also identifies R1."
+    },
+    "field-fw91-5@72": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Several adjacent code cells. Number and final revision unclear on scan.",
+      "illegible_number": true
+    },
+    "field-fw92-4@85": {
+      "drawing_id_sha256": "62d3bebdb17320b9baadf207eb76dfe773e9c2cdce617a9792e10501eee6e4d3",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            950,
+            785
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            926,
+            692
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Separate boxed mark and dated history.",
+      "series": "angle"
+    },
+    "field-fw93-0@144": {
+      "drawing_id_sha256": "e6473d4dd940dfde629621ac25a6dea56d51e9eeb22ac7ded017a441192423c5",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            882,
+            705
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2300",
+          "centre": [
+            819,
+            596
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2300",
+          "centre": [
+            757,
+            597
+          ]
+        }
+      ],
+      "note": "Latest revision. Rotated fence heights. Excludes warning limits and tank axes with no labels."
+    },
+    "field-fw93-1@1": {
+      "drawing_id_sha256": "cc30b4e8695240c29eafd2c3a5063fd27057b2ea7368b9c4de737c44e4a70350",
+      "revision_sha256": "fbeae7c18667b6987518f3ae61ed8b19038e5961e8e7368597428eff76e4842a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Indicative layout based on other records.",
+      "conditional_or_legend": true
+    },
+    "field-fw93-2@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Report cover. Revision wording outside the drawing population.",
+      "non_drawing": true
+    },
+    "field-fw93-3@5": {
+      "drawing_id_sha256": "1fe78a6387467b80ebeefb0cc6195a4aaeecb8a2f835fa9323f92929a0e3fa31",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1988",
+          "centre": [
+            376,
+            31
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1800",
+          "centre": [
+            370,
+            35
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1811",
+          "centre": [
+            414,
+            60
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1800",
+          "centre": [
+            408,
+            64
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1165",
+          "centre": [
+            296,
+            65
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            358,
+            67
+          ]
+        }
+      ],
+      "note": "For information. Mixed source legend. Three depths, two chamber diameters and a pipe diameter.",
+      "conditional_or_legend": true
+    },
+    "field-fw93-5@6": {
+      "drawing_id_sha256": "c0593e7872aff8f41f6ed38ecb94e06e14e3a8eada37f5c355e1c0f024370034",
+      "revision_sha256": "1c5e95f69bb22aef7c11683dbf81f2bab7bbf77b028014a112bc68e051ba1a79",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary issue. Legend explains possible revision prefixes.",
+      "conditional_or_legend": true
+    },
+    "field-fw94-1@24": {
+      "drawing_id_sha256": "755da0497c80e21eb2af25307fe8d6ead6bff6612535a34d97beb2b0299f56e2",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Comments selected. Rotated title.",
+      "unselected_option": true
+    },
+    "field-fw94-2@91": {
+      "drawing_id_sha256": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477",
+      "revision_sha256": "2a36848a80644691f0e2f3c5b5fcb7871fe5b069108940563dfbfe9b50f78524",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            926,
+            744
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Project number in separate cell."
+    },
+    "field-fw97-0@30": {
+      "drawing_id_sha256": "76135dac61f4c9205099110b4a08088fa794c47188bad2c710bbac5328b0f3a1",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            746,
+            144
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "750",
+          "centre": [
+            790,
+            144
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            787,
+            158
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            815,
+            165
+          ]
+        }
+      ],
+      "note": "Approval selected. Gully pot and connections.",
+      "unselected_option": true,
+      "series": "road",
+      "text_layer": true
+    },
+    "field-fw97-0@31": {
+      "drawing_id_sha256": "b1b4f09ebc42e87df0d8bd61e1f302a67ec619de1a57f1f8face3a21e19c39df",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            200,
+            65
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            525,
+            65
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "30",
+          "centre": [
+            128,
+            182
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            128,
+            196
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            333,
+            209
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            333,
+            237
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            334,
+            258
+          ]
+        }
+      ],
+      "note": "Approval selected. Two widths and five layer thicknesses.",
+      "unselected_option": true,
+      "series": "road",
+      "text_layer": true
+    },
+    "field-fw97-4@1": {
+      "drawing_id_sha256": "383493332fdc6187f10392fe6d03a24334bc58708a6cb342ba89a06f6733b2d5",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "100",
+          "centre": [
+            547,
+            124
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            762,
+            185
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "450",
+          "centre": [
+            483,
+            216
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            360,
+            275
+          ]
+        }
+      ],
+      "note": "Future submission instruction. Dash in revision cell.",
+      "future_instruction": true
+    },
+    "field-fw97-5@1": {
+      "drawing_id_sha256": "e0e2bdaca94fac0621431870aaada87b83ff8499f4dfdad4d9ed1b19d2c7d52b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "6100",
+          "centre": [
+            211,
+            26
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            70,
+            35
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            70,
+            41
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "225",
+          "centre": [
+            71,
+            47
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            219,
+            34
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            219,
+            40
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "90",
+          "centre": [
+            219,
+            46
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            220,
+            51
+          ]
+        }
+      ],
+      "note": "Future submission instruction. Drive and carriageway layers. Dash in revision cell.",
+      "future_instruction": true
+    },
+    "field-fd94-0@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Approval reference only.",
+      "approval": true,
+      "dft": true
+    },
+    "field-fd95-0@9": {
+      "drawing_id_sha256": "1f53222ff27dae79bc96215bdc750f0ce846930463caa56eaad46e994979a59b",
+      "revision_sha256": "e18b75a07d89860b85c14e29a2d8227702e1aaba3875a812f7d77e071db649b7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            801,
+            791
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "5200",
+          "centre": [
+            838,
+            791
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1200",
+          "centre": [
+            873,
+            791
+          ]
+        }
+      ],
+      "note": "Three foundation axes explicitly named in order. Millimetres per title block.",
+      "dft": true
+    },
+    "field-fd96-0@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Approval reference only. Multiple sizes and no unit on this page.",
+      "approval": true,
+      "dft": true
+    },
+    "field-fd97-2@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "825",
+          "centre": [
+            671,
+            830
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1363",
+          "centre": [
+            684,
+            854
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "175",
+          "centre": [
+            726,
+            927
+          ]
+        }
+      ],
+      "note": "Approval reference only. Physical sign and roundel. Letter sizes excluded.",
+      "approval": true,
+      "dft": true,
+      "series": "sign",
+      "text_layer": true
+    },
+    "field-fd97-2@8": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "825",
+          "centre": [
+            671,
+            829
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "899",
+          "centre": [
+            677,
+            853
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "175",
+          "centre": [
+            726,
+            925
+          ]
+        }
+      ],
+      "note": "Approval reference only. Physical sign and roundel. Letter sizes excluded.",
+      "approval": true,
+      "dft": true,
+      "series": "sign",
+      "text_layer": true
+    },
+    "field-fd97-2@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            677,
+            830
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1363",
+          "centre": [
+            684,
+            854
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "175",
+          "centre": [
+            726,
+            927
+          ]
+        }
+      ],
+      "note": "Approval reference only. Physical sign and roundel. Letter sizes excluded.",
+      "approval": true,
+      "dft": true,
+      "series": "sign",
+      "text_layer": true
+    },
+    "field-fd97-5@8": {
+      "drawing_id_sha256": "6d3edb2c20401b35c031fc760ed910a3113c9fd473899aaa1d8d70a986c0353b",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            383,
+            225
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            513,
+            120
+          ]
+        }
+      ],
+      "note": "Rotated plate, right sign. Width and roundel diameter per millimetre note.",
+      "approval": true,
+      "standard_plate": true,
+      "dft": true
+    },
+    "fnh-5-2@27": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lighting report location map, excluded from drawing scores.",
+      "non_drawing": true,
+      "series": "m25"
+    },
+    "fnh-5-4@27": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lighting report location map, excluded from drawing scores.",
+      "non_drawing": true,
+      "series": "m25"
+    },
+    "fnh-5-5@27": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lighting report location map, excluded from drawing scores.",
+      "non_drawing": true,
+      "series": "m25"
+    },
+    "fnh-5-6@28": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lighting report location map, excluded from drawing scores.",
+      "non_drawing": true,
+      "series": "m25"
+    },
+    "fnh-13-0@222": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Report inset drawing of a viaduct. Bare dimensions without an explicit unit.",
+      "inset_scan": true,
+      "highways": true,
+      "series": "a19",
+      "text_layer": true
+    },
+    "fnh-13-0@223": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Map with chainage.",
+      "non_drawing": true,
+      "series": "a19",
+      "text_layer": true
+    },
+    "fnh-13-0@224": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Location map.",
+      "non_drawing": true,
+      "series": "a19",
+      "text_layer": true
+    },
+    "field-fp91-2@1": {
+      "drawing_id_sha256": "10927365ddf680c37a24e5adcac2613c9f10da24efafbeb90f7e3236f70ea9f7",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            824,
+            889
+          ]
+        }
+      ],
+      "dimensions": [],
+      "title_wording": true
+    },
+    "field-fp91-4@1": {
+      "drawing_id_sha256": "3514acf61732f662da19625f7fe781c3e483f2dce8506012f3bb393f5003e105",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            910,
+            851
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Proposed elevations with as-built wording. Planning status.",
+      "mixed_issue": true,
+      "title_wording": true
+    },
+    "field-fp91-5@1": {
+      "drawing_id_sha256": "bc6d2fc9552aa3320e51d1fc55a0c748db9a5d583a8650c5f5e206c653f64a95",
+      "revision_sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            898,
+            887
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            898,
+            521
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Planning status. Title and dated revision row refer to as-built layout.",
+      "mixed_issue": true,
+      "title_wording": true
+    },
+    "field-fp94-0@1": {
+      "drawing_id_sha256": "fc013f3b172a02b08c3a916bdcd828f1e0421f72c6346e4b3fb6387c485858a9",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            841,
+            77
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "70",
+          "centre": [
+            841,
+            99
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            842,
+            120
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            842,
+            141
+          ]
+        }
+      ],
+      "note": "Access road specification."
+    },
+    "field-fp94-1@1": {
+      "drawing_id_sha256": "48a991e63a53cf6cb82086e05695bf7f446060ccba02d257fbf3a27c6bc2ffbb",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            618,
+            123
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            616,
+            145
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            609,
+            166
+          ]
+        }
+      ],
+      "note": "Footway layer thicknesses. Aggregate sizes and conditional width excluded."
+    },
+    "field-fp94-2@1": {
+      "drawing_id_sha256": "da38db0f633cb75baa85678e5fa5cec7d8d4cba4bf172308eb5f7bf3daf1ea2c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            285,
+            72
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            494,
+            73
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            107,
+            68
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            108,
+            97
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            741,
+            94
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            741,
+            115
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "165",
+          "centre": [
+            742,
+            137
+          ]
+        }
+      ],
+      "note": "Footway and carriageway widths and layers. Minimum excluded."
+    },
+    "field-fp94-3@1": {
+      "drawing_id_sha256": "5077182e7a7f040e94335a69d35d27763256a4057d1897126520b6665ee71309",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            616,
+            193
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "90",
+          "centre": [
+            616,
+            200
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            617,
+            207
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            617,
+            214
+          ]
+        }
+      ],
+      "note": "Strengthened vehicle crossover."
+    },
+    "field-fp94-4@1": {
+      "drawing_id_sha256": "36790ecd55c2030dc553685bef719df653f413a20cdad1bfd1dc934c76686ddd",
+      "revision_sha256": "fbeae7c18667b6987518f3ae61ed8b19038e5961e8e7368597428eff76e4842a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            911,
+            32
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            858,
+            58
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            879,
+            178
+          ]
+        }
+      ],
+      "note": "Lane width and layer schedule. Footway minimum excluded."
+    },
+    "field-fp94-5@1": {
+      "drawing_id_sha256": "9c1850fcaa632f2189deac5e9b66e02fa85be92a920b6cae7696c9b691e4bacb",
+      "revision_sha256": "a9f51566bd6705f7ea6ad54bb9deb449f795582d6529a0e22207b8981233ec58",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            47,
+            25
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            47,
+            35
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            48,
+            45
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "30",
+          "centre": [
+            167,
+            25
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            167,
+            36
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "70",
+          "centre": [
+            167,
+            47
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "225",
+          "centre": [
+            168,
+            58
+          ]
+        }
+      ],
+      "note": "First two layer schedules."
+    },
+    "field-fp95-0@1": {
+      "drawing_id_sha256": "470f5d7aa963720a9cbdf79fbec13a88415895af35f4c3aa01aea9be9899e90e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Standard detail. No assumed units.",
+      "standard_plate": true
+    },
+    "field-fp95-4@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Text specification.",
+      "non_drawing": true
+    },
+    "field-fp96-4@9": {
+      "drawing_id_sha256": "0e0380bf363d02e370cdb453cf6ee25edbaca17118263cdec4d8399068016bb3",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            933,
+            798
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            202,
+            121
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "250",
+          "centre": [
+            205,
+            128
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            248,
+            266
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "500",
+          "centre": [
+            251,
+            273
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            295,
+            404
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "750",
+          "centre": [
+            298,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            339,
+            542
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "750",
+          "centre": [
+            342,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            385,
+            671
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1000",
+          "centre": [
+            387,
+            679
+          ]
+        }
+      ],
+      "note": "Printed number includes A. Dated revision note. Five ditch sections."
+    },
+    "field-fp97-5@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Authorisation text.",
+      "non_drawing": true,
+      "dft": true
+    },
+    "field-fp98-1@8": {
+      "drawing_id_sha256": "51b3aea96c4315919febd646f5bc4e260584e775fc5d2f15e508982f2dd8271f",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            397,
+            648
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1765",
+          "centre": [
+            400,
+            659
+          ]
+        }
+      ],
+      "note": "Sign face dimensions. Departmental approval stamp is separate.",
+      "approval": true,
+      "dft": true
+    },
+    "field-fp98-4@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Same page and file under another case.",
+      "approval": true,
+      "duplicate_of": [
+        "field-fd94-0@7"
+      ],
+      "dft": true
+    },
+    "field-fq90-0@30": {
+      "drawing_id_sha256": "5319d0b1ca85b9e61a420b9e120a705e126f8055f50b4a2decfef8302c9ff3a5",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing survey checked. As-built option empty.",
+      "unselected_option": true
+    },
+    "field-fq90-1@13": {
+      "drawing_id_sha256": "2ff33a9467cb83b9aa1edbaad66bd0c6507dc6fdac44578e74b06117bb0c0bb3",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing survey checked. As-built option empty.",
+      "unselected_option": true
+    },
+    "field-fq90-2@36": {
+      "drawing_id_sha256": "1fac8bb1b91433cff3f262566e4451de50e06a9b7f9753bfdfa2a41672714b4d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-fq91-0@1": {
+      "drawing_id_sha256": "f4041c08d729df552ca3388e898911df171cbbac0a4d32c81d7ec1b95c3d6814",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "612",
+          "centre": [
+            288,
+            254
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "270",
+          "centre": [
+            524,
+            426
+          ]
+        }
+      ],
+      "note": "Tender selected. Basin depth and orifice diameter.",
+      "unselected_option": true
+    },
+    "field-fq91-1@11": {
+      "drawing_id_sha256": "ca5bf141410d87547de700e7933fd3646b80e660ea287bb6cf20e960f7515103",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            878,
+            910
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            903,
+            702
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Title and issue history. Construction record.",
+      "title_wording": true
+    },
+    "field-fq91-2@25": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Very faint historical number and revision. No unambiguous transcription.",
+      "illegible_number": true
+    },
+    "field-fq91-3@94": {
+      "drawing_id_sha256": "74f1707685db74b35ebdd0dc7f058c11714f0c5776f66d2f1c3b8b91cf9eec39",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary checked in image-only scan.",
+      "unselected_option": true
+    },
+    "field-fq92-3@1": {
+      "drawing_id_sha256": "230b18699edb75369691dba2b4a677c47d4a3d6ef68f2fa99a52f4618209f00e",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            861,
+            868
+          ]
+        }
+      ],
+      "dimensions": [],
+      "title_wording": true
+    },
+    "field-fq93-0@36": {
+      "drawing_id_sha256": "584f5db1164871e87dd7a9b553426b83c8d2a62fda8c3bc26c2314bb87288004",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            464,
+            291
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            463,
+            300
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-fq93-2@1": {
+      "drawing_id_sha256": "c80e286b3f5891d8673d98963811d435e0b6b265edd9b9dc57237a52290bf114",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "225",
+          "centre": [
+            149,
+            734
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-fq93-3@42": {
+      "drawing_id_sha256": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+      "revision_sha256": "fbeae7c18667b6987518f3ae61ed8b19038e5961e8e7368597428eff76e4842a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "800",
+          "centre": [
+            745,
+            197
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "350",
+          "centre": [
+            723,
+            202
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-fq93-4@1": {
+      "drawing_id_sha256": "a3a78c14a134a4718dbaa5badde22d15377682af245699b4ab47a6c01d8c5194",
+      "revision_sha256": "771da04c14bc846203f04afa65c93e8ce2c9e6797ab55fa93c35cb141b1d0bd7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "100",
+          "centre": [
+            865,
+            166
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            864,
+            191
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-fq93-5@18": {
+      "drawing_id_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            233,
+            76
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true,
+      "prior_number": true
+    },
+    "field-fq94-0@22": {
+      "drawing_id_sha256": "a98541c396838b562025e11f5acbd500403665517b1860c56b2c01b8bb96d12d",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            901,
+            869
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Draft title with status wording. Case preserved.",
+      "mixed_issue": true,
+      "title_wording": true
+    },
+    "field-fq94-1@1": {
+      "drawing_id_sha256": "ab9828ca390581b72629069049793ba3c99bb8e5e9e7b97a55c71957e04df9a3",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            905,
+            945
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Existing plan. Dash in revision cell.",
+      "title_wording": true,
+      "series": "site"
+    },
+    "field-fq94-2@1": {
+      "drawing_id_sha256": "1e6e1b901e5358fe1b2311981ce3894ba344fd329e3994d738d1b51e237b4ada",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Vertical identifier. References another as-built drawing.",
+      "conditional_or_legend": true,
+      "series": "adverts"
+    },
+    "field-fq94-3@1": {
+      "drawing_id_sha256": "98a7accc5b96c6ea40fe346e652a0bc265748fde13fc433bd6ab32aaaafb47bb",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Vertical identifier. References another as-built drawing.",
+      "conditional_or_legend": true,
+      "series": "adverts"
+    },
+    "field-fq94-4@34": {
+      "drawing_id_sha256": "b6edd4e935e49e6a5bd83ea07f1842f81f58e23ca36c8312756cdce6607dbfd2",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            442,
+            682
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Status on one view only. Revision in dated table.",
+      "mixed_issue": true,
+      "title_wording": true
+    },
+    "field-fq94-5@2": {
+      "drawing_id_sha256": "7f3765bfae933b8b542e0f059f23550389f5f831f532c8cfc2cd28d22468d26e",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Instruction to check against the site entrance.",
+      "conditional_or_legend": true
+    },
+    "field-fq96-3@27": {
+      "drawing_id_sha256": "53da8e7e45bc3eb5afa02c62e7c98f7f302f134becb0e4eea0c65b4c83551062",
+      "revision_sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "as_built": false,
+      "marks": [],
+      "dimensions": []
+    },
+    "field-fq97-0@1": {
+      "drawing_id_sha256": "d7fc6ef6bd36bce0a8db9efc66669b62b4f190c7c37214d4a2370711da5d0901",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            916,
+            887
+          ]
+        }
+      ],
+      "dimensions": [],
+      "title_wording": true
+    },
+    "field-fq97-2@1": {
+      "drawing_id_sha256": "055f78940c07630352676197ab7c3ed8d5bb204d406e5c6ff101f870bc9b7dd7",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            913,
+            936
+          ]
+        }
+      ],
+      "dimensions": [],
+      "title_wording": true,
+      "series": "site"
+    },
+    "field-fq97-3@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            854,
+            859
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Number and possible revision are adjacent without a clear separator.",
+      "illegible_number": true,
+      "title_wording": true
+    },
+    "field-fq97-5@17": {
+      "drawing_id_sha256": "4b5aadfeb093db12dcae817a874b6f0c5dce981fb9c33c19fda59886c9e4b4c3",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            853,
+            872
+          ]
+        }
+      ],
+      "dimensions": [],
+      "title_wording": true
+    },
+    "field-fq99-4@1": {
+      "drawing_id_sha256": "c6eeb9952ef8fcfd0f665b405db4aeaebee30b9701297b3948ef6b4e3b7e33fd",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "150",
+          "centre": [
+            876,
+            307
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            507,
+            353
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            171,
+            364
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            123,
+            368
+          ]
+        }
+      ],
+      "note": "Requirement for a future record drawing.",
+      "future_instruction": true
+    },
+    "field-setd9-14@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Schedule.",
+      "non_drawing": true,
+      "dft": true
+    },
+    "field-setd9-16@6": {
+      "drawing_id_sha256": "4b1a74042a76f55a2fbe36c0fce535960a1785e1909f8cd9d125acfd9da75008",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "dft": true
+    },
+    "field-west9-0@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-1@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-2@2": {
+      "drawing_id_sha256": "7f80feb736c15fd9b9614cd32ed5a89643fb5090ae8323427609c151da7b2917",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Faint original. Another approval of the same plan appears in the source pool.",
+      "approval": true,
+      "dft": true,
+      "series": "victoria"
+    },
+    "field-west9-3@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Authorisation letter.",
+      "non_drawing": true,
+      "dft": true
+    },
+    "field-west9-4@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-5@2": {
+      "drawing_id_sha256": "f1e57c73c079eb7d7578df5748ec6bf87eaaf746767f19b5209813579da66e9a",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-6@3": {
+      "drawing_id_sha256": "d867c03d7723e6fd3ce769272804fd84050ddd0a0e862dd9ae9fef53e1194d23",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1379",
+          "centre": [
+            523,
+            124
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "707",
+          "centre": [
+            129,
+            323
+          ]
+        }
+      ],
+      "note": "Overall dimensions in millimetres per note.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-7@20": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-8@5": {
+      "drawing_id_sha256": "c363fbb60a1af0bbe4e167126f662899794426448c230865d50f6bd2d548fde8",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            198,
+            774
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3030",
+          "centre": [
+            87,
+            480
+          ]
+        }
+      ],
+      "note": "Base marking dimensions per note 4. Last dated issue. Alternate sizes excluded.",
+      "standard_plate": true,
+      "dft": true
+    },
+    "field-west9-11@2": {
+      "drawing_id_sha256": "7f80feb736c15fd9b9614cd32ed5a89643fb5090ae8323427609c151da7b2917",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Another approval of the same plan in clearer contrast.",
+      "approval": true,
+      "duplicate_of": [
+        "field-west9-2@2"
+      ],
+      "dft": true,
+      "series": "victoria"
+    },
+    "field-west9-12@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-13@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign face. Departmental approval stamp excluded from identifiers.",
+      "approval": true,
+      "dft": true
+    },
+    "field-west9-18@3": {
+      "drawing_id_sha256": "7371158a4e783ff16f9c9e5d7ddec78a9b7fa4a9b0f9fbe851af0cee77c35a48",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            638,
+            898
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Explicit status. Approval stamp is separate. No inferred dimensions.",
+      "approval": true,
+      "dft": true
+    },
+    "field-fr92-0@12": {
+      "drawing_id_sha256": "0f1028997553278c4de736f10bcc03ff2bac73ef6c5696541c3eb2b7f6b4e4ba",
+      "revision_sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            949,
+            935
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            918,
+            704
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "16",
+          "centre": [
+            452,
+            179
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "450",
+          "centre": [
+            479,
+            179
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "150",
+          "centre": [
+            807,
+            160
+          ]
+        }
+      ],
+      "note": "Dowel and step dimensions. Later as-built status and revision.",
+      "series": "drainage",
+      "text_layer": true
+    },
+    "field-fr92-0@15": {
+      "drawing_id_sha256": "ff8abacdd547b488bc654ce35f83ba32836c0b6cea022d364d94b9d6590fff0c",
+      "revision_sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            949,
+            935
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            918,
+            703
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "12",
+          "centre": [
+            885,
+            141
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            644,
+            156
+          ]
+        }
+      ],
+      "note": "Filler and concrete thicknesses. Later as-built status and revision.",
+      "series": "drainage",
+      "text_layer": true
+    },
+    "field-fr95-0@15": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Index and covering text.",
+      "non_drawing": true,
+      "text_layer": true
+    },
+    "field-fr95-0@16": {
+      "drawing_id_sha256": "1de939eaa782fe943241f03c91cfbf18aa702f244131fe4654bcd1b665e4ee7d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            884,
+            887
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Construction record. As-built title.",
+      "title_wording": true,
+      "text_layer": true
+    },
+    "field-fr95-2@24": {
+      "drawing_id_sha256": "6cd5b6e51936a442b973660c21553dd22bd72ddc8751132a943475288113b4c0",
+      "revision_sha256": "f67ab10ad4e4c53121b6a5fe4da9c10ddee905b978d3788d2723d7bfacbe28a9",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            897,
+            609
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            843,
+            636
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1200",
+          "centre": [
+            292,
+            156
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1200",
+          "centre": [
+            300,
+            743
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1200",
+          "centre": [
+            538,
+            758
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1200",
+          "centre": [
+            618,
+            780
+          ]
+        }
+      ],
+      "note": "Separate boxed mark. Four annotated tank depths. Conditional general note excluded.",
+      "prior_number": true
+    },
+    "field-fr99-0@4": {
+      "drawing_id_sha256": "991ad69848a5298c7ddf8335ae4736555fd1c5751a56cbc1407c507edd3246db",
+      "revision_sha256": "90fce73cb7c144cf09bf1f8c6719765172f384716c0574b2c5c1248e921fc8a1",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Conditional note on as-built issue.",
+      "conditional_or_legend": true,
+      "series": "blocks",
+      "text_layer": true
+    },
+    "field-fr99-0@5": {
+      "drawing_id_sha256": "f745f23b78e964dc7b805cd268d2b212650a3d72462151f4f26c621b7459ceb5",
+      "revision_sha256": "1d96682bdb05ed312e0ce774ccefe0394472b88085413c3774c2df2ac7618c23",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Conditional note on as-built issue.",
+      "conditional_or_legend": true,
+      "series": "blocks",
+      "text_layer": true
+    },
+    "field-fw92-4@72": {
+      "drawing_id_sha256": "1537b6b3e1c0bb7be03bb63d309d51700c22b828a1bd6faa48744adba65ce095",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            950,
+            785
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            926,
+            682
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Separate boxed mark and dated revision. Shared layout within this set.",
+      "series": "angle",
+      "text_layer": true
+    },
+    "field-fw92-4@73": {
+      "drawing_id_sha256": "3bb12a29415ed84160f6b2dbf6534f20358c69862a488a0a01f11d775696e50f",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            950,
+            785
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            926,
+            683
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Separate boxed mark and dated revision. Shared layout within this set.",
+      "series": "angle",
+      "text_layer": true
+    },
+    "field-fw92-4@86": {
+      "drawing_id_sha256": "56847e592e989e5f1bad246e11f177d9576b27bd6ccf2bbea308db0e115d9296",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            950,
+            785
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            926,
+            691
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Separate boxed mark and dated revision. Shared layout within this set.",
+      "series": "angle",
+      "text_layer": true
+    }
+  }
+}
