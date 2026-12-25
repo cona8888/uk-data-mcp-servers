@@ -1,0 +1,669 @@
+{
+  "files": {
+    "nhv-21-5": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/8e1caddd-4f7e-45bc-bc9f-b80f534cb193",
+      "pages": [
+        32
+      ],
+      "bytes": 3800861,
+      "sha256": "6934f7757b385931b08c55546ffbcbd632d4045af7c640d01ddbc005f3931947",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 33
+    },
+    "nhv-21-9": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/aa210da4-4bbd-4d73-8196-9c349c6fc9fa",
+      "pages": [
+        30
+      ],
+      "bytes": 2562006,
+      "sha256": "b0f98c181632001f7383fd043bbc6964ee1010ecb56b17d471316be1e2677851",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 31
+    },
+    "nhv-21-10": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/9e002e01-2cf2-4dab-9052-e1ba5aff70bd",
+      "pages": [
+        32
+      ],
+      "bytes": 3104567,
+      "sha256": "dd1d88d39ae8c0fc2775d980f95f380ccbb3136c8ebbe348b906de595ddf0c7c",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 33
+    },
+    "nhv-21-11": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/18325581-2fef-410d-901c-100b7fd2f688",
+      "pages": [
+        32
+      ],
+      "bytes": 3285033,
+      "sha256": "0e4615de32cf733804dcb6a637c376e96bd7828a0b656281e41c2fd081499a58",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 33
+    },
+    "nhv-21-26": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/73fcc3fb-22b1-4a23-b546-50d53cc61055",
+      "pages": [
+        44
+      ],
+      "bytes": 44183089,
+      "sha256": "1fd79d253b97f73065c404068f0e427e3a18417247772f9ba987c1026075dc31",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 174
+    },
+    "nhv-21-29": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/cac896bb-6b9a-4471-a405-3448104890c2",
+      "pages": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "bytes": 48561009,
+      "sha256": "7fac7cef5c11fd5397d08bf3eb738590fbd7d7e9b90dcd289df68399dea3888c",
+      "kind": "drawing",
+      "text_layer": false,
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/42985b26-4de8-4577-89cd-64278852120e",
+      "total": 191
+    },
+    "r3-d4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010056-000505-6.4%20Environmental%20Statement%20Appendix%2013.10%20Drainage%20Report.pdf",
+      "pages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "bytes": 4999707,
+      "sha256": "377fcc87f4d5dbb677eb2e0ad58621f0c9ce88d1e428e4259968bd3d08a1d76b",
+      "kind": "drawing",
+      "text_layer": true,
+      "total": 46
+    }
+  },
+  "targets": {
+    "nhv-21-5@32": {
+      "drawing_id_sha256": "c3bda965983ab4a928a94aef495e8a189cd0345112393595edc9946f98a1aa14",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            270,
+            76
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "800",
+          "centre": [
+            325,
+            121
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            355,
+            100
+          ]
+        }
+      ],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 502421,
+      "review_input": "pdf",
+      "note": "Proposed deck replacement. Note 2 refers to other as-built drawings. Typical girder detail only. Omit unclear top width if the leading digit is damaged.",
+      "series": "proposed-deck"
+    },
+    "nhv-21-9@30": {
+      "drawing_id_sha256": "e685076576467d2aed1af3de77c967c5e8b5fc928431ca92852d4445518592df",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            622,
+            235
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            635,
+            270
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "950",
+          "centre": [
+            693,
+            301
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "600",
+          "centre": [
+            731,
+            270
+          ]
+        }
+      ],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 474305,
+      "review_input": "pdf",
+      "note": "Proposed deck replacement. Note 2 refers to other as-built drawings. Typical girder detail only. Omit unclear top width if the leading digit is damaged.",
+      "series": "proposed-deck"
+    },
+    "nhv-21-10@32": {
+      "drawing_id_sha256": "223f42456192da17b1c484010e82ebe8cecd61f21c7efffeebbaa0311f0c7682",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            494,
+            77
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            513,
+            94
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1800",
+          "centre": [
+            593,
+            119
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "600",
+          "centre": [
+            662,
+            94
+          ]
+        }
+      ],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 501672,
+      "review_input": "pdf",
+      "note": "Proposed deck replacement. Note 2 refers to other as-built drawings. Typical girder detail only. Omit unclear top width if the leading digit is damaged.",
+      "series": "proposed-deck"
+    },
+    "nhv-21-11@32": {
+      "drawing_id_sha256": "f52837bdf38cc70a6d48e1c1d504af2e795209bc1d056e428541e43b0cc63381",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            203,
+            75
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "550",
+          "centre": [
+            257,
+            129
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            278,
+            108
+          ]
+        }
+      ],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 493832,
+      "review_input": "pdf",
+      "note": "Proposed deck replacement. Note 2 refers to other as-built drawings. Typical girder detail only. Omit unclear top width if the leading digit is damaged.",
+      "series": "proposed-deck"
+    },
+    "nhv-21-26@44": {
+      "drawing_id_sha256": "0d21ae129a64e1d19e4a94dfca3a67c777e17374e9d4ca2f74b65647a88119ea",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 3424238,
+      "review_input": "mono",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@184": {
+      "drawing_id_sha256": "f296867839c8befafed32b55a7c11ab4ad14387d2434b970a55237d537bc9353",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 495902,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@185": {
+      "drawing_id_sha256": "f00f2e7bca65e9f8409fdb3bcddfa031664224255d7bd2f6b3de8ff11ababe20",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 436900,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@186": {
+      "drawing_id_sha256": "f8b7291025863577c250b562e8aa0d7a70387bc67029915cd5c2dfda40a9e055",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 595668,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@187": {
+      "drawing_id_sha256": "e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 590848,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@188": {
+      "drawing_id_sha256": "6629ddae3736e894e89cb4a1300a9d2c5c0fad418f8ea06a341b81f2a98bb491",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 514791,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Record drawing in history. Lower drawing number and separate revision suffix. Imperial figures excluded."
+    },
+    "nhv-21-29@189": {
+      "drawing_id_sha256": "dfcafae694259c719203dd502252ab975bf6849dc6c8f5fcbe1eda19a821db4d",
+      "revision_sha256": "f67ab10ad4e4c53121b6a5fe4da9c10ddee905b978d3788d2723d7bfacbe28a9",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 676855,
+      "review_input": "pdf",
+      "series": "historical-m6",
+      "note": "Same historical footing drawing and revision as the previous test in another report. Exclude.",
+      "duplicate_of": [
+        "scan-verify/nhv-21-12@50"
+      ]
+    },
+    "r3-d4@26": {
+      "drawing_id_sha256": "e7e0612063e3fa5af6d022fcc297e81731e3b81088c04bd87f9291b779d8f8c6",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            288,
+            917
+          ]
+        }
+      ],
+      "page_bytes": 223837,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Revision Z explicitly marked as built in the amendment table. The drawing number cell also includes a terminal Z.",
+      "series": "brockworth"
+    },
+    "r3-d4@27": {
+      "drawing_id_sha256": "2a071415e7910497717d33cc7afccebf55f3d6b42cd944cc312ff007b5507ab4",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            254,
+            925
+          ]
+        }
+      ],
+      "page_bytes": 126632,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Revision Z explicitly marked as built in the amendment table. The drawing number cell also includes a terminal Z.",
+      "series": "brockworth"
+    },
+    "r3-d4@28": {
+      "drawing_id_sha256": "732f9cefd501ce47bfb82af7bc51a3ce6ecfdb7fe2cf7cc66ab9bf0e34e8d850",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            250,
+            944
+          ]
+        }
+      ],
+      "page_bytes": 132230,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Revision Z explicitly marked as built in the amendment table. The drawing number cell also includes a terminal Z.",
+      "series": "brockworth"
+    },
+    "r3-d4@29": {
+      "drawing_id_sha256": "4b21ff3e917abc47dbd619f4eb26b5098ab95f0907aad8e404eea1ca9e0193b1",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            442,
+            902
+          ]
+        }
+      ],
+      "page_bytes": 135148,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Revision Z explicitly marked as built in the amendment table. The drawing number cell also includes a terminal Z.",
+      "series": "brockworth"
+    },
+    "r3-d4@30": {
+      "drawing_id_sha256": "0f37612affd1816329a9741f81aee9f4f2a309d664c68889f74290ebf6546f18",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            252,
+            940
+          ]
+        }
+      ],
+      "page_bytes": 97007,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Correction to prior reference after checking amendment table. Excluded from the new-page scores.",
+      "series": "brockworth",
+      "duplicate_of": [
+        "scan-blind/r3-d4@30"
+      ]
+    },
+    "r3-d4@31": {
+      "drawing_id_sha256": "36c5aaddf712b5ba857f1ee791adde1ad7575fc0b28b4078ba51255470c63e83",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            259,
+            921
+          ]
+        }
+      ],
+      "page_bytes": 542539,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Revision Z explicitly marked as built in the amendment table. The drawing number cell also includes a terminal Z.",
+      "series": "brockworth"
+    },
+    "r3-d4@32": {
+      "drawing_id_sha256": "d212fb62408004e71604b33bc29137c9bfaaeccfc0b0c87421d6aa7e2c26f842",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            846,
+            910
+          ]
+        }
+      ],
+      "page_bytes": 105739,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Explicit as-built entry beside the sheet number. Separate margin writing may be clipped.",
+      "series": "brimpsfield"
+    },
+    "r3-d4@33": {
+      "drawing_id_sha256": "7d27dc154fcb9aed3008804dfe622011063ecd1729c7feb8adcd627ccda37e6b",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            831,
+            924
+          ]
+        }
+      ],
+      "page_bytes": 88528,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Explicit as-built entry beside the sheet number. Separate margin writing may be clipped.",
+      "series": "brimpsfield"
+    },
+    "r3-d4@34": {
+      "drawing_id_sha256": "d39ca6fac13b3d99fc4e56cbfcf54fcb66d485d61ff7b0489ca6fabe25a4b32f",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            833,
+            899
+          ]
+        }
+      ],
+      "page_bytes": 65194,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Explicit as-built entry beside the sheet number. Separate margin writing may be clipped.",
+      "series": "brimpsfield"
+    },
+    "r3-d4@35": {
+      "drawing_id_sha256": "db9522c2e5ea110675fcb08f06614e5ea7b8f6b7356a96877aa9b95389f879e9",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            840,
+            911
+          ]
+        }
+      ],
+      "page_bytes": 83408,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Explicit as-built entry beside the sheet number. Separate margin writing may be clipped.",
+      "series": "brimpsfield"
+    },
+    "r3-d4@36": {
+      "drawing_id_sha256": "4a968be008ec8a5da046db95686c2b995e7983571a984a3ee737add1fc177d95",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 320508,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Faint lower right reference corroborated on the opposite margin. No explicit status.",
+      "series": "pale-plans"
+    },
+    "r3-d4@37": {
+      "drawing_id_sha256": "94ee547794bbdd84e474116129e817641b693f829fb4aa17962088306b298cd3",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 129051,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Faint lower right reference corroborated on the opposite margin. No explicit status.",
+      "series": "pale-plans"
+    },
+    "r3-d4@38": {
+      "drawing_id_sha256": "d6d925b39dfafece074e30df9ef68f83fb51ce5a377f33ec07ce919813de21d1",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "dimensions": [],
+      "as_built": false,
+      "marks": [],
+      "page_bytes": 147801,
+      "review_input": "pdf",
+      "text_layer": false,
+      "note": "Faint lower right reference corroborated on the opposite margin. No explicit status.",
+      "series": "pale-plans"
+    },
+    "r3-d4@39": {
+      "drawing_id_sha256": "f3462cc7ef1b69fb00dc40b9a4ad764462f74313a068086678a60a1e4e0d7726",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            879,
+            885
+          ]
+        }
+      ],
+      "page_bytes": 125310,
+      "review_input": "pdf",
+      "text_layer": true,
+      "note": "Explicit as-built title. Spacing around slashes normalised. Very short PDF text layer contains neither title nor number.",
+      "series": "a419"
+    },
+    "r3-d4@40": {
+      "drawing_id_sha256": "e952f024667a4b3dfe068aa5749c0aed54bb04aad712238287d1414ec8571d20",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            879,
+            885
+          ]
+        }
+      ],
+      "page_bytes": 234658,
+      "review_input": "pdf",
+      "text_layer": true,
+      "note": "Explicit as-built title. Spacing around slashes normalised. Very short PDF text layer contains neither title nor number.",
+      "series": "a419"
+    },
+    "r3-d4@41": {
+      "drawing_id_sha256": "29dd13d7305ccffc1f2daea10c115a32ab6fc2756a6b3419467357aa7f56c77a",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            879,
+            885
+          ]
+        }
+      ],
+      "page_bytes": 162460,
+      "review_input": "pdf",
+      "text_layer": true,
+      "note": "Explicit as-built title. Spacing around slashes normalised. Very short PDF text layer contains neither title nor number.",
+      "series": "a419"
+    },
+    "r3-d4@42": {
+      "drawing_id_sha256": "15089d7d155657f01631f40564b29dcd7c0fdfacecde75213022fb9d9e366208",
+      "revision_sha256": null,
+      "dimensions": [],
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            879,
+            885
+          ]
+        }
+      ],
+      "page_bytes": 107835,
+      "review_input": "pdf",
+      "text_layer": true,
+      "note": "Explicit as-built title. Spacing around slashes normalised. Very short PDF text layer contains neither title nor number.",
+      "series": "a419"
+    }
+  }
+}

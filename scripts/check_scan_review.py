@@ -40,6 +40,7 @@ CHECK = check.PUBLIC / "scan-check-2026-12-25.json"
 VERIFY = check.PUBLIC / "scan-verify-2026-12-25.json"
 A38 = check.PUBLIC / "scan-a38-2026-12-25.json"
 RELEASE = check.PUBLIC / "scan-release-2026-12-25.json"
+DETAIL = check.PUBLIC / "scan-detail-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -122,6 +123,7 @@ PANELS = {
     VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
     RELEASE_SETS: (RELEASE, "highways-release-20261225"),
     ("a38",): (A38, "highways-blind-20261225"),
+    ("detail",): (DETAIL, "highways-detail-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
@@ -279,28 +281,32 @@ def scanned_copy(data, ref, case):
     return data, ref
 
 
-def continuation(cache, fetch):
-    """The same six-page source supplied page 1 earlier. Retain page numbers here.
-
-    Pages 2 and 3 exceed the MCP input limit. Test expressly labelled one-bit
-    copies, keeping the full page and recording the size of the unaltered extract.
+def continuation(cache, fetch, case="a38"):
+    """Recheck multi-page sources and use an explicitly marked, full-page
+    one-bit copy only when the pinned extract exceeds the input limit.
     """
-    manifest, folder = PANEL_SOURCES["a38"]
+    manifest, folder = PANEL_SOURCES[case]
     spec = json.loads(manifest.read_bytes())
-    files = nh.inputs(spec, cache / folder, fetch, hosts=HOSTS, max_bytes=48 * 1024**2)
-    for key, ref in spec["targets"].items():
-        name, part = key.split("@")
-        with pypdf.PdfReader(io.BytesIO(files[name])) as reader:
-            writer = pypdf.PdfWriter()
-            writer.add_page(reader.pages[int(part) - 1])
-            data = nh.write_pdf(writer)
-        nh.require(len(data) == ref["page_bytes"], f"Changed extract for {key}")
-        if len(data) > nh.MAX_PDF:
-            nh.require(ref["review_input"] == "mono", "Unexpected oversized sheet")
-            data, ref = scanned_copy(data, ref, "mono")
-        else:
-            nh.require(ref["review_input"] == "pdf", "Expected original PDF extract")
-        yield key, data, ref
+    for name, raw in nh.iter_inputs(
+        spec, cache / folder, fetch, hosts=HOSTS, max_bytes=48 * 1024**2
+    ):
+        info = spec["files"][name]
+        with pypdf.PdfReader(io.BytesIO(raw)) as reader:
+            nh.require(len(reader.pages) == info["total"], f"Page count changed for {name}")
+            for page in info["pages"]:
+                key = f"{name}@{page}"
+                ref = spec["targets"][key]
+                writer = pypdf.PdfWriter()
+                writer.add_page(reader.pages[page - 1])
+                data = nh.write_pdf(writer)
+                del writer
+                nh.require(len(data) == ref["page_bytes"], f"Changed extract for {key}")
+                if len(data) > nh.MAX_PDF:
+                    nh.require(ref["review_input"] == "mono", "Unexpected oversized sheet")
+                    data, ref = scanned_copy(data, ref, "mono")
+                else:
+                    nh.require(ref["review_input"] == "pdf", "Expected original PDF extract")
+                yield key, data, ref
 
 
 def practice_targets(name):
@@ -317,8 +323,8 @@ def practice_targets(name):
 
 
 def samples(case, cache, fetch):
-    if case == "a38":
-        yield from continuation(cache, fetch)
+    if case in ("a38", "detail"):
+        yield from continuation(cache, fetch, case)
         return
     if case in PANEL_SOURCES:
         source = PANEL_SOURCES[case]
