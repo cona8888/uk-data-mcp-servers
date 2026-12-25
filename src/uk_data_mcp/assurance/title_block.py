@@ -421,10 +421,35 @@ def _status_choice(words, stamp):
         "APPROVAL",
         "COMMENT",
         "INFORMATION",
+        "COSTING",
     }
+    # OCR often renders an empty checkbox as O, 0, or a copyright
+    # symbol. Several aligned boxes are evidence of a form even if the
+    # neighbouring option labels are illegible or a tick is visible.
+    boxes = [
+        v
+        for v in words
+        if v.confidence is not None
+        and v.text in {"O", "0", "©", "o", "@", "□", "☐", "☑", "☒", "■"}
+        and 0.45 < v.height / stamp.height < 1.9
+        and abs(v.cy - stamp.cy) < max(16, 2.5 * stamp.height)
+        and abs(v.cx - stamp.left) < 105
+    ]
+    if any(
+        abs(v.cy - stamp.cy) < stamp.height * 0.55
+        and -1 <= stamp.left - v.right < max(6, stamp.height)
+        and any(
+            other != v
+            and abs(other.cy - v.cy) < stamp.height * 0.6
+            and abs(other.left - v.left) > stamp.height * 2
+            for other in boxes
+        )
+        for v in boxes
+    ):
+        return True
     return any(
         w.token in alternatives
-        and reliable(w, 65)
+        and reliable(w, 55)
         and (
             (abs(stamp.left - w.left) < 15 and abs(stamp.cy - w.cy) < 28)
             or (abs(stamp.cy - w.cy) < 5 and abs(stamp.left - w.left) < 95)
@@ -549,20 +574,30 @@ def _record_note(row, i, parts, stamp, words):
     area = [
         v
         for v in words
-        if stamp.left - min(36, 2.7 * h) <= v.left <= stamp.right + min(145, max(108, h * 9))
+        if stamp.left - min(36, 3.2 * h) <= v.left <= stamp.right + 150
         and -0.45 * h <= v.cy - stamp.cy <= 5.5 * h
         and 0.28 <= v.height / h <= 1.6
     ]
     if len(area) > 90:
         return
-    text = [v for r in lines(area) for v in r if v.token]
+    text = []
+    for r in lines(area):
+        # A note in the next column can share exactly the same baseline.
+        for n, v in enumerate(r):
+            if n and v.left - r[n - 1].right > 2.5 * h:
+                break
+            if v.token:
+                text.append(v)
     if not text or text[0] != parts[0]:
         return
     tokens = " ".join(v.token for v in text)
     basis = None
     pattern = (
         r"AS ?BUILT DRAWING THIS DRAWING IS THE FINAL CONSTRUCTION ISSUE "
-        r"AND DOES NOT PURPORT TO BE A SURVEY RECORD OF THE WORKS AS CONSTRUCTED\b"
+        r"AND DOES NOT PURPORT TO BE A SURVEY (?:RECORD )?OF THE WORKS AS CONSTRUCTED\b"
+        r"|AS ?BUILT THIS DRAWING IS BADGED AS ?BUILT IT IS A REISSUE "
+        r"OF THE LATEST CONSTRUCTION ISSUE IT IS NOT A RESURVEY DRAWING "
+        r"OF ALL OR PARTS OF THE WORKS\b"
     )
     if match := re.match(pattern, tokens):
         basis = "survey_disclaimer"
@@ -590,6 +625,51 @@ def _record_note(row, i, parts, stamp, words):
         return
     note = join(excerpt)
     return {"basis": basis, "bbox": bbox(note), "raw": note.text[:220]}
+
+
+def contractor_disclaimer(words):
+    """Find an explicit limitation away from the mark. Never sets status."""
+    if not any(v.token == "INDEPENDENTLY" for v in words):
+        return
+    # Allow a short project reference between THE and CONTRACTOR. Require
+    # an unbroken clause and confidence in the negation, not in that name.
+    for start in [v for v in words if v.token == "THIS" and reliable(v, 85)][:30]:
+        block = [
+            v
+            for v in words
+            if start.left - 4 < v.left < start.left + 190
+            and -0.55 < (v.cy - start.cy) / start.height <= 5
+            and 0.4 < v.height / start.height < 2.2
+            and v.token
+        ]
+        if not 19 <= len(block) <= 90:
+            continue
+        seq = []
+        for row in lines(block):
+            if abs(row[0].left - start.left) > 6:
+                break
+            for i, v in enumerate(row):
+                if i and v.left - row[i - 1].right > 2.5 * start.height:
+                    break
+                seq.append(v)
+        tokens = " ".join(v.token for v in seq)
+        found = re.match(
+            r"(THIS DRAWING HAS BEEN PRODUCED FROM AS ?BUILT INFORMATION RECEIVED FROM THE )"
+            r"((?:[A-Z0-9]{1,14} ){0,7})"
+            r"(CONTRACTOR AND HAS NOT BEEN INDEPENDENTLY VERIFIED)\b",
+            tokens,
+        )
+        if not found:
+            continue
+        excerpt = seq[: len(found[0].split())]
+        if any(not reliable(v, 75) for v in excerpt[: len(found[1].split())] + excerpt[-7:]):
+            continue
+        note = join(excerpt)
+        return {
+            "basis": "contractor_verification_disclaimer",
+            "bbox": bbox(note),
+            "raw": note.text[:230],
+        }
 
 
 def _second_title_line(words, stamp):
@@ -661,7 +741,7 @@ def _subject_title(words, row, i, parts, stamp):
     return False
 
 
-def status_hits(words, labels, method):
+def status_hits(words, labels, method, *, framed=False):
     found = []
     # A form can have both a checklist and a larger, separate record mark.
     # Never read the option itself as selected, even when its text is large.
@@ -859,7 +939,11 @@ def status_hits(words, labels, method):
                 or separate
                 or (coded and not adjacent and reliable(stamp, 75))
                 or (stacked and stamp.height >= 5 and not adjacent)
-                or (stamp.height >= 8 and not adjacent and (stamp.left > 530 or stamp.height >= 14))
+                or (
+                    stamp.height >= 8
+                    and not adjacent
+                    and (stamp.left > 530 or stamp.height >= 14 or framed)
+                )
             ):
                 item = hit(
                     "document_type", explicit or stamp, "As-built stamp", method, value="as-built"
@@ -951,7 +1035,21 @@ def _continued_number(scope, label, stop):
     if len(runs) > 2:
         return True, None
     first = runs[0][0]
-    if abs(first.left - label.left) > max(8, label.height) or first.cy - label.cy > 25:
+    # Some centred values sit beneath a left-aligned label. Only extend
+    # the search when an aligned revision column bounds the cell and
+    # there is a complete, explicitly separated serial on one line.
+    centred = (
+        stop < 1000
+        and label.token in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO"}
+        and len(runs) == 1
+        and len(markers) >= 2
+        and abs((first.left + runs[0][-1].right) / 2 - (label.left + stop) / 2)
+        <= max(5, first.height)
+        and re.fullmatch(r"[0-9]{2,7}", runs[0][-1].text)
+    )
+    if (
+        not centred and abs(first.left - label.left) > max(8, label.height)
+    ) or first.cy - label.cy > 25:
         return True, None
     parts = []
     for row in runs:
@@ -971,9 +1069,52 @@ def _continued_number(scope, label, stop):
                     return True, None
             parts.append(w)
     code = join(parts, "")
-    if "--" in code.text or not drawing_number(code.text):
+    if "--" in code.text or not drawing_number(code.text) or (centred and code.text.count("-") < 2):
         return True, None
     return True, code
+
+
+def centred_serial(words):
+    """OCR candidate with visible separators, flanked by aligned title headings."""
+    labels, revs, _ = anchors(words)
+    for label in labels[:8]:
+        if (
+            label.token not in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO", "DRGNO"}
+            or not reliable(label, 85)
+            or label.top < 780
+        ):
+            continue
+        bounds = [
+            v
+            for v in revs
+            if abs(v.cy - label.cy) < 5 and 45 < v.left - label.left < 260 and reliable(v, 80)
+        ]
+        if len(bounds) != 1:
+            continue
+        stop = bounds[0].left
+        row = sorted(
+            [
+                w
+                for w in words
+                if label.left - 2 <= w.cx < stop
+                and label.bottom + 1 < w.cy < label.cy + max(18, 4.1 * label.height)
+            ],
+            key=lambda w: w.left,
+        )
+        if not 5 <= len(row) <= 9 or len(row) % 2 != 1:
+            continue
+        ref = row[0]
+        if (
+            not re.fullmatch(r"[A-Z]{1,5}\d{3,8}", ref.text)
+            or not re.fullmatch(r"\d{2,6}", row[-1].text)
+            or abs((ref.left + row[-1].right) / 2 - (label.left + stop) / 2) > ref.height
+            or any(not reliable(w, 86) or abs(w.cy - ref.cy) > 0.4 * ref.height for w in row)
+            or any(w.text != "-" for w in row[1::2])
+            or any(not re.fullmatch("[A-Z0-9]{1,6}", w.text) for w in row[2:-1:2])
+            or any(not -1 <= b.left - a.right < ref.height * 0.72 for a, b in zip(row, row[1:]))
+        ):
+            continue
+        return join(row, "")
 
 
 def _short_code(words, label):
@@ -1435,10 +1576,61 @@ def recognise(words, method, extra_cells=()):
         if ident.token in {"DRAWING", "DRAWI", "ORGNO"}:
             choices = [w for w in choices if len(w.text) >= 7 and re.search(r"[/_-]", w.text)]
         for w in _pick(choices)[:3]:
+            # A detached single-letter prefix is still part of the
+            # printed number. Withhold it rather than losing the letter.
+            if any(
+                re.fullmatch(r"[A-Za-z©]", v.text)
+                and 0 <= w.left - v.right < w.height
+                and 0.55 < v.height / w.height < 1.75
+                and abs(v.cy - w.cy) < w.height / 2
+                for v in scope
+            ):
+                continue
+            if method == "ocr" and any(
+                v != w
+                and (v.text.startswith("-") or v.text.endswith("-"))
+                and abs(v.cy - w.cy) <= w.height * 0.6
+                and min(abs(w.left - v.right), abs(w.right - v.left)) < w.height
+                for v in scope
+            ):
+                # An OCR'd prefix next to a separator is not a complete number.
+                continue
             hits.append(hit("drawing_id", w, "Drawing number", method))
     ids.extend(tables)
     if ids or hits:
         for anchor in revs[:15]:
+            # The bottom of an issue history may directly border the
+            # numbered sheet grid. A date plus rows of approval headings
+            # identify the history column even when it is the only Rev.
+            neighbours = {
+                v.token
+                for v in words
+                if abs(v.cy - anchor.cy) < max(6, anchor.height * 1.8)
+                and 0 < v.left - anchor.right < 140
+            }
+            if (
+                "DATE" in neighbours
+                and len(
+                    neighbours
+                    & {"PURPOSE", "DESCRIPTION", "CHECKED", "APPROVED", "AUTHORISED", "DRAWN"}
+                )
+                >= 2
+            ):
+                continue
+            # In "Rev. Status" the value is a suitability code. Do not
+            # mistake it for the separately headed revision below.
+            if any(
+                s.token == "STATUS"
+                and 0 <= s.left - anchor.right <= anchor.height
+                and abs(s.cy - anchor.cy) <= anchor.height * 0.5
+                for s in status
+            ) and any(
+                a != anchor
+                and abs(a.left - anchor.left) < 12
+                and any(abs(a.cy - d.cy) < 6 for d in ids)
+                for a in revs
+            ):
+                continue
             # Exclude history rows with approval columns when another revision
             # label is inside the number block. Initials are valid-looking codes.
             if any(
@@ -1489,6 +1681,36 @@ def recognise(words, method, extra_cells=()):
     return result[:16]
 
 
+def proposed_title(words):
+    """Flag a proposed drawing heading alongside an actual record mark."""
+    for w in words:
+        if (
+            w.token != "PROPOSED"
+            or w.left < 600
+            or w.cy < 600
+            or w.height < 5
+            or not reliable(w, 85)
+        ):
+            continue
+        if not any(
+            v.token in {"DRAWING", "TITLE", "DRAWINGTITLE"}
+            and reliable(v, 80)
+            and -5 < w.left - v.left < 105
+            and 0 < w.cy - v.cy < 26
+            for v in words
+        ):
+            continue
+        if any(
+            v.token
+            and reliable(v, 85)
+            and 0 < v.left - w.right < w.height
+            and abs(v.cy - w.cy) < w.height / 2
+            for v in words
+        ):
+            return True
+    return False
+
+
 def competing_issue(words, method):
     """Check the actual issue cell, away from the construction history and notes."""
     labels = [w for w in words if w.token in {"STATUS", "SUITABILITY", "STAGE"} and reliable(w, 80)]
@@ -1499,7 +1721,11 @@ def competing_issue(words, method):
             if w.token not in {"CONSTRUCTION", "TENDER", "PRELIMINARY", "DRAFT", "PROPOSED"}:
                 continue
             start = i
-            if i and row[i - 1].token == "FOR" and 0 <= w.left - row[i - 1].right < w.height:
+            if (
+                i
+                and row[i - 1].token in {"FOR", "FINAL"}
+                and 0 <= w.left - row[i - 1].right < w.height
+            ):
                 start -= 1
             phrase = join(row[start : i + 1])
             if not reliable(phrase, 85) or phrase.height < 4:

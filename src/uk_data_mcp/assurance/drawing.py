@@ -197,7 +197,15 @@ def _lines(content, spatial=False):
                 if (
                     spatial
                     and NAMES[label] in {"drawing_id", "revision"}
-                    and (heading(other) or re.fullmatch(r"scale\s*@\s*A\d\s*:?", other, re.I))
+                    and (
+                        heading(other)
+                        or re.fullmatch(
+                            r"(?:job number\s*:\s*)?scale\s*(?:@|at)\s*A\d\s*:?"
+                            r"(?:\s*rev\.?\s*status\s*:?)?|rev\s*date\s*drawn\s*/\s*chk\s*revision info",
+                            other,
+                            re.I,
+                        )
+                    )
                 ):
                     continue
                 # An adjacent heading or a second column cannot supply a missing value.

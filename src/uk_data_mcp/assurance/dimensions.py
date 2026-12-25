@@ -353,6 +353,73 @@ def _header_pairs(rows, method, threshold):
                 yield item
 
 
+def _stacked_pairs(rows, method, threshold):
+    """Read a two-line Width / Height list under its own Dimensions (mm) heading."""
+    headings = [
+        join(row[-2:])
+        for row in rows
+        if len(row) in {2, 3, 4}
+        and row[-2].token == "DIMENSIONS"
+        and row[-1].text.rstrip(":").lower() == "(mm)"
+        and (len(row) == 2 or re.fullmatch(r"[A-Z$0-9]{1,3}", row[0].text))
+        and (len(row) < 4 or row[1].text in {"-", "–", ":"})
+        and reliable(join(row[-2:]), 85)
+    ][:16]
+    for head in headings:
+        pair = sorted(
+            [
+                row
+                for row in rows
+                if len(row) == 2
+                and row[0].text.lower() in {"width:", "height:"}
+                and abs(row[0].left - head.left) < 2.8 * head.height
+                and 0.5 * head.height < row[0].cy - head.cy < 5.4 * head.height
+                and re.fullmatch(r"[1-9]\d{1,5}", row[1].text)
+                and reliable(join(row), max(threshold, 85))
+            ],
+            key=lambda row: row[0].cy,
+        )
+        if len(pair) != 2:
+            continue
+        (a, u), (b, v) = pair
+        if not (
+            a.token == "WIDTH"
+            and b.token == "HEIGHT"
+            and abs(a.left - b.left) < a.height * 0.6
+            and 0.65 * a.height < b.cy - a.cy < 2.2 * a.height
+            and abs(u.left - v.left) < a.height
+        ):
+            continue
+        # Avoid using a heading from the preceding or adjacent sign.
+        if any(
+            head.bottom < w.cy < a.top and a.left - 5 <= w.cx <= head.right and w.token
+            for row in rows
+            for w in row
+        ):
+            continue
+        note = {
+            "raw": head.text,
+            "unit": "mm",
+            "method": method,
+            "bbox": bbox(head),
+            "confidence": head.confidence,
+        }
+        for name, fig in pair:
+            item = _candidate(
+                name.text[:-1].lower(),
+                name.text[:-1],
+                fig,
+                fig.text,
+                "mm",
+                "table_heading",
+                method,
+                ref=name,
+                note=note,
+            )
+            if item:
+                yield item
+
+
 def _pipe_detail(row, method):
     """A complete parenthesised pipe annotation carries its own unit."""
     if len(row) not in (4, 5) or [w.token for w in row[:2]] != ["ROCKER", "PIPE"]:
@@ -381,6 +448,108 @@ def pipe_details(words, method):
     if any(w.token == "ROCKER" for w in words):
         for row in _segments(words):
             yield from _pipe_detail(row, method)
+
+
+def _course(row, method):
+    """A material designation is not a second size. Keep all layers as specifications."""
+    if method != "layout" or len(row) < 4:
+        return
+    fig = row[0]
+    size = re.fullmatch(r"(\d{1,3}(?:\.\d+)?)mm", fig.text, re.I)
+    if not size:
+        return
+    description = " ".join(v.text.casefold() for v in row[1:])
+    if not re.fullmatch(
+        r"(?:thick )?ac ?\d{1,2} (?:dense )?(?:surf(?:ace)?|bin(?:der)?|base)"
+        r"(?: course)? \d{1,3}/\d{1,3}",
+        description,
+    ):
+        return
+    if any(b.left - a.right > 1.5 * fig.height for a, b in zip(row, row[1:])):
+        return
+    item = _candidate(
+        "thickness",
+        "Asphalt course thickness",
+        fig,
+        size[1],
+        "mm",
+        "value",
+        method,
+        ref=join(row[1:]),
+    )
+    if item:
+        item["context"] = "Layer specification, confirm the installed thickness"
+        yield item
+
+
+def _plates(rows, method, threshold):
+    """Recognise '12 mm thick' linked to the named plate on the same or next line."""
+    pairs = []
+    for row in rows:
+        for i, w in enumerate(row[:-1]):
+            if (
+                w.token in {"BUCKLE", "BEARING", "REPAIR", "COVER", "BASE", "STEEL", "END"}
+                and row[i + 1].token == "PLATE"
+            ):
+                if 0 <= row[i + 1].left - w.right < w.height:
+                    pairs.append(join(row[i : i + 2]))
+    if not pairs or len(pairs) > 100:
+        return
+    for row in rows:
+        for i, fig in enumerate(row[:-1]):
+            value = re.fullmatch(r"(\d{1,3}(?:\.\d+)?)mm", fig.text, re.I)
+            thick = row[i + 1]
+            if (
+                not value
+                or thick.token != "THICK"
+                or not reliable(fig, threshold)
+                or not reliable(thick, 82)
+            ):
+                continue
+            if not -1 <= thick.left - fig.right < fig.height:
+                continue
+            if (
+                i
+                and fig.left - row[i - 1].right < 2.4 * fig.height
+                and [v.token for v in row[max(0, i - 2) : i]] != ["OFFER", "UP"]
+                and any(
+                    _unsafe(v) or v.token in {"EXISTING", "MIN", "REMOVE"}
+                    for v in row[max(0, i - 3) : i]
+                )
+            ):
+                continue
+            names = [
+                p
+                for p in pairs
+                if reliable(p, 82)
+                and 0.65 < p.height / fig.height < 1.65
+                and (
+                    (
+                        0 <= p.left - thick.right < fig.height
+                        and abs(p.cy - fig.cy) < 0.4 * fig.height
+                    )
+                    or (
+                        abs(p.left - fig.left) < fig.height * 0.65
+                        and 0.8 * fig.height < p.cy - fig.cy < 1.8 * fig.height
+                        and (i + 2 == len(row) or row[i + 2].left - thick.right > 1.7 * fig.height)
+                    )
+                )
+            ]
+            if len(names) != 1:
+                continue
+            item = _candidate(
+                "thickness",
+                names[0].text.capitalize() + " thickness",
+                fig,
+                value[1],
+                "mm",
+                "value",
+                method,
+                ref=join([thick, names[0]]),
+            )
+            if item:
+                item["context"] = "Plate detail or repair instruction, verify in context"
+                yield item
 
 
 def _postfix(row, method, threshold):
@@ -493,6 +662,8 @@ def _table_pairs(rows, method, threshold):
         "overallbodyheight": "height",
         "width": "width",
         "height": "height",
+        "mountheight": "height",
+        "mountingheight": "height",
     }
     names = []
     values = []
@@ -501,6 +672,14 @@ def _table_pairs(rows, method, threshold):
         # Adjacent schedules often place the next label immediately after
         # the preceding table's numeric column.
         if (
+            len(row) == 3
+            and row[0].token in {"MOUNT", "MOUNTING"}
+            and row[1].token == "HEIGHT"
+            and (m := VALUE.fullmatch(row[2].text))
+            and m[2]
+        ):
+            cells.extend((row[:2], row[2:]))
+        elif (
             len(row) == 2
             and row[0].token in {"WIDTH", "HEIGHT"}
             and (m := VALUE.fullmatch(row[1].text))
@@ -579,6 +758,24 @@ def _table_pairs(rows, method, threshold):
         "height": "width",
     }
     for name, label, fig, value, unit in matches:
+        if name in {"mountheight", "mountingheight"}:
+            aligned = {
+                k
+                for k, w, q, _, u in matches
+                if k in {"height", "width"}
+                and u == unit
+                and abs(w.left - label.left) < label.height
+                and abs(q.left - fig.left) < label.height
+                and 1.5 * label.height < label.cy - w.cy < 8 * label.height
+            }
+            if aligned == {"height", "width"}:
+                item = _candidate(
+                    "height", "Mounting height", fig, value, unit, "value", method, ref=label
+                )
+                if item:
+                    item["context"] = "Mounting height in schedule"
+                    yield item
+            continue
         if (
             sum(
                 key == neighbours[name]
@@ -599,15 +796,109 @@ def _table_pairs(rows, method, threshold):
             yield candidate
 
 
+def _scheduled(kind, label, fig, name):
+    note = {
+        "unit": "mm",
+        "raw": label.text,
+        "method": "layout",
+        "bbox": bbox(label),
+        "confidence": None,
+    }
+    item = _candidate(
+        kind, name, fig, fig.text, "mm", "table_heading", "layout", ref=label, note=note
+    )
+    if item:
+        item["context"] = "Schedule entry, check row and issue before use"
+        return item
+
+
+def schedule_row(words, columns):
+    """Only the first unqualified row below multiple explicitly unit-labelled columns."""
+    if len(columns) < 2:
+        return
+    matches = []
+    for kind, label in columns:
+        width = label.right - label.left
+        candidates = [
+            w
+            for w in words
+            if 0 < w.cy - label.bottom <= min(75, 14 * width)
+            and abs(w.cx - label.cx) < max(3, width)
+            and w.token
+        ]
+        if not candidates:
+            continue
+        fig = min(candidates, key=lambda w: w.cy)
+        if (
+            not re.fullmatch(r"[1-9]\d{1,5}", fig.text)
+            or not 0.6 * width < fig.height < 2.7 * width
+        ):
+            continue
+        if any(
+            w != fig
+            and abs(w.cy - fig.cy) < fig.height * 0.55
+            and min(abs(w.right - fig.left), abs(w.left - fig.right)) < fig.height * 1.7
+            for w in words
+        ):
+            continue
+        matches.append((kind, label, fig))
+    for kind, label, fig in matches:
+        if any(
+            k != kind
+            and abs(f.cy - fig.cy) < fig.height * 0.35
+            and abs(h.bottom - label.bottom) < fig.height * 1.7
+            and 2 * fig.height < abs(f.cx - fig.cx) < min(84, 12 * fig.height)
+            for k, h, f in matches
+        ):
+            if item := _scheduled(kind, label, fig, kind.capitalize() + " in schedule"):
+                yield item
+
+
+def _mounting_height(words):
+    """A Mounting / Height / (mm) column has its own units and scope."""
+    for head in [w for w in words if w.token == "MOUNTING"][:10]:
+        stack = sorted(
+            [
+                w
+                for w in words
+                if abs(w.cx - head.cx) < head.height * 0.7 and 0 < w.cy - head.cy < 11 * head.height
+            ],
+            key=lambda w: w.cy,
+        )
+        if len(stack) < 3:
+            continue
+        label, units, fig = stack[:3]
+        if not (
+            label.token == "HEIGHT"
+            and units.text.lower() == "(mm)"
+            and 0.55 * head.height < label.cy - head.cy < 2 * head.height
+            and 0.55 * head.height < units.cy - label.cy < 2 * head.height
+            and re.fullmatch(r"[1-9]\d{2,4}", fig.text)
+            and not any(
+                abs(w.cy - fig.cy) < fig.height / 2
+                and w != fig
+                and min(abs(w.right - fig.left), abs(w.left - fig.right)) < 1.6 * fig.height
+                for w in words
+            )
+        ):
+            continue
+        if item := _scheduled("height", join([head, label, units]), fig, "Mounting height"):
+            yield item
+
+
 def labelled(words, method, note=None, *, threshold=85):
     """Read explicit label-value pairs on one line, including a unit on the label."""
     seen = set()
     rows = list(_segments(words))
+    yield from _plates(rows, method, threshold)
     yield from _header_pairs(rows, method, threshold)
+    yield from _stacked_pairs(rows, method, threshold)
     yield from _table_pairs(rows, method, threshold)
     if method == "layout":
+        yield from _mounting_height(words)
         yield from _manholes(words)
     for row in rows:
+        yield from _course(row, method)
         yield from _pipe_detail(row, method)
         yield from _postfix(row, method, threshold)
         if (

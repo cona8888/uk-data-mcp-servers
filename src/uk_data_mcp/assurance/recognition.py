@@ -16,10 +16,13 @@ from .title_block import (
     Word,
     ambiguous_ocr_number,
     anchors,
+    centred_serial,
     competing_issue,
     conflicts_with_history,
+    contractor_disclaimer,
     drawing_number,
     join,
+    proposed_title,
     recognise,
     reliable,
     revision,
@@ -114,7 +117,58 @@ def _diagonal_marks(text, raw, bounds, rotation):
         yield {**mark, "separate_mark": True, "source_text": m[1]}
 
 
-def _glyphs(page, watermarks=None):
+def _vertical_headers(text, raw, bounds, rotation):
+    """Collect fully printed, upright-page schedule headers reading bottom-to-top."""
+    import pypdfium2 as pdf
+
+    if rotation:
+        return
+    pattern = r"(?i)(?<![\w-])(width|length|height|depth)\s*\(mm\)"
+    for n, m in enumerate(re.finditer(pattern, raw)):
+        if n >= 48:
+            break
+        if re.search(
+            r"(?i)\b(?:x|minimum|maximum|min|max|nominal|clearance|mounting|post)\.?\s*$",
+            raw[max(0, m.start() - 20) : m.start()],
+        ):
+            continue
+        glyphs = []
+        for j in range(*m.span()):
+            if raw[j].isspace():
+                continue
+            angle = pdf.raw.FPDFText_GetCharAngle(text, j)
+            if not math.isfinite(angle) or abs(math.degrees(angle) - 270) > 1:
+                break
+            obj = pdf.raw.FPDFText_GetTextObject(text, j)
+            if not obj or pdf.raw.FPDFTextObj_GetTextRenderMode(obj) in {
+                pdf.raw.FPDF_TEXTRENDERMODE_CLIP,
+                pdf.raw.FPDF_TEXTRENDERMODE_INVISIBLE,
+            }:
+                break
+            try:
+                v = Word(raw[j], *transform(text.get_charbox(j, loose=True), bounds, rotation))
+            except pdf.PdfiumError:
+                break
+            if (
+                v.left < 0
+                or v.bottom > 1000
+                or v.right > 1000
+                or v.top < 0
+                or not 1 < v.right - v.left < 24
+            ):
+                break
+            if glyphs and (
+                abs(v.cx - glyphs[0].cx) > 1.5
+                or not 0 < glyphs[-1].cy - v.cy < 2.6 * (v.right - v.left)
+            ):
+                break
+            glyphs.append(v)
+        else:
+            if glyphs:
+                yield m[1].lower(), join(glyphs, "")
+
+
+def _glyphs(page, watermarks=None, columns=None):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -126,6 +180,8 @@ def _glyphs(page, watermarks=None):
         raw = "".join(chr(pdf.raw.FPDFText_GetUnicode(text, i)) for i in range(text.count_chars()))
         if watermarks is not None:
             watermarks.extend(_diagonal_marks(text, raw, bounds, rotation))
+        if columns is not None:
+            columns.extend(_vertical_headers(text, raw, bounds, rotation))
         for i, char in enumerate(raw):
             if not char.isprintable() or char.isspace():
                 continue
@@ -434,11 +490,7 @@ def _safe_stamps(reads, issues):
 
 
 def _outlined_status(page, api):
-    """Read a label and its status together in an otherwise outlined title area.
-
-    A sheet can have thousands of selectable notes but no selectable title.
-    Do not repeat full-page OCR or try to infer its missing number.
-    """
+    """Read the visible corner when text elsewhere hides an outlined title."""
     rect = (825, 839, 1000, 995)
     patch = region(page, rect, 7300)
     if patch.getextrema()[0] >= 244:
@@ -449,11 +501,38 @@ def _outlined_status(page, api):
         for v in anchors(words)[2]
         if v.token in {"STATUS", "SUITABILITY", "STAGE"} and reliable(v, 85)
     ]
+    warnings = scan_warnings(words)
+    titles = []
+    if any(
+        w.token in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO", "DRGNO"} and reliable(w, 85)
+        for w in anchors(words)[0]
+    ):
+        # Only keep a number that repeats, in full, in a wider context.
+        initial = _in_context(recognise(words, "ocr"), rect)
+        if any(h["key"] == "drawing_id" and h["confidence"] >= 85 for h in initial):
+            wide = (760, 820, 1000, 1000)
+            other = tess_words(api, region(page, wide, 6000), wide)
+            warnings.extend(scan_warnings(other))
+            repeated = recognise(other, "ocr")
+            for item in initial:
+                k = item["key"]
+                if k == "document_type" or item["confidence"] < 80:
+                    continue
+                if k == "drawing_id" and (
+                    ambiguous_ocr_number(item["value"]) or item["bbox"][0] < rect[0] + 6
+                ):
+                    continue
+                if k == "revision" and "check_ocr_revision" in warnings:
+                    continue
+                vals = [h for h in repeated if h["key"] == k]
+                if len(vals) == 1 and vals[0]["confidence"] >= 80 and _same_hit(item, vals[0]):
+                    titles.append({**item, "pass": "outline"})
+            if not any(h["key"] == "drawing_id" for h in titles):
+                titles.clear()
     if not labels:
-        return [], []
-    warnings = status_warnings(words)
+        return titles, warnings
     items = _in_context(status_hits(words, labels, "ocr"), rect)
-    return [
+    return titles + [
         {**item, "pass": "outline"}
         for item in _safe_stamps(items, warnings)
         if item["confidence"] >= 85
@@ -462,6 +541,14 @@ def _outlined_status(page, api):
             for v in labels
         )
     ], warnings
+
+
+def _same_hit(a, b, tolerance=4):
+    return (
+        a["key"] == b["key"]
+        and a["value"] == b["value"]
+        and max(abs(x - y) for x, y in zip(a["bbox"], b["bbox"])) <= tolerance
+    )
 
 
 def _divided_pair(words):
@@ -914,12 +1001,125 @@ def _check_record_panels(source, api, hits, warnings, words, turn):
         return
 
 
+def _boxed_marks(img, rect, words):
+    """Isolated lettering between two rules in an otherwise unlabelled cell."""
+    if not any(w.token in {"AS", "ASBUILT", "ASCONSTRUCTED"} for w in words):
+        return []
+    if "check_status_options" in status_warnings(words):
+        return []
+    x, y, r, b = rect
+    hits = _in_context(status_hits(words, anchors(words)[2], "ocr", framed=True), rect)
+    result = []
+    for h in hits[:3]:
+        left, top, right, bottom = h["bbox"]
+        height = bottom - top
+        if height < 10 or h["confidence"] < 85 or h["label"] != "As-built stamp":
+            continue
+        if any(
+            w.token
+            and abs(w.cy - (top + bottom) / 2) < 0.8 * height
+            and (left - 3 * height < w.right < left or right < w.left < right + 3 * height)
+            for w in words
+        ):
+            continue
+        a = max(0, round((left - height - x) * img.width / (r - x)))
+        z = min(img.width, round((right + height - x) * img.width / (r - x)))
+        bars = [
+            y + (b - y) * (u + v) / (2 * img.height)
+            for u, v in _rulings(img.crop((a, 0, z, img.height)), 0.7)
+        ]
+        if any(0 <= top - v <= height for v in bars) and any(
+            0 <= v - bottom <= height for v in bars
+        ):
+            result.append(h)
+    return result
+
+
+def _left_stamp(source, api, words, hits, issues):
+    """Look opposite the title panel, outside a conventional right-hand footer."""
+    if "check_status_options" in issues or any(h["key"] == "document_type" for h in hits):
+        return
+    rect = (0, 820, 560, 1000)
+    patch = region(source, rect, 4200)
+    if len(_rulings(patch, 0.14)) < 2 and not any(w.token == "AB" for w in words):
+        return
+    first = _boxed_marks(patch, rect, tess_words(api, patch, rect))
+    for h in first[:2]:
+        x, t, r, b = h["bbox"]
+        wide = (max(0, x - 115), max(0, t - 75), min(1000, r + 115), min(1000, b + 65))
+        if (wide[2] - wide[0]) * (wide[3] - wide[1]) > 150_000:
+            continue
+        img = region(source, wide, 5500)
+        other = tess_words(api, img, wide)
+        for found in _boxed_marks(img, wide, other):
+            if _same_hit(h, found):
+                issues.extend(status_warnings(other))
+                hits.append({**found, "pass": "stamp"})
+                return
+
+
+def _check_disclaimer(source, api, hits, words):
+    """Associate a separate contractor qualification only with an actual mark."""
+    mark = next((h for h in hits if h["key"] == "document_type"), None)
+    if not mark or any(h.get("record_note") for h in hits):
+        return
+    x, y, r, b = mark["bbox"]
+    if y < 610 or not (
+        any(v.token in {"AB", "CONTRACTOR", "VERIFIED", "INDEPENDENTLY"} for v in words) or x < 530
+    ):
+        return
+    # The limitation can sit above a stamp or to its left on the same row.
+    rects = [
+        (max(0, x - 250), max(0, y - 276), min(1000, x + 40), y - 45),
+        (max(0, x - 265), y - 84, min(1000, x + 30), min(1000, b + 48)),
+    ]
+    for rect in rects:
+        patch = region(source, rect, 7600)
+        if patch.getextrema()[0] >= 240:
+            continue
+        note = contractor_disclaimer(tess_words(api, patch, rect))
+        if note:
+            mark["record_note"] = note
+            return
+
+
 def _confirm_components(source, api, hit):
     """Verify a weak multi-cell serial. Do not correct glyphs by substitution."""
     x, y, r, b = hit["bbox"]
     rect = max(0, x - 42), max(0, y - 38), min(1000, r + 39), min(1000, b + 28)
     if (rect[2] - rect[0]) * (rect[3] - rect[1]) > 92000:
         return False
+    if (
+        hit["label"] == "Drawing number"
+        and hit["confidence"] >= 70
+        and hit["value"].count("-") >= 5
+        and re.fullmatch(r"[A-Z0-9._]+(?:-[A-Z0-9._]+){5,8}-[0-9]{1,7}[A-Z]?", hit["value"])
+        and r - x < 300
+        and b - y < 22
+        and x > 18
+        and r < 984
+    ):
+        # A full-line read with its heading can be sensitive to the
+        # surrounding table grid. Verify the complete token at two scales.
+        tight = (x - 14, max(0, y - 10), r + 12, min(1000, b + 10))
+        checks = []
+        for edge in (4000, 4900):
+            words = tess_words(api, region(source, tight, edge), tight)
+            tokens = [v for v in words if abs(v.cy - (y + b) / 2) < max(2, (b - y) / 2) and v.token]
+            if (
+                len(tokens) != 1
+                or not reliable(tokens[0], 72)
+                or not _same_hit(hit, title_hit("drawing_id", tokens[0], "Drawing number", "ocr"))
+            ):
+                break
+            checks.append(tokens[0].confidence)
+        if len(checks) == 2 and max(checks) >= 82:
+            return True
+    small = (rect[2] - rect[0]) * (rect[3] - rect[1]) < 49000
+    if small and hit["confidence"] >= 75 and x >= 840 and y > 850:
+        corroborated, _ = _outlined_status(source, api)
+        if any(_same_hit(h, hit) for h in corroborated):
+            return True
     for edge in (5100, 6900):
         img = enhance(region(source, rect, edge)).filter(ImageFilter.GaussianBlur(0.8))
         words = tess_words(api, img, rect)
@@ -934,6 +1134,130 @@ def _confirm_components(source, api, hit):
     return True
 
 
+def _issue_cell(words):
+    """Current issue beneath a Status / Revision pair above a separate Date cell."""
+    labels, revisions, status = anchors(words)
+    for rev in revisions[:8]:
+        if rev.token != "REVISION" or rev.top < 725 or not reliable(rev, 85):
+            continue
+        if not any(
+            w.token in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO"}
+            and reliable(w, 80)
+            and 0 < w.cy - rev.cy < 100
+            and 12 < rev.left - w.left < 200
+            for w in labels
+        ):
+            continue
+        if not any(
+            w.token in {"STATUS", "SUITABILITY"}
+            and reliable(w, 85)
+            and abs(w.cy - rev.cy) <= 3
+            and 15 < rev.left - w.left < 120
+            for w in status
+        ):
+            continue
+        dates = [
+            w
+            for w in words
+            if w.token == "DATE"
+            and reliable(w, 75)
+            and abs(w.left - rev.left) < 6
+            and 9 < w.cy - rev.cy < 32
+        ]
+        if len(dates) != 1:
+            continue
+        values = [
+            w
+            for w in words
+            if rev.bottom < w.cy < dates[0].top
+            and abs(w.left - rev.left) < 6
+            and w.right < rev.right + 10
+            and w.token
+        ]
+        if (
+            len(values) == 1
+            and re.fullmatch(r"[A-Z]\d{2,3}", values[0].text)
+            and reliable(values[0], 82)
+        ):
+            return title_hit("revision", values[0], "Revision", "ocr")
+
+
+def _grid_serial(words):
+    """Current row headed Volume, Location, Type, Role and Number, in that order."""
+    for head in anchors(words)[0][:6]:
+        if head.top < 800 or head.token != "DRAWINGNUMBER" or not reliable(head, 80):
+            continue
+        columns = sorted(
+            [w for w in words if head.right < w.left and abs(w.cy - head.cy) < 3 and w.token],
+            key=lambda w: w.left,
+        )
+        if [w.token for w in columns] != ["VOLUME", "LOCATION", "TYPE", "ROLE", "NUMBER"]:
+            continue
+        values = [
+            w
+            for w in words
+            if head.bottom < w.cy < head.cy + 22
+            and abs(w.left - columns[0].left) < 6
+            and w.right > columns[-1].cx
+            and re.fullmatch(
+                r"[A-Z0-9_]{1,12}-[A-Z0-9_]{1,22}-[A-Z]{1,4}-[A-Z]{1,4}-\d{3,7}", w.text
+            )
+        ]
+        if len(values) == 1:
+            return values[0]
+
+
+def _grid_fields(source, api, words, hits, issues):
+    """Verify components and issue independently. Never infer a serial from the project PIN."""
+    code = _grid_serial(words)
+    rev = _issue_cell(words)
+    if not code and not rev:
+        return
+    rect = (780, 835, 995, 993)
+    check = tess_words(api, region(source, rect, 7100), rect)
+    if rev and not any(h["key"] == "revision" for h in hits):
+        other = _issue_cell(check)
+        if other and _same_hit(rev, other):
+            hits.append({**rev, "pass": "footer"})
+        elif other:
+            issues.append("check_ocr_revision")
+    if not code or any(h["key"] == "drawing_id" for h in hits):
+        return
+    again = _grid_serial(check)
+    if not again or abs(code.cy - again.cy) > 3:
+        return
+    x, y, r, b = (
+        round(v)
+        for v in (code.left, min(code.top, again.top), code.right, max(code.bottom, again.bottom))
+    )
+    if r - x > 220 or b - y > 19 or b > 996:
+        return
+    box = (x - 6, y - 2, min(1000, r + 5), b + 2)
+    found = []
+    for edge in (6000, 6850):
+        patch = region(source, box, edge).filter(ImageFilter.GaussianBlur(1.4))
+        result = [w for w in tess_words(api, patch, box, 7) if w.token]
+        if len(result) != 1 or not reliable(result[0], 75) or abs(result[0].cy - code.cy) > 3:
+            break
+        found.append(result[0])
+    if (
+        len(found) == 2
+        and found[0].text == found[1].text
+        and max(w.confidence for w in found) >= 82
+        and found[0].text in {code.text, again.text}
+        and all(v.text == found[0].text or not reliable(v, 60) for v in (code, again))
+    ):
+        item = title_hit(
+            "drawing_id",
+            min(found, key=lambda w: w.confidence),
+            "Drawing number (components)",
+            "ocr",
+        )
+        hits.append({**item, "pass": "detail"})
+    else:
+        issues.append("check_ocr_number")
+
+
 def scan(source, api, hints=None):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
@@ -944,6 +1268,8 @@ def scan(source, api, hints=None):
         hits.extend(_in_context(candidates, CORNER))
         clipped.extend(h for h in candidates if h not in hits)
     warnings = scan_warnings(words)
+    if len(words) > 12:
+        _grid_fields(source, api, words, hits, warnings)
     if hints is not None and (hint := uncertain_stamp(words)):
         hints.append(hint)
 
@@ -957,6 +1283,27 @@ def scan(source, api, hints=None):
         extra = tess_words(api, patch, rect)
         warnings.extend(scan_warnings(extra))
         candidates = recognise(extra, "ocr")
+        if not has("drawing_id") and (serial := centred_serial(extra)):
+            tight = tuple(
+                max(0, min(1000, n))
+                for n in (
+                    round(serial.left) - 16,
+                    round(serial.top) - 7,
+                    round(serial.right) + 16,
+                    round(serial.bottom) + 7,
+                )
+            )
+            if (tight[2] - tight[0]) * (tight[3] - tight[1]) <= 55_000:
+                verification = tess_words(api, region(source, tight, 7200), tight, 7)
+                if (
+                    verification
+                    and join(verification, "").text == serial.text
+                    and reliable(join(verification), 82)
+                    and abs(join(verification).cx - serial.cx) <= 4
+                ):
+                    candidates.append(
+                        title_hit("drawing_id", serial, "Drawing number (continued)", "ocr")
+                    )
         if not has("document_type") and any(
             v.token in {"ASBUILT", "ASBUILTS", "BUILT"} for v in extra
         ):
@@ -1029,11 +1376,22 @@ def scan(source, api, hints=None):
         warnings.extend(flags)
     if len(words) <= 165 or has("document_type"):
         _check_record_panels(source, api, hits, warnings, words, turn)
+    if not turn:
+        try:
+            _left_stamp(source, api, words, hits, warnings)
+            _check_disclaimer(source, api, hits, words)
+        except ValueError:
+            warnings.append("ocr_detail_limit")
     hits = _safe_stamps(hits, warnings)
     if not turn and (conflict := competing_issue(words, "ocr")):
         for item in hits:
             if item["key"] == "document_type":
                 item["issue_cell"] = conflict
+                break
+    if not turn and has("document_type") and proposed_title(words):
+        for item in hits:
+            if item["key"] == "document_type":
+                item["mixed_title"] = True
                 break
     weak = [
         h
@@ -1123,6 +1481,90 @@ def _read_labels(source, api, words, note, turn):
         ]
         if len(choices) == 1:
             yield {**choices[0], "pass": "detail"}
+
+
+def _focused_dimensions(source, api, words, turn):
+    """Recover small print only from repeatable, named details in the same position."""
+    areas = []
+    for w in words:
+        if w.token == "THICK" and reliable(w, 45):
+            if not any(
+                re.fullmatch(r"\d{1,3}(?:\.\d+)?mm", v.text, re.I)
+                and reliable(v, 65)
+                and abs(w.cy - v.cy) < v.height
+                and 0 < w.left - v.left < 5 * v.height
+                for v in words
+            ):
+                continue
+            offsets = (-74, -38, 91, 36)
+            kinds = {"thickness"}
+        elif w.token == "OVERALL" and reliable(w, 25) and w.height < 10:
+            # A low-quality heading is just a search location. Never use
+            # its associated digits as corroboration.
+            if not any(
+                re.fullmatch(r"\d+\.\d{2,3}m", v.text, re.I)
+                and reliable(v, 55)
+                and abs(w.cy - v.cy) < 3 * w.height
+                and 12 < v.left - w.right < 155
+                for v in words
+            ):
+                continue
+            offsets = (-30, -35, 185, 51)
+            kinds = {"length", "width", "height"}
+        elif (
+            w.token == "WIDTH"
+            and w.text.endswith(":")
+            and reliable(w, 80)
+            and any(
+                v.token == "DIMENSIONS"
+                and abs(v.left - w.left) < 3 * w.height
+                and 0 < w.cy - v.cy < 4 * w.height
+                and reliable(v, 85)
+                for v in words
+            )
+        ):
+            offsets = (-48, -66, 202, 60)
+            kinds = {"width", "height"}
+        else:
+            continue
+        x, y = round(w.left), round(w.cy)
+        if any(abs(x - a) < 14 and abs(y - b) < 32 for a, b in areas):
+            continue
+        if len(areas) >= 3:
+            break
+        areas.append((x, y))
+        a, b, c, d = offsets
+        rect = (max(0, x + a), max(0, y + b), min(1000, x + c), min(1000, y + d))
+
+        def read(edge):
+            patch = enhance(_upright(source, rect, edge, turn))
+            detail = tess_words(api, patch, rect)
+            return [
+                item
+                for item in dim.labelled(detail, "ocr", threshold=85)
+                if item["kind"] in kinds
+                and item["confidence"] >= 85
+                and abs(item["label_bbox"][0] - x) < 14
+                and abs(item["label_bbox"][1] - y) < 36
+                and rect[0] + 5 < item["bbox"][0]
+                and item["bbox"][2] < rect[2] - 4
+                and rect[1] + 4 < item["bbox"][1]
+                and item["bbox"][3] < rect[3] - 4
+            ]
+
+        first = read(5500)
+        if not first:
+            continue
+        second = read(7600)
+        for item in first:
+            if any(
+                (v["kind"], v["value_mm"], v["printed_unit"], v["label"])
+                == (item["kind"], item["value_mm"], item["printed_unit"], item["label"])
+                and max(abs(a - b) for a, b in zip(item["bbox"], v["bbox"])) <= 3
+                and max(abs(a - b) for a, b in zip(item["label_bbox"], v["label_bbox"])) <= 4
+                for v in second
+            ):
+                yield {**item, "pass": "detail"}
 
 
 def _detail_tables(source, api, words, readings, turn):
@@ -1249,7 +1691,7 @@ def _confirm_stamps(source, api, candidates, hits, issues, turn):
             return
 
 
-def _dimensions(source, words, api, issues, turn=0, hits=None):
+def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
         # A sideways image may carry a text layer in the original orientation.
@@ -1269,8 +1711,11 @@ def _dimensions(source, words, api, issues, turn=0, hits=None):
         ink = sum(corrected.histogram()[:210]) / (overview.width * overview.height)
         if (
             overview.getextrema()[0] < 250
-            and ink < 0.21
-            and len(words) < 300
+            and ink < 0.225
+            and (
+                len(words) < 300
+                or (len(words) < 1600 and sum(len(w.text) == 1 for w in words) > 0.80 * len(words))
+            )
             and "ocr_detail_limit" not in issues
         ):
             try:
@@ -1280,7 +1725,7 @@ def _dimensions(source, words, api, issues, turn=0, hits=None):
                     _overview_stamp(source, api, scan_words, hits, issues, turn)
             except ValueError:
                 issues.append("ocr_detail_limit")
-        if not native and "ocr_detail_limit" not in issues and (rules or len(scan_words) < 200):
+        if not native and (rules or ("ocr_detail_limit" not in issues and len(scan_words) < 200)):
             for rect in ((760, 16, 997, 218), (15, 16, 260, 218)):
                 img = _upright(source, rect, 7100, turn)
                 if img.getextrema()[0] < 244:
@@ -1314,6 +1759,8 @@ def _dimensions(source, words, api, issues, turn=0, hits=None):
         note = None
         issues.append("check_dimension_units")
     results = list(dim.labelled(words, "layout", note))
+    if columns and not turn:
+        results.extend(dim.schedule_row(words, columns))
     results.extend(details)
     if source is not None and any(
         dim.VALUE.fullmatch(w.text) and w.text.lower().endswith("m") for w in words
@@ -1324,6 +1771,11 @@ def _dimensions(source, words, api, issues, turn=0, hits=None):
     if scan_words:
         results.extend(_read_labels(source, api, scan_words, note, turn))
         results.extend(_detail_tables(source, api, scan_words, results, turn))
+        if len(results) < dim.MAX_PER_PAGE:
+            try:
+                results.extend(_focused_dimensions(source, api, scan_words, turn))
+            except ValueError:
+                issues.append("ocr_detail_limit")
     if note and note["unit"] == "mm":
         if api is None:
             rules = dim.rules(region(source, (0, 0, 1000, 1000), 2100))
@@ -1434,6 +1886,7 @@ class Reader:
     def examine(self, source, *, allow_ocr, show, mixed_image=False):
         hits = []
         watermarks = []
+        columns = []
         hints = []
         issues = []
         ocr = None
@@ -1445,7 +1898,7 @@ class Reader:
         outlined = False
         raster = isinstance(source, Image.Image)
         if not raster:
-            glyphs_all, aspect = _glyphs(source, watermarks)
+            glyphs_all, aspect = _glyphs(source, watermarks, columns)
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
                 # Narrow the title search on dense maps. Keep the full page
@@ -1479,7 +1932,7 @@ class Reader:
                 and not hits
                 and len(sheet_words) >= 350
                 and not any(
-                    w.left > 865 and 884 < w.cy < 975 and len(w.token) > 2 for w in sheet_words
+                    w.left > 865 and 900 < w.cy < 975 and len(w.token) > 2 for w in sheet_words
                 )
             )
             issues.extend(status_warnings(sheet_words))
@@ -1534,7 +1987,16 @@ class Reader:
         if any(
             h["key"] == "revision"
             and h["method"] == "ocr"
-            and conflicts_with_history(h["value"], sheet_words)
+            and (
+                conflicts_with_history(h["value"], sheet_words)
+                # A three-digit OCR revision can hide the letter in an
+                # issue such as Z01. Multiple scales can agree on the
+                # same misread. Require independent, positioned text.
+                or (
+                    re.fullmatch(r"\d{3}", h["value"])
+                    and not any(v["method"] == "layout" and _same_hit(h, v) for v in hits)
+                )
+            )
             for h in hits
         ):
             hits = [h for h in hits if h["key"] != "revision" or h["method"] != "ocr"]
@@ -1548,6 +2010,7 @@ class Reader:
                 issues,
                 turn,
                 hits,
+                columns,
             )
         except Exception:
             issues.append("check_dimension_unreadable")
@@ -1569,6 +2032,11 @@ class Reader:
                     },
                 )
         if status:
+            if proposed_title(sheet_words):
+                status[0]["mixed_title"] = True
+            if not any(h.get("record_note") for h in status):
+                if note := contractor_disclaimer(sheet_words):
+                    status[0]["record_note"] = note
             if conflict := competing_issue(sheet_words, "layout"):
                 status[0]["issue_cell"] = conflict
             if any(h.get("issue_cell") for h in status):

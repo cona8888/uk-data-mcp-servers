@@ -88,7 +88,7 @@
     check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
     check_status_options: "Several issue options appear together. Check which one is marked.",
     check_record_basis: "The as-built mark has a qualification. Confirm the survey basis and scope with the owner.",
-    check_mixed_title: "The drawing title mentions both proposed and as-built work. Verify which features are recorded.",
+    check_mixed_title: "A proposed title and an as-built mark appear together. Verify which features are recorded.",
     check_issue_conflict: "The issue cell conflicts with the as-built mark. Obtain the authorised revision and issue history.",
     check_watermark: "A diagonal as-built watermark is visible in the PDF text. Check its scope and the signed issue.",
     check_cad_text_limit: "Dense CAD linework prevented a complete text check. Only review evidence is available for this page.",
