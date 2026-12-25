@@ -106,6 +106,7 @@
     ocr_detail_limit: "The scan contains too much detail for a full-page text check.",
     check_superseded: "The word ‘superseded’ appears on this page. Check the owner’s issue history.",
     check_preliminary: "A preliminary marking may be present. Check the issue history.",
+    no_supported_labels: "No supported fields could be read. Check the original or obtain a clearer copy.",
     no_text: "No selectable text",
     image_only: "Image evidence only"
   };
@@ -164,16 +165,69 @@
     }
     return el;
   }
+  function readingSummary(doc) {
+    const list = make("dl", undefined, "reading-summary");
+    const add = (caption, value, target, attention = false) => {
+      const cell = make("div");
+      const detail = make("dd", undefined, attention ? "exception" : "");
+      if (target) {
+        const link = make("a", value);
+        link.href = "#" + target;
+        detail.append(link);
+      } else detail.textContent = value;
+      cell.append(make("dt", caption), detail);
+      list.append(cell);
+    };
+    for (const [name, key] of [["Drawing number", "drawing_id"], ["Revision", "revision"]]) {
+      const field = doc.fields[key];
+      const single = field?.state === "candidate" && field.value;
+      add(name, single || (field?.state === "ambiguous" ? "Conflicting values" : "Check original"),
+        field?.occurrences?.length && "reading-" + key, !single);
+    }
+    const type = doc.fields.document_type;
+    const hints = doc.stamp_hints?.length;
+    const issue = name => doc.problems.some(p => p.problem === name);
+    const mark = type?.value === "as-built" && type.state === "candidate";
+    const wording = issue("check_issue_conflict") ? "Issue conflict" :
+      type?.state === "ambiguous" ? "Conflicting text" :
+      mark && issue("check_record_basis") ? "Qualified wording" :
+      mark ? "Wording found" : hints ? "Possible stamp" : "Check original";
+    add("As-built", wording, hints && !mark && type?.state !== "ambiguous" ? "stamp-hints" :
+      type?.occurrences?.length && "reading-document_type", wording !== "Wording found");
+    const count = doc.dimensions?.length;
+    add("Dimensions", count ? count + (count === 1 ? " figure" : " figures") : "Check original",
+      count && "dimension-readings", !count);
+    return list;
+  }
   function drawSource(doc, expanded) {
     const source = make("details", undefined, "source");
     source.open = expanded;
     source.append(make("summary", join([label(doc.source), doc.fields.asset_id?.value,
       doc.fields.reference?.value, doc.fields.submission_id?.value,
       doc.status === "partial" && "Check original"])));
-    for (const p of doc.problems) {
-      source.append(make("p", join([guidance[p.problem] || label(p.problem), p.page && "Page " + p.page]), "exception"));
+    if (expanded) {
+      source.append(readingSummary(doc), make("p",
+        "These are suggestions. Check the original for missed fields and confirm the issue with the owner.", "quiet"));
+    }
+    const warnings = new Map();
+    for (const {problem, page} of doc.problems) {
+      if (!warnings.has(problem)) warnings.set(problem, new Set());
+      if (page) warnings.get(problem).add(page);
+    }
+    for (const [problem, pages] of warnings) {
+      const location = pages.size && (pages.size === 1 ? "Page " : "Pages ") +
+        [...pages].sort((a,b) => a-b).join(", ");
+      source.append(make("p", join([guidance[problem] || label(problem), location]), "exception"));
     }
     const dl = make("dl");
+    const heading = (tag, text, id) => {
+      const node = make(tag, text);
+      if (expanded) {
+        node.id = id;
+        node.tabIndex = -1;
+      }
+      return node;
+    };
     for (const [key, item] of Object.entries(doc.fields)) {
       for (const hit of item.occurrences) {
         const location = "p." + hit.page + (hit.line == null ? "" : " line " + hit.line);
@@ -181,7 +235,8 @@
           && hit.normalised + " " + item.unit, location, item.state !== "candidate" && label(item.state)]);
         const value = make("dd", evidence, item.state !== "candidate" ? "exception" : "");
         if (hit.method) value.append(titleEvidence(hit, key, expanded));
-        dl.append(make("dt", label(key)), value);
+        const first = hit === item.occurrences[0] && ["drawing_id","revision","document_type"].includes(key);
+        dl.append(first ? heading("dt", label(key), "reading-" + key) : make("dt", label(key)), value);
       }
     }
     for (const hit of doc.callouts || []) {
@@ -190,11 +245,12 @@
     }
     source.append(dl);
     for (const hint of doc.stamp_hints || []) {
-      source.append(make("h3", (hint.label || "Unclear stamp") + " · no status assigned"),
+      const text = (hint.label || "Unclear stamp") + " · no status assigned";
+      source.append(hint === doc.stamp_hints[0] ? heading("h3", text, "stamp-hints") : make("h3", text),
         titleEvidence(hint, "Possible stamp", expanded));
     }
     if (doc.dimensions?.length) {
-      source.append(make("h3", "Printed dimensions for review"),
+      source.append(heading("h3", "Printed dimensions for review", "dimension-readings"),
         make("p", "Confirm the detail, unit and endpoints. An unassigned figure has no verified measurement basis. These readings cannot trigger a register edit.", "quiet"));
       const dims = make("dl");
       for (const reading of doc.dimensions) {

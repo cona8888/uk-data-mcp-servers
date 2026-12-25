@@ -219,6 +219,44 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
   assert.match(n.sources.textContent,/across 75.1%/);
 });
 
+test("Inspection links to readings, groups repeated warnings and shows gaps without choosing a revision",async()=>{
+  const hit = (value,page=1)=>({page,raw:value});
+  const {n,mode}=await harness({...drawing,fields:{
+    drawing_id:{state:"candidate",value:"BX-7216",occurrences:[hit("BX-7216")]},
+    revision:{state:"ambiguous",value:null,occurrences:[hit("A"),hit("B",2)]},
+    document_type:{state:"candidate",value:"as-built",occurrences:[hit("AS BUILT")]}
+  },dimensions:[{kind:"length",label:"Length",page:1,raw:"24 m",value_mm:"24000"}],
+    problems:[{problem:"check_issue_conflict",page:1},
+      ...[10,2,10].map(page=>({problem:"check_dimension",page}))]});
+  await mode("extract");
+  await n["try-faded"].click();
+  const items=(x)=>[x,...(x.children||[]).flatMap(items)];
+  const all=items(n.sources);
+  const summary=all.find(x=>x.className==="reading-summary");
+  assert.match(summary.textContent,/Drawing number BX-7216 Revision Conflicting values As-built Issue conflict Dimensions 1 figure/);
+  const links=items(summary).filter(x=>x.tag==="a");
+  assert.equal(links.length,4);
+  for(const {href} of links){
+    const targets=all.filter(x=>x.id===href.slice(1));
+    assert.equal(targets.length,1);
+    assert.equal(targets[0].tabIndex,-1);
+  }
+  assert.equal(n.sources.textContent.match(/Check the printed dimensions/g).length,1);
+  assert.match(n.sources.textContent,/Pages 2, 10/);
+  await mode("demo");
+  assert.doesNotMatch(n.sources.textContent,/BX-7216|Conflicting values/);
+});
+
+test("An unreadable sheet never implies an absent stamp, zero dimensions or approval",async()=>{
+  const {n,mode}=await harness({...drawing,fields:{},problems:[{problem:"no_supported_labels"}]});
+  await mode("extract");
+  await n["try-scan"].click();
+  assert.match(n.sources.textContent,/As-built Check original Dimensions Check original/);
+  assert.match(n.sources.textContent,/No supported fields could be read/);
+  assert.doesNotMatch(n.sources.textContent,/0 figures|Wording found|approved/);
+  assert.equal(n["dimension-export"].hidden,true);
+});
+
 test("Faded ink contrast is reversible, local and leaves the preview bytes alone",async()=>{
   const evidence={page:2,method:"ocr",review_required:true,contrast_adjusted:true,
     bbox:[523,829,651,899],label:"Possible oval stamp, check curved lettering",
@@ -233,6 +271,8 @@ test("Faded ink contrast is reversible, local and leaves the preview bytes alone
   assert.equal(button.type,"button");
   assert.equal(button.attrs["aria-pressed"],"true");
   assert.equal(img.classList.contains("boost-ink"),true);
+  assert.match(n.sources.textContent,/As-built Possible stamp/);
+  assert.doesNotMatch(n.sources.textContent,/Wording found/);
   assert.match(n.sources.textContent,/Possible oval stamp.*no status assigned.*Visual hint/);
   assert.match(n.sources.textContent,/Lower rim straightened for review/);
   assert.equal(find(n.sources,"img")[1].src,"data:image/png;base64,"+evidence.arc_preview_png);
