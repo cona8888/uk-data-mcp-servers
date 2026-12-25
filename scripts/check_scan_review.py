@@ -35,7 +35,19 @@ PANEL = check.PUBLIC / "scan-north-dene-2026-12-24.json"
 UNSEEN = check.PUBLIC / "scan-panel-2026-12-24.json"
 BLIND = check.PUBLIC / "scan-blind-2026-12-25.json"
 CONFIRM = check.PUBLIC / "scan-confirm-2026-12-25.json"
+FRESH = check.PUBLIC / "scan-fresh-2026-12-25.json"
 HOSTS = check.HOSTS | {
+    "applications.huntingdonshire.gov.uk",
+    "www.westminster.gov.uk",
+    "www.hillingdon.gov.uk",
+    "www.dumfriesandgalloway.gov.uk",
+    "eryri.gov.wales",
+    "www.highland.gov.uk",
+    "www.sheffield.gov.uk",
+    "www.rugby.gov.uk",
+    "laxtonparishcouncil.eastriding.gov.uk",
+    "legacy.tendringdc.gov.uk",
+    "www.be.milton-keynes.gov.uk",
     "www.suffolk.gov.uk",
     "www.inverclyde.gov.uk",
     "data.london.gov.uk",
@@ -72,6 +84,7 @@ GROUPS = ("new", "dene", "stress", "controls")
 RENDERS = ("mono", "faded", "degraded")
 BLIND_SETS = ("blind", "blind_mono", "blind_faded", "blind_degraded")
 CONFIRM_SETS = ("confirm", "confirm_mono", "confirm_faded", "confirm_degraded")
+FRESH_SETS = ("fresh", "fresh_mono", "fresh_faded", "fresh_degraded")
 DIMENSIONS = (
     "width",
     "length",
@@ -211,12 +224,14 @@ def scanned_copy(data, ref, case):
 
 
 def samples(case, cache, fetch):
-    if case in ("unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS):
+    if case in ("unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS):
         source = (UNSEEN, "highways-panel-20261224")
         if case in BLIND_SETS:
             source = (BLIND, "highways-blind-20261225")
         if case in CONFIRM_SETS:
             source = (CONFIRM, "highways-confirm-20261225")
+        if case in FRESH_SETS:
+            source = (FRESH, "highways-fresh-20261225")
         render = case.split("_", 1)[-1]
         for key, data, ref in check.sheets(case, cache, fetch, source=source, hosts=HOSTS):
             if render in RENDERS:
@@ -456,6 +471,8 @@ async def run(args):
         sources.append(BLIND)
     if any(case in sets for case in CONFIRM_SETS):
         sources.append(CONFIRM)
+    if any(case in sets for case in FRESH_SETS):
+        sources.append(FRESH)
     return {
         "transport": "stdio",
         "sets": sets,
@@ -469,7 +486,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sets",
-        choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS),
+        choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS),
         nargs="+",
         default=GROUPS,
     )
