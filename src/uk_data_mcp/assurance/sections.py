@@ -48,6 +48,15 @@ def _captions(rows):
     for row in rows:
         if len(row) > 40:
             continue
+        # Self-contained captions in access-road sections. Do not use
+        # the trailing "footway" alone for a shared facility.
+        if re.fullmatch(
+            r"private means of access(?: \(PMA\))?|shared use cycle/ ?footway",
+            " ".join(w.text for w in row),
+            re.I,
+        ):
+            yield row[0], join(row)
+            continue
         for i, first in enumerate(row):
             h = first.height
             if not 1.5 <= h <= 18 or not first.text.isalnum():
@@ -123,7 +132,26 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             continue
         pairs.append((fig, label))
     anchors = []
+    paths = []
     for fig, label in pairs:
+        if label.token in {
+            "PRIVATEMEANSOFACCESS",
+            "PRIVATEMEANSOFACCESSPMA",
+            "SHAREDUSECYCLEFOOTWAY",
+        }:
+            # A lone access label with a value might be a level. Require
+            # two aligned, independently captioned verges around it.
+            verges = [
+                f.cx - fig.cx
+                for f, caption in pairs
+                if caption.token == "VERGE"
+                and abs(f.cy - fig.cy) < fig.height * 0.4
+                and 2 < abs(f.cx - fig.cx) / fig.height < 75
+                and f.text.endswith("m") == fig.text.endswith("m")
+            ]
+            if verges and min(verges) < 0 < max(verges):
+                paths.append(fig)
+            continue
         if not label.token.startswith("LANE"):
             continue
         peers = {
@@ -142,6 +170,15 @@ def _widths_below(words, labels, note, varying_verge, candidate):
     for fig, label in sorted(pairs, key=lambda pair: (pair[0].cy // 2, pair[0].cx)):
         explicit = fig.text.endswith("m")
         if not any(
+            a == fig
+            or (
+                label.token == "VERGE"
+                and abs(a.cx - fig.cx) < 75 * fig.height
+                and abs(a.cy - fig.cy) < fig.height * 0.4
+                and a.text.endswith("m") == explicit
+            )
+            for a in paths
+        ) and not any(
             a.text.endswith("m") == explicit
             and abs(a.cx - fig.cx) < 16 * fig.height
             and abs(a.cy - fig.cy) < 4 * fig.height

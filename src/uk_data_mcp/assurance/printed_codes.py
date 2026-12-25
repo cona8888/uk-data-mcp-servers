@@ -6,6 +6,80 @@ import re
 
 from .title_block import drawing_number, hit, join, lines, reliable, status_warnings
 
+
+def sheet_row(words):
+    """Read a serial and revision from the row containing the sheet counter.
+
+    A separate contractor or originator reference is often printed immediately
+    above this row. Never merge these fields or substitute letters for digits.
+    """
+    candidates = []
+    if len(words) > 160:
+        return
+    for title in words:
+        if title.token != "DRAWING" or not reliable(title, 72):
+            continue
+        h = title.height
+        headings = sorted(
+            (
+                w
+                for w in words
+                if w.left > title.right
+                and abs(w.cy - title.cy) < h * 0.52
+                and w.token in {"NO", "NUMBER", "SHEET", "REV", "REVISION"}
+                and reliable(w, 70)
+            ),
+            key=lambda w: w.left,
+        )
+        if len(headings) != 3:
+            continue
+        number, sheet, rev = headings
+        if not (
+            number.token in {"NO", "NUMBER"}
+            and number.left - title.right < h
+            and sheet.token == "SHEET"
+            and rev.token in {"REV", "REVISION"}
+        ):
+            continue
+        codes = [
+            w
+            for w in words
+            if number.right < w.left
+            and w.right < sheet.left
+            and 0.65 * h < w.cy - title.cy < 3 * h
+            and w.height > h
+            and reliable(w, 68)
+            and re.fullmatch(r"[A-Z0-9]{2,8}(?:[_/-][A-Z0-9]{2,8}){1,4}[_/-][0-9]{3,7}", w.text)
+            and drawing_number(w.text)
+        ]
+        if len(codes) != 1:
+            continue
+        code = codes[0]
+        if any(
+            w.token
+            and w != code
+            and number.right < w.cx < sheet.left
+            and abs(w.cy - code.cy) < h * 0.79
+            for w in words
+        ):
+            continue
+        revisions = [
+            w
+            for w in words
+            if abs(w.cx - rev.cx) < h * 0.8
+            and h * 0.75 < w.cy - rev.cy < h * 3
+            and abs(w.cy - code.cy) < h * 1.1
+            and reliable(w, 70)
+            and re.fullmatch("[A-Z](?:[0-9]{1,2})?", w.text)
+        ]
+        found = [hit("drawing_id", code, "Drawing number on sheet row", "ocr")]
+        if len(revisions) == 1:
+            found.append(hit("revision", revisions[0], "Revision on sheet row", "ocr"))
+        candidates.append(found)
+    if len(candidates) == 1:
+        return candidates[0]
+
+
 # Two separators inside the same reference, not a series of dates.
 _CODE = re.compile(
     r"(?:[A-Z]{1,5}[0-9]{1,6}/[0-9]{2,6}/[0-9]{2,6}|"

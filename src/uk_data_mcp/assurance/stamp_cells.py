@@ -76,6 +76,70 @@ def _basis(words, bottom, left, right):
         return {"basis": "supplied_information", "raw": span.text, "bbox": bbox(span)}
 
 
+def inset_title(img, rect, words, rules):
+    """Find a centred two-line AS BUILT / DRAWING inside a closed title cell.
+
+    A title printed in a report illustration does not confirm the presence
+    of a stamp. Leave the mark and title as separate kinds of evidence.
+    """
+    if not words or len(words) > 140 or not 3 <= len(rules) <= 20:
+        return
+    x, y, r, b = rect
+    scale = (b - y) / img.height
+    if any(
+        w.token in NEGATIVE - {"NO"} or w.text in {"□", "☐", "☑", "[", "]", "[]"} for w in words
+    ):
+        return
+    for idx, (_, a) in enumerate(rules[:-2]):
+        z, _ = rules[idx + 1]
+        top, bottom = y + a * scale, y + z * scale
+        if not 24 < bottom - top < 0.55 * (b - y):
+            continue
+        inside = [w for w in words if top < w.cy < bottom and x < w.cx < r]
+        parts = sorted(
+            [w for w in inside if w.token in {"AS", "BUILT", "DRAWING"}], key=lambda v: v.left
+        )
+        if (
+            len(parts) != 3
+            or {w.token for w in parts} != {"AS", "BUILT", "DRAWING"}
+            or not all(reliable(w, 87) for w in parts)
+        ):
+            continue
+        first, last = [v for v in parts if v.token != "DRAWING"]
+        if first.token != "AS":
+            continue
+        caption = next(w for w in parts if w.token == "DRAWING")
+        mark = join([first, last])
+        h = mark.height
+        if not (
+            5 < h < 16
+            and 0 < last.left - first.right < h
+            and abs(last.cy - first.cy) < 0.25 * h
+            and 0.85 * h < caption.cy - mark.cy < 2.2 * h
+            and abs(caption.cx - mark.cx) < h
+            and caption.bottom < bottom - h
+        ):
+            continue
+        edges = _edges(img, rect, a, z, mark)
+        if not edges:
+            continue
+        left, right = edges
+        if any(
+            w.token
+            and left < w.cx < right
+            and w not in parts
+            and not (
+                w.cx < left + 0.22 * (right - left)
+                and w.height < h * 0.65
+                and w.bottom < first.cy
+                and w.token not in NEGATIVE
+            )
+            for w in inside
+        ):
+            continue
+        return join([first, last, caption])
+
+
 def framed(img, rect, words, rules):
     """Identify a whole mark inside a ruled cell, even if the outline is unclear."""
     if not words or len(words) > 520:

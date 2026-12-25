@@ -88,6 +88,8 @@
     check_orientation: "A sideways scan was turned to read its title. Check the position on the original page.",
     check_ocr_number: "The drawing number may be incomplete or misread. Check all letters, digits and separators on the original.",
     check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
+    check_drawing_references: "This sheet contains multiple drawing numbers and a split reference. Check the full owner number and revision together.",
+    check_viewing_copy: "The drawing is marked for viewing only. Check the controlled master and its issue before use.",
     check_status_options: "Several issue options appear together. Check which one is marked.",
     check_record_basis: "The as-built mark has a qualification. Confirm the survey basis and scope with the owner.",
     check_mixed_title: "A proposed title and an as-built mark appear together. Verify which features are recorded.",

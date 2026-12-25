@@ -1173,6 +1173,88 @@ def _scheduled(kind, label, fig, name):
         return item
 
 
+def _trench_table(rows):
+    """Read only paired rows below explicit pipe and trench headings in mm."""
+    heads = [
+        join(r)
+        for r in rows
+        if len(r) == 2 and r[0].token in {"PIPE", "TRENCH"} and r[1].token in {"DIAMETER", "WIDTH"}
+    ]
+    if len(heads) > 24:
+        return
+    for a in heads:
+        if a.token != "PIPEDIAMETER":
+            continue
+        h = a.height
+        opposite = [
+            b
+            for b in heads
+            if b.token == "TRENCHWIDTH"
+            and abs(b.cy - a.cy) < h * 0.35
+            and 2 * h < b.cx - a.cx < 24 * h
+        ]
+        if len(opposite) != 1:
+            continue
+        b = opposite[0]
+        columns = []
+        for heading in (a, b):
+            unit = [
+                join(r)
+                for r in rows
+                if len(r) in (1, 2)
+                and r[-1].text.lower() == "(mm)"
+                and (len(r) == 1 or re.fullmatch(r"['’]?[A-Z]['’]?", r[0].text))
+                and 0.7 * h < r[0].cy - heading.cy < 2 * h
+                and abs(join(r).cx - heading.cx) < h
+            ]
+            if len(unit) == 1:
+                columns.append(join([heading, unit[0]]))
+        if len(columns) != 2:
+            continue
+        area = [
+            w
+            for row in rows
+            for w in row
+            if a.cx - 3 * h < w.cx < b.cx + 3 * h and 2 * h < w.cy - a.cy < 38 * h
+        ]
+        if len(area) > 100:
+            continue
+        pairs = []
+        for row in lines(area):
+            if len(row) != 2 or not all(
+                re.fullmatch("[1-9][0-9]{1,3}", w.text)
+                and 0.65 * h < w.height < 1.4 * h
+                and abs(w.cx - label.cx) < 1.2 * h
+                for w, label in zip(row, columns)
+            ):
+                break
+            x, y = row
+            if int(x.text) >= int(y.text) or abs(x.cy - y.cy) > h * 0.3:
+                break
+            if pairs:
+                previous = pairs[-1]
+                if not 1 * h < x.cy - previous[0].cy < 6 * h or int(x.text) <= int(
+                    previous[0].text
+                ):
+                    break
+            elif x.cy - a.cy > 7 * h:
+                break
+            pairs.append(row)
+        if len(pairs) < 2:
+            continue
+        for x, y in pairs:
+            for kind, label, fig, name in (
+                ("diameter", columns[0], x, "Pipe diameter"),
+                ("width", columns[1], y, "Trench width"),
+            ):
+                if item := _scheduled(kind, label, fig, name):
+                    item["context"] = (
+                        f"Table row for {x.text} mm pipe and {y.text} mm trench. "
+                        "Check the row and its applicability."
+                    )
+                    yield item
+
+
 def schedule_row(words, columns):
     """Only the first unqualified row below multiple explicitly unit-labelled columns."""
     if len(columns) < 2:
@@ -1603,6 +1685,7 @@ def _read_rows(words, rows, method, note, threshold):
         yield pair
     if method == "layout":
         yield from continued_layers(rows, _candidate)
+        yield from _trench_table(rows)
         yield from section_widths(words, _candidate)
         for detail in note_readings(rows, _candidate):
             seen.add((detail["kind"], tuple(detail["bbox"])))

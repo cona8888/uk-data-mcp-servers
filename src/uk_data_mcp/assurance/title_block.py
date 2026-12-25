@@ -466,6 +466,22 @@ def _status_choice(words, stamp):
         for v in boxes
     ):
         return True
+    # A vertically centred stack of choices may have very different
+    # left edges. Look for two aligned alternatives in the same column.
+    # A single remote issue entry must not hide a separate record mark.
+    stacked = [
+        w
+        for w in words
+        if w.token in alternatives
+        and reliable(w, 60)
+        and 0.65 < w.height / stamp.height < 1.45
+        and abs(w.cx - stamp.cx) <= 1.25 * stamp.height
+        and 0.62 < abs(w.cy - stamp.cy) / stamp.height < 2.65
+    ]
+    if len({w.token for w in stacked}) >= 2 and any(
+        abs(a.cy - b.cy) >= 0.6 * stamp.height for a in stacked[:8] for b in stacked[:8]
+    ):
+        return True
     return any(
         w.token in alternatives
         and reliable(w, 55)
@@ -876,7 +892,7 @@ def _subject_title(words, row, i, parts, stamp):
 def _labelled_description(words, row, i, parts, stamp):
     """Only beneath a complete heading in the lower title block, away from revision text."""
     h = stamp.height
-    if h < 5 or stamp.top < 680 or stamp.left < 580 or not reliable(stamp, 88):
+    if h < 5 or stamp.top < 640 or stamp.left < 580 or not reliable(stamp, 88):
         return False
     before = [v for v in row[:i] if v.token and stamp.left - v.right < h * 4]
     after = [v for v in row[i + len(parts) :] if v.token and v.left - stamp.right < h * 9]
@@ -894,7 +910,19 @@ def _labelled_description(words, row, i, parts, stamp):
         not before
         and after
         and after[0].token
-        in {"SURCHARGE", "DRAINAGE", "RETAINING", "FOUL", "ROAD", "BRIDGE", "CULVERT", "LAYOUT"}
+        in {
+            "SURCHARGE",
+            "DRAINAGE",
+            "RETAINING",
+            "FOUL",
+            "ROAD",
+            "BRIDGE",
+            "CULVERT",
+            "LAYOUT",
+            "OUTBUILDING",
+            "ELEVATIONS",
+            "MANHOLE",
+        }
         and 0 <= after[0].left - stamp.right < h
         and reliable(after[0], 87)
     ):
@@ -932,11 +960,13 @@ def _labelled_description(words, row, i, parts, stamp):
     ):
         return False
     above = [
-        v for v in context if 0.65 * h < stamp.cy - v.cy < 2.6 * h and -2.1 * h < v.left - x < 5 * h
+        v
+        for v in context
+        if 0.65 * h < stamp.cy - v.cy < 2.6 * h and -2.25 * h < v.left - x < 5 * h
     ]
     for group in lines(above):
         for j, v in enumerate(group):
-            if -2 <= x - v.left < 2.1 * h and reliable(v, 85):
+            if -2 <= x - v.left < 2.25 * h and reliable(v, 85):
                 if v.token in headers:
                     return True
                 if (
@@ -946,7 +976,38 @@ def _labelled_description(words, row, i, parts, stamp):
                     and reliable(group[j + 1], 85)
                 ):
                     return True
-    return False
+    # Some CAD exports use outlines for all the printed headings. Only
+    # accept a short, centred title over a full serial, scale and date.
+    if (
+        stamp.confidence is not None
+        or stamp.left < 760
+        or stamp.top < 840
+        or before
+        or " ".join(w.token for w in after) not in {"DRAINAGE", "MANHOLE SCHEDULE"}
+    ):
+        return False
+    line = join(parts + after)
+    panel = [v for v in words if abs(v.cx - line.cx) < 92 and -6.8 * h < v.cy - line.cy < 12 * h]
+    if any(
+        v.token
+        in _REQUEST | {"NOT", "NO", "FOR", "PROPOSED", "DRAFT", "EXAMPLE", "REVISION", "FUTURE"}
+        for v in panel
+    ):
+        return False
+    lower = [v for v in panel if 1.5 * h < v.cy - line.cy]
+    return (
+        any(
+            re.fullmatch(r"\d{3,8}/[A-Z]{1,5}/[A-Z]{1,5}\d{2,6}", v.text)
+            and 1.5 * h < v.cy - line.cy < 4.2 * h
+            for v in lower
+        )
+        and any(re.fullmatch(r"1:\d{2,5}", v.text) for v in lower)
+        and any(re.fullmatch(r"\d{1,2}[/.-]\d{1,2}[/.-]\d{4}", v.text) for v in lower)
+        and any(
+            abs(join(r).cx - line.cx) < 2 * h and len(r) >= 2
+            for r in lines([v for v in panel if 2 * h < line.cy - v.cy < 6.5 * h])
+        )
+    )
 
 
 def status_hits(words, labels, method, *, framed=False):
@@ -1287,6 +1348,10 @@ def _continued_number(scope, label, stop):
         and not heading(w.text)
     ]
     markers = [w for w in words if w.text.endswith("-") or w.text.startswith("-")]
+    if any(w.text.endswith("_") for w in words):
+        # A filename printed on two lines can share a title block with
+        # another reference. Its final line is not a complete drawing ID.
+        return True, None
     if markers and all(w.text == "-" for w in markers):
         # A separate client-number row can contain a dash for "none".
         # It cannot extend a complete, inline structured serial across a new heading.

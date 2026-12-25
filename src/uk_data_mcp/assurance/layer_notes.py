@@ -38,7 +38,8 @@ _LAYER = re.compile(
     re.I,
 )
 _THICKNESS = re.compile(
-    r"(?:thick (?:grade )?(?:st\d|c\d{1,2}(?:/\d{2})?) concrete|blinding concrete|"
+    r"(?:thick (?:grade )?(?:st\d|c\d{1,2}(?:/\d{2})?) concrete|blinding(?: concrete)?|"
+    r"thick (?:gen ?[1-3](?: concrete)?|concrete)|"
     r"thick (?:concrete (?:base|slab|surround)|high density,? low|pre-coat aluminium|"
     r"galv(?:anised)?(?: fixed to)?|[a-z]{2,24} (?:[a-z]\d\+?|by others\.?|insulation))|"
     r"[a-z]{3,24} (?:[a-z]\d\+? )?insulation|(?:membrane|insulation|waterproofing) layer)",
@@ -140,6 +141,68 @@ def _layer(row, candidate, headings):
         join([tag, *tail]),
         context="Layer specification, confirm the installed thickness",
     )
+
+
+def _explicit_note(row, candidate):
+    """Accept complete short clauses with both size and subject printed.
+
+    Match the whole clause so a limit, instruction or second alternative
+    cannot silently become a single, unqualified value.
+    """
+    text = _text(row)
+    rules = (
+        (r"[Ø⌀]\d{2,4}(?:mm)? pipe [x×] " + _MM + r" thk\.?", "thickness", "Pipe wall thickness"),
+        (
+            r"(?:pcc )?(?:(?:hb|bn)\d? )?(?:dropped )?kerb (?:\(\d{2,4}[x×]\d{2,4} )?\(?"
+            + _MM
+            + r" upstand\)?(?: \(\d+m\)| at (?:vehicular|pedestrian)(?: crossings?)?\)?)?",
+            "height",
+            "Kerb upstand",
+        ),
+        (r"(?:\d{2,4}mm\)\. )?" + _MM + r" mounting height\.?", "height", "Mounting height"),
+        (_COUNT + r"stop lines? (?:are|is) " + _MM + r" wide\.?", "width", "Stop line width"),
+        (
+            _MM + r" dia\.? (?:traffic signal|cable) duct(?: \('[A-Z]' denotes number of ducts\))?",
+            "diameter",
+            "Duct diameter",
+        ),
+        (
+            _COUNT
+            + r"\d{1,3}mm (?:anti[ -]crack|steel|dowel) bars? "
+            + _MM
+            + r" long(?: to be placed)?",
+            "length",
+            "Bar length",
+        ),
+        (
+            r"pile embedment into (?:pile )?cap (?:to be )?" + _MM + r"\.?",
+            "depth",
+            "Pile embedment into cap",
+        ),
+        (
+            r"pile cut[ -]off level (?:to be )?"
+            + _MM
+            + r" below top of (?:pile )?cap(?: level)?\.?",
+            "depth",
+            "Cut-off below top of pile cap",
+        ),
+        (
+            r"(?:means of |provide )?" + _MM + r" thick (?:fibreboard|joint filler)"
+            r"(?:,? \(or polystyrene\))?,?(?: and [a-z ]{1,45})?",
+            "thickness",
+            "Joint filler thickness",
+        ),
+    )
+    for pattern, kind, label in rules:
+        m = re.fullmatch(pattern, text, re.I)
+        if not m:
+            continue
+        start = text.count(" ", 0, m.start(1))
+        fig = row[start]
+        if fig.text.lstrip("(").rstrip(".").lower() != m[1].lower() + "mm":
+            continue
+        yield from _report(candidate, kind, label, fig, m[1], join(row))
+        return
 
 
 def _sizes(row, candidate):
@@ -316,10 +379,74 @@ def _paired(rows, candidate):
             )
 
 
+def _pipe_size(row, text, candidate):
+    """A maximum depth or minimum cover does not qualify a separate diameter."""
+    if re.fullmatch(_MM + r" dia\.? max(?:imum)? depth \d+(?:\.\d+)?(?:m|mm)", text, re.I):
+        yield from _report(
+            candidate, "diameter", "Diameter beside maximum depth", row[0], row[0].text[:-2], row[1]
+        )
+    if re.fullmatch(
+        r"(?:a minimum cover of \d+mm is required above the crown of a )?"
+        r"[Ø⌀]\d{2,4}mm [x×] " + _MM + r" pipe\.?",
+        text,
+        re.I,
+    ):
+        diameter, thickness = row[-4], row[-2]
+        yield from _report(
+            candidate, "diameter", "Pipe diameter", diameter, diameter.text[1:-2], join(row[-4:])
+        )
+        yield from _report(
+            candidate,
+            "thickness",
+            "Pipe wall thickness",
+            thickness,
+            thickness.text[:-2],
+            join(row[-4:]),
+        )
+
+
+def _wrapped_courses(row, nearby, candidate):
+    text = _text(row)
+    surround = re.fullmatch(r"outline of " + _MM, text, re.I)
+    layers = re.fullmatch(_MM + r" (?:footway |road )?binder course with " + _MM, text, re.I)
+    if not (surround or layers):
+        return
+    first = row[0]
+    follow = [
+        r
+        for r in nearby
+        if abs(r[0].left - first.left) < first.height * 0.6
+        and 0.8 * first.height < r[0].cy - first.cy < 1.75 * first.height
+        and 0.7 * first.height < r[0].height < 1.4 * first.height
+    ]
+    if len(follow) != 1:
+        return
+    tail = follow[0]
+    if surround and _text(tail).lower() == "concrete surround":
+        yield from _report(
+            candidate, "thickness", "Concrete surround", row[-1], surround[1], join(tail)
+        )
+    if (
+        layers
+        and len(tail) >= 2
+        and _text(tail[:2]).lower() == "surface course"
+        and not _BLOCK.search(_text(tail))
+    ):
+        yield from _report(
+            candidate, "thickness", "Binder course", row[0], layers[1], join(row[1:-2])
+        )
+        yield from _report(
+            candidate, "thickness", "Surface course", row[-1], layers[2], join(tail[:2])
+        )
+
+
 def detail_sizes(rows, candidate):
     """Skip ambiguous clauses and limit work on dense plans."""
     useful = []
     headings = []
+    continuations = [
+        r for r in rows if 2 <= len(r) <= 16 and r[0].token in {"CONCRETE", "SURFACE"}
+    ][:80]
     for row in rows:
         if not 1 <= len(row) <= 26:
             continue
@@ -336,12 +463,16 @@ def detail_sizes(rows, candidate):
         text = _text(row)
         if _MATERIAL.fullmatch(text.rstrip(":")) and len(headings) < 120:
             headings.append(join(row))
-        if len(row) < 2 or len(text) > 235 or _BLOCK.search(text):
+        if len(row) < 2 or len(text) > 235:
             continue
         if not re.search(r"\d\s*(?:m\b|mm\b|cm\b)", text, re.I):
             continue
         if any(w.height < 1 or w.height > 30 for w in row):
             continue
+        yield from _pipe_size(row, text, candidate)
+        if _BLOCK.search(text):
+            continue
+        yield from _wrapped_courses(row, continuations, candidate)
         useful.append(row)
         if len(useful) >= 400:
             break
@@ -350,7 +481,11 @@ def detail_sizes(rows, candidate):
         yields.add(tuple(v["bbox"]))
         yield v
     for row in sorted(useful, key=lambda r: (r[0].cy, r[0].left)):
-        for v in (*_layer(row, candidate, headings), *_sizes(row, candidate)):
+        for v in (
+            *_layer(row, candidate, headings),
+            *_sizes(row, candidate),
+            *_explicit_note(row, candidate),
+        ):
             if tuple(v["bbox"]) not in yields:
                 yields.add(tuple(v["bbox"]))
                 yield v

@@ -11,8 +11,8 @@ from contextlib import chdir, closing
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
+from . import boxed_stamps, printed_codes, stamp_cells, stamps
 from . import dimensions as dim
-from . import printed_codes, stamp_cells, stamps
 from .issue_cells import history_hint, qualification
 from .title_block import (
     Word,
@@ -174,7 +174,7 @@ def _vertical_headers(text, raw, bounds, rotation):
                 yield m[1].lower(), join(glyphs, "")
 
 
-def _glyphs(page, watermarks=None, columns=None, title_spaces=None):
+def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=None):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -212,6 +212,16 @@ def _glyphs(page, watermarks=None, columns=None, title_spaces=None):
                 continue
             if -1 <= x < r <= 1001 and -1 <= y < b <= 1001 and b - y < 70:
                 chars.append(Word(char, x, y, r, b))
+                if horizontal is not None:
+                    # A diagonal spot level can pass through the loose box of
+                    # a horizontal dimension and contribute a plausible digit.
+                    # Keep the untouched stream for title and status context.
+                    a = pdf.raw.FPDFText_GetCharAngle(text, i)
+                    if (
+                        math.isfinite(a)
+                        and abs(math.remainder(math.degrees(a) + rotation, 360)) <= 2
+                    ):
+                        horizontal.append(chars[-1])
     w, h = page.get_size()
     return chars, h / w
 
@@ -628,6 +638,29 @@ def _grey_overprint(source, api, status):
         return {**images[0], "label": "Grey as-built overprint", "separate_mark": True}
 
 
+def _sheet_row(source, api):
+    """Confirm the complete sheet number twice within a labelled footer."""
+    row = (783, 890, 990, 994)
+    readings = []
+    for edge in (3350, 3450, 4400, 5100):
+        candidates = printed_codes.sheet_row(tess_words(api, region(source, row, edge), row))
+        if candidates:
+            readings.append(candidates)
+        if len(readings) >= 2 and all(len(v) == 2 for v in readings):
+            break
+    if len(readings) < 2:
+        return []
+    found = []
+    for key in ("drawing_id", "revision"):
+        values = [v for group in readings for v in group if v["key"] == key]
+        if len(values) < 2 or not all(_same_hit(values[0], v, 6) for v in values):
+            break
+        if max(v["confidence"] for v in values) < 80:
+            break
+        found.append(min(values, key=lambda v: v["confidence"]))
+    return found
+
+
 def _inset_code(words):
     """Read a seven-part, two-line number with all six printed dividers.
 
@@ -749,6 +782,27 @@ def _inset_record(source, api, frame, hints):
     fields, warnings = _inset_fields(source, api, frame)
     marks, flags = _inset_status(source, api, frame, hints)
     return fields + marks, warnings + flags
+
+
+def _inset_title(source, api, frame):
+    r, b = frame[2:]
+    rect = (r - 158, b - 142, r, b)
+    readings = []
+    for edge in (2540, 3030):
+        image = region(source, rect, edge)
+        words = tess_words(api, image, rect)
+        if status_warnings(words):
+            return
+        label = stamp_cells.inset_title(image, rect, words, _rulings(image, 0.60))
+        if not label:
+            return
+        entry = title_hit(
+            "document_type", label, "As-built drawing title in inset", "ocr", value="as-built"
+        )
+        entry["source_text"] = label.text
+        readings.append(entry)
+    if _same_hit(*readings, 3):
+        return min(readings, key=lambda v: v["confidence"])
 
 
 def _inset_status(source, api, frame, hints):
@@ -3546,7 +3600,8 @@ class Reader:
         raster = isinstance(source, Image.Image)
         if not raster:
             title_spaces = []
-            glyphs_all, aspect = _glyphs(source, watermarks, columns, title_spaces)
+            horizontal = []
+            glyphs_all, aspect = _glyphs(source, watermarks, columns, title_spaces, horizontal)
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
                 # Narrow the title search on dense maps. Keep the full page
@@ -3594,12 +3649,17 @@ class Reader:
                 and sum(c.text in "$%/!#@^*" for c in glyphs_all) >= len(glyphs_all) * 0.08
                 and sum(len(v.token) <= 1 for v in sheet_words) >= len(sheet_words) * 0.65
             )
-            if any(re.search(r"\d\d\.\.\d\d|\bOOvveerr", v.text) for v in sheet_words):
+            dimension_words = (
+                sheet_words
+                if len(horizontal) == len(glyphs_all)
+                else words_from_glyphs(horizontal, aspect)
+            )
+            if any(re.search(r"\d\d\.\.\d\d|\bOOvveerr", v.text) for v in dimension_words):
                 # Very loose font bounds can interleave adjacent schedule
                 # rows. Retry only the dimensions, preserving title context.
-                separate_rows = words_from_glyphs(glyphs_all, aspect, tolerance=0.35)
+                separate_rows = words_from_glyphs(horizontal, aspect, tolerance=0.35)
             else:
-                separate_rows = sheet_words
+                separate_rows = dimension_words
             outlined = (
                 not hits
                 and len(sheet_words) >= 350
@@ -3624,6 +3684,14 @@ class Reader:
             )
         )
         embedded = bool(inset and not hits and len(sheet_words) <= 180)
+        # An issue notice or caption in a report page can be its only
+        # selectable text. The actual drawing may be a separate image.
+        tokens = {v.token for v in sheet_words} if len(sheet_words) <= 100 else set()
+        viewing = {"VIEWING", "PURPOSES", "ONLY"} <= tokens
+        if viewing:
+            issues.append("check_viewing_copy")
+        caption = mixed_image and bool(tokens & {"FIGURE", "FIG", "APPENDIX", "PLATE"})
+        framed = (viewing or caption) and not hits and not status_warnings(sheet_words)
         status_cell = next(
             (
                 h
@@ -3668,6 +3736,7 @@ class Reader:
                 or pair
                 or serial
                 or verify_stamp
+                or framed
             )
             and (
                 tonal
@@ -3719,6 +3788,8 @@ class Reader:
                                 warnings.extend(further)
                         elif verify_stamp and not (allow_ocr or mixed_title):
                             extra, warnings = [], []
+                        elif framed and not allow_ocr:
+                            extra, warnings = [], []
                         elif any(v["key"] == "drawing_id" for v in hits):
                             extra, warnings = scan_stamp(source, api)
                             rescue(source, api, hits, warnings)
@@ -3727,6 +3798,27 @@ class Reader:
                         if verify_stamp and not any(v["key"] == "document_type" for v in extra):
                             if signed := _check_dated_stamp(source, api):
                                 extra.append(signed)
+                        if (
+                            (embedded or framed or (allow_ocr and not sheet_words))
+                            and not any(v["key"] == "document_type" for v in hits + extra)
+                            and "check_status_options" not in issues + warnings
+                        ):
+                            mark = boxed_stamps.read_frame(
+                                region(source, PAGE, 1780),
+                                lambda crop: tess_words(api, crop, PAGE),
+                                lambda box, size, degrees: restore_box(box, PAGE, size, degrees),
+                                tilted=embedded,
+                            )
+                            if mark:
+                                extra.append(mark)
+                                if viewing:
+                                    mark["label"] = "Framed as-built mark on viewing copy"
+                            elif embedded and (title := _inset_title(source, api, inset)):
+                                extra.append(title)
+                        if viewing and not any(
+                            v["key"] in {"drawing_id", "revision"} for v in hits + extra
+                        ):
+                            extra.extend(_sheet_row(source, api))
                         keys = {v["key"] for v in hits}
                         hits.extend(h for h in extra if h["key"] not in keys)
                         issues.extend(v for v in warnings if v not in issues)
@@ -3735,6 +3827,15 @@ class Reader:
                             issues.append("ocr_no_title_block")
                     except Exception:
                         issues.append("ocr_unreadable")
+        if any(v.text.endswith("_") for v in sheet_words):
+            headings = [v for v in anchors(sheet_words)[0] if v.top >= 550 and v.left >= 460]
+            if len(headings) > 1 and any(
+                w.text.endswith("_") and 0 < w.cy - a.cy < 40 and -3 <= w.left - a.left < 45
+                for a in headings[:10]
+                for w in sheet_words
+            ):
+                hits = [v for v in hits if v["key"] not in {"drawing_id", "revision"}]
+                issues.append("check_drawing_references")
         if any(
             h["key"] == "revision"
             and h["method"] == "ocr"

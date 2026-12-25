@@ -350,6 +350,12 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             )
             continue
         for number, key, label, value in _lines(content, spatial=bool(hits)):
+            if key in {"drawing_id", "revision"} and "check_drawing_references" in info.get(
+                "issues", []
+            ):
+                # Flattening a split filename can discard the leading
+                # line even when a different reference is also printed.
+                continue
             if key == "problem":
                 if not any(v["problem"] == label for v in issues):
                     issues.append({"problem": label, "page": page})
