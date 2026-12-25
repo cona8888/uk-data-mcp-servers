@@ -39,6 +39,7 @@ FRESH = check.PUBLIC / "scan-fresh-2026-12-25.json"
 CHECK = check.PUBLIC / "scan-check-2026-12-25.json"
 VERIFY = check.PUBLIC / "scan-verify-2026-12-25.json"
 A38 = check.PUBLIC / "scan-a38-2026-12-25.json"
+RELEASE = check.PUBLIC / "scan-release-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -103,6 +104,7 @@ HOSTS = check.HOSTS | {
     "www.mapledurwellupnately-pc.gov.uk",
     "www.transport.gov.scot",
     "www.wigan.gov.uk",
+    "www.gloucestershire.gov.uk",
 }
 GROUPS = ("new", "dene", "stress", "controls")
 RENDERS = ("mono", "faded", "degraded")
@@ -111,12 +113,14 @@ CONFIRM_SETS = ("confirm", "confirm_mono", "confirm_faded", "confirm_degraded")
 FRESH_SETS = ("fresh", "fresh_mono", "fresh_faded", "fresh_degraded")
 CHECK_SETS = ("check", "check_mono", "check_faded", "check_degraded")
 VERIFY_SETS = ("verify", "verify_mono", "verify_faded", "verify_degraded")
+RELEASE_SETS = ("release", "release_mono", "release_faded", "release_degraded")
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
     CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
     FRESH_SETS: (FRESH, "highways-fresh-20261225"),
     CHECK_SETS: (CHECK, "highways-check-20261225"),
     VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
+    RELEASE_SETS: (RELEASE, "highways-release-20261225"),
     ("a38",): (A38, "highways-blind-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
@@ -299,6 +303,19 @@ def continuation(cache, fetch):
         yield key, data, ref
 
 
+def practice_targets(name):
+    """Reference points on the practice sheet, in the coordinates shown to reviewers."""
+    positions = []
+    for kind, value, x, y in (("width", "1800", 183, 392), ("length", "24000", 426, 585)):
+        if name == "ccw":
+            x, y = y, 1000 - x
+        if name in {"skew", "pale_skew"}:
+            # The practice drawing is 10:7, rotated clockwise by 1.65 degrees.
+            x, y = round(x - (y - 500) * 0.7 * 0.0288), round(y + (x - 500) * 0.0288 / 0.7)
+        positions.append({"kind": kind, "value_mm": value, "centre": [x, y]})
+    return positions
+
+
 def samples(case, cache, fetch):
     if case == "a38":
         yield from continuation(cache, fetch)
@@ -328,14 +345,6 @@ def samples(case, cache, fetch):
     for name, im, truth in variants():
         if truth != (case == "stress"):
             continue
-        positions = []
-        for kind, value, x, y in (("width", "1800", 183, 392), ("length", "24000", 426, 585)):
-            if name == "ccw":
-                x, y = y, 1000 - x
-            if name in {"skew", "pale_skew"}:
-                # The practice drawing is 10:7, rotated clockwise by 1.65 degrees.
-                x, y = round(x - (y - 500) * 0.7 * 0.0288), round(y + (x - 500) * 0.0288 / 0.7)
-            positions.append({"kind": kind, "value_mm": value, "centre": [x, y]})
         yield (
             name,
             tiff(im),
@@ -343,7 +352,7 @@ def samples(case, cache, fetch):
                 "drawing_id": "BX-7216",
                 "revision": "C03",
                 "as_built": truth,
-                "dimensions": positions,
+                "dimensions": practice_targets(name),
             },
         )
 
