@@ -37,7 +37,18 @@ BLIND = check.PUBLIC / "scan-blind-2026-12-25.json"
 CONFIRM = check.PUBLIC / "scan-confirm-2026-12-25.json"
 FRESH = check.PUBLIC / "scan-fresh-2026-12-25.json"
 CHECK = check.PUBLIC / "scan-check-2026-12-25.json"
+VERIFY = check.PUBLIC / "scan-verify-2026-12-25.json"
 HOSTS = check.HOSTS | {
+    "bishopsitchington-pc.gov.uk",
+    "centralbeds.moderngov.co.uk",
+    "docs.planning.org.uk",
+    "llanharan-cc.gov.wales",
+    "stalbans.moderngov.co.uk",
+    "tameside.moderngov.co.uk",
+    "westsussex.moderngov.co.uk",
+    "www.nelincs.gov.uk",
+    "www.nottinghamshire.gov.uk",
+    "www.stoke.gov.uk",
     "api.threerivers.gov.uk",
     "consult.nottinghamshire.gov.uk",
     "eplanning.norfolk.gov.uk",
@@ -98,6 +109,16 @@ BLIND_SETS = ("blind", "blind_mono", "blind_faded", "blind_degraded")
 CONFIRM_SETS = ("confirm", "confirm_mono", "confirm_faded", "confirm_degraded")
 FRESH_SETS = ("fresh", "fresh_mono", "fresh_faded", "fresh_degraded")
 CHECK_SETS = ("check", "check_mono", "check_faded", "check_degraded")
+VERIFY_SETS = ("verify", "verify_mono", "verify_faded", "verify_degraded")
+PANELS = {
+    BLIND_SETS: (BLIND, "highways-blind-20261225"),
+    CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
+    FRESH_SETS: (FRESH, "highways-fresh-20261225"),
+    CHECK_SETS: (CHECK, "highways-check-20261225"),
+    VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
+    ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
+}
+PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
 DIMENSIONS = (
     "width",
     "length",
@@ -237,16 +258,8 @@ def scanned_copy(data, ref, case):
 
 
 def samples(case, cache, fetch):
-    if case in ("unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS, *CHECK_SETS):
-        source = (UNSEEN, "highways-panel-20261224")
-        if case in BLIND_SETS:
-            source = (BLIND, "highways-blind-20261225")
-        if case in CONFIRM_SETS:
-            source = (CONFIRM, "highways-confirm-20261225")
-        if case in FRESH_SETS:
-            source = (FRESH, "highways-fresh-20261225")
-        if case in CHECK_SETS:
-            source = (CHECK, "highways-check-20261225")
+    if case in PANEL_SOURCES:
+        source = PANEL_SOURCES[case]
         render = case.split("_", 1)[-1]
         for key, data, ref in check.sheets(case, cache, fetch, source=source, hosts=HOSTS):
             if render in RENDERS:
@@ -501,16 +514,9 @@ async def run(args):
             sets[case] = {"summary": summary(rows), "rows": rows}
             print(case, sets[case]["summary"], flush=True)
     sources = [f for f, case in [(PANEL, "dene"), (SOURCE, "new")] if case in sets]
-    if "unseen" in sets or any(case in sets for case in RENDERS):
-        sources.append(UNSEEN)
-    if any(case in sets for case in BLIND_SETS):
-        sources.append(BLIND)
-    if any(case in sets for case in CONFIRM_SETS):
-        sources.append(CONFIRM)
-    if any(case in sets for case in FRESH_SETS):
-        sources.append(FRESH)
-    if any(case in sets for case in CHECK_SETS):
-        sources.append(CHECK)
+    for cases, (path, _) in PANELS.items():
+        if set(cases).intersection(sets):
+            sources.append(path)
     return {
         "transport": "stdio",
         "sets": sets,
@@ -524,7 +530,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sets",
-        choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS, *CHECK_SETS),
+        choices=(*GROUPS, *PANEL_SOURCES),
         nargs="+",
         default=GROUPS,
     )
