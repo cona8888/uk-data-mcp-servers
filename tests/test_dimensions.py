@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
 from PIL import Image, ImageDraw
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import DecodedStreamObject, NameObject
 from test_title_block import encoded, problems, sheet, tiff
 
 from uk_data_mcp.assurance import dimensions as dim
@@ -19,6 +22,7 @@ from uk_data_mcp.assurance.review import review
 from uk_data_mcp.assurance.title_block import (
     Word,
     anchors,
+    competing_issue,
     conflicts_with_history,
     recognise,
     status_hits,
@@ -487,3 +491,250 @@ def test_weak_code_requires_two_agreeing_full_rechecks(monkeypatch):
             rec, "recognise", lambda *args: [{**hit, "value": next(values), "confidence": 96}]
         )
         assert rec._confirm_components(source, None, hit) is expected
+
+
+@pytest.mark.parametrize("role", ["returned", "survey", "photo_record"])
+def test_qualified_stamp_keeps_basis_and_demands_corroboration(monkeypatch, role):
+    words = line("AS BUILT DRAWING", x=760, y=655, height=10, score=93)
+    for i, text in enumerate(
+        [
+            "BASED ON INFORMATION PROVIDED",
+            "BY THE CONTRACTOR NOT AS BUILT",
+            "TOPOGRAPHICAL SURVEY INFORMATION",
+        ],
+        1,
+    ):
+        words += line(text, x=760, y=655 + 11 * i, height=7, score=95)
+    [hit] = status_hits(words, [], "ocr")
+    note = hit["record_note"]
+    assert note["basis"] == "contractor_survey_disclaimer"
+    assert "NOT AS BUILT TOPOGRAPHICAL SURVEY" in note["raw"]
+    assert note["bbox"][3] > hit["bbox"][3]
+    assert not status_hits(words + line("CANCELLED", x=760, y=642, height=9), [], "ocr")
+    cell = line("Drawing Status", x=772, y=820, height=6) + line("FOR CONSTRUCTION", x=800, y=830)
+    issue = competing_issue(cell, "layout")
+    assert issue["raw"] == "FOR CONSTRUCTION"
+    assert not competing_issue(line("FOR CONSTRUCTION"), "layout")
+    hit["issue_cell"] = issue
+    pack = example("highways", "revised")
+    docs = extract_documents(pack["documents"])
+    docs[role] = _extract(
+        {
+            "pages": [""],
+            "regions": [{"hits": [hit], "issues": ["check_record_basis", "check_issue_conflict"]}],
+        },
+        role,
+        "test-hash",
+        "test",
+    )
+    monkeypatch.setattr("uk_data_mcp.assurance.review.extract_documents", lambda _: docs)
+    report = review(**pack)
+    assert all(not c["proposed_edit"] for c in report["comparisons"])
+    query = next(q["query"] for q in report["queries"] if q["field"] == role)
+    assert "independent survey" in query and "authorised issue history" in query
+    note["raw"] += " <script>"
+    html = export(report, "report").decode()
+    assert "Record qualification" in html and "FOR CONSTRUCTION" in html
+    assert "TOPOGRAPHICAL SURVEY" in html and "&lt;script&gt;" in html
+    assert "<script>" not in html
+
+
+def test_construction_disclaimer_retains_the_printed_words():
+    words = line("AS BUILT DRAWING", x=755, y=600)
+    for i, text in enumerate(
+        [
+            "THIS DRAWING IS THE FINAL",
+            "CONSTRUCTION ISSUE AND DOES NOT",
+            "PURPORT TO BE A SURVEY RECORD",
+            "OF THE WORKS AS CONSTRUCTED",
+        ],
+        1,
+    ):
+        words += line(text, x=755, y=600 + i * 10, height=7)
+    [item] = status_hits(words, [], "layout")
+    assert "DOES NOT PURPORT" in item["record_note"]["raw"]
+    assert item["record_note"]["basis"] == "survey_disclaimer"
+    assert not status_warnings(line("VOID AREA BENEATH"))
+    assert status_warnings(line("VOID")) == ["check_void"]
+    assert not status_warnings(line("CONSTRUCTION RECORD OF THE WORKS AS CONSTRUCTED"))
+
+
+def diagonal(text, *, labelled=False, invisible=False):
+    src = PdfReader(io.BytesIO(sheet("BX-29881")))
+    writer = PdfWriter()
+    page = writer.add_page(src.pages[0])
+    commands = page.get_contents().get_data() if labelled else b""
+    stream = DecodedStreamObject()
+    stream.set_data(
+        commands
+        + (
+            f"\nBT /F1 95 Tf {3 if invisible else 0} Tr 0.766 0.643 -0.643 0.766 500 550 Tm ({text}) Tj ET"
+        ).encode("ascii")
+    )
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    data = io.BytesIO()
+    writer.write(data)
+    with pdfium.PdfDocument(data.getvalue()) as doc:
+        return rec.Reader().examine(doc[0], allow_ocr=False, show=False)
+
+
+def test_large_diagonal_wording_is_only_a_hint_without_an_independent_mark():
+    info = diagonal("AS BUILT")
+    assert not info["hits"] and "check_watermark" in info["issues"]
+    assert "check_stamp_text" in info["issues"] and info["stamp_hints"][0]["review_required"]
+    info = diagonal("AS BUILT", labelled=True)
+    assert len([h for h in info["hits"] if h["key"] == "document_type"]) == 2
+    [mark] = [h for h in info["hits"] if h["label"] == "Diagonal as-built watermark"]
+    assert mark["source_text"] == "AS BUILT"
+    assert mark["bbox"][0] < 300 and mark["bbox"][2] > 395
+    assert not info["stamp_hints"]
+    assert not diagonal("AS BUILT", invisible=True)["stamp_hints"]
+
+
+@pytest.mark.parametrize(
+    "phrase", ["NOT AS BUILT", "DRAFT AS BUILT", "AS BUILT REQUIRED", "AS BUILT.dwg"]
+)
+def test_diagonal_negation_and_requests_are_ignored(phrase):
+    info = diagonal(phrase)
+    assert "check_watermark" not in info["issues"]
+    assert not info["hits"] and not info["stamp_hints"]
+
+
+def test_ambiguous_ratio_or_time_does_not_supply_a_drawing_number():
+    def headers(value):
+        return (
+            line("Drawing No", x=800, y=904)
+            + line(value, x=800, y=918)
+            + line("Rev", x=848, y=904)
+            + line("A", x=848, y=918)
+        )
+
+    for val in ["100:20", "12:30", "1:5000", "2026:102"]:
+        assert "drawing_id" not in {h["key"] for h in recognise(headers(val), "layout")}
+    assert "drawing_id" not in {h["key"] for h in recognise(headers("6459:03"), "ocr")}
+    assert "6459:03" in {h["value"] for h in recognise(headers("6459:03"), "layout")}
+    doc = _extract({"pages": ["Drawing No: 6459:03"]}, "x", "digest", "test")
+    assert doc["fields"]["drawing_id"]["state"] == "invalid"
+
+
+def test_numbers_in_notes_schedules_and_ambiguous_comma():
+    [item] = dim.labelled(line("Rocker pipe (600 mm length)"), "layout")
+    assert (item["kind"], item["value_mm"], item["context"]) == ("length", "600", "Pipe detail")
+    for s in [
+        "Rocker pipe (600 length)",
+        "Rocker pipe (600-900 mm length)",
+        "Rocker pipe (600 mm length) typical",
+        "Rocker pipe (600 mm length",
+    ]:
+        assert not list(dim.labelled(line(s), "layout"))
+    [item] = dim.labelled(line("Proposed 6m high Street Lighting Column"), "layout")
+    assert item["kind"] == "height" and item["value_mm"] == "6000" and "Proposed" in item["context"]
+    [item] = dim.labelled(line("Drainage to be 100mm dia. laid"), "layout")
+    assert item["kind"] == "diameter" and item["context"]
+    assert not list(dim.labelled(line("Length 11,600m", score=98), "ocr"))
+    [item] = dim.labelled(line("Length 11,600 mm", score=98), "ocr")
+    assert item["value_mm"] == "11600"
+
+
+def test_matching_form_does_not_clear_distinct_review_context():
+    [item] = dim.labelled(line("Width 2800 mm"), "layout")
+    item["context"] = "Schedule"
+    doc = _extract(
+        {"pages": ["Width: 2800 mm"], "regions": [{"dimensions": [item]}]}, "x", "sha", "form"
+    )
+    assert "check_dimension" in problems(doc)
+    assert not doc["dimensions"][0].get("also_in_text")
+
+
+def test_faint_scan_maps_nested_evidence_to_original_coordinates():
+    box = [725, 750, 785, 763]
+    mark = {
+        "method": "ocr",
+        "bbox": box,
+        "record_note": {"bbox": box},
+        "issue_cell": {"method": "ocr", "bbox": box},
+    }
+    rec._original(mark, (3200, 2100), 1.7)
+    assert mark["bbox"] == mark["record_note"]["bbox"] == mark["issue_cell"]["bbox"]
+    assert mark["bbox"] != box and mark["page_deskew_degrees"] == 1.7
+    assert mark["contrast_adjusted"]
+
+
+def test_dense_cad_text_limit_retains_review_only_layout(monkeypatch):
+    from uk_data_mcp.assurance import _pdf_worker
+
+    monkeypatch.setattr(_pdf_worker, "MAX_PATH_STEPS", -1)
+    data = _pdf_worker.read_one(encoded(sheet("AB-10013")), rec.Reader(), False)
+    assert data["pages"] == [None]
+    doc = _extract(data, "doc", "digest", "pdf")
+    assert "check_cad_text_limit" in problems(doc)
+    assert doc["fields"]["drawing_id"]["review_required"]
+    assert all(o["line"] is None for v in doc["fields"].values() for o in v["occurrences"])
+
+
+def test_identical_schedule_rows_with_explicit_diameter_and_independent_depth():
+    def row(y, *cells):
+        return [Word(value, x - 2, y - 3, x + 2, y + 3) for x, value in cells]
+
+    headings = (
+        row(200, (401, "MANHOLE"), (409, "SCHEDULE"))
+        + row(
+            206,
+            (364, "DEPTH"),
+            (371, "TO"),
+            (386, "COVER"),
+            (406, "INVERT"),
+            (430, "CHAMBER"),
+            (466, "COVER"),
+        )
+        + row(
+            212,
+            (364, "INVERT"),
+            (371, "(m)"),
+            (390, "LEVEL"),
+            (410, "LEVEL"),
+            (436, "SIZE"),
+            (443, "(mm)"),
+        )
+    )
+    cells = [(367, "0.875m"), (386, "91.300m"), (406, "90.420m"), (437, "1200"), (442, "Ø")]
+    sheet = headings + row(218, (350, "MH1"), *cells) + row(224, (350, "MH2"), *cells)
+    readings = rec._dimensions(None, sheet, None, [])
+    assert [(h["kind"], h["value_mm"]) for h in readings] == [
+        ("depth", "875"),
+        ("diameter", "1200"),
+    ] * 2
+    assert [h["context"].split()[-1] for h in readings] == ["MH1", "MH1", "MH2", "MH2"]
+    assert readings[1]["unit_basis"] == "table_heading"
+    assert readings[1]["unit_note"]["raw"] == "SIZE (mm)"
+    assert not list(dim._manholes(headings + row(218, (350, "MH2"), *cells[1:])))
+    [depth] = dim._manholes(headings + row(218, (350, "MH2"), *cells[:-1]))
+    assert depth["value_mm"] == "875"
+
+
+def test_repeated_sideways_stamp_cannot_supply_a_damaged_number(monkeypatch):
+    im = Image.new("L", (710, 1000), 0)
+
+    def words(*args):
+        return [
+            Word("AS", 902, 895, 912, 904, 96),
+            Word("BUILT", 915, 895, 937, 904, 97),
+            Word("?1234-ABC-ZZ-XX-DR-A-2000", 855, 962, 958, 970, 42),
+            Word("AB", 974, 962, 980, 970, 97),
+        ]
+
+    monkeypatch.setattr(rec, "tess_words", words)
+    [item], issues = rec._sideways(im, None)
+    assert "check_orientation" in issues
+    assert item["key"] == "document_type" and item["bbox"] == [96, 902, 105, 937]
+    monkeypatch.setattr(rec, "tess_words", lambda *args: words()[:2])
+    assert rec._sideways(im, None) == ([], [])
+
+
+def test_large_faint_tiff_has_bounded_working_copy_and_preserves_source():
+    page = Image.new("L", (5200, 3300), 255)
+    ImageDraw.Draw(page).rectangle((3900, 2500, 4950, 3150), outline=244, width=11)
+    working, _, adjusted = rec._prepare_scan(page)
+    assert adjusted and max(working.size) <= 4350
+    assert working.width * working.height < 16_000_000
+    assert working.getextrema()[0] < 130 and page.getextrema() == (244, 255)

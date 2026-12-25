@@ -228,6 +228,9 @@ def _lines(content, spatial=False):
                 continue
             key = NAMES[match[1].lower()]
             value = match[3].strip()
+            if spatial and key in {"drawing_id", "revision"} and heading(value):
+                # Two flattened headers can each end in a colon.
+                continue
             if (
                 spatial
                 and key == "drawing_id"
@@ -289,7 +292,16 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             if key not in {"drawing_id", "revision", "document_type"}:
                 raise ValueError("Only title metadata can be read from a region.")
             try:
-                normalised = _normalise(key, value)
+                if (
+                    key == "drawing_id"
+                    and hit.get("method") == "layout"
+                    and re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{2}", value)
+                ):
+                    # Only the paired native title cell supports this syntax.
+                    # A colon in a general form remains ambiguous with a ratio.
+                    normalised = value
+                else:
+                    normalised = _normalise(key, value)
             except ValueError:
                 normalised = None
             occurrence = {k: v for k, v in hit.items() if k not in {"key", "value"}}
@@ -303,6 +315,8 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
         if count > MAX_FIELDS:
             break
         if content is None or not content.strip():
+            if content is None and "check_cad_text_limit" in info.get("issues", []):
+                continue
             issues.append(
                 {"problem": "page_unreadable" if content is None else "no_text", "page": page}
             )
@@ -345,6 +359,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
         if (
             d["method"] == "layout"
             and d["unit_basis"] == "value"
+            and not d.get("context")
             and any(
                 o["page"] == d["page"]
                 and o["normalised"] == d["value_mm"]

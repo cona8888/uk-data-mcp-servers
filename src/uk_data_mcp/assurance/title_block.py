@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
+from functools import cached_property
 from statistics import median
 
 
@@ -32,7 +33,7 @@ class Word:
     def cx(self):
         return (self.left + self.right) / 2
 
-    @property
+    @cached_property
     def token(self):
         return re.sub("[^A-Z0-9]", "", self.text.upper())
 
@@ -49,7 +50,7 @@ def join(words, sep=" "):
     )
 
 
-def lines(words):
+def lines(words, *, tolerance=0.61):
     """Group by vertical centre. Ignore isolated specks when estimating the baseline."""
     rows = []
     # Match compatible baselines, not just the preceding item in the PDF.
@@ -57,7 +58,7 @@ def lines(words):
     for w in sorted(words, key=lambda t: (t.cy, t.left)):
         for row in reversed(rows[-8:]):
             anchor = row[0]
-            if w.cy - anchor.cy <= max(0.65, 0.61 * min(anchor.height, w.height)) and max(
+            if w.cy - anchor.cy <= max(0.65, tolerance * min(anchor.height, w.height)) and max(
                 anchor.height, w.height
             ) <= 2.6 * min(anchor.height, w.height):
                 row.append(w)
@@ -67,10 +68,10 @@ def lines(words):
     return [sorted(row, key=lambda w: w.left) for row in rows]
 
 
-def words_from_glyphs(chars, aspect, *, spacing=0.16):
+def words_from_glyphs(chars, aspect, *, spacing=0.16, tolerance=0.61):
     """Reconstruct runs without trusting the PDF content stream's reading order."""
     out = []
-    for row in lines(chars):
+    for row in lines(chars, tolerance=tolerance):
         run = []
         gap = max(0.15, median(w.height for w in row) * aspect * spacing)
         for w in row:
@@ -532,6 +533,134 @@ def _record_heading(row, i, parts, stamp, words):
             return stamp
 
 
+def _record_note(row, i, parts, stamp, words):
+    """Keep the basis of a record drawing attached to its printed mark.
+
+    Read complete statements in the same panel. A reference to an as-built,
+    history entry or instruction to submit one does not qualify.
+    """
+    h = stamp.height
+    if h < 4 or not reliable(stamp, 85) or stamp.left < 490:
+        return
+    if any(v.token and -1 <= stamp.left - v.right < max(16, h * 2) for v in row[:i]):
+        return
+    # A smaller note can be centred below a large mark. The panel can also
+    # start with a small "AS BUILT DRAWING" heading and a full-width note.
+    area = [
+        v
+        for v in words
+        if stamp.left - min(36, 2.7 * h) <= v.left <= stamp.right + min(145, max(108, h * 9))
+        and -0.45 * h <= v.cy - stamp.cy <= 5.5 * h
+        and 0.28 <= v.height / h <= 1.6
+    ]
+    if len(area) > 90:
+        return
+    text = [v for r in lines(area) for v in r if v.token]
+    if not text or text[0] != parts[0]:
+        return
+    tokens = " ".join(v.token for v in text)
+    basis = None
+    pattern = (
+        r"AS ?BUILT DRAWING THIS DRAWING IS THE FINAL CONSTRUCTION ISSUE "
+        r"AND DOES NOT PURPORT TO BE A SURVEY RECORD OF THE WORKS AS CONSTRUCTED\b"
+    )
+    if match := re.match(pattern, tokens):
+        basis = "survey_disclaimer"
+    elif match := re.match(
+        r"AS ?BUILT DRAWING (?:BASED ON|(?:DRAWING )?REFLECTS AS ?BUILT) "
+        r"INFORMATION (?:PROVIDED|SUPPLIED) BY THE CONTRACTOR"
+        r"( NOT AS ?BUILT (?:TOPOGRAPHICAL )?SURVEY INFORMATION)?\b",
+        tokens,
+    ):
+        basis = "contractor_survey_disclaimer" if match[1] else "contractor"
+    if not basis:
+        return
+    excerpt = text[: len(match[0].split())]
+    if any(not reliable(v, 70) for v in excerpt):
+        return
+    # Don't extend into another issue row, accept a cropped negation,
+    # or turn a wrapped cancellation into a record.
+    if any(
+        v not in excerpt
+        and v.token in _REQUEST | {"NO", "NON", "PRELIMINARY", "FOR"}
+        and stamp.left - 2.2 * h <= v.left <= stamp.right + 3 * h
+        and -1.65 * h < v.cy - stamp.cy <= 2.1 * h
+        for v in words
+    ):
+        return
+    note = join(excerpt)
+    return {"basis": basis, "bbox": bbox(note), "raw": note.text[:220]}
+
+
+def _second_title_line(words, stamp):
+    """A proposed *subject* above a separate record line in a labelled title."""
+    h = stamp.height
+    above = [
+        v
+        for v in words
+        if 0.75 < (stamp.cy - v.cy) / h < 1.75
+        and abs(v.left - stamp.left) <= 85
+        and reliable(v, 88)
+    ]
+    for group in lines(above):
+        for q in range(len(group) - 2):
+            a, b, c = group[q : q + 3]
+            if (
+                a.token == "TITLE"
+                and b.token == "PROPOSED"
+                and c.token in {"DRAINAGE", "LAYOUT", "ROAD", "SITE", "HIGHWAY", "WORKS"}
+                and abs(b.left - stamp.left) < max(1.5, h / 2)
+                and 0 < b.left - a.right < 3 * h
+                and 0 < c.left - b.right < h
+            ):
+                return True
+    return False
+
+
+def _subject_title(words, row, i, parts, stamp):
+    """An explicit drawing title ending in 'as builts', with no following instruction."""
+    if not i or row[i - 1].token not in {"DRAINAGE", "SURVEY", "HIGHWAY", "DRAIN", "WATER"}:
+        return False
+    subject = row[i - 1]
+    if (
+        stamp.height < 5
+        or stamp.top < 610
+        or not reliable(stamp, 88)
+        or not reliable(subject, 87)
+        or not 0 < stamp.left - subject.right < stamp.height
+        or any(v.token and 0 <= subject.left - v.right < stamp.height * 1.7 for v in row[: i - 1])
+        or any(
+            v.token and 0 <= v.left - stamp.right < stamp.height * 2 for v in row[i + len(parts) :]
+        )
+    ):
+        return False
+    context = [
+        v
+        for v in words
+        if subject.left - 15 < v.left < stamp.right + 45
+        and abs(stamp.cy - v.cy) <= 3 * stamp.height
+    ]
+    if any(
+        v.token in _REQUEST | {"FOR", "PLEASE", "SUBMIT"}
+        or v.token == "NO"
+        and not v.text.endswith((".", ":"))
+        for v in context
+    ):
+        return False
+    for group in lines(context):
+        for a, b in zip(group, group[1:]):
+            if (
+                a.token == "DRAWING"
+                and b.token == "TITLE"
+                and 0 < stamp.cy - a.cy < 2.7 * stamp.height
+                and abs(a.left - subject.left) < 6
+                and reliable(a, 83)
+                and reliable(b, 83)
+            ):
+                return True
+    return False
+
+
 def status_hits(words, labels, method):
     found = []
     # A form can have both a checklist and a larger, separate record mark.
@@ -546,7 +675,27 @@ def status_hits(words, labels, method):
             stamp = join(parts)
             rest = row[:i] + row[i + len(parts) :]
             # A mention in the revision history, a note or a filename is not a status.
-            if not reliable(stamp, 65) or _status_choice(words, stamp):
+            if not reliable(stamp, 65):
+                continue
+            note = _record_note(row, i, parts, stamp, words)
+            if note:
+                item = hit(
+                    "document_type", stamp, "Qualified as-built mark", method, value="as-built"
+                )
+                item.update(source_text=stamp.text, record_note=note, separate_mark=True)
+                found.append(item)
+                continue
+            second = (
+                method == "layout"
+                and stamp.top > 650
+                and stamp.height >= 5
+                and not any(
+                    v.token and min(abs(v.right - stamp.left), abs(v.left - stamp.right)) < 18
+                    for v in rest
+                )
+                and _second_title_line(words, stamp)
+            )
+            if _status_choice(words, stamp) and not second:
                 continue
             # A wrapped request or cancellation can appear directly below
             # a would-be mark. Never promote the heading in isolation.
@@ -639,6 +788,8 @@ def status_hits(words, labels, method):
                 )
             )
             explicit = _record_heading(row, i, parts, stamp, words)
+            if not explicit and _subject_title(words, row, i, parts, stamp):
+                explicit = stamp
             if not (explicit or title) and any(
                 x.token not in {"STATUS", "STAGE"} for x in adjacent
             ):
@@ -702,6 +853,7 @@ def status_hits(words, labels, method):
             if (
                 below
                 or explicit
+                or second
                 or inline
                 or title
                 or separate
@@ -714,8 +866,11 @@ def status_hits(words, labels, method):
                 )
                 item["source_text"] = (explicit or stamp).text
                 if explicit is stamp:
-                    item["label"] = "As-built survey title"
-                if separate or labelled_status:
+                    item["label"] = "As-built drawing title"
+                if second:
+                    item["label"] = "As-built line under proposed title"
+                    item["mixed_title"] = True
+                if separate or labelled_status or second:
                     item["separate_mark"] = True
                 found.append(item)
     return found
@@ -924,7 +1079,15 @@ def _fused_number(words):
 
 def ambiguous_ocr_number(text):
     """Withhold high-risk letters at prefix/serial boundaries and between digits."""
-    return bool(re.search(r"^[A-Z]{1,3}[OI][0-9]{2,}", text) or re.search(r"[0-9][OI][0-9]", text))
+    return bool(
+        re.search(r"^[A-Z]{1,3}[OI][0-9]{2,}", text)
+        or re.search(r"[0-9][OI][0-9]", text)
+        # A slash followed by a word may be just the first part of a description.
+        or re.search(r"[/_-][A-Za-z][a-z]{3,}$", text)
+        or text.count("-") >= 4
+        and re.search(r"-[A-Za-z0-9]$", text)
+        or re.search(r"\.(?:pdf|dxf|dwg|dgn)$", text, re.I)
+    )
 
 
 def _confusable(text):
@@ -1188,6 +1351,21 @@ def recognise(words, method, extra_cells=()):
                     hits.append(hit("revision", codes[0], "Revision", method))
             continue
         if sum(w.token in {"ORIGINATOR", "LOCATION", "VOLUME", "ROLE"} for w in scope) >= 2:
+            # Some exports keep the *entire* number in one native text run,
+            # above an otherwise divided code table. Never stitch missing cells.
+            if method == "layout":
+                whole = [
+                    w
+                    for w in scope
+                    if re.fullmatch(r"[A-Z0-9._]{2,16}(?:-[A-Z0-9_]{1,14}){5,9}-\d{1,7}", w.text)
+                    and w.height > ident.height
+                    and w.cy - ident.cy < 22
+                    and w.left - ident.left < 20
+                    and w.right < stop
+                    and drawing_number(w.text)
+                ]
+                if len(whole) == 1:
+                    hits.append(hit("drawing_id", whole[0], "Drawing number", method))
             continue
         if method == "layout":
             continued, code = _continued_number(scope, ident, stop)
@@ -1199,10 +1377,52 @@ def recognise(words, method, extra_cells=()):
         if prefix_code:
             hits.append(hit("drawing_id", prefix_code, "Drawing number (components)", method))
             continue
+        if method == "layout" and neighbours and ident.token in {"DRAWINGNO", "DRAWINGNUMBER"}:
+            # A short numerical serial needs a separate sheet counter,
+            # a drawing heading, and an aligned revision column.
+            sheets = [
+                v
+                for v in words
+                if v.token == "SHEET" and ident.right < v.left < stop and abs(v.cy - ident.cy) < 5
+            ]
+            if len(sheets) == 1:
+                cells = [
+                    v
+                    for v in near_words(ident, words, sheets[0].left)
+                    if re.fullmatch("[0-9]{3,4}", v.text) and abs(v.left - ident.left) < 4
+                ]
+                if len(cells) == 1:
+                    num = cells[0]
+                    counter = sorted(
+                        [
+                            v
+                            for v in words
+                            if sheets[0].left - 2 <= v.left < stop
+                            and abs(v.cy - num.cy) < num.height / 2
+                        ],
+                        key=lambda v: v.left,
+                    )
+                    if re.fullmatch(r"\d{1,3} of \d{1,3}", " ".join(w.text for w in counter), re.I):
+                        hits.append(
+                            hit(
+                                "drawing_id", num, "Drawing number (sheet counter separate)", method
+                            )
+                        )
+                        continue
         choices = [
             w
             for w in near_words(ident, words, stop)
-            if drawing_number(w.text)
+            if (
+                drawing_number(w.text)
+                or (
+                    method == "layout"
+                    and re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{2}", w.text)
+                    and any(
+                        abs(v.cy - ident.cy) < 8 and 0 < v.left - w.right < 25 for v in neighbours
+                    )
+                )
+            )
+            and not re.search(r"\.(?:dwg|dxf|dgn|pdf)$", w.text, re.I)
             and reliable(w, 70)
             and w.height >= ident.height * 0.60
             and not any(
@@ -1269,9 +1489,79 @@ def recognise(words, method, extra_cells=()):
     return result[:16]
 
 
+def competing_issue(words, method):
+    """Check the actual issue cell, away from the construction history and notes."""
+    labels = [w for w in words if w.token in {"STATUS", "SUITABILITY", "STAGE"} and reliable(w, 80)]
+    if not labels:
+        return
+    for row in lines(words):
+        for i, w in enumerate(row):
+            if w.token not in {"CONSTRUCTION", "TENDER", "PRELIMINARY", "DRAFT", "PROPOSED"}:
+                continue
+            start = i
+            if i and row[i - 1].token == "FOR" and 0 <= w.left - row[i - 1].right < w.height:
+                start -= 1
+            phrase = join(row[start : i + 1])
+            if not reliable(phrase, 85) or phrase.height < 4:
+                continue
+            if (i + 1 < len(row) and row[i + 1].left - w.right < w.height) or (
+                start
+                and row[start - 1].token not in {"STATUS", "STAGE", "SUITABILITY"}
+                and phrase.left - row[start - 1].right < w.height
+            ):
+                continue
+            for label in labels[:18]:
+                if (
+                    0 < phrase.cy - label.cy < 24
+                    and -28 <= phrase.left - label.left < 34
+                    and phrase.height >= label.height * 0.85
+                    and phrase.top >= label.bottom - label.height * 0.2
+                ) or (
+                    abs(label.cy - phrase.cy) < phrase.height / 2
+                    and 0 < phrase.left - label.right < 16
+                ):
+                    return {"raw": phrase.text, "method": method, "bbox": bbox(phrase)}
+
+
+def _listed_option(words):
+    # A word such as "constructed" in a sentence can align with unrelated
+    # "information". Require a complete as-built phrase for a choice.
+    if not any(w.token in STAMP | {"AS"} for w in words):
+        return False
+    for row in lines(words):
+        for i, w in enumerate(row):
+            if w.token not in STAMP | {"AS"}:
+                continue
+            parts = _stamp_words(row, i)
+            if not parts or not _status_choice(words, join(parts)):
+                continue
+            if i and row[i - 1].token in {"NOT", "WORKS", "PROVIDE", "REFLECTS"}:
+                continue
+            end = i + len(parts)
+            if end < len(row) and row[end].token in {"DRAWING", "INFORMATION", "SURVEY"}:
+                continue
+            if any(
+                re.fullmatch(r"\d{1,4}[./-]\d{1,2}[./-]\d{1,4}", v.text) and abs(v.cx - w.cx) < 100
+                for v in row
+            ):
+                continue
+            return True
+    return False
+
+
 def status_warnings(words):
     """Surface literal adverse issue marks. Absence never certifies a current issue."""
-    options = any(w.token in STAMP | BUILT and _status_choice(words, w) for w in words)
+    options = _listed_option(words)
+    # A civil detail can say "void area" or "void filled". Keep the
+    # standalone cancellation and avoid treating these as issue stamps.
+    physical = {
+        a
+        for row in (lines(words) if any(w.token == "VOID" for w in words) else [])
+        for a, b in zip(row, row[1:])
+        if a.token == "VOID"
+        and b.token in {"AREA", "FILLED", "BENEATH", "RATIO", "SPACE"}
+        and 0 < b.left - a.right < a.height
+    }
     return sorted(
         ({"check_status_options"} if options else set())
         | {
@@ -1280,6 +1570,7 @@ def status_warnings(words):
             if w.token
             in {"SUPERSEDED", "WITHDRAWN", "OBSOLETE", "CANCELLED", "PRELIMINARY", "VOID"}
             and reliable(w, 75)
+            and w not in physical
             and not (options and w.token == "PRELIMINARY")
             and w.height >= 5
         }

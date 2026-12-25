@@ -9,7 +9,7 @@ from dataclasses import replace
 from PIL import Image
 
 from .drawing import measurement, mm
-from .title_block import bbox, join, reliable
+from .title_block import bbox, join, lines, reliable
 
 MAX_PER_PAGE = 12
 MAX_PER_DOCUMENT = 24
@@ -176,6 +176,10 @@ def unit_notes(words, method):
 
 
 def _candidate(kind, label, fig, number, unit, basis, method, *, note=None, ref=None):
+    # A speck can turn a metric decimal into a thousands separator.
+    # OCR cannot distinguish e.g. 11.600m from 11,600m reliably.
+    if method == "ocr" and unit in {"m", "km"} and "," in number:
+        return
     try:
         converted = mm(measurement(number + unit, kind))
     except ValueError:
@@ -293,9 +297,13 @@ def _header_pairs(rows, method, threshold):
     headers = [
         (join(row), m[1].lower())
         for row in rows
-        if len(row) == 2
+        if len(row) in {2, 3}
         and row[0].token == "DIMENSIONS"
-        and (m := re.fullmatch(r"\((mm|cm|m|km)\):?", row[1].text, re.I))
+        and (
+            m := re.fullmatch(
+                r"\((?:in )?(mm|cm|m|km)\):?", " ".join(v.text for v in row[1:]), re.I
+            )
+        )
         and reliable(join(row), 86)
     ][:24]
     if not headers:
@@ -345,6 +353,36 @@ def _header_pairs(rows, method, threshold):
                 yield item
 
 
+def _pipe_detail(row, method):
+    """A complete parenthesised pipe annotation carries its own unit."""
+    if len(row) not in (4, 5) or [w.token for w in row[:2]] != ["ROCKER", "PIPE"]:
+        return
+    if not reliable(join(row), 85) or not re.fullmatch(r"length\)", row[-1].text, re.I):
+        return
+    fig = join(row[2:-1])
+    number = re.fullmatch(r"\((\d{1,5}(?:\.\d{1,3})?) ?(mm|m|cm)", fig.text, re.I)
+    if not number:
+        return
+    item = _candidate(
+        "length",
+        "Rocker pipe length",
+        fig,
+        number[1],
+        number[2].lower(),
+        "value",
+        method,
+        ref=join(row),
+    )
+    if item:
+        yield {**item, "context": "Pipe detail"}
+
+
+def pipe_details(words, method):
+    if any(w.token == "ROCKER" for w in words):
+        for row in _segments(words):
+            yield from _pipe_detail(row, method)
+
+
 def _postfix(row, method, threshold):
     """Keep units and the named object in callouts such as '130mm diameter bit'."""
     for i, fig in enumerate(row[:-1]):
@@ -352,6 +390,53 @@ def _postfix(row, method, threshold):
         if not number or not number[2] or not reliable(fig, threshold):
             continue
         word = row[i + 1]
+        # A diameter can be a specification in a construction note. Keep
+        # that wording visible. Do not borrow the gradient or the level.
+        if (
+            word.text.casefold() in {"dia.", "dia", "diameter"}
+            and i >= 3
+            and [w.token for w in row[i - 3 : i]] == ["DRAINAGE", "TO", "BE"]
+            and i + 2 < len(row)
+            and row[i + 2].token in {"LAID", "PIPE", "DRAIN"}
+            and reliable(join(row[i - 3 : i + 3]), 86)
+            and not any(_unsafe(v) for v in row[max(0, i - 5) : i - 3])
+        ):
+            item = _candidate(
+                "diameter",
+                "Drainage diameter",
+                fig,
+                number[1],
+                number[2].lower(),
+                "value",
+                method,
+                ref=join(row[i - 3 : i + 2]),
+            )
+            if item:
+                item["context"] = "Specified in a drainage note"
+                yield item
+            continue
+        if (
+            i
+            and row[i - 1].token == "PROPOSED"
+            and [w.token for w in row[i + 1 : i + 5]] == ["HIGH", "STREET", "LIGHTING", "COLUMN"]
+            and (i == 1 or not _unsafe(row[i - 2]))
+            and (i + 5 == len(row) or not _unsafe(row[i + 5]))
+            and reliable(join(row[i - 1 : i + 5]), 86)
+        ):
+            item = _candidate(
+                "height",
+                "Street lighting column height",
+                fig,
+                number[1],
+                number[2].lower(),
+                "value",
+                method,
+                ref=join(row[i - 1 : i + 5]),
+            )
+            if item:
+                item["context"] = "Proposed, confirm the installed height"
+                yield item
+            continue
         if word.text.lower() not in {"deep", "diameter", "thick", "wide", "long", "high"}:
             continue
         key = {
@@ -411,7 +496,30 @@ def _table_pairs(rows, method, threshold):
     }
     names = []
     values = []
+    cells = []
     for row in rows:
+        # Adjacent schedules often place the next label immediately after
+        # the preceding table's numeric column.
+        if (
+            len(row) == 2
+            and row[0].token in {"WIDTH", "HEIGHT"}
+            and (m := VALUE.fullmatch(row[1].text))
+            and m[2]
+        ):
+            # A ruled schedule can have one compact row and a wider
+            # neighbour. Use both to check alignment and unit consistency.
+            cells.extend(([row[0]], [row[1]]))
+        elif (
+            len(row) in {3, 4}
+            and (m := VALUE.fullmatch(row[0].text))
+            and m[2]
+            and row[1].token == "OVERALL"
+            and row[1].left - row[0].right >= row[0].height
+        ):
+            cells.extend(([row[0]], row[1:]))
+        else:
+            cells.append(row)
+    for row in cells:
         name = "".join(w.text for w in row).lower()
         if not name[:1].isdigit():
             name = name.rstrip(":")
@@ -446,7 +554,16 @@ def _table_pairs(rows, method, threshold):
             and abs(w.cy - label.cy) <= 0.45 * h
             and (
                 label.right < w.cx < fig.left
-                or (0 <= label.left - w.right < 3 * h and _unsafe(w))
+                or (
+                    0 <= label.left - w.right < 3 * h
+                    and _unsafe(w)
+                    and not (
+                        name.startswith("overall")
+                        and VALUE.fullmatch(w.text)
+                        and label.left - w.right >= h
+                        and w.text.lower().endswith("m")
+                    )
+                )
                 or (0 <= w.left - fig.right < 3 * h and _unsafe(w))
             )
             for row in rows
@@ -466,7 +583,7 @@ def _table_pairs(rows, method, threshold):
             sum(
                 key == neighbours[name]
                 and unit == u
-                and 0.62 * label.height < abs(word.cy - label.cy) < 2.7 * label.height
+                and 0.48 * label.height < abs(word.cy - label.cy) < 2.7 * label.height
                 and abs(word.left - label.left) < label.height * 0.65
                 and min(abs(fig.left - other.left), abs(fig.right - other.right))
                 < label.height * 0.8
@@ -488,8 +605,19 @@ def labelled(words, method, note=None, *, threshold=85):
     rows = list(_segments(words))
     yield from _header_pairs(rows, method, threshold)
     yield from _table_pairs(rows, method, threshold)
+    if method == "layout":
+        yield from _manholes(words)
     for row in rows:
+        yield from _pipe_detail(row, method)
         yield from _postfix(row, method, threshold)
+        if (
+            len(row) == 4
+            and row[0].token == "WIDTH"
+            and row[2].token == "HEIGHT"
+            and all((m := VALUE.fullmatch(w.text)) and m[2] for w in row[1::2])
+            and row[2].left - row[1].right > row[1].height
+        ):
+            yield from _label_readings(row[2:], method, note, threshold)
         # Allow unambiguous compact labels such as Width=2.4m.
         seq = []
         for w in row:
@@ -509,6 +637,123 @@ def labelled(words, method, note=None, *, threshold=85):
             if key not in seen:
                 seen.add(key)
                 yield item
+
+
+def _manholes(words):
+    """Associate a depth and a chamber size only within a headed manhole table.
+
+    Never derive a depth by subtracting levels. Do not transfer a neighbouring
+    cover size, or assume that every chamber is circular.
+    """
+    if not any(w.token == "MANHOLE" for w in words):
+        return
+    headers = []
+    for group in lines(words):
+        for a, b in zip(group, group[1:]):
+            if a.token == "MANHOLE" and b.token == "SCHEDULE" and 0 < b.left - a.right < a.height:
+                headers.append(join([a, b]))
+    for heading in headers[:6]:
+        h = heading.height
+        if not 2 < h < 24:
+            continue
+        nearby = [
+            w
+            for w in words
+            if 0.58 * h < w.cy - heading.cy < 2.95 * h and abs(w.cx - heading.cx) < 16 * h
+        ]
+        # Require unambiguous, stacked headings. Use the two levels only
+        # to identify the table structure and the intervening column.
+        header = sorted(
+            (
+                w
+                for w in nearby
+                if w.token in {"DEPTH", "TO", "COVER", "INVERT", "CHAMBER"}
+                and w.cy - heading.cy < 1.66 * h
+            ),
+            key=lambda w: w.left,
+        )
+        if [w.token for w in header] != ["DEPTH", "TO", "COVER", "INVERT", "CHAMBER", "COVER"]:
+            continue
+        first = join(header[:2])
+        down = [w for w in nearby if 0.5 * h < w.cy - first.cy < 1.65 * h]
+        depth = sorted([w for w in down if abs(w.cx - first.cx) < 1.55 * h], key=lambda w: w.left)
+        size = sorted(
+            [w for w in down if header[4].cx < w.cx < (header[4].cx + header[5].cx) / 2],
+            key=lambda w: w.left,
+        )
+        if (
+            len(depth) != 2
+            or depth[0].token != "INVERT"
+            or depth[1].text != "(m)"
+            or len(size) != 2
+            or size[0].token != "SIZE"
+            or size[1].text != "(mm)"
+        ):
+            continue
+        ref = join([*header[:2], *depth])
+        column = join(size)
+        rows = [
+            w
+            for w in words
+            if 0.58 * h < w.cy - column.cy <= 12 * h
+            and first.left - 5 * h < w.cx < column.right + h
+        ]
+        for row in lines(rows):
+            # Keep the row identifier in the evidence for similar adjacent chambers.
+            values = [w for w in row if abs(w.cx - first.cx) < h]
+            if len(values) != 1 or not re.fullmatch(r"\d{1,2}\.\d{1,3}m", values[0].text):
+                continue
+            fig = values[0]
+            ident = [w for w in row if w.right < fig.left]
+            if not (
+                1 <= len(ident) <= 3 and re.fullmatch(r"[A-Za-z0-9 ./-]{1,22}", join(ident).text)
+            ):
+                continue
+            if (
+                len(
+                    [
+                        w
+                        for w in row
+                        if fig.right < w.left < header[4].left
+                        and re.fullmatch(r"\d+\.\d+m", w.text)
+                    ]
+                )
+                != 2
+            ):
+                continue
+            context = "Manhole schedule row " + join(ident).text
+            item = _candidate(
+                "depth", "Depth to invert", fig, fig.text[:-1], "m", "value", "layout", ref=ref
+            )
+            if item:
+                yield {**item, "context": context}
+            cells = [w for w in row if abs(w.cx - column.cx) < 1.45 * h]
+            if (
+                len(cells) != 2
+                or cells[1].text not in {"Ø", "⌀"}
+                or not re.fullmatch(r"\d{2,4}", cells[0].text)
+            ):
+                continue
+            note = {
+                "unit": "mm",
+                "raw": column.text,
+                "method": "layout",
+                "bbox": bbox(column),
+                "confidence": None,
+            }
+            item = _candidate(
+                "diameter",
+                "Chamber diameter",
+                join(cells),
+                cells[0].text,
+                "mm",
+                "table_heading",
+                "layout",
+                ref=join([header[4], *size]),
+                note=note,
+            )
+            if item:
+                yield {**item, "context": context}
 
 
 def _spans(ink, width, y, runs):

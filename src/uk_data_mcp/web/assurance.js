@@ -87,6 +87,11 @@
     check_ocr_number: "A letter may be a digit in the drawing number. Read the full code from the original.",
     check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
     check_status_options: "Several issue options appear together. Check which one is marked.",
+    check_record_basis: "The as-built mark has a qualification. Confirm the survey basis and scope with the owner.",
+    check_mixed_title: "The drawing title mentions both proposed and as-built work. Verify which features are recorded.",
+    check_issue_conflict: "The issue cell conflicts with the as-built mark. Obtain the authorised revision and issue history.",
+    check_watermark: "A diagonal as-built watermark is visible in the PDF text. Check its scope and the signed issue.",
+    check_cad_text_limit: "Dense CAD linework prevented a complete text check. Only review evidence is available for this page.",
     check_ocr_conflict: "OCR passes disagree. Read the missing field on the original.",
     check_stamp_text: "Part of a possible stamp is unclear. Read the original and confirm its status with the owner.",
     check_dimension: "Check the printed dimensions, units and endpoints on the original.",
@@ -107,9 +112,17 @@
     const turn = [90,270].includes(hit.rotate_ccw) ? "Read " + hit.rotate_ccw + "° anticlockwise" : "";
     const pass = {enhanced: "Contrast adjusted", footer: "Footer rechecked", stamp: "Stamp area",
       sharpen: "Sharpened", smooth: "Smoothed", detail: "Value rechecked",
-      table: "Table rechecked"}[hit.pass];
-    const angle = hit.deskew_degrees ? "Deskewed " + hit.deskew_degrees + "°" : "";
-    el.append(make("small", join([method, pass, score, turn, angle, "Verify on original"])));
+      table: "Table rechecked", sideways: "Sideways title rechecked", outline: "Outlined lettering"}[hit.pass];
+    const angle = hit.deskew_degrees ? "Crop deskewed " + hit.deskew_degrees + "°" : "";
+    const pageAngle = hit.page_deskew_degrees ? "Page deskewed " + hit.page_deskew_degrees + "°" : "";
+    const corrected = hit.contrast_adjusted ? "Faint ink enhanced" : "";
+    el.append(make("small", join([method, pass, score, turn, corrected, pageAngle, angle, "Verify on original"])));
+    if (hit.label && key === "document_type") el.append(make("small", hit.label));
+    for (const [name, note] of [["Record qualification", hit.record_note], ["Issue cell", hit.issue_cell]]) {
+      if (note?.bbox?.length !== 4) continue;
+      el.append(make("p", name + " · “" + note.raw + "”", "exception"),
+        make("small", "From top left · across " + note.bbox[0] / 10 + "% · down " + note.bbox[1] / 10 + "%"));
+    }
     if (expanded && typeof hit.preview_png === "string" &&
         /^iVBORw0KGgo[A-Za-z0-9+/]{1,59000}={0,2}$/.test(hit.preview_png)) {
       const img = make("img");
@@ -150,7 +163,7 @@
     }
     source.append(dl);
     for (const hint of doc.stamp_hints || []) {
-      source.append(make("h3", "Unclear stamp · no status assigned"),
+      source.append(make("h3", (hint.label || "Unclear stamp") + " · no status assigned"),
         titleEvidence(hint, "Possible stamp", expanded));
     }
     if (doc.dimensions?.length) {

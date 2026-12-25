@@ -44,6 +44,12 @@ def _location(hit):
     method = "OCR" if hit["method"] == "ocr" else "PDF layout"
     if hit.get("rotate_ccw") in {90, 270}:
         method += f" (read {hit['rotate_ccw']}° anticlockwise)"
+    if hit.get("contrast_adjusted"):
+        method += " / faint ink enhanced"
+    if hit.get("page_deskew_degrees"):
+        method += f" / page deskewed {hit['page_deskew_degrees']}°"
+    if hit.get("deskew_degrees"):
+        method += f" / crop deskewed {hit['deskew_degrees']}°"
     score = f" / OCR score {hit['confidence']}" if hit.get("confidence") is not None else ""
     return f"p.{hit['page']} {method}{score} / check box {hit['bbox']} (top left, 0-1000)"
 
@@ -187,8 +193,20 @@ def html_report(report):
                     ],
                 )
             )
+        for hit in doc.get("fields", {}).get("document_type", {}).get("occurrences", []):
+            for label, key in [
+                ("Record qualification", "record_note"),
+                ("Issue cell", "issue_cell"),
+            ]:
+                if note := hit.get(key):
+                    parts.append(
+                        f"<p><strong>{label}</strong> · “{esc(note['raw'])}” · p.{esc(hit['page'])}"
+                        f" · box {esc(note['bbox'])} (top left, 0-1000)</p>"
+                    )
         for hint in doc.get("stamp_hints", []):
-            parts.append(f"<p>Unclear stamp · no status assigned · {esc(_location(hint))}</p>")
+            parts.append(
+                f"<p>{esc(hint.get('label', 'Unclear stamp'))} · no status assigned · {esc(_location(hint))}</p>"
+            )
         if doc.get("dimensions"):
             parts.append(
                 "<h4>Printed dimensions for review</h4>"

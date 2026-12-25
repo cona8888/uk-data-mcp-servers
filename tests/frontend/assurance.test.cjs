@@ -198,6 +198,27 @@ test("OCR shows the page, source crop and review limits without trusting arbitra
   assert.equal(images(n.sources).length,0);
 });
 
+test("Stamp notes, issue conflicts and transformations stay with the reading",async()=>{
+  const mark={raw:"AS BUILT",page:1,method:"ocr",confidence:92,
+    label:"Qualified as-built mark",bbox:[754,610,827,631],
+    contrast_adjusted:true,page_deskew_degrees:1.4,
+    record_note:{raw:"BASED ON CONTRACTOR INFORMATION",bbox:[751,608,921,671]},
+    issue_cell:{raw:"FOR CONSTRUCTION",bbox:[862,840,968,899]}};
+  const {n,mode}=await harness({...drawing,problems:[
+    {problem:"check_record_basis",page:1},{problem:"check_issue_conflict",page:1}],
+    fields:{document_type:{state:"candidate",value:"as-built",occurrences:[mark]}}});
+  await mode("extract");
+  n.pdf.files=[file("test")];
+  await n.single.emit("submit");
+  assert.match(n.sources.textContent,/survey basis/);
+  assert.match(n.sources.textContent,/issue cell conflicts/);
+  assert.match(n.sources.textContent,/Qualified as-built mark/);
+  assert.match(n.sources.textContent,/BASED ON CONTRACTOR INFORMATION/);
+  assert.match(n.sources.textContent,/FOR CONSTRUCTION/);
+  assert.match(n.sources.textContent,/Faint ink enhanced.*1.4°/);
+  assert.match(n.sources.textContent,/across 75.1%/);
+});
+
 test("Dimension evidence and uncertain stamps remain review-only with the original boxes",async()=>{
   const note={raw:"All dimensions in mm",method:"layout",bbox:[822,25,900,40]};
   const evidence={page:2,method:"ocr",confidence:91,review_required:true,

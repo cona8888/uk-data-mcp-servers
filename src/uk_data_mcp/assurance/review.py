@@ -177,11 +177,19 @@ def review(order, register_csv, documents):
                 failures.append("missing or ambiguous survey measurements")
         usable[role] = not failures
         if failures:
+            request = (
+                f"Resolve the {_name(role)} exceptions and provide a legible, attributable record."
+            )
+            codes = {p["problem"] for p in doc["problems"]}
+            if "check_record_basis" in codes:
+                request += " Confirm the basis of the as-built information and identify any independent survey and its coverage."
+            if codes & {"check_issue_conflict", "check_mixed_title", "check_watermark"}:
+                request += " Reconcile the title and issue markings with the authorised issue history and confirm which features were recorded."
             flag(
                 "document_mismatch" if role not in EVIDENCE else "evidence_mismatch",
                 CONTROL if role == "issued" else CONTRACTOR,
                 f"{_name(role).capitalize()} — " + ". ".join(failures) + ".",
-                f"Resolve the {_name(role)} exceptions and provide a legible, attributable record.",
+                request,
                 list(dict.fromkeys([_reference(doc, k) for k in (*expected, "record_date")])),
                 role,
             )

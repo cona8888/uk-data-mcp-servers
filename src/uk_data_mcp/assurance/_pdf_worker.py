@@ -11,6 +11,7 @@ from contextlib import closing
 
 MAX_PAGES = 12
 MAX_CHARS = 160_000
+MAX_PATH_STEPS = 150_000
 
 
 def _limits():
@@ -57,9 +58,23 @@ def _strict(data):
     if not 1 <= len(reader.pages) <= MAX_PAGES:
         return {"problem": "page_limit_or_empty"}
     pages = []
+    dense = []
     size = 0
     for page in reader.pages:
         try:
+            # Outlined lettering and CAD linework can generate millions of
+            # operands with no additional text. Keep the strict document
+            # checks, skip the costly second traversal and withhold *all*
+            # form fields from such pages. Only boxed review leads remain.
+            content = page.get_contents()
+            if content is not None:
+                stream = content.get_data()
+                too_many_paths = stream.count(b" l") + stream.count(b" m") > MAX_PATH_STEPS
+                del stream, content
+                if too_many_paths:
+                    dense.append(len(pages))
+                    pages.append(None)
+                    continue
             text = page.extract_text()
         except Exception:
             pages.append(None)
@@ -68,7 +83,7 @@ def _strict(data):
         if size > MAX_CHARS:
             return {"problem": "text_limit"}
         pages.append(text)
-    return {"pages": pages}
+    return {"pages": pages, "dense": dense}
 
 
 class RasterLimit(ValueError):
@@ -122,10 +137,14 @@ def read_one(encoded, reader, show):
         if len(document) != len(pages):
             return {"problem": "pdf_page_count_mismatch"}
         regions = []
+        limited = result.pop("dense", [])
         for i, content in enumerate(pages):
             try:
                 with closing(document[i]) as page:
                     possible_scan = len((content or "").strip()) < 150
+                    if i in limited:
+                        with closing(page.get_textpage()) as layer:
+                            possible_scan = layer.count_chars() < 150
                     image, full_scan = _large_image(page)
                     empty = not (content or "").strip()
                     # A handful of selectable characters can sit on top of an
@@ -148,6 +167,8 @@ def read_one(encoded, reader, show):
                         # Selectable text over a raster can be an unverified or
                         # misaligned OCR layer. Keep it out of register proposals.
                         info["issues"].append("verify_image_text")
+                    if i in limited:
+                        info["issues"].append("check_cad_text_limit")
                     regions.append(info)
             except RasterLimit:
                 regions.append({"issues": ["pdf_raster_limit"]})
