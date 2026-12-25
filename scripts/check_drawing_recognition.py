@@ -100,7 +100,8 @@ def sheets(case, root, fetch, *, source=None, hosts=HOSTS):
                 nh.require(len(doc) == 1, f"Unexpected page count in {name}")
                 page = doc[0]
                 has_text = page.get_textpage().count_chars() > 0
-                nh.require(has_text == info["text_layer"], f"Text-layer flag changed in {name}")
+                expected = ref.get("text_layer", info["text_layer"])
+                nh.require(has_text == expected, f"Text-layer flag changed in {name}")
         if case in SCAN_EDGES:
             data = render_scan(data, SCAN_EDGES[case])
         nh.require(len(data) <= nh.MAX_PDF, f"Oversized sheet {name}")

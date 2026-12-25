@@ -1,0 +1,2106 @@
+{
+  "files": {
+    "owner-2-2": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/80630d1e-25de-4422-94db-84254553251b",
+      "pages": [
+        1
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/a9bdd9a5-5e4c-4466-81a6-237f0346892c",
+      "bytes": 497242,
+      "sha256": "6ea7c8f251aa44ca66e58678909cf7f2d8452534b48f367d02365db5c186a303",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 497242
+    },
+    "checknh-10-2": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/9d145191-db9d-49c1-837d-c80681ab45d0",
+      "pages": [
+        1
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/17177a55-37bb-4e7b-a7bd-04977d128e96",
+      "bytes": 1036763,
+      "sha256": "a0fb1931ff9646ad44ea65cbf792109da8056217af5f3ba5d8745d8d619b4058",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1036763
+    },
+    "checknh-2-0": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/cfbf144a-21e0-4d1d-9fb8-aa1e44b14075",
+      "pages": [
+        37,
+        39,
+        40,
+        41,
+        42
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/18e6f264-151b-49dd-9ef6-399f4a06ebee",
+      "bytes": 14675061,
+      "sha256": "4dc610c1e3404a429d76946afeb0b702fcff84915132998a19f9365a9e48740c",
+      "total": 42,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "owner-12-5": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/b981804b-0d89-4be4-96f9-e6b64f5f2c8f",
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7e9aa8ed-6983-4e50-96cf-6f1cafbb88f1",
+      "bytes": 1463331,
+      "sha256": "bbf3372caf32998af4a9e97fb78bf40e8e1b74f166a5605d95ca14fe38162743",
+      "total": 20,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "checknh-12-9": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/2e2ae154-bfb4-4cb8-9020-f921535ef056",
+      "pages": [
+        48,
+        50,
+        58,
+        60,
+        72,
+        100
+      ],
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/9a11ab9e-b601-478a-afc1-b0b9c617e67b",
+      "bytes": 19148352,
+      "sha256": "b4cc3cec6a858c980c57b9dc50f1bd332ed836a8cdbec4ffc629b65b87c7a4a2",
+      "total": 101,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "zd-5": {
+      "url": "https://www.derby.gov.uk/media/derbycitycouncil/contentassets/documents/transport/RT81175_72_01_iss3-Kingsway-note-incl-appx.pdf",
+      "pages": [
+        18
+      ],
+      "bytes": 3538992,
+      "sha256": "41cb91870cdc35bc48a8b04c5901e3a6284aea3fa2ddd7892f8290300e92753b",
+      "total": 24,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 546056
+    },
+    "zg-4": {
+      "url": "https://www.suffolk.gov.uk/asset-library/King-Georges-Ave-Agreement-opt-compressed.pdf",
+      "pages": [
+        53
+      ],
+      "bytes": 27461472,
+      "sha256": "28b3dc1e1b15b06d28355497537485ee1d72589537aad79547821d375bb62436",
+      "total": 150,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 266296
+    },
+    "zk-4": {
+      "url": "https://eplanning.norfolk.gov.uk/Document/Download?fileName=TSES-20195-1012-DSN-11+Brandon+Rail+Head+-+Wheel+Wash.pdf&imageId=3&isPlan=False&module=PLA&planId=86680&recordNumber=18109",
+      "pages": [
+        1
+      ],
+      "bytes": 481638,
+      "sha256": "7dc28b0b6496da01477d2f56342e441096cf0b4b0dc677ca0b9ecb77f87688b9",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 481638
+    },
+    "zl-5": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=19755-LEM-5-502+-+S278+Construction+Layout.pdf&imageId=594989&isPlan=True&module=PLA&planId=584989&recordNumber=110528",
+      "pages": [
+        1
+      ],
+      "bytes": 639669,
+      "sha256": "ee04b1991e989ed692f00f397aa8a499bbd20ba9aa233e7a529563e6c71bd4b5",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 639669
+    },
+    "zm-3": {
+      "url": "https://consult.nottinghamshire.gov.uk/traffic-regulation-orders/tro-5308-sealed-order-derbyshire-avenue-trowell-do/supporting_documents/TP%202150%20880%20Derbyshire%20Ave%20Trowell%20%20As%20built%20plan.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 516254,
+      "sha256": "3cfb382a1fc7dce33c7d1937729dccbc9554752b1a0a8767e08a46fe7ce4467b",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 516254
+    },
+    "zm-4": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=201+-+as+built+plans+and+elevations.pdf&imageId=172251&isPlan=True&module=PLA&planId=162251&recordNumber=165698",
+      "pages": [
+        1
+      ],
+      "bytes": 1838560,
+      "sha256": "e2484df6b78b5db9b2e6f9fbc2fc8b080b9a4199da46b1e036b96b23dd32b748",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 1838560
+    },
+    "zq-5": {
+      "url": "https://assets.publishing.service.gov.uk/media/652ff40fd06662000d1b7ceb/Drainage_Plan_300A_Basin_section_A-A_Redacted.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 388446,
+      "sha256": "c3136d4e124bbfa45bfc8a26b94a39f3c330652f75e85139b22b9a1d64af5f33",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 388446
+    },
+    "zq-6": {
+      "url": "https://www.staffordshire.gov.uk/sites/default/files/2026-03/D0266G-R01-01%20-%20C1%20-%20General%20Arrangement%20%28Sheet%201%20of%201%29.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 873885,
+      "sha256": "3c2801e01fed9121822136fd2c15e96f57773151b809e7d9adee36b839f3b50a",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 873885
+    },
+    "zr-3": {
+      "url": "https://democracy.huntingdonshire.gov.uk/moderngov/documents/s123554/2200879S73.pdf",
+      "pages": [
+        16
+      ],
+      "bytes": 1283477,
+      "sha256": "a71e6c73263755d3e03d5f8c2e9811f84b6288384c026b691fb55e8b7b82744a",
+      "total": 16,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 320757
+    },
+    "zr-6": {
+      "url": "https://www.highland.gov.uk/download/meetings/id/86187/3.1%2520Scottish%2520Hydro%2520Electric%2520Transmission%2520Plc%2520%25282405062FUL%2529",
+      "pages": [
+        68
+      ],
+      "bytes": 4202042,
+      "sha256": "7e1272a51a9b2d4a57c4c86c607036093ce9f71bf029e8e833f1fe2ce429eaa1",
+      "total": 72,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 2184422
+    },
+    "zw-5": {
+      "url": "https://richmond.gov.uk/media/18415/cpz_es_east_sheen.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1843147,
+      "sha256": "3dae46eee1eb5fdd644cea196a653124d90d4cc8a89cb143b94494d15b6633d2",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1843147
+    },
+    "zx-5": {
+      "url": "https://api.threerivers.gov.uk/files/222d8340-cd71-11ed-a53d-3ffe96670007/all-plans-1.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 6896395,
+      "sha256": "3b0a6cc0557321f33b69f2c2763ccd1fba43dd784eb11b945d9a4fe8f69a74b9",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 1915251
+    },
+    "zy-3": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=22-128-OMK-DR-C-410_C+-+Drainage+and+Externals+Details.pdf&imageId=158761&isPlan=True&module=PLA&planId=148761&recordNumber=163373",
+      "pages": [
+        1
+      ],
+      "bytes": 218326,
+      "sha256": "6e56be92dff76c0791c3a2c5042dcb92c19dc6a5fb4ffc136e0b91517c489bd1",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 218326
+    },
+    "zaa-2": {
+      "url": "https://www.stalbans.gov.uk/sites/default/files/documents/publications/planning-building-control/Park%20Street%20Inquiry/CD1/CD1.9.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 279400,
+      "sha256": "5432c3e551b3dcd3239d19dfe1fbf8db12f9a0eb3d195374ee7f4f97f532f100",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 279400
+    },
+    "zaa-4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000560-6.3%20Environmental%20Statement%20-%20Appendix%209.2a.pdf",
+      "pages": [
+        27
+      ],
+      "bytes": 17159881,
+      "sha256": "0c5d2cdf61fa39bd8840f52f6a6915c2ed29e63d43af8d7d37ac76fad1137aef",
+      "total": 43,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1059209
+    },
+    "zaa-5": {
+      "url": "https://planningregister.lancashire.gov.uk/Document/Download?fileName=9378-SWF-XX-XX-D-C-1101+Existing+Drainage+Layout%281%29.pdf&imageId=3&isPlan=False&module=PLA&planId=81771&recordNumber=8011",
+      "pages": [
+        1
+      ],
+      "bytes": 566519,
+      "sha256": "28971e8d4a3bb629f3ce85c781d78cc925f7b6afe4ec48772e15bfb0920853ff",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 566519
+    },
+    "zaa-6": {
+      "url": "https://www.stalbans.gov.uk/sites/default/files/documents/publications/planning-building-control/Park%20Street%20Inquiry/CD1/CD1.7.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 505038,
+      "sha256": "6b8d182f44e995e318981d7cf31320310487c8bc2747147ea13aac8bf9ec84e5",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 505038
+    },
+    "zab-1": {
+      "url": "https://wandsworth.gov.uk/media/12440/putney_heath_p1_as_built.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1741845,
+      "sha256": "87d0ff03c124ab449511c3cdf7f6aab5e0464f9bc05ce0828864edf0feb22345",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1741845
+    },
+    "zab-5": {
+      "url": "https://www.north-herts.gov.uk/sites/default/files/FHS%20Management%20and%20Maintenance%20user%20guide.pdf",
+      "pages": [
+        29
+      ],
+      "bytes": 5694200,
+      "sha256": "16d821213f5ae65648ab8b4b150e045f25ef8f2231c6492286e26fa47cf10f99",
+      "total": 37,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 143742
+    },
+    "zac-2": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=Technical+Report+Summary+-+Part+1+of+2.pdf&imageId=41&isPlan=False&module=APP&planId=0&recordNumber=2706",
+      "pages": [
+        28
+      ],
+      "bytes": 7609270,
+      "sha256": "ff2cd26693feca08861b2e9ba44de30c593feb3921ead6418602c1eea8a64964",
+      "total": 36,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": false,
+      "page_bytes": 1300306
+    },
+    "zae-1": {
+      "url": "https://richmond.gov.uk/media/14239/doc_parking_zone_x1.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 710626,
+      "sha256": "1bc82380933b4ea7495fd39a93372c67603d55970f8e21f62d9c2a5abb8857e0",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 710626
+    },
+    "zae-2": {
+      "url": "https://www.richmond.gov.uk/media/8358/doc-parking_zone_h.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 997925,
+      "sha256": "d04ddc359b6ac16296fd3e7b6b63087145794addace91232bff536bfbb4f2f39",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 997925
+    },
+    "zae-6": {
+      "url": "https://richmond.gov.uk/media/19620/cpz_ws_whitton_south.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 1555331,
+      "sha256": "281bd4d64f22b7d6c43384ba37f582200c7547c6705ee598853cdcae49697c34",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 1555331
+    },
+    "zaf-3": {
+      "url": "https://www.wandsworth.gov.uk/media/8506/20202837_bradmead.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 487846,
+      "sha256": "6150a41bcc8dbaf7e63daf4334ed2e50fff69351a808c5fc64e0608f79007574",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 342964
+    },
+    "zaf-4": {
+      "url": "https://www.wandsworth.gov.uk/media/8066/so_001_21.pdf",
+      "pages": [
+        4
+      ],
+      "bytes": 758470,
+      "sha256": "43e52f9236bdde88d41100a77692e69864da7b1092c6a5afaaa2bd4429cfbc25",
+      "total": 4,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 546190
+    },
+    "zag-3": {
+      "url": "https://www.richmond.gov.uk/media/18416/cpz_ks_kingsway.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 772328,
+      "sha256": "788af4a69b71ecce15dfcba886373681141f0b5cc59ad3d9d687a534f11d9684",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 772328
+    },
+    "zah-1": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=8750251.pdf&imageId=109&isPlan=False&module=PLA&planId=14337&recordNumber=59119",
+      "pages": [
+        11
+      ],
+      "bytes": 4307207,
+      "sha256": "d4fb5c95ac73e79b6140e71da0c0576b6dd27dfb91134ef0b1fec080d75af48b",
+      "total": 14,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 799737
+    },
+    "zah-4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-000746-TR010063_9.31_Written_Summaries_of_Oral_Submissions_ISH1.pdf",
+      "pages": [
+        83
+      ],
+      "bytes": 37439042,
+      "sha256": "5e26a0ddeec09119a39eaa9b6bf105140dca783d283478c962d495a008c27956",
+      "total": 338,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1611364
+    },
+    "zaj-1": {
+      "url": "https://www.lambeth.gov.uk/sites/default/files/2023-06/Lambeth_Broroughwide_Motorcycle_Bays.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 2870317,
+      "sha256": "dd23e1734bef201751729abfae1c21e7d6f182abc51efe26473f5b736417bf17",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 2870317
+    },
+    "zaj-6": {
+      "url": "https://www.richmond.gov.uk/media/22214/cpz_t2_map.pdf",
+      "pages": [
+        1
+      ],
+      "bytes": 2745084,
+      "sha256": "46f404309361b1136618aee247b647656cb8ab3ba9d7eda734fa48593d56d859",
+      "total": 1,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false,
+      "page_bytes": 2745084
+    },
+    "nvms-5128": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5128.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 306679,
+      "sha256": "50c53f88202d80e405cab3a9d8b06f3cb5278244dd108f0fd0ec4013849c3cf9",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 218714
+    },
+    "nvms-5092": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5092.pdf",
+      "pages": [
+        20
+      ],
+      "bytes": 4604719,
+      "sha256": "55ef2a9e516b371ffccb84e6f4d89feee779831fd6fd1ff420e33842d9b014b5",
+      "total": 20,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 514875
+    },
+    "nvms-5063": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5063.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 495368,
+      "sha256": "5f9c798c6e6e2c8d959082a1794816fe36acfa4626c9b0f34b88178ced8bebc6",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 220887
+    },
+    "nvms-5043": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5043.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 699753,
+      "sha256": "e95aa6263fee0dd2cb2abc3885670a83cec49783dfd0403abb1f1daa6505a64c",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 253385
+    },
+    "nvms-5003": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5003.pdf",
+      "pages": [
+        14
+      ],
+      "bytes": 2437803,
+      "sha256": "d545d4b2c59508d7c032575fcc6fe0314749be4e38831ce1f3a89865ecb2a600",
+      "total": 14,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 1085094
+    },
+    "nvms-4947": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4947.pdf",
+      "pages": [
+        6
+      ],
+      "bytes": 629695,
+      "sha256": "32709850d3a3983c3ffb1bcc93efea4b77a5c203394226d4e7cb14899e309169",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 306360
+    },
+    "parallel-5422": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5422.pdf",
+      "pages": [
+        17
+      ],
+      "bytes": 16238538,
+      "sha256": "f8487429c6c6dda41b8bac128d84daacc8de2dc36292dd9b5d0775e54df6f0d7",
+      "total": 17,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1831870
+    },
+    "parallel-5421": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5421.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 6612898,
+      "sha256": "fbafa9a401f111c0b7811498fce4ecae251c45a525b67cb663e0105a1154ee75",
+      "total": 11,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 2059968
+    },
+    "parallel-5416": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5416.pdf",
+      "pages": [
+        9
+      ],
+      "bytes": 4660938,
+      "sha256": "af869302188bd87abec9d1f52bb4d666997b5ab0cbc68088565abb9b55fed73f",
+      "total": 9,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 422920
+    },
+    "parallel-5406": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5406.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 3774650,
+      "sha256": "af2123985d0b9756a12521a0182cc637e4ba4a708363fb331413ea86301131c3",
+      "total": 11,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 510542
+    },
+    "parallel-5396": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5396.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 1448797,
+      "sha256": "4563077d624c0bbb310596936e067608a71ff506490961e8eb963c70e25f843f",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 206579
+    },
+    "parallel-5388": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5388.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 5143370,
+      "sha256": "cc2234406c40dd8e68292d1ed1d1d98008f91831c405af3edcff921f93bd93ab",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 797104
+    },
+    "parallel-5383": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5383.pdf",
+      "pages": [
+        10
+      ],
+      "bytes": 2681466,
+      "sha256": "ced746356c2eaf03b26df5841115d937bf9aea94312094a0c117c228e87486f4",
+      "total": 10,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 214981
+    },
+    "cycles-5302": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5302.pdf",
+      "pages": [
+        8
+      ],
+      "bytes": 1309361,
+      "sha256": "efc91c79506f6bf30e3cc689690f7a75f3e6d14f113976a5f2d364b5d56e96da",
+      "total": 8,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true,
+      "page_bytes": 341587
+    },
+    "cycles-5276": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5276.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 444762,
+      "sha256": "f3cb445c8729b01bf750805d801b59da8dde35780699bf249cc7d6843d47a3ca",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 156277
+    },
+    "cycles-5157": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-5157.pdf",
+      "pages": [
+        5
+      ],
+      "bytes": 493399,
+      "sha256": "e485070e9e95cb20ab59599fe1f03e130db39b23f897c68f8e6535bb8314f9a4",
+      "total": 5,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 102526
+    },
+    "cycles-4842": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4842.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 598949,
+      "sha256": "722cc287f948a2dca30af49d12f45f5b5d670a3e55df9e8492e26fc440465239",
+      "total": 2,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 307089
+    },
+    "cycles-4758": {
+      "url": "https://assets.dft.gov.uk/trafficauths/case-4758.pdf",
+      "pages": [
+        2
+      ],
+      "bytes": 3561689,
+      "sha256": "754fe859c0e090f988d2dc6dec51a5fe682ac4dd6aa551ffe6e62721dde71282",
+      "total": 2,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 1270903
+    }
+  },
+  "targets": {
+    "owner-2-2@1": {
+      "drawing_id_sha256": "f285dbd664dabf0552e240b577e7f53f5f02c07a78acaa2c3228a491288299ee",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            338,
+            921
+          ]
+        },
+        {
+          "kind": "stamp",
+          "centre": [
+            779,
+            897
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Oval amendment and faint rectangular record stamp. Include the suffix in the serial. Related to earlier Swinford sheets.",
+      "related_scheme": true
+    },
+    "checknh-10-2@1": {
+      "drawing_id_sha256": "91298d8d1aeead2c4b8cdfb154e997cab8afdf897c6327e73642297cd388ca6c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sideways. Preliminary selected, as-built not selected. Read the two rows as one component code.",
+      "unselected_option": true
+    },
+    "checknh-2-0@37": {
+      "drawing_id_sha256": "c79d5fe5c4ad48c19855f2bd5ece7e46e28596b36d7d9ba74e98f95a3e02ca20",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Read the drawing number cell only. Unchecked status options and construction mark.",
+      "unselected_option": true,
+      "series": "a38",
+      "text_layer": false
+    },
+    "checknh-2-0@39": {
+      "drawing_id_sha256": "b6fdbd97cfa499b7f28dfa27a6854ec75b617e3df5a8d587e8c09395a230a3a2",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing general arrangement. No whole-sheet unit assumption from a level or note.",
+      "series": "a38",
+      "text_layer": false
+    },
+    "checknh-2-0@40": {
+      "drawing_id_sha256": "6ddd8b529f7c70e7c53dcaa2bd2f33931582124f36212af7bc16377b2f33dd37",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Remedial works. Exclude bare callouts, mixes and qualified thicknesses.",
+      "series": "a38",
+      "text_layer": false
+    },
+    "checknh-2-0@41": {
+      "drawing_id_sha256": "512eb644484aea75edca166f7dbb7f0b0a75fcbf1323b0b243a1810880276351",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "300",
+          "centre": [
+            75,
+            96
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "400",
+          "centre": [
+            99,
+            96
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "5900",
+          "centre": [
+            174,
+            96
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "900",
+          "centre": [
+            256,
+            96
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "300",
+          "centre": [
+            286,
+            96
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "350",
+          "centre": [
+            397,
+            58
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1900",
+          "centre": [
+            440,
+            58
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3850",
+          "centre": [
+            509,
+            58
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1300",
+          "centre": [
+            570,
+            58
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "350",
+          "centre": [
+            606,
+            58
+          ]
+        }
+      ],
+      "note": "Top horizontal dimension chains on the two cross sections. Millimetre note. Exclude levels, scales, approximate values and starred sizes.",
+      "series": "a38",
+      "text_layer": false
+    },
+    "checknh-2-0@42": {
+      "drawing_id_sha256": "295aac951527d27e952583536ed649fd9a66e9de0bc40d2d88951c4af8805655",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "series": "a38",
+      "text_layer": false
+    },
+    "owner-12-5@17": {
+      "drawing_id_sha256": "371e689c2b61da1e78a7a641b517121f8d18b3c213dd301211559fdc760e6684",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Use the sheet field, not the shared file name. Proposed GI report.",
+      "series": "a40",
+      "text_layer": true
+    },
+    "owner-12-5@18": {
+      "drawing_id_sha256": "c15e8fc7c2790e7fae4f72b932c185d19d7474eac681a2bbd4e7569be5393ee2",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "series": "a40",
+      "text_layer": true
+    },
+    "owner-12-5@19": {
+      "drawing_id_sha256": "237d92d0b4b2accd1dbe35adfa4c8329d3fdda301596003e3e48cba6ba8afe2a",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "series": "a40",
+      "text_layer": true
+    },
+    "owner-12-5@20": {
+      "drawing_id_sha256": "7ef89862861771dddff04ef9a474833aa3a5708152bf95e5196feac8cbde7630",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "series": "a40",
+      "text_layer": true
+    },
+    "checknh-12-9@48": {
+      "drawing_id_sha256": "0a67924e51ab1690afa2988b3e517df2ae9acc694f6d628fd51e3abb3d143550",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": true
+    },
+    "checknh-12-9@50": {
+      "drawing_id_sha256": "87b43c421d82836010c6ad53491d703b3ee6044ab614b7c76e875704bf00f671",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": false
+    },
+    "checknh-12-9@58": {
+      "drawing_id_sha256": "4aa6829f0d11fe07a4473fea175337eed437c046cac73b2d1e80c591710e3990",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": false
+    },
+    "checknh-12-9@60": {
+      "drawing_id_sha256": "f77142996c804401a8bab90b3b98b8f64a844dcfd587014261da15d27a79d102",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": false
+    },
+    "checknh-12-9@72": {
+      "drawing_id_sha256": "0b25d66ff51665f40622be611e86fbfe8b52774051b4848a5fb324114cc26cde",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": false
+    },
+    "checknh-12-9@100": {
+      "drawing_id_sha256": "ae3b066767707428e20cd322e606dc69cad0aefd029bb4e047117db5b17e8322",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Embedded construction plan in an audit report. Read the sheet, not the report heading.",
+      "series": "a14",
+      "text_layer": false
+    },
+    "zd-5@18": {
+      "drawing_id_sha256": "9a372e4633308447891d250909b0c230adba007fe9df90dd179b93496b60e98d",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            601,
+            958
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "As built layout in drawing title. Exclude office, project and type cells."
+    },
+    "zg-4@53": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Supporting technical specification.",
+      "non_drawing": true
+    },
+    "zk-4@1": {
+      "drawing_id_sha256": "36d3cca15744380dff254d6cfe15b1c65289e57ef5afc1b272ede3b5a7eb8e97",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2500",
+          "centre": [
+            507,
+            414
+          ]
+        }
+      ],
+      "note": "Existing topographic survey selected. As built survey unchecked. Bund height, exclude plot scale check.",
+      "unselected_option": true
+    },
+    "zl-5@1": {
+      "drawing_id_sha256": "c7d2c3ace1613acc8e32a28a3766d094cb6f448d047d1fd0a16b927d4190b944",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "125",
+          "centre": [
+            795,
+            183
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "25",
+          "centre": [
+            792,
+            200
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "50",
+          "centre": [
+            792,
+            235
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "50",
+          "centre": [
+            700,
+            882
+          ]
+        }
+      ],
+      "note": "Preliminary selected. Kerb upstands, exclude zero and minimum footway width.",
+      "unselected_option": true,
+      "related_scheme": true,
+      "series": "lem"
+    },
+    "zm-3@1": {
+      "drawing_id_sha256": "c2fedc42b8046cd412e4150d6482164b45f99be57312f34d6d86baa1be9fb682",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            359,
+            866
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            711,
+            900
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Title and status on a road marking drawing."
+    },
+    "zm-4@1": {
+      "drawing_id_sha256": "51ebd5cd9b022df97ede42ccd40587c0a5c0fb59a818ddf7ac54d0b0884637f5",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            849,
+            852
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "As built plan and elevations for a planning application. Remove spaces around separators.",
+      "mixed_issue": true
+    },
+    "zq-5@1": {
+      "drawing_id_sha256": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Exclude elevation values. Preliminary."
+    },
+    "zq-6@1": {
+      "drawing_id_sha256": "6329f71a9da0dd82522ff6daca54bcf3504484c6b7b7079e3466c14da0ca6e75",
+      "revision_sha256": "ab861dc170dc2e43224e45278d3d31a675b9ebc34c9b0f48c066ca1eeaed8ee6",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "20",
+          "centre": [
+            741,
+            687
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "30",
+          "centre": [
+            730,
+            552
+          ]
+        }
+      ],
+      "note": "As constructed unchecked. Two small rotated pipe diameter annotations.",
+      "unselected_option": true
+    },
+    "zr-3@16": {
+      "drawing_id_sha256": "0bc8aefb9214ec809cd90c77a666397c33241bceb770cabc44942b0b8b814683",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1200",
+          "centre": [
+            414,
+            467
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            490,
+            429
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            480,
+            677
+          ]
+        }
+      ],
+      "note": "Reference to a survey overlay in a note. Three sloping dimensions with explicit metre units.",
+      "conditional_or_legend": true
+    },
+    "zr-6@68": {
+      "drawing_id_sha256": "1a8f51e56aa5c9621a15b0b1ab1b05c953b111911312fee0a88f34b39783e6f5",
+      "revision_sha256": "6d972cde2ab759ee66e956ab58f83c188eee1c2e7b1820c591e47b48e83c7251",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "7900",
+          "centre": [
+            104,
+            284
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            104,
+            289
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3183",
+          "centre": [
+            104,
+            294
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "17918",
+          "centre": [
+            222,
+            284
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2540",
+          "centre": [
+            221,
+            289
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3408",
+          "centre": [
+            221,
+            294
+          ]
+        }
+      ],
+      "note": "Planning. No as-built survey available. Two tracked vehicle schedules, not asset dimensions. Ignore minimum clearance and maximum track width.",
+      "conditional_or_legend": true
+    },
+    "zw-5@1": {
+      "drawing_id_sha256": "e774c45959b166dcf79cc2b46ad86cd3f8e501f2612259081c117a4ede37b21f",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            841,
+            903
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            298,
+            817
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            289,
+            828
+          ]
+        }
+      ],
+      "note": "Parenthesised as-built title. Yellow line widths.",
+      "series": "richmond"
+    },
+    "zx-5@8": {
+      "drawing_id_sha256": "17b66b8a7bda1822fe04f836060b2ff7249f3a0fafb6de28d041fbce711adaa2",
+      "revision_sha256": "f1534392279bddbf9d43dde8701cb5be14b82f76ec6607bf8d6ad557f60f304e",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Illustrative drawing. Reference to historical plans only.",
+      "conditional_or_legend": true
+    },
+    "zy-3@1": {
+      "drawing_id_sha256": "a05a56054de00c71dc7cfc6a3f5b8b4c6cad96fb642c37d96220b169e5e6f11c",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            900,
+            973
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            897,
+            832
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "80",
+          "centre": [
+            137,
+            55
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            137,
+            86
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            433,
+            100
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "150",
+          "centre": [
+            187,
+            775
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "150",
+          "centre": [
+            452,
+            775
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1050",
+          "centre": [
+            96,
+            856
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1200",
+          "centre": [
+            358,
+            856
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            187,
+            894
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            452,
+            894
+          ]
+        }
+      ],
+      "note": "Paving courses and two manhole details. Omit minimum quantities, mixes and step limits."
+    },
+    "zaa-2@1": {
+      "drawing_id_sha256": "d62f4386c57eb9db8090b2d791338a62a62a053ccf0d5e9909500f1373dafada",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing survey. As-built box empty.",
+      "unselected_option": true,
+      "series": "stalbans"
+    },
+    "zaa-4@27": {
+      "drawing_id_sha256": "c132638d7488efab4c30c10462c63a9ab550cbf9da0b059d9337ec2ef1b01bcf",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Exploratory hole plan. Retain the full serial cell. Update from an as-built survey in the history.",
+      "conditional_or_legend": true
+    },
+    "zaa-5@1": {
+      "drawing_id_sha256": "db53659ece4701f5d3157d5c60581078763ada7d6339167d4306e534b00f8436",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Future survey instruction only.",
+      "conditional_or_legend": true,
+      "future_instruction": true
+    },
+    "zaa-6@1": {
+      "drawing_id_sha256": "fe8c3f68800a3df999a0e597f01e05c87de12564164c210147ec6104a11380e4",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing survey. As-built box empty.",
+      "unselected_option": true,
+      "series": "stalbans"
+    },
+    "zab-1@1": {
+      "drawing_id_sha256": "7a3e6b16cb75f48fb897eff3ae732f3154f6d203b53f33660f01b4c3b6bc2df9",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            478,
+            935
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Use the drawing number cell, not project number.",
+      "title_wording": true,
+      "series": "richmond"
+    },
+    "zab-5@29": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            777,
+            842
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Embedded drainage drawing. One ambiguous character in the serial.",
+      "title_wording": true
+    },
+    "zac-2@28": {
+      "drawing_id_sha256": "9424ef822cd9ccc84d255f08d6227639e19a44f1edfbc651eaf986b0d9cd16f7",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            148,
+            184
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            148,
+            245
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            155,
+            505
+          ]
+        }
+      ],
+      "note": "Preliminary selected. Bedding detail above and below pipe, trench bedding. Exclude minimum and conditional sizes.",
+      "unselected_option": true,
+      "related_scheme": true,
+      "series": "lem"
+    },
+    "zae-1@1": {
+      "drawing_id_sha256": "be412853acb81495634e2be7e619489ea65cefbfded3be05939fd19c1417374e",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            789,
+            925
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            878,
+            224
+          ]
+        }
+      ],
+      "note": "As built title. Marking key.",
+      "title_wording": true,
+      "series": "richmond"
+    },
+    "zae-2@1": {
+      "drawing_id_sha256": "1e702d18d4895c53b6d2a9eaa661c9d9985b42fbf332842ab7a54b9785d80e81",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            805,
+            904
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            908,
+            251
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            905,
+            268
+          ]
+        }
+      ],
+      "note": "As built title. Marking key.",
+      "title_wording": true,
+      "series": "richmond"
+    },
+    "zae-6@1": {
+      "drawing_id_sha256": "7d746ee373eddb957384c510ed6feefdc88306653acfdcc9acfe06aa30848d29",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            844,
+            886
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            900,
+            239
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            888,
+            257
+          ]
+        }
+      ],
+      "note": "As built title. Marking key.",
+      "title_wording": true,
+      "series": "richmond"
+    },
+    "zaf-3@6": {
+      "drawing_id_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "All six status boxes marked, no unique issue selected.",
+      "multiple_options": true,
+      "series": "stopping"
+    },
+    "zaf-4@4": {
+      "drawing_id_sha256": "7a3e6b16cb75f48fb897eff3ae732f3154f6d203b53f33660f01b4c3b6bc2df9",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "All six status boxes marked, no unique issue selected.",
+      "multiple_options": true,
+      "series": "stopping"
+    },
+    "zag-3@1": {
+      "drawing_id_sha256": "77c319fdc57023bcb16645d76756d44d2c10bc349194d1401a580dae74c1cda9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            806,
+            905
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            897,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "50",
+          "centre": [
+            893,
+            294
+          ]
+        }
+      ],
+      "note": "As built title. Marking key.",
+      "title_wording": true,
+      "series": "richmond"
+    },
+    "zah-1@11": {
+      "drawing_id_sha256": "49208a8e21e3ec781230a39f39ea8598ab696e21d6b89342b00210153bd858df",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            922,
+            632
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Framed mark above revision table."
+    },
+    "zah-4@83": {
+      "drawing_id_sha256": "9f1a6b981780b0eb3797810c0df434000a760308688541945c9a878e1558d5e1",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Junction layout."
+    },
+    "zaj-1@1": {
+      "drawing_id_sha256": "26dd93f147c306f30e78843b32aa248341c12cd20608aa2d42531a2255d59e6f",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            918,
+            976
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "As built classification. Serial uses literal backslashes."
+    },
+    "zaj-6@1": {
+      "drawing_id_sha256": "ebee6de9cea1eec93a71437e97c6bcb6eed0bd87e164177fecc80501be4753da",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary design on a similar parking template.",
+      "series": "richmond"
+    },
+    "nvms-5128@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "non_drawing": true,
+      "series": "vms"
+    },
+    "nvms-5092@20": {
+      "drawing_id_sha256": "15da45b32c63481cb6e5e463b6794032046cd607269273561682981013cf54dc",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Sign drawing with no explicit general units.",
+      "series": "vms"
+    },
+    "nvms-5063@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "non_drawing": true,
+      "series": "vms"
+    },
+    "nvms-5043@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "non_drawing": true,
+      "series": "vms"
+    },
+    "nvms-5003@14": {
+      "drawing_id_sha256": "44b8a60cbb29d9425d2832d11bebae9ce6e65ac856b59a436f7ef930000a548d",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "340",
+          "centre": [
+            202,
+            317
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "340",
+          "centre": [
+            200,
+            528
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "340",
+          "centre": [
+            205,
+            718
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "340",
+          "centre": [
+            214,
+            894
+          ]
+        }
+      ],
+      "note": "Four repeated 340 mm lamp specifications supported by the diameter symbol. Exclude title and base drawing lacking general units.",
+      "series": "vms"
+    },
+    "nvms-4947@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "non_drawing": true,
+      "series": "vms"
+    },
+    "parallel-5422@17": {
+      "drawing_id_sha256": "8383e211da7f9954bb53fd3d1c42cb10b008d5c1aa6dbead840512224772ba21",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "3200",
+          "centre": [
+            679,
+            422
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "800",
+          "centre": [
+            709,
+            422
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "7500",
+          "centre": [
+            731,
+            457
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            657,
+            468
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4000",
+          "centre": [
+            663,
+            491
+          ]
+        }
+      ],
+      "note": "Five adjacent plan dimensions on and alongside middle crossing, explicit metres.",
+      "series": "parallel"
+    },
+    "parallel-5421@11": {
+      "drawing_id_sha256": "c2eb147b5daf78b9299475e0c6dae9deac23a1026bf86147105bb13a74462899",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "75",
+          "centre": [
+            390,
+            403
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "7100",
+          "centre": [
+            691,
+            379
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1100",
+          "centre": [
+            696,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            692,
+            508
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2400",
+          "centre": [
+            689,
+            547
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "6700",
+          "centre": [
+            593,
+            588
+          ]
+        }
+      ],
+      "note": "Raised table and five adjacent crossing dimensions in metres.",
+      "series": "parallel"
+    },
+    "parallel-5416@9": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Plan extract with no title or general unit note.",
+      "series": "parallel"
+    },
+    "parallel-5406@11": {
+      "drawing_id_sha256": "a63b86fa287d284c6a37a03a4a328d7b3c37603376e658749dbdb31cf0c9276f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number repeated. No explicit general units.",
+      "series": "parallel"
+    },
+    "parallel-5396@8": {
+      "drawing_id_sha256": "4ce110ac0b56a29f2c92c4c7706325664583e1a4525061deff44e44e45f942f1",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Last dated issue. Cycle symbol with alternative sizes.",
+      "series": "parallel"
+    },
+    "parallel-5388@10": {
+      "drawing_id_sha256": "0dd5761c33b3cdc1f20c3dc3d76ad2eb5c7b2b02f6cd44967c677d1cd7777b8f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "600",
+          "centre": [
+            658,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "680",
+          "centre": [
+            707,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "490",
+          "centre": [
+            720,
+            804
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "290",
+          "centre": [
+            720,
+            811
+          ]
+        }
+      ],
+      "note": "Two sign schedules. Mount height has no printed unit.",
+      "series": "parallel"
+    },
+    "parallel-5383@10": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Marking codes only.",
+      "series": "parallel"
+    },
+    "cycles-5302@8": {
+      "drawing_id_sha256": "06857d6a872f3cfe94ac82b4b698f4c49e4df2fb2795f4902b1c2aed26c59d30",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "series": "cycling"
+    },
+    "cycles-5276@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            635,
+            622
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "790",
+          "centre": [
+            636,
+            636
+          ]
+        }
+      ],
+      "note": "Sign face, exclude lettering and area. No labelled drawing number.",
+      "series": "cycling"
+    },
+    "cycles-5157@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            462,
+            515
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "930",
+          "centre": [
+            462,
+            531
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2300",
+          "centre": [
+            301,
+            585
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "60.3",
+          "centre": [
+            321,
+            681
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "3230",
+          "centre": [
+            323,
+            698
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1300",
+          "centre": [
+            323,
+            730
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "350",
+          "centre": [
+            320,
+            746
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "600",
+          "centre": [
+            320,
+            762
+          ]
+        }
+      ],
+      "note": "Sign face, mounting height, post and foundation. Project number not a drawing serial. Exclude minimum clearance.",
+      "series": "cycling"
+    },
+    "cycles-4842@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "365",
+          "centre": [
+            749,
+            701
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "580",
+          "centre": [
+            749,
+            722
+          ]
+        }
+      ],
+      "note": "Sign face only.",
+      "series": "cycling"
+    },
+    "cycles-4758@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "445",
+          "centre": [
+            875,
+            312
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "705",
+          "centre": [
+            875,
+            335
+          ]
+        }
+      ],
+      "note": "Sign face only.",
+      "series": "cycling"
+    }
+  }
+}

@@ -36,7 +36,19 @@ UNSEEN = check.PUBLIC / "scan-panel-2026-12-24.json"
 BLIND = check.PUBLIC / "scan-blind-2026-12-25.json"
 CONFIRM = check.PUBLIC / "scan-confirm-2026-12-25.json"
 FRESH = check.PUBLIC / "scan-fresh-2026-12-25.json"
+CHECK = check.PUBLIC / "scan-check-2026-12-25.json"
 HOSTS = check.HOSTS | {
+    "api.threerivers.gov.uk",
+    "consult.nottinghamshire.gov.uk",
+    "eplanning.norfolk.gov.uk",
+    "richmond.gov.uk",
+    "wandsworth.gov.uk",
+    "www.derby.gov.uk",
+    "www.lambeth.gov.uk",
+    "www.richmond.gov.uk",
+    "www.staffordshire.gov.uk",
+    "www.stalbans.gov.uk",
+    "www.wandsworth.gov.uk",
     "applications.huntingdonshire.gov.uk",
     "www.westminster.gov.uk",
     "www.hillingdon.gov.uk",
@@ -85,6 +97,7 @@ RENDERS = ("mono", "faded", "degraded")
 BLIND_SETS = ("blind", "blind_mono", "blind_faded", "blind_degraded")
 CONFIRM_SETS = ("confirm", "confirm_mono", "confirm_faded", "confirm_degraded")
 FRESH_SETS = ("fresh", "fresh_mono", "fresh_faded", "fresh_degraded")
+CHECK_SETS = ("check", "check_mono", "check_faded", "check_degraded")
 DIMENSIONS = (
     "width",
     "length",
@@ -224,7 +237,7 @@ def scanned_copy(data, ref, case):
 
 
 def samples(case, cache, fetch):
-    if case in ("unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS):
+    if case in ("unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS, *CHECK_SETS):
         source = (UNSEEN, "highways-panel-20261224")
         if case in BLIND_SETS:
             source = (BLIND, "highways-blind-20261225")
@@ -232,6 +245,8 @@ def samples(case, cache, fetch):
             source = (CONFIRM, "highways-confirm-20261225")
         if case in FRESH_SETS:
             source = (FRESH, "highways-fresh-20261225")
+        if case in CHECK_SETS:
+            source = (CHECK, "highways-check-20261225")
         render = case.split("_", 1)[-1]
         for key, data, ref in check.sheets(case, cache, fetch, source=source, hosts=HOSTS):
             if render in RENDERS:
@@ -345,9 +360,26 @@ def mark_evidence(doc, ref):
     found = sorted(
         {p["kind"] for p in ref["marks"] if any(contains(b, p["centre"]) for b in boxes)}
     )
+    oval = [
+        hint["bbox"]
+        for hint in doc.get("stamp_hints", [])
+        if hint.get("label", "").startswith("Possible oval stamp")
+    ]
     return {
         "mark_boxes": boxes,
         "mark_matches": found,
+        **(
+            {
+                "oval_boxes": oval,
+                "oval_matches": any(
+                    p["kind"] == "stamp" and contains(b, p["centre"])
+                    for p in ref["marks"]
+                    for b in oval
+                ),
+            }
+            if oval
+            else {}
+        ),
         **(
             {
                 "basis_boxes": [
@@ -473,6 +505,8 @@ async def run(args):
         sources.append(CONFIRM)
     if any(case in sets for case in FRESH_SETS):
         sources.append(FRESH)
+    if any(case in sets for case in CHECK_SETS):
+        sources.append(CHECK)
     return {
         "transport": "stdio",
         "sets": sets,
@@ -486,7 +520,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sets",
-        choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS),
+        choices=(*GROUPS, "unseen", *RENDERS, *BLIND_SETS, *CONFIRM_SETS, *FRESH_SETS, *CHECK_SETS),
         nargs="+",
         default=GROUPS,
     )
