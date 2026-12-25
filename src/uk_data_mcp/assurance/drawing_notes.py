@@ -8,6 +8,7 @@ material class or quantity never supplies a measurement.
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 
 from .title_block import join
 
@@ -80,6 +81,51 @@ def _pattern(expression, kind, label):
 
 
 _NOTES = (
+    _pattern(
+        rf"(?:\w{{1,3}} \d{{2,3}}x\d{{2,3}} )?{_MM} upstand"
+        r"(?: e\.?g\.? (?:shared access kerb edge|dropped kerbing to|vehicle))?",
+        "height",
+        "Kerb upstand",
+    ),
+    _pattern(
+        rf"{_MM} (?:topsoil|subsoil)",
+        "thickness",
+        "Soil layer thickness",
+    ),
+    _pattern(
+        rf"{_MM} subsoil cover",
+        "cover",
+        "Subsoil cover",
+    ),
+    _pattern(
+        rf"{_MM} (?:thick (?:ground bearing |suspended )?(?:concrete )?|c\d{{2}}/\d{{2}} )slab\.?",
+        "thickness",
+        "Slab thickness",
+    ),
+    _pattern(
+        rf"{_MM} (?:m\d{{1,2}} )?mortar bed(?: to)?",
+        "thickness",
+        "Mortar bed thickness",
+    ),
+    _pattern(
+        rf"(?:mineral wool insulation|cement board(?: fixed to sfs)?), {_MM}",
+        "thickness",
+        "Material thickness",
+    ),
+    _pattern(
+        rf"(?:on )?{_MM} dp\.? (?:in-?situ concrete (?:screed|slab|base)"
+        r"(?: with [a-z]\d{2,4} mesh(?: strips)?)?|solid prestressed slab)",
+        "depth",
+        "Concrete depth",
+    ),
+    _pattern(
+        r"\d+(?:\.\d+)?m[²2] x (?P<size>(?:0\.\d{1,3}|[1-9]\d{0,4}(?:\.\d{1,3})?))"
+        r"(?P<unit>mm|cm|m) deep soakaway",
+        "depth",
+        "Soakaway depth",
+    ),
+    _pattern(rf"mounting height: {_MM}, at post", "height", "Mounting height at post"),
+    _pattern(rf"post \d{{1,2}} length: {_MM}", "length", "Post length"),
     _pattern(
         rf"(?:type |existing )?[a-z]{{1,3}}\d? kerb with {_MM} upstand(?: at(?: crossings?)?)?",
         "height",
@@ -237,6 +283,184 @@ def _markings(row, text, candidate):
             )
 
 
+def _schedules(row, text, candidate):
+    if m := re.fullmatch(rf"[1-9]\d? x {_MM} (?:wallboards?|plasterboards?|boards?)", text, re.I):
+        yield from _reading(
+            row,
+            m,
+            "thickness",
+            "Individual board thickness",
+            candidate,
+            context="One board only, check layer count and overall build-up",
+        )
+    if re.fullmatch(r"width: \d{1,5}mm, height: \d{1,5}mm", text, re.I):
+        for m, field in zip(re.finditer(_MM, text, re.I), ("width", "height")):
+            yield from _reading(row, m, field, field.capitalize(), candidate)
+    # A count and a steel grade may be on the same line as several
+    # strand diameters. A section width is a different measurement.
+    if re.fullmatch(
+        r"(?:\d{1,3}no\.? \d{1,3}(?:\.\d+)?mm [Øø∅⌀] \+ ){0,3}"
+        r"\d{1,3}no\.? \d{1,3}(?:\.\d+)?mm [Øø∅⌀] [a-z]\d{3,4}[a-z0-9]* strands "
+        r"per \d+(?:\.\d+)?m wide plank(?: \))?",
+        text,
+        re.I,
+    ):
+        for m in re.finditer(rf"{_MM} {_DIA}", text, re.I):
+            yield from _reading(row, m, "diameter", "Strand diameter", candidate)
+        if m := re.search(rf"per {_UNIT} wide plank", text, re.I):
+            yield from _reading(row, m, "width", "Plank width", candidate)
+
+
+def wrap_constraints(rows):
+    """Find lines where a wrapped qualifier could be mistaken for a fixed size.
+
+    Compare the adjacent lines in the same column. Use narrow horizontal bins
+    and cap the local search so a large sheet cannot cause a quadratic scan.
+    """
+    qualifiers = defaultdict(list)
+    prefix = re.compile(
+        r"(?:\b(?:not exceeding|less than|more than|up to|at least|no greater than|"
+        r"no less than|between|min(?:imum)?|max(?:imum)?|nom(?:inal)?|approx(?:imately)?)"
+        r"[.:]?|[<>≤≥±~])$",
+        re.I,
+    )
+    suffix = re.compile(r"^(?:min(?:imum)?|max(?:imum)?|nominal|or greater|or less)\b", re.I)
+    for row in rows:
+        anchor = row[0]
+        if not 1 <= anchor.height <= 30:
+            continue
+        text = _line(row)
+        if prefix.search(text):
+            qualifiers[int(anchor.left // 10)].append((anchor, 1))
+        if suffix.search(text):
+            qualifiers[int(anchor.left // 10)].append((anchor, -1))
+    if not qualifiers:
+        return set()
+    blocked = set()
+    for row in rows:
+        first = row[0]
+        if not 1 <= first.height <= 30:
+            continue
+        band = int(first.left // 10)
+        for n in range(band - 1, band + 2):
+            near = qualifiers.get(n, ())
+            if len(near) > 100 or any(
+                abs(a.left - first.left) < min(9, first.height * 1.25)
+                and 0.6 < a.height / first.height < 1.8
+                and 0.6 < direction * (first.cy - a.cy) / first.height < 2
+                for a, direction in near
+            ):
+                blocked.add(first)
+                break
+    return blocked
+
+
+def section_widths(words, candidate):
+    """Match cross-section widths to centred captions, including named verges.
+
+    An isolated number could be a level. Require at least two aligned
+    metre values, one with an explicit carriageway or footway caption.
+    Do not transfer the unit, read an offset or calculate between points.
+    """
+    values = [w for w in words if re.fullmatch(r"[0-9]{1,2}\.\d{1,3}m", w.text, re.I)]
+    if not 2 <= len(values) <= 64:
+        return
+    routes = {"CARRIAGEWAY", "FOOTWAY", "CYCLEWAY", "FOOTWAYCYCLEWAY", "SHAREDWAY"}
+    pairs = []
+    for v in values:
+        h = v.height
+        if not 1.5 <= h <= 15:
+            continue
+        tags = [
+            a
+            for a in words
+            if 0.65 < a.height / h < 1.6
+            and 0.85 * h < v.cy - a.cy < 1.9 * h
+            and abs(a.cx - v.cx) <= h * 0.55
+            and a.token
+        ]
+        if len(tags) != 1 or tags[0].token not in routes | {"VERGE", "STRIP", "RESERVE"}:
+            continue
+        tag = tags[0]
+        labels = [tag]
+        if tag.token in {"STRIP", "RESERVE"}:
+            above = [
+                a
+                for a in words
+                if 0.85 * h < tag.cy - a.cy < 1.9 * h
+                and abs(a.cx - tag.cx) < h * 0.55
+                and a.token == ("MAINTENANCE" if tag.token == "STRIP" else "CENTRAL")
+            ]
+            if len(above) != 1:
+                continue
+            labels.insert(0, above[0])
+        if any(
+            a != v
+            and abs(a.cy - v.cy) < 0.7 * h
+            and max(v.left - a.right, a.left - v.right) < 0.95 * h
+            for a in words
+        ) or any(
+            a not in labels
+            and abs(a.cx - tag.cx) < 7 * h
+            and abs(a.cy - tag.cy) < 2 * h
+            and (_LIMIT.search(a.text) or a.token in {"VARIES", "MIN", "MAX", "VARIABLE"})
+            for a in words
+        ):
+            continue
+        if all(re.fullmatch(r"[a-zA-Z]+(?:[/ -][a-zA-Z]+)?", a.text) for a in labels):
+            pairs.append((tag, v, join(labels)))
+    for tag, v, label in pairs:
+        if not any(
+            (tag.token in routes or other.token in routes)
+            and abs(x.cy - v.cy) < v.height * 0.48
+            and abs(tag.cy - other.cy) < v.height * 0.48
+            and abs(x.cx - v.cx) > v.height * 3
+            for other, x, _ in pairs
+        ):
+            continue
+        if item := candidate(
+            "width", label.text + " width", v, v.text[:-1], "m", "value", "layout", ref=label
+        ):
+            yield {**item, "context": "Cross-section label, check the width at this section only"}
+
+
+def continued_layers(rows, candidate):
+    """Require a single aligned specification clause on the following line."""
+    ends = [
+        row
+        for row in rows
+        if re.fullmatch(
+            r"(?:clause )?\d{2,4} (?:of )?shw and bs en \d{4,5}(?:-\d)?", _line(row), re.I
+        )
+    ]
+    if not ends or len(ends) > 64:
+        return
+    for row in rows:
+        m = re.fullmatch(
+            rf"{_MM} ac ?\d{{1,2}} dense (?:surf|bin|base) \d{{1,3}}/\d{{1,3}} to( clause)?",
+            _line(row),
+            re.I,
+        )
+        if not m:
+            continue
+        fig = row[0]
+        aligned = [
+            r
+            for r in ends
+            if 0.6 * fig.height < r[0].cy - fig.cy < 1.9 * fig.height
+            and 0.75 * fig.height < r[0].height < 1.3 * fig.height
+            and (
+                abs(join(r).cx - join(row).cx) < 1.2 * fig.height
+                or abs(r[0].left - fig.left) < 0.6 * fig.height
+            )
+            and (r[0].token == "CLAUSE") != bool(m[2])
+        ]
+        if len(aligned) == 1:
+            yield from _reading(
+                row + aligned[0], m, "thickness", "Asphalt course thickness", candidate
+            )
+
+
 def note_readings(rows, candidate):
     for row in rows:
         if not 1 <= len(row) <= 24:
@@ -253,6 +477,7 @@ def note_readings(rows, candidate):
         ):
             continue
         yield from _diameters(row, text, candidate)
+        yield from _schedules(row, text, candidate)
         for rule, kind, label in _NOTES:
             if m := rule.fullmatch(text):
                 yield from _reading(row, m, kind, label, candidate)

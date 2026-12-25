@@ -185,6 +185,7 @@ def review(order, register_csv, documents):
                 request += " Confirm the basis of the as-built information and identify any independent survey and its coverage."
             if codes & {
                 "check_issue_conflict",
+                "check_construction_history",
                 "check_mixed_title",
                 "check_watermark",
                 "check_draft_text",

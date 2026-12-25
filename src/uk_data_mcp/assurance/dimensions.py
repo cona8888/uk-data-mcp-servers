@@ -588,6 +588,8 @@ def _course(row, method):
             "Hot rolled asphalt",
         ),
         (r"type 1 sub[- ]?base", "Sub-base"),
+        (r"sub[- ]?base type 1 material as per clause \d{2,4}", "Sub-base"),
+        (r"\df\d capping", "Capping"),
         (r"capping class ['’]?[0-9][a-z][0-9]['’]?", "Capping"),
     )
     name = next(
@@ -596,7 +598,9 @@ def _course(row, method):
             for pattern, label in layers
             if re.fullmatch(
                 pattern
-                + r"(?: to bs en ?\d{4,5}-\d| clause \d{2,4}(?: \(laid in two layers?\)?| \(laid in two)?)?",
+                + r"(?: to bs en ?\d{4,5}-\d| clause \d{2,4}(?: \(laid in two layers?\)?| \(laid in two)?"
+                r"| to (?:clause \d{2,4}(?: of)? )?shw(?: and bs en \d{4,5}(?:-\d)?)?"
+                r"| to clause \d{2,4})?",
                 description,
             )
         ),
@@ -1516,6 +1520,10 @@ def labelled(words, method, note=None, *, threshold=85):
     """Read explicit label-value pairs on one line, including a unit on the label."""
     seen = set()
     rows = list(_segments(words))
+    from .drawing_notes import continued_layers, note_readings, section_widths, wrap_constraints
+
+    if blocked := wrap_constraints(rows):
+        rows = [r for r in rows if r[0] not in blocked]
     yield from _plates(rows, method, threshold)
     yield from _header_pairs(rows, method, threshold)
     yield from _stacked_pairs(rows, method, threshold)
@@ -1526,8 +1534,8 @@ def labelled(words, method, note=None, *, threshold=85):
             seen.add((pair["kind"], tuple(pair["bbox"])))
         yield pair
     if method == "layout":
-        from .drawing_notes import note_readings
-
+        yield from continued_layers(rows, _candidate)
+        yield from section_widths(words, _candidate)
         for detail in note_readings(rows, _candidate):
             seen.add((detail["kind"], tuple(detail["bbox"])))
             yield detail

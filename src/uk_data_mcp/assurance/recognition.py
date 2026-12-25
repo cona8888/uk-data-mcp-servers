@@ -20,6 +20,7 @@ from .title_block import (
     centred_serial,
     competing_issue,
     conflicts_with_history,
+    construction_history,
     contractor_disclaimer,
     drawing_number,
     join,
@@ -536,7 +537,130 @@ def _grey_overprint(source, api, status):
         return {**images[0], "label": "Grey as-built overprint", "separate_mark": True}
 
 
+def _inset_code(words):
+    """Read a seven-part, two-line number with all six printed dividers.
+
+    At small scales the component headings can be too faint to recognise.
+    Require an independent Number heading, aligned row ends and a separate
+    adjacent revision cell. The caller repeats both reads at another scale.
+    """
+    if not 16 <= len(words) <= 160:
+        return
+    starts = [
+        w
+        for w in words
+        if re.fullmatch(r"[A-Z]{1,4}\d{4,8}", w.text)
+        and w.left > 490
+        and w.cy > 600
+        and reliable(w, 82)
+    ]
+    if len(starts) != 1:
+        return
+    first = starts[0]
+    h = first.height
+    if not 2.5 <= h <= 15 or not any(
+        v.token == "NUMBER"
+        and reliable(v, 85)
+        and 1.45 * h < first.cy - v.cy < 3.6 * h
+        and -4 * h < v.left - first.left < h
+        for v in words
+    ):
+        return
+    if any(
+        v.token and -0.25 * h <= first.left - v.right < 2.5 * h and abs(first.cy - v.cy) < 0.5 * h
+        for v in words
+    ):
+        return
+
+    # Keep hyphens even though their boxes are much shorter than letters.
+    def sequence(y):
+        return sorted(
+            (
+                v
+                for v in words
+                if first.left - h < v.cx < first.left + 24 * h
+                and abs(v.cy - y) < 0.55 * h
+                and v.text != "|"
+            ),
+            key=lambda v: v.left,
+        )
+
+    top = sequence(first.cy)
+    lower = [
+        v for v in words if abs(v.left - first.left) < h and 1.1 * h < v.cy - first.cy < 2.5 * h
+    ]
+    if len(top) != 7 or len(lower) != 1 or top[0] is not first:
+        return
+    bottom = sequence(lower[0].cy)
+    if len(bottom) != 8 or bottom[0] is not lower[0]:
+        return
+    heading, issue = top.pop(), bottom.pop()
+    if not (
+        heading.token == "REVISION"
+        and reliable(heading, 70)
+        and abs(heading.cx - issue.cx) < 2 * h
+        and 1.2 * h < heading.left - top[-1].right < 8 * h
+        and 1.2 * h < issue.left - bottom[-1].right < 9 * h
+        and re.fullmatch(r"[A-Z]\d{2,3}", issue.text)
+        and reliable(issue, 72)
+        and 0.7 * h < issue.height < 1.8 * h
+    ):
+        return
+    for row in [top, bottom]:
+        if any(v.text != "-" for v in row[1::2]) or any(
+            not -0.2 * h < b.left - a.right < 1.35 * h for a, b in zip(row, row[1:])
+        ):
+            return
+    parts = top[::2] + bottom[::2]
+    if any(not reliable(v, 45) or not 0.65 * h < v.height < 1.6 * h for v in parts):
+        return
+    code = join(parts, "-")
+    if not re.fullmatch(
+        r"[A-Z]{1,4}\d{4,8}-[A-Z0-9]{2,8}-[A-Z0-9]{1,8}-[A-Z0-9_]{1,16}-"
+        r"[A-Z]{2}-[A-Z]{1,3}-\d{3,7}",
+        code.text,
+    ) or ambiguous_ocr_number(code.text):
+        return
+    return (
+        title_hit("drawing_id", code, "Inset drawing number", "ocr"),
+        title_hit("revision", issue, "Inset revision", "ocr"),
+        parts,
+    )
+
+
+def _inset_fields(source, api, frame):
+    x, y, r, b = frame
+    box = (round(r - (r - x) * 0.18), round(b - (b - y) * 0.106), r, b)
+    readings = []
+    for edge, blur in ((9400, 0.8), (8500, 0)):
+        image = region(source, box, edge)
+        if blur:
+            image = image.filter(ImageFilter.GaussianBlur(blur))
+        words = tess_words(api, image, box)
+        result = _inset_code(words)
+        if not result:
+            return [], []
+        if readings and not all(_same_hit(a, b, 2) for a, b in zip(readings[0][:2], result[:2])):
+            return [], ["check_ocr_conflict"]
+        readings.append(result)
+    a, b = readings
+    if max(a[1]["confidence"], b[1]["confidence"]) < 85 or any(
+        max(i.confidence, j.confidence) < 74 for i, j in zip(a[2], b[2])
+    ):
+        return [], []
+    return [
+        {**hit, "confidence": min(hit["confidence"], other["confidence"]), "pass": "table"}
+        for hit, other in zip(a[:2], b[:2])
+    ], []
+
+
 def _inset_record(source, api, frame, hints):
+    fields, warnings = _inset_fields(source, api, frame)
+    marks, flags = _inset_status(source, api, frame, hints)
+    return fields + marks, warnings + flags
+
+
+def _inset_status(source, api, frame, hints):
     """A drawing embedded in a report may contain an unlabelled mark at a smaller scale."""
     x, y, r, b = frame
     # Where the separate office mark at the top left and the labelled
@@ -1844,6 +1968,135 @@ def _ruled_number(source, api, words, hits, warnings):
             return
 
 
+def _location_code(words):
+    """Read one row of named cells with a hyphenated location.
+
+    Use the column positions, since a hyphen inside the location must not
+    shift the type, role or serial into the adjacent column. The revision
+    cell is a boundary, never a source of characters for the number.
+    """
+    pins = [w for w in words if w.token == "PIN" and w.cy > 835 and reliable(w, 85)]
+    if len(pins) != 1:
+        return
+    pin = pins[0]
+    h = pin.height
+    if not 2.4 < h < 12:
+        return
+    headers = sorted(
+        [w for w in words if w.token and pin.left - h < w.cx and abs(w.cy - pin.cy) < h * 0.62],
+        key=lambda w: w.cx,
+    )
+    if len(headers) != 7 or headers[0] is not pin:
+        return
+    _, author, volume, place, kind, role, number = headers
+    if (
+        [volume.token, place.token, kind.token, role.token, number.token]
+        != ["VOLUME", "LOCATION", "TYPE", "ROLE", "NUMBER"]
+        or not all(reliable(w, 64) for w in (volume, kind, role, number))
+        or author.token not in {"ORIGINATOR", "ONGINATOR"}
+        or not reliable(author, 70)
+    ):
+        return
+    above = [w for w in words if 0.8 * h < pin.cy - w.cy < 3.2 * h and reliable(w, 76)]
+    if not any(
+        a.token == "DRAWING"
+        and abs(a.left - pin.left) < h
+        and any(
+            b.token in {"NO", "NUMBER"} and 0 <= b.left - a.right < h and abs(a.cy - b.cy) < h * 0.5
+            for b in above
+        )
+        for a in above
+    ):
+        return
+    bounds = [w for w in above if w.token == "REVISION" and 0 < w.left - number.right < 3 * h]
+    if len(bounds) != 1:
+        return
+    values = sorted(
+        [
+            w
+            for w in words
+            if pin.left - h < w.cx < bounds[0].left
+            and 1.1 * h < w.cy - pin.cy < 3.3 * h
+            and w.token
+        ],
+        key=lambda w: w.left,
+    )
+    if len(values) != 7 or max(w.cy for w in values) - min(w.cy for w in values) > 0.55 * h:
+        return
+    for i, (v, label, pattern) in enumerate(
+        zip(
+            values,
+            headers,
+            (
+                r"\d{4,8}",
+                r"[A-Z]{2,6}",
+                r"[A-Z0-9]{2,6}",
+                r"[A-Z0-9]{2,8}(?:-[A-Za-z][A-Za-z0-9_]{1,20}){1,4}",
+                r"[A-Z]{2}",
+                r"[A-Z]{1,3}",
+                r"\d{3,7}",
+            ),
+        )
+    ):
+        if (
+            not re.fullmatch(pattern, v.text.strip("-"))
+            or not reliable(v, 60)
+            or not 0.65 * h < v.height < 2 * h
+            or (abs(v.left - label.left) > 1.6 * h and abs(v.cx - label.cx) > 1.6 * h)
+            or i
+            and v.left < values[i - 1].right - 0.2 * h
+        ):
+            return
+    if values[0].text.startswith("-") or values[-1].text.endswith("-"):
+        return
+    code = "-".join(v.text.strip("-") for v in values)
+    if not drawing_number(code) or ambiguous_ocr_number(code):
+        return
+    return title_hit(
+        "drawing_id", join(values), "Drawing number (location)", "ocr", value=code
+    ), values
+
+
+def _location_pair(words, fine):
+    first, second = _location_code(words), _location_code(fine)
+    if not first or not second or not _same_hit(first[0], second[0], 2):
+        return
+    if any(
+        max(a.confidence, b.confidence) < 78 or abs(a.cx - b.cx) > 2
+        for a, b in zip(first[1], second[1])
+    ):
+        return
+    # Require the independent project reference above this table, with
+    # the same digits and its own label. Never use it to fill a gap.
+    pin = first[1][0]
+    labels = [
+        w
+        for w in words
+        if w.token == "REFERENCE"
+        and reliable(w, 80)
+        and abs(w.left - pin.left) < 12
+        and 32 < pin.cy - w.cy < 155
+    ]
+    if len(labels) != 1:
+        return
+    label = labels[0]
+    refs = [
+        v
+        for v in words
+        if v.text.isdigit()
+        and label.right < v.cx < first[1][-1].right
+        and 0 < v.cy - label.cy < 20
+        and reliable(v, 85)
+    ]
+    if len(refs) != 1 or refs[0].text != pin.text:
+        return
+    return {
+        **first[0],
+        "confidence": min(first[0]["confidence"], second[0]["confidence"]),
+        "pass": "table",
+    }
+
+
 def scan(source, api, hints=None):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
@@ -1929,6 +2182,8 @@ def scan(source, api, hints=None):
         # A wide template starting outside this crop must not contribute a
         # truncated revision. A complete drawing heading is required.
         fine = inspect(DETAIL, 8500)
+        if not has("drawing_id") and (location := _location_pair(words, fine)):
+            hits.append(location)
         if not has("drawing_id") and len(words) <= 165:
             wide = inspect(WIDE, 5200)
             if not has("drawing_id"):
@@ -1990,10 +2245,13 @@ def scan(source, api, hints=None):
             if item["key"] == "document_type":
                 item["mixed_title"] = True
                 break
+    if not turn and has("document_type") and construction_history(words):
+        warnings.append("check_construction_history")
     weak = [
         h
         for h in hits
         if h["key"] == "drawing_id"
+        and h["label"] != "Drawing number (location)"
         and (
             h["label"] == "Drawing number (components)"
             and h["confidence"] < 75
@@ -2905,7 +3163,7 @@ class Reader:
             self.version = tesserocr.tesseract_version().splitlines()[0]
         return self.api
 
-    def examine(self, source, *, allow_ocr, show, mixed_image=False, inset=None):
+    def examine(self, source, *, allow_ocr, show, mixed_image=False, inset=None, text_only=False):
         hits = []
         watermarks = []
         columns = []
@@ -3019,23 +3277,27 @@ class Reader:
             and competing_issue(sheet_words, "layout")
         )
         if (
-            allow_ocr
-            or mixed_title
-            or outlined
-            or garbled
-            or embedded
-            or tonal
-            or pair
-            or serial
-            or verify_stamp
-        ) and (
-            tonal
-            or not {
-                "drawing_id",
-                "revision",
-                "document_type",
-            }
-            <= {v["key"] for v in hits}
+            not text_only
+            and (
+                allow_ocr
+                or mixed_title
+                or outlined
+                or garbled
+                or embedded
+                or tonal
+                or pair
+                or serial
+                or verify_stamp
+            )
+            and (
+                tonal
+                or not {
+                    "drawing_id",
+                    "revision",
+                    "document_type",
+                }
+                <= {v["key"] for v in hits}
+            )
         ):
             if self.remaining <= 0:
                 issues.append("ocr_page_limit")
@@ -3118,14 +3380,18 @@ class Reader:
             issues.append("check_ocr_revision")
         try:
             turn = next((h["rotate_ccw"] for h in hits if h.get("rotate_ccw")), 0)
-            dimensions = _dimensions(
-                source,
-                separate_rows if not raster and not garbled else [],
-                api if allow_ocr or garbled else None,
-                issues,
-                turn,
-                hits,
-                columns,
+            dimensions = (
+                []
+                if text_only
+                else _dimensions(
+                    source,
+                    separate_rows if not raster and not garbled else [],
+                    api if allow_ocr or garbled else None,
+                    issues,
+                    turn,
+                    hits,
+                    columns,
+                )
             )
         except Exception:
             issues.append("check_dimension_unreadable")
@@ -3173,6 +3439,8 @@ class Reader:
                 status[0]["issue_cell"] = conflict
             if any(h.get("issue_cell") for h in status):
                 issues.append("check_issue_conflict")
+            if "check_construction_history" not in issues and construction_history(sheet_words):
+                issues.append("check_construction_history")
         if hits:
             issues.append("verify_title_block")
             if "ocr_no_title_block" in issues:
@@ -3189,7 +3457,7 @@ class Reader:
         if adjusted:
             for item in [*hits, *hints, *dimensions]:
                 _original(item, source.size, angle)
-        if show:
+        if show and not text_only:
             for result in [*hits, *hints, *dimensions]:
                 if self.previews <= 0:
                     break

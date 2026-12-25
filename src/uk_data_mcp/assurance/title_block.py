@@ -425,6 +425,9 @@ def _status_choice(words, stamp):
     # A column or row of issue options needs a human to read its tick or highlight.
     alternatives = {
         "PRELIMINARY",
+        "DETAILED",
+        "FEASIBILITY",
+        "CONCEPT",
         "CONSTRUCTION",
         "TENDER",
         "DRAFT",
@@ -437,16 +440,21 @@ def _status_choice(words, stamp):
     # OCR often renders an empty checkbox as O, 0, or a copyright
     # symbol. Several aligned boxes are evidence of a form even if the
     # neighbouring option labels are illegible or a tick is visible.
+    squares = {"□", "☐", "☑", "☒", "■"}
     boxes = [
         v
         for v in words
-        if v.confidence is not None
-        and v.text in {"O", "0", "©", "o", "@", "□", "☐", "☑", "☒", "■"}
+        if (v.text in squares or (v.confidence is not None and v.text in {"O", "0", "©", "o", "@"}))
         and 0.45 < v.height / stamp.height < 1.9
         and abs(v.cy - stamp.cy) < max(16, 2.5 * stamp.height)
         and abs(v.cx - stamp.left) < 105
     ]
     if any(
+        v.text in squares
+        and abs(v.cy - stamp.cy) < stamp.height * 0.65
+        and -1 <= stamp.left - v.right < max(6, stamp.height)
+        for v in boxes
+    ) or any(
         abs(v.cy - stamp.cy) < stamp.height * 0.55
         and -1 <= stamp.left - v.right < max(6, stamp.height)
         and any(
@@ -578,8 +586,40 @@ def _record_note(row, i, parts, stamp, words):
     h = stamp.height
     if h < 4 or not reliable(stamp, 85) or stamp.left < 490:
         return
+    if any(
+        v.text in {"□", "☐", "☑", "☒", "■"} and -1 <= stamp.left - v.right < max(6, h)
+        for v in row[:i]
+    ):
+        return
     if any(v.token and -1 <= stamp.left - v.right < max(16, h * 2) for v in row[:i]):
         return
+    if stamp.confidence is None and h >= 9:
+        # A large heading over much smaller disclaimers often describes
+        # design intent. Keep the qualification with the mark even if a
+        # distant revision table also contains a list of status words.
+        below = [
+            q
+            for q in words
+            if stamp.left - 3 <= q.left < stamp.right + 150
+            and 0.45 * h < q.cy - stamp.cy < 2.7 * h
+            and 0.19 * h <= q.height <= 0.60 * h
+            and q.token
+        ]
+        if 9 <= len(below) <= 80:
+            note = [q for group in lines(below) for q in group]
+            if (
+                " ".join(q.token for q in note[:9])
+                == "THE TERM AS BUILT MEANS AS INTENDED FOR CONSTRUCTION"
+                and abs(note[0].left - stamp.left) < 3
+                and not any(
+                    q.token in _REQUEST | {"NOT", "NO", "VOID", "DRAFT", "SUPERSEDED"}
+                    and -h < stamp.top - q.bottom < h
+                    and stamp.left - 2 * h < q.cx < stamp.right + 2 * h
+                    for q in words
+                )
+            ):
+                clause = join(note[:9])
+                return {"basis": "design_intent", "bbox": bbox(clause), "raw": clause.text}
     # A smaller note can be centred below a large mark. The panel can also
     # start with a small "AS BUILT DRAWING" heading and a full-width note.
     area = [
@@ -1108,6 +1148,14 @@ def status_hits(words, labels, method, *, framed=False):
                 or (coded and not adjacent and reliable(stamp, 75))
                 or (stacked and stamp.height >= 5 and not adjacent)
                 or (
+                    method == "layout"
+                    and stamp.height >= 6
+                    and stamp.top > 730
+                    and stamp.left > 620
+                    and not adjacent
+                    and _handover_cell(stamp, words)
+                )
+                or (
                     stamp.height >= 8
                     and not adjacent
                     and (stamp.left > 530 or stamp.height >= 14 or framed)
@@ -1126,6 +1174,38 @@ def status_hits(words, labels, method, *, framed=False):
                     item["separate_mark"] = True
                 found.append(item)
     return found
+
+
+def _handover_cell(stamp, words):
+    """Only corroborate an isolated small mark with a separate handover row."""
+    region = [
+        w for w in words if stamp.cx - 24 < w.cx < stamp.cx + 165 and 18 < w.cy - stamp.cy < 92
+    ]
+    if any(w.token in _REQUEST | {"NOT", "VOID", "SUPERSEDED", "PRELIMINARY"} for w in region):
+        return False
+    for line in lines(region):
+        for a, b, c in zip(line, line[1:], line[2:]):
+            if (
+                a.token == "ASBUILT"
+                and b.text == "/"
+                and c.token == "HANDOVER"
+                and 0 <= b.left - a.right < a.height
+                and 0 <= c.left - b.right < a.height
+                and any(
+                    w.token == "AB"
+                    and 0 < w.left - c.right < 4 * a.height
+                    and abs(w.cy - c.cy) <= a.height
+                    for w in region
+                )
+                and any(
+                    w.token == "STATUS"
+                    and 0 < w.left - c.right < 4 * a.height
+                    and 0 < c.cy - w.cy < 2.2 * a.height
+                    for w in region
+                )
+            ):
+                return True
+    return False
 
 
 def _compact_table(words):
@@ -1207,6 +1287,40 @@ def _continued_number(scope, label, stop):
         ):
             return False, None
     if not markers:
+        # Some identifiers contain a space inside a place name. A title
+        # cell can contain two individually plausible codes. Keep the
+        # original spacing and case only if one structured number is clear.
+        # Never fall through to a plausible, truncated first half.
+        for first in words:
+            if not (
+                abs(first.left - label.left) < 5
+                and 0.5 * first.height < first.cy - label.cy < 3 * first.height
+                and re.fullmatch(r"[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+){1,5}-[A-Za-z]+", first.text)
+            ):
+                continue
+            rest = [
+                w
+                for w in words
+                if 0 < w.left - first.right < 0.7 * first.height
+                and abs(w.cy - first.cy) < 0.35 * first.height
+                and "-" in w.text
+            ]
+            if not rest:
+                continue
+            last = rest[0]
+            if (
+                stop < 1000
+                and len(rest) == 1
+                and 0.8 < last.height / first.height < 1.25
+                and re.fullmatch(r"[A-Za-z]+-[A-Z]{1,3}-[0-9]{2,7}", last.text)
+                and not any(
+                    v not in (first, last) and v.token and abs(v.cy - first.cy) < first.height / 2
+                    for v in scope
+                )
+                and drawing_number(first.text + "_" + last.text)
+            ):
+                return True, join([first, last])
+            return True, None
         return False, None
     if len(markers) > 10:
         return True, None
@@ -2154,6 +2268,22 @@ def proposed_title(words):
             for v in words
         ):
             return True
+    return False
+
+
+def construction_history(words):
+    """Flag a construction issue mentioned on a marked page, without assigning its status."""
+    if not any(w.token == "CONSTRUCTION" for w in words):
+        return False
+    for row in lines(words):
+        for a, b, c in zip(row, row[1:], row[2:]):
+            if (
+                (a.token, b.token, c.token) == ("FINAL", "CONSTRUCTION", "ISSUE")
+                and all(reliable(w, 85) for w in (a, b, c))
+                and -1 <= b.left - a.right < b.height
+                and -1 <= c.left - b.right < b.height
+            ):
+                return True
     return False
 
 

@@ -90,6 +90,47 @@ class RasterLimit(ValueError):
     pass
 
 
+def _inset_bounds(x, y, r, b, wide, high, pixels):
+    return (
+        pixels >= 800_000
+        and 0 < x < r < 1000
+        and 0 < y < b < 1000
+        and (r - x) * (b - y) >= 380_000
+        and r - x > 575
+        and b - y > 480
+        and r > 670
+        and b > 660
+        and (r - x) * wide > (b - y) * high
+    )
+
+
+def _strip_frame(parts, wide, high):
+    """Treat one stack of contiguous, same-resolution strips as an inset.
+
+    Compute bounds only. Keep rendering in PDFium, with the original page
+    clip and transforms. Never concatenate pixel buffers from the input.
+    """
+    if not 2 <= len(parts) <= 12:
+        return
+    parts = sorted(parts, key=lambda p: p[1])
+    left, top, right, end, width, height = parts[0]
+    density = (end - top) / height
+    pixels = width * height
+    for x, y, r, b, w, h in parts[1:]:
+        if (
+            abs(x - left) > 1
+            or abs(r - right) > 1
+            or w != width
+            or abs(y - end) > 1
+            or abs((b - y) / h - density) > density * 0.02
+        ):
+            return
+        end = b
+        pixels += w * h
+    if _inset_bounds(left, top, right, end, wide, high, pixels):
+        return tuple(round(n) for n in (left, top, right, end))
+
+
 def _large_image(page):
     """Check raster dimensions before allocating an OCR crop or a preview."""
     import pypdfium2 as pdf
@@ -100,6 +141,7 @@ def _large_image(page):
     largest = 0
     inset = None
     strips = []
+    panels = []
     wide, high = page.get_size()
     for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
         w, h = image.get_px_size()
@@ -129,23 +171,17 @@ def _large_image(page):
             # strips. Measure the union of rows, not the sum of areas.
             if x <= 45 and r >= 955 and b - y < 250:
                 strips.append((max(0, y), min(1000, b)))
-            if (
-                area >= 0.38 * wide * high
-                and w * h >= 800_000
-                and 0 < x < r < 1000
-                and 0 < y < b < 1000
-                and r - x > 575
-                and b - y > 480
-                and r > 670
-                and b > 660
-                and (r - x) * wide > (b - y) * high
-            ):
+            if r - x > 575 and 0 < x < r < 1000 and 0 < y < b < 1000:
+                panels.append((x, y, r, b, w, h))
+            if _inset_bounds(x, y, r, b, wide, high, w * h):
                 inset = tuple(round(n) for n in (x, y, r, b))
     covered = end = 0
     for start, stop in sorted(strips):
         covered += max(0, stop - max(end, start))
         end = max(stop, end)
     full = largest >= 0.80 * wide * high or covered >= 850
+    if not full and not inset:
+        inset = _strip_frame(panels, wide, high)
     return pixels >= 320 * 200, full, None if full else inset
 
 
@@ -185,7 +221,26 @@ def read_one(encoded, reader, show):
                     if i in limited:
                         with closing(page.get_textpage()) as layer:
                             possible_scan = layer.count_chars() < 150
-                    image, full_scan, inset = _large_image(page)
+                    try:
+                        image, full_scan, inset = _large_image(page)
+                    except RasterLimit:
+                        # Skip *all* rendering, OCR and previews. Native
+                        # title text may still be useful for manual review.
+                        info = {"issues": ["pdf_raster_limit"]}
+                        if not possible_scan:
+                            try:
+                                text = reader.examine(
+                                    page, allow_ocr=False, show=False, text_only=True
+                                )
+                            except Exception:
+                                info["issues"].append("title_area_unreadable")
+                            else:
+                                text["issues"].append("pdf_raster_limit")
+                                info = text
+                        if i in limited:
+                            info["issues"].append("check_cad_text_limit")
+                        regions.append(info)
+                        continue
                     empty = not (content or "").strip()
                     # A handful of selectable characters can sit on top of an
                     # otherwise outlined CAD sheet. Don't OCR plain text forms.
@@ -211,8 +266,6 @@ def read_one(encoded, reader, show):
                     if i in limited:
                         info["issues"].append("check_cad_text_limit")
                     regions.append(info)
-            except RasterLimit:
-                regions.append({"issues": ["pdf_raster_limit"]})
             except Exception:
                 regions.append({"issues": ["title_area_unreadable"]})
         result.update(regions=regions, format="PDF")

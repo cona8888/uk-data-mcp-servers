@@ -113,6 +113,7 @@ def test_section_number_above_an_ocr_title_needs_a_complete_heading():
 
 
 def test_inset_mark_is_a_hint_without_an_authoritative_heading(monkeypatch):
+    monkeypatch.setattr(rec, "_inset_fields", lambda *args: ([], []))
     monkeypatch.setattr(rec, "region", lambda *args: None)
     words = line("AS BUILT", x=749, y=780, height=6, score=94)
     monkeypatch.setattr(rec, "tess_words", lambda *args: words)
