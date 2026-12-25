@@ -1,0 +1,816 @@
+{
+  "files": {
+    "img9scot": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2025/08-c/foi-202500475330/documents/foi-202500475330---information-released---annex-a---f/foi-202500475330---information-released---annex-a---f/govscot%3Adocument/FOI%2B202500475330%2B-%2BInformation%2Breleased%2B-%2BAnnex%2BA%2B-%2BF.pdf",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "release": "https://www.gov.scot/publications/foi-202500475330/",
+      "bytes": 9506725,
+      "sha256": "a075d01ed95e3cbae100b838ecce4ee86290f8bc9fcfb244e3a9f2eb376ccab2",
+      "total": 6,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "img90-0": {
+      "url": "https://docs.planning.org.uk/20250605/97/SX2Y3JQSK9I00/a4vdpoy8knk8ashj.pdf",
+      "pages": [
+        12,
+        48
+      ],
+      "bytes": 12618816,
+      "sha256": "215f321700a77eb8695fc6cd599b456f8f0a4d313c1b96685568208da76399cd",
+      "total": 68,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "img90-1": {
+      "url": "https://docs.planning.org.uk/20241219/208/SOP8E0JYGUW00/0j5cza3axqg282fa.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "bytes": 8681959,
+      "sha256": "468323e959cb312d4d059a798184c9905760dff46bf932e85045fae2b80a9de0",
+      "total": 20,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": false
+    },
+    "img92-2": {
+      "url": "https://docs.planning.org.uk/20250714/131/SZ6H82SJFZK00/rjac2ecn6sfyzkau.pdf",
+      "pages": [
+        58,
+        103,
+        105
+      ],
+      "bytes": 20008660,
+      "sha256": "9f10a2250350d4a80496cb5a8786de5a74891d9293425fbb3fd9045e818270f3",
+      "total": 241,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "img93-0": {
+      "url": "https://docs.planning.org.uk/20210719/229/QUKZRSNRGVG00/ot7v749cicv2p3w3.pdf",
+      "pages": [
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ],
+      "bytes": 7889223,
+      "sha256": "11f6d8997478bdf1bab3a20d72bb37c5e24715a0318a1426349c10e5c6d4fe1d",
+      "total": 23,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "img93-4": {
+      "url": "https://docs.planning.org.uk/20210312/65/QOXTXDDNLOF00/zggcsz9e36tqbn08.pdf",
+      "pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "bytes": 2960128,
+      "sha256": "0d48e9c82d023d89edb9e298182a2f023e898f4dd070c6b48a5b679f79ae00db",
+      "total": 18,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "img93-3": {
+      "url": "https://docs.planning.org.uk/20240208/237/S8HWMJQEIW300/5fgovm21otumujza.pdf",
+      "pages": [
+        50
+      ],
+      "bytes": 9377764,
+      "sha256": "890184f232af8ddaee5b69976b51616ebde1e39c8efb276ca97e70444b47b6a1",
+      "total": 195,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 69988
+    },
+    "img93-2": {
+      "url": "https://docs.planning.org.uk/20250929/120/T31LOCQQIDX00/4q9m9ny80ornxwdv.pdf",
+      "pages": [
+        33,
+        36,
+        37,
+        42,
+        44,
+        46
+      ],
+      "bytes": 11024494,
+      "sha256": "ba0fb6b8c3e48e83e59459041cdc1720ccf162c762b51099ccff60af312588b4",
+      "total": 46,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "s5-b2": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2025/08-c/foi-202500475330/documents/foi-202500475330---information-released---annex-g---l/foi-202500475330---information-released---annex-g---l/govscot%3Adocument/FOI%2B202500475330%2B-%2BInformation%2Breleased%2B-%2BAnnex%2BG%2B-%2BL.pdf",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bytes": 12541152,
+      "sha256": "22ef5dab290c116efca3d2986467d3e2cdac5b0633a7e1b26ccbd7a2c682f0c4",
+      "total": 37,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "rs-h1-0": {
+      "url": "https://docs.planning.org.uk/20250708/39/SZ1BQUSHLPF00/lwb6y8vze3w5byz6.pdf",
+      "pages": [
+        20
+      ],
+      "bytes": 10394592,
+      "sha256": "792e4d37a81c925bcee2d4e6df8fe0654f42a890561bca9793705537f75259b7",
+      "total": 154,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 789405
+    },
+    "aux-200": {
+      "url": "https://docs.planning.org.uk/20230823/150/RZS4TBEL0M300/r59osdubdyrqv9q7.pdf",
+      "pages": [
+        11
+      ],
+      "bytes": 5986342,
+      "sha256": "a29251d82c3a0c9fc37534133c8f5ca12241a1a55c78482bc071e7799f5a486c",
+      "total": 26,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 2229467
+    },
+    "aux-201": {
+      "url": "https://docs.planning.org.uk/20240322/110/SAPHK9BB05Q00/5l5111ymmlz01rl9.pdf",
+      "pages": [
+        26
+      ],
+      "bytes": 7970828,
+      "sha256": "b18b9ac7bbaf35a3e698b50e0db2716d6b6c2187c8a4ee12ca69258b092ca728",
+      "total": 30,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true,
+      "page_bytes": 347559
+    },
+    "r3-c0": {
+      "url": "https://data.london.gov.uk/download/206r9/7878f853-2fac-440f-acb2-7d2084b4e2e3/Utilities%20and%20Foul%20Assessment%20Report%20-%20October%202022%20-%202023_0300_S3.pdf",
+      "pages": [
+        36,
+        37
+      ],
+      "bytes": 24329780,
+      "sha256": "a52278925e732ef3bfd5d2440997fff001a7517d5e2b0c5ed55daf4dd139d7df",
+      "total": 58,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    }
+  },
+  "targets": {
+    "img9scot@1": {
+      "drawing_id_sha256": "d17a02d7ac98aed9ca608e0c3be5e6a91748997a92c10b5819e40cff83ff25bf",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Upper right mark. Revision dash. Trench widths are minima.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img9scot@2": {
+      "drawing_id_sha256": "cd6b0a0518681361252b54bc168a5216d1f113c8b35f6b7f1396c7a6273e45a9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img9scot@3": {
+      "drawing_id_sha256": "0aafbcf382f301ed9dd1e19b744b20c5aad1ab5d3b60bca260b073a405009ae3",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img9scot@4": {
+      "drawing_id_sha256": "05568b7df304fe5d2818bc59bf99c79e645b6ec166d97ac84347b2f238fbb6db",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img9scot@5": {
+      "drawing_id_sha256": "aa900b781f16f2ac9b69d833bc87d9a821908debd7dd50ebc9bc52bed6274284",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img9scot@6": {
+      "drawing_id_sha256": "3759048ba1c984daa05af7c4c2f94bc7ec9e6b24122e1c945bf5eebc69513d90",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "img90-0@12": {
+      "drawing_id_sha256": "c381ac8e86f9b9d62ac7c62b974747e849f95e0418b082a183936072f202d622",
+      "revision_sha256": "a9f51566bd6705f7ea6ad54bb9deb449f795582d6529a0e22207b8981233ec58",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "As designed. One PDF text character. Excluded from the strictly image-only subset.",
+      "text_layer": true
+    },
+    "img90-0@48": {
+      "drawing_id_sha256": "b52a70940a00a42206fd146a815a3e045a0a01f83883d211fd1122715150c63c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            624,
+            619
+          ]
+        }
+      ],
+      "note": "Code wraps across two lines, separator per title. Standard pipe only.",
+      "text_layer": false
+    },
+    "img90-1@7": {
+      "drawing_id_sha256": "fb029119ca803cfb0e7b208dd46f3c410370bb420188f334a51100a48f33331e",
+      "revision_sha256": "628c84dd3a66a65c5506a1e3f712bdba1b48f6a283b6e576b16e23898353d73e",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false
+    },
+    "img90-1@8": {
+      "drawing_id_sha256": "29525c3ed78edc274bb3012efebee5df0371b5a3287db364597fc8513e2b0a40",
+      "revision_sha256": "f5d98b10bd2d59d9753d3195f629198f7185953f50e5c3c0b1de86637ffe3585",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false
+    },
+    "img92-2@58": {
+      "drawing_id_sha256": "5aa17adec3aecb15fc349b867b23f60e4ee2504a97418dab0c0e135846273ccc",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false
+    },
+    "img92-2@103": {
+      "drawing_id_sha256": "698c760b162a559367f8859334143f267130bda960150b3c2eeff70acdd53c01",
+      "revision_sha256": "34c8c32b92f6c68646dec327c6ef50aa67f8d00f58c64df1e5a0e520cc2c9d04",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Job number and location excluded.",
+      "text_layer": false
+    },
+    "img92-2@105": {
+      "drawing_id_sha256": "5aa17adec3aecb15fc349b867b23f60e4ee2504a97418dab0c0e135846273ccc",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Repeat survey sheet.",
+      "duplicate_of": [
+        "img92-2@58"
+      ],
+      "text_layer": false
+    },
+    "img93-0@11": {
+      "drawing_id_sha256": "61cdfb008986a905a44373efe06cd93973b8d7cfac9beaab88f3c4a5974c8ba2",
+      "revision_sha256": "c9ad58cfe189b5cdad7c78b11b97afb220f2712b0e3827e0404cd9940a194913",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary M5 drawing. Asterisked dimensions indicative.",
+      "m5": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@12": {
+      "drawing_id_sha256": "e388c4617fa7765334f8a243323eec312361741c99e8e1f7ebacaf0972f72106",
+      "revision_sha256": "c9ad58cfe189b5cdad7c78b11b97afb220f2712b0e3827e0404cd9940a194913",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary M5 drawing. Asterisked dimensions indicative.",
+      "m5": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@13": {
+      "drawing_id_sha256": "c2cda0953fd0e9ffd06b112e8aeb69309141d8dc996b515cacb48a7c2f4bc34d",
+      "revision_sha256": "c9ad58cfe189b5cdad7c78b11b97afb220f2712b0e3827e0404cd9940a194913",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary M5 drawing. Asterisked dimensions indicative.",
+      "m5": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@15": {
+      "drawing_id_sha256": "3dc369b20516aeb239e2fc1aa80920fd16da56764ec895a838ec94ff6b032e10",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            886,
+            801
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Very faint as-constructed imprint above the serial. Amendment number shown in serial.",
+      "m5": true,
+      "as_constructed": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@16": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            864,
+            922
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Noisy as-constructed imprint in cropped historical M5 scan.",
+      "m5": true,
+      "as_constructed": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@17": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            684,
+            892
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Amendment refers to as-constructed drawings. Identifier truncated.",
+      "m5": true,
+      "as_constructed": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-0@18": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            776,
+            887
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            685,
+            878
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Clipped and noisy. Amendment history and a separate amended-to-as-constructed imprint.",
+      "m5": true,
+      "as_constructed": true,
+      "series": "kelvin",
+      "text_layer": false
+    },
+    "img93-4@10": {
+      "drawing_id_sha256": "828b0327dde15b04f5bc062eb753c3acff3e987b7a8c0122a13305a4530901d3",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "112800",
+          "centre": [
+            405,
+            191
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "173700",
+          "centre": [
+            483,
+            191
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "112800",
+          "centre": [
+            561,
+            191
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1386800",
+          "centre": [
+            523,
+            255
+          ]
+        }
+      ],
+      "note": "Listed in the enclosing structural review, pages 5 and 6. No explicit mark on this sheet. Three deck spans and overall length in metres.",
+      "m5": true,
+      "external_record": true,
+      "series": "avonmouth",
+      "text_layer": false
+    },
+    "img93-4@11": {
+      "drawing_id_sha256": "2c6da33372024f17237208886ea190608781d465b9d9e35b4918af8f48cb9a88",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Listed in the enclosing structural review, pages 5 and 6. No explicit mark on this sheet. No assumed unit for bare width labels.",
+      "m5": true,
+      "external_record": true,
+      "series": "avonmouth",
+      "text_layer": false
+    },
+    "img93-4@12": {
+      "drawing_id_sha256": "006ac984ead4781a3cabd71e49fd37c79a364a5d8bfb9d7fa039669e5355547d",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Listed in the enclosing structural review, pages 5 and 6. No explicit mark on this sheet. Lower right number. Secondary reference excluded.",
+      "m5": true,
+      "external_record": true,
+      "series": "avonmouth",
+      "text_layer": false
+    },
+    "img93-4@13": {
+      "drawing_id_sha256": "3d43e1ebb6b55b82aa9daa714e4c90c605e4d1700789540d8045429f7cba769c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Listed in the enclosing structural review, pages 5 and 6. No explicit mark on this sheet. Lower right reference.",
+      "m5": true,
+      "external_record": true,
+      "series": "avonmouth",
+      "text_layer": false
+    },
+    "img93-3@50": {
+      "drawing_id_sha256": "a1dd6837f284625bdb1cb68f1dbc85c5dc4d8b05bae24c94ed5f55c477326ea2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Low contrast job and drawing cells.",
+      "prior_number": true
+    },
+    "img93-2@33": {
+      "drawing_id_sha256": "7a3e6b16cb75f48fb897eff3ae732f3154f6d203b53f33660f01b4c3b6bc2df9",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "prior_number": true,
+      "series": "workshop",
+      "text_layer": false
+    },
+    "img93-2@36": {
+      "drawing_id_sha256": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "prior_number": true,
+      "series": "workshop",
+      "text_layer": false
+    },
+    "img93-2@37": {
+      "drawing_id_sha256": "43974ed74066b207c30ffd0fed5146762e6c60745ac977004bc14507c7c42b50",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "series": "workshop",
+      "text_layer": false
+    },
+    "img93-2@42": {
+      "drawing_id_sha256": "5cf4e26bd3d87da5e03f80a43a64f1220a1f4ba9e1d6348caea83c06353c3f39",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "series": "workshop",
+      "text_layer": false
+    },
+    "img93-2@44": {
+      "drawing_id_sha256": "c3ea99f86b2f8a74ef4145bb245155ff5f91cd856f287523481c15a1959d5fd1",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "series": "workshop",
+      "text_layer": false
+    },
+    "img93-2@46": {
+      "drawing_id_sha256": "226f76b55acb49701e06ded1d95165d179458f6fc37f5c6fc760ae30dec1c378",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Drawing number cell. Job, source, zone and element separate.",
+      "series": "workshop",
+      "text_layer": false
+    },
+    "s5-b2@1": {
+      "drawing_id_sha256": "2c89f41e65bdc2fa65691b2569cc172f326c173fe081661a99c2bdbfc305fef4",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "prior_file": true,
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "s5-b2@2": {
+      "drawing_id_sha256": "568825c8cd844c7d83876c035a8057d9dec50c4d91cf1741229197d80d314a55",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "prior_file": true,
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "s5-b2@3": {
+      "drawing_id_sha256": "49bde943b332afacc15eeb44223a63457106b95a3565e7a7cbee88190fcf9c96",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway access track sheet. Upper right mark. Revision dash.",
+      "prior_file": true,
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "s5-b2@4": {
+      "drawing_id_sha256": "7a615f24c9d0af75206441bbf6676d6394557b2c57f5827b4d54844e44b6f76c",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            911,
+            55
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            158,
+            129
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            351,
+            129
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "12",
+          "centre": [
+            446,
+            123
+          ]
+        }
+      ],
+      "note": "Upper right mark. Revision dash. Three mortar callouts, conditional on dry laying.",
+      "prior_file": true,
+      "series": "motorway",
+      "related_scheme": true,
+      "text_layer": false
+    },
+    "rs-h1-0@20": {
+      "drawing_id_sha256": "d10ad280df13b3e340577bb3402b852063e0c0fb00db4d01eb8fc6bc9f5a560e",
+      "revision_sha256": "a9f51566bd6705f7ea6ad54bb9deb449f795582d6529a0e22207b8981233ec58",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            927,
+            832
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Faint overprint over client text. Revision suffix confirmed by history.",
+      "prior_file": true,
+      "related_scheme": true
+    },
+    "aux-200@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Record table.",
+      "non_drawing": true,
+      "prior_file": true
+    },
+    "aux-201@26": {
+      "drawing_id_sha256": "ec76989dd80c8d25980e6acf7ef789630c78112bee1a701c63a31defd9390a4a",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Product detail. Printed space retained.",
+      "prior_file": true
+    },
+    "r3-c0@36": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Extracted utility map.",
+      "non_drawing": true,
+      "prior_file": true,
+      "text_layer": false
+    },
+    "r3-c0@37": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Extracted utility map.",
+      "non_drawing": true,
+      "prior_file": true,
+      "text_layer": false
+    }
+  }
+}

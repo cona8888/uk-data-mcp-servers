@@ -44,6 +44,7 @@ A38 = check.PUBLIC / "scan-a38-2026-12-25.json"
 RELEASE = check.PUBLIC / "scan-release-2026-12-25.json"
 DETAIL = check.PUBLIC / "scan-detail-2026-12-25.json"
 FIELD = check.PUBLIC / "scan-field-2026-12-25.json"
+ORIGINALS = check.PUBLIC / "scan-originals-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -132,6 +133,7 @@ PANELS = {
     FIELD_SETS: (FIELD, "highways-field-20261225"),
     ("a38",): (A38, "highways-blind-20261225"),
     ("detail",): (DETAIL, "highways-detail-20261225"),
+    ("originals",): (ORIGINALS, "highways-originals-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}

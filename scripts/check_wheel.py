@@ -46,6 +46,11 @@ REQUIRED = (
             "recognition",
             "dimensions",
             "drawing_notes",
+            "issue_cells",
+            "layer_notes",
+            "printed_codes",
+            "sections",
+            "stamp_cells",
             "stamps",
         )
     ),
