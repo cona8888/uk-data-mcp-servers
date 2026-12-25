@@ -38,6 +38,7 @@ CONFIRM = check.PUBLIC / "scan-confirm-2026-12-25.json"
 FRESH = check.PUBLIC / "scan-fresh-2026-12-25.json"
 CHECK = check.PUBLIC / "scan-check-2026-12-25.json"
 VERIFY = check.PUBLIC / "scan-verify-2026-12-25.json"
+A38 = check.PUBLIC / "scan-a38-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -116,6 +117,7 @@ PANELS = {
     FRESH_SETS: (FRESH, "highways-fresh-20261225"),
     CHECK_SETS: (CHECK, "highways-check-20261225"),
     VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
+    ("a38",): (A38, "highways-blind-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
@@ -257,7 +259,34 @@ def scanned_copy(data, ref, case):
     return data, ref
 
 
+def continuation(cache, fetch):
+    """The same six-page source supplied page 1 earlier. Retain page numbers here.
+
+    Pages 2 and 3 exceed the MCP input limit. Test expressly labelled one-bit
+    copies, keeping the full page and recording the size of the unaltered extract.
+    """
+    manifest, folder = PANEL_SOURCES["a38"]
+    spec = json.loads(manifest.read_bytes())
+    files = nh.inputs(spec, cache / folder, fetch, hosts=HOSTS, max_bytes=48 * 1024**2)
+    for key, ref in spec["targets"].items():
+        name, part = key.split("@")
+        reader = pypdf.PdfReader(io.BytesIO(files[name]))
+        writer = pypdf.PdfWriter()
+        writer.add_page(reader.pages[int(part) - 1])
+        data = nh.write_pdf(writer)
+        nh.require(len(data) == ref["page_bytes"], f"Changed extract for {key}")
+        if len(data) > nh.MAX_PDF:
+            nh.require(ref["review_input"] == "mono", "Unexpected oversized sheet")
+            data, ref = scanned_copy(data, ref, "mono")
+        else:
+            nh.require(ref["review_input"] == "pdf", "Expected original PDF extract")
+        yield key, data, ref
+
+
 def samples(case, cache, fetch):
+    if case == "a38":
+        yield from continuation(cache, fetch)
+        return
     if case in PANEL_SOURCES:
         source = PANEL_SOURCES[case]
         render = case.split("_", 1)[-1]
