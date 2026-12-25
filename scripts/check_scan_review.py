@@ -45,6 +45,7 @@ RELEASE = check.PUBLIC / "scan-release-2026-12-25.json"
 DETAIL = check.PUBLIC / "scan-detail-2026-12-25.json"
 FIELD = check.PUBLIC / "scan-field-2026-12-25.json"
 ORIGINALS = check.PUBLIC / "scan-originals-2026-12-25.json"
+HOLDBACK = check.PUBLIC / "scan-holdback-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -112,6 +113,9 @@ HOSTS = check.HOSTS | {
     "www.transport.gov.scot",
     "www.wigan.gov.uk",
     "www.gloucestershire.gov.uk",
+    "www.fareham.gov.uk",
+    "www.gloucester.gov.uk",
+    "maps.npt.gov.uk",
 }
 GROUPS = ("new", "dene", "stress", "controls")
 COPIER = ("rim", "shadow", "streak", "dust")
@@ -123,6 +127,7 @@ CHECK_SETS = ("check", "check_mono", "check_faded", "check_degraded")
 VERIFY_SETS = ("verify", "verify_mono", "verify_faded", "verify_degraded")
 RELEASE_SETS = ("release", "release_mono", "release_faded", "release_degraded")
 FIELD_SETS = ("field", "field_mono", "field_faded", "field_degraded")
+HOLDBACK_SETS = ("holdback", "holdback_mono", "holdback_faded", "holdback_degraded")
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
     CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
@@ -131,6 +136,7 @@ PANELS = {
     VERIFY_SETS: (VERIFY, "highways-verify-20261225"),
     RELEASE_SETS: (RELEASE, "highways-release-20261225"),
     FIELD_SETS: (FIELD, "highways-field-20261225"),
+    HOLDBACK_SETS: (HOLDBACK, "highways-holdback-20261225"),
     ("a38",): (A38, "highways-blind-20261225"),
     ("detail",): (DETAIL, "highways-detail-20261225"),
     ("originals",): (ORIGINALS, "highways-originals-20261225"),
