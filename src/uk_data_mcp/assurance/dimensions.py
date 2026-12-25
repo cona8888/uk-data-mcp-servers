@@ -66,7 +66,7 @@ QUALIFIERS = {
 RESTRICT = re.compile(
     r"(?:min(?:imum)?|max(?:imum)?|nom(?:inal)?|approx(?:imate(?:ly)?)?|typ(?:ical)?|"
     r"var(?:ies|iable)?|not|less|greater|more|over|under|to|tolerance|about|scale|"
-    r"up|between|or|from|at|x|fall|pitch|centres|chainage|aod|level|each|c/c|"
+    r"up|between|or|if|unless|except|from|at|x|fall|pitch|centres|chainage|aod|level|each|c/c|"
     r"above|below|bgl|invert|ft|feet|foot|inch(?:es)?|in|yds?|yards?|[\x22\x27′″])\.?",
     re.I,
 )
@@ -229,6 +229,9 @@ def _label_readings(row, method, note, threshold):
             continue
         short_dia = match[1].lower() == "dia"
         key = NAMES[match[1].lower()]
+        if key == "height" and i and row[i - 1].token in {"TREE", "CANOPY", "TOP"}:
+            # Topographical plans often give elevations in this column.
+            continue
         if short_dia and any(
             v.token in {"TSRGD", "TSM", "SIGN", "SIGNS", "DIAGRAM", "DWG", "DRG"}
             for v in row[max(0, i - 4) : i]
@@ -1517,13 +1520,38 @@ def _size_columns(words):
 
 
 def labelled(words, method, note=None, *, threshold=85):
-    """Read explicit label-value pairs on one line, including a unit on the label."""
-    seen = set()
+    """Read labelled measurements without counting the same printed detail twice."""
     rows = list(_segments(words))
-    from .drawing_notes import continued_layers, note_readings, section_widths, wrap_constraints
+    from .drawing_notes import wrap_constraints
+    from .layer_notes import detail_sizes
+    from .sections import inline_sections, road_widths
 
     if blocked := wrap_constraints(rows):
         rows = [r for r in rows if r[0] not in blocked]
+    if method != "layout":
+        yield from _read_rows(words, rows, method, note, threshold)
+        return
+    primary = list(_read_rows(words, rows, method, note, threshold))
+    # Give labelled schedules precedence over an overlapping short note.
+    # Separate columns or different printed locations retain their evidence.
+    used = {(v["kind"], tuple(v["bbox"])) for v in primary}
+    for readings in (
+        road_widths(rows, note, _candidate),
+        inline_sections(rows, _candidate),
+        detail_sizes(rows, _candidate),
+    ):
+        for item in readings:
+            key = (item["kind"], tuple(item["bbox"]))
+            if key not in used:
+                yield item
+                used.add(key)
+    yield from primary
+
+
+def _read_rows(words, rows, method, note, threshold):
+    from .drawing_notes import continued_layers, note_readings, section_widths
+
+    seen = set()
     yield from _plates(rows, method, threshold)
     yield from _header_pairs(rows, method, threshold)
     yield from _stacked_pairs(rows, method, threshold)

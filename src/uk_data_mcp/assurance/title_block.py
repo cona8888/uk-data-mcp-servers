@@ -950,6 +950,8 @@ def _labelled_description(words, row, i, parts, stamp):
 
 
 def status_hits(words, labels, method, *, framed=False):
+    from .issue_cells import current_status, explicit_issue
+
     found = []
     # A form can have both a checklist and a larger, separate record mark.
     # Never read the option itself as selected, even when its text is large.
@@ -1035,6 +1037,12 @@ def status_hits(words, labels, method, *, framed=False):
                 and abs(v.cx - stamp.cx) < 130
                 for v in rest
             ):
+                continue
+            if method == "layout" and (specific := explicit_issue(words, row, i, parts, stamp)):
+                mark, label = specific
+                item = hit("document_type", mark, label, method, value="as-built")
+                item["source_text"] = mark.text
+                found.append(item)
                 continue
             adjacent = [
                 v
@@ -1170,6 +1178,9 @@ def status_hits(words, labels, method, *, framed=False):
                 if second:
                     item["label"] = "As-built line under proposed title"
                     item["mixed_title"] = True
+                if method == "layout" and not (adjacent or below) and current_status(words, stamp):
+                    item["label"] = "As-built status (separate revision key)"
+                    item["separate_mark"] = True
                 if separate or labelled_status or second:
                     item["separate_mark"] = True
                 found.append(item)
@@ -1856,8 +1867,10 @@ def wide_footer(words):
 
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
+    from .issue_cells import wrapped_reference
+
     ids, revs, status = anchors(words)
-    hits = []
+    hits = list(wrapped_reference(words)) if method == "layout" else []
     tables = []
     if method == "layout" and any(v.token in {"PUBLISHER", "ORG"} for v in words):
         hits.extend(_component_columns(words))
@@ -1908,6 +1921,31 @@ def recognise(words, method, extra_cells=()):
             for w in words
             if ident.left - 5 <= w.cx < stop and ident.cy + 1 < w.cy < ident.cy + 53
         ]
+        if method == "layout" and neighbours and ident.token == "DRAWINGNO" and len(scope) >= 2:
+            below = sorted(
+                [w for w in scope if w.cy < ident.cy + 2.15 * ident.height],
+                key=lambda w: w.cx,
+            )
+            if len(below) == 2:
+                first, last = below
+                if (
+                    re.fullmatch(r"\d{3,6}", first.text)
+                    and re.fullmatch(r"\(\d{1,2}\)", last.text)
+                    and abs(first.left - ident.left) < 0.6 * ident.height
+                    and first.height >= ident.height
+                    and abs(first.height - last.height) < 0.15 * first.height
+                    and abs(first.cy - last.cy) < 0.15 * first.height
+                    and 0 < last.left - first.right < 0.5 * first.height
+                ):
+                    hits.append(
+                        hit(
+                            "drawing_id",
+                            join([first, last]),
+                            "Drawing number (printed suffix)",
+                            method,
+                        )
+                    )
+                    continue
         component_scope = [w for w in scope if w.cy < ident.cy + 44]
         # Keep all bottom-row headers if a taller layout has room for two lines.
         if not any(w.token == "ROLE" for w in component_scope):
@@ -2080,6 +2118,32 @@ def recognise(words, method, extra_cells=()):
         if len(inline) == 1:
             choices = [w for w in choices if w.cy < ident.cy + 1.3 * ident.height]
         for w in _pick(choices)[:3]:
+            if re.fullmatch(r"[A-Za-z0-9_-]{7,65}-DR-[A-Z]{1,2}", w.text):
+                # A broken font map can drop the final separator. Do not
+                # accept a truncated code or assume a missing character.
+                # Require the complete identifier elsewhere on the sheet.
+                tails = [
+                    q
+                    for q in words
+                    if re.fullmatch(r"[0-9]{4,7}", q.text)
+                    and 0 <= q.left - w.right < 0.5 * w.height
+                    and abs(q.cy - w.cy) < 0.17 * w.height
+                    and 0.8 <= q.height / w.height < 1.2
+                ]
+                if method == "layout" and len(tails) == 1:
+                    complete = w.text + "-" + tails[0].text
+                    if drawing_number(complete) and any(
+                        q.text == complete and abs(q.cy - w.cy) > 2 * w.height for q in words
+                    ):
+                        hits.append(
+                            hit(
+                                "drawing_id",
+                                join([w, tails[0]], "-"),
+                                "Drawing number (separator confirmed by repeated code)",
+                                method,
+                            )
+                        )
+                continue
             if (
                 method == "layout"
                 and ident.token in {"DRAWINGNO", "DRAWINGNUMBER", "DWGNO"}
@@ -2112,8 +2176,8 @@ def recognise(words, method, extra_cells=()):
             if method == "ocr" and any(
                 v != w
                 and (
-                    v.text.startswith("-")
-                    or v.text.endswith("-")
+                    v.text.startswith(("-", "/"))
+                    or v.text.endswith(("-", "/"))
                     or (
                         len(w.text) >= 7
                         and -0.5 * w.height < v.left - w.right < 0.85 * w.height
@@ -2130,6 +2194,13 @@ def recognise(words, method, extra_cells=()):
     ids.extend(tables)
     if ids or hits:
         for anchor in revs[:15]:
+            if anchor.token == "REVISION" and any(
+                v.token in {"KEY", "REFERENCING", "CODES", "GUIDE", "LEGEND"}
+                and 0 <= v.left - anchor.right < anchor.height
+                and abs(v.cy - anchor.cy) < 0.45 * anchor.height
+                for v in words
+            ):
+                continue
             # The bottom of an issue history may directly border the
             # numbered sheet grid. A date plus rows of approval headings
             # identify the history column even when it is the only Rev.
@@ -2381,6 +2452,16 @@ def status_warnings(words):
         and b.token in {"AREA", "FILLED", "BENEATH", "RATIO", "SPACE"}
         and 0 < b.left - a.right < a.height
     }
+    if any(w.token == "VOID" for w in words):
+        physical.update(
+            b
+            for row in lines(words)
+            for a, b in zip(row, row[1:])
+            if b.token == "VOID"
+            and b.text.endswith(")")
+            and re.fullmatch(r"\d{1,2}(?:\.\d+)?%", a.text)
+            and 0 < b.left - a.right < b.height
+        )
     return sorted(
         ({"check_status_options"} if options else set())
         | {

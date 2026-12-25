@@ -31,7 +31,7 @@ def test_strips_must_form_one_contiguous_drawing():
         assert worker._large_image(page([a, other]))[2] is None
 
 
-def test_image_limit_permits_native_header_only_and_keeps_hold(monkeypatch):
+def test_raster_limit_allows_native_geometry_only_and_keeps_hold(monkeypatch):
     def fail(*args, **kwargs):
         pytest.fail("Text-only fallback attempted to render a raster or open OCR")
 
@@ -43,16 +43,23 @@ def test_image_limit_permits_native_header_only_and_keeps_hold(monkeypatch):
     monkeypatch.setattr(reader, "engine", fail)
     monkeypatch.setattr(rec, "region", fail)
     monkeypatch.setattr(rec, "preview", fail)
-    monkeypatch.setattr(rec, "_dimensions", fail)
+    monkeypatch.setattr(rec, "_scan_image", fail)
+    monkeypatch.setattr(rec, "_locate_ink", fail)
     for kind in ("layout", "scan"):
         data = (Path(rec.__file__).parent / f"samples/title-{kind}.pdf").read_bytes()
         result = worker.read_one(base64.b64encode(data), reader, True)
         doc = _extract(result, "doc", "hash", "reader")
-        assert doc["status"] == "partial" and not doc["dimensions"]
+        assert doc["status"] == "partial"
+        assert not any(p["problem"] == "check_dimension_unreadable" for p in doc["problems"])
         assert any(p["problem"] == "pdf_raster_limit" for p in doc["problems"])
         if kind == "scan":
-            assert not doc["fields"]
+            assert not doc["fields"] and not doc["dimensions"]
         else:
+            assert [(d["kind"], d["value_mm"]) for d in doc["dimensions"]] == [
+                ("width", "1800"),
+                ("length", "24000"),
+            ]
+            assert all(d["method"] == "layout" and d["review_required"] for d in doc["dimensions"])
             assert doc["fields"]["drawing_id"]["value"] == "BX-7216"
             assert doc["fields"]["document_type"]["review_required"]
     assert reader.remaining == rec.MAX_OCR_PAGES

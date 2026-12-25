@@ -131,6 +131,41 @@ def _strip_frame(parts, wide, high):
         return tuple(round(n) for n in (left, top, right, end))
 
 
+def _single_strip_scan(tiles):
+    """Recognise a single, low-resolution scanned sheet in many narrow bands.
+
+    This exception to the object count applies only to uniform rows in page
+    space. Do not extend the raster allowance or assemble decoded images.
+    """
+    if not 91 <= len(tiles) <= 180:
+        return False
+    tiles = sorted(tiles, key=lambda t: t[1])
+    left, top, right, end, width, height = tiles[0]
+    if not (
+        abs(left) <= 1
+        and abs(top) <= 1
+        and abs(right - 1000) <= 1
+        and 500 <= width <= 6200
+        and 1 <= height <= 120
+        and 2 <= end - top <= 16
+    ):
+        return False
+    scale = (end - top) / height
+    for n, (x, y, r, b, w, h) in enumerate(tiles[1:], 1):
+        if (
+            abs(x - left) > 0.2
+            or abs(r - right) > 0.2
+            or abs(y - end) > 0.25
+            or w != width
+            or not 1 <= h <= height
+            or (n < len(tiles) - 1 and h != height)
+            or abs((b - y) - scale * h) > 0.25
+        ):
+            return False
+        end = b
+    return abs(end - 1000) <= 1
+
+
 def _large_image(page):
     """Check raster dimensions before allocating an OCR crop or a preview."""
     import pypdfium2 as pdf
@@ -142,6 +177,7 @@ def _large_image(page):
     inset = None
     strips = []
     panels = []
+    bands = []
     wide, high = page.get_size()
     for i, image in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
         w, h = image.get_px_size()
@@ -161,7 +197,14 @@ def _large_image(page):
         left, bottom, right, top = rect
         area = abs((right - left) * (top - bottom))
         largest = max(largest, area)
-        if i >= 90 or max(w, h) > 24000 or pixels > MAX_PIXELS:
+        if i >= 180 or max(w, h) > 24000 or pixels > MAX_PIXELS:
+            raise RasterLimit("Raster budget")
+        if not depth and 1 <= h <= 120 and 500 <= w <= 6200:
+            # Scanners store strips before applying the page rotation.
+            from .recognition import transform
+
+            bands.append((*transform(rect, page.get_bbox(), 0), w, h))
+        if i >= 90 and (pixels > 16_000_000 or len(bands) != i + 1):
             raise RasterLimit("Raster budget")
         if w * h >= 60_000:
             from .recognition import transform
@@ -175,6 +218,10 @@ def _large_image(page):
                 panels.append((x, y, r, b, w, h))
             if _inset_bounds(x, y, r, b, wide, high, w * h):
                 inset = tuple(round(n) for n in (x, y, r, b))
+    if len(bands) > 90:
+        if not _single_strip_scan(bands):
+            raise RasterLimit("Raster budget")
+        return True, True, None
     covered = end = 0
     for start, stop in sorted(strips):
         covered += max(0, stop - max(end, start))

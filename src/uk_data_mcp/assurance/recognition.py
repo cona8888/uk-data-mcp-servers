@@ -12,11 +12,13 @@ from contextlib import chdir, closing
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 from . import dimensions as dim
-from . import stamps
+from . import printed_codes, stamp_cells, stamps
+from .issue_cells import history_hint, qualification
 from .title_block import (
     Word,
     ambiguous_ocr_number,
     anchors,
+    bbox,
     centred_serial,
     competing_issue,
     conflicts_with_history,
@@ -172,7 +174,7 @@ def _vertical_headers(text, raw, bounds, rotation):
                 yield m[1].lower(), join(glyphs, "")
 
 
-def _glyphs(page, watermarks=None, columns=None):
+def _glyphs(page, watermarks=None, columns=None, title_spaces=None):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -186,6 +188,21 @@ def _glyphs(page, watermarks=None, columns=None):
             watermarks.extend(_diagonal_marks(text, raw, bounds, rotation))
         if columns is not None:
             columns.extend(_vertical_headers(text, raw, bounds, rotation))
+        if title_spaces is not None:
+            # Loose glyph boxes can swallow a real space. Retain it only
+            # for a short printed prefix and its serial, in the title area.
+            for m in re.finditer(r"(?<!\w)([A-Z]{2,4}) ([0-9]{3,6})(?!\w)", raw):
+                i = m.end(1)
+                if len(title_spaces) >= 50:
+                    break
+                if pdf.raw.FPDFText_IsGenerated(text, i) != 0:
+                    continue
+                try:
+                    x, y, r, b = transform(text.get_charbox(i, loose=True), bounds, rotation)
+                except pdf.PdfiumError:
+                    continue
+                if 430 <= x < r < 1001 and 530 <= y < b < 1001 and 1 < b - y < 70:
+                    title_spaces.append(Word(m[0], x, y, r, b))
         for i, char in enumerate(raw):
             if not char.isprintable() or char.isspace():
                 continue
@@ -267,21 +284,34 @@ def tess_words(api, img, rect, mode=11):
     return result
 
 
-def enhance(img):
+def enhance(img, *, light_paper=False):
     """Flatten a varying paper background, stretching faint ink without binary thresholding."""
-    paper = img.copy()
-    paper.thumbnail((65, 65))
-    paper = paper.filter(ImageFilter.MaxFilter(5)).resize(img.size, Image.Resampling.BILINEAR)
+    # Ignore dark edge strips and isolated dirt only when estimating the
+    # paper level. Keep the actual ink in the OCR input, including black
+    # additions or cancellation stamps on a pale scan.
+    if light_paper:
+        paper = img.point([max(224, i) for i in range(256)])
+        paper.thumbnail((960, 960), Image.Resampling.BOX)
+        # Close fine strokes in the paper estimate. The matching minimum
+        # prevents a bright band around a shadow edge on folded sheets.
+        paper = paper.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+    else:
+        paper = img.copy()
+        paper.thumbnail((65, 65))
+        paper = paper.filter(ImageFilter.MaxFilter(5))
+    paper = paper.resize(img.size, Image.Resampling.BILINEAR)
     grey = ImageChops.subtract(img, paper, offset=255)
     # A very small fraction of dust must not consume the entire contrast range.
     counts = grey.histogram()
     ink = 0
-    for level, freq in enumerate(counts):
+    floor = 215 if light_paper else 0
+    for level, freq in enumerate(counts[floor:], floor):
         ink += freq
         if ink > grey.width * grey.height * 0.001:
             break
     lo = min(level, 249)
-    return grey.point([max(0, round(255 * (i - lo) / (255 - lo))) for i in range(256)])
+    white = 254 if light_paper else 255
+    return grey.point([min(255, max(0, round(255 * (i - lo) / (white - lo)))) for i in range(256)])
 
 
 def deskew(img, *, full_page=False):
@@ -338,6 +368,44 @@ def restore_box(box, rect, size, angle):
 PAGE = (0, 0, 1000, 1000)
 
 
+def _isolated_dust(image):
+    """Reduce scattered, single-pixel dirt on a uniformly pale original.
+
+    Never median-filter the lettering. Retain marks with any neighbouring
+    ink and do nothing for sparse punctuation, lines, or clusters.
+    """
+    n = image.width * image.height
+    dark = sum(image.histogram()[:120])
+    if not 0.0005 * n < dark < 0.007 * n or n < 1_000_000:
+        return image
+    # Protect nearby letters and decimal points, including very pale
+    # strokes. A true isolated speck differs sharply from its neighbours.
+    background = image.point([max(224, i) for i in range(256)])
+    background = background.filter(ImageFilter.BoxBlur(5))
+    ink = ImageChops.subtract(background, image).point([0] * 4 + [1] * 252)
+    neighbourhood = ink.filter(ImageFilter.Kernel((5, 5), (1,) * 12 + (0,) + (1,) * 12, scale=1))
+    single = ImageChops.multiply(
+        neighbourhood.point([255] + [0] * 255), image.point([255] * 120 + [0] * 136)
+    )
+    if single.histogram()[255] < max(800, dark * 0.80):
+        return image
+    # Nearly all dark pixels are isolated. Require noise across the
+    # sheet, not a small patch such as a dotted convention in a key.
+    zones = single.resize((10, 10), Image.Resampling.BOX)
+    if sum(v > 0 for v in zones.tobytes()) < 18:
+        return image
+    # Protect single dark punctuation near the remaining ink. Dilation
+    # runs only on the working copy. The source and previews stay untouched.
+    marks = ImageChops.subtract(ink, single).point([0] + [255] * 255)
+    mask = ImageChops.subtract(
+        single, marks.filter(ImageFilter.BoxBlur(5)).point([0] + [255] * 255)
+    )
+    del neighbourhood, ink, marks, background
+    clean = image.copy()
+    clean.paste(255, mask=mask)
+    return clean
+
+
 def _prepare_scan(source):
     """Recover faint ink before discarding seemingly empty title or detail crops."""
     if isinstance(source, Image.Image):
@@ -356,7 +424,18 @@ def _prepare_scan(source):
     if lo == hi:
         return source, 0, False
     dark = sum(counts[:185])
-    faint = hi > 200 and dark < small.width * small.height * 0.0005
+    area = small.width * small.height
+    faint = hi > 200 and dark < area * 0.0005
+    # A black copier rim can dominate the histogram of an almost white
+    # sheet. A few dark marks outside the rim must not hide faded ink.
+    light_paper = False
+    if hi >= 222 and min(small.size) > 100 and dark < 0.10 * area:
+        x, y = small.width // 28, small.height // 28
+        inside = small.crop((x, y, small.width - x, small.height - y)).histogram()
+        ink = sum(inside[:185])
+        if ink < 0.003 * sum(inside) and sum(inside[218:]) > 0.986 * sum(inside):
+            light_paper = not faint or (hi - lo > 55 and sum(counts[:220]) > 0.001 * area)
+            faint = True
     # The preview may have lost a few very fine lines. Check the source
     # histogram as well before adjusting a TIFF.
     if isinstance(source, Image.Image) and source.mode in {"L", "1"}:
@@ -377,8 +456,20 @@ def _prepare_scan(source):
             patch = source.convert("L")
     else:
         patch = _scan_image(source)
-    adjusted = enhance(patch)
-    angle = deskew(adjusted, full_page=True)
+    # The full-resolution image can contain dark specks that disappear
+    # from a small preview. They should not set the white/black points.
+    light_paper = light_paper or (
+        patch.getextrema()[0] < 130
+        and sum(patch.histogram()[:160]) > 0.001 * patch.width * patch.height
+    )
+    adjusted = enhance(_isolated_dust(patch), light_paper=True) if light_paper else enhance(patch)
+    guide = adjusted
+    if light_paper:
+        # Estimate tilt on the interior to avoid locking onto the page
+        # edges. The original frame is retained when applying the angle.
+        x, y = adjusted.width // 28, adjusted.height // 28
+        guide = adjusted.crop((x, y, adjusted.width - x, adjusted.height - y))
+    angle = deskew(guide, full_page=True)
     if angle:
         adjusted = adjusted.rotate(angle, Image.Resampling.BICUBIC, fillcolor=255)
     return adjusted, angle, True
@@ -1369,6 +1460,38 @@ def _sideways(source, api):
     return [], []
 
 
+def _rotated_inset(source, api, words):
+    """Some archives place a portrait block sideways on a landscape sheet."""
+    width, height = source.size if isinstance(source, Image.Image) else source.get_size()
+    if (
+        width < 1.15 * height
+        or len(words) < 7
+        or len(words) > 65
+        or sum(reliable(v, 83) and len(v.token) > 2 for v in words) > 2
+    ):
+        return
+    rect = (25, 822, 376, 976)
+    pair = []
+    for edge in (4650, 5050):
+        patch = _upright(source, rect, edge, 270)
+        text = tess_words(api, patch, rect)
+        if scan_warnings(text) or not (v := stamp_cells.rotated_title(text)):
+            return
+        pair.append(v)
+    a, b = pair
+    if a.text != b.text or abs(a.cy - b.cy) > 2 or abs(a.cx - b.cx) > 3:
+        return
+    item = title_hit("document_type", a, "Rotated as-constructed title", "ocr", value="as-built")
+    item.update(
+        source_text=a.text,
+        confidence=min(a.confidence, b.confidence),
+        rotate_ccw=270,
+        bbox=_turned_box(item["bbox"], 270),
+        **{"pass": "sideways"},
+    )
+    return item
+
+
 def _rulings(image, fraction):
     rows = image.point(lambda p: 255 if p < 150 else 0).resize(
         (1, image.height), Image.Resampling.BOX
@@ -1480,6 +1603,89 @@ def _framed_hint(source, api):
                     return hint
 
 
+def _confirm_cell(source, api, rect, *, tone=False, expect=None, caption=False):
+    """Both fresh renders must show complete lettering at the same location."""
+    pairs = []
+    for edge in (4750, 5400) if tone else (3850, 4650):
+        image = region(source, rect, edge)
+        zone = rect
+        if tone:
+            # Exclude black grid lines and isolate the mid-tone overprint.
+            # Map the added white margins back into page coordinates.
+            image = image.point(lambda v: 0 if 90 < v < 205 else 255)
+            image = image.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.9))
+            x, t, r, b = rect
+            a, z = 12 * (r - x) / image.width, 12 * (b - t) / image.height
+            zone = (x - a, t - z, r + a, b + z)
+            image = ImageOps.expand(image, border=12, fill=255)
+        row = tess_words(api, image, zone, 7)
+        if caption and len(row) == 3 and row[0].right < rect[0] + 0.2 * (rect[2] - rect[0]):
+            if row[0].token in stamp_cells.NEGATIVE or (
+                reliable(row[0], 65) and row[0].token != "STATUS"
+            ):
+                return
+            row = row[1:]
+        if (
+            len(row) != 2
+            or not re.fullmatch(r"AS BUILT", join(row).text, re.I)
+            or not reliable(join(row), 85 if tone else 90)
+        ):
+            return
+        pair = join(row)
+        if expect and (abs(expect.cy - pair.cy) > 2 or abs(expect.cx - pair.cx) > 4):
+            return
+        if (
+            pair.height < 5
+            or abs(row[0].cy - row[1].cy) > 0.3 * pair.height
+            or row[1].left - row[0].right > 1.7 * pair.height
+        ):
+            return
+        pairs.append(pair)
+    a, b = pairs
+    if max(abs(v - w) for v, w in zip(bbox(a), bbox(b))) > 3:
+        return
+    label = "Grey as-built overprint" if tone else "As-built status in a ruled cell"
+    item = title_hit("document_type", a, label, "ocr", value="as-built")
+    return {
+        **item,
+        "confidence": min(a.confidence, b.confidence),
+        "source_text": a.text,
+        "pass": "stamp",
+    }
+
+
+def _ruled_record(source, api, img, rect, words, hits):
+    """Recover outlined or faint cells separately from selectable legends and issue logs."""
+    if "check_status_options" in status_warnings(words):
+        return
+    boxes = list(stamp_cells.framed(img, rect, words, _rulings(img, 0.55)))
+    for box, position, note in boxes[:2]:
+        item = _confirm_cell(source, api, box, expect=position, caption=not note)
+        if not item:
+            continue
+        if note:
+            item.update(label="Outlined as-built stamp", record_note=note)
+        if not any(_same_hit(item, h) for h in hits if h["key"] == "document_type"):
+            hits.append(item)
+        return
+    if any(h["key"] == "document_type" for h in hits):
+        return
+    if entry := stamp_cells.issue_row(words):
+        zone = (820, entry.cy + 12, 980, min(962, entry.cy + 207))
+        raw = region(source, zone, 4500)
+        for box in list(stamp_cells.overprints(raw, zone))[:2]:
+            if any(
+                v.token in stamp_cells.NEGATIVE
+                and box[0] - 50 < v.cx < box[2] + 40
+                and box[1] - 25 < v.cy < box[3] + 15
+                for v in words
+            ):
+                continue
+            if item := _confirm_cell(source, api, box, tone=True):
+                hits.append(item)
+                return
+
+
 def _check_record_panels(source, api, hits, warnings, words, turn):
     """A contractor disclaimer may sit well above a separate status cell."""
     if any(h.get("record_note") for h in hits):
@@ -1492,6 +1698,7 @@ def _check_record_panels(source, api, hits, warnings, words, turn):
         or suspect & {"ASBUILT", "ASBUILTS", "BUILT"}
         or ({"STATUS", "AS"} <= suspect)
         or ({"CONSTRUCTION", "AB"} <= suspect)
+        or ({"CONSTRUCTION", "TITLE", "SHEET"} <= suspect)
         or any(v.get("value") == "AB" and v["key"] == "revision" for v in hits)
     ):
         return
@@ -1500,7 +1707,8 @@ def _check_record_panels(source, api, hits, warnings, words, turn):
     img = _upright(source, rect, 6800, turn)
     if img.getextrema()[0] >= 245:
         return
-    text = tess_words(api, enhance(img), rect)
+    image = enhance(img)
+    text = tess_words(api, image, rect)
     candidates = _in_context(status_hits(text, anchors(text)[2], "ocr"), rect)
     for item in candidates:
         if not item.get("record_note"):
@@ -1511,6 +1719,8 @@ def _check_record_panels(source, api, hits, warnings, words, turn):
         item["pass"] = "stamp"
         hits.append(item)
         return
+    if not turn and "check_status_options" not in warnings:
+        _ruled_record(source, api, image, rect, text, hits)
 
 
 def _boxed_marks(img, rect, words):
@@ -2097,6 +2307,73 @@ def _location_pair(words, fine):
     }
 
 
+def _slash_fields(source, api, words, hits, warnings):
+    """Confirm a separated serial and the independent title or sheet status."""
+    if not printed_codes.suspect(words):
+        return
+    crops = [words]
+    samples = []
+    area = (734, 820, 987, 986)
+    for edge in (4950, 6700):
+        patch = region(source, area, edge)
+        extra = tess_words(api, patch, area)
+        crops.append(extra)
+        warnings.extend(scan_warnings(extra))
+        if pair := printed_codes.fields(extra):
+            samples.append(pair)
+    partial = [h for h in hits if any(printed_codes.fragment(h, ws) for ws in crops)]
+    for h in partial:
+        hits.remove(h)
+    if len(samples) != 2:
+        if partial:
+            warnings.append("check_ocr_number")
+        return
+    (a, name, box), (b, other, confirm) = samples
+    if max(abs(a.cx - b.cx), abs(a.cy - b.cy)) > 3 or a.text != b.text:
+        if partial:
+            warnings.append("check_ocr_number")
+        return
+    code = None
+    if reliable(a, 78) and reliable(b, 78):
+        code = title_hit("drawing_id", a, "Drawing number (slash-separated)", "ocr")
+        code["confidence"] = min(a.confidence, b.confidence)
+    elif a.text[0].isdigit() and min(a.confidence, b.confidence) >= 25:
+        # Small slashes are low-confidence, even when the adjoining
+        # characters are clear. Read the whole text as a single line.
+        centre = (a.cy + b.cy) / 2
+        rect = (a.left - 2.4, centre - 0.78 * a.height, a.right + 1.4, centre + 0.72 * a.height)
+        if rect[2] < 1000 and rect[3] < 1000:
+            same = []
+            for edge in (5600, 7250):
+                small = tess_words(api, region(source, rect, edge), rect, 7)
+                if small and join(small, "").text == a.text and reliable(join(small), 80):
+                    same.append(join(small, ""))
+            if len(same) == 2:
+                code = title_hit("drawing_id", a, "Drawing number (slash-separated)", "ocr")
+                code["confidence"] = min(w.confidence for w in same)
+    if code and not any(_same_hit(code, v) for v in hits if v["key"] == "drawing_id"):
+        hits.append({**code, "pass": "detail"})
+    elif partial and not code:
+        warnings.append("check_ocr_number")
+    if "check_status_options" in warnings or any(v["key"] == "document_type" for v in hits):
+        return
+    if mark := printed_codes.printed_title(name, other):
+        hits.append(mark)
+    elif box and confirm and max(abs(v - w) for v, w in zip(box, confirm)) < 4:
+        pair = []
+        for edge in (5600, 7950):
+            found = tess_words(api, region(source, box, edge), box, 7)
+            if (
+                len(found) != 2
+                or join(found).text.upper() != "AS BUILT"
+                or not reliable(join(found), 90)
+            ):
+                return
+            pair.append(join(found))
+        if mark := printed_codes.printed_title(*pair):
+            hits.append({**mark, "label": "As-built beside sheet number"})
+
+
 def scan(source, api, hints=None):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
@@ -2207,6 +2484,9 @@ def scan(source, api, hints=None):
         if rotated:
             hits = rotated
             warnings.extend(flagged)
+        elif not hits and not warnings and (side := _rotated_inset(source, api, words)):
+            hits.append(side)
+            warnings.append("check_orientation")
     if has("drawing_id") and not has("document_type") and "check_orientation" not in warnings:
         # Older record stamps are often to the left of the drawing number.
         foot = tess_words(api, region(source, FOOT), FOOT)
@@ -2215,6 +2495,8 @@ def scan(source, api, hints=None):
         clipped.extend(h for h in candidates if h not in hits)
         warnings.extend(status_warnings(foot))
     turn = next((h["rotate_ccw"] for h in hits if h.get("rotate_ccw")), 0)
+    if not turn:
+        _slash_fields(source, api, words, hits, warnings)
     if len(words) > 165 and not turn and not has("document_type"):
         extra, flags = _outlined_status(source, api)
         hits.extend(extra)
@@ -2226,7 +2508,11 @@ def scan(source, api, hints=None):
         stamp_hits, flags = scan_stamp(source, api, turn)
         hits.extend(stamp_hits)
         warnings.extend(flags)
-    if len(words) <= 165 or has("document_type"):
+    if (
+        len(words) <= 165
+        or has("document_type")
+        or ({"AS", "BUILT", "REVISIONS"} <= {v.token for v in words})
+    ):
         _check_record_panels(source, api, hits, warnings, words, turn)
     if not turn:
         try:
@@ -2271,7 +2557,9 @@ def scan(source, api, hints=None):
             hints.append(hint)
     serials = [h for h in hits if h["key"] == "drawing_id"]
     if len(serials) > 4 or any(
-        ambiguous_ocr_number(item["value"]) or not _serial_extent(source, api, item)
+        ambiguous_ocr_number(item["value"])
+        or (not turn and printed_codes.fragment(item, words))
+        or not _serial_extent(source, api, item)
         for item in serials
     ):
         warnings.append("check_ocr_number")
@@ -2805,7 +3093,7 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                 results.extend(_focused_dimensions(source, api, scan_words, turn))
             except ValueError:
                 issues.append("ocr_detail_limit")
-    if note and note["unit"] == "mm":
+    if source is not None and note and note["unit"] == "mm":
         if api is None:
             rules = dim.rules(region(source, (0, 0, 1000, 1000), 2100))
         elif not words and note["method"] == "ocr":
@@ -3179,7 +3467,8 @@ class Reader:
         garbled = False
         raster = isinstance(source, Image.Image)
         if not raster:
-            glyphs_all, aspect = _glyphs(source, watermarks, columns)
+            title_spaces = []
+            glyphs_all, aspect = _glyphs(source, watermarks, columns, title_spaces)
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
                 # Narrow the title search on dense maps. Keep the full page
@@ -3190,6 +3479,19 @@ class Reader:
                 raise ValueError("Dense title area")
             words = words_from_glyphs(glyphs, aspect)
             hits = recognise(words, "layout")
+            for h in hits:
+                if h["key"] == "drawing_id" and h["label"] == "Drawing number":
+                    x, y, r, b = h["bbox"]
+                    gaps = [
+                        gap
+                        for gap in title_spaces
+                        if gap.text.replace(" ", "") == h["value"]
+                        and x < gap.left < gap.right < r
+                        and abs(gap.cy - (b + y) / 2) < 0.2 * (b - y)
+                        and 0.8 < gap.height / (b - y) < 1.25
+                    ]
+                    if len(gaps) == 1:
+                        h.update(value=gaps[0].text, label="Drawing number (spaced)")
             # A narrow gap between two columns can merge a location and a type.
             # Retry only a labelled component table and require a complete code.
             if not any(h["key"] == "drawing_id" for h in hits) and any(
@@ -3380,10 +3682,12 @@ class Reader:
             issues.append("check_ocr_revision")
         try:
             turn = next((h["rotate_ccw"] for h in hits if h.get("rotate_ccw")), 0)
-            dimensions = (
-                []
-                if text_only
-                else _dimensions(
+            if text_only:
+                # Embedded image budgets still prohibit any rendering. Search the
+                # bounded PDF text geometry for printed labels and units only.
+                dimensions = _dimensions(None, separate_rows, None, issues, columns=columns)
+            else:
+                dimensions = _dimensions(
                     source,
                     separate_rows if not raster and not garbled else [],
                     api if allow_ocr or garbled else None,
@@ -3392,11 +3696,16 @@ class Reader:
                     hits,
                     columns,
                 )
-            )
         except Exception:
             issues.append("check_dimension_unreadable")
             dimensions = []
-        if not raster and not garbled and not angle and (notes := _long_notes(dimensions)):
+        if (
+            not text_only
+            and not raster
+            and not garbled
+            and not angle
+            and (notes := _long_notes(dimensions))
+        ):
             # Do not consume another slot if the title already used OCR on this page.
             try:
                 if api is None and self.remaining and "ocr_unavailable" not in issues:
@@ -3433,7 +3742,7 @@ class Reader:
             if proposed_title(sheet_words):
                 status[0]["mixed_title"] = True
             if not any(h.get("record_note") for h in status):
-                if note := contractor_disclaimer(sheet_words):
+                if note := contractor_disclaimer(sheet_words) or qualification(sheet_words):
                     status[0]["record_note"] = note
             if conflict := competing_issue(sheet_words, "layout"):
                 status[0]["issue_cell"] = conflict
@@ -3447,6 +3756,8 @@ class Reader:
                 issues.remove("ocr_no_title_block")
         if "check_status_options" in issues or any(h["key"] == "document_type" for h in hits):
             hints.clear()
+        elif not hints and (entry := history_hint(sheet_words)):
+            hints.append(entry)
         if hints:
             issues.append("check_stamp_text")
         for h in hits:

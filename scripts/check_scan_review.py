@@ -12,15 +12,17 @@ import io
 import json
 import logging
 import math
+import random
 import sys
 from collections import Counter
+from contextlib import closing
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pypdf
 import pypdfium2 as pdfium
 from mcp import Client, StdioServerParameters
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from uk_data_mcp.assurance.drawing import measurement, mm
 
@@ -108,6 +110,7 @@ HOSTS = check.HOSTS | {
     "www.gloucestershire.gov.uk",
 }
 GROUPS = ("new", "dene", "stress", "controls")
+COPIER = ("rim", "shadow", "streak", "dust")
 RENDERS = ("mono", "faded", "degraded")
 BLIND_SETS = ("blind", "blind_mono", "blind_faded", "blind_degraded")
 CONFIRM_SETS = ("confirm", "confirm_mono", "confirm_faded", "confirm_degraded")
@@ -204,6 +207,56 @@ def variants():
         yield key, make_scan(variant(data, mark)), False
 
 
+def copier_sample(case):
+    """Faded practice scans with a dark frame, shadows, streaks or scattered dirt."""
+    nh.require(case in COPIER, "Unknown copier effect")
+    path = nh.ROOT / "src/uk_data_mcp/assurance/samples/title-scan.pdf"
+    with pdfium.PdfDocument(path) as doc:
+        page = doc[0]
+        with closing(
+            page.render(
+                scale=4350 / max(page.get_size()),
+                grayscale=True,
+                may_draw_forms=False,
+                draw_annots=True,
+            )
+        ) as bmp:
+            im = bmp.to_pil().resize((3400, 2380))
+    levels = 8 if case == "rim" else 9
+    tilt = -1.35 if case == "dust" else 1.35
+    im = im.filter(ImageFilter.GaussianBlur(0.55)).rotate(
+        -tilt, Image.Resampling.BICUBIC, fillcolor=255, expand=True
+    )
+    im = im.point([255 - levels + round(i * levels / 255) for i in range(256)])
+    if case != "rim":
+        shade = (
+            Image.linear_gradient("L").resize((120, 90)).rotate(15, fillcolor=10).resize(im.size)
+        )
+        im = ImageChops.subtract(im, shade.point(lambda v: round(v * 17 / 255)))
+    draw = ImageDraw.Draw(im)
+    if case != "dust":
+        draw.rectangle((0, 0, im.width - 1, im.height - 1), outline=28, width=12)
+    if case == "streak":
+        draw.rectangle((33, 0, 45, im.height - 1), fill=5)
+        draw.line((im.width * 0.3, 0, im.width * 0.31, im.height), fill=142, width=5)
+    if case == "dust":
+        rng = random.Random(316)
+        for _ in range(round(0.002 * im.width * im.height)):
+            draw.point(
+                (rng.randrange(im.width), rng.randrange(im.height)), fill=rng.randrange(10, 84)
+            )
+    targets = rotated_targets(
+        {
+            "dimensions": practice_targets("plain"),
+            "marks": [{"kind": "status", "centre": [829, 787]}],
+        },
+        (3400, 2380),
+        im.size,
+        angle=tilt,
+    )
+    return tiff(im), targets
+
+
 def tiff(im):
     buf = io.BytesIO()
     im.save(buf, format="TIFF", compression="tiff_deflate", dpi=(200, 200))
@@ -223,16 +276,16 @@ def tiff(im):
 TILT = 1.5
 
 
-def rotated_targets(ref, size, expanded=None):
+def rotated_targets(ref, size, expanded=None, *, angle=TILT):
     """Move the printed reference points with a clockwise expanded scan.
 
     Reconstruct the expanded raster bounds when checking scores offline. Each
     edge rounds outwards by a whole pixel about the original page centre.
     """
     w, h = size
-    c, s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
-    width = w + 2 * math.ceil((c * w + s * h - w) / 2)
-    height = h + 2 * math.ceil((s * w + c * h - h) / 2)
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    width = w + 2 * math.ceil((c * w + abs(s) * h - w) / 2)
+    height = h + 2 * math.ceil((c * h + abs(s) * w - h) / 2)
     if expanded is not None:
         nh.require(expanded == (width, height), "Changed rotation bounds")
 
@@ -323,6 +376,15 @@ def practice_targets(name):
 
 
 def samples(case, cache, fetch):
+    if case == "copier":
+        for name in COPIER:
+            data, targets = copier_sample(name)
+            yield (
+                name,
+                data,
+                {"drawing_id": "BX-7216", "revision": "C03", "as_built": True, **targets},
+            )
+        return
     if case in ("a38", "detail"):
         yield from continuation(cache, fetch, case)
         return
@@ -590,7 +652,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sets",
-        choices=(*GROUPS, *PANEL_SOURCES),
+        choices=(*GROUPS, *PANEL_SOURCES, "copier"),
         nargs="+",
         default=GROUPS,
     )

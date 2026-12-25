@@ -319,6 +319,10 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
                             hit.get("label") == "Drawing number (spaced)"
                             and re.fullmatch(r"\d{3,6} [A-Z]\d{1,2}\.\d{1,3}", value)
                         )
+                        or (
+                            hit.get("label") == "Drawing number (printed suffix)"
+                            and re.fullmatch(r"\d{3,6} \(\d{1,2}\)", value)
+                        )
                     )
                 ):
                     # Only the paired native title cell supports this syntax.
