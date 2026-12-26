@@ -422,8 +422,14 @@ def samples(case, cache, fetch):
         spec = json.loads(HIGHWAYS.read_bytes())
         for key, data, original in check.sheets("national", cache, fetch):
             ref = spec["targets"][key]
+            has_text = False
+            if data.startswith(b"%PDF"):
+                with pdfium.PdfDocument(data) as doc:
+                    with closing(doc[0]) as page, closing(page.get_textpage()) as layer:
+                        has_text = layer.count_chars() > 0
             nh.require(
                 all(ref[f] == original[f] for f in ("drawing_id", "revision"))
+                and has_text == ref["text_layer"]
                 and original["as_built"] == (ref["as_built"] or key == "a34-665"),
                 f"Drawing reference changed for {key}",
             )

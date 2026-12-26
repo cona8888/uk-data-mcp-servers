@@ -17,7 +17,8 @@
         3111
       ],
       "drawing_id": "268/R/3102",
-      "revision": "AB"
+      "revision": "AB",
+      "text_layer": false
     },
     "a34-616": {
       "as_built": true,
@@ -36,7 +37,8 @@
         2941
       ],
       "drawing_id": "0003/RC/C/616/AB",
-      "revision": null
+      "revision": null,
+      "text_layer": false
     },
     "a34-665": {
       "as_built": false,
@@ -48,7 +50,9 @@
       ],
       "drawing_id": "0003/RC/C/665/AB",
       "revision": null,
-      "suffix_only": true
+      "suffix_only": true,
+      "text_layer": false,
+      "note": "Earlier register of as-built records includes this sheet. The printed number ends in AB. No separate status is visible. Only the scan stress test scores it as a negative."
     },
     "a34-679": {
       "as_built": true,
@@ -67,7 +71,8 @@
         2949
       ],
       "drawing_id": "0003/RC/C/679/AB",
-      "revision": null
+      "revision": null,
+      "text_layer": false
     },
     "handy": {
       "as_built": true,
@@ -93,7 +98,8 @@
         2967
       ],
       "drawing_id": "3/15004/DR/1200/010",
-      "revision": "G"
+      "revision": "G",
+      "text_layer": true
     },
     "dene@36": {
       "as_built": true,
@@ -176,7 +182,9 @@
         2967
       ],
       "drawing_id": "HE547323-AONE-SBR-8886-DE-C-001",
-      "revision": "AB"
+      "revision": "AB",
+      "text_layer": false,
+      "note": "Figures are printed in millimetres. Check the extension lines before assigning a width."
     },
     "dene@37": {
       "as_built": true,
@@ -235,7 +243,9 @@
         2967
       ],
       "drawing_id": "HE547323-AONE-SBR-8886-DE-C-002",
-      "revision": "AB"
+      "revision": "AB",
+      "text_layer": false,
+      "note": "Figures are printed in millimetres. Check the extension lines before assigning a width."
     },
     "cantley-c": {
       "as_built": false,
@@ -246,7 +256,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50005",
-      "revision": "C01"
+      "revision": "C01",
+      "text_layer": true
     },
     "cantley-c50007": {
       "as_built": false,
@@ -257,7 +268,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50007",
-      "revision": "C01"
+      "revision": "C01",
+      "text_layer": true
     },
     "cantley-c50015": {
       "as_built": false,
@@ -268,7 +280,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50015",
-      "revision": "C01"
+      "revision": "C01",
+      "text_layer": true
     },
     "cantley-c50018": {
       "as_built": false,
@@ -279,7 +292,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50018",
-      "revision": "C02"
+      "revision": "C02",
+      "text_layer": true
     },
     "cantley-c50020": {
       "as_built": false,
@@ -290,7 +304,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50020",
-      "revision": "C02"
+      "revision": "C02",
+      "text_layer": true
     },
     "cantley-p": {
       "as_built": false,
@@ -301,7 +316,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50005",
-      "revision": "P02"
+      "revision": "P02",
+      "text_layer": true
     },
     "cantley-p50007": {
       "as_built": false,
@@ -312,7 +328,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50007",
-      "revision": "P03"
+      "revision": "P03",
+      "text_layer": true
     },
     "cantley-p50015": {
       "as_built": false,
@@ -323,7 +340,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50015",
-      "revision": "P07"
+      "revision": "P07",
+      "text_layer": true
     },
     "cantley-p50018": {
       "as_built": false,
@@ -334,7 +352,8 @@
         2967
       ],
       "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50018",
-      "revision": "P04"
+      "revision": "P04",
+      "text_layer": true
     }
   },
   "note": "Additional image stress test on previously used sheets. Only visible wording qualifies here. A34 665 has an AB suffix but no separate visible status. The original owner benchmark retains its seven records.",
