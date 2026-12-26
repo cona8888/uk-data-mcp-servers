@@ -46,11 +46,13 @@ DETAIL = check.PUBLIC / "scan-detail-2026-12-25.json"
 FIELD = check.PUBLIC / "scan-field-2026-12-25.json"
 ORIGINALS = check.PUBLIC / "scan-originals-2026-12-25.json"
 HOLDBACK = check.PUBLIC / "scan-holdback-2026-12-25.json"
+INDEPENDENT = check.PUBLIC / "scan-independent-2026-12-25.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
     "docs.planning.org.uk",
     "llanharan-cc.gov.wales",
+    "marine.gov.scot",
     "stalbans.moderngov.co.uk",
     "tameside.moderngov.co.uk",
     "westsussex.moderngov.co.uk",
@@ -140,6 +142,7 @@ PANELS = {
     ("a38",): (A38, "highways-blind-20261225"),
     ("detail",): (DETAIL, "highways-detail-20261225"),
     ("originals",): (ORIGINALS, "highways-originals-20261225"),
+    ("independent",): (INDEPENDENT, "highways-independent-20261225"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
