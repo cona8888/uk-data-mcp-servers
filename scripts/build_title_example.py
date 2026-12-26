@@ -1,4 +1,4 @@
-"""Regenerate two fictional sheets for the inspector. Install reportlab to run."""
+"""Regenerate three versions of the fictional inspector sheet with ReportLab."""
 
 from __future__ import annotations
 

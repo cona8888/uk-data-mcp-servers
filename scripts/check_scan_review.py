@@ -1,7 +1,7 @@
 """Test scan and dimension handling over stdio. No downloads without --fetch.
 
-See docs/validation/scan-review.md for definitions. Keep private files out of this runner.
-The paired stress tests are transformations of one practice sheet, not independent examples.
+See docs/validation/scan-protocol.md for definitions. Keep private files out of this runner.
+The copier controls and transformed public scans reuse their respective source drawings.
 """
 
 from __future__ import annotations
