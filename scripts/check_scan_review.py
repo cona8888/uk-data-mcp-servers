@@ -140,6 +140,8 @@ VERIFY_SETS = ("verify", "verify_mono", "verify_faded", "verify_degraded")
 RELEASE_SETS = ("release", "release_mono", "release_faded", "release_degraded")
 FIELD_SETS = ("field", "field_mono", "field_faded", "field_degraded")
 HOLDBACK_SETS = ("holdback", "holdback_mono", "holdback_faded", "holdback_degraded")
+SUPPLEMENT_SETS = ("supplement", *(f"supplement_{name}" for name in RENDERS))
+TRANSFER_SETS = ("transfer", *(f"transfer_{name}" for name in RENDERS))
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
     CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
@@ -153,8 +155,8 @@ PANELS = {
     ("detail",): (DETAIL, "highways-detail-20261225"),
     ("originals",): (ORIGINALS, "highways-originals-20261225"),
     ("independent",): (INDEPENDENT, "highways-independent-20261225"),
-    ("supplement",): (SUPPLEMENT, "highways-supplement-20261226"),
-    ("transfer",): (TRANSFER, "highways-supplement-20261226"),
+    SUPPLEMENT_SETS: (SUPPLEMENT, "highways-supplement-20261226"),
+    TRANSFER_SETS: (TRANSFER, "highways-supplement-20261226"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
