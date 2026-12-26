@@ -50,6 +50,7 @@ INDEPENDENT = check.PUBLIC / "scan-independent-2026-12-25.json"
 SUPPLEMENT = check.PUBLIC / "scan-supplement-2026-12-26.json"
 TRANSFER = check.PUBLIC / "scan-transfer-2026-12-26.json"
 STAMPS = check.PUBLIC / "scan-stamps-2026-12-26.json"
+STRUCTURES = check.PUBLIC / "scan-structures-2026-12-26.json"
 HIGHWAYS = check.PUBLIC / "scan-highways-2026-12-26.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
@@ -145,6 +146,7 @@ HOLDBACK_SETS = ("holdback", "holdback_mono", "holdback_faded", "holdback_degrad
 SUPPLEMENT_SETS = ("supplement", *(f"supplement_{name}" for name in RENDERS))
 TRANSFER_SETS = ("transfer", *(f"transfer_{name}" for name in RENDERS))
 STAMP_SETS = ("stamps", *(f"stamps_{name}" for name in RENDERS))
+STRUCTURE_SETS = ("structures", *(f"structures_{name}" for name in RENDERS))
 HIGHWAY_SETS = ("highways", *(f"highways_{name}" for name in RENDERS))
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
@@ -162,6 +164,7 @@ PANELS = {
     SUPPLEMENT_SETS: (SUPPLEMENT, "highways-supplement-20261226"),
     TRANSFER_SETS: (TRANSFER, "highways-supplement-20261226"),
     STAMP_SETS: (STAMPS, "highways-supplement-20261226"),
+    STRUCTURE_SETS: (STRUCTURES, "highways-structures-20261226"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}

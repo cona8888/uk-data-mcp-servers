@@ -1,0 +1,896 @@
+{
+  "files": {
+    "str-913": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000913-Appendix%202.0%20E%20-%20Allerdene%20Viaduct%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "pages": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "bytes": 12677083,
+      "sha256": "a40a63e5383b6844b81674d46d29391a61f463b22cff693c365ab638a2212101",
+      "total": 109,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "str-914": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000914-Appendix%202.0%20F%20-%20Allerdene%20Culvert%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "pages": [
+        37,
+        38,
+        39
+      ],
+      "bytes": 10675340,
+      "sha256": "47bd116bbbe256b8aaaa5870429d53b439e263c3ec0bf9420a3fedc9698d8fa3",
+      "total": 79,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "str-916": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000916-Appendix%202.0%20H%20-%20Northside%20Bridge%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "pages": [
+        26,
+        27,
+        28
+      ],
+      "bytes": 11609564,
+      "sha256": "1a3365ed39710a0fa08b60b5dccf397dcf3e837513241df16c41d75a70551dfe",
+      "total": 52,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "str-918": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000918-Appendix%202.0%20K%20-%20Longbank%20Underpass%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "pages": [
+        34,
+        35
+      ],
+      "bytes": 8366223,
+      "sha256": "341cc8af81d92382b8b615be72a3fae40c831a30a884bdf4577de0f7955ae500",
+      "total": 60,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "str-942": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000942-Appendix%202.0%20J%20%20Eighton%20Lodge%20North%2C%20Slip%20Road%20and%20South%20Underbridges%20%28WQ%202.0.4%29.pdf",
+      "pages": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "bytes": 20553862,
+      "sha256": "9ac39dee44b6bc0a4edf43cd8e417cec0b81b8644ddfb9199a77cb3eae2e3ef7",
+      "total": 112,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    }
+  },
+  "targets": {
+    "str-913@58": {
+      "drawing_id_sha256": "fb0bfda70506c6b9b9841d11e77cc1fe3d2322b310b00e13f6097e91a9b77133",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            192,
+            462
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            192,
+            481
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            192,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            192,
+            542
+          ]
+        }
+      ],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "For information. The title fields are split across two rows. Use the title, not another number cited in the general notes.",
+      "size": [
+        4200,
+        2967
+      ]
+    },
+    "str-913@59": {
+      "drawing_id_sha256": "d2851eb79f74b48f36314c2a054afea4b467e6b6b3f460b3c54e7f5d879e0a2a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "For information. The title fields are split across two rows. Use the title, not another number cited in the general notes.",
+      "size": [
+        4200,
+        2967
+      ]
+    },
+    "str-913@60": {
+      "drawing_id_sha256": "a5f6d595b2504037114b086b8f45c87ffe5dd645fa84748fade8bd3d91b63736",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "For information. The title fields are split across two rows. Use the title, not another number cited in the general notes.",
+      "size": [
+        4200,
+        2967
+      ]
+    },
+    "str-913@61": {
+      "drawing_id_sha256": "562747a8bd29d5e43eabe716115dd1bbcb4708e3e0c8c9f27d90cc11c6cbd888",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "For information. The title fields are split across two rows. Use the title, not another number cited in the general notes.",
+      "size": [
+        4200,
+        2967
+      ]
+    },
+    "str-914@37": {
+      "drawing_id_sha256": "df97a33f8a846c5d07a5b44d426b52d04359770418454ba99134351e17b8d256",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Tender drawing. Preserve both printed dashes on pages 37 and 39. On page 38 the final group is separated by a space.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-914@38": {
+      "drawing_id_sha256": "2d5134cf85c9593af41bc8ddd42874043170d4a936763c5af55bebc1de74ab53",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Tender drawing. Preserve both printed dashes on pages 37 and 39. On page 38 the final group is separated by a space.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-914@39": {
+      "drawing_id_sha256": "3cc00d2fda1aa323f586ea39398735414bfa4d8bbf3d41293c36881d66d0bcac",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Tender drawing. Preserve both printed dashes on pages 37 and 39. On page 38 the final group is separated by a space.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-916@26": {
+      "drawing_id_sha256": "96a658bffad10c6c1b7e8773f0f13ed3a4088610031777999cd1fdf9b2b0ada5",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Historical imperial drawing. An empty amendment table does not establish as-constructed status.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-916@27": {
+      "drawing_id_sha256": "5204e9a83006bc20a4b44177025b7a91a2a0610e77bf95c330683d449cae83b2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Historical imperial drawing. An empty amendment table does not establish as-constructed status.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-916@28": {
+      "drawing_id_sha256": "69a3272263417e2242a4de4da590e28e5d253b6bd62eb81534064cff6662dc58",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Historical imperial drawing. An empty amendment table does not establish as-constructed status.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-918@34": {
+      "drawing_id_sha256": "80619b5476ac5e5aaaa2a4866cbda2c7e0aa56b802bed51eb139c383dd74ee52",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "The title describes the existing arrangement. The issue is for tender.",
+      "size": [
+        4200,
+        2971
+      ]
+    },
+    "str-918@35": {
+      "drawing_id_sha256": "ece54e7eeab1acdd9289f2f1cc10987b57d0a03b510a5bf9b8827219efb24cc1",
+      "revision_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "note": "Preliminary issue of a general arrangement.",
+      "size": [
+        4200,
+        2971
+      ]
+    },
+    "str-942@42": {
+      "drawing_id_sha256": "0bbbacb84e07ef12463d4145abe3e80e56fedb1071057211e98e3137ca366d79",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            293,
+            948
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "6250",
+          "centre": [
+            793,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            160,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            389,
+            731
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "160",
+          "centre": [
+            199,
+            782
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "105",
+          "centre": [
+            394,
+            759
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27900",
+          "centre": [
+            311,
+            720
+          ]
+        }
+      ],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@43": {
+      "drawing_id_sha256": "72216bfcfc15a0b8607ff4991a3bd66922e7371af77662021d3cfb5025b3f211",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            291,
+            926
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@44": {
+      "drawing_id_sha256": "3b1ed097fa07f2d07bf323fc452e7ed2356d84cf87b2734431f67a9890685e4f",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            294,
+            926
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@45": {
+      "drawing_id_sha256": "765a4f3f390d685b8d9d302f2cadfc44e3f02f219d77ee74d872a7c83f387a52",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            291,
+            939
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@46": {
+      "drawing_id_sha256": "e68623af28d0ff9cc3dcb65edf1265478c5abe3d13699dcfbe420aea3de21caf",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            296,
+            979
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@47": {
+      "drawing_id_sha256": "941437008bd60a6864d0054f75cc1edc5cfd46bd553187ef84a62197cf924645",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            293,
+            978
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@48": {
+      "drawing_id_sha256": "32e0902ae1982b85a9c581ef9cd4068659b3309377d5845f5d639912c4deeb3f",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            284,
+            916
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@49": {
+      "drawing_id_sha256": "b8f120df559b7af03a21e3ec9e12afccaa7e64cc56256323606b41c6cedbca88",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            287,
+            916
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@50": {
+      "drawing_id_sha256": "e3efd8b2fbba31083191027550e35137311d3e3b66527e187d099acd6bc9f320",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            274,
+            883
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@51": {
+      "drawing_id_sha256": "d54922387473934509a82611b5137b72627b9e5a90cba23ab68fe5538c1bfb31",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            281,
+            888
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@53": {
+      "drawing_id_sha256": "98d8fb72632da380625f91c118d073b4e291372b0eb1543ebea109308a9403c5",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            291,
+            919
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            378,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            356,
+            799
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            585,
+            798
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "160",
+          "centre": [
+            220,
+            836
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27930",
+          "centre": [
+            489,
+            788
+          ]
+        }
+      ],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@54": {
+      "drawing_id_sha256": "e58aecd66ddc69ac573eae9b9f2c5e6282edc384a8af28c604f55f5c0f8036c9",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            293,
+            916
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@55": {
+      "drawing_id_sha256": "fee2f0cf2f87aa94bad8c050f03d5ceabd374a64019676c1d554d241667971bd",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            295,
+            921
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@56": {
+      "drawing_id_sha256": "6beb8de8b57930df2e35f293072dcb53549d71151206b62b7aeb9aa54a6cd71f",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            295,
+            917
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@57": {
+      "drawing_id_sha256": "bc126d7ad21170f48545b93c6a02e120f09792ca612623c8c9239a0c2ddf8404",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            288,
+            931
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@58": {
+      "drawing_id_sha256": "e2b4a5715dd5d71a1523636faabe2ca611cee8c40a54754d890fa82f8b2767dc",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            282,
+            934
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@59": {
+      "drawing_id_sha256": "ae88876dbd35cd762ffa83a4318c1fd2261c7df0ff20eb53863644666cbd6264",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            294,
+            918
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@60": {
+      "drawing_id_sha256": "5aceaf28ff4bc945bd772842a58749a8728e7f73cb1daec5319bc60f0b477ee2",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            295,
+            916
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@61": {
+      "drawing_id_sha256": "bf040453c4672a7fcf48d0be0aac16109c1f6b171cce2051dacabbf20acab518",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            293,
+            929
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    },
+    "str-942@62": {
+      "drawing_id_sha256": "aef2f89cc4c8f9adb92fa8e9b970fd5f5bb114bb65491d83336fa792271625e9",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            287,
+            918
+          ]
+        }
+      ],
+      "dimensions": [],
+      "text_layer": false,
+      "highways": true,
+      "related_scheme": true,
+      "as_constructed": true,
+      "revision_history": true,
+      "note": "The amendment table records as constructed in December 1987. Check later works and the current register independently.",
+      "size": [
+        4200,
+        2970
+      ]
+    }
+  }
+}
