@@ -34,6 +34,7 @@ REQUIRED = (
         for module in (
             "__init__",
             "_pdf_worker",
+            "boxed_stamps",
             "cli",
             "drawing",
             "examples",
@@ -50,6 +51,7 @@ REQUIRED = (
             "layer_notes",
             "printed_codes",
             "sections",
+            "scan_notes",
             "stamp_cells",
             "stamps",
         )

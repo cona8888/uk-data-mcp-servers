@@ -124,6 +124,8 @@ def _read(words):
     ):
         return None
     parts = [w for row in lines(words) for w in row if w.token]
+    if phrase := _issue_statement(words):
+        return phrase
     text = "".join(w.token for w in parts)
     if not (_RECORD.fullmatch(text) or _DATED.fullmatch(text)):
         return None
@@ -143,18 +145,55 @@ def _read(words):
     return " ".join(w.text for w in phrase), min(w.confidence for w in phrase)
 
 
-def read_frame(image, recognise, restore, *, tilted=False):
+def _issue_statement(words):
+    """Require a whole issue statement inside a closed box, including its purpose."""
+    if len(words) not in (5, 9):
+        return
+    rows = lines(words)
+    # An extra qualifier, option, missing line or stray mark makes the box ambiguous.
+    if len(rows) not in (2, 3) or len(rows[0]) != 2 or len(rows[1]) != 3:
+        return
+    heading, purpose = rows[:2]
+    if [w.text.upper() for w in heading + purpose] != ["DRAWING", "ISSUED", "FOR", "AS", "BUILT"]:
+        return
+    if len(rows) == 3 and not re.fullmatch(
+        r"DATE: [0-3]?\d(?:ST|ND|RD|TH)? (?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|"
+        r"AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER) (?:19|20)\d\d",
+        " ".join(w.text.upper() for w in rows[2]),
+    ):
+        return
+    h = purpose[0].height
+    if (
+        h <= 0
+        or abs(heading[0].left - purpose[0].left) > 1.5 * h
+        or not 0.7 * h < purpose[0].cy - heading[0].cy < 2.3 * h
+        or not all(0.55 * h < w.height < 1.6 * h for w in heading + purpose)
+        or not all(0 <= b.left - a.right < 2 * h for row in rows[:2] for a, b in zip(row, row[1:]))
+        or not all(w.confidence is not None and w.confidence >= 85 for w in purpose)
+        or not all(w.confidence is not None and w.confidence > 0 for w in heading)
+    ):
+        return
+    return " ".join(w.text for w in purpose), min(w.confidence for w in purpose)
+
+
+def read_frame(image, recognise, restore, *, tilted=False, pale=False):
     """Require two literal reads of the same mark. Return the outline as evidence."""
     for level, (x, t, r, b), angle in _samples(image, tilted):
         pad = round((b - t) * 0.076)
-        patch = ImageOps.autocontrast(level.crop((x + pad, t + pad, r - pad, b - pad)), cutoff=2)
+        patch = level.crop((x + pad, t + pad, r - pad, b - pad))
+        patch = (
+            patch.point(lambda q: max(0, (q - 223) * 8))
+            if pale
+            else ImageOps.autocontrast(patch, cutoff=2)
+        )
         readings = []
         scales = (3, 5) if patch.height <= 32 else (3, 4) if patch.height < 70 else (2, 2.25)
         for scale in scales:
             sample = patch.resize(
                 (round(patch.width * scale), round(patch.height * scale)), Image.Resampling.LANCZOS
             )
-            result = _read(recognise(ImageOps.expand(sample, 18, fill=255)))
+            words = recognise(ImageOps.expand(sample, 18, fill=255))
+            result = _issue_statement(words) if pale else _read(words)
             if not result or result[1] < 70:
                 break
             readings.append(result)
@@ -171,7 +210,9 @@ def read_frame(image, recognise, restore, *, tilted=False):
         return {
             "key": "document_type",
             "value": "as-built",
-            "label": "Framed as-built mark",
+            "label": "As-built issue statement"
+            if readings[0][0].upper().startswith("FOR ")
+            else "Framed as-built mark",
             "source_text": readings[0][0],
             "method": "ocr",
             "bbox": restore(bbox, image.size, angle),

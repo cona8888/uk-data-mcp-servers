@@ -6,6 +6,79 @@ import re
 
 from .title_block import drawing_number, hit, join, lines, reliable, status_warnings
 
+_SLASH_SERIAL = re.compile(r"[1-9][0-9]{2,7}/[A-Z]{1,3}/[A-Z]{2,6}[0-9]{1,4}")
+
+
+def faded_locator(words):
+    """A dark serial can survive when the field names disappear on a scan."""
+    candidates = [
+        v for v in words if v.cy >= 815 and v.cx >= 844 and _SLASH_SERIAL.fullmatch(v.text)
+    ]
+    if len(candidates) != 1:
+        return
+    v = candidates[0]
+    if not any(
+        re.fullmatch("[A-Z]", w.text) and 7 < w.left - v.right < 75 and abs(w.cy - v.cy) < 3
+        for w in words
+    ):
+        return
+    x, y = round(v.cx), round(v.cy)
+    return max(0, x - 72), max(0, y - 76), min(1000, x + 88), min(1000, y + 38)
+
+
+def _faded_fields(words):
+    codes = [v for v in words if _SLASH_SERIAL.fullmatch(v.text)]
+    if len(codes) != 1:
+        return
+    v = codes[0]
+    row = sorted((w for w in words if abs(w.cy - v.cy) < v.height * 0.45), key=lambda w: w.cx)
+    if len(row) != 2 or row[0] is not v:
+        return
+    rev = row[1]
+    if not (
+        re.fullmatch("[A-HJ-NP-Z]", rev.text)
+        and 7 < rev.left - v.right < 75
+        and 0.75 * v.height < rev.height < 1.4 * v.height
+        and reliable(rev, 74)
+    ):
+        return
+    headings = sorted(
+        (w for w in words if 0.75 * v.height < v.cy - w.cy < 2.2 * v.height and w.cx > v.left - 4),
+        key=lambda w: w.cx,
+    )
+    if (
+        [w.token for w in headings] != ["DRAWING", "NO", "REV"]
+        or not reliable(join(headings), 80)
+        or max(w.cy for w in headings) - min(w.cy for w in headings) > 2.5
+        or abs(headings[0].left - v.left) > 6
+        or abs(headings[2].cx - rev.cx) > 6
+    ):
+        return
+    return v, rev
+
+
+def faded_title(first, second):
+    """Use independently legible revision fields even if the serial is ambiguous."""
+    a, b = _faded_fields(first), _faded_fields(second)
+    if not a or not b:
+        return []
+    if any(abs(w.cx - v.cx) > 3 or abs(w.cy - v.cy) > 3 for w, v in zip(a, b, strict=True)):
+        return []
+    hits = []
+    for i, (key, label) in enumerate((("drawing_id", "Drawing number"), ("revision", "Revision"))):
+        left, right = a[i], b[i]
+        if left.text != right.text or not reliable(join([left, right]), 70):
+            continue
+        if max(left.confidence or 0, right.confidence or 0) < 80:
+            continue
+        if i == 0 and (
+            not drawing_number(left.text) or not re.search(r"[A-HJ-NP-Z][0-9]{2,4}$", left.text)
+        ):
+            continue
+        value = min((left, right), key=lambda w: w.confidence or 0)
+        hits.append(hit(key, value, label, "ocr"))
+    return hits
+
 
 def sheet_row(words):
     """Read a serial and revision from the row containing the sheet counter.

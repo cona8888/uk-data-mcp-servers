@@ -9,9 +9,10 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
-from .title_block import join
+from .title_block import join, lines
 
 _SIZE = re.compile(r"[0-9]{1,2}\.[0-9]{1,3}")
+_PIPE = re.compile(r"([1-9][0-9]{1,3})mm", re.I)
 _BLOCK = re.compile(
     r"(?:[±≈<>≤≥~%]|(?:min(?:imum)?|max(?:imum)?|approx(?:imately)?|var(?:ies|iable)?|"
     r"nom(?:inal)?|typ(?:ical)?|tolerance|scale|level|offset|aod|chainage|fall|gradient)\b)",
@@ -349,3 +350,111 @@ def inline_sections(rows, candidate):
         item = candidate("width", label.text.title(), v, value, "m", "value", "layout", ref=label)
         if item:
             yield {**item, "context": "Cross-section label, verify the section and endpoints"}
+
+
+def long_section_pipes(words, candidate):
+    """Pipe diameters across a long section, each with its own printed unit."""
+    if not any(w.token == "INVERT" for w in words):
+        return
+    rows = lines(words)
+    # Do not extend a schedule across an adjacent table or any other heading.
+    for i, row in enumerate(rows):
+        if not 4 <= len(row) <= 32 or [w.token for w in row[:2]] not in (
+            ["PIPE", "DIA"],
+            ["PIPE", "DIAMETER"],
+        ):
+            continue
+        label = join(row[:2])
+        h = label.height
+        values = row[2:]
+        if (
+            not 1.5 <= h <= 20
+            or not 0 <= row[1].left - row[0].right < h
+            or not all(
+                _PIPE.fullmatch(w.text)
+                and 0.65 * h < w.height < 1.5 * h
+                and abs(w.cy - label.cy) < 0.38 * h
+                for w in values
+            )
+            or any(b.left - a.right < h for a, b in zip(row[1:], values))
+        ):
+            continue
+        # Require the adjacent headings in the same column and vertical order.
+        captions = {}
+        for other in rows[max(0, i - 15) : i + 28]:
+            if abs(other[0].left - label.left) >= h:
+                continue
+            text = [v.token for v in other[:3]]
+            delta = (other[0].cy - label.cy) / h
+            if text[0] == "NAME" and -7 < delta < -1:
+                captions["name"] = delta
+            elif text == ["COVER", "AND", "INVERT"] and 1 < delta < 7:
+                captions["cover"] = delta
+            elif text[:2] == ["PIPE", "LENGTH"] and 2 < delta < 14:
+                captions["length"] = delta
+        if len(captions) != 3 or captions["length"] <= captions["cover"]:
+            continue
+        for fig in values:
+            if item := candidate(
+                "diameter",
+                label.text,
+                fig,
+                _PIPE.fullmatch(fig.text)[1],
+                "mm",
+                "value",
+                "layout",
+                ref=label,
+            ):
+                yield {
+                    **item,
+                    "context": "Pipe diameter row in a long section. Check the reach above the value.",
+                }
+
+
+def bridge_notes(rows, note, candidate):
+    """Associate a centred clearance or distance between parapet rails with its label."""
+    if not note or note["unit"] != "mm" or note["method"] != "layout":
+        return
+    labels = [
+        row for row in rows if [w.token for w in row] in (["CLEARANCE"], ["PARAPET", "RAILS"])
+    ]
+    for label in labels[:12]:
+        description = join(label)
+        h = description.height
+        if not 1.5 < h <= 20:
+            continue
+        # Keep unqualified, legible pairs only. A nearby minimum, tolerance,
+        # adjacent alternative or other line of text can change the meaning.
+        block = [
+            r
+            for r in rows
+            if -3.4 * h < r[0].cy - description.cy < 2.3 * h
+            and r[0].left < description.right + 2 * h
+            and r[-1].right > description.left - 2 * h
+            and r is not label
+        ]
+        if len(block) != 1:
+            continue
+        above = block[0]
+        top = join(above)
+        fig = above[0]
+        if (
+            not re.fullmatch(r"[1-9]\d{2,4}", fig.text)
+            or not 0.7 * h < top.height < 1.4 * h
+            or not 0.8 * h < description.cy - top.cy < 1.9 * h
+            or abs(top.cx - description.cx) > 0.6 * h
+        ):
+            continue
+        if len(label) == 1 and len(above) == 1:
+            kind, caption = "clearance", description
+        elif len(label) == 2 and len(above) == 2 and above[1].token == "BETWEEN":
+            kind, caption = "width", join(above[1:] + label)
+        else:
+            continue
+        if item := candidate(
+            kind, caption.text, fig, fig.text, "mm", "sheet_note", "layout", note=note, ref=caption
+        ):
+            yield {
+                **item,
+                "context": "Check the dimension line, adjacent labels and general unit note.",
+            }

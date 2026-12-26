@@ -11,7 +11,7 @@ from contextlib import chdir, closing
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
-from . import boxed_stamps, printed_codes, stamp_cells, stamps
+from . import boxed_stamps, printed_codes, scan_notes, stamp_cells, stamps
 from . import dimensions as dim
 from .issue_cells import history_hint, qualification
 from .title_block import (
@@ -2543,6 +2543,19 @@ def scan(source, api, hints=None):
             )
         return extra
 
+    if (
+        not has("drawing_id")
+        and not has("revision")
+        and (area := printed_codes.faded_locator(words))
+    ):
+        samples = []
+        for edge in (5230, 6200):
+            image = region(source, area, edge).point(lambda q: max(0, (q - 223) * 8))
+            sample = tess_words(api, image, area)
+            samples.append(sample)
+            warnings.extend(scan_warnings(sample))
+        hits.extend(printed_codes.faded_title(*samples))
+
     if not has("drawing_id"):
         # First try small labels at higher resolution, then a wide footer.
         # A wide template starting outside this crop must not contribute a
@@ -3211,6 +3224,15 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
         if len(results) < dim.MAX_PER_PAGE:
             try:
                 results.extend(_focused_dimensions(source, api, scan_words, turn))
+                if len(words) < 50 and len(results) < dim.MAX_PER_PAGE:
+                    results.extend(
+                        scan_notes.confirmed(
+                            scan_words,
+                            lambda rect, edge: _upright(source, rect, edge, turn),
+                            lambda image, rect, mode: tess_words(api, image, rect, mode),
+                            enhance,
+                        )
+                    )
             except ValueError:
                 issues.append("ocr_detail_limit")
     if source is not None and note and note["unit"] == "mm":
@@ -3809,6 +3831,23 @@ class Reader:
                                 lambda box, size, degrees: restore_box(box, PAGE, size, degrees),
                                 tilted=embedded,
                             )
+                            # Mixed dark dates and light statements can defeat a
+                            # single contrast stretch. Preserve the entire frame.
+                            if (
+                                not mark
+                                and not sheet_words
+                                and any(
+                                    v["key"] == "revision" and len(v["value"]) == 1 for v in extra
+                                )
+                            ):
+                                mark = boxed_stamps.read_frame(
+                                    region(source, PAGE, 2110),
+                                    lambda crop: tess_words(api, crop, PAGE),
+                                    lambda box, size, degrees: restore_box(
+                                        box, PAGE, size, degrees
+                                    ),
+                                    pale=True,
+                                )
                             if mark:
                                 extra.append(mark)
                                 if viewing:

@@ -1646,8 +1646,11 @@ def labelled(words, method, note=None, *, threshold=85):
     rows = list(_segments(words))
     from .drawing_notes import wrap_constraints
     from .layer_notes import detail_sizes
-    from .sections import inline_sections, road_widths
+    from .sections import bridge_notes, inline_sections, road_widths
 
+    # A complete "between parapet rails" note spans two lines. Inspect
+    # the whole neighbourhood, including any qualifiers, before filtering.
+    bridge = list(bridge_notes(rows, note, _candidate)) if method == "layout" else []
     if blocked := wrap_constraints(rows):
         rows = [r for r in rows if r[0] not in blocked]
     if method != "layout":
@@ -1658,6 +1661,7 @@ def labelled(words, method, note=None, *, threshold=85):
     # Separate columns or different printed locations retain their evidence.
     used = {(v["kind"], tuple(v["bbox"])) for v in primary}
     for readings in (
+        bridge,
         road_widths(rows, note, _candidate),
         inline_sections(rows, _candidate),
         detail_sizes(rows, _candidate),
@@ -1672,6 +1676,7 @@ def labelled(words, method, note=None, *, threshold=85):
 
 def _read_rows(words, rows, method, note, threshold):
     from .drawing_notes import continued_layers, note_readings, section_widths
+    from .sections import long_section_pipes
 
     seen = set()
     yield from _plates(rows, method, threshold)
@@ -1684,6 +1689,7 @@ def _read_rows(words, rows, method, note, threshold):
             seen.add((pair["kind"], tuple(pair["bbox"])))
         yield pair
     if method == "layout":
+        yield from long_section_pipes(words, _candidate)
         yield from continued_layers(rows, _candidate)
         yield from _trench_table(rows)
         yield from section_widths(words, _candidate)
