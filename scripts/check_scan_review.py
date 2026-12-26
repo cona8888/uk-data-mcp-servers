@@ -50,6 +50,7 @@ INDEPENDENT = check.PUBLIC / "scan-independent-2026-12-25.json"
 SUPPLEMENT = check.PUBLIC / "scan-supplement-2026-12-26.json"
 TRANSFER = check.PUBLIC / "scan-transfer-2026-12-26.json"
 STAMPS = check.PUBLIC / "scan-stamps-2026-12-26.json"
+HIGHWAYS = check.PUBLIC / "scan-highways-2026-12-26.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -144,6 +145,7 @@ HOLDBACK_SETS = ("holdback", "holdback_mono", "holdback_faded", "holdback_degrad
 SUPPLEMENT_SETS = ("supplement", *(f"supplement_{name}" for name in RENDERS))
 TRANSFER_SETS = ("transfer", *(f"transfer_{name}" for name in RENDERS))
 STAMP_SETS = ("stamps", *(f"stamps_{name}" for name in RENDERS))
+HIGHWAY_SETS = ("highways", *(f"highways_{name}" for name in RENDERS))
 PANELS = {
     BLIND_SETS: (BLIND, "highways-blind-20261225"),
     CONFIRM_SETS: (CONFIRM, "highways-confirm-20261225"),
@@ -414,6 +416,23 @@ def practice_targets(name):
 
 
 def samples(case, cache, fetch):
+    if case in HIGHWAY_SETS:
+        # Keep the raw TIFFs for the native reading. Use the lossless wrapper
+        # for PDFium only when rendering a copy, just as in the owner test.
+        spec = json.loads(HIGHWAYS.read_bytes())
+        for key, data, original in check.sheets("national", cache, fetch):
+            ref = spec["targets"][key]
+            nh.require(
+                all(ref[f] == original[f] for f in ("drawing_id", "revision"))
+                and original["as_built"] == (ref["as_built"] or key == "a34-665"),
+                f"Drawing reference changed for {key}",
+            )
+            if case != "highways":
+                if not data.startswith(b"%PDF"):
+                    data = nh.tiff_pdf(data)
+                data, ref = scanned_copy(data, ref, case.partition("_")[2])
+            yield key, data, ref
+        return
     if case == "copier":
         for name in COPIER:
             data, targets = copier_sample(name)
@@ -674,6 +693,8 @@ async def run(args):
             sets[case] = {"summary": summary(rows), "rows": rows}
             print(case, sets[case]["summary"], flush=True)
     sources = [f for f, case in [(PANEL, "dene"), (SOURCE, "new")] if case in sets]
+    if set(HIGHWAY_SETS).intersection(sets):
+        sources.append(HIGHWAYS)
     for cases, (path, _) in PANELS.items():
         if set(cases).intersection(sets):
             sources.append(path)
@@ -690,7 +711,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--sets",
-        choices=(*GROUPS, *PANEL_SOURCES, "copier"),
+        choices=(*GROUPS, *PANEL_SOURCES, *HIGHWAY_SETS, "copier"),
         nargs="+",
         default=GROUPS,
     )

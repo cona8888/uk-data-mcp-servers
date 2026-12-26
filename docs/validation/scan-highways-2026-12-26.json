@@ -1,0 +1,443 @@
+{
+  "targets": {
+    "a303": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            682,
+            915
+          ]
+        }
+      ],
+      "dimensions": [],
+      "size": [
+        4200,
+        3111
+      ],
+      "drawing_id": "268/R/3102",
+      "revision": "AB"
+    },
+    "a34-616": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            930,
+            657
+          ]
+        }
+      ],
+      "dimensions": [],
+      "size": [
+        4200,
+        2941
+      ],
+      "drawing_id": "0003/RC/C/616/AB",
+      "revision": null
+    },
+    "a34-665": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2944
+      ],
+      "drawing_id": "0003/RC/C/665/AB",
+      "revision": null,
+      "suffix_only": true
+    },
+    "a34-679": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            931,
+            652
+          ]
+        }
+      ],
+      "dimensions": [],
+      "size": [
+        4200,
+        2949
+      ],
+      "drawing_id": "0003/RC/C/679/AB",
+      "revision": null
+    },
+    "handy": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            901,
+            967
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            914,
+            611
+          ]
+        }
+      ],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "3/15004/DR/1200/010",
+      "revision": "G"
+    },
+    "dene@36": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            893,
+            618
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            902,
+            599
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "15585",
+          "centre": [
+            253,
+            69
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15525",
+          "centre": [
+            437,
+            69
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15550",
+          "centre": [
+            619,
+            69
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1994",
+          "centre": [
+            669,
+            595
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1829",
+          "centre": [
+            672,
+            671
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1245",
+          "centre": [
+            672,
+            757
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2286",
+          "centre": [
+            672,
+            772
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE547323-AONE-SBR-8886-DE-C-001",
+      "revision": "AB"
+    },
+    "dene@37": {
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            894,
+            619
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            902,
+            599
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "10454",
+          "centre": [
+            433,
+            281
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1675",
+          "centre": [
+            306,
+            184
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1130",
+          "centre": [
+            604,
+            545
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1105",
+          "centre": [
+            599,
+            834
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE547323-AONE-SBR-8886-DE-C-002",
+      "revision": "AB"
+    },
+    "cantley-c": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50005",
+      "revision": "C01"
+    },
+    "cantley-c50007": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50007",
+      "revision": "C01"
+    },
+    "cantley-c50015": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50015",
+      "revision": "C01"
+    },
+    "cantley-c50018": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50018",
+      "revision": "C02"
+    },
+    "cantley-c50020": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HKF-000-DR-CH-50020",
+      "revision": "C02"
+    },
+    "cantley-p": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50005",
+      "revision": "P02"
+    },
+    "cantley-p50007": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50007",
+      "revision": "P03"
+    },
+    "cantley-p50015": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50015",
+      "revision": "P07"
+    },
+    "cantley-p50018": {
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "drawing_id": "HE551492-SKAG-HSN-000-DR-CH-50018",
+      "revision": "P04"
+    }
+  },
+  "note": "Additional image stress test on previously used sheets. Only visible wording qualifies here. A34 665 has an AB suffix but no separate visible status. The original owner benchmark retains its seven records.",
+  "files": {
+    "a303": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/c9cbdfd8-5bf7-48f2-9271-d475b5a484de",
+      "bytes": 243216,
+      "sha256": "7386f0e7372c06ca45715a17ab63d5748540ad40d869395ae4d7fa2a96d89bfd",
+      "kind": "drawing"
+    },
+    "a34-616": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/7c13cc39-8f4a-4b6c-9f4f-fe11cb02d1c9",
+      "bytes": 789146,
+      "sha256": "20d90807f5d5def2ee842672b300a173727664cd1e17a9505306338fd84d10e4",
+      "kind": "tiff"
+    },
+    "a34-665": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/12b8ba25-033f-44cf-ab38-3e7c0591d49f",
+      "bytes": 462070,
+      "sha256": "fc9672c074c56c75f75c0e60a71043ef0d313c4b0f107d84e17bdc2bd38b1373",
+      "kind": "tiff"
+    },
+    "a34-679": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5a5da9d1-a8d9-4873-b11d-7b4b1618a216",
+      "bytes": 607310,
+      "sha256": "93e7578ce4e28ce5bcac6e76079983d3dfba4489d8d56d6f2f3a3a025230ab6c",
+      "kind": "tiff"
+    },
+    "cantley-c": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/27c161f7-3ddb-448c-96a8-1fe07e59d420",
+      "bytes": 868596,
+      "sha256": "761abe0cd5b06a373dc8ec887d360b91cd4c17b9584060646f71073d3782c9b6",
+      "kind": "drawing"
+    },
+    "cantley-c50007": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/21e912c0-f0fa-4276-b5f4-c4ecf89b0600",
+      "bytes": 583976,
+      "sha256": "501ca9986ff67a40dfba835e141b1070c77a21a0112f775837cf6c9d92713a70",
+      "kind": "drawing"
+    },
+    "cantley-c50015": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/03204dca-dd0a-4375-b255-0461c7cb291a",
+      "bytes": 1012884,
+      "sha256": "9f1f424cd8cbc64c706985612fa4973d72a9acae0a33fad9e44ac9e1357b2dae",
+      "kind": "drawing"
+    },
+    "cantley-c50018": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/5a7166f7-2010-4ff3-9fd7-9280206a95f1",
+      "bytes": 1008504,
+      "sha256": "b059079a48634bd6bae5a5c92445ea208c257a5390abea813fae032d33d44257",
+      "kind": "drawing"
+    },
+    "cantley-c50020": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/e06acf37-cd72-4ea6-96fd-e610e6985d47",
+      "bytes": 1028971,
+      "sha256": "72a7607714ae86e5d773392ffa727f5c709d1c7bf56b2ee2539043ae4b1e249d",
+      "kind": "drawing"
+    },
+    "cantley-p": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/4ded14cd-45cd-4b49-8586-d6f1533382ba",
+      "bytes": 1234438,
+      "sha256": "414dcfa6bb6fb0501243f7df03bd4629c91b35779a8edd42b544dc3ab19020eb",
+      "kind": "drawing"
+    },
+    "cantley-p50007": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/0261acdb-4ff3-4a96-8394-916ad8449785",
+      "bytes": 688660,
+      "sha256": "644192f98ca8a0fe38dac5833fe8da2f28a5e989e7e209c449228e91a1d2389b",
+      "kind": "drawing"
+    },
+    "cantley-p50015": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/2a63dc3f-79d7-4157-8ab5-d9414be25091",
+      "bytes": 1239665,
+      "sha256": "84462e09419682026d8dc2cf9a6ac473a2d5da77c7376eac318d7381fba65bcf",
+      "kind": "drawing"
+    },
+    "cantley-p50018": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/e3c7267a-ed83-4ccc-981d-34d3c16455ba",
+      "bytes": 1072812,
+      "sha256": "ca65c7ffc613613d5d441512cdb4429e687141d020fbc4f1a925c1e49c64297a",
+      "kind": "drawing"
+    },
+    "dene": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000917-Appendix%202.0%20I%20-%20North%20Dene%20Footbridge%20%28WQ%202.0.4%20%26%20WQ%202.0.5%29%20%5B0.1%5D.pdf",
+      "bytes": 11340987,
+      "sha256": "d8ea7464fc7ece1934ad9086c29b899d29502d9496a047d703d871c70f4d6679",
+      "kind": "packet",
+      "pages": [
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        10,
+        44
+      ]
+    },
+    "handy": {
+      "url": "https://assets.publishing.service.gov.uk/media/5b5ae0ae40f0b633b1dae3eb/AsBuilt_Handy_Cross_Rbt_-_General_Layout_Redacted.pdf",
+      "bytes": 784648,
+      "sha256": "d3016cff12904598d0367be235a95fe1fd8d681f27c3b25a63ef366a78fed8df",
+      "kind": "drawing"
+    }
+  }
+}
