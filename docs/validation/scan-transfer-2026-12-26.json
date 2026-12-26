@@ -1,0 +1,926 @@
+{
+  "files": {
+    "s-4-0": {
+      "url": "https://secure2.hamiltoncounty.in.gov/publicdocs/Regulated%20Drains/I%20-%20L/Long%20Branch%20Drain_Hadley%20Grove%20Arm.pdf",
+      "pages": [
+        16,
+        18,
+        20,
+        22
+      ],
+      "bytes": 5773639,
+      "sha256": "12251762ba9d06daf0e25ee79660210c3b21a26125a501008963cc31e886119c",
+      "total": 22,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-4-1": {
+      "url": "https://secure2.hamiltoncounty.in.gov/publicdocs/Regulated%20Drains/W%20-%20Z/Woods%20at%20Williams%20Creek%20Drain_Section%201%20Arm.pdf",
+      "pages": [
+        10,
+        15
+      ],
+      "bytes": 8686585,
+      "sha256": "3f1672370552a53cfd53a34aa35ffb6d52b435bf354cc9518b990a2082023ab6",
+      "total": 22,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-5-3": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Site%20Plan%20Application_Image%20Reference_2024-08-26%20-%20Site%20Servicing%20and%20Stormwater%20Management%20Report%20-%20D07-12-24-0073.PDF",
+      "pages": [
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "bytes": 20160727,
+      "sha256": "478386ca031354cf32befeafd2fc569fd75d11168cded766430e10db9a66a7c9",
+      "total": 121,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "s-6-0": {
+      "url": "https://www.sandiego.gov/sites/default/files/k-16-6682-emr-1.pdf",
+      "pages": [
+        78
+      ],
+      "bytes": 5185657,
+      "sha256": "fff6a3724239ebca85a3c577c6df0c059411b978736d1395141efc95fe062cbe",
+      "total": 87,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-6-2": {
+      "url": "https://files.ceqanet.lci.ca.gov/274496-1/attachment/uhWB1jSI_tw1yrhGN1bc1IxU6xHd9K-iJ7hIAsCUL3h1ythsAci2qXk1JijGxlQje-dHKTVGMsVm3q980",
+      "pages": [
+        91
+      ],
+      "bytes": 7202969,
+      "sha256": "64ed2a1e6b51a7f0a78bc837a1eb7f537926d502c65b4f97e9ff9c45f83e3800",
+      "total": 95,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-16-0": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Site%20Plan%20Application_Image%20Reference_2023-03-22%20-%20Stormwater%20Management%20Report%20Revised%20-%201248-1252%20Wellington%20St%20West%20-%20D07-12-22-0081.PDF",
+      "pages": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "bytes": 43611437,
+      "sha256": "b46d3e2eec94507e697797e22680ef110ac0ab13f29ff32b29c3b3fff089d92f",
+      "total": 100,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": false
+    },
+    "s-16-1": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Site%20Plan%20Application_Image%20Reference_2024-08-20%20-%20Servicing%20Brief%20%26%20SWM%20Report%20-%20D07-12-24-0089.PDF",
+      "pages": [
+        93,
+        94,
+        95
+      ],
+      "bytes": 30500722,
+      "sha256": "353944907ecc2d80df45dff53802d615c8430410fb21da8df0ead3df3e16c0e7",
+      "total": 95,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-16-3": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Site%20Plan%20Application_Image%20Reference_2023-10-06%20-%20Functional%20Servicing%20and%20Stormwater%20Management%20Report%20-%20D07-12-23-0087.PDF",
+      "pages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "bytes": 22140212,
+      "sha256": "9b4807b6031174a39b65425c47c0a649fffcf1440436b518b5470fca1900b8ac",
+      "total": 104,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "s-17-3": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_OP%20Amendment%20Application_Image%20Reference_2020-10-23%20-%20Site%20Servicing%20Report%20-%20D01-01-20-0019.PDF",
+      "pages": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "bytes": 9503701,
+      "sha256": "6ad1da4c1473b943eeec5ce6b80ab7dd8388410e76f50b4eff935f783c893909",
+      "total": 95,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "s-17-4": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Site%20Plan%20Application_Image%20Reference_2022-11-08%20-%20Site%20Servicing%20and%20Stormwater%20Management%20Report%20-%20D07-12-22-0067.PDF",
+      "pages": [
+        45
+      ],
+      "bytes": 20647547,
+      "sha256": "1a06ada71e51b6e932094a30af1aa0adcced667ef7738fa0945377c50ea6c8d1",
+      "total": 157,
+      "kind": "drawing",
+      "text_layer": false,
+      "has_images": true
+    },
+    "s-17-5": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Zoning%20Bylaw%20Amendment%20Application_Image%20Reference_2024-09-10%20-%20%20Design%20Brief%20-%20D02-02-24-0049.PDF",
+      "pages": [
+        21,
+        22
+      ],
+      "bytes": 22511836,
+      "sha256": "1e2cc7814ef7ab38ce47e8095addfb1267f8eced60e366f783985800f0e7f988",
+      "total": 140,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    },
+    "s-18-1": {
+      "url": "https://webcast.ottawa.ca/plan/All_Image%20Referencing_Subdivision_Image%20Reference_2020-11-02%20-%20Functional%20Service%20Report%20-%20D07-16-20-0008.PDF",
+      "pages": [
+        127
+      ],
+      "bytes": 29759850,
+      "sha256": "d02504393df54c6b38287b6c07394f4dc16206d0b18386b0d9e78cd5d1be0ef2",
+      "total": 145,
+      "kind": "drawing",
+      "text_layer": true,
+      "has_images": true
+    }
+  },
+  "targets": {
+    "s-4-0@16": {
+      "drawing_id_sha256": "b676329be128f95ee60ec4ff2c0816c0280f822e223d3cb68f9cecb94af90f17",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            878,
+            160
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            951,
+            525
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Sheet identifier. Separate record stamp expressly limits as-builts to specified drainage items. The issue list shows dates only.",
+      "text_layer": true
+    },
+    "s-4-0@18": {
+      "drawing_id_sha256": "f1754e4a867ac92e64b21c09b712e22447b9243d29f1d88179adac194eea0a0f",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            694,
+            326
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            951,
+            525
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Sheet identifier. Separate record stamp expressly limits as-builts to specified drainage items. The issue list shows dates only.",
+      "text_layer": true
+    },
+    "s-4-0@20": {
+      "drawing_id_sha256": "cba7699bf66c68bb468160dedbd90c402d6f876fd82e0a62fde757d612cfbb55",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            627,
+            243
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            951,
+            525
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Sheet identifier. Separate record stamp expressly limits as-builts to specified drainage items. The issue list shows dates only.",
+      "text_layer": true
+    },
+    "s-4-0@22": {
+      "drawing_id_sha256": "5f32f7544cb1a162fba3821431aca327ac427fc26d5083ae3b3758d941e85876",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "note": "Sheet identifier. No express as-built wording.",
+      "text_layer": true
+    },
+    "s-4-1@10": {
+      "drawing_id_sha256": "ab861dc170dc2e43224e45278d3d31a675b9ebc34c9b0f48c066ca1eeaed8ee6",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            842,
+            760
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            910,
+            445
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            917,
+            500
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Sheet identifier. Separate record stamp expressly limits as-builts to specified drainage items. The issue list shows dates only.",
+      "text_layer": true
+    },
+    "s-4-1@15": {
+      "drawing_id_sha256": "0ee73df9932df156b0c890d336ed47891fcf684ff2b262bd3b8e673e3f6336a2",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            882,
+            811
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            967,
+            515
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Sheet identifier. Separate record stamp expressly limits as-builts to specified drainage items. The issue list shows dates only.",
+      "text_layer": true
+    },
+    "s-5-3@108": {
+      "drawing_id_sha256": "809d050076852e7664a9e0c0c675f10727e67fafbea80fef9cbae9d5f657836a",
+      "revision_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            522,
+            331
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            632,
+            900
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-5-3@109": {
+      "drawing_id_sha256": "2114d7de2cadc97bf9a9e50fc02d75a3bd9961599eef36b52976b1a94c1260cf",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            813,
+            877
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-5-3@110": {
+      "drawing_id_sha256": "e745c59078c2f76d53bbf38a9868be21022f989f4e8afbf76e289f0241065eca",
+      "revision_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            515,
+            107
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            729,
+            113
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Latest numbered revision. Detached boxed wording is accompanied by a reliability qualification.",
+      "text_layer": false
+    },
+    "s-5-3@111": {
+      "drawing_id_sha256": "df36897f48ed97cc1feffa8e0e2a7eeb1fdab0ea01cc19b1b72750af014f916d",
+      "revision_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            881,
+            217
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            729,
+            113
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Latest numbered revision. Detached boxed wording is accompanied by a reliability qualification.",
+      "text_layer": false
+    },
+    "s-5-3@112": {
+      "drawing_id_sha256": "3cd656905a51467275c75c079e5b1e58ee514998710d66968bb4bd3cc014d090",
+      "revision_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            898,
+            879
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            729,
+            113
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Latest numbered revision. Detached boxed wording is accompanied by a reliability qualification.",
+      "text_layer": false
+    },
+    "s-6-0@78": {
+      "drawing_id_sha256": "8a5f18b8bc594bdcf813cf391f6902df404982f97707d1547d04620e23369278",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            727,
+            719
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            701,
+            685
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "archive": true,
+      "text_layer": true
+    },
+    "s-6-2@91": {
+      "drawing_id_sha256": "1aca647337e7465f39ba3b5061433ca88aefe5e3c20ffda9043ba414fbea9abe",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            774,
+            886
+          ]
+        },
+        {
+          "kind": "stamp",
+          "centre": [
+            881,
+            857
+          ]
+        }
+      ],
+      "dimensions": [],
+      "usa": true,
+      "road": true,
+      "text_layer": true
+    },
+    "s-16-0@97": {
+      "drawing_id_sha256": "d7cffdf2f8fe86fdffa45c74dcd6de8d105cebc284ef3125f415b128ed7cde38",
+      "revision_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            391,
+            67
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            733,
+            96
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-16-0@98": {
+      "drawing_id_sha256": "323783be9a53a31e158ec9600626a4703e99f4e183bc1acb8772cbdf5c3a1ece",
+      "revision_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            899,
+            353
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            842,
+            334
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "text_layer": true
+    },
+    "s-16-0@99": {
+      "drawing_id_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "revision_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            899,
+            353
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            842,
+            334
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "text_layer": true
+    },
+    "s-16-0@100": {
+      "drawing_id_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+      "revision_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            899,
+            353
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            842,
+            334
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "text_layer": true
+    },
+    "s-16-1@93": {
+      "drawing_id_sha256": "c9cba2916ab36aee75cce83f26e97dff31a291c1d5bbcef72aa362cc6b11ab59",
+      "revision_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "construction_record_only": true,
+      "note": "As recorded and record drawing only.",
+      "text_layer": false
+    },
+    "s-16-1@94": {
+      "drawing_id_sha256": "771da04c14bc846203f04afa65c93e8ce2c9e6797ab55fa93c35cb141b1d0bd7",
+      "revision_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            868,
+            186
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            889,
+            356
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Large outline text in the title panel. The issue history also contains record wording.",
+      "text_layer": true
+    },
+    "s-16-1@95": {
+      "drawing_id_sha256": "da384340f5b050b1ceca0592ff7e8c9f925b71c71831938b5b83c3c6686c2f85",
+      "revision_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            868,
+            186
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            889,
+            346
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "note": "Large outline text in the title panel. The issue history also contains record wording.",
+      "text_layer": true
+    },
+    "s-16-3@33": {
+      "drawing_id_sha256": "83ef543821ee7cac07f6043005ef69d5171228db787d99a12b6bf49bb373bb65",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            874,
+            688
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "note": "A circled entry in the revision history. No separate stamp.",
+      "text_layer": false
+    },
+    "s-16-3@34": {
+      "drawing_id_sha256": "56682b27d06dbb23cb7156e2b01e0172ad566cd17a49438c96fdb40c76700961",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-16-3@35": {
+      "drawing_id_sha256": "fd51b6afde176e8a49ab67d42911aaec970ef68169470fe75f8b79216645bff7",
+      "revision_sha256": "3514acf61732f662da19625f7fe781c3e483f2dce8506012f3bb393f5003e105",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            690,
+            136
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            674,
+            127
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "revision_history": true,
+      "note": "The two most recent entries give record wording.",
+      "text_layer": false
+    },
+    "s-16-3@36": {
+      "drawing_id_sha256": "b8e182c288e0733b19846b3d0a22e6bc83e743f64a9a1a6172e8958d43bc86d9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            832,
+            747
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-17-3@57": {
+      "drawing_id_sha256": "4fbefadfd814ce2a21772505bd9db9e24a862bec2bde581338a02d41913646a0",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            827,
+            670
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "note": "Two sheets carry one drawing number. The amendment is dated with no revision code.",
+      "text_layer": false
+    },
+    "s-17-3@58": {
+      "drawing_id_sha256": "4fbefadfd814ce2a21772505bd9db9e24a862bec2bde581338a02d41913646a0",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            831,
+            675
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "note": "Two sheets carry one drawing number. The amendment is dated with no revision code.",
+      "text_layer": false
+    },
+    "s-17-3@59": {
+      "drawing_id_sha256": "58e4de1d7b8bd9b3d116fe95315a5d07d77c952d4a3eeb3499205c2fdabc4f76",
+      "revision_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "construction_record_only": true,
+      "note": "Record drawing only.",
+      "text_layer": false
+    },
+    "s-17-3@60": {
+      "drawing_id_sha256": "b764217bf14e2477c7baa1db63a48f0f473eae74bba3a9b8689deda6cb5cb04d",
+      "revision_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "construction_record_only": true,
+      "note": "Record drawing only.",
+      "text_layer": false
+    },
+    "s-17-4@45": {
+      "drawing_id_sha256": "cc940c3c41e8ec396d452d5e02afc370d96f45ca95672fcda20fad4321aff636",
+      "revision_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            130,
+            191
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            732,
+            119
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "archive": true,
+      "road": true,
+      "text_layer": false
+    },
+    "s-17-5@21": {
+      "drawing_id_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "revision_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            797,
+            783
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            813,
+            626
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "revision_history": true,
+      "note": "Numbered sheet, blank drawing box. Revision covers added as-built information.",
+      "text_layer": true
+    },
+    "s-17-5@22": {
+      "drawing_id_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+      "revision_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            797,
+            783
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            813,
+            618
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "revision_history": true,
+      "note": "Numbered sheet, blank drawing box. Revision covers added as-built information.",
+      "text_layer": true
+    },
+    "s-18-1@127": {
+      "drawing_id_sha256": "b7c281ca71197467bb88ab7775d5c6fd7dac5aea0af7a4f2d2ecb567706a99aa",
+      "revision_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            868,
+            186
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            888,
+            336
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            875,
+            347
+          ]
+        }
+      ],
+      "dimensions": [],
+      "canada": true,
+      "road": true,
+      "limited_scope": true,
+      "revision_history": true,
+      "note": "Large outline text in the title panel. The issue history also contains record wording.",
+      "text_layer": true
+    }
+  }
+}

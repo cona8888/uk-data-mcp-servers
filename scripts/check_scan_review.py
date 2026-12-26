@@ -47,6 +47,8 @@ FIELD = check.PUBLIC / "scan-field-2026-12-25.json"
 ORIGINALS = check.PUBLIC / "scan-originals-2026-12-25.json"
 HOLDBACK = check.PUBLIC / "scan-holdback-2026-12-25.json"
 INDEPENDENT = check.PUBLIC / "scan-independent-2026-12-25.json"
+SUPPLEMENT = check.PUBLIC / "scan-supplement-2026-12-26.json"
+TRANSFER = check.PUBLIC / "scan-transfer-2026-12-26.json"
 HOSTS = check.HOSTS | {
     "bishopsitchington-pc.gov.uk",
     "centralbeds.moderngov.co.uk",
@@ -118,6 +120,14 @@ HOSTS = check.HOSTS | {
     "www.fareham.gov.uk",
     "www.gloucester.gov.uk",
     "maps.npt.gov.uk",
+    "services.maidstone.gov.uk",
+    "tro.tpt.gov.uk",
+    "ww3.gloucestershire.gov.uk",
+    "www.chelmsford.gov.uk",
+    "webcast.ottawa.ca",
+    "secure2.hamiltoncounty.in.gov",
+    "www.sandiego.gov",
+    "files.ceqanet.lci.ca.gov",
 }
 GROUPS = ("new", "dene", "stress", "controls")
 COPIER = ("rim", "shadow", "streak", "dust")
@@ -143,6 +153,8 @@ PANELS = {
     ("detail",): (DETAIL, "highways-detail-20261225"),
     ("originals",): (ORIGINALS, "highways-originals-20261225"),
     ("independent",): (INDEPENDENT, "highways-independent-20261225"),
+    ("supplement",): (SUPPLEMENT, "highways-supplement-20261226"),
+    ("transfer",): (TRANSFER, "highways-supplement-20261226"),
     ("unseen", *RENDERS): (UNSEEN, "highways-panel-20261224"),
 }
 PANEL_SOURCES = {name: source for cases, source in PANELS.items() for name in cases}
