@@ -88,12 +88,23 @@ def show(doc):
         print(f"{key:16} {value}")
     for hint in doc["stamp_hints"]:
         print(f"Page {hint['page']}    Possible stamp at {hint['bbox']}. Verify the wording.")
+    for dispute in doc.get("disputed_figures", ()):
+        print(
+            f"Page {dispute['page']}    Figure withheld at {dispute['bbox']}. "
+            f"Wider crop {dispute['wide_read']}, isolated figure {dispute['isolated_read']}. "
+            "Check the original."
+        )
     for d in doc["dimensions"]:
         print(
             f"Page {d['page']}    {d['kind']}    {d['value_mm']} mm    {d['method']}    {d['bbox']}"
         )
+        if d.get("context"):
+            print(f"    {d['context']}")
     if not doc["dimensions"]:
-        print("No printed dimensions located. Inspect the full sheet.")
+        if doc.get("disputed_figures"):
+            print("No undisputed dimensions. Inspect the full sheet.")
+        else:
+            print("No printed dimensions located. Inspect the full sheet.")
     issues = sorted({p["problem"] for p in doc["problems"]})
     if issues:
         print("Review flags   " + ", ".join(issues))

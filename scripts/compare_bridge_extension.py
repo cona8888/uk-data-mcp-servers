@@ -223,7 +223,7 @@ def field_results(data):
             item["groups"][group] = {
                 "standard": c.metrics(*main, refs, checked_points=True),
                 "cross": [cross_subset(rows, keys, refs) for rows in panels],
-                "review": comparison(main[1], panels[1], refs),
+                "review": comparison(main[1], filter_rows(panels[1], keys), refs),
             }
     return report, traces
 

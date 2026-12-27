@@ -7,6 +7,7 @@ import re
 
 from PIL import Image
 
+from . import bridge_labels
 from .title_block import Word, join
 
 _LIMITS = re.compile(
@@ -29,6 +30,24 @@ _CAPTIONS = {
 }
 _SIZE = re.compile(r"([1-9]\d?(?:\.\d{1,3})?)m|([1-9]\d{2,5})")
 _BOUND = re.compile(r"(?:NORTH|SOUTH|EAST|WEST)BOUND")
+_MONTH = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+)
+_BEFORE_DATE = re.compile(
+    rf"\b(?:{_MONTH}\.?|printed(?: +on)?|issued|date(?:d)?|copyright|year|rev(?:ision)?) +$|"
+    r"(?:\b\d{1,2}[./-]\d{1,2}[./-]|©\s*)$",
+    re.I,
+)
+_AFTER_DATE = re.compile(r"(?: +\d{1,2}:\d{2}\b|[-/]\d{1,2}[-/]\d{1,2}\b)")
+
+
+def _date(text, start, end):
+    """Exclude document dates from vertical number searches, retaining genuine 2000s."""
+    return bool(re.fullmatch(r"(?:18|19|20|21)[0-9]{2}", text[start:end])) and (
+        _BEFORE_DATE.search(text[max(0, start - 30) : start]) is not None
+        or _AFTER_DATE.match(text[end : end + 20]) is not None
+    )
 
 
 def _clear(fig, words, *, vertical=False):
@@ -292,6 +311,90 @@ def _caption_clear(label, words, h):
     )
 
 
+def _side_by_side(rows, words, note, candidate):
+    """A bridge section may label both footpaths beside the carriageway.
+
+    Require all three complete labels, tightly aligned with their numbers,
+    separated from neighbouring notes and on the same level. An anonymous
+    number above the series cannot supply a deck width.
+    """
+    if not note or note["method"] != "layout" or note["unit"] != "mm":
+        return
+    keys = {w.token for w in words}
+    if not (
+        {"SECTION", "CARRIAGEWAY"} <= keys
+        and keys & {"FOOTPATH", "FOOTWAY", "VERGE"}
+        and keys & {"BRIDGE", "VIADUCT", "UNDERBRIDGE", "OVERBRIDGE"}
+    ):
+        return
+    pairs = []
+    for row in rows:
+        if len(row) != 2:
+            continue
+        value, name = row
+        height = value.height
+        if (
+            name.token in {"FOOTWAY", "FOOTPATH", "VERGE", "CARRIAGEWAY"}
+            and name.text.isalpha()
+            and re.fullmatch(r"[1-9]\d{2,4}", value.text)
+            and 1.9 <= height <= 15
+            and 0.82 * height <= name.height <= 1.18 * height
+            and abs(value.cy - name.cy) < 0.16 * height
+            and 0.03 * height < name.left - value.right < 0.64 * height
+        ):
+            pairs.append((value, name))
+    if not 3 <= len(pairs) <= 48:
+        return
+    for value, label in pairs:
+        if label.token != "CARRIAGEWAY":
+            continue
+        h = value.height
+        centre = (value.left + label.right) / 2
+        nearby = sorted(
+            (
+                (v, n)
+                for v, n in pairs
+                if abs(v.cy - value.cy) < 0.24 * h
+                and 0.87 * h < v.height < 1.13 * h
+                and abs((v.left + n.right) / 2 - centre) < 41 * h
+            ),
+            key=lambda pair: pair[0].left,
+        )
+        if (
+            len(nearby) != 3
+            or nearby[1][0] != value
+            or nearby[0][1].token != nearby[2][1].token
+            or nearby[0][1].token == "CARRIAGEWAY"
+            or min(value.left - nearby[0][1].right, nearby[2][0].left - label.right) < 1.6 * h
+        ):
+            continue
+        captions = [part for pair in nearby for part in pair]
+        if any(
+            w not in captions
+            and abs(w.cy - value.cy) < 0.62 * h
+            and captions[0].left - 2 * h < w.cx < captions[-1].right + 2 * h
+            for w in words
+        ) or any(not _clear(w, words) for w in captions):
+            continue
+        for fig, name in nearby:
+            item = candidate(
+                "width",
+                f"{name.token.title()} width",
+                fig,
+                fig.text,
+                "mm",
+                "sheet_note",
+                "layout",
+                note=note,
+                ref=name,
+            )
+            if item:
+                yield {
+                    **item,
+                    "context": "Printed cross-section label. Check side, limits and issue.",
+                }
+
+
 def sections(rows, note, candidate):
     """Widths need a series. Retain the envelope wording on a headroom label."""
     words = [w for row in rows for w in row]
@@ -299,6 +402,8 @@ def sections(rows, note, candidate):
         return
     yield from _drainage_diameters(words, candidate)
     yield from _materials(rows, words, candidate)
+    yield from _side_by_side(rows, words, note, candidate)
+    yield from bridge_labels.read(rows, words, note, candidate)
     pairs = list(_pairs(rows, note))
     if not pairs or len(pairs) > 160:
         return
@@ -441,6 +546,27 @@ _MARK = re.compile(
 
 def oriented(text, raw, bounds, rotation, transform, aspect):
     """Read sloping pipe codes and vertical dimensions in displayed-page space."""
+    for index, match in enumerate(
+        re.finditer(r"(?<![\w.,+±/–-])([1-9]\d{2,4}mm) +HEADROOM +ENVELOPE(?![\w-])", raw, re.I)
+    ):
+        if index >= 32:
+            break
+        data = _oriented_run(text, raw, *match.span(), bounds, rotation, transform)
+        if not data:
+            continue
+        chars, angle = data
+        if abs(math.remainder(angle + math.pi / 2, math.tau)) > 0.035 or not _linear(
+            chars, angle, aspect
+        ):
+            continue
+        if re.search(
+            r"\b(?:min(?:imum)?|max(?:imum)?|nominal|approx)\.?\s*$",
+            raw[max(0, match.start() - 16) : match.start()],
+            re.I,
+        ):
+            continue
+        count = len(match[1])
+        yield "envelope", join(chars[:count], ""), join(chars[count:], "")
     for idx, match in enumerate(
         re.finditer(r"\bPARAPET +HEIGHT +([1-9]\d{2,3})(?![\w.,%±/–-])", raw, re.I)
     ):
@@ -471,6 +597,8 @@ def oriented(text, raw, bounds, rotation, transform, aspect):
     for n, m in enumerate(_MARK.finditer(raw)):
         if n >= 512:
             return
+        if _date(raw, *m.span()):
+            continue
         if re.search(
             r"\b(?:min(?:imum)?|max(?:imum)?|nominal|approx|or|to)\.?\s*$",
             raw[max(0, m.start() - 20) : m.start()],
@@ -574,6 +702,23 @@ def geometry(oblique, words, note, image, existing, candidate):
                     **item,
                     "context": "Angled diameter label. Check the pipe run on the original.",
                 }
+        elif kind == "envelope" and _clear(fig, words, vertical=True):
+            item = candidate(
+                "clearance",
+                "Headroom envelope",
+                fig,
+                fig.text[:-2],
+                "mm",
+                "value",
+                "layout",
+                ref=label,
+            )
+            if item:
+                yield {
+                    **item,
+                    "rotate_ccw": 270,
+                    "context": "Printed headroom envelope. Verify actual clearance separately.",
+                }
         elif general and kind in {"clearance", "height"} and _clear(fig, words, vertical=True):
             item = candidate(
                 kind,
@@ -612,6 +757,11 @@ def geometry(oblique, words, note, image, existing, candidate):
         if not _clear(fig, words, vertical=turn):
             continue
         if turn:
+            # Border lines under a vertical printer's timestamp can resemble
+            # a dimension rule. A plain vertical number at the trim is too
+            # ambiguous to use. This does not suppress captioned dimensions.
+            if fig.left < 25 or fig.right > 975:
+                continue
             rotated = Word(fig.text, 1000 - fig.bottom, fig.left, 1000 - fig.top, fig.right)
             if vertical is None:
                 vertical = image.transpose(Image.Transpose.ROTATE_270)

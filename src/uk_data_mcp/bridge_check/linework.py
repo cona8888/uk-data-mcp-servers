@@ -237,7 +237,7 @@ def _read_notes(image, engine, rect, factor):
     return unit_notes(words, "ocr")
 
 
-def note_for_page(image, engine, turn):
+def note_for_page(image, engine, turn, evidence=False):
     """Read the upper column and the foot separately. Withhold if the units conflict."""
     above = notes.upper(image, engine)
     if above and above["unit"] != "mm":
@@ -249,7 +249,10 @@ def note_for_page(image, engine, turn):
     if found and {n["unit"] for _, n in found} != {"mm"}:
         return
     if above:
-        return {"unit": "mm", "bbox": page_box(image.size, above["box"], turn)}
+        note = {"unit": "mm", "bbox": page_box(image.size, above["box"], turn)}
+        if evidence:
+            note.update(raw=above["raw"], confidence=above["confidence"], method="ocr")
+        return note
     for factor, n in found:
         if not re.fullmatch(
             r"ALL DIMENSIONS (?:ARE )?IN (?:MILLIMETRES|MILLIMETERS|MM)[.,]?", n["raw"], re.I
@@ -261,10 +264,13 @@ def note_for_page(image, engine, turn):
             and all(abs(x - y) <= 3 for x, y in zip(m["bbox"], n["bbox"], strict=True))
             for scale, m in found
         ):
-            return {"unit": "mm", "bbox": page_box((1000, 1000), n["bbox"], turn)}
+            note = {"unit": "mm", "bbox": page_box((1000, 1000), n["bbox"], turn)}
+            if evidence:
+                note.update(raw=n["raw"], confidence=n["confidence"], method="ocr")
+            return note
 
 
-def callouts(image, engine, turn, issues):
+def callouts(image, engine, turn, issues, *, evidence=False):
     """Yield only unassigned review leads. Do not infer a width, span, level or condition."""
     count = found = 0
     note = None
@@ -291,14 +297,15 @@ def callouts(image, engine, turn, issues):
                 if count > MAX_CROPS or found >= MAX_PER_PAGE:
                     issues.append("check_dimension_limit")
                     return
-                token = agreed(votes(view, box, engine))
+                reads = list(votes(view, box, engine))
+                token = agreed(reads)
                 if not token or not punctuation(view, box, token):
                     continue
                 if leader and not _caption_word(view, y, box, engine):
                     continue
                 inline = token.endswith("m")
                 if not inline and not checked_units:
-                    note = note_for_page(image, engine, turn)
+                    note = note_for_page(image, engine, turn, evidence)
                     checked_units = True
                 value = mm(token, note)
                 if value is None:
@@ -307,7 +314,14 @@ def callouts(image, engine, turn, issues):
                     continue
                 found += 1
                 seen.append((angle, box))
+                details = {}
+                if evidence:
+                    details["confidence"] = min(q for _, q in reads)
+                    if not inline:
+                        details["unit_note"] = note
+                        details["confidence"] = min(details["confidence"], note["confidence"])
                 yield {
+                    **details,
                     "kind": "unassigned",
                     "method": "ocr",
                     "printed": token,

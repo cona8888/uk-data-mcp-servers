@@ -274,6 +274,10 @@ class _TimeLimit(ValueError):
     """Stop optional OCR without discarding completed, independent checks."""
 
 
+class _DenseArea(ValueError):
+    """The text count in a crop exceeds the per-area budget."""
+
+
 def _time_left(started):
     wall, cpu = started
     left = 19 - (time.monotonic() - wall)
@@ -340,7 +344,7 @@ def tess_words(api, img, rect, mode=11):
                 )
             )
         if len(result) >= 1000:
-            raise ValueError("Dense OCR area")
+            raise _DenseArea("Dense OCR area")
     return result
 
 
@@ -2580,7 +2584,26 @@ def _slash_fields(source, api, words, hits, warnings):
 
 def scan(source, api, hints=None, notes=None):
     im = region(source, CORNER)
-    words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
+    try:
+        words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
+    except _DenseArea:
+        # Photographs and text-heavy conditions can overflow the corner.
+        # Restrict the retry to the lower grid. Do not use status text or
+        # treat a partial area as confirmation of the document.
+        warnings = ["check_dense_title", "ocr_detail_limit"]
+        try:
+            words = tess_words(api, region(source, DETAIL, 4800), DETAIL)
+            cells = _in_context(recognise(words, "ocr"), DETAIL)
+        except _DenseArea:
+            return [], warnings
+        checked = [v for v in cells if v["key"] in {"drawing_id", "revision"}]
+        if len(checked) != 2 or len({v["key"] for v in checked}) != 2:
+            return [], warnings
+        repeat = tess_words(api, region(source, DETAIL, 6200), DETAIL)
+        again = _in_context(recognise(repeat, "ocr"), DETAIL)
+        if all(any(_same_hit(a, b) for b in again) for a in checked):
+            return checked, warnings
+        return [], warnings
     hits = _in_context(recognise(words, "ocr", component_pass(api, im, words)), CORNER)
     clipped = []
     if not any(h["key"] == "document_type" for h in hits):
@@ -2975,6 +2998,58 @@ def _check_figure(source, api, x, y, turn, note, rule):
     if repeated[0].text == repeated[1].text:
         fig = min(repeated, key=lambda h: h.confidence)
         return dim.callout(fig, note, rule, "ocr")
+
+
+def _isolated_conflict(source, api, turn, reading):
+    """A broad line read can repeat a substitution at both magnifications.
+
+    Check a tight crop independently of the neighbouring symbols. Only use
+    conflicting results to withhold a candidate, never to correct a digit.
+    """
+    from ..bridge_check.linework import agreed, votes
+
+    if not isinstance(api, _OCRSession) or reading["method"] != "ocr":
+        return
+    x, t, r, b = reading["bbox"]
+    if not (2 < x < r < 998 and 2 < t < b < 998 and 2 <= b - t <= 22 and 3 <= r - x <= 60):
+        return
+    # Use an independent resampling of the source, not the ruled-line patch.
+    rect = (x - 1, t - 1, r + 1, b + 1)
+    crop = _upright(source, rect, 4200, turn)
+    if min(crop.size) < 8 or crop.getextrema()[0] > 190:
+        return
+    token = agreed(votes(crop, (2, 1, crop.width - 2, crop.height - 1), api))
+    if token and token != reading["raw"] and token.isdigit() and len(token) == len(reading["raw"]):
+        return token
+
+
+def _confirmed_figure(source, api, x, y, turn, note, rule, disputes, issues):
+    reading = _check_figure(source, api, x, y, turn, note, rule)
+    if not reading or not (other := _isolated_conflict(source, api, turn, reading)):
+        return reading
+    if disputes is not None:
+        disputes.append(
+            {
+                "method": "ocr",
+                "bbox": _turned_box(reading["bbox"], turn) if turn else reading["bbox"],
+                "rotate_ccw": turn,
+                "wide_read": reading["raw"],
+                "isolated_read": other,
+                "review_required": True,
+            }
+        )
+    if "check_dimension_conflict" not in issues:
+        issues.append("check_dimension_conflict")
+
+
+def _disputed(box, disputes, turn):
+    """An alternative detection at the same position cannot resolve a conflict."""
+    x, y, r, b = _turned_box(box, turn) if turn else box
+    for item in disputes:
+        a, t, end, z = item["bbox"]
+        if min(r, end) >= max(x, a) and min(b, z) >= max(y, t):
+            return True
+    return False
 
 
 def _lower_units(source, api, turn):
@@ -3375,6 +3450,8 @@ def _dimensions(
     scan_units=(),
     inset=None,
     inset_api=None,
+    vector_only=None,
+    disputes=None,
 ):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -3526,7 +3603,9 @@ def _dimensions(
                 reading = dim.callout(fig, note, rule, "layout")
             elif api is not None:
                 try:
-                    reading = _check_figure(source, api, x, y, turn, note, rule)
+                    reading = _confirmed_figure(
+                        source, api, x, y, turn, note, rule, disputes, issues
+                    )
                 except _TimeLimit:
                     break
             if reading:
@@ -3542,7 +3621,9 @@ def _dimensions(
             vertical = dim.rules(overview.transpose(Image.Transpose.ROTATE_270))
             for x, y, rule in vertical[:5]:
                 try:
-                    reading = _check_figure(source, api, x, y, 270, note, rule)
+                    reading = _confirmed_figure(
+                        source, api, x, y, 270, note, rule, disputes, issues
+                    )
                 except _TimeLimit:
                     break
                 if reading:
@@ -3608,6 +3689,16 @@ def _dimensions(
             except (ArithmeticError, ValueError, RuntimeError, OSError):
                 # An unsupported path must not erase checked labels on the same sheet.
                 issues.append("check_dimension_unreadable")
+    if source is None and vector_only is not None and note and not turn:
+        from .dimension_lines import dense_callouts
+
+        try:
+            extra = list(
+                dense_callouts(vector_only, words, note, results, dim._candidate, transform)
+            )
+            results.extend(extra)
+        except (ArithmeticError, ValueError, RuntimeError, OSError):
+            issues.append("check_dimension_unreadable")
     if source is not None and not turn and any(h["method"] == "layout" for h in results):
         if overview is None:
             overview = region(source, (0, 0, 1000, 1000), 2100)
@@ -3615,6 +3706,12 @@ def _dimensions(
         if len(visible) != len(results):
             issues.append("check_dimension_position")
         results = visible
+    if disputes:
+        results = [h for h in results if not _disputed(h["bbox"], disputes, turn)]
+    if not turn and words and results:
+        from .bridge_labels import apply_captions
+
+        apply_captions(words, results)
     # Prefer a spread of annotations over many repeated schedule rows.
     # Keep the original evidence order within a kind and review the cap.
     if len(results) > dim.MAX_PER_PAGE:
@@ -3983,12 +4080,25 @@ class Reader:
             self.version = tesserocr.tesseract_version().splitlines()[0]
         return self.api
 
-    def examine(self, source, *, allow_ocr, show, mixed_image=False, inset=None, text_only=False):
+    def examine(
+        self,
+        source,
+        *,
+        allow_ocr,
+        show,
+        mixed_image=False,
+        inset=None,
+        text_only=False,
+        dense_lines=False,
+        checked_scan=False,
+    ):
         hits = []
         watermarks = []
         columns = []
         oblique = []
         scan_units = []
+        frame_figures = []
+        frame_checked = False
         hints = []
         issues = []
         ocr = None
@@ -4195,7 +4305,34 @@ class Reader:
                     try:
                         if allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
-                        if quote:
+                            if (
+                                not hits
+                                and not adjusted
+                                and not embedded
+                                and (not raster or checked_scan)
+                                and isinstance(api, _OCRSession)
+                            ):
+                                from . import scan_frames
+
+                                try:
+                                    scan_frames.inspect(
+                                        source,
+                                        api,
+                                        extra,
+                                        frame_figures,
+                                        warnings,
+                                        checked_scan=checked_scan,
+                                    )
+                                    frame_checked = bool(extra)
+                                except _TimeLimit:
+                                    raise
+                                except (ValueError, IndexError, OverflowError):
+                                    warnings.append("check_frame_ocr")
+                        if extra:
+                            marks, flags = scan_stamp(source, api)
+                            warnings.extend(flags)
+                            extra.extend(h for h in marks if h["key"] == "document_type")
+                        elif quote:
                             extra, warnings = _uncited_title(source, api, quote), []
                         elif component or suffix:
                             if component:
@@ -4292,6 +4429,18 @@ class Reader:
                                     mark["label"] = "Framed as-built mark on viewing copy"
                             elif embedded and (title := _inset_title(source, api, inset)):
                                 extra.append(title)
+                        if (
+                            allow_ocr
+                            and not sheet_words
+                            and not hits
+                            and not extra
+                            and isinstance(api, _OCRSession)
+                            and _time_left(api.started) > 1.2
+                        ):
+                            from . import archive_number
+
+                            if serial_number := archive_number.read(source, api, warnings):
+                                extra.append(serial_number)
                         if viewing and not any(
                             v["key"] in {"drawing_id", "revision"} for v in hits + extra
                         ):
@@ -4313,6 +4462,8 @@ class Reader:
                             if h["key"] not in keys and h["key"] in {"drawing_id", "revision"}
                         )
                         hits = _safe_stamps(hits, issues)
+                    except _DenseArea:
+                        issues.append("check_dense_title")
                     except Exception:
                         issues.append("ocr_unreadable")
         if any(v.text.endswith("_") for v in sheet_words):
@@ -4347,13 +4498,22 @@ class Reader:
         ):
             hits = [h for h in hits if h["key"] != "revision" or h["method"] != "ocr"]
             issues.append("check_ocr_revision")
+        disputes = []
         try:
             turn = _reading_turn(hits, issues)
-            if text_only:
+            if frame_figures or frame_checked and checked_scan:
+                dimensions = frame_figures
+            elif text_only:
                 # Embedded image budgets still prohibit any rendering. Search the
                 # bounded PDF text geometry for printed labels and units only.
                 dimensions = _dimensions(
-                    None, separate_rows, None, issues, columns=columns, oblique=oblique
+                    None,
+                    separate_rows,
+                    None,
+                    issues,
+                    columns=columns,
+                    oblique=oblique,
+                    vector_only=source if dense_lines and not garbled else None,
                 )
             else:
                 dimensions = _dimensions(
@@ -4368,6 +4528,7 @@ class Reader:
                     scan_units,
                     inset if embedded else None,
                     api if embedded else None,
+                    disputes=disputes,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")
@@ -4439,7 +4600,7 @@ class Reader:
             if h.get("mixed_title") and "check_mixed_title" not in issues:
                 issues.append("check_mixed_title")
         if adjusted:
-            for item in [*hits, *hints, *dimensions]:
+            for item in [*hits, *hints, *dimensions, *disputes]:
                 _original(item, source.size, angle)
         if isinstance(api, _OCRSession) and api.stopped:
             issues.append("ocr_time_limit")
@@ -4447,7 +4608,7 @@ class Reader:
             # The preview budget is shared. Prioritise the identifier on
             # each page regardless of the order of fields returned by OCR.
             ordered = sorted(hits, key=lambda item: item["key"] != "drawing_id")
-            for result in [*ordered, *hints, *dimensions]:
+            for result in [*ordered, *hints, *disputes, *dimensions]:
                 if self.previews <= 0:
                     break
                 try:
@@ -4471,6 +4632,7 @@ class Reader:
             "hits": hits,
             "stamp_hints": hints,
             "dimensions": dimensions,
+            **({"disputed_figures": disputes} if disputes else {}),
             "issues": issues,
             "ocr": ocr,
         }

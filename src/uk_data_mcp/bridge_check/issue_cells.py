@@ -173,7 +173,7 @@ def _frames(image):
                 yield box
 
 
-def inspect(image, engine, turn=0):
+def inspect(image, engine, turn=0, *, allow_missing_issue=False):
     for n, (a, t, b, c, z) in enumerate(_frames(image)):
         if n >= 4:
             return
@@ -191,13 +191,15 @@ def inspect(image, engine, turn=0):
             image, rev[0], engine, _ISSUE, 67
         ):
             continue
-        reference = code(image, number[1:], engine) if len(rev) == 2 else None
+        reference = (
+            code(image, number[1:], engine) if len(rev) == 2 or allow_missing_issue else None
+        )
         if not reference and len(number) == 2:
             reference = _archive_number(image, number[1], engine)
         if not reference or not drawing_identifier(reference[0]):
             continue
         issue = text(image, rev[1], engine, _SHORT, 65) if len(rev) == 2 else None
-        if issue or reference[1] == "archive":
+        if issue or reference[1] == "archive" or allow_missing_issue:
             return {
                 "drawing_id": reference[0],
                 "revision": issue,

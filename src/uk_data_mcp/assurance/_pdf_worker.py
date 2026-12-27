@@ -352,6 +352,32 @@ def _large_image(page):
     return pixels >= 320 * 200, full, None if full else inset
 
 
+def _bounded_copy(data, reader, show, selection=None):
+    """Allow only independently checked single-sheet stencils and CAD line masks.
+
+    Recheck the original stream and both parsers. The original image pixels
+    never go through the general page renderer or the manual selection path.
+    """
+    from ..bridge_check import raster
+
+    flags = []
+    try:
+        image = raster.render(data, flags)
+    except Exception:
+        return
+    with image:
+        if flags not in (["check_reduced_mask"], ["check_cad_strips"]):
+            return
+        if selection is not None:
+            from .focus import inspect_page
+
+            info = inspect_page(image, reader, selection, show, 1)
+        else:
+            info = reader.examine(image, allow_ocr=True, show=show, checked_scan=True)
+        info.setdefault("issues", []).extend(flags)
+        return info
+
+
 def read_one(encoded, reader, show, selection=None):
     import pypdf
     import pypdfium2 as pdf
@@ -363,15 +389,30 @@ def read_one(encoded, reader, show, selection=None):
         return _tiff(data, reader, show, selection)
     if not data.startswith(b"%PDF-"):
         return {"problem": "invalid_pdf"}
+    view_conflict = False
     try:
         result = _strict(data)
     except pypdf.errors.PdfReadError as exc:
-        # Some CAD exports repeat a dictionary key. A second reader can offer
-        # review-only observations on this narrow failure. No trusted text or edits.
+        # Reject repeated keys unless strict inspection proves they are
+        # restricted to the two known opening panes. No trusted form text.
         if "Multiple definitions in dictionary" not in str(exc):
             raise
         result = {"problem": "strict_pdf_rejected"}
-    if "problem" in result and result["problem"] != "strict_pdf_rejected":
+        if str(exc).endswith("for key /PageMode"):
+            from ..bridge_check import raster
+
+            # Permit the two recognised opening panes only in the root
+            # catalogue. Do not use the modified bytes as document text.
+            flags = []
+            try:
+                raster._preflight(data, flags)
+            except (pypdf.errors.PdfReadError, RasterLimit):
+                return result
+            else:
+                if flags == ["check_pdf_view"]:
+                    result = {"pages": [""], "problem": "check_pdf_view"}
+                    view_conflict = True
+    if "problem" in result and not view_conflict:
         return result
     with pdf.PdfDocument(data) as document:
         if pdf.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
@@ -392,12 +433,23 @@ def read_one(encoded, reader, show, selection=None):
             if index in no_render:
                 return {"problem": "check_render_limit"}
             with closing(document[index]) as page:
+                if view_conflict:
+                    _large_image(page)
+                    info = inspect_page(page, reader, selection, show, len(pages))
+                    info.setdefault("issues", []).append("check_pdf_view")
+                    return info
                 if index in fax:
                     with _fax_preview(page, fax[index]) as im:
                         info = inspect_page(im, reader, selection, show, len(pages))
                         info.setdefault("issues", []).append("check_reduced_scan")
                         return info
-                _large_image(page)
+                try:
+                    _large_image(page)
+                except RasterLimit:
+                    if len(pages) == 1 and not (pages[0] or "").strip():
+                        if copy := _bounded_copy(data, reader, show, selection):
+                            return copy
+                    raise
                 return inspect_page(page, reader, selection, show, len(pages))
         regions = []
         limited = result.pop("dense", [])
@@ -411,12 +463,14 @@ def read_one(encoded, reader, show, selection=None):
                     continue
                 with closing(document[i]) as page:
                     if i in no_render:
-                        info = reader.examine(page, allow_ocr=False, show=False, text_only=True)
+                        info = reader.examine(
+                            page, allow_ocr=False, show=False, text_only=True, dense_lines=True
+                        )
                         info["issues"].extend(["check_cad_text_limit", "check_render_limit"])
                         regions.append(info)
                         continue
                     possible_scan = len((content or "").strip()) < 150
-                    if i in limited:
+                    if i in limited or view_conflict:
                         with closing(page.get_textpage()) as layer:
                             possible_scan = layer.count_chars() < 150
                     try:
@@ -429,8 +483,13 @@ def read_one(encoded, reader, show, selection=None):
                             continue
                         image, full_scan, inset = _large_image(page)
                     except RasterLimit:
-                        # Skip *all* rendering, OCR and previews. Native
-                        # title text may still be useful for manual review.
+                        if len(pages) == 1 and possible_scan and not (content or "").strip():
+                            if copy := _bounded_copy(data, reader, show):
+                                if i in limited:
+                                    copy["issues"].append("check_cad_text_limit")
+                                regions.append(copy)
+                                continue
+                        # Native title text may still be useful for manual review.
                         info = {"issues": ["pdf_raster_limit"]}
                         if not possible_scan:
                             try:

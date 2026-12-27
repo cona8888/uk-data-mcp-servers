@@ -131,6 +131,9 @@
     check_stamp_text: "The mark or issue history needs review. Check the original and confirm the current status with the owner.",
     check_dimension_position: "PDF text may be hidden or displaced. Figures in blank areas are withheld. Check the original.",
     check_dimension_conflict: "Two readings disagree at the same position. The figure was withheld. Check the original.",
+    check_frame_ocr: "OCR checked the ruled title cells and printed dimension lines. Verify the revision, measurement basis and status on the original.",
+    check_missing_issue: "The title cell gave no clear revision. Check the issue against the drawing register.",
+    check_archive_number: "The drawing number in the separate archive cell was unclear. Check all characters, including the suffix, on the original.",
     check_dimension: "Check the printed dimensions, units and endpoints on the original.",
     check_dimension_units: "Conflicting unit notes. Figures without an explicit unit were withheld.",
     check_dimension_limit: "Only part of the dimension list is shown. Review the remaining figures on the original.",
@@ -328,6 +331,13 @@
       source.append(hint === doc.stamp_hints[0] ? heading("h3", text, "stamp-hints") : make("h3", text),
         titleEvidence(hint, "Possible stamp", expanded));
       if (expanded && hint.bbox?.length === 4) source.append(locator(hint,"Possible stamp"));
+    }
+    for (const dispute of doc.disputed_figures || []) {
+      const text = "Figure withheld on page " + dispute.page + ". The wider crop reads “" +
+        dispute.wide_read + "” and the isolated figure reads “" + dispute.isolated_read +
+        "”. Check the original. Neither reading is included in the dimensions CSV.";
+      source.append(make("p", text, "dispute"), titleEvidence(dispute, "Disputed figure", expanded));
+      if (expanded && dispute.bbox?.length === 4) source.append(locator(dispute, "Disputed figure"));
     }
     if (doc.dimensions?.length) {
       source.append(heading("h3", "Printed dimensions for review", "dimension-readings"),
@@ -635,7 +645,9 @@
         "Page " + page + " of " + result.page_count) +
         (result.contrast_adjusted ? " · Contrast enhanced for selection" : "") +
         (turn ? " · Suggested selection rotation " + turn + "° clockwise" : "") +
-        (result.issues?.includes("check_reduced_scan") ? " · Reduced scan" : "");
+        (result.issues?.some(v => ["check_reduced_scan","check_reduced_mask"].includes(v))
+          ? " · Reduced scan" : "") +
+        (result.issues?.includes("check_cad_strips") ? " · Check fine linework on the original" : "");
       get("zoom-workspace").hidden = false;
       get("zoom-example").hidden = source.example !== "faded";
       paintSelection();

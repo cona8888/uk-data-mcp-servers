@@ -449,6 +449,22 @@ test("Locate a figure beyond the preview limit and return without changing the C
   assert.equal(requests.length,limit);
 });
 
+test("Disputed figures keep both OCR readings and a locator outside the dimensions list",async()=>{
+  const dispute={page:1,bbox:[359,738,366,742],method:"ocr",review_required:true,
+    wide_read:"2760",isolated_read:"2750"};
+  const {n,mode,requests}=await harness({...drawing,dimensions:[],disputed_figures:[dispute]});
+  await mode("extract");
+  await n["try-scan"].click();
+  const children=n.sources.children[0].children;
+  const message=children.find(x=>x.className==="dispute");
+  assert.match(message.textContent,/withheld.*2760.*2750.*CSV/);
+  const button=children.find(x=>x.className==="locate-reading");
+  await button.click();
+  assert.deepEqual(requests.at(-1).body.selection,{page:1});
+  assert.match(n["zoom-location"].textContent,/Disputed figure/);
+  assert.equal(n["zoom-left"].value,"356");
+});
+
 test("A stamp locator preserves the large source and only opens working page 1",async()=>{
   const hint={page:1,bbox:[992,996,999,1000],method:"ocr",review_required:true};
   const {n,requests,mode}=await harness({...drawing,stamp_hints:[hint]});

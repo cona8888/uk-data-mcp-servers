@@ -292,6 +292,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
     issues = []
     callouts = []
     dimensions = []
+    disputes = []
     hints = []
     pages = document.get("pages", [])
     if document.get("problem"):
@@ -307,6 +308,9 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             engines.add(info["ocr"])
         for hint in info.get("stamp_hints", [])[:1]:
             hints.append({**hint, "page": page})
+        for dispute in info.get("disputed_figures", []):
+            if len(disputes) < MAX_PER_DOCUMENT:
+                disputes.append({**dispute, "page": page})
         for item in info.get("dimensions", []):
             if len(dimensions) >= MAX_PER_DOCUMENT:
                 if not any(v["problem"] == "check_dimension_limit" for v in issues):
@@ -447,6 +451,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
         "fields": fields,
         "callouts": callouts,
         "dimensions": dimensions,
+        **({"disputed_figures": disputes} if disputes else {}),
         "stamp_hints": hints,
         "status": "partial"
         if issues or any(v["state"] != "candidate" for v in fields.values())

@@ -226,18 +226,26 @@ def _pdf(data, issues):
                     if not _small_strips(page):
                         raise
                     issues.append("check_cad_strips")
-            edge = 6000
-            if shape == "ordinary" and pdf.raw.FPDFPage_CountObjects(page) == 1:
-                images = list(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE]))
-                if len(images) == 1 and max(images[0].get_px_size()) <= 3000:
-                    edge = 3600
-            scale = min(edge / max(w, h), math.sqrt((pdf_worker.MAX_FAX_PREVIEW - 20000) / (w * h)))
-            with closing(
-                page.render(scale=scale, grayscale=True, may_draw_forms=False, draw_annots=True)
-            ) as bmp:
-                if bmp.width * bmp.height > pdf_worker.MAX_FAX_PREVIEW:
-                    raise RasterLimit("Raster budget")
-                return bmp.to_pil().copy()
+            return render_checked_page(page, ordinary=shape == "ordinary")
+
+
+def render_checked_page(page, *, ordinary=True):
+    """Only after checking the stream, geometry, object and decoded image budgets."""
+    import pypdfium2 as pdf
+
+    w, h = page.get_size()
+    edge = 6000
+    if ordinary and pdf.raw.FPDFPage_CountObjects(page) == 1:
+        images = list(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE]))
+        if len(images) == 1 and max(images[0].get_px_size()) <= 3000:
+            edge = 3600
+    scale = min(edge / max(w, h), math.sqrt((pdf_worker.MAX_FAX_PREVIEW - 20000) / (w * h)))
+    with closing(
+        page.render(scale=scale, grayscale=True, may_draw_forms=False, draw_annots=True)
+    ) as bmp:
+        if bmp.width * bmp.height > pdf_worker.MAX_FAX_PREVIEW:
+            raise RasterLimit("Raster budget")
+        return bmp.to_pil().copy()
 
 
 def render(data, issues):

@@ -90,6 +90,116 @@ def _match(shafts, triangles, aspect):
     return left[1], right[1], axis, gaps
 
 
+def _terminal_arrows(page, transform):
+    """Read direct objects at the end of a dense CAD drawing without painting it.
+
+    Some exporters draw the arrowheads, then a single line, directly
+    followed by two extensions crossing the tips. Require that exact
+    geometry. No form descent, content edit, path expansion or rendering.
+    """
+    raw = pdf.raw
+    size = raw.FPDFPage_CountObjects(page)
+    if size < 5:
+        return
+    frame, rotation = page.get_bbox(), page.get_rotation()
+    wide, high = page.get_size()
+    sequence = deque(maxlen=5)
+    tested = 0
+    for index in range(max(0, size - 8_000), size):
+        obj = raw.FPDFPage_GetObject(page, index)
+        if not obj or raw.FPDFPageObj_GetType(obj) != raw.FPDF_PAGEOBJ_PATH:
+            sequence.clear()
+            continue
+        count = raw.FPDFPath_CountSegments(obj)
+        sequence.append((obj, count))
+        if len(sequence) != 5 or tuple(n for _, n in sequence) != (3, 3, 2, 2, 2):
+            continue
+        if tested >= 160:
+            return
+        tested += 1
+        paths = [
+            _shape(pdf.PdfObject(path, page=page, pdf=page.pdf), n, frame, rotation, transform)
+            for path, n in sequence
+        ]
+        if not all(paths):
+            continue
+        data = _match([paths[2]], paths[:2], high / wide)
+        if not data:
+            continue
+        lo, hi, axis, _ = data
+        extensions = sorted(paths[3:], key=lambda line: line[0][0])
+        if hi - lo < 14 or not all(
+            max(abs(x - end), abs(u - end)) <= 0.18 and min(y, v) + 0.4 < axis < max(y, v) - 0.4
+            for end, ((x, y), (u, v)) in zip((lo, hi), extensions, strict=True)
+        ):
+            continue
+        yield lo, hi, axis
+
+
+def dense_callouts(page, words, note, existing, candidate, transform):
+    """Expose only a printed value and its location on a non-rendered section."""
+    if not note or note["unit"] != "mm" or note["method"] != "layout" or len(words) > 4000:
+        return
+    tokens = {w.token for w in words}
+    if not (
+        tokens & {"BRIDGE", "VIADUCT", "FOOTBRIDGE", "UNDERBRIDGE", "OVERBRIDGE", "CULVERT"}
+        and tokens & {"ELEVATION", "SECTION", "PLAN", "SPAN"}
+    ):
+        return
+    numbers = [w for w in words if re.fullmatch(r"[1-9]\d{2,5}", w.text) and 2 < w.height < 12]
+    if not 1 <= len(numbers) <= 250:
+        return
+    occupied = [it["bbox"] for it in existing]
+    rules = list(_terminal_arrows(page, transform))
+    # On crowded sheets preserve the longest rules across views before
+    # filling the page allowance with repeated small subdivisions. The
+    # length only controls review order. Never scale a value from geometry.
+    for lo, hi, axis in sorted(rules, key=lambda rule: rule[0] - rule[1]):
+        found = [
+            w
+            for w in numbers
+            if lo < w.left < w.right < hi
+            and abs(w.cx - (lo + hi) / 2) < 0.42 * w.height
+            and 0.62 * w.height < axis - w.cy < 1.17 * w.height
+        ]
+        if len(found) != 1:
+            continue
+        fig = found[0]
+        if (
+            not _clear(fig, words)
+            or any(x - 1 < fig.cx < r + 1 and t - 1 < fig.cy < b + 1 for x, t, r, b in occupied)
+            or any(
+                w is not fig
+                and abs(w.cy - fig.cy) < 0.64 * fig.height
+                and max(fig.left - w.right, w.left - fig.right) < 1.75 * fig.height
+                for w in words
+            )
+        ):
+            continue
+        item = candidate(
+            "unassigned",
+            "Printed dimension",
+            fig,
+            fig.text,
+            "mm",
+            "sheet_note",
+            "layout",
+            note=note,
+        )
+        if item:
+            occupied.append(item["bbox"])
+            yield {
+                **item,
+                "line_bbox": [
+                    round(lo),
+                    max(0, round(axis - 0.6)),
+                    round(hi),
+                    min(1000, round(axis + 0.6)),
+                ],
+                "context": "Embedded PDF text and dimension arrows. Page not rendered. Verify visibility on the original.",
+            }
+
+
 def _tick_cross(strokes, expected, axis, aspect):
     """Two halves of a diagonal tick meet a two-part vertical extension."""
     if not all(strokes):

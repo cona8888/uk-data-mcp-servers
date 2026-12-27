@@ -15,6 +15,30 @@ from examples import read_drawing
 SCRIPT = Path(read_drawing.__file__)
 
 
+def test_print_conflict_without_returning_a_dimension(capsys):
+    read_drawing.show(
+        {
+            "status": "partial",
+            "sha256": "a" * 64,
+            "fields": {},
+            "stamp_hints": [],
+            "disputed_figures": [
+                {
+                    "page": 1,
+                    "bbox": [100, 200, 110, 207],
+                    "wide_read": "2760",
+                    "isolated_read": "2750",
+                }
+            ],
+            "dimensions": [],
+            "problems": [{"problem": "check_dimension_conflict"}],
+        }
+    )
+    out = capsys.readouterr().out
+    assert "Figure withheld" in out and "2760" in out and "2750" in out
+    assert "No undisputed dimensions" in out and " mm" not in out
+
+
 def test_read_one_example_offline(tmp_path):
     path = tmp_path / "review" / "figures.csv"
     result = subprocess.run(

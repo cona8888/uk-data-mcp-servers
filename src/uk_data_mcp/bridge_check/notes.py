@@ -145,5 +145,11 @@ def upper(image, engine):
         if result == "conflict":
             return {"unit": "conflict"}
         if result == "mm":
-            evidence = {"unit": "mm", "box": box}
+            repeated = [(p, q) for p, q in reads if q >= 86 and _GENERAL.fullmatch(p)]
+            evidence = {
+                "unit": "mm",
+                "box": box,
+                "raw": repeated[0][0],
+                "confidence": min(q for _, q in repeated),
+            }
     return evidence
