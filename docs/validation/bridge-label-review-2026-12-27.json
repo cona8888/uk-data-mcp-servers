@@ -1,0 +1,150 @@
+{
+  "basis": "After scoring, compare visible cells on the original PDF. These corrections leave all committed references, frozen scores and other fields unchanged. No independent adjudication.",
+  "explanation": {
+    "challenge": "Linkhall sheet 24 of 27. Revision is 1. The zero below is the PW stage code.",
+    "confirmation": "Blackthorn and Piddington. The project prefix printed on pages 86 to 96 has one fewer zero than on pages 74 to 85. Check the number cell on each page."
+  },
+  "version": 1,
+  "references": {
+    "challenge": "cd0302a0bd2133d662734f5cb2ad9f6116afbd69457105b04d778e9090c60f15",
+    "confirmation": "b7bbe4bc44147ef24fa642a5fc3a7f9793cc6eb9766962a701ef10d390f99e56"
+  },
+  "changes": {
+    "challenge": {
+      "tr059@33": {
+        "field": "revision",
+        "locked": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "revised": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bbox": [
+          954,
+          940,
+          980,
+          964
+        ]
+      }
+    },
+    "confirmation": {
+      "blackthorn@86": {
+        "field": "drawing_id",
+        "locked": "24fb9ac2f62cf6b1701600a3b959f2f5ba4fa7e61cc45d5e5e261d5ffca05afb",
+        "revised": "8f60bfafd2fa7b1c4fb9edcdc3f1bdd795c202555d1a7deb8a20918ec11ae89b",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@87": {
+        "field": "drawing_id",
+        "locked": "2556729a9f52b4cf3d5cc7ce01202e1ff0c311705ac07da65d2d1712418a4305",
+        "revised": "3ba599deaebd50b16b0a96b85ddd2edb670918036d09b20f5e841a277bbac77a",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@88": {
+        "field": "drawing_id",
+        "locked": "a9e5f47a3eec21d999584a80f7e755ade749ee45426a85cf6b7077d66d4e9172",
+        "revised": "cd2a2b08413bd7db519b2c36a1c9a8745a501dbffa1d1cd376374749cbfee1c8",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@89": {
+        "field": "drawing_id",
+        "locked": "023956601abe8c1e0091d67dab15aa8eb9f363feddf86266d85d288a954c01e7",
+        "revised": "b609eb85aedef3094ef79edd6937ae8be381f12108525b8f3db490cb3c67fc16",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@90": {
+        "field": "drawing_id",
+        "locked": "ad588fca14af8224d8b6878e67338aaaa0c4c81ad3a75f791d89410ac05f3dab",
+        "revised": "15d2b79f977a67ef6f35476fd334b33c0d8c7638a2d7f58df7d166ecd0103da4",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@91": {
+        "field": "drawing_id",
+        "locked": "5a345b7ab160891db5de8b505a5bd17e759cfe813be0a6a8b092663e7d1b9574",
+        "revised": "bdfa0ec2881f6cbed9723d82cbbd30189d18930ab6fb6d565dd28b362739ddf1",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@92": {
+        "field": "drawing_id",
+        "locked": "f138383d5b4a2f753d9dd53770d4340573d3de3d02cfc496c5bce7cd9c5d33b4",
+        "revised": "a909c45922c5474c11ff4c492ffa530b98783827ef03ce4ee359b6507b7fc1ee",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@93": {
+        "field": "drawing_id",
+        "locked": "b239cc83cce4f1bbbdca9c501f14f9a60a995c5b33e29f0480d51696f20c713c",
+        "revised": "8abde71eeebb2a0585f901ca725a4abf594903ab3fdcecb24ac70b1f3f855c90",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@94": {
+        "field": "drawing_id",
+        "locked": "e6e6490fe3218220022ad5f6f64c29d35e66342cddc4845e02571f07ef57c36a",
+        "revised": "8c083e926e7292739be3f5819022f9f53c294aa78e0d340d5b132ee232d57cb4",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@95": {
+        "field": "drawing_id",
+        "locked": "b7c75707a292b82dee73427bbf08713d7f585421c8d4dffb5c747499dc7e5a3c",
+        "revised": "6867653b937a726ae146a39d939487b60bcedd68bcdbb402bbe9e5c31f3ba17b",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      },
+      "blackthorn@96": {
+        "field": "drawing_id",
+        "locked": "3de8bccaf3e9275b27bb8e800ad70bcb77692fa011fb5c79f6ba4e292f530ee2",
+        "revised": "f5c7b1e2596cab462db2d5f17bf7865f5811f9a59918c914ef612d466e0480b8",
+        "bbox": [
+          847,
+          954,
+          979,
+          977
+        ]
+      }
+    }
+  }
+}
