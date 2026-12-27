@@ -1,5 +1,8 @@
 # How well does Groundwork read engineering drawings?
 
+> **Earlier reader.** For the current results, see the [scan, stamp and
+> dimension evaluation](scan-review.md), including the replay of these pages.
+
 **24 December 2026 · [Try the inspector](../ASSET_ASSURANCE.md#inspect-a-drawing) · [Public sources and reference readings](drawing-audit-2026-12-24.json)**
 
 Use Groundwork to locate a drawing number or revision for someone to check.

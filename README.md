@@ -29,12 +29,13 @@ Try the [substation plinth](src/uk_data_mcp/assurance/samples/substation-issued.
 or [embankment repair](src/uk_data_mcp/assurance/samples/highways-first.pdf).
 The examples are fictional. The owner decides whether to accept work or change a record.
 
-To try title-block recognition, launch with `--assurance`, choose **Inspect a
-drawing**, then **Read PDF** or **Read scan**. Groundwork highlights the
-drawing number, revision and as-built marking for you to check. In a
-[40-page test](docs/validation/title-blocks.md), it read both number and
-revision correctly on 15 of 31 eligible drawings. Check the original,
-especially for scans and as-built status.
+To try local OCR, launch with `--assurance` and choose **Inspect a drawing**
+→ **Read faded scan**. Check the highlighted number, revision, as-built mark
+and printed dimensions. Choose **Select an area** → **Select footway width**
+→ **Read selected area** to check faint text. Download the automatic figures
+as a CSV for review.
+Groundwork never measures from scale. See [what the reader found and
+missed on public drawings](docs/validation/scan-review.md).
 
 ## What you can do
 

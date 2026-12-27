@@ -5,12 +5,11 @@ asset register and issued drawing. It records discrepancies, checks the
 specified attachments and drafts questions for the next reviewer.
 
 **The two training examples use fictional records.** No asset owner participated
-in these reviews. Groundwork now suggests drawing numbers, revisions and
-as-built markings from title blocks. It read all seven drawing numbers on
-the familiar as-built sample. On [40 new pages](validation/title-blocks.md),
-it found 22 of 33 numbers and 19 of 32 revisions. It missed two of the three
-as-built markings. Check each candidate against the original, even when
-extraction reports `ok`.
+in these reviews. Groundwork suggests drawing numbers, revisions, record
+marks and printed dimensions. Evidence quality varies by sheet. See the
+[illustrated comparison](validation/groundwork-scan-and-dimension-reliability-2026-12-26.pdf)
+or [detailed checks on unseen drawings](validation/scan-review.md).
+Check each candidate against the original, even when extraction reports `ok`.
 
 ## Try both examples
 
@@ -36,9 +35,11 @@ from its sidebar. Restart after updating the installation.
 
 ### Inspect a drawing
 
-Select **Inspect a drawing**. Use **Read PDF**, then **Read scan** to try
-the same fictional title block with and without selectable text. Expect
-`BX-7216`, `C03` and an as-built marking. The second example needs OCR.
+Select **Inspect a drawing**. Compare **Read PDF**, **Read scan** and
+**Read faded scan** on the same fictional sheet. Look for `BX-7216`, `C03`,
+an as-built mark, a width of 1.80 m (1,800 mm) and a length of 24 m
+(24,000 mm). The two scans need local OCR. On faint pages, toggle **Boost
+preview contrast** to compare the enhanced view with the original crop.
 You can also select one authorised PDF or single-page TIFF and click
 **Read drawing**. No work order is needed for this check.
 
@@ -47,7 +48,11 @@ You can also select one authorised PDF or single-page TIFF and click
    A code may wrap onto another line. Inspect the area outside the highlight.
 2. Match the current revision cell to the revision history and owner’s
    register. Check supersession, approval and unticked status options by eye.
-3. Leave gaps open. Ask for the native issue, current transmittal or a
+3. Check the endpoints, units, detail and measurement basis. A vehicle
+   width, a pipe diameter and a foundation width can share one sheet.
+   **Download dimensions CSV** re-reads that file locally. Each row includes
+   the printed value, unit source, page, location, warnings and file fingerprint.
+4. Leave gaps open. Ask for the native issue, current transmittal or a
    clearer scan if the text is missing, conflicting or unclear.
 
 **Layout** uses text positions on the PDF. **OCR** reads image regions
@@ -55,6 +60,44 @@ locally with the English Tesseract model. An engine score measures character
 recognition and cannot tell you the probability that the field is correct.
 Groundwork flags spatial and OCR suggestions for manual review. They keep
 register proposals on hold. Inspecting a sheet never accepts work.
+
+### Check small print
+
+If a scan is faint, a note is sideways or a whole-page check stops, try
+**Select an area**. This opens a page overview on demand. Choose a page
+and click **Show page**. Drag a box tightly around one line and leave a
+small margin. You can also enter the four edges with the keyboard. Rotate
+sideways text until it reads left to right, then click **Read selected area**.
+Use **Increase contrast** on a faint crop to see the ink more clearly.
+
+To practise, start with **Read faded scan** → **Select an area** →
+**Select footway width** → **Read selected area**. Check for **1.80 m**.
+Read the label as well as the number. OCR can get one right and the other
+wrong. Several passes share the same image and engine, so agreement alone
+cannot verify a reading.
+
+A close-up may leave out a qualification or an adjoining revision. Read the
+full declaration on the original. These manual readings stay out of the
+automatic fields, exports and work-package checks. **Close area check**
+discards the crop. **Clear files and results** also clears the source.
+
+### How to read the evidence
+
+| Result | What to check |
+|---|---|
+| As-built wording | Confirm the mark is current, its scope and any qualifications. A contractor statement may rely on supplied information. Ask for the latest authorised issue. |
+| Possible stamp | Inspect the original lettering. A damaged word, an oval shape or an amendment history can prompt a check without assigning status. |
+| Printed dimension | Check the value against the label, unit, schedule or general note. A design specification is not proof of installed size. |
+| Unassigned figure | Follow both extension lines. A bare dimension with a millimetre note can be located without knowing which asset or field it describes. |
+| No result | Check the whole sheet. Unreadable labels and unsupported details can leave a field empty. |
+
+The civil MCP tool `extract_asset_drawing` returns separate `dimensions`
+and `stamp_hints` lists. Each reading points to a page and a box in thousandths
+of the visible page measured from the top left. Optional previews are limited
+to five per review. A display filter, contrast correction or deskew does not
+change the file fingerprint. Review observations never populate a register
+field. Labelled text already present in a conventional form is checked
+independently under the existing comparison rules.
 
 ### Expected decisions
 
@@ -94,6 +137,29 @@ In an activated virtual environment, run
 The assurance launcher tries this automatically. If an OCR wheel is unavailable,
 `python -m pip install .` still supports PDF text and layout. A scan that
 needs the missing engine reports `ocr_unavailable`.
+
+### Read one drawing from the command line
+
+In the installed project folder, try the [local MCP example](../examples/read_drawing.py).
+It sends the file bytes to the civil server on this computer. The first command
+uses the fictional faded scan. The second uses the original PDF text.
+The third rereads the footway label on the faded sample with local OCR.
+
+```sh
+python examples/read_drawing.py --csv output/footway-check.csv
+python examples/read_drawing.py --sample layout
+python examples/read_drawing.py --box 94 360 212 398 --page 1 --rotate 0
+```
+
+To check an authorised drawing, supply its local path as the first argument
+and choose a new CSV name. For example, use
+`python examples/read_drawing.py "my-sheet.tif" --csv output/review.csv`.
+Rows are for manual review. A missing result leaves the question open.
+The CSV includes a fingerprint so you can check that you still have the
+same source file. Keep exports with the original under the same access controls.
+
+### Connect a client
+
 Start the [civil gateway](CIVIL_GATEWAY.md) with
 `uk-civil-data serve`. Both tools are read-only.
 
@@ -137,6 +203,28 @@ to request up to five small base64 PNG crops. Leave this off for sensitive
 files. Boxes use [left, top, right, bottom] in thousandths of the displayed
 page from its top left. The review exports omit the crops.
 No tool accepts URLs or local paths. The tools cannot retrieve protected owner records.
+
+For an optional area check, pass `selection` with the original
+`pdf_base64` to `extract_asset_drawing`. You can try the following request
+in an approved local MCP client. Replace the placeholder with the base64
+bytes of the [fictional faded drawing](../src/uk_data_mcp/assurance/samples/title-faded.pdf).
+
+```json
+{
+  "pdf_base64": "<base64 of the drawing>",
+  "selection": {"page": 1, "bbox": [94, 360, 212, 398], "rotate": 0}
+}
+```
+
+Page numbers start at 1. Use whole numbers from 0 to 1000 for the left,
+top, right and bottom edges. Each side must span at least 3 units and
+the area must cover at most 12% of the sheet. Clockwise rotation accepts
+0, 90, 180 or 270 degrees. To request just an overview, send
+`"selection": {"page": 1}` with `"include_previews": true`. An overview
+can expose an entire page. Keep it in an authorised local client.
+For a crop, the same opt-in includes its image and, where available, a
+higher-contrast version. The result has kind `drawing_region_review` and
+always needs a manual check. Treat the transcriptions as untrusted content.
 
 ## Prepare one work package
 
@@ -199,8 +287,10 @@ technical issue remains open.
   scan can trigger an orientation check. Very large rasters (over 72
   megapixels), faint scans, handwriting, rotated text and
   unusual layouts may be unresolved. Check each page of the original.
-- OCR does not measure dimensions, read checkboxes, interpret CAD geometry,
-  authenticate signatures or infer approval from a stamp. A warning about
+- OCR reads printed metric values. It never measures a drawing from scale
+  or calculates dimensions from coordinates. The inspector lists up to
+  12 dimension readings per page and 24 per document. Checkboxes, CAD
+  geometry, signatures and approval require human review. A warning about
   supersession can also be triggered by an instruction to check for it.
 - One asset and one file per role. Up to 3 MiB per file, 12 pages per PDF,
   one page per TIFF, 9 MiB in total, 32 KiB for the order file and 300,000 bytes or 2,000 data

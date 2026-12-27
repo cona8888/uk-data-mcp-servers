@@ -1,9 +1,12 @@
 # How Groundwork handled public highway records
 
+> **December 2026.** Read the [latest benchmark](scan-review.md) for
+> the 43-input rerun, additional National Highways pages and blind testing.
+
 **23 December 2026 · [Infrastructure Asset Assurance](../ASSET_ASSURANCE.md)**
 
 > **Update, 24 December.** See the [title-block and OCR comparison](title-blocks.md)
-> for the current reader and a separate unseen test. The three historical
+> for the 24 December reader and a separate unseen test. The three historical
 > TIFF-to-PDF copies kept their pixels but rendered blank because their
 > placement used fractional text where PDF requires decimals. The original
 > TIFFs were unaffected. The corrected copies are now checked for visible

@@ -16,6 +16,7 @@ from mcp import Client, StdioServerParameters
 
 from uk_data_mcp.assurance.drawing import MAX_PDF
 from uk_data_mcp.assurance.exports import dimensions_csv
+from uk_data_mcp.assurance.focus import validate
 
 
 def source(path, sample):
@@ -99,6 +100,10 @@ def main():
         parser.error("A manual crop cannot supply a dimensions CSV.")
     if not args.box and (args.page is not None or args.rotate is not None):
         parser.error("--page and --rotate apply only with --box.")
+    # Avoid sending the file to the parser for an unusable export. The exclusive
+    # open below still protects a path created while the drawing is being read.
+    if args.csv and args.csv.exists():
+        parser.error("The output already exists. Choose a new CSV path.")
     selection = None
     if args.box:
         selection = {
@@ -107,8 +112,11 @@ def main():
             "rotate": args.rotate or 0,
         }
     try:
+        if selection is not None:
+            validate(selection, False)
         data = source(args.file, args.sample)
-        doc = asyncio.run(extract(data, selection))
+        task = extract(data) if selection is None else extract(data, selection=selection)
+        doc = asyncio.run(task)
         show(doc)
         if args.csv:
             csv = dimensions_csv(doc)

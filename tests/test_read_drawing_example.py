@@ -61,3 +61,62 @@ def test_example_refuses_to_replace_a_previous_export(tmp_path, monkeypatch, cap
         read_drawing.main()
     assert exc.value.code != 0 and "already exists" in capsys.readouterr().err
     assert path.read_bytes() == b"previous review"
+
+
+def test_export_created_during_check_is_also_protected(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "figures.csv"
+
+    async def another_review_finished(data):
+        path.write_bytes(b"another review")
+        return {}
+
+    monkeypatch.setattr(sys, "argv", ["example", "--csv", str(path)])
+    monkeypatch.setattr(read_drawing, "extract", another_review_finished)
+    monkeypatch.setattr(read_drawing, "show", lambda doc: None)
+    monkeypatch.setattr(read_drawing, "dimensions_csv", lambda doc: b"new")
+    with pytest.raises(SystemExit) as exc:
+        read_drawing.main()
+    assert exc.value.code != 0 and "already exists" in capsys.readouterr().err
+    assert path.read_bytes() == b"another review"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--rotate", "90"],
+        ["--page", "2"],
+        ["--box", "0", "0", "1000", "1000"],
+        ["--box", "94", "360", "212", "398", "--page", "0"],
+        ["--box", "94", "360", "212", "398", "--csv", "manual.csv"],
+    ],
+)
+def test_invalid_area_fails_before_opening_a_drawing(monkeypatch, options):
+    monkeypatch.setattr(sys, "argv", ["example", *options])
+    monkeypatch.setattr(read_drawing, "source", lambda *_: pytest.fail("Unexpected file read"))
+    with pytest.raises(SystemExit) as exc:
+        read_drawing.main()
+    assert exc.value.code == 2
+
+
+def test_cli_request_is_separate_from_whole_sheet_extraction(monkeypatch, capsys):
+    expected = {"page": 2, "bbox": [94, 360, 212, 398], "rotate": 90}
+
+    async def inspect(data, *, selection):
+        assert data == read_drawing.source(None, "faded")
+        assert selection == expected
+        return {
+            **expected,
+            "kind": "drawing_region_review",
+            "status": "partial",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "readings": [{"text": "\x1b[30m test", "passes": ["Contrast"]}],
+            "issues": ["different_readings"],
+        }
+
+    args = ["example", "--box", "94", "360", "212", "398", "--page", "2", "--rotate", "90"]
+    monkeypatch.setattr(sys, "argv", args)
+    monkeypatch.setattr(read_drawing, "extract", inspect)
+    read_drawing.main()
+    text = capsys.readouterr().out
+    assert "Manual check only" in text and "\x1b" not in text
+    assert "different_readings" in text and "90 deg CW" in text
