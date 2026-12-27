@@ -10,6 +10,7 @@
   let selected = "substation", stage = "first", generation = 0, lastRequest = null, active = false;
   let zoomSource = null, overview = null, drag = null;
   const canvas = get("zoom-canvas"), edges = ["zoom-left", "zoom-top", "zoom-right", "zoom-bottom"];
+  let evidenceLink = null;
   const words = value => String(value ?? "unknown").replaceAll("_", " ");
   const label = value => words(value).replace(/^./, x => x.toUpperCase());
   const join = items => items.filter(Boolean).join(" · ");
@@ -184,6 +185,46 @@
     }
     return el;
   }
+  function locator(hit, caption) {
+    const button = make("button", "Locate on sheet", "locate-reading");
+    button.type = "button";
+    button.setAttribute("aria-label", "Locate " + caption + " on the original sheet");
+    const source = zoomSource;
+    button.addEventListener("click", async () => {
+      if (active || drag || !source || source !== zoomSource) return;
+      const page = hit.page;
+      // Load the working sheet on demand. Do not run a manual transcription
+      // or replace any automatic measurement when locating a figure.
+      get("zoom-panel").hidden = false;
+      get("zoom-open").textContent = "Close area check";
+      get("zoom-open").setAttribute("aria-expanded", "true");
+      get("zoom-page").value = String(page);
+      if (overview?.page !== page) await inspectArea(false);
+      if (source !== zoomSource) return;
+      if (overview?.page === page) {
+        const [left,top,right,bottom] = hit.bbox;
+        const box = [Math.max(0,left-3), Math.max(0,top-3),
+          Math.min(1000,right+3), Math.min(1000,bottom+3)];
+        const turn = [90,180,270].includes(hit.rotate_ccw) ?
+          360 - hit.rotate_ccw : source.turns?.get(page) || 0;
+        get("zoom-turn").value = String(turn);
+        setBox(box);
+        evidenceLink = button;
+        get("zoom-location").textContent = caption + " · Check the highlighted area and neighbouring labels.";
+        get("zoom-back").hidden = false;
+      }
+      get("zoom-open").focus?.({preventScroll:true});
+      get("zoom-area").scrollIntoView?.({block:"start"});
+    });
+    return button;
+  }
+  get("zoom-back").addEventListener("click", () => {
+    if (active || !evidenceLink) return;
+    const target = evidenceLink;
+    closeSelection();
+    target.focus?.({preventScroll:true});
+    target.scrollIntoView?.({block:"center"});
+  });
   function readingSummary(doc) {
     const list = make("dl", undefined, "reading-summary");
     const add = (caption, value, target, attention = false) => {
@@ -273,12 +314,13 @@
       const text = (hint.label || "Unclear stamp") + " · no status assigned";
       source.append(hint === doc.stamp_hints[0] ? heading("h3", text, "stamp-hints") : make("h3", text),
         titleEvidence(hint, "Possible stamp", expanded));
+      if (expanded && hint.bbox?.length === 4) source.append(locator(hint,"Possible stamp"));
     }
     if (doc.dimensions?.length) {
       source.append(heading("h3", "Printed dimensions for review", "dimension-readings"),
         make("p", "Confirm the detail, unit and endpoints. An unassigned figure has no verified measurement basis. These readings cannot trigger a register edit.", "quiet"));
       const dims = make("dl");
-      for (const reading of doc.dimensions) {
+      for (const [index, reading] of doc.dimensions.entries()) {
         const name = reading.kind === "unassigned" ? "Unassigned figure" : label(reading.label);
         const amount = make("dd");
         amount.append(make("strong", reading.value_mm + " mm"),
@@ -303,6 +345,9 @@
           amount.append(make("small", "Dimension line on page " + reading.page + " · " +
             (reading.label === "Vertical dimension" ? "vertical · " : "") +
             reading.line_bbox.map(v => v / 10 + "%").join(", ") + " (left, top, right, bottom)"));
+        }
+        if (expanded && reading.bbox?.length === 4) {
+          amount.append(locator(reading, "Figure " + (index + 1) + " · " + name + " · " + reading.value_mm + " mm"));
         }
         dims.append(make("dt", name), amount);
       }
@@ -424,6 +469,9 @@
   }
   function clearSelection() {
     overview = drag = null;
+    evidenceLink = null;
+    get("zoom-location").textContent = "";
+    get("zoom-back").hidden = true;
     canvas.width = canvas.height = 1;
     get("zoom-workspace").hidden = get("zoom-example").hidden = true;
     get("zoom-readings").replaceChildren();
@@ -447,6 +495,7 @@
   }
   function paintSelection() {
     if (!overview) return;
+    get("zoom-location").textContent = "";
     const ctx = canvas.getContext("2d");
     ctx.drawImage(overview.image, 0, 0);
     get("zoom-readings").replaceChildren();

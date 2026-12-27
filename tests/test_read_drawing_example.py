@@ -2,11 +2,13 @@
 
 import csv
 import hashlib
+import io
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+from pypdf import PdfReader, PdfWriter
 
 from examples import read_drawing
 
@@ -44,6 +46,60 @@ def test_example_rejects_oversize_empty_or_missing_file(tmp_path):
             read_drawing.source(path, "layout")
     path.write_bytes(b"local")
     assert read_drawing.source(path, "faded") == b"local"
+
+
+def test_source_page_preserves_both_references_in_review_csv(tmp_path):
+    drawing = read_drawing.source(None, "layout")
+    pack = PdfWriter()
+    for _ in range(12):
+        pack.add_blank_page(width=100, height=100)
+    pack.add_page(PdfReader(io.BytesIO(drawing)).pages[0])
+    pdf, path = tmp_path / "pack.pdf", tmp_path / "page-13.csv"
+    pack.write(pdf)
+    sheet, original = read_drawing.isolate_page(pdf.read_bytes(), 13)
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(pdf), "--source-page", "13", "--csv", str(path)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert "Working sheet 1 is source page 13 of 13" in result.stdout
+    assert original["sha256"] == hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert original["sha256"] in result.stdout
+    with path.open(encoding="utf-8-sig", newline="") as src:
+        rows = list(csv.DictReader(src))
+    assert {row["value_mm"] for row in rows} == {"1800", "24000"}
+    for row in rows:
+        assert row["page"] == "1" and row["source_page"] == row["source_pages"] == "13"
+        assert row["source_sha256"] == hashlib.sha256(sheet).hexdigest()
+        assert row["source_document_sha256"] == original["sha256"]
+        assert row["status"] == "verify_on_original"
+
+
+def test_source_page_allows_manual_check_on_isolated_sheet(tmp_path, monkeypatch, capsys):
+    pdf = tmp_path / "layout.pdf"
+    pdf.write_bytes(read_drawing.source(None, "layout"))
+    sheet, _ = read_drawing.isolate_page(pdf.read_bytes(), 1)
+
+    async def inspect(data, *, selection):
+        assert data == sheet
+        assert selection == {"page": 1, "bbox": [94, 360, 212, 398], "rotate": 0}
+        return {
+            **selection,
+            "kind": "drawing_region_review",
+            "status": "partial",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "readings": [],
+            "issues": [],
+        }
+
+    args = ["example", str(pdf), "--source-page", "1", "--box", "94", "360", "212", "398"]
+    monkeypatch.setattr(sys, "argv", args)
+    monkeypatch.setattr(read_drawing, "extract", inspect)
+    read_drawing.main()
+    output = capsys.readouterr().out
+    assert "source page 1 of 1" in output and "Manual check only" in output
 
 
 def test_example_refuses_to_replace_a_previous_export(tmp_path, monkeypatch, capsys):
@@ -85,6 +141,10 @@ def test_export_created_during_check_is_also_protected(tmp_path, monkeypatch, ca
     [
         ["--rotate", "90"],
         ["--page", "2"],
+        ["--source-page", "1"],
+        ["file.pdf", "--source-page", "0"],
+        ["file.pdf", "--source-page", "501"],
+        ["file.pdf", "--source-page", "13", "--page", "2"],
         ["--box", "0", "0", "1000", "1000"],
         ["--box", "94", "360", "212", "398", "--page", "0"],
         ["--box", "94", "360", "212", "398", "--csv", "manual.csv"],

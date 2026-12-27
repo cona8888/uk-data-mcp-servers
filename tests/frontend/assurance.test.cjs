@@ -407,6 +407,62 @@ test("Dimension CSV rechecks only the selected drawing and clears on input chang
   assert.equal(downloads.length,1);
 });
 
+test("Locate a figure beyond the preview limit and return without changing the CSV", async()=>{
+  const numbered=Array.from({length:6},(_,i)=>({page:2, kind:"width",
+    label:"Carriageway width", raw:String(7300+i), value_mm:String(7300+i),
+    method:"ocr", bbox:[i*15,400,i*15+12,407], rotate_ccw:90}));
+  const {n,mode,requests,downloads}=await harness({...drawing, dimensions:numbered});
+  await mode("extract");
+  await n["try-scan"].click();
+  const locate=node=>node.className==="locate-reading"?[node]:(node.children||[]).flatMap(locate);
+  const buttons=locate(n.sources);
+  assert.equal(buttons.length,6);
+  await buttons[5].click();
+  assert.deepEqual(requests.at(-1).body,{pdf_base64:btoa("scan"),selection:{page:2}});
+  assert.equal(n["zoom-panel"].hidden,false);
+  assert.equal(n["zoom-turn"].value,"270");
+  assert.match(n["zoom-location"].textContent,/Figure 6.*7305 mm/);
+  assert.equal(n["zoom-readings"].textContent,"");
+  const count=requests.length;
+  await buttons[0].click();
+  assert.equal(requests.length,count);
+  assert.equal(n["zoom-left"].value,"0");
+  await n["zoom-read"].click();
+  assert.deepEqual(requests.at(-1).body.selection,{page:2,rotate:270,bbox:[0,397,15,410]});
+  await n["zoom-back"].click();
+  assert.equal(n["zoom-panel"].hidden,true);
+  assert.equal(n["zoom-location"].textContent,"");
+  await n.dimensions.click();
+  assert.deepEqual(requests.at(-1),{url:"/api/assurance/dimensions",body:{pdf_base64:btoa("scan")}});
+  assert.deepEqual(downloads,["drawing-dimensions.csv"]);
+  await n["try-faded"].click();
+  const limit=requests.length;
+  await buttons[2].click();
+  assert.equal(requests.length,limit);
+});
+
+test("A stamp locator preserves the large source and only opens working page 1",async()=>{
+  const hint={page:1,bbox:[992,996,999,1000],method:"ocr",review_required:true};
+  const {n,requests,mode}=await harness({...drawing,stamp_hints:[hint]});
+  await mode("extract");
+  const pdf=file("owner document");
+  n.pdf.files=[pdf];
+  n["source-page"].value="53";
+  await n.single.emit("submit");
+  const locate=n.sources.children[0].children.find(x=>x.className==="locate-reading");
+  await locate.click();
+  const msg=requests.at(-1);
+  assert.equal(msg.url,"/api/assurance/page/53/selection");
+  assert.equal(msg.headers["X-Document-SHA256"],"source-fingerprint");
+  assert.equal(msg.body,pdf);
+  assert.deepEqual(JSON.parse(msg.headers["X-Drawing-Selection"]),{page:1});
+  assert.match(n["zoom-location"].textContent,/Possible stamp/);
+  assert.equal(n["zoom-right"].value,"1000");
+  assert.equal(n["zoom-bottom"].value,"1000");
+  await n["zoom-left"].emit("input");
+  assert.equal(n["zoom-location"].textContent,"");
+});
+
 test("Approval headings suggest rotation for the current page only", async()=>{
   const {n,mode}=await harness({...drawing,problems:[
     {problem:"check_proposed_drawing",page:1},{problem:"check_turn_clockwise",page:1}

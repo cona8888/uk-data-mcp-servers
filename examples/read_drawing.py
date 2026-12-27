@@ -17,6 +17,7 @@ from mcp import Client, StdioServerParameters
 from uk_data_mcp.assurance.drawing import MAX_PDF
 from uk_data_mcp.assurance.exports import dimensions_csv
 from uk_data_mcp.assurance.focus import validate
+from uk_data_mcp.drawing_page import MAX_PAGES, MAX_SOURCE, isolate_page, page_dimensions_csv
 
 
 def source(path, sample):
@@ -93,9 +94,18 @@ def main():
         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"),
         help="Reread a small area in thousandths of the displayed page, from top left",
     )
-    parser.add_argument("--page", type=int, help="One-based page for --box (default 1)")
+    pages = parser.add_mutually_exclusive_group()
+    pages.add_argument("--page", type=int, help="One-based page for --box (default 1)")
+    pages.add_argument(
+        "--source-page",
+        type=int,
+        help=f"Isolate a page from a local PDF (up to {MAX_SOURCE // 1024**2} MiB, "
+        f"{MAX_PAGES} pages). Count covers. The chosen sheet must fit in 3 MiB.",
+    )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
+    if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
+        parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
     if args.box and args.csv:
         parser.error("A manual crop cannot supply a dimensions CSV.")
     if not args.box and (args.page is not None or args.rotate is not None):
@@ -114,12 +124,23 @@ def main():
     try:
         if selection is not None:
             validate(selection, False)
-        data = source(args.file, args.sample)
+        original = None
+        if args.source_page is None:
+            data = source(args.file, args.sample)
+        else:
+            if not args.file.is_file():
+                raise ValueError("Choose one local PDF.")
+            with args.file.open("rb") as f:
+                data, original = isolate_page(f.read(MAX_SOURCE + 1), args.source_page)
+            print(
+                f"Working sheet 1 is source page {original['page']} of {original['pages']}."
+                f" Original SHA-256  {original['sha256']}"
+            )
         task = extract(data) if selection is None else extract(data, selection=selection)
         doc = asyncio.run(task)
         show(doc)
         if args.csv:
-            csv = dimensions_csv(doc)
+            csv = page_dimensions_csv(doc, original) if original else dimensions_csv(doc)
             args.csv.parent.mkdir(parents=True, exist_ok=True)
             with args.csv.open("xb") as f:
                 f.write(csv)

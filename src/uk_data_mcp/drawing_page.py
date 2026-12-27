@@ -1,4 +1,4 @@
-"""Inspect one specified page of a larger PDF in the loopback workspace only."""
+"""Inspect one specified page of a larger PDF locally via the workspace or CLI."""
 
 from __future__ import annotations
 
@@ -50,7 +50,22 @@ def _isolate(data, number):
     return int(header), sheet
 
 
-def _export(result, source):
+def isolate_page(data: bytes | bytearray, number: int, checkpoint: str | None = None):
+    """Return a bounded working sheet and provenance for the original local file."""
+    if type(number) is not int or not 1 <= number <= MAX_PAGES:
+        raise ValueError(f"Choose a PDF page from 1 to {MAX_PAGES}.")
+    if len(data) > MAX_SOURCE:
+        raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("Select a valid PDF to inspect one page.")
+    digest = hashlib.sha256(data).hexdigest()
+    if checkpoint is not None and checkpoint != digest:
+        raise ValueError("The source PDF has changed. Read the file again.")
+    count, sheet = _isolate(data, number)
+    return sheet, {"page": number, "pages": count, "sha256": digest}
+
+
+def page_dimensions_csv(result, source) -> bytes:
     """Keep page/sha256 for the working sheet and add the original PDF reference."""
     rows = csv.reader(io.StringIO(dimensions_csv(result).decode("utf-8-sig"), newline=""))
     stream = io.StringIO(newline="")
@@ -58,8 +73,12 @@ def _export(result, source):
     writer.writerow([*next(rows), "source_page", "source_pages", "source_document_sha256"])
     for row in rows:
         writer.writerow([*row, source["page"], source["pages"], source["sha256"]])
+    return stream.getvalue().encode("utf-8-sig")
+
+
+def _export(result, source):
     return Response(
-        "\ufeff" + stream.getvalue(),
+        page_dimensions_csv(result, source),
         media_type="text/csv",
         headers={"Content-Disposition": 'attachment; filename="drawing-dimensions.csv"'},
     )
@@ -94,15 +113,9 @@ async def inspect_page(request, call_tool):
             if len(data) + len(chunk) > MAX_SOURCE:
                 raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
             data.extend(chunk)
-    if not data.startswith(b"%PDF-"):
-        raise ValueError("Select a valid PDF to inspect one page.")
-    digest = hashlib.sha256(data).hexdigest()
     checkpoint = request.headers.get("x-document-sha256")
-    if checkpoint is not None and checkpoint != digest:
-        raise ValueError("The source PDF has changed. Read the file again.")
-    count, sheet = await asyncio.to_thread(_isolate, data, number)
+    sheet, source = await asyncio.to_thread(isolate_page, data, number, checkpoint)
     del data
-    source = {"page": number, "pages": count, "sha256": digest}
     params["pdf_base64"] = base64.b64encode(sheet).decode("ascii")
     async with asyncio.timeout(55):
         result = await call_tool("extract_asset_drawing", params)
