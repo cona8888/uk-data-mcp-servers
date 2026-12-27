@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -39,11 +40,11 @@ LABELS = {
 }
 
 
-def source_link(url, page):
+def source_link(url, page, hosts=scan.HOSTS):
     parts = urlsplit(url)
     compare.require(
         parts.scheme == "https"
-        and parts.netloc in scan.HOSTS
+        and parts.netloc in hosts
         and not parts.fragment
         and not any(ch.isspace() or ch in "\\<>'\"" for ch in url)
         and int(page) > 0,
@@ -58,6 +59,7 @@ def result(row):
         "score": row["score"],
         "stamp": bool(set(row["mark_matches"]) & {"stamp", "watermark"}),
         "hint": row["hint_only"],
+        "history": bool(row.get("history_matches")),
         "stopped": row["status"] == "stopped",
         "challenged": bool(row["queries"]),
         "marks": row["mark_matches"],
@@ -126,10 +128,31 @@ def collect(group, *, originals_only=False):
     return list(pages.values())
 
 
-def render(data):
+def render(data, *, titles=None):
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     compare.require(template.count("/*PUBLIC_ROWS*/") == 1, "Unexpected template")
+    if titles:
+        compare.require(list(titles) == list(data), "Unexpected bridge selections")
+        first = template.index('      <option value="supplement">')
+        last = template.index("    </select>", first)
+        options = "".join(
+            f'      <option value="{html.escape(k)}">{html.escape(v)}</option>\n'
+            for k, v in titles.items()
+        )
+        template = template[:first] + options + template[last:]
+        template = template.replace("scan-protocol.md", "bridge-review.md")
+        template = template.replace("scan-review.md", "bridge-review.md")
+        template = template.replace("Previously unused files", "New files for this study")
+        template = template.replace("No known overlap", "No known scheme overlap")
+        template = template.replace(
+            "Previous version ea73a96 · Reader aa021b4",
+            "Previous version 67caa30 · Reader 21d4b23 · Trial af41a95",
+        )
+        template = template.replace(
+            "Compare two versions on the same public sheets.",
+            "Historic bridge scans and new public drawings. Compare both readers on the same sheets.",
+        )
     return template.replace("/*PUBLIC_ROWS*/", payload)
 
 

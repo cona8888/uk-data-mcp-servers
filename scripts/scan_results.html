@@ -117,6 +117,11 @@
       <option value="dimension">Returned dimensions</option>
       <option value="miss">Missed dimensions</option>
       <option value="stop">Either reader stopped</option>
+      <option value="figureGain">New correct dimensions</option>
+      <option value="figureLoss">Previously correct dimensions lost</option>
+      <option value="figureCheck">Figure review exceptions</option>
+      <option value="unassigned">Figure needs a feature label</option>
+      <option value="history">Revision history hints</option>
     </select></label>
   </div>
   <p class="muted">Each row shows the current result. Expand it for both versions and the publisher’s original. Links open only when you choose one. Some links download a file or open at the start of a PDF.</p>
@@ -162,6 +167,11 @@ const match = (sheet, run, focus) => {
     lost:a.score.as_built==="correct" && b.score.as_built!=="correct",
     false:b.score.as_built==="spurious", stamp:sheet.stamp && !b.stamp, hint:b.hint,
     dimension:run.figures.length>0, miss:b.targets.some(t=>t!=="correct"),
+    figureGain:b.targets.some((t,i)=>t==="correct" && a.targets[i]!=="correct"),
+    figureLoss:a.targets.some((t,i)=>t==="correct" && b.targets[i]!=="correct"),
+    figureCheck:Object.keys(run.exceptions||{}).length>0,
+      unassigned:run.figures.some(f=>f.kind==="unassigned"),
+    history:b.history,
     stop:a.stopped || b.stopped || !a.challenged || !b.challenged
   })[focus];
 };
@@ -222,6 +232,7 @@ function compareTable(s, run) {
     ["Hint only", r=>r.hint?"Yes":"No"], ["Selected figures", r=>r.targets.length?good(r.targets)+" / "+r.targets.length:"No targets"],
     ["Extraction", r=>r.stopped?"Stopped":"Returned"], ["Unrelated issue",r=>r.challenged?"Flagged":"Stopped"]
   ];
+  if (s.history) checks.push(["Revision history located", r=>r.history?"Hint only":"Missed"]);
   for (const [label,fn] of checks) {
     const row = el("tr");
     row.append(el("th",label),el("td",fn(run.before)),el("td",fn(run.after)));
@@ -246,6 +257,8 @@ function details(s, run, kind) {
   note.append(source,el("p",s.key+" · "+src(s)+(s.prior?" · Earlier file":" · New file"),"muted"));
   note.append(el("p",s.positive?"Reference includes record wording.":"Reference contains no qualifying record wording."));
   if (s.note) note.append(el("p",s.note));
+  if (s.dispute) note.append(el("p",s.dispute,"warning"));
+  if (s.history) note.append(el("p","An amendment row can describe earlier work. A hint does not establish the current issue."));
   const methods = Object.entries(b.methods).map(([k,v])=>k.replaceAll("_"," ")+" · "+
     v.map(m=>({layout:"PDF layout",ocr:"OCR",text:"text"})[m]).join(" + "));
   if (methods.length) note.append(el("h3","Current evidence"),bulletList(methods));
@@ -260,21 +273,26 @@ function details(s, run, kind) {
       bulletList(s.targets.map((t,i)=>measure(t)+" · "+position(t.centre)+" · "+
         words[run.before.targets[i]]+" → "+words[b.targets[i]])));
   }
-  if (run.figures.length) {
-    detail.append(el("h3","All current readings on "+(kind==="original"?"original":"copy")),
-      el("p","Positions start at the upper left. A reading outside a target can still match printed text.","muted"));
+  function readings(title, figures, outside, exceptions) {
+    if (!figures?.length) return;
+    detail.append(el("h3",title+" on "+(kind==="original"?"original":"copy")));
     const list = el("ul",undefined,"list");
-    run.figures.forEach((f,i)=>{
+    figures.forEach((f,i)=>{
       const [l,t,r,d] = f.bbox;
       const basis = f.unit_basis.replaceAll("_"," ");
-      const audit = run.exceptions?.[i];
+      const audit = exceptions?.[i];
       list.append(el("li",measure(f)+" · "+position([(l+r)/2,(t+d)/2])+" · "+
         (f.method==="ocr"?"OCR":"PDF layout")+" · unit from "+basis+
-        (run.outside.includes(i)?" · outside targets":" · at target")+
-        (audit?" · check "+audit:run.exceptions?" · print checked":" · verify on original"),audit?"warning":""));
+        (outside.includes(i)?" · outside targets":" · at target")+
+        (audit?" · check "+audit:exceptions!=null?" · print checked":" · verify on original"),audit?"warning":""));
     });
     detail.append(list);
   }
+  if (run.figures.length || run.earlierFigures?.length) {
+    detail.append(el("p","Positions start at the upper left. An unassigned number still needs a feature label. A reading outside a target can match printed text.","muted"));
+  }
+  readings("All current readings", run.figures, run.outside, run.exceptions);
+  readings("Earlier readings", run.earlierFigures, run.earlierOutside, run.earlierExceptions);
   return detail;
 }
 function entry(s, kind) {
@@ -307,13 +325,28 @@ function show() {
   const rows = candidates.filter(s=>selected(s,choice.value));
   const a = summary(rows,kind,"before"), b = summary(rows,kind,"after");
   get("total").textContent = plural(rows.length,"sheet")+" from "+plural(new Set(rows.map(s=>s.file)).size,"file");
-  get("basis").textContent = notes[sample]+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
+  get("basis").textContent = (candidates[0].basis || notes[sample])+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
   get("counts").replaceChildren(metric("Correct title pairs",a.pair,b.pair),metric("As-built wording",a.wording,b.wording),
     metric("Stamps located",a.stamps,b.stamps),metric("Exact figures",a.dimensions,b.dimensions));
   const info = (label,x)=>label+" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
     " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls")+
     " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop");
   get("errors").replaceChildren(el("p",info("Before",a),"muted"),el("p",info("After",b),"muted"));
+  if (candidates[0].basis) {
+    const history=rows.filter(s=>s.history);
+    const gained=rows.reduce((n,s)=>n+s.runs[kind].after.targets.filter((t,i)=>t==="correct" && s.runs[kind].before.targets[i]!=="correct").length,0);
+    const lost=rows.reduce((n,s)=>n+s.runs[kind].before.targets.filter((t,i)=>t==="correct" && s.runs[kind].after.targets[i]!=="correct").length,0);
+    const complete=rows.filter(s=>s.runs[kind].figures.length);
+    const audited=complete.filter(s=>s.runs[kind].exceptions!=null);
+    const printed=audited.reduce((n,s)=>n+s.runs[kind].figures.length,0);
+    const exceptions=audited.reduce((n,s)=>n+Object.keys(s.runs[kind].exceptions).length,0);
+    const unassigned=complete.reduce((n,s)=>n+s.runs[kind].figures.filter(f=>f.kind==="unassigned").length,0);
+    const returned=complete.reduce((n,s)=>n+s.runs[kind].figures.length,0);
+    get("errors").append(el("p","Selected dimensions gained "+gained+" · lost "+lost+
+      (history.length?" · Revision history hints "+history.filter(s=>s.runs[kind].after.history).length+" / "+history.length:"")+
+      (returned?" · Readings "+returned+" · unassigned "+unassigned:"")+
+      (printed?" · Printed figures checked "+printed+" · exceptions "+exceptions:""),"muted"));
+  }
   const list = rows.filter(s=>match(s,s.runs[kind],get("filter").value));
   get("shown").textContent = "Review "+list.length+" of "+plural(rows.length,"sheet");
   get("rows").replaceChildren(...(list.length ? list.map(s=>entry(s,kind)) :

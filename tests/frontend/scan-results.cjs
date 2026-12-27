@@ -38,36 +38,79 @@ function check(count, text) {
   if (count) assert.equal(nodes.rows.children.length,count);
   if (text) assert.ok(nodes.counts.textContent.includes(text),text);
 }
-check(122,"56 / 97");
-change("filter","wrong");
-check(3,"8 / 101");
-change("filter","lost");
-check(2);
-assert.match(nodes.rows.textContent,/Beaver Road/);
-change("filter","dimension");
-check(7);
-change("scope","highways");
-check(4,"6 / 45");
-change("scope","scan");
-check(0,"0 / 12");
-change("scope","all");
-change("filter","status");
-check(15);
-change("filter","all");
-change("sample","highways");
-check(16,"13 / 13");
-change("scope","scan");
-check(6);
-change("sample","structures");
-check(32);
-change("scope","targets");
-check(3);
-change("scope","all");
-change("sample","transfer");
-check(32,"6 / 20");
-change("scope","marked");
-check(20);
-change("scope","all");
+const bridges = nodes.sample.value==="structures";
+if (bridges) {
+  check(32,"25 / 26");
+  assert.ok(nodes.counts.textContent.includes("13 / 15"));
+  assert.match(nodes.errors.textContent,/Revision history hints 20 \/ 20/);
+  assert.match(nodes.errors.textContent,/Readings 29 · unassigned 10/);
+  change("filter","history");
+  check(20);
+  change("filter","unassigned");
+  check(3);
+  change("filter","all");
+  change("copy","degraded");
+  check(32,"9 / 26");
+  assert.ok(nodes.counts.textContent.includes("2 / 15"));
+  change("copy","original");
+  change("sample","new");
+  check(104);
+  change("scope","scan");
+  check(50);
+  change("scope","all");
+  change("sample","known");
+  check(4);
+  change("sample","trial");
+  check(73,"41 / 57");
+  change("sample","development");
+  check(73);
+  change("sample","archive");
+  check(34);
+  change("scope","marked");
+  check(25);
+  change("sample","forth_only");
+  assert.equal(nodes.scope.value,"all");
+  check(14);
+  change("sample","next_a1");
+  check(13);
+  change("sample","next_scotland");
+  check(7);
+  change("scope","marked");
+  check(6);
+  change("scope","all");
+} else {
+  check(122,"56 / 97");
+  change("filter","wrong");
+  check(3,"8 / 101");
+  change("filter","lost");
+  check(2);
+  assert.match(nodes.rows.textContent,/Beaver Road/);
+  change("filter","dimension");
+  check(7);
+  change("scope","highways");
+  check(4,"6 / 45");
+  change("scope","scan");
+  check(0,"0 / 12");
+  change("scope","all");
+  change("filter","status");
+  check(15);
+  change("filter","all");
+  change("sample","highways");
+  check(16,"13 / 13");
+  change("scope","scan");
+  check(6);
+  change("sample","structures");
+  check(32);
+  change("scope","targets");
+  check(3);
+  change("scope","all");
+  change("sample","transfer");
+  check(32,"6 / 20");
+  change("scope","marked");
+  check(20);
+  change("scope","all");
+}
+let earlier = false, dispute = false;
 for (const sample of nodes.sample.options) {
   change("sample",sample.value);
   for (const kind of nodes.copy.options) {
@@ -79,15 +122,23 @@ for (const sample of nodes.sample.options) {
       assert.equal(row.children.length,2);
       const content = row.children[1].textContent;
       assert.ok(content.includes("Open publisher"));
+      earlier ||= content.includes("Earlier readings");
+      dispute ||= content.includes("The locked reference reads 0");
       assert.ok(!/undefined|NaN|[Oo]bject Object/.test(content));
     }
     for(const f of nodes.filter.options) change("filter",f.value);
     change("filter","all");
   }
 }
-change("sample","supplement");
-change("scope","highways");
-change("sample","stamps");
-assert.equal(nodes.scope.value,"all");
-change("scope","fresh");
-check(13);
+if (bridges) {
+  assert.ok(earlier && dispute);
+  assert.match(html,/Reader 21d4b23/);
+  assert.doesNotMatch(html,/scan-protocol\.md|aa021b4/);
+} else {
+  change("sample","supplement");
+  change("scope","highways");
+  change("sample","stamps");
+  assert.equal(nodes.scope.value,"all");
+  change("scope","fresh");
+  check(13);
+}
