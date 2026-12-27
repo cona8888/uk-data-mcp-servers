@@ -82,9 +82,12 @@
                 <input id="source-page" type="number" min="1" max="500" step="1" placeholder="All" aria-describedby="page-help">
               </label>
               <p class="quiet" id="page-help">For a large PDF, enter the page number counting covers. The PDF can be up to 32 MiB and 500 pages. The selected page must fit within 3 MiB.</p>
+              <label class="combined-read"><input id="also-bridge" type="checkbox">
+                Include the bridge cross-check
+              </label>
               <button type="submit" class="primary">Read drawing</button>
               <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
-              <p class="quiet" id="bridge-help">Use local OCR on a single sheet to find printed figures beside dimension lines. This separate check needs the OCR extra.</p>
+              <p class="quiet" id="bridge-help">On one sheet, use the extra OCR pass to locate dimension lines. Run both checks to flag different readings at the same position. Allow up to a minute.</p>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
           </section>

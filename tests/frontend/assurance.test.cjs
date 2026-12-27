@@ -617,6 +617,7 @@ test("Only uniquely overlapping readings on the same sheet can flag a disagreeme
     [[{...fig,page:2}],false],
     [[{...fig,bbox:[165,206,182,218]}],false],
     [[{...fig,value_mm:"2400"}],false],
+    [[{...fig,value_mm:"2400.0"}],false],
     [[{...fig,bbox:[0,0,1000,1000]}],false],
   ]) {
     const {n,mode,requests,faults}=await harness({...drawing,dimensions});
@@ -645,4 +646,66 @@ test("Only uniquely overlapping readings on the same sheet can flag a disagreeme
     assert.equal(n["dimension-conflict"].hidden,true);
     assert.equal(n["dimension-conflict"].textContent,"");
   }
+});
+
+test("The optional two-pass review uses the original file and page sequentially",async()=>{
+  const {n,requests,mode}=await harness({...drawing,dimensions:[
+    {kind:"width",page:1,raw:"2450",method:"ocr",value_mm:"2450",bbox:[163,191,179,204]}]});
+  await mode("extract");
+  const pdf=file("Report");
+  n.pdf.files=[pdf];
+  n["source-page"].value="53";
+  n["also-bridge"].checked=true;
+  await n.single.emit("submit");
+  const [first,last]=requests.slice(-2);
+  assert.equal(first.url,"/api/assurance/page/53/extract");
+  assert.equal(last.url,"/api/assurance/page/53/bridge");
+  assert.equal(first.body,pdf);
+  assert.equal(last.body,pdf);
+  assert.equal(last.headers["X-Document-SHA256"],"source-fingerprint");
+  assert.equal(n["dimension-conflict"].hidden,false);
+  assert.equal(n.trace.hidden,false);
+  assert.equal(n.bridge.hidden,false);
+  assert.equal(n.message.hidden,true);
+  n["source-page"].value="54";
+  await n["source-page"].emit("input");
+  assert.equal(n.bridge.hidden,true);
+  assert.equal(n.trace.hidden,true);
+  assert.equal(n["dimension-conflict"].hidden,true);
+});
+
+test("A bridge-only result after a failed read never conceals the failed call",async()=>{
+  for (const bothFailed of [false,true]) {
+    const {n,requests,mode,faults}=await harness();
+    await mode("extract");
+    n.pdf.files=[file("Report")];
+    n["also-bridge"].checked=true;
+    faults.push("First read stopped");
+    if (bothFailed) faults.push("Limit exceeded");
+    await n.single.emit("submit");
+    assert.equal(requests.at(-2).url,"/api/assurance/extract");
+    assert.equal(requests.at(-1).url,"/api/assurance/bridge");
+    assert.match(n.message.textContent,/First read stopped/);
+    assert.match(n.message.textContent,bothFailed?/Limit exceeded/:/Only the bridge check/);
+    assert.equal(n["dimension-export"].hidden,true);
+    assert.equal(n.bridge.hidden,bothFailed);
+    assert.equal(n.trace.hidden,true);
+    assert.equal(n["zoom-area"].hidden,false);
+  }
+});
+
+test("Do not cross-check a demo, missing file or a changed sheet",async()=>{
+  const {n,mode,requests}=await harness({...drawing,sha256:"different"});
+  await mode("extract");
+  n["also-bridge"].checked=true;
+  await n.single.emit("submit");
+  await n["try-layout"].click();
+  assert.equal(requests.filter(r=>r.url.endsWith("bridge")).length,0);
+  n.pdf.files=[file("a")];
+  n["also-bridge"].checked=true;
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/Could not verify/);
+  assert.equal(n.trace.hidden,false);
+  assert.equal(n.bridge.hidden,true);
+  assert.equal(n["dimension-conflict"].hidden,true);
 });

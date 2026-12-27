@@ -693,7 +693,7 @@
       if (found.length !== 1 || pairs.some((others,j) => j !== i && others.includes(found[0]))) continue;
       const other = found[0];
       const number = doc.dimensions[i].value_mm;
-      if (String(number) !== String(other.value)) {
+      if (Number(number) !== Number(other.value)) {
         const text = "Readings differ here. Read drawing returned " + other.value +
           " mm and the bridge check returned " + number + " mm. Verify the original figure and unit.";
         result.set(i, text);
@@ -790,7 +790,7 @@
     }
     get("bridge").hidden = false;
   }
-  async function crossCheck() {
+  async function crossCheck(incomplete = "") {
     if (active || get("mode").value !== "extract") return;
     const id = generation, previous = zoomSource?.example ? null : zoomSource;
     // Preserve an existing discrepancy on this sheet if a re-read stops.
@@ -816,21 +816,25 @@
       if (id !== generation) return;
       clearBridge();
       drawBridge(result,image);
-      get("message").hidden = true;
+      if (incomplete) message("Standard read unavailable",incomplete + " Only the bridge check is shown.",true);
+      else get("message").hidden = true;
     } catch (e) {
       if (id === generation) {
         const suffix = hadResult && !get("bridge").hidden ?
           " The earlier bridge check is still displayed." : "";
-        message("Bridge check unavailable",e.message + suffix,true);
+        if (incomplete) message("Both checks unavailable",incomplete + " " + e.message,true);
+        else message("Bridge check unavailable",e.message + suffix,true);
       }
     } finally {
       busy(false);
     }
   }
-  get("bridge-read").addEventListener("click",crossCheck);
+  get("bridge-read").addEventListener("click",()=>crossCheck());
   async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;
+    const both = !sample && mode === "extract" && get("also-bridge").checked;
+    let incomplete = "", retryBridge = false;
     busy(true);
     message("Checking the documents…", "Reading the source on this computer. Scans can take a few seconds.");
     try {
@@ -870,6 +874,7 @@
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
         get("sources").replaceChildren(drawSource(result, true));
+        retryBridge = both;
         if (result.dimensions?.length) {
           lastRequest = body;
           get("dimension-export").hidden = false;
@@ -895,10 +900,15 @@
         zoomSource = source;
         get("zoom-area").hidden = !source;
         message("Review unavailable", e.message, true);
+        if (both && source?.body && !source.sha) {
+          incomplete = e.message || "Standard read failed.";
+          retryBridge = true;
+        }
       }
     } finally {
       busy(false);
     }
+    if (retryBridge && (requestId === generation || incomplete)) await crossCheck(incomplete);
   }
   async function download(kind) {
     if (!lastRequest || active) return;
@@ -955,7 +965,8 @@
   get("source-page").addEventListener("input", resetView);
   for (const id of ["single","package"]) {
     get(id).addEventListener("submit",e => {e.preventDefault(); return run();});
-    get(id).addEventListener("change",() => {
+    get(id).addEventListener("change",e => {
+      if (e.target === get("also-bridge")) return;
       resetView();
       message("Inputs changed", "Run a new check to review these files.");
     });

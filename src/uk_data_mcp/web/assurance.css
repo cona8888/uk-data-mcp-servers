@@ -55,6 +55,8 @@ input::file-selector-button{border-radius:5px;padding:8px;background:#eef4ed;bor
 .switch button[aria-pressed=true],.primary{background:var(--dark);color:white}
 .primary:hover:not(:disabled){background:var(--green)}
 form .primary{margin-top:14px;width:100%}
+.combined-read{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.4;cursor:pointer}
+.combined-read input{flex:none;accent-color:var(--green);margin:2px 0 0;width:16px;height:16px}
 .title-examples{display:flex;flex-wrap:wrap;gap:6px}
 .title-examples button{flex:1 1 auto;background:var(--tint);color:var(--dark)}
 #try-faded{flex-basis:100%}

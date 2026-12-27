@@ -17,6 +17,7 @@ from mcp import Client, StdioServerParameters
 from uk_data_mcp.assurance.drawing import MAX_PDF
 from uk_data_mcp.assurance.exports import dimensions_csv
 from uk_data_mcp.assurance.focus import validate
+from uk_data_mcp.drawing_checks import paired_figures
 from uk_data_mcp.drawing_page import MAX_PAGES, MAX_SOURCE, isolate_page, page_dimensions_csv
 
 
@@ -62,9 +63,9 @@ def show(doc):
         if cells := doc["title"]:
             issue = cells["revision"] or "unresolved"
             print(f"Drawing  {cells['drawing_id']}  Revision  {issue}  {cells['bbox']}")
-        for d in doc["dimensions"]:
+        for n, d in enumerate(doc["dimensions"], 1):
             print(
-                f"{d['printed']}  {d['value_mm']} mm  {d['bbox']}"
+                f"Figure {n}  {d['printed']}  {d['value_mm']} mm  {d['bbox']}"
                 f"  {d['unit_basis']}  {d['unit_bbox']}"
             )
         for area in doc.get("manual_checks", []):
@@ -100,14 +101,49 @@ def show(doc):
         print('For local OCR install with python -m pip install --only-binary=tesserocr ".[ocr]"')
 
 
+async def compare_sheet(data):
+    """Run independent reads sequentially so a busy or stopped worker is explicit."""
+    results = []
+    for bridge in (False, True):
+        try:
+            result = await extract(data, bridge=bridge)
+        except (TimeoutError, OSError, ValueError) as exc:
+            print("Bridge check" if bridge else "Standard read", "unavailable.", str(exc))
+            results.append(None)
+        else:
+            results.append(result)
+            show(result)
+    standard, extra = results
+    if not standard or not extra:
+        raise ValueError("Comparison incomplete. Inspect the original sheet.")
+    pairs = paired_figures(standard, extra)
+    print(f"Uniquely overlapping figures  {len(pairs)}. Always verify each reading.")
+    for link in pairs:
+        if not link["disagree"]:
+            continue
+        first = standard["dimensions"][link["standard"]]
+        second = extra["dimensions"][link["bridge"]]
+        print(
+            f"Readings differ at {first['bbox']}. Standard {first['value_mm']} mm,"
+            f" bridge figure {link['bridge'] + 1} gave {second['value_mm']} mm."
+            " Check the original number, decimal point and unit."
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("file", nargs="?", type=Path, help="Authorised PDF or single-page TIFF")
     inputs.add_argument("--sample", choices=("layout", "scan", "faded"), default="faded")
     parser.add_argument("--csv", type=Path, help="New CSV file for checking printed dimensions")
-    parser.add_argument(
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument(
         "--bridge", action="store_true", help="Separate OCR of dimension lines and title cells"
+    )
+    checks.add_argument(
+        "--compare",
+        action="store_true",
+        help="Read a single sheet both ways and flag differing values at the same position",
     )
     parser.add_argument(
         "--box",
@@ -126,8 +162,8 @@ def main():
     )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
-    if args.bridge and (args.box or args.csv):
-        parser.error("Use --bridge separately from manual crops and the standard CSV.")
+    if (args.bridge or args.compare) and (args.box or args.csv):
+        parser.error("Use --bridge or --compare separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
     if args.box and args.csv:
@@ -160,6 +196,9 @@ def main():
                 f"Working sheet 1 is source page {original['page']} of {original['pages']}."
                 f" Original SHA-256  {original['sha256']}"
             )
+        if args.compare:
+            asyncio.run(compare_sheet(data))
+            return
         if args.bridge:
             task = extract(data, bridge=True)
         else:
