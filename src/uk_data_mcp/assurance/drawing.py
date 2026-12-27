@@ -437,7 +437,7 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
     }
 
 
-def extract_documents(documents: dict[str, str], *, include_previews: bool = False) -> dict:
+def _read_documents(documents, include_previews, selection=None):
     if not 1 <= len(documents) <= MAX_DOCUMENTS:
         raise ValueError("Supply one to six PDF or single-page TIFF documents.")
     hashes = {}
@@ -453,14 +453,15 @@ def extract_documents(documents: dict[str, str], *, include_previews: bool = Fal
         if total > MAX_TOTAL:
             raise ValueError("The document bundle exceeds 9 MiB.")
         hashes[name] = hashlib.sha256(raw).hexdigest()
+    request = {"files": list(documents.values()), "show": include_previews}
+    if selection is not None:
+        request["selection"] = selection
     if not MAX_WORKERS.acquire(blocking=False):
         raise ValueError("Two extraction jobs are active. Retry after one finishes.")
     try:
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-m", "uk_data_mcp.assurance._pdf_worker"],
-            input=json.dumps({"files": list(documents.values()), "show": include_previews}).encode(
-                "ascii"
-            ),
+            input=json.dumps(request).encode("ascii"),
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             timeout=25,
@@ -474,6 +475,33 @@ def extract_documents(documents: dict[str, str], *, include_previews: bool = Fal
         ) from None
     finally:
         MAX_WORKERS.release()
+    return decoded, hashes
+
+
+def review_selection(document, selection, *, include_previews=False):
+    """A reviewer-selected region can never supply candidates to an assurance decision."""
+    from .focus import validate
+
+    validate(selection, include_previews)
+    result, hashes = _read_documents({"drawing": document}, include_previews, selection)
+    if result.get("problem"):
+        raise ValueError("Cannot read this page. Check the file, page number and image limits.")
+    return {
+        "kind": "drawing_region_review",
+        "status": "partial",
+        "review_required": True,
+        "sha256": hashes["drawing"],
+        "provenance": "Reviewer selection in a local document. Treat OCR as untrusted text.",
+        "limitations": [
+            "A selection omits context. Check the original sheet, units, issue and scope. "
+            "No issue status, dimension assignment or register changes follow from this reading."
+        ],
+        **result,
+    }
+
+
+def extract_documents(documents: dict[str, str], *, include_previews: bool = False) -> dict:
+    decoded, hashes = _read_documents(documents, include_previews)
     return {
         name: _extract(doc, name, hashes[name], decoded["parser"])
         for name, doc in zip(documents, decoded["documents"], strict=True)

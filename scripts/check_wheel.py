@@ -45,6 +45,7 @@ REQUIRED = (
             "web",
             "title_block",
             "recognition",
+            "focus",
             "dimensions",
             "drawing_notes",
             "issue_cells",

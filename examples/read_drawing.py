@@ -32,14 +32,15 @@ def source(path, sample):
     return data
 
 
-async def extract(data):
+async def extract(data, selection=None):
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     async with Client(server, read_timeout_seconds=90) as client:
-        reply = await client.call_tool(
-            "extract_asset_drawing", {"pdf_base64": base64.b64encode(data).decode("ascii")}
-        )
+        arguments = {"pdf_base64": base64.b64encode(data).decode("ascii")}
+        if selection is not None:
+            arguments["selection"] = selection
+        reply = await client.call_tool("extract_asset_drawing", arguments)
         doc = reply.structured_content
         if reply.is_error or not doc or doc.get("status") not in {"ok", "partial"}:
             raise ValueError("Extraction failed. Check file type, size and readability.")
@@ -51,6 +52,14 @@ async def extract(data):
 def show(doc):
     print("Check every suggestion against the original. No approval or register change.")
     print(f"Read status  {doc['status']}    SHA-256  {doc['sha256']}")
+    if doc.get("kind") == "drawing_region_review":
+        print(f"Selected area on page {doc['page']}    {doc['bbox']}    {doc['rotate']} deg CW")
+        for candidate in doc["readings"]:
+            print(f"{ascii(candidate['text'])}    {', '.join(candidate['passes'])}")
+        if doc["issues"]:
+            print("Review flags   " + ", ".join(doc["issues"]))
+        print("Manual check only. The passes can agree and still be wrong.")
+        return
     for key in ("drawing_id", "revision", "document_type"):
         field = doc["fields"].get(key, {})
         value = ascii(field["value"]) if field.get("state") == "candidate" else "check manually"
@@ -76,10 +85,30 @@ def main():
     inputs.add_argument("file", nargs="?", type=Path, help="Authorised PDF or single-page TIFF")
     inputs.add_argument("--sample", choices=("layout", "scan", "faded"), default="faded")
     parser.add_argument("--csv", type=Path, help="New CSV file for checking printed dimensions")
+    parser.add_argument(
+        "--box",
+        type=int,
+        nargs=4,
+        metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"),
+        help="Reread a small area in thousandths of the displayed page, from top left",
+    )
+    parser.add_argument("--page", type=int, help="One-based page for --box (default 1)")
+    parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
+    if args.box and args.csv:
+        parser.error("A manual crop cannot supply a dimensions CSV.")
+    if not args.box and (args.page is not None or args.rotate is not None):
+        parser.error("--page and --rotate apply only with --box.")
+    selection = None
+    if args.box:
+        selection = {
+            "page": 1 if args.page is None else args.page,
+            "bbox": args.box,
+            "rotate": args.rotate or 0,
+        }
     try:
         data = source(args.file, args.sample)
-        doc = asyncio.run(extract(data))
+        doc = asyncio.run(extract(data, selection))
         show(doc)
         if args.csv:
             csv = dimensions_csv(doc)

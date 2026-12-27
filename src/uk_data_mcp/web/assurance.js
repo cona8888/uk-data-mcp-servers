@@ -8,6 +8,8 @@
   const examples = {layout:"PDF", scan:"scan", faded:"faded scan"};
   const MiB = 1024 * 1024;
   let selected = "substation", stage = "first", generation = 0, lastRequest = null, active = false;
+  let zoomSource = null, overview = null, drag = null;
+  const canvas = get("zoom-canvas"), edges = ["zoom-left", "zoom-top", "zoom-right", "zoom-bottom"];
   const words = value => String(value ?? "unknown").replaceAll("_", " ");
   const label = value => words(value).replace(/^./, x => x.toUpperCase());
   const join = items => items.filter(Boolean).join(" · ");
@@ -31,6 +33,9 @@
   function resetView() {
     generation++;
     lastRequest = null;
+    zoomSource = null;
+    get("zoom-area").hidden = true;
+    closeSelection();
     for (const key of ["review", "trace", "exports", "dimension-export", "message"]) get(key).hidden = true;
     for (const key of ["stamp", "ref", "headline", "action", "scope", "sources", "summary",
       "differences", "questions", "checks", "trace-note", "export-message", "dimensions-message", "message"]) {
@@ -41,6 +46,7 @@
   function busy(value) {
     active = value;
     for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions",
+      "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
@@ -382,6 +388,174 @@
     // Send raw JSON text so the server can detect duplicate keys.
     return {order:await decode(order), register_csv:await decode(register), documents};
   }
+  // Keep reviewer-selected crops outside the automatic result and all downloads.
+  function zoomStatus(note = "", error = false) {
+    get("zoom-status").textContent = note;
+    get("zoom-status").classList.toggle("error", error);
+  }
+  function clearSelection() {
+    overview = drag = null;
+    canvas.width = canvas.height = 1;
+    get("zoom-workspace").hidden = get("zoom-example").hidden = true;
+    get("zoom-readings").replaceChildren();
+    get("zoom-turn").value = "0";
+    for (const id of edges) get(id).value = "";
+    zoomStatus();
+  }
+  function closeSelection() {
+    clearSelection();
+    get("zoom-page").value = "1";
+    get("zoom-page").max = "12";
+    get("zoom-panel").hidden = true;
+    get("zoom-open").textContent = "Select an area";
+    get("zoom-open").setAttribute("aria-expanded", "false");
+  }
+  function boxValues() {
+    const box = edges.map(id => get(id).value === "" ? NaN : Number(get(id).value));
+    const [left, top, right, bottom] = box;
+    if (box.some(v => !Number.isInteger(v) || v < 0 || v > 1000)) return null;
+    return right >= left + 3 && bottom >= top + 3 ? box : null;
+  }
+  function paintSelection() {
+    if (!overview) return;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(overview.image, 0, 0);
+    get("zoom-readings").replaceChildren();
+    zoomStatus();
+    const box = boxValues();
+    if (!box) return;
+    const [x, y, x2, y2] = box;
+    const rect = [x * canvas.width / 1000, y * canvas.height / 1000,
+      (x2-x) * canvas.width / 1000, (y2-y) * canvas.height / 1000];
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 7;
+    ctx.strokeRect(...rect);
+    ctx.strokeStyle = "#bc390c";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(...rect);
+    if ((x2-x)*(y2-y) > 120000) zoomStatus("Make the box smaller. Use up to 12% of the page.", true);
+  }
+  function setBox(values) {
+    edges.forEach((id, i) => { get(id).value = String(values[i]); });
+    paintSelection();
+  }
+  function point(event) {
+    const bounds = canvas.getBoundingClientRect();
+    const scale = v => Math.max(0, Math.min(1000, Math.round(v * 1000)));
+    return [scale((event.clientX - bounds.left) / bounds.width),
+      scale((event.clientY - bounds.top) / bounds.height)];
+  }
+  canvas.addEventListener("pointerdown", e => {
+    if (active || !overview || drag || e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = {start:point(e), id:e.pointerId};
+  });
+  function dragBox(e) {
+    if (active || !drag || e.pointerId !== drag.id) return;
+    const [x, y] = drag.start, [a, b] = point(e);
+    setBox([Math.min(x,a), Math.min(y,b), Math.max(x,a), Math.max(y,b)]);
+  }
+  canvas.addEventListener("pointermove", dragBox);
+  canvas.addEventListener("pointerup", e => {
+    if (drag?.id !== e.pointerId) return;
+    dragBox(e);
+    drag = null;
+    if (!boxValues()) zoomStatus("Drag to select a box at least 3 units wide and high.", true);
+  });
+  canvas.addEventListener("lostpointercapture", () => { drag = null; });
+  function showReadings(data) {
+    const out = get("zoom-readings"), crop = make("img");
+    crop.src = "data:image/png;base64," + data.preview_png;
+    crop.alt = "Selected area on page " + data.page + ", rotated " + data.rotate + "° clockwise";
+    out.append(crop);
+    if (data.enhanced_png) {
+      const toggle = make("button", "Increase contrast");
+      toggle.type = "button";
+      let enhanced = false;
+      toggle.addEventListener("click", () => {
+        enhanced = !enhanced;
+        crop.src = "data:image/png;base64," + (enhanced ? data.enhanced_png : data.preview_png);
+        toggle.textContent = enhanced ? "Show original tones" : "Increase contrast";
+      });
+      out.append(toggle);
+    }
+    out.append(make("h3", "Transcription for manual review"));
+    for (const item of data.readings) {
+      const el = make("div", undefined, "reading");
+      el.append(make("strong", item.text), make("p", item.passes.join(" · "), "quiet"));
+      out.append(el);
+    }
+    out.append(make("p", "Check the original sheet, units and issue history. The OCR passes can agree and still be wrong.", "quiet"));
+    if (data.issues.includes("ocr_unavailable")) {
+      zoomStatus("Local OCR is unavailable. Install the OCR extra or read the crop visually.", true);
+    } else if (!data.readings.length) {
+      zoomStatus("No readable text. Try a tighter box or rotate the lettering.", true);
+    } else if (data.readings.length > 1) {
+      zoomStatus("The readings disagree. Check each against the drawing.", true);
+    } else {
+      zoomStatus(data.issues.length ? "Some OCR passes failed. Check the original." : "Compare the reading with the crop.");
+    }
+  }
+  async function inspectArea(read) {
+    if (!zoomSource || active || drag) return;
+    const source = zoomSource, page = Number(get("zoom-page").value);
+    const selection = {page};
+    get("zoom-readings").replaceChildren();
+    if (read) {
+      if (!overview || overview.page !== page) return zoomStatus("Show this page first.", true);
+      selection.bbox = boxValues();
+      if (!selection.bbox) return zoomStatus("Select a box at least 3 units wide and high on the page.", true);
+      const [a,b,c,d] = selection.bbox;
+      if ((c-a)*(d-b) > 120000) return zoomStatus("Use a smaller area, up to 12% of the page.", true);
+      selection.rotate = Number(get("zoom-turn").value);
+    } else {
+      clearSelection();
+      if (!Number.isInteger(page) || page < 1 || page > Number(get("zoom-page").max)) {
+        return zoomStatus("Choose a page between 1 and " + get("zoom-page").max + ".", true);
+      }
+    }
+    busy(true);
+    zoomStatus(read ? "Rereading the selected area…" : "Preparing the page…");
+    try {
+      const result = await (await post("selection", {pdf_base64:source.bytes, selection})).json();
+      if (source !== zoomSource) return;
+      if (result.page !== page || !result.preview_png || (source.sha && source.sha !== result.sha256)) {
+        throw new Error("Could not verify this page. Read the original file again.");
+      }
+      if (read) return showReadings(result);
+      const image = new Image();
+      image.src = "data:image/png;base64," + result.preview_png;
+      await image.decode();
+      if (source !== zoomSource) return;
+      source.sha = result.sha256;
+      overview = {page, image};
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      get("zoom-page").max = String(result.page_count);
+      get("zoom-caption").textContent = "Page " + page + " of " + result.page_count +
+        (result.contrast_adjusted ? " · Contrast enhanced for selection" : "");
+      get("zoom-workspace").hidden = false;
+      get("zoom-example").hidden = source.example !== "faded";
+      paintSelection();
+    } catch (e) {
+      if (source === zoomSource) zoomStatus(e.message, true);
+    } finally { busy(false); }
+  }
+  get("zoom-open").addEventListener("click", () => {
+    if (!get("zoom-panel").hidden) return closeSelection();
+    get("zoom-panel").hidden = false;
+    get("zoom-open").textContent = "Close area check";
+    get("zoom-open").setAttribute("aria-expanded", "true");
+    return inspectArea(false);
+  });
+  get("zoom-page").addEventListener("input", clearSelection);
+  get("zoom-load").addEventListener("click", () => inspectArea(false));
+  get("zoom-read").addEventListener("click", () => inspectArea(true));
+  get("zoom-example").addEventListener("click", () => {
+    get("zoom-turn").value = "0";
+    setBox([94, 360, 212, 398]);
+  });
+  for (const id of [...edges, "zoom-turn"]) get(id).addEventListener("input", paintSelection);
   async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;
@@ -398,10 +572,14 @@
       } else {
         body = mode === "demo" ? {case:selected, stage} : await localInputs(mode);
       }
+      if (requestId !== generation) return;
+      if (mode === "extract") zoomSource = {bytes:body.pdf_base64, example:sample};
       const result = await (await post(mode === "extract" ? "extract" : "review", body)).json();
       if (requestId !== generation) return;
       get("message").hidden = true;
       if (mode === "extract") {
+        zoomSource.sha = result.sha256;
+        get("zoom-area").hidden = false;
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
         get("sources").replaceChildren(drawSource(result, true));
@@ -425,7 +603,10 @@
       }
     } catch (e) {
       if (requestId === generation) {
+        const source = zoomSource;
         resetView();
+        zoomSource = source;
+        get("zoom-area").hidden = !source;
         message("Review unavailable", e.message, true);
       }
     } finally {

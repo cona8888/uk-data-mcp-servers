@@ -48,6 +48,9 @@ async function harness(inspect=drawing) {
     replaceChildren(...items) { this.children=items; }
     reset() { for (const n of this.elements) n.files=[]; }
     remove() {}
+    getContext() { return {drawImage(){}, strokeRect(){}}; }
+    getBoundingClientRect() { return {left:100,top:50,width:500,height:250}; }
+    setPointerCapture() {}
     addEventListener(k,callback) { this.handlers[k]=callback; }
     async emit(k) { assert.ok(!this.disabled); return this.handlers[k]({preventDefault(){}}); }
     click() { return this.tag==="a" ? downloads.push(this.download) : this.emit("click"); }
@@ -65,15 +68,23 @@ async function harness(inspect=drawing) {
       assert.match(url,/\/(scan|layout|faded)$/);
       return {ok:true,blob:async()=>file(url.split("/").at(-1))};
     }
-    assert.match(url,/^\/api\/assurance\/(review|extract|report|queries|evidence|dimensions)$/);
+    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     requests.push({url,body});
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
+    if (url.endsWith("selection")) {
+      return {ok:true,json:async()=>({...body.selection,page_count:2,sha256:"abc",preview_png:"png",enhanced_png:"high",
+        readings:[{text:raw,passes:["Contrast"]},{text:"1.80",passes:["Basic contrast"]}],
+        issues:["different_readings"]})};
+    }
     const result=url.endsWith("extract")?{...inspect,limitations:["Check source"]}:response(body);
     return {ok:true, json:async()=>result, blob:async()=>file("example")};
   };
-  vm.runInNewContext(source,{document,fetch,TextDecoder,btoa,Uint8Array,
+  class Image {
+    async decode() { this.naturalWidth=1500; this.naturalHeight=800; }
+  }
+  vm.runInNewContext(source,{document,fetch,TextDecoder,btoa,Uint8Array,Image,
     URL:{createObjectURL:()=>"blob:test", revokeObjectURL(){}}, setTimeout:fn=>fn()});
   await new Promise(setImmediate);
   assert.equal(nodes.review.hidden,false,nodes.message.textContent);
@@ -343,4 +354,76 @@ test("Dimension CSV rechecks only the selected drawing and clears on input chang
   await mode("demo");
   await n.dimensions.click();
   assert.equal(downloads.length,1);
+});
+
+test("Manual area selection reads original bytes, handles disagreement and clears on changes", async()=>{
+  const {n,mode,requests}=await harness();
+  assert.equal(n["zoom-area"].hidden,true);
+  await mode("extract");
+  await n["try-faded"].click();
+  assert.equal(n["zoom-area"].hidden,false);
+  assert.equal(n["zoom-panel"].hidden,true);
+  await n["zoom-open"].click();
+  assert.deepEqual(requests.at(-1),{url:"/api/assurance/selection",body:{pdf_base64:btoa("faded"),selection:{page:1}}});
+  assert.equal(n["zoom-workspace"].hidden,false);
+  assert.match(n["zoom-caption"].textContent,/Page 1 of 2/);
+  assert.equal(n["zoom-example"].hidden,false);
+  await n["zoom-example"].click();
+  await n["zoom-read"].click();
+  assert.deepEqual(requests.at(-1).body.selection,{page:1,rotate:0,bbox:[94,360,212,398]});
+  assert.match(n["zoom-status"].textContent,/disagree/);
+  const [crop,toggle]=n["zoom-readings"].children;
+  await toggle.click();
+  assert.match(crop.src,/base64,high$/);
+  await toggle.click();
+  assert.match(crop.src,/base64,png$/);
+  assert.ok(n["zoom-readings"].textContent.includes(raw));
+  assert.equal(n["dimension-export"].hidden,true);
+  const events = n["zoom-canvas"].handlers;
+  events.pointerdown({pointerId:1,button:0,clientX:200,clientY:110});
+  events.pointerup({pointerId:1,clientX:160,clientY:100});
+  assert.equal(n["zoom-readings"].textContent,"");
+  n["zoom-turn"].value="270";
+  await n["zoom-read"].click();
+  assert.deepEqual(requests.at(-1).body.selection,{page:1,rotate:270,bbox:[120,200,200,240]});
+  n["zoom-page"].value="2";
+  await n["zoom-page"].emit("input");
+  assert.equal(n["zoom-readings"].textContent,"");
+  assert.equal(n["zoom-workspace"].hidden,true);
+  await n["zoom-load"].click();
+  assert.equal(requests.at(-1).body.selection.page,2);
+  const count = requests.length;
+  for(const k of ["left","top","right","bottom"]) n["zoom-"+k].value=["left","top"].includes(k)?"0":"1000";
+  await n["zoom-read"].click();
+  assert.match(n["zoom-status"].textContent,/12%/);
+  await n.clear.click();
+  assert.equal(n["zoom-area"].hidden,true);
+  assert.equal(n["zoom-canvas"].width,1);
+  await n["zoom-read"].click();
+  assert.equal(requests.length,count);
+});
+
+test("A stopped automatic read still allows independent crop review",async()=>{
+  const {n,mode,requests,faults}=await harness();
+  await mode("extract");
+  faults.push("Stopped");
+  n.pdf.files=[file("page")];
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/Stopped/);
+  assert.equal(n["zoom-area"].hidden,false);
+  assert.equal(n.trace.hidden,true);
+  await n["zoom-open"].click();
+  assert.equal(n["zoom-example"].hidden,true);
+  assert.equal(requests.at(-1).body.pdf_base64,btoa("page"));
+  for (const [id,value] of Object.entries({left:10,top:20,right:80,bottom:60})) {
+    n["zoom-"+id].value=String(value);
+    await n["zoom-"+id].emit("input");
+  }
+  await n["zoom-read"].click();
+  assert.ok(n["zoom-readings"].textContent.includes(raw));
+  await n["zoom-open"].click();
+  assert.equal(n["zoom-readings"].textContent,"");
+  await n.single.emit("change");
+  assert.equal(n["zoom-area"].hidden,true);
+  assert.equal(n["zoom-panel"].hidden,true);
 });

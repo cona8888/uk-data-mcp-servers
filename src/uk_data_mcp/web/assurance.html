@@ -93,6 +93,45 @@
       </aside>
       <div id="results" tabindex="-1">
         <div id="message" role="status" aria-live="polite" class="panel" hidden></div>
+        <section id="zoom-area" class="panel" aria-labelledby="zoom-heading" hidden>
+          <div class="row">
+            <h2 id="zoom-heading">Check small print</h2>
+            <button type="button" id="zoom-open" aria-controls="zoom-panel" aria-expanded="false">Select an area</button>
+          </div>
+          <p class="quiet">Read a faint stamp or dimension again at higher resolution. These readings stay separate from the source fields and CSV.</p>
+          <div id="zoom-panel" hidden>
+            <div class="zoom-controls">
+              <label>Page<input type="number" min="1" max="12" value="1" id="zoom-page"></label>
+              <button id="zoom-load" type="button">Show page</button>
+              <button id="zoom-example" type="button" hidden>Select footway width</button>
+            </div>
+            <div id="zoom-workspace" hidden>
+              <p class="quiet" id="zoom-instructions">Drag a box tightly around one line, or enter its edges below. Leave a small margin. The box can cover up to 12% of the sheet.</p>
+              <canvas id="zoom-canvas" width="1" height="1" aria-label="Drawing overview" aria-describedby="zoom-instructions"></canvas>
+              <p id="zoom-caption" class="quiet"></p>
+              <fieldset>
+                <legend>Box edges from 0 to 1000, measured from the top left</legend>
+                <div class="zoom-controls">
+                  <label>Left<input id="zoom-left" type="number" min="0" max="997"></label>
+                  <label>Top<input id="zoom-top" type="number" min="0" max="997"></label>
+                  <label>Right<input id="zoom-right" type="number" min="3" max="1000"></label>
+                  <label>Bottom<input id="zoom-bottom" type="number" min="3" max="1000"></label>
+                  <label>Rotate clockwise
+                    <select id="zoom-turn">
+                      <option value="0">0°</option>
+                      <option value="90">90°</option>
+                      <option value="180">180°</option>
+                      <option value="270">270°</option>
+                    </select>
+                  </label>
+                  <button type="button" id="zoom-read" class="primary">Read selected area</button>
+                </div>
+              </fieldset>
+            </div>
+            <p id="zoom-status" role="status" class="quiet"></p>
+            <div id="zoom-readings"></div>
+          </div>
+        </section>
         <section id="review" hidden>
           <div id="lead" class="panel lead">
             <div class="row"><span id="stamp" class="tag"></span><span class="meta" id="ref"></span></div>

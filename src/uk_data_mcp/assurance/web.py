@@ -39,7 +39,11 @@ async def _call(tool, arguments):
         raise ValueError("Invalid tool arguments. Check the work order and inputs.")
     if value.get("status") == "error":
         raise ValueError(value["error"]["message"])
-    if value.get("kind") not in ("asset_drawing_extraction", "infrastructure_asset_assurance"):
+    if value.get("kind") not in (
+        "asset_drawing_extraction",
+        "infrastructure_asset_assurance",
+        "drawing_region_review",
+    ):
         raise ValueError("No evidence was returned.")
     return value
 
@@ -101,18 +105,24 @@ def routes(json_body):
         async with lock:
             try:
                 action = request.path_params["action"]
-                if action not in {"extract", "dimensions", "review", *FORMAT}:
+                if action not in {"extract", "selection", "dimensions", "review", *FORMAT}:
                     raise ValueError("Unknown asset review action.")
                 params = await json_body(request, MAX_REQUEST)
                 if isinstance(params.get("order"), str):
                     if len(params["order"]) > 32768:
                         raise ValueError("Use a work order up to 32 KiB.")
                     params["order"] = loads_json(params["order"], max_depth=5, max_nodes=100)
-                inspect = action in {"extract", "dimensions"}
+                inspect = action in {"extract", "dimensions", "selection"}
                 tool = "extract_asset_drawing" if inspect else "asset_assurance"
                 if action == "dimensions" and set(params) != {"pdf_base64"}:
                     raise ValueError("Supply the original drawing to export its dimensions.")
-                if set(params) - (
+                if action == "selection":
+                    if set(params) != {"pdf_base64", "selection"} or not isinstance(
+                        params["selection"], dict
+                    ):
+                        raise ValueError("Supply one local drawing and a page selection.")
+                    params["include_previews"] = True
+                elif set(params) - (
                     {"pdf_base64", "case", "stage", "document"}
                     if inspect
                     else {"case", "stage", "order", "register_csv", "documents"}
@@ -123,6 +133,8 @@ def routes(json_body):
                     params["include_previews"] = True
                 async with asyncio.timeout(55):
                     result = await _call(tool, params)
+                if (action == "selection") != (result["kind"] == "drawing_region_review"):
+                    raise ValueError("Unexpected drawing review response.")
                 if action == "dimensions":
                     return Response(
                         dimensions_csv(result),

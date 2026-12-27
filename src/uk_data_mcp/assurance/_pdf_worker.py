@@ -27,7 +27,7 @@ def _limits():
         pass
 
 
-def _tiff(data, reader, show):
+def _tiff(data, reader, show, selection=None):
     from PIL import Image
 
     from .recognition import MAX_PIXELS
@@ -45,6 +45,10 @@ def _tiff(data, reader, show):
             return {"problem": "tiff_raster_limit"}
         # A TIFF is image evidence only. Never interpret metadata as trusted fields.
         image.load()
+        if selection is not None:
+            from .focus import inspect_page
+
+            return inspect_page(image, reader, selection, show, 1)
         record = reader.examine(image, allow_ocr=True, show=show)
     return {"pages": [""], "regions": [record], "format": "TIFF", "problem": "image_only"}
 
@@ -232,13 +236,13 @@ def _large_image(page):
     return pixels >= 320 * 200, full, None if full else inset
 
 
-def read_one(encoded, reader, show):
+def read_one(encoded, reader, show, selection=None):
     import pypdf
     import pypdfium2 as pdf
 
     data = base64.b64decode(encoded, validate=True)
     if data.startswith((b"II*\x00", b"MM\x00*")):
-        return _tiff(data, reader, show)
+        return _tiff(data, reader, show, selection)
     if not data.startswith(b"%PDF-"):
         return {"problem": "invalid_pdf"}
     try:
@@ -259,6 +263,15 @@ def read_one(encoded, reader, show):
         pages = result.setdefault("pages", [None] * len(document))
         if len(document) != len(pages):
             return {"problem": "pdf_page_count_mismatch"}
+        if selection is not None:
+            from .focus import inspect_page
+
+            index = selection["page"] - 1
+            if not 0 <= index < len(pages):
+                return {"problem": "unknown_page"}
+            with closing(document[index]) as page:
+                _large_image(page)
+                return inspect_page(page, reader, selection, show, len(pages))
         regions = []
         limited = result.pop("dense", [])
         for i, content in enumerate(pages):
@@ -331,6 +344,13 @@ def main():
     reader = Reader()
     results = []
     request = json.load(sys.stdin.buffer)
+    if "selection" in request:
+        try:
+            result = read_one(request["files"][0], reader, request["show"], request["selection"])
+        except Exception:
+            result = {"problem": "unreadable_document"}
+        sys.stdout.buffer.write(json.dumps(result).encode("ascii"))
+        return
     for item in request["files"]:
         try:
             result = read_one(item, reader, request["show"])
