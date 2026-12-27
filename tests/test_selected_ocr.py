@@ -73,3 +73,17 @@ def test_partial_agreement_and_stops():
         "alternatives": 2,
     }
     assert review.score({"status": "error"}, "test", box, "1280") == {"stopped": True}
+
+
+def test_published_areas_have_fixed_locations_and_separate_outcomes():
+    data = review.compare.read(review.compare.PUBLIC / "scan-selected-ocr-2026-12-27.json")
+    counts = review.summarise(data)
+    assert len(counts) == 16
+    assert sum(c["total"] for group in counts.values() for c in group.values()) == 724
+    for group in counts.values():
+        for count in group.values():
+            assert count["all_three"] <= count["any"] <= count["total"] - count["stopped"]
+    page = data["sets"]["structures"]["str-942@42"]
+    page["checks"]["history-0"]["selection"]["bbox"][0] += 1
+    with pytest.raises(ValueError, match="Different box"):
+        review.summarise(data)
