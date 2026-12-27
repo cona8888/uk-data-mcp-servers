@@ -1,0 +1,1647 @@
+{
+  "files": {
+    "warr8": {
+      "url": "https://www.warrington.gov.uk/sites/default/files/2019-09/outline_business_case_-_appendix_d_-_scheme_drawings_part_8_of_10.pdf",
+      "bytes": 14092909,
+      "total": 21,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "37074c9f5aa4b299cbe7378753eba67260b8c85e4494930e2ebc793d24e5aad8",
+      "text_layer": true,
+      "group": "warrington",
+      "note": "Outline business case. Rev P, status PRE. The sections show alternatives. Preserve all approximate span and minimum clearance qualifications and use the unit suffix before the general note.",
+      "country": "UK"
+    },
+    "warr6": {
+      "url": "https://www.warrington.gov.uk/sites/default/files/2019-09/outline_business_case_-_appendix_d_-_scheme_drawings_part_6b_of_10.pdf",
+      "bytes": 5750005,
+      "total": 3,
+      "pages": [
+        2,
+        3
+      ],
+      "kind": "drawing",
+      "sha256": "1246b886f6d7fbbac1effa54a14e08ec39bb281134f77725afaca6403e54ec75",
+      "text_layer": true,
+      "group": "warrington",
+      "note": "Outline business case. Rev P, status PRE. The sections show alternatives. Preserve all approximate span and minimum clearance qualifications and use the unit suffix before the general note.",
+      "country": "UK"
+    },
+    "bish18": {
+      "url": "https://www.merton.gov.uk/system/files?file=bishopsford20road20bridge20feasibility20report20web20wsp.pdf",
+      "bytes": 15892836,
+      "total": 50,
+      "pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "kind": "drawing",
+      "sha256": "baf4e38a04aece612bd62ed3b7cb33932479714be0c1bb38545b3bee6f30ccaf",
+      "text_layer": true,
+      "group": "bishopsford",
+      "note": "Bishopsford Road Bridge proposals. Dash in revision box. Lengths in construction notes refer to dismantling sections or temporary decks.",
+      "country": "UK"
+    },
+    "rs-z12-2": {
+      "url": "https://www.gloucestershire.gov.uk/media/khug54tg/lydbrook-feasibility-rev-d2.pdf",
+      "bytes": 6320831,
+      "total": 68,
+      "pages": [
+        53,
+        55
+      ],
+      "kind": "drawing",
+      "sha256": "55c0643599bba6ac75c85b1186814a68c101230d6269de263c0096c87af8432c",
+      "text_layer": true,
+      "group": "lydbrook",
+      "continuation": true,
+      "country": "UK"
+    },
+    "str-914": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000914-Appendix%202.0%20F%20-%20Allerdene%20Culvert%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 10675340,
+      "total": 79,
+      "pages": [
+        49,
+        51,
+        53,
+        55
+      ],
+      "kind": "drawing",
+      "sha256": "47bd116bbbe256b8aaaa5870429d53b439e263c3ec0bf9420a3fedc9698d8fa3",
+      "text_layer": true,
+      "group": "a1_culvert",
+      "continuation": true,
+      "country": "UK"
+    },
+    "forth35x1": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/nw-exp-joint-special-inspectio-oct-15/",
+      "bytes": 5589786,
+      "total": 41,
+      "pages": [
+        28,
+        29,
+        30,
+        33,
+        35
+      ],
+      "kind": "drawing",
+      "sha256": "905b0c714ced76c07ea750e7f3721f3267bbfe3619114abd0cd7c8c568e981a5",
+      "text_layer": false,
+      "group": "forth_inspection",
+      "note": "Forth Road Bridge expansion joint inspection, October 2015. Rotate 90 degrees anticlockwise. No complete title pair. Internal and external spring diameters, then pre-removal and post-removal slide plate details. Retain decimal values. Separate these inspection sketches from issued design drawings.",
+      "country": "UK"
+    },
+    "nrw18": {
+      "url": "https://www.narromine.nsw.gov.au/__media_downloads/158%5ED3%20Lyall%2020131200%20Narromine%20River%20Bank%20Levee%20Feasibility%20Study%20Volume%201%20-%20Final%20Report.pdf",
+      "bytes": 6984016,
+      "total": 64,
+      "pages": [
+        48,
+        49
+      ],
+      "kind": "drawing",
+      "sha256": "008817432d6faa969b751b1689801e3086ba061c94e8719365e3995a7f64d976",
+      "text_layer": false,
+      "group": "australia",
+      "country": "AU"
+    },
+    "us39": {
+      "url": "https://www.dotd.la.gov/media/q0ija1x5/la-39_023620.pdf",
+      "bytes": 12654310,
+      "total": 42,
+      "pages": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "kind": "drawing",
+      "sha256": "1e229eea4b846b7ecf84994617371684ed9018709110c403f473c962cb0fe837",
+      "text_layer": true,
+      "group": "us_records",
+      "note": "Galion overpass, Louisiana. The AS BUILT PLANS footer identifies this record set. Withhold incomplete numeral groups. Imperial units. One sheet number legible. Do not count these five as independent projects. Small archive header in a PDF text layer. The drawing itself is scanned.",
+      "country": "US"
+    },
+    "us40": {
+      "url": "https://www.dotd.la.gov/media/nl4d4vg4/la-40_052140.pdf",
+      "bytes": 5810767,
+      "total": 44,
+      "pages": [
+        33,
+        34,
+        35
+      ],
+      "kind": "drawing",
+      "sha256": "e2cb1d3e27e8e78e9727dc818b2df8fd95bc9bb5f61b18fc05e41ad98b287f85",
+      "text_layer": true,
+      "group": "us_controls",
+      "note": "Manchac Bayou. FINAL TRACINGS in the margin, no explicit as-built wording. Archival reference is not the original drawing number. Imperial units. One sheet number legible. Small archive header in a PDF text layer. The drawing itself is scanned. Sheet 7 shares a short label with an unrelated set.",
+      "country": "US"
+    }
+  },
+  "targets": {
+    "warr8@1": {
+      "drawing_id_sha256": "64ac86d1db0830edfc9c77575f39473e124599d34f7cb4330a3f47829bb7baa5",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "54000",
+          "centre": [
+            447,
+            109
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "67500",
+          "centre": [
+            413,
+            362
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "54000",
+          "centre": [
+            774,
+            362
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "54000",
+          "centre": [
+            378,
+            651
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "069b6169d2b7c2dda1781cb378900c09efe4771d116fb75f835770a39ebdc84b"
+    },
+    "warr8@2": {
+      "drawing_id_sha256": "921742dfeb96ef6aa1594a819d67352df6e35d5bb2a9a00cfebd5c96e443ddd9",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            243,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            173,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            230,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            295,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            593,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            523,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            580,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            645,
+            277
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "db89735f3f647f3766889512da84c487b8f2349093ed7cf8d33fa3c03d2c2ae1"
+    },
+    "warr8@3": {
+      "drawing_id_sha256": "0d940027d727aebb90344f59917ae30e28e0da45c20b3a5cd475a4021b8736c6",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "11300",
+          "centre": [
+            254,
+            202
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            253,
+            276
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "12900",
+          "centre": [
+            146,
+            418
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24800",
+          "centre": [
+            638,
+            430
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            685,
+            512
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27500",
+          "centre": [
+            554,
+            677
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a2154aea936e2263c23e7b95f3490a3d52981269e195cdc8b74dd753c8e1dc83"
+    },
+    "warr8@4": {
+      "drawing_id_sha256": "a7e98cb9642acb7470eba941e2ecda793a6924239610d85eb2e4266ebea50ff4",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            586,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            513,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            573,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            641,
+            401
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            614,
+            427
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            614,
+            436
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2199cbd90842754313cf6ac904d2dcdf6768923ce5faf630daa846064ca1fa30"
+    },
+    "warr8@5": {
+      "drawing_id_sha256": "5aaa717617a8f21bbb4aac2ef9d6ccda981da04c94ab7b186689369b9b798275",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "15700",
+          "centre": [
+            314,
+            413
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "12800",
+          "centre": [
+            511,
+            413
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15800",
+          "centre": [
+            496,
+            656
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ae2336b81e1e129f706891d5f889faa13f3c31a8802cb81fc96cea1129c08cbb"
+    },
+    "warr8@6": {
+      "drawing_id_sha256": "b9091307ceb78725249c6716232a72701b2e198116c301768d775a1ce325fe6b",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            585,
+            386
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            512,
+            396
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            573,
+            396
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            641,
+            396
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            614,
+            423
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            614,
+            431
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6e5a291ddddb8be65c892f4aa78b1ccf8b88bf105adae3f7c6b753c2716aff95"
+    },
+    "warr8@7": {
+      "drawing_id_sha256": "04428657f94fc204b3a416faa4b8d720d38c5a443eef8b22771a504f942f6cc9",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "14300",
+          "centre": [
+            584,
+            248
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            513,
+            258
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            572,
+            258
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            637,
+            258
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15400",
+          "centre": [
+            392,
+            598
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            421,
+            727
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2400",
+          "centre": [
+            390,
+            740
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3a0c780cb36bd763e2b9cc60d724af28bb6c1b9824699d8726eb1fe6ec351189"
+    },
+    "warr8@8": {
+      "drawing_id_sha256": "c563bbcb5e683c8a85c392b0bd994d52c7658420ff12843e91ce5d3afa42fe31",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "14300",
+          "centre": [
+            633,
+            150
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            560,
+            160
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            621,
+            160
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            689,
+            160
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13200",
+          "centre": [
+            383,
+            647
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            398,
+            751
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c9f9fb5e81a15354d7f5274b28262095918f171950853971b1c6534b10b354de"
+    },
+    "warr8@9": {
+      "drawing_id_sha256": "c1a2f5c1da33f339c8b734942d77f371da081d7d1cb2b2e6dc43ded4249c966f",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "43300",
+          "centre": [
+            619,
+            149
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            761,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            286,
+            717
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            154,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            273,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            399,
+            729
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "50acffd6abd603389e7479e49248de6301c2182ce3104a7eadbd2976ee5d55fb"
+    },
+    "warr8@10": {
+      "drawing_id_sha256": "0f0a0ce77955cd56065969cda413f197e88edb820a8f3c7c9c466121121c8a2f",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "43300",
+          "centre": [
+            619,
+            149
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            761,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            286,
+            712
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            154,
+            725
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            273,
+            725
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            399,
+            725
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fb6248aacb310cc7a0d028730353e77ab2b6e350b03fc5929a1cf4493fc183d2"
+    },
+    "warr6@2": {
+      "drawing_id_sha256": "033f0664d6c9130ff88888976b9d555bd34bc4bc524708bf6e7320695e658fb8",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "40000",
+          "centre": [
+            324,
+            101
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "54000",
+          "centre": [
+            435,
+            101
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "54000",
+          "centre": [
+            564,
+            101
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "69927",
+          "centre": [
+            711,
+            101
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            185,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            451,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            719,
+            696
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5cd329296d88401aac82857645ba2f0fe5bce4b525973bb27e92ebccefa17543"
+    },
+    "warr6@3": {
+      "drawing_id_sha256": "a845c07f33057248191fcdf1879cf2a69d60e4042db0c48d6869148162e1448b",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "4800",
+          "centre": [
+            192,
+            497
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4913",
+          "centre": [
+            269,
+            497
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4820",
+          "centre": [
+            345,
+            497
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "85ad72b41954059702cce863612ed5a89b64f254683013eb46c5f55fd6973bd4"
+    },
+    "bish18@29": {
+      "drawing_id_sha256": "668ec60f26bc681b5a357df93b2d82bf0f4cc3cd15d37f500723c988c37e9956",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            765,
+            237
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "3000",
+          "centre": [
+            555,
+            517
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            370,
+            704
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "3000",
+          "centre": [
+            257,
+            866
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b57bf4cccdb3774964b4997c75216fa9bbf52e68d997f5e62e8d7a30b47474b6"
+    },
+    "bish18@30": {
+      "drawing_id_sha256": "081323689be6d3fc724469318a56672e4d464c596394a5acf4c6f00710e2843c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6fda052d80ab80d08e60dd6e7717dc0730fe2283c08b3f3a593efe16157123cd"
+    },
+    "bish18@31": {
+      "drawing_id_sha256": "01a460cbb58b90b379eaedb35f8864fdc808c812a1ebf2acebaae8be88c33d94",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            448,
+            637
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "3000",
+          "centre": [
+            342,
+            861
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3fb0b3cd618a9971ed349913f150f9adf3485dfaf960891ff6651d39aeb1eef6"
+    },
+    "bish18@32": {
+      "drawing_id_sha256": "d18d762aad7e2fd01606a8c7744ce6176140261026c8de32ba7f6683ca0369d1",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ceed59b72977e0c62b064fe5bc504ad64bc150999e6e70e92d71d05edbc64dc8"
+    },
+    "rs-z12-2@53": {
+      "drawing_id_sha256": "af52f3ba69aff19a912c8f2ef80ff8aa7c26a5c21f79f52ed6ffb7f8d1debff5",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Existing GA. The dimensions box contains a dash. Withhold conversion of bare integers on this sheet.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8023f180997ee949dd4c3121419b8205ec4c39475d99777a12aa6901b3f5034d"
+    },
+    "rs-z12-2@55": {
+      "drawing_id_sha256": "47da6776ff0e929c97f373598df4e3cbfa4b71795c2aeef9d736f72cb230097c",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "5000",
+          "centre": [
+            669,
+            614
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "425",
+          "centre": [
+            733,
+            614
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "10000",
+          "centre": [
+            527,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1250",
+          "centre": [
+            680,
+            628
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "300",
+          "centre": [
+            742,
+            628
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "16500",
+          "centre": [
+            580,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1250",
+          "centre": [
+            737,
+            642
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "300",
+          "centre": [
+            803,
+            642
+          ]
+        }
+      ],
+      "note": "Option drawing. Separate the weights in kg from the depth, length, width and span.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0fc8069aa1d8e2019ec7d7d0c732965a13ee3b51b2413456122d2b3b6ae997d0"
+    },
+    "str-914@49": {
+      "drawing_id_sha256": "002d2088c6d64801dd74e0f2af91bc3cb537e30f29cdf52d3539be62453e90fd",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            576,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2000",
+          "centre": [
+            672,
+            177
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            478,
+            184
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            507,
+            274
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "77600",
+          "centre": [
+            215,
+            472
+          ]
+        }
+      ],
+      "note": "Allerdene culvert. Proposed cross section B-B and existing culvert. See general note 5.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "24b049153a1f296d46b05b28f8fafc6cd8887d1079f4b78e9173ca5de2c89f7d"
+    },
+    "str-914@51": {
+      "drawing_id_sha256": "13a1040ab3688fcdc888f7817445031365a3aa99e3877cf01d4ab7bea0d91ed1",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3120",
+          "centre": [
+            582,
+            58
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2490",
+          "centre": [
+            683,
+            184
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "77600",
+          "centre": [
+            215,
+            472
+          ]
+        }
+      ],
+      "note": "Allerdene culvert. Proposed cross section B-B and existing culvert. See general note 5.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3abbbd87ec41b4895c5f29bbd15e3e0f630bc311d276f40f7bd86296b71948ac"
+    },
+    "str-914@53": {
+      "drawing_id_sha256": "b566ebd69a0e18f29c65d8b52e21807dc99cb54a3631d5f6984893f362943b94",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            560,
+            60
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2068",
+          "centre": [
+            692,
+            164
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            534,
+            216
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "77600",
+          "centre": [
+            215,
+            472
+          ]
+        }
+      ],
+      "note": "Allerdene culvert. Proposed cross section B-B and existing culvert. See general note 5.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "63c5cbe364b6e4c03f1bdd08ed712479e080626feca54237b5f8560e13a1f5e3"
+    },
+    "str-914@55": {
+      "drawing_id_sha256": "be0eb082fe5eec52c94de5886e8446df61c38785ebf63ed68f2d4035589e7aa9",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "No general units verified on comparison sheet. Do not borrow a note from a different option.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "75e179389cfffd8714c967af2bcb57a022edc30e21ddc9e630e461655af23ebb"
+    },
+    "forth35x1@28": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            605,
+            350
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "55",
+          "centre": [
+            543,
+            343
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            596,
+            675
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "56",
+          "centre": [
+            543,
+            680
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "0f05f18493e6a245bcee0e90e7f4522aa319da92ddb5d76a4471273f4c213ff5"
+    },
+    "forth35x1@29": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            638,
+            351
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            576,
+            347
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            627,
+            675
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            576,
+            681
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e0d4d4aa42859269c2d8d1f85546d52ec6d5a683161b2df8d798dcf7afd70314"
+    },
+    "forth35x1@30": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            655,
+            355
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            592,
+            352
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            645,
+            681
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            592,
+            686
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "a52b18f48d92084161b557ab95843583617794e9b029e0e5e2a05d9a19b97fd1"
+    },
+    "forth35x1@33": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "21",
+          "centre": [
+            583,
+            354
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            583,
+            417
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "46c59bbc76ad3738602fdd7d48ae0ecc932375f2eb999ec535c29798e5228c6b"
+    },
+    "forth35x1@35": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "21",
+          "centre": [
+            565,
+            332
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            565,
+            402
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ffcd7e73fceb0fc918ab6ef713d19b28f87502848168e6ce24211691f47018bc"
+    },
+    "nrw18@48": {
+      "drawing_id_sha256": "121ae5fb534dfcd183d26ce925214ec1ffeb07ec19abec7f9fee5ee64e07936b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Approach plan, sheet 3 of 8. Separate route and plan numbers from chainages. Rotate clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "26050a1d35eb73799f4b874d212479a96f43de9f2e70374046814aa5afaed80d"
+    },
+    "nrw18@49": {
+      "drawing_id_sha256": "83ea0f8501852efc9728ef90c849c3aea66814c436bd486addfd0ba7b490618e",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            697,
+            270
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            183,
+            674
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            183,
+            631
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            183,
+            585
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            183,
+            539
+          ]
+        }
+      ],
+      "note": "NSW Macquarie River at Narromine, sheet 2 of 29. Work as executed above the title block. Separate language transfer test. Metric note excludes levels and chainages. Rotate clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "6d2e1fa20ef9a66b4eaaf4311bb0331f312c891714692be367d8bc761d795b2b"
+    },
+    "us39@33": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            288,
+            985
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b89fb2bf111d3a8ac9b6e9a7f3be302619953a34afa4543d0d058a3844f6ec86"
+    },
+    "us39@34": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            282,
+            981
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1a228c8f564b6e6916e7083048546ed57debd0d68f85988ef17bb92b33612bad"
+    },
+    "us39@35": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            288,
+            978
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "63e82a1d77b214d5fd0a73cc4448ea6756f33647c8ec337320388b06025513f5"
+    },
+    "us39@36": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            288,
+            978
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b4b65468a2a5cd6727c34f917262e603a48d743114e2f98edc1e6075dded6b45"
+    },
+    "us39@37": {
+      "drawing_id_sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            282,
+            980
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b0d7be418d6c79ae5e986b7ba8a5781dd094083291ae723d67b4d9718896ecda"
+    },
+    "us40@33": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5997290269d008247f020dcb05b94e55b448a9fc6b924e2618a82aeca5cdb1ab"
+    },
+    "us40@34": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "db1f7b76343046a9a4a4507f664b996171f47feef11fa330652ad6dd5dbdedc2"
+    },
+    "us40@35": {
+      "drawing_id_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "af55c67e7399a62ed29420ad93cbee256d8dfb0aba7dcc056d4014dc4e7b4186"
+    }
+  }
+}

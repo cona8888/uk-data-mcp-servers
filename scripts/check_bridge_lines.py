@@ -26,7 +26,14 @@ scan = bridge.scan
 nh = scan.nh
 require = bridge.require
 SAMPLE = bridge.compare.PUBLIC / "bridge-lines-sample-2026-12-27.json"
-HOSTS = bridge.HOSTS | {"planningregister.lancashire.gov.uk"}
+EXTENSION = bridge.compare.PUBLIC / "bridge-extension-2026-12-27.json"
+HOSTS = bridge.HOSTS | {
+    "planningregister.lancashire.gov.uk",
+    "www.warrington.gov.uk",
+    "www.merton.gov.uk",
+    "www.gloucestershire.gov.uk",
+    "www.narromine.nsw.gov.au",
+}
 PANELS = {
     "structures": scan.STRUCTURES,
     "highways": scan.HIGHWAYS,
@@ -35,6 +42,13 @@ PANELS = {
     "lines": SAMPLE,
     "lines_mono": SAMPLE,
 }
+ADDITIONAL = {
+    "extension": EXTENSION,
+    "extension_mono": EXTENSION,
+    "digit": bridge.CONFIRMATION,
+}
+ALL = PANELS | ADDITIONAL
+DIGIT = "TR010031-000912@50"
 
 
 def crosscheck_hash():
@@ -60,13 +74,20 @@ def samples(case, cache, fetch=False):
         for name, data, target in bridge.samples("archive", cache, fetch):
             if not target.get("non_drawing"):
                 yield name, data, target
+    elif case == "digit":
+        for name, data, target in bridge.samples("confirmation", cache, fetch):
+            if name == DIGIT:
+                copy, ref = scan.scanned_copy(data, target, "mono")
+                yield name, copy, ref
+                return
+        raise ValueError("Missing disputed digit page")
     else:
-        require(case in ("lines", "lines_mono"), "Unknown line test")
+        require(case in ALL and ALL[case] in (SAMPLE, EXTENSION), "Unknown line test")
         for name, data, target in scan.check.sheets(
-            case, cache, fetch, source=(SAMPLE, bridge.CACHE), hosts=HOSTS
+            case, cache, fetch, source=(ALL[case], bridge.CACHE), hosts=HOSTS
         ):
             require(nh.digest(data) == target["sheet_sha256"], f"Changed sheet for {name}")
-            if case == "lines_mono":
+            if case.endswith("_mono"):
                 data, target = scan.scanned_copy(data, target, "mono")
             yield name, data, target
 
@@ -126,12 +147,15 @@ async def measure(client, case, sample):
 
 
 async def run(case, cache, fetch=False, *, standard=False):
-    require(case in PANELS, "Unknown panel")
-    require(not standard or PANELS[case] == SAMPLE, "For historical tests use check_bridge_scans")
+    require(case in ALL, "Unknown panel")
+    require(
+        not standard or ALL[case] in (SAMPLE, EXTENSION),
+        "For historical tests use check_bridge_scans",
+    )
     bridge.check_ocr()
     fingerprint = bridge.reader_hash()
     extra = None if standard else crosscheck_hash()
-    spec = PANELS[case]
+    spec = ALL[case]
     lock = nh.digest(spec.read_bytes().replace(b"\r\n", b"\n"))
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
@@ -160,7 +184,7 @@ async def run(case, cache, fetch=False, *, standard=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=tuple(PANELS))
+    parser.add_argument("case", choices=tuple(ALL))
     parser.add_argument("--standard", action="store_true", help="Use the two ordinary tools")
     parser.add_argument("--fetch", action="store_true", help="Download missing public sources")
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")

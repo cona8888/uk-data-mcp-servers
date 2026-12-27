@@ -229,12 +229,13 @@ def verify_extra(row, raw, *, final):
 
 
 def extra_results(case, rows, standard, *, final=True):
-    spec = read(lines.PANELS[case])
+    spec = read(lines.ALL[case])
     refs = {
         k: r
         for k, r in spec["targets"].items()
         if not r.get("non_drawing")
         and (case != "images" or (r.get("scan") and not r["text_layer"]))
+        and (case != "digit" or k == lines.DIGIT)
     }
     require(rows.keys() == refs.keys(), "Incomplete cross-check")
     edits = labels.changes()["confirmation"] if case == "images" else {}
@@ -266,7 +267,7 @@ def extra_results(case, rows, standard, *, final=True):
 
 def unpack(record, case, side, code=None):
     c.verify_reader(record, side)
-    path = lines.PANELS[case]
+    path = lines.ALL[case]
     lock = c.digest(path.read_bytes().replace(b"\r\n", b"\n"))
     require(
         (case not in FIELD or lock == SAMPLE_SHA)
@@ -279,7 +280,7 @@ def unpack(record, case, side, code=None):
 
 
 def standard_pair(record, case):
-    spec = read(lines.SAMPLE)
+    spec = read(lines.ALL[case])
     pair = []
     for side in c.SIDES:
         block = unpack(record[side], case, side)
