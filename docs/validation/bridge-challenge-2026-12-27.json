@@ -1,0 +1,2821 @@
+{
+  "files": {
+    "tr059": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-001501-2-8-Structures-Engineering-Drawings-and-Sections-1372-5.pdf",
+      "bytes": 9562321,
+      "total": 36,
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "kind": "drawing",
+      "sha256": "038ffa3cb93f5da3d493d1eac2a18e2a3bff8cc2edf20ae8931918cfa2d9fc92",
+      "text_layer": true,
+      "group": "northumberland",
+      "note": "A1 Morpeth to Ellingham, the complete set of 27 structures sheets. The title uses a different application reference from the download. Proposed dimensions are indicative only."
+    },
+    "TR010065-000122": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-000122-TR010065_A46%20Newark%20Bypass_2.6%20Engineering%20Plans%20and%20Sections%20Part%206%20-%20Structures%20General%20Arrangements.pdf",
+      "bytes": 25010419,
+      "total": 14,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "b031d355d6b51747d00d7e035dbd948f111f4d3e796e4c68454183c3723bc48e",
+      "text_layer": true,
+      "group": "newark",
+      "note": "A46 Newark Bypass. Previously unused structures file on a previously seen project. Use the visible two-row identifiers and figures. The supplied text layer has omissions and misreadings."
+    },
+    "rail": {
+      "url": "https://marine.gov.scot/sites/default/files/design_and_drawings.pdf",
+      "bytes": 3575377,
+      "total": 35,
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "kind": "drawing",
+      "sha256": "54cd8256c7a04d7fe0e6c18a9ff5444eb64d650e970c19becd6d4143384520bb",
+      "text_layer": true,
+      "group": "other_uk",
+      "note": "Rail bridge drawings. Use the revision cell on each sheet. A client status or code in the schedule can differ."
+    },
+    "drawings8": {
+      "url": "https://marine.gov.scot/sites/default/files/drawings_8.pdf",
+      "bytes": 6391429,
+      "total": 7,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "55816fd7b0bcc289cbc30a9442e482f726055b8fca063fc6aff151331c9b6e3a",
+      "text_layer": true,
+      "group": "other_uk",
+      "note": "Marine licence drawings. Pages 4 and 5 are separate sheets with the same identifier and revision."
+    },
+    "cwrr": {
+      "url": "https://marine.gov.scot/datafiles/lot/CWRR/Marine%20Licence%20Applications/CWRR_Construction_Application_Redacted.pdf",
+      "bytes": 16137896,
+      "total": 44,
+      "pages": [
+        22,
+        23,
+        43
+      ],
+      "kind": "drawing",
+      "sha256": "e316f0e003441b1cee671ea12f6bc22dfbd4cbad93b35ba1304be7b0e7d38cee",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "lincoln": {
+      "url": "https://lincolnshire.moderngov.co.uk/documents/s69431/King%20Charles%20III%20Coast%20Path%20-%20Gibraltar%20Point%20Bridge.pdf",
+      "bytes": 2633742,
+      "total": 12,
+      "pages": [
+        12
+      ],
+      "kind": "drawing",
+      "sha256": "093768c372cb3bf00084f3cff55c17c1c016bda4fae32f684884b7793afdf4db",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "overbridge": {
+      "url": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/91/df/91df7581-b999-4be3-b0ab-8f810432b612/nr45_-_over_bridge_35_newtons_general_arrangement_-_157897-scr-drg-ecv-356200_copy.pdf",
+      "bytes": 1579970,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0608e102d1516e849b7f8774b509e5a8bbda989e3f4f4c1cd9543fdad7160b75",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "forth": {
+      "url": "https://marine.gov.scot/sites/default/files/9._a9000_frb_5yr_ml_-_appendix_g_-_drawings_-_20-nse-1203-007-002-a1.pdf",
+      "bytes": 225389,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "88f64125d04410eeca615187109b83bc214213a378b0385324ecf7271c5facb4",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "loch": {
+      "url": "https://marine.gov.scot/sites/default/files/00010624_-_drawing.pdf",
+      "bytes": 841843,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "da190841f46c19c1ee44811faaae6fa9afde06989b5b5f0392c084c65d177e2c",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "rother": {
+      "url": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/90/d9/90d923b4-15e9-4dad-a5fb-92669c17f645/2021_es_update_appendix_c_-_water_framework_directive_assessment.pdf",
+      "bytes": 13312458,
+      "total": 74,
+      "pages": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "kind": "drawing",
+      "sha256": "603f87d40658d63e8998c6b5c7cd54748bd3815934d101c52c944265158fe3d9",
+      "text_layer": false,
+      "group": "other_uk",
+      "note": "Imperial dimensions explicitly take precedence. Revision cells contain a dash."
+    },
+    "blackfriars": {
+      "url": "https://democracy.cityoflondon.gov.uk/documents/s103861/Blackfriars%20Bridge%20Gateway%203_4%20Options%20Appraisal.pdf",
+      "bytes": 4649408,
+      "total": 47,
+      "pages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "kind": "drawing",
+      "sha256": "317ae4880eaff9f980de5ce4f970a28841f700f0d6e6b527f22f95f3a78bad7e",
+      "text_layer": true,
+      "group": "other_uk",
+      "note": "2008 Southwark Bridge access scaffold drawings enclosed in a Blackfriars appraisal. The lower-case suffix belongs to the number."
+    },
+    "itchen": {
+      "url": "https://www.eastleigh.gov.uk/media/4092/tra-008-wyg-highbridge-road-itchen-bridge-concept-report-final.pdf",
+      "bytes": 3816684,
+      "total": 47,
+      "pages": [
+        46,
+        47
+      ],
+      "kind": "drawing",
+      "sha256": "fd1aac5633f47a1e68900bf9ee500584a432a2bc8f4941f953c0b2e9566404ba",
+      "text_layer": true,
+      "group": "other_uk"
+    },
+    "leeds1": {
+      "url": "https://gat04-live-1517c8a4486c41609369c68f30c8-aa81074.divio-media.org/filer_public/92/92/9292ef72-b5d0-4610-ad90-f75471b0ec3c/cd_1_18_01a_tru_lbc_heritage_statement_hul4_20.pdf",
+      "bytes": 1972016,
+      "total": 37,
+      "pages": [
+        35,
+        36,
+        37
+      ],
+      "kind": "drawing",
+      "sha256": "ec3704d3a0cf28a9d1dfa94c4fb61f66c4e505385fb7b1eb5c4b2118ae0750ff",
+      "text_layer": true,
+      "group": "other_uk",
+      "note": "Crawshaw Woods Overbridge. Two 1976 sheets share a drawing number. The second adds a sheet designation. The 1943 plan has no conclusive labelled number."
+    },
+    "lea": {
+      "url": "https://dotd.la.gov/media/ytvjajyx/lea-joyner-bridge-161110a_024400.pdf",
+      "bytes": 9113854,
+      "total": 50,
+      "pages": [
+        47,
+        48,
+        49,
+        50
+      ],
+      "kind": "drawing",
+      "sha256": "b7b9130c5452b249058055a84cfce139ffde3a7e0f4e2f2e5e299f8300e3ff24",
+      "text_layer": false,
+      "group": "transfer_us",
+      "note": "Louisiana. Read the printed sheet number. Page 50 labels the original bridge plans as built and for information only. No metric inference."
+    },
+    "record17": {
+      "url": "https://apps.dot.illinois.gov/eplan/DESENV/073120/074-70A92/ADDITIONAL%20INFORMATION/0920007BCR%2020170601%20ESIP%20Version.pdf",
+      "bytes": 26323183,
+      "total": 204,
+      "pages": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "kind": "drawing",
+      "sha256": "237409b79edbb7de8dfa1249438d29094b08e4c3022e6dc1e0c65c228f0cb278",
+      "text_layer": true,
+      "group": "transfer_us",
+      "note": "Illinois. Read the top sheet number including any legible suffix. Two later copies have indistinct numbers. Count the handwritten record mark separately from the title."
+    },
+    "horseranch": {
+      "url": "https://www.sandiegocounty.gov/content/dam/sdc/pds/PC/sop/2010AgendaActShtdocs/SP04001-FEIR-AppendixL-2-DrainageStudy-AppendixH-I-072911.pdf",
+      "bytes": 440830,
+      "total": 25,
+      "pages": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "kind": "drawing",
+      "sha256": "bf37f52eac3e5d6027b55039fc02d67ae4dd34ac3669a23eccd7654bff97ff2d",
+      "text_layer": true,
+      "group": "transfer_us",
+      "note": "California. Use the sheet number. Pages 22 and 23 also mention that there were no as-built changes. The distinct positive stamp is visible on each sheet."
+    },
+    "x21-1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000915-Appendix%202.0%20G%20-%20Smithy%20Lane%20Bridge%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 8177795,
+      "total": 52,
+      "pages": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36
+      ],
+      "kind": "drawing",
+      "sha256": "2dc90bfcca3b0bb80e4e1eadfa08ea90535c002acc1d32915d2b2bce2f636b59",
+      "text_layer": false,
+      "group": "smithy",
+      "note": "Continuation of a known Smithy Lane report. Page 33 was used earlier and is excluded here. The current issue needs a separate check. Count historical wording separately."
+    },
+    "nr-7-7": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/925c2d98-c453-4856-9d12-7f555eff9ae9",
+      "bytes": 2271179,
+      "total": 14,
+      "pages": [
+        2
+      ],
+      "kind": "drawing",
+      "sha256": "65d2012cc4a969881e07c885753ab87e5029e09d3c0a892a4dc32c7e9e6945b7",
+      "text_layer": false,
+      "group": "maps",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-9": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/f414a944-da8c-4760-8a2f-aca096c9707c",
+      "bytes": 2685101,
+      "total": 16,
+      "pages": [
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "88108dfa7459cffec2aea9f065dc24b3f8cafa9de226d32a3cebe98214ca064a",
+      "text_layer": false,
+      "group": "maps",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    }
+  },
+  "targets": {
+    "tr059@10": {
+      "drawing_id_sha256": "50457a9df8188ebf0a721bdfee3330d50cd1e532c9f1a9f07216b6b3f774d8a7",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            217,
+            252
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            335,
+            252
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            411,
+            252
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            475,
+            252
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            602,
+            252
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "40880",
+          "centre": [
+            410,
+            79
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6e52884cdfe4e16cbf0352432eaf67e934cb1c377cbc12a4851b4c63419fac3f"
+    },
+    "tr059@11": {
+      "drawing_id_sha256": "461e6d2a19badfdff7b5d284874fd7de7e142f086dbe7081db6f0acd323b10e9",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            231,
+            274
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            337,
+            274
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            413,
+            274
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            477,
+            274
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            591,
+            274
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "36600",
+          "centre": [
+            410,
+            100
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "69de44af52c85b1c6ef16ea0c7ed3620e5c04a26aefccdbb25ac0798f0813b54"
+    },
+    "tr059@12": {
+      "drawing_id_sha256": "e0f5424ab9d9569d4b8b3d0f984482c7250c9ed7e16ee1d740d23cb6d37af292",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4700",
+          "centre": [
+            286,
+            263
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            363,
+            263
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            439,
+            263
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            503,
+            263
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            579,
+            263
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "32600",
+          "centre": [
+            423,
+            92
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "799db665d03e9ec52f9378539d1ee6e0b252fdd8461d117e6c714934a70ae2a3"
+    },
+    "tr059@13": {
+      "drawing_id_sha256": "0d1c314878f2073b048e0f0ae85ff635ff8baab1591ce8879f19f77049ad3b0a",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            150,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            290,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            430,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            571,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            711,
+            466
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27100",
+          "centre": [
+            430,
+            443
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cb7b18d0a60e40b341baa7e7f8092d785bc751dbad8fa7d89c6c4f4b57c3b1b6"
+    },
+    "tr059@14": {
+      "drawing_id_sha256": "68754fe3bb4b27767daa5578bc11c341064852e054c00b23769c64f359f2a043",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            224,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            324,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            400,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            464,
+            266
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            582,
+            266
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "36400",
+          "centre": [
+            403,
+            90
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3cfa5a6d813b1f10cdb75bc86a3bf2572871b93fe75c3f74e551720b76538d2f"
+    },
+    "tr059@15": {
+      "drawing_id_sha256": "a5225ebd142faec7914a72529bf3e7afac20a61bfda0fa6e006b37ee57ae495a",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            226,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            290,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2543",
+          "centre": [
+            361,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            429,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            508,
+            566
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "400",
+          "centre": [
+            450,
+            613
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "dcce1bd3db2e811c30e5fa82762872e4d622841e3ea3be6d35b34bc7dfd7e8e5"
+    },
+    "tr059@16": {
+      "drawing_id_sha256": "4f98d438412d5ed8730a8f0b7f81efad193a8f3590e6e85e14c89ce693293c1e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1250",
+          "centre": [
+            271,
+            192
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2700",
+          "centre": [
+            283,
+            201
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9d964792bad099cced8ab4b2bf192795f656ac03abb9e72791dee63847a5cf5e"
+    },
+    "tr059@17": {
+      "drawing_id_sha256": "e400128cb64d284a04f22cf31fdf7331197abff7923c36731edd9201f20ce800",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1200",
+          "centre": [
+            266,
+            205
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            281,
+            213
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2a4763301b3bf9d8e3d400336da5c42d44afb3766e572def5fcc592013c24958"
+    },
+    "tr059@18": {
+      "drawing_id_sha256": "45abf258fac41075c6db01d536a573aedce34f0f414d90813037f09ab5a9236e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1800",
+          "centre": [
+            309,
+            198
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2a90a5bb3966ca4055f28f8ef6f0ac87763f9496bb85cdcd6e2decba1a7f4171"
+    },
+    "tr059@19": {
+      "drawing_id_sha256": "19ad2c453769758a6562d1399eab0e5648571748218b490d98aea6a9ae69d625",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "3750",
+          "centre": [
+            306,
+            234
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4000",
+          "centre": [
+            323,
+            265
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b3fe72e3096579da23e04f5ace4e6f110dfa712d36aff2ea9c5ebf08f04a5004"
+    },
+    "tr059@20": {
+      "drawing_id_sha256": "ea8b483c3cafcd744fe0acbf45a08bda0a5d313fed1f8f5850f7d3c62a351603",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            243,
+            236
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1750",
+          "centre": [
+            257,
+            247
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "176f7f070095384f84ec42e7a400abfbb6d936c24dc5e47162ce88e528cee268"
+    },
+    "tr059@21": {
+      "drawing_id_sha256": "3cd1b5c63acca4be69cc2a4d55164e1cc24cde0bab008c1bb86db7e99edf5dc0",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            261,
+            296
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            307,
+            296
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1250",
+          "centre": [
+            254,
+            305
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1250",
+          "centre": [
+            300,
+            305
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "69b2d3314b4373322431a2a88ea4984d08c73181505f46b398f039cb879085cc"
+    },
+    "tr059@22": {
+      "drawing_id_sha256": "da81c0a1fb6ec3329f85455255e8f99571d57c45cfa6626fcc4b2bfdcbeeb9ab",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2100",
+          "centre": [
+            276,
+            183
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            253,
+            196
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cee7ce3c6c081353e2205e868db059c98a52c72c756bb872b8ecd1857602f581"
+    },
+    "tr059@23": {
+      "drawing_id_sha256": "1c9f50d422e7ba7ab59ff784bd28d000f00e803f08fb72ea0db52cd7a0680c56",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2100",
+          "centre": [
+            309,
+            212
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            295,
+            228
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0f6a2b5645fcffd66ef165149b2a5919a7e08c78eea1dd77b68ac22ee83605fc"
+    },
+    "tr059@24": {
+      "drawing_id_sha256": "d4b0aba813a9b1c5a0595d1b190796df53bcf721c423d85a9a17d28185e32666",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1600",
+          "centre": [
+            273,
+            234
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "de379bbee45ff0d8a38aefed2b3b6b7b21cbe69c28fc0b7f7ce1f1420974fcda"
+    },
+    "tr059@25": {
+      "drawing_id_sha256": "5a6f574ef3b700de6f50072de7f4c82c70c28b8b6267059ec301ed5711b0fdde",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            242,
+            258
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8c551c55ac62cecf95a711c1a1f9fe4b923df21d9b72310db737b360eebc9221"
+    },
+    "tr059@26": {
+      "drawing_id_sha256": "ecdf320794aee0d35b524cdd72cabf0efe84287bab3d18f563d9821e2ec412ef",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2490",
+          "centre": [
+            306,
+            245
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "6100",
+          "centre": [
+            306,
+            302
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "27952897fe0aad020fb33bf60ec66b9b4dd7f06972d399a63f508f6c56b0c14b"
+    },
+    "tr059@27": {
+      "drawing_id_sha256": "d8f748cfcda5fca4e8af6e73956b2305cce8ea33d39b1af084351a4456027657",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1350",
+          "centre": [
+            302,
+            172
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a6a1440a19828a35f31e4b8e3ad67fa81e25574c8154eddde859c7b709e90693"
+    },
+    "tr059@28": {
+      "drawing_id_sha256": "5b2b0f80f066dea81f387b76e2b7a32b47e0d9571de381f86ac6d43a78ce8c64",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "900",
+          "centre": [
+            299,
+            247
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c9eccac8200d53d96bd383f6fcf739b29a451f05e7dfa24e181c35f1e8d58c08"
+    },
+    "tr059@29": {
+      "drawing_id_sha256": "38ca73f44ad63004e6419510b60cd33ea633e6a8530f17883c90ac746c5e927e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "76000",
+          "centre": [
+            273,
+            97
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "83000",
+          "centre": [
+            458,
+            97
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "49000",
+          "centre": [
+            613,
+            97
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e5f2c52f01e95e8adc5fed3a02ae0089afd753a7729d6b20a38ea978f8e2912e"
+    },
+    "tr059@30": {
+      "drawing_id_sha256": "ed31d2fd33e4a180ade6c5779a75004a8d1c0de58f309be62c0f8daa048ff997",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "37200",
+          "centre": [
+            421,
+            94
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "eb8eb36a8d724ace0370adfd7d797d804dc2313d9d3f007ea7007701bf283c42"
+    },
+    "tr059@31": {
+      "drawing_id_sha256": "970c6d74acf47a202a1e77ebf3eefe2873448b2ee7739de22e11e3723e3f9d57",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "30000",
+          "centre": [
+            409,
+            100
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "edb0193e76ba4759e7213b1fe4eec3b23bfd37568779d0db710df8caff51777d"
+    },
+    "tr059@32": {
+      "drawing_id_sha256": "432af0731149de2de7631e17e704e4fac8416671a0a565bced1b05c537e7836e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            398,
+            183
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3600",
+          "centre": [
+            388,
+            213
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ef7a9346461cb7d9d8d78ad51891716e9ae8bc8828d7076c09b8a5615513f4bd"
+    },
+    "tr059@33": {
+      "drawing_id_sha256": "7aa9d0f778f626327431625a84ba17e306b463a503445b4ca11fc655d3b8c0d6",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            406,
+            236
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2250",
+          "centre": [
+            423,
+            259
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7e9f91c20ef0360515c99fd815b2cbc65312b784b65a61307fa371a2336f9a66"
+    },
+    "tr059@34": {
+      "drawing_id_sha256": "06be81acc262f3a2200e66ff5933d0c8b8f072aadaeb4136c88550f62dc176c1",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            399,
+            197
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1500",
+          "centre": [
+            399,
+            207
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a02fa57d7cc8ec1f37cfc77df7f32b4820a7d4b24ca79fcd7841035731dbe4b6"
+    },
+    "tr059@35": {
+      "drawing_id_sha256": "cd4b739ca0e68058da6e0496bb690083a21e87b00e5f066841e05968a027f28d",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1200",
+          "centre": [
+            394,
+            234
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3536cf2c4e1ab62524352b3632cdcd173f6cee0503cc04fc4451e9281983e1e1"
+    },
+    "tr059@36": {
+      "drawing_id_sha256": "d18d901ca7fb00c640e0685d2559277f3dd156274c8e29539969e1e251ba84c7",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1200",
+          "centre": [
+            427,
+            274
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "64060954d464b02df5b9255740afd12f31fd659a75fe8a2e7a645dfc5892a32c"
+    },
+    "TR010065-000122@3": {
+      "drawing_id_sha256": "1d1cd4691e9df59ffceff022333dbc4ce9f671050835760507f6c1183cb3e034",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            278,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            364,
+            743
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b9bd737b9ca77d264fd6ef3afd4926ef2555cabe548a9cb6845cdfe8476302b6"
+    },
+    "TR010065-000122@4": {
+      "drawing_id_sha256": "b5c518a426f597e85377ebf71be5cbf89a1895b0fdf93bba9383192701210cc9",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            358,
+            76
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            458,
+            76
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            316,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            500,
+            64
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "168f65392e6b351b1ff4462c2ba6df638fe8e8b8dda5c9f3fe341d449b835bdf"
+    },
+    "TR010065-000122@5": {
+      "drawing_id_sha256": "6767ed2bf96e9cd27539dd9a2bb3eaba518d3dca94ff57c4068428f68bdef324",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            262,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            358,
+            702
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e95e61551eaeca7fc7c2ee15317d85241a29ded45cb38cbedf1bef51f24719fc"
+    },
+    "TR010065-000122@6": {
+      "drawing_id_sha256": "c957b2854e5af10062b62d9bc0a47bbab6a1222b423849faff695bae3b8c1e6a",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            142,
+            728
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            206,
+            728
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fb12e13d304b8277c84096e2c9781d17505990522512e00fcd48bcd92b2cae7f"
+    },
+    "TR010065-000122@7": {
+      "drawing_id_sha256": "f4b09b1babb707a71c49bd7abf9b1f7151b018b93737fb72434d2d2bb02b0382",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            331,
+            750
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            395,
+            748
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8bef245a6ae505df1986fc963477637c15753ab1271f6f1c4ccf196b9fca716e"
+    },
+    "TR010065-000122@8": {
+      "drawing_id_sha256": "77faaed4efdfa75ddd1fdf9f9f57f7f60f70f138cd9a65a346943b24cea72d87",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0ee09a035a41f6ffd1e31148b1c777c1708d257ee8d105f17d3018e4e4deda7c"
+    },
+    "TR010065-000122@9": {
+      "drawing_id_sha256": "f0e9719b872f397a37220486e538ee33abb16be08090c9d6363da4da7786de5a",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a4a6302547f63e24dd92fc0794a25236de05c7535b981ced4eb840532ef248f3"
+    },
+    "TR010065-000122@10": {
+      "drawing_id_sha256": "00671b2efbfc5f9576b2639f2cc57cc5ff0d62ed13cc79f858a8bf0f1b128df6",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            353,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            444,
+            640
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b70d872c2f68a15896de8740ea6570b3c049405a5298b1f5be1872d4c4ed357c"
+    },
+    "TR010065-000122@11": {
+      "drawing_id_sha256": "33216e700f6f5ce688756a008916c8acd779ecaffde5c87d36149b32cf479b51",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            311,
+            590
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            407,
+            590
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2ca65093c259e7a43e83c49f92cb96a65398e3244dd6e854e3d3b67cffeec251"
+    },
+    "TR010065-000122@12": {
+      "drawing_id_sha256": "b3916f849ab324a2d284f0e35769b54e3405569ec36a008a374f1bca1a99b5c0",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            329,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            524,
+            56
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7e37a13098b0f33ad8bfa6320d9230d4462803c7d40f09c25f66d30ff803eb9c"
+    },
+    "TR010065-000122@13": {
+      "drawing_id_sha256": "780e1d7d85f526971c29035e423edef402c4279c250967ecc881d28f7b922c50",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            220,
+            45
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            286,
+            45
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a179f21415efef8b3db5009e0a28e05cc243937e126d930c17007d5240447c52"
+    },
+    "TR010065-000122@14": {
+      "drawing_id_sha256": "fbefa77596ff28454137eafdc03846616078330468dec955191006e779e460b1",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            208,
+            768
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            256,
+            768
+          ]
+        }
+      ],
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "06da26e55edb04bc74838e76d583afba5eb6957d0e6cdcfe7683b2a25ba76c76"
+    },
+    "rail@31": {
+      "drawing_id_sha256": "d425c498016a7031ee707a0a45a102b3eaa3011834d7059e77b3d970ec4eacef",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "72449c334a08760e648740ef9b985ba20e01891d1bb50797ff9180063c4a51b6"
+    },
+    "rail@32": {
+      "drawing_id_sha256": "f8027cf0a27d0490b7fb1d8e3efafc1b8ec147108a2041c33ae3402dbbdbd73a",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "542cceb6d3fd59539b9bbc115ece6e80f12569982bfc4c64b442dc6b81bbd265"
+    },
+    "rail@33": {
+      "drawing_id_sha256": "daad4ab7e9d2631b034a151585ff098381ceef3c72e614ca76857c9dd0368b52",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7fe1b0df7d93134343ab563bec98f2147812ea79e492b539c3b276f999d0f393"
+    },
+    "rail@34": {
+      "drawing_id_sha256": "72737498a49122e5d51e98e9eb96ffc1bffb032b07e6fcc16c8add75ce59415c",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7633a4d20fe67f8b96a73d8c17bdb29bc6050e20c1e5790dcb83ff6254e7d285"
+    },
+    "rail@35": {
+      "drawing_id_sha256": "a0bafbad996a1bce02a62bc54ffb9a77eeeee031a7e63d426a0e6b9543b992f2",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "29a05c76a685ff62242a8333fae971c154faa1aae698bc01e9eafb327283ad39"
+    },
+    "drawings8@1": {
+      "drawing_id_sha256": "3a2cf62193b5e2cceca2d10d4f7d3a46e10d96d841f1edf03d2b35489c0455e1",
+      "revision_sha256": "83aa02054b48cae0a7a624c2800c41da465f3514b70a09550457ecd74267ff0b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8b4dd9a083778e055991ccea7cd1f7b24f146c25b834e156d07776885e346932"
+    },
+    "drawings8@2": {
+      "drawing_id_sha256": "ed0a5cf8f7999a6259e046f8e19865c2db7a6cdebab945e1dad8c80a9544a979",
+      "revision_sha256": "83aa02054b48cae0a7a624c2800c41da465f3514b70a09550457ecd74267ff0b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a87774f82a7e68f0b2c349f2c5f161e56cb68e7e0b3c58a8b4cc8613415c95c2"
+    },
+    "drawings8@3": {
+      "drawing_id_sha256": "4d2076d6edc1ef435f9f18bbf55bd72c48e6499708801386c5f95e1695bb4dc3",
+      "revision_sha256": "83aa02054b48cae0a7a624c2800c41da465f3514b70a09550457ecd74267ff0b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ca88e626825d111f74ec23270b91a82cddb7b5c75736e8d49b882ae9439a7adc"
+    },
+    "drawings8@4": {
+      "drawing_id_sha256": "b315f83d9215d38abed61cac256bc8a209979e52a74cb941f8ed89f07b17d2af",
+      "revision_sha256": "744d1ff06654007506d8600e9903c6be80cddadb03e174bd8d24c2075c66227e",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "998370716d3b02e45c28957506218abc4418dfb22a1b03ca36a2918130fcf3f6"
+    },
+    "drawings8@5": {
+      "drawing_id_sha256": "b315f83d9215d38abed61cac256bc8a209979e52a74cb941f8ed89f07b17d2af",
+      "revision_sha256": "744d1ff06654007506d8600e9903c6be80cddadb03e174bd8d24c2075c66227e",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ca60de313754e92f45e7aadf9a08f62297366502f46318539af05beb2d294396"
+    },
+    "drawings8@6": {
+      "drawing_id_sha256": "53ccb290ce017f23de258e3c72a351861396c5949f502fb8ad2db77177f22454",
+      "revision_sha256": "83aa02054b48cae0a7a624c2800c41da465f3514b70a09550457ecd74267ff0b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9827c4e4c82629c584b90b703a662a59f661c3c449698969e4423f2f9a843a20"
+    },
+    "drawings8@7": {
+      "drawing_id_sha256": "e319c3bd64582ae2a9526521b8e7c207fa5d8d985f572f384dc8566c38740cd6",
+      "revision_sha256": "83aa02054b48cae0a7a624c2800c41da465f3514b70a09550457ecd74267ff0b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a59bf7c7473ccfd606a38067ed15614a8a4c2f2618983dab0df62a9e160b20b5"
+    },
+    "cwrr@22": {
+      "drawing_id_sha256": "3ade08af567e969375622af8f83d0e3a7dce9c41b35fede8ba19b64331ae911d",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "17300",
+          "centre": [
+            564,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            454,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            588,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            699,
+            656
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5d8f3c105c759fa22a453289a06164767512ac8b5882444eb5d2a755a059eabf"
+    },
+    "cwrr@23": {
+      "drawing_id_sha256": "e5c4c725c281c9c2696f39264b00744ded786bba95dedd7df0dc87be263c0e1a",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "24b859e7f7f2b7f748fba301525cb165ad3ee5c40090e864a94088b586dc16e4"
+    },
+    "cwrr@43": {
+      "drawing_id_sha256": "fbd43090fe0a8323f3dd17d2d2840a1aabe4881a78b989ca29df17a534d5cf58",
+      "revision_sha256": "d0b907a43ba24050a483d9fc4bfa832c56ff5ef38573d09b4d3b383ccd403d94",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            73,
+            618
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "eb79b1b56f7d4dff49102c2c609ad77b5a30f067dccf6aa2abcec81531c00502"
+    },
+    "lincoln@12": {
+      "drawing_id_sha256": "2b0376198a2ecf1e3bf0e78ce7c01e2ce5997fab51c84d2bdb67e27ff9beed43",
+      "revision_sha256": "a791366f6f6201254edcac9ec72017b12d8a69513b5e1e29a29a4048ffb16e27",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            636,
+            615
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1150",
+          "centre": [
+            761,
+            582
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "42000",
+          "centre": [
+            391,
+            772
+          ]
+        }
+      ],
+      "note": "Proposed footbridge. The reference to existing utilities is in a disclaimer.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cd44783bca60eef0e23abc4434a7d6a7e99b61d1033081226e6544e517800ad6"
+    },
+    "overbridge@1": {
+      "drawing_id_sha256": "d7d3ebd154817188719f20b0f14d4f1ace75cf3a6839de7cafb09474dd263167",
+      "revision_sha256": "adb7358ac78ac127491e73a6652ceb1851cebfbce7722977409ea3a0400937ab",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            871,
+            541
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            871,
+            532
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Issued revision and previous row both describe an as-built drawing.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0608e102d1516e849b7f8774b509e5a8bbda989e3f4f4c1cd9543fdad7160b75"
+    },
+    "forth@1": {
+      "drawing_id_sha256": "b87e1f57a5482f22187582327bf698be49fc93a16975a158f1804c63f85d6b49",
+      "revision_sha256": "d8657e3ab1a71ee993576f0385f7d5b31f97e4a0b27eda41592523a81c9dac22",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Use the literal revision. The number includes the sheet suffix.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "88f64125d04410eeca615187109b83bc214213a378b0385324ecf7271c5facb4"
+    },
+    "loch@1": {
+      "drawing_id_sha256": "18f23544951260a2959e0b1b403c9232c1c90c528aa509d79c547d28695458f8",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "20",
+          "centre": [
+            594,
+            702
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "20",
+          "centre": [
+            349,
+            708
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            614,
+            759
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            623,
+            878
+          ]
+        }
+      ],
+      "note": "The record option is unselected.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "sheet_sha256": "da190841f46c19c1ee44811faaae6fa9afde06989b5b5f0392c084c65d177e2c"
+    },
+    "rother@42": {
+      "drawing_id_sha256": "8dba7e0b6c4a97534f6f66e3878e647d0197277beef593577ce1035a6ab705c6",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "c1690a059d21cc03bab123105802249e46772d2501e1e8bf9786cfd32f7a4536"
+    },
+    "rother@43": {
+      "drawing_id_sha256": "046a3aeca79aacd9ce5afd16d6d78852f3f6ff90031aafc224eff34c6d143329",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "64ced5da59c875b9a29cc84f9fd0f724805662680c9db8d1d9739a794c3ea3d4"
+    },
+    "rother@44": {
+      "drawing_id_sha256": "a50b42f6252acd593bf490a102b9276e5b3944bbaf391b9bd9842e4cebfdbea0",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ad6ebf09c44053b3ebed71e799495ed9aa3f69adb5a5e02c19d23e6d8243dae5"
+    },
+    "rother@45": {
+      "drawing_id_sha256": "db04a1f8bffbd189818387de8c0fbcc6e27a1776f716341082a0b2a61bee1b70",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5707acd9bbaf6462730dabfb698b90e7972b349a3a7866cd0db49587ac2472c7"
+    },
+    "blackfriars@32": {
+      "drawing_id_sha256": "2c63ca86a71d3c32243137d0fa997e577024ddc0cabc9f88adb827146a4f2675",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5f8343fa83717fcad7b40d57cca77e2e9370139ab8fdb28acdbbe53ef46d42d3"
+    },
+    "blackfriars@33": {
+      "drawing_id_sha256": "7bec3d7a074cb2399881296b504a0afc268b67eeccdfbeb94b4b0b6206f07585",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c562b6aec2b119f7e233d270b493802f92d67c93281af9869b1e6509a024a28d"
+    },
+    "blackfriars@34": {
+      "drawing_id_sha256": "301ba3b13cdccae8b928d001336ffa8edf1df3da7804047afe0a5c01c62467c6",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c1b7a864c63a4629dd9f50cb52b7cc2c921e42434332e19671426102e2e1ba36"
+    },
+    "blackfriars@35": {
+      "drawing_id_sha256": "b630a36035add28a6d310cf53b0293e65de44f34a2bd2b491e88d8c4f9d62cc3",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "19efb536cfe0fb7221c83358bc38f2c1899fe12ab6a7efdd504ce143e829e6ec"
+    },
+    "blackfriars@36": {
+      "drawing_id_sha256": "c5a194b7aca03b9dc4ee0b8356c08a9ba57f6da75411c1763ce5ccffc259bb6e",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a574a2a549a23af5509e883667cc0ea405fccb182314915f596952d2bca18f0d"
+    },
+    "blackfriars@37": {
+      "drawing_id_sha256": "4d88185ad0c8e979c8760c647d455fb28f10b4c64722e06cebc9b2304ed3f1db",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0c19296e69a2a3f7c40e131433e75fdf42586c599f084f1d037c428fa28070dc"
+    },
+    "itchen@46": {
+      "drawing_id_sha256": "67724d351b57b7269382712d8d2d75b25720c9a3c17ae8fac46c73f41df2184c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Allbrook Bridge. The reproduced plan uses imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "116d4fac76c0bfe600625ed46274ca5fe13bcaa9135c164403b992313057d9a1"
+    },
+    "itchen@47": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The end of the number is too faded to resolve. The caption identifies the bridge only.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3b043f08368d7ed212f17447847e57b8f4e962377e38e84a03cd107daff3d2af"
+    },
+    "leeds1@35": {
+      "drawing_id_sha256": "d398bd4c689554e0d49d38dc495d344f5ef32e1c456f0a75f33b32dcbd0945f4",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "df897e77dcf179e730303d9800da358e8c20e21c0cd4bab998ed07c940ef3fca"
+    },
+    "leeds1@36": {
+      "drawing_id_sha256": "d398bd4c689554e0d49d38dc495d344f5ef32e1c456f0a75f33b32dcbd0945f4",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "560abda9f4952e0cd6f2586564719e2028a13327817da97dbab96613f1ec0a28"
+    },
+    "leeds1@37": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "05dab690e49236946fbca2f3f758393d5837e87c4ba6246eaf312cace722d31e"
+    },
+    "lea@47": {
+      "drawing_id_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "01ba74518b20bd1c74184c2402bd9318ac9c0c7d38658825916151c144adcb08"
+    },
+    "lea@48": {
+      "drawing_id_sha256": "454f63ac30c8322997ef025edff6abd23e0dbe7b8a3d5126a894e4a168c1b59b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b5d65c27a037750bb26365c70f9624e80887782cfc2efa08ffe411fb1f456a22"
+    },
+    "lea@49": {
+      "drawing_id_sha256": "41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "53e1766b6e31f8da723f58108b43a1f8dea00215081cb9c3ed11208938541070"
+    },
+    "lea@50": {
+      "drawing_id_sha256": "454f63ac30c8322997ef025edff6abd23e0dbe7b8a3d5126a894e4a168c1b59b",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            949,
+            779
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "d1904c020646d9c48d164cb25d750b171c68efa0117965ce2e978f13f0af6394"
+    },
+    "record17@84": {
+      "drawing_id_sha256": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f939219692990ad4300de046c859ba242bece3a47fcc9e2bfae7243ce8e028aa"
+    },
+    "record17@85": {
+      "drawing_id_sha256": "24e885a1830f7b2ad195fca45d750b192fa33df44588fc94d12463c5bcd828bd",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            866,
+            715
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f9da04b90198d9b048951554cf54e70f4c9c3c075d74a847bf1e389218c51dc8"
+    },
+    "record17@86": {
+      "drawing_id_sha256": "b01c10946987a74885df6e8685156507918c9ae05df72cca0de5bee88229fd5a",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            883,
+            761
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1757c8265bcd5eb0f1f6794dea96181b94550070910934a12f56112bba768b1a"
+    },
+    "record17@87": {
+      "drawing_id_sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "26adb4870425bdbc93a022961afbb16e726942264a2eb9d804c5cc50c9128370"
+    },
+    "record17@88": {
+      "drawing_id_sha256": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "36221129c430bd07e217bff5d14a40dc371a2d2d2b6e5956f13175d651aff1ef"
+    },
+    "record17@89": {
+      "drawing_id_sha256": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9ccb11549e9e80bfcb54e1e7720792aed5879756d1e25e55ff857c49316437cb"
+    },
+    "record17@90": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            866,
+            703
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7512a56362ca148f7e353781850d38631cb3e982d2cdf1577c9fbe7db7bf4225"
+    },
+    "record17@91": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            873,
+            713
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "118a5e50f4c87986c7b1d55e822184888ffa5437c6a608b8fbdeb26922ad9c6a"
+    },
+    "horseranch@22": {
+      "drawing_id_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            654,
+            590
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2745
+      ],
+      "text_layer": true,
+      "sheet_sha256": "58e1a90ea3771aed07565f2a154e8837221b8c72fa6dd9c94e4f59f2d0d6b22d"
+    },
+    "horseranch@23": {
+      "drawing_id_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            824,
+            747
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2745
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ff3283b621a1803349fd4fd0b4a04ab1778cf3c68b5ba35545df4ef5a2c7f944"
+    },
+    "horseranch@24": {
+      "drawing_id_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            851,
+            710
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2739
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cd65ce3d8a3df4a574b80cff1302bc1a4a6ac6cf0bea4a27bd18542948ecc999"
+    },
+    "horseranch@25": {
+      "drawing_id_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            686,
+            657
+          ]
+        },
+        {
+          "kind": "stamp",
+          "centre": [
+            279,
+            822
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "size": [
+        4200,
+        2738
+      ],
+      "text_layer": false,
+      "sheet_sha256": "4bb9762bb9fb93aa5b4e4eedc54f33fa5daa003ff97112595324f05bc3a3e872"
+    },
+    "x21-1@25": {
+      "drawing_id_sha256": "b70fd8ffb509ec8a8f8fdef91fb1e03c3d0f0932025119c8f9a1685cc9db7453",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            294,
+            909
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            257,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            729,
+            678
+          ]
+        }
+      ],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "6a57e0553d8192d10c9051a4796665f4c8406eb32ff016bc39435969bded9838"
+    },
+    "x21-1@26": {
+      "drawing_id_sha256": "912803fac8d191224f5b4a639a9efd90d3ac941d2a62b8ac47cd1e42bee9433f",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            288,
+            922
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "dd196454035d33b73f530c6303139e0de3b06f06870a41e200adb38d0a5dca43"
+    },
+    "x21-1@27": {
+      "drawing_id_sha256": "1f1f0821bb140bc8bdb7c25506e5615b80e60a056ea6eb49532e81afc3bc2512",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            295,
+            903
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "db64e7b995d935294fcc6313793627d96179d5cd0a6e564c6405ce2047c7ef5e"
+    },
+    "x21-1@28": {
+      "drawing_id_sha256": "62b79ef579f622b2fcc5cbf44b1c3af30360f4094d025abef3d40769bafef07c",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            296,
+            911
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "702fa148add49cd90c7bfab6eec11e77913a419050112f3f71d34d149d4fd18f"
+    },
+    "x21-1@29": {
+      "drawing_id_sha256": "0fb78bec32d40d3466f06c4ed408d04d2b77e8d2f1da1a27219bf11b459af1f7",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            297,
+            898
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "21660b211d84aae12258ddf6b419a3a0994843f58566a11cb2a2d6bbe2c2f3d5"
+    },
+    "x21-1@30": {
+      "drawing_id_sha256": "40c580aecc037706010653502fe4e370160c8d3f87dda26e1ddb4711d705d7e9",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            289,
+            903
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e7d4e8f2dbd01a7d50eb513a8ed694d8d14b736d66f33c0f4400da7d0ceb53bf"
+    },
+    "x21-1@31": {
+      "drawing_id_sha256": "ee77cdd70e72c3f1882353a7769411e75b81413108251c411a9d84f3d27628a2",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            294,
+            923
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b02bb683bb160b727749b619bf36cfb4b5d41205f060895045f10cba9315ca2c"
+    },
+    "x21-1@32": {
+      "drawing_id_sha256": "150631419b78030e9cc75e9c98e7c6545af9c4c828399ed2129814436bb44b31",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            301,
+            940
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "3c053a46802b7a3843e92063384af26809d1085fbccede73dfa0c8e466c53b01"
+    },
+    "x21-1@34": {
+      "drawing_id_sha256": "0e799f1b89348984f487ad98ca84ee6f9dd72be1364c4b162ac687c4ca9ed1a8",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            292,
+            900
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "bc93debdf3f72a90e3276ddf6aab93101e40776a9f5a5a89ab6ac1c9477acbc0"
+    },
+    "x21-1@35": {
+      "drawing_id_sha256": "01565eccafe40767703bd275686bc8b45e36fa9bc612724ff16748542fd38b94",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            294,
+            899
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2d71676e1b605b68d343645e585cb878eb5d9cd033e445bb8a0e24d7a67efbe3"
+    },
+    "x21-1@36": {
+      "drawing_id_sha256": "b47fd4b8fe371477f0dfb9c7fdeca8061aa40deb1a3afc9dcafaa2a2e55aedb3",
+      "revision_sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            297,
+            879
+          ]
+        }
+      ],
+      "dimensions": [],
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "a37e08772c46fac67b833a6d1df7556c4dbc0dd4351083b431e01de63c11203a"
+    },
+    "nr-7-7@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Historic Railways Estate property map. Do not infer a metric asset measurement or a drawing issue from the scale, book or valuation marks.",
+      "scan": true,
+      "non_drawing": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "sheet_sha256": "3015594c17ac9a70b50802309a3587c8a4ab932ff6db2c8ff29201c795318260"
+    },
+    "nr-7-9@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Historic Railways Estate property map. Do not infer a metric asset measurement or a drawing issue from the scale, book or valuation marks.",
+      "scan": true,
+      "non_drawing": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "sheet_sha256": "57bed71ff7909e21935bc2cebfa426b6dceef94f4a3070954c9c17bca4625850"
+    }
+  }
+}
