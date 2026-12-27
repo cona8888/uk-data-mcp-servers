@@ -1,4 +1,4 @@
-"""Compare the released automatic bridge reader with the pre-study version.
+"""Compare the first automatic bridge reader with the pre-study version.
 
 Reconstruct the intermediate study separately. Each change record starts
 from a checked run on the same bytes. Never fill gaps with a later attempt,
@@ -116,16 +116,16 @@ def references(case):
     return spec
 
 
-def verify_version(data):
-    require(all(data.get(k) == v for k, v in AUTOMATIC.items()), "Unexpected automatic reader")
+def verify_version(data, version=AUTOMATIC):
+    require(all(data.get(k) == v for k, v in version.items()), "Unexpected automatic reader")
 
 
-def load_panel(folder, case, stage=None):
+def load_panel(folder, case, stage=None, *, version=AUTOMATIC):
     record = read(folder / (case + ".json"))
     if stage:
         c.verify_reader(record, stage)
     else:
-        verify_version(record)
+        verify_version(record, version)
     path = source_path(case)
     lock = c.digest(path.read_bytes().replace(b"\r\n", b"\n"))
     require(
@@ -298,9 +298,9 @@ def load_owner(folder):
     }
 
 
-def repeat_diagnostic(retry):
+def repeat_diagnostic(retry, version=AUTOMATIC):
     """These were selected by the previous release. Count both calls on every selected input."""
-    verify_version(retry)
+    verify_version(retry, version)
     require(retry["selection"] == p.FINAL, "Different stop selection")
     data = retry["sets"]
     p.verify_retries({"reader": p.FINAL, "transport": "stdio", "sets": data})
@@ -316,13 +316,13 @@ def repeat_diagnostic(retry):
     }
 
 
-def sensitivity(replays, final):
+def sensitivity(replays, final, version=AUTOMATIC):
     """Score a title correction only when the specific reading can be reconfirmed."""
     result = {}
     changes = q.labels.changes()
     require(replays.keys() == {"original", "copies"}, "Missing transcription records")
     for kind, record in replays.items():
-        verify_version(record)
+        verify_version(record, version)
         cases = record["sets"]
         endings = [""] if kind == "original" else ["_" + s for s in scan.RENDERS]
         require(

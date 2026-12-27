@@ -89,6 +89,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.RELEASE_READER:
+        return update.identity(release=True)
     if signature == update.READER:
         return update.identity()
     require(signature in bridge.READERS, "Unexpected installed reader")

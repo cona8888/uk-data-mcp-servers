@@ -90,3 +90,41 @@ def test_replay_cannot_credit_a_missing_challenge():
     changed["national"]["rows"][key]["queries"]["issued"] = []
     with pytest.raises(ValueError, match="substitution"):
         update.owner(changed)
+
+
+def test_release_checks_reader_and_support_and_replays_every_group(monkeypatch, tmp_path):
+    from scripts import run_bridge_benchmark as runner
+
+    reader = update.u
+    monkeypatch.setattr(reader.bridge, "reader_hash", lambda: reader.RELEASE_READER)
+    monkeypatch.setattr(reader.lines, "crosscheck_hash", lambda: reader.SUPPORT)
+    version = {"transport": "stdio", **reader.identity(release=True)}
+    assert update.reserve.identity() == reader.identity(release=True)
+    update.verify_version(version, version)
+    with pytest.raises(ValueError):
+        reader.identity()
+    with pytest.raises(ValueError):
+        update.verify_version(version)
+    monkeypatch.setattr(reader.lines, "crosscheck_hash", lambda: "unexpected")
+    with pytest.raises(ValueError, match="supporting"):
+        reader.identity(release=True)
+    plan = list(runner.commands("release", ["all"], tmp_path, tmp_path))
+    files = {f.stem for f, _ in plan}
+    assert len(plan) == len(files)
+    assert files >= {
+        *reader.CASES,
+        *update.reserve.CASES,
+        "national-after",
+        "width-after",
+        "large",
+        "legacy-release",
+    }
+    assert plan[-1][0].stem == "stops"
+    for _, _, copies, cases in c.old_groups():
+        check = cases if copies else cases[:1]
+        for case in check:
+            assert (case if case in reader.HISTORY else case + "-release") in files
+    for filename, command in plan:
+        if filename.stem in reader.CASES:
+            assert "--release" in command
+        assert "--fetch" not in command

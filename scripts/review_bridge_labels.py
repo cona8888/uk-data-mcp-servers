@@ -84,7 +84,8 @@ async def replay(cache, fetch=False, *, copies=False):
         else:
             import check_bridge_update as update
 
-        version = update.identity()
+        release = sha == update.RELEASE_READER
+        version = update.identity(release=release)
         sources = SOURCES
         stage = "automatic"
     else:
@@ -127,7 +128,7 @@ async def replay(cache, fetch=False, *, copies=False):
                 print(stage, case, key, row["status"], flush=True)
     require(sha == bridge.reader_hash(), "Installed reader changed")
     if stage == "automatic":
-        require(version == update.identity(), "Changed supporting OCR modules")
+        require(version == update.identity(release=release), "Changed supporting OCR modules")
     return output
 
 
