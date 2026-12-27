@@ -31,6 +31,11 @@ AUTOMATIC = {
     "support_sha256": u.SUPPORT,
 }
 CASES = (*u.HISTORY, *u.bridge.CASES, *u.STANDARD, *reserve.CASES)
+REVIEW_HISTORY = tuple(
+    name + "_" + variant
+    for name in ("supplement", "transfer", "stamps")
+    for variant in scan.RENDERS
+)
 SERIAL = ("structures", "highways", "lines")
 OUTPUT = c.label_file("automatic")
 PER_CASE = {key: c.label_file("auto-" + key.replace("_", "-")) for key in CASES}
@@ -103,7 +108,7 @@ def source_path(case):
         return reserve.reference(case)[0]
     if case in u.STANDARD:
         return lines.ALL[case]
-    if case in u.HISTORY:
+    if case in (*u.HISTORY, *REVIEW_HISTORY):
         return p.GROUPS["scan-" + base][0]
     return u.bridge.REFERENCES[base]
 
@@ -113,7 +118,7 @@ def references(case):
     if case in reserve.ALL:
         spec["targets"] = reserve.targets(case)
     if case.endswith("_degraded"):
-        sizes = p.raster_sizes(source_path(case)) if case in u.HISTORY else {}
+        sizes = p.raster_sizes(source_path(case)) if case in (*u.HISTORY, *REVIEW_HISTORY) else {}
         spec["targets"] = {
             k: scan.rotated_targets(t, sizes[k] if sizes else t["size"])
             for k, t in spec["targets"].items()
@@ -145,7 +150,7 @@ def load_panel(folder, case, stage=None, *, version=AUTOMATIC):
 
 def verify_rows(case, rows):
     """New sheets have a reference hash. Repeated sheets inherit the checked base hash."""
-    if case in u.HISTORY:
+    if case in (*u.HISTORY, *REVIEW_HISTORY):
         manifest = source_path(case)
         copies = case.endswith(tuple("_" + x for x in scan.RENDERS))
         for k, row in rows.items():
@@ -433,6 +438,7 @@ def compute(
     audit=None,
     output=None,
     include_rows=False,
+    include_repeats=False,
 ):
     check_reserve()
     main = bases(source)
@@ -500,6 +506,10 @@ def compute(
         )
     if not runs:
         require(saved["summary"] == c.fingerprint(report), "Changed automatic totals")
+    if include_rows and include_repeats:
+        for _, _, _, cases in c.old_groups():
+            for case in cases:
+                panels.setdefault(case, main[case])
     return (report, panels, review) if include_rows else report
 
 

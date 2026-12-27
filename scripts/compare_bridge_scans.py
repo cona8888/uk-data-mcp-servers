@@ -614,14 +614,14 @@ def owner(runs, summary):
     }, tests
 
 
-def legacy(runs, receipt):
+def legacy(runs, receipt, *, sides=SIDES):
     """Independent repeat of the previous 202 title cases, including its own National set."""
     reference = previous.receipt("drawing-scan", previous.FINAL)
     cases = reference["sets"].keys()
     diff = {}
     pairs = []
-    for side in SIDES:
-        if runs:
+    for side in sides:
+        if runs and (not receipt or side not in receipt):
             current = read(runs / f"legacy-{side}.json")
             require(
                 current["sets"].keys() == cases
@@ -635,6 +635,7 @@ def legacy(runs, receipt):
             }
         else:
             require(receipt[side].keys() == cases, "Missing legacy cases")
+            diff[side] = receipt[side]
             current = {"sets": {}}
             for case in cases:
                 rows = restore(reference["sets"][case]["rows"], receipt[side][case])
