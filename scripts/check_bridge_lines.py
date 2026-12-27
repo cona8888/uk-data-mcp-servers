@@ -99,7 +99,7 @@ def compact(data, result):
     if title is not None:
         title = {
             "drawing_id_sha256": nh.digest(title["drawing_id"].encode()),
-            "revision_sha256": nh.digest(title["revision"].encode()),
+            "revision_sha256": nh.digest(title["revision"].encode()) if title["revision"] else None,
             "bbox": title["bbox"],
             "revision_bbox": title["revision_bbox"],
         }
@@ -108,6 +108,7 @@ def compact(data, result):
         "status": "review",
         "title": title,
         "issues": result["issues"],
+        "manual_checks": result["manual_checks"],
         "dimensions": result["dimensions"],
     }
 

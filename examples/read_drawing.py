@@ -60,12 +60,16 @@ def show(doc):
     if doc.get("kind") == "bridge_scan_review":
         print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
         if cells := doc["title"]:
-            print(f"Drawing  {cells['drawing_id']}  Revision  {cells['revision']}  {cells['bbox']}")
+            issue = cells["revision"] or "unresolved"
+            print(f"Drawing  {cells['drawing_id']}  Revision  {issue}  {cells['bbox']}")
         for d in doc["dimensions"]:
             print(
                 f"{d['printed']}  {d['value_mm']} mm  {d['bbox']}"
                 f"  {d['unit_basis']}  {d['unit_bbox']}"
             )
+        for area in doc.get("manual_checks", []):
+            clockwise = -area["rotate_ccw"] % 360
+            print(f"Read manually  {area['bbox']}  {clockwise} deg CW")
         if doc["issues"]:
             print("Review flags   " + ", ".join(doc["issues"]))
         return

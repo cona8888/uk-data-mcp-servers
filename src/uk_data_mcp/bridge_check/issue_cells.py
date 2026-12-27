@@ -11,18 +11,19 @@ from ..assurance.recognition import PAGE, tess_words
 from ..assurance.ruled_scans import bands, profile, rules
 from .linework import ink, page_box
 
-_HEADING = re.compile(r"(?:DRAWING|DWG)(?:NUMBER|NO[.]?|REF[.]?)")
-_ISSUE = re.compile(r"(?:REV(?:ISION)?[.]?)")
+_HEADING = re.compile(r"(?:DRAWING|DWG)(?:NUMBER|NO[.]?|REF[.]?):?")
+_ISSUE = re.compile(r"REV(?:ISION)?[.]?:?")
 _NUMBER = re.compile(r"[A-Z0-9]{2,14}(?:-[A-Z0-9_]{1,19}){2,7}")
+_ARCHIVE = re.compile(r"(?:[A-Z]{0,3}[0-9]{4,10}[A-Z]?/[0-9]{2,5}(?:/[0-9A-Z]{2,6})?)")
 _SHORT = re.compile(r"(?:[A-Z][0-9]{2}|[A-Z][1-9]|[A-Z]|[1-9][0-9]?)")
 
 
-def frames(image):
+def frames(image, *, narrow=False):
     """Demand an adjacent short cell with a vertical separator spanning the row."""
     w, h = image.size
     x, y = round(0.81 * w), round(0.808 * h)
     corner = image.crop((x, y, w, h))
-    rows = rules(corner, fraction=0.57)
+    rows = rules(corner, fraction=0.38 if narrow else 0.57)
     for t, z in list(zip(rows, rows[1:]))[:-4:-1]:
         if not max(38, 0.010 * h) <= z - t <= 0.073 * h or z < corner.height * 0.61:
             continue
@@ -31,7 +32,7 @@ def frames(image):
             continue
         for a, b, c in zip(cols, cols[1:], cols[2:]):
             if (
-                b - a > max(0.074 * w, 2.15 * (z - t), 2.1 * (c - b))
+                b - a > max((0.046 if narrow else 0.074) * w, 2.15 * (z - t), 2.1 * (c - b))
                 and 0.35 * (z - t) <= c - b < 2.5 * (z - t)
                 and c > 0.63 * corner.width
             ):
@@ -146,8 +147,34 @@ def code(image, values, api):
             return prefix + "-" + suffix, "components"
 
 
+def _archive_number(image, box, engine):
+    """Slash-delimited references are easy to mistake for dates or scale ratios.
+
+    Require agreement on the whole reference including every separator.
+    The caller checks the headings in both cells before using this result.
+    """
+    reads = list(passes(image, box, engine))
+    if (
+        len(reads) >= 3
+        and len({v for v, _ in reads}) == 1
+        and max(q for _, q in reads) >= 77
+        and min(q for _, q in reads) >= 55
+        and _ARCHIVE.fullmatch(reads[0][0])
+    ):
+        return reads[0][0], "archive"
+
+
+def _frames(image):
+    seen = set()
+    for narrow in (False, True):
+        for box in frames(image, narrow=narrow):
+            if box not in seen:
+                seen.add(box)
+                yield box
+
+
 def inspect(image, engine, turn=0):
-    for n, (a, t, b, c, z) in enumerate(frames(image)):
+    for n, (a, t, b, c, z) in enumerate(_frames(image)):
         if n >= 4:
             return
         number = rows(image, (a + 4, t + 4, b - 4, z - 4))
@@ -158,15 +185,19 @@ def inspect(image, engine, turn=0):
             and text(image, rev[0], engine, re.compile(r"PROJECTREF[.]?NO[.]?"), 80)
         ):
             rev = rev[1:]
-        if len(number) not in (2, 5) or len(rev) != 2:
+        if len(number) not in (2, 5) or len(rev) not in (1, 2):
             continue
         if not text(image, number[0], engine, _HEADING, 68) or not text(
             image, rev[0], engine, _ISSUE, 67
         ):
             continue
-        reference = code(image, number[1:], engine)
-        issue = text(image, rev[1], engine, _SHORT, 65)
-        if reference and issue and drawing_identifier(reference[0]):
+        reference = code(image, number[1:], engine) if len(rev) == 2 else None
+        if not reference and len(number) == 2:
+            reference = _archive_number(image, number[1], engine)
+        if not reference or not drawing_identifier(reference[0]):
+            continue
+        issue = text(image, rev[1], engine, _SHORT, 65) if len(rev) == 2 else None
+        if issue or reference[1] == "archive":
             return {
                 "drawing_id": reference[0],
                 "revision": issue,

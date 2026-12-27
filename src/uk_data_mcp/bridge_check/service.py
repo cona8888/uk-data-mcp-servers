@@ -21,6 +21,7 @@ MESSAGES = {
 LIMITATIONS = [
     "These OCR leads need a visual check. Original drawing, revision, unit notes and exceptions govern.",
     "Every dimension is unassigned. Do not infer scale, clearances or an asset width from the linework.",
+    "Manual checks identify areas only. Read these on the original even if another tool suggests a value.",
     "No as-built decision, register update or acceptance of work. Missing readings do not establish absence.",
 ]
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import math
+import re
 from contextlib import closing
 
 from ..assurance import _pdf_worker as pdf_worker
@@ -130,12 +131,18 @@ def _mask_matches(page, expected):
     )
 
 
-def _preflight(data):
+def _strict(data, *, catalog_modes=None):
     import pypdf
 
     with pypdf.PdfReader(io.BytesIO(data), strict=True) as pdf:
         if pdf.is_encrypted or len(pdf.pages) != 1:
             raise RasterLimit("Single unencrypted sheet required")
+        if catalog_modes:
+            root = pdf.root_object
+            if root.get("/Type") != "/Catalog" or any(
+                root.get(key) != value for key, value in catalog_modes.items()
+            ):
+                raise RasterLimit("Unexpected viewer preference")
         page = pdf.pages[0]
         content = page.get_contents()
         stream = content.get_data() if content is not None else b""
@@ -152,12 +159,50 @@ def _preflight(data):
     return "ordinary", None
 
 
+def _preflight(data, issues=None):
+    """Some CAD exporters set both the layers pane and bookmarks on opening.
+
+    A repeated /PageMode is a viewer preference. Resolve ONLY that conflict
+    for strict inspection, preserving offsets and checking both names live
+    directly in the catalog. PDFium always opens the original, untouched file.
+    """
+    import pypdf
+
+    try:
+        return _strict(data)
+    except pypdf.errors.PdfReadError as exc:
+        message = str(exc)
+        if "Multiple definitions in dictionary" not in message or not message.endswith(
+            "for key /PageMode"
+        ):
+            raise
+        modes = re.findall(
+            rb"/PageMode[\x00\t\n\f\r ]+(/UseOC|/UseOutlines)(?=[\x00\t\n\f\r />])", data
+        )
+        if (
+            len(modes) != 2
+            or len(set(modes)) != 2
+            or data.count(b"/PageMode") != 2
+            or b"/PrevMode" in data
+        ):
+            raise
+        shape, size = _strict(
+            data.replace(b"/PageMode", b"/PrevMode", 1),
+            catalog_modes={"/PrevMode": modes[0].decode(), "/PageMode": modes[1].decode()},
+        )
+        if shape != "ordinary":
+            raise RasterLimit("Repeated preference on packed scan")
+        if issues is not None:
+            issues.append("check_pdf_view")
+        return shape, size
+
+
 def _pdf(data, issues):
     import pypdfium2 as pdf
 
-    shape, size = _preflight(data)
+    shape, size = _preflight(data, issues)
     with pdf.PdfDocument(data) as document:
-        if len(document) != 1:
+        if len(document) != 1 or pdf.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
             raise RasterLimit("Page count")
         with closing(document[0]) as page:
             w, h = page.get_size()

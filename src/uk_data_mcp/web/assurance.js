@@ -83,12 +83,15 @@
   }
   const guidance = {
     check_cad_strips: "The drawing contains many small CAD strips. Verify fine linework.",
+    check_pdf_view: "The PDF sets two opening views. Check layer visibility and annotations in the original.",
     check_reduced_mask: "A large monochrome image was reduced. Inspect the original at full resolution.",
     check_deskew: "OCR used a straightened copy. Check each position on the original.",
     check_contrast: "OCR used enhanced contrast. Check faint decimal points.",
     check_dimension_unit: "No repeated millimetre note for some figures. Check the units manually.",
     check_title_cells: "Some title cells were unreadable.",
     check_title_manually: "No complete drawing and revision pair. Check both on the sheet.",
+    check_detail_limit: "The detail search is incomplete. Review the remaining cross-sections directly.",
+    check_crop_limit: "Some close-ups are unavailable. Check the original at full resolution.",
     check_dimensions_manually: "No figure met the reading checks. Inspect the drawing manually.",
     check_linework: "The line search was incomplete. Review the original.",
     verify_title_block: "Compare title-block candidates with the original. These readings keep the review open.",
@@ -671,7 +674,7 @@
     const readings = get("bridge-readings");
     const location = get("bridge-location");
     location.textContent = "Positions run from 0 to 1000 across and down from the top left.";
-    function locate(title, text, box) {
+    function locate(title, text, box, rotation = 0) {
       const button = make("button", title);
       button.type = "button";
       button.setAttribute("aria-label", title + " for " + text);
@@ -685,14 +688,31 @@
           ctx.strokeRect(left*w-3,top*h-3,(right-left)*w+6,(bottom-top)*h+6);
         }
         location.textContent = text + " · " + title + " · " + box.join(", ");
-        sheet.scrollIntoView?.({block:"nearest"});
+        const token = [...box,rotation].join(",");
+        const pixels = doc.crops?.[token];
+        if (typeof pixels === "string" && /^iVBORw0KGgo[A-Za-z0-9+/]{1,74000}={0,2}$/.test(pixels)) {
+          const detail = make("img");
+          detail.alt = title + " on the working sheet. Check units and adjacent notes on the original.";
+          detail.src = "data:image/png;base64," + pixels;
+          location.append(detail);
+          const toggle = make("button","Boost close-up contrast","preview-contrast");
+          toggle.type = "button";
+          toggle.setAttribute("aria-pressed","false");
+          toggle.addEventListener("click",() => {
+            const on = !detail.classList.contains("boost-ink");
+            toggle.setAttribute("aria-pressed",String(on));
+            detail.classList.toggle("boost-ink",on);
+          });
+          location.append(toggle);
+        }
+        location.scrollIntoView?.({block:"nearest"});
       });
       return button;
     }
     if (doc.title) {
-      const title = doc.title.drawing_id + " · Revision " + doc.title.revision;
-      const card = row(make("strong", title),locate("Number",title,doc.title.bbox),
-        locate("Revision",title,doc.title.revision_bbox));
+      const title = doc.title.drawing_id + " · Revision " + (doc.title.revision || "unresolved");
+      const card = row(make("strong", title),locate("Number",title,doc.title.bbox,doc.title.rotate_ccw),
+        locate("Revision",title,doc.title.revision_bbox,doc.title.rotate_ccw));
       if (doc.title.format === "components") card.append(make("small",
         "Joined from two printed rows. Check separators and all components."));
       readings.append(card);
@@ -700,9 +720,17 @@
     for (const [i,d] of doc.dimensions.entries()) {
       const name = "Figure " + (i+1) + " · " + d.printed + " (" + d.value_mm + " mm)";
       const buttons = make("div");
-      buttons.append(locate("Figure",name,d.bbox),locate(d.line_type === "leader" ? "Leader" : "Arrows",name,d.line_bbox));
+      buttons.append(locate("Figure",name,d.bbox,d.rotate_ccw),locate(d.line_type === "leader" ? "Leader" : "Arrows",name,d.line_bbox));
       if (d.unit_basis === "general_note") buttons.append(locate("Unit note",name,d.unit_bbox));
       readings.append(row(make("strong",name),buttons));
+    }
+    if (doc.manual_checks?.length) {
+      readings.append(make("h3","Read these areas manually"),make("p",
+        "The highlighted areas may contain damaged figures. They add no automatic readings. Use the original sheet to check each one."));
+      for (const [i,area] of doc.manual_checks.entries()) {
+        const name = "Area " + (i+1);
+        readings.append(row(make("strong",name),locate("Show area",name,area.bbox,area.rotate_ccw)));
+      }
     }
     get("bridge").hidden = false;
   }

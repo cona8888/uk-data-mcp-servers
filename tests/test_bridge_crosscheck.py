@@ -17,7 +17,7 @@ from test_drawing_page import fixture as report
 from test_title_block import sheet
 
 from uk_data_mcp.assurance import _pdf_worker, recognition
-from uk_data_mcp.bridge_check import _worker, issue_cells, linework, raster, service, web
+from uk_data_mcp.bridge_check import _worker, archive, issue_cells, linework, raster, service, web
 from uk_data_mcp.civil_server import create_server, invoke
 from uk_data_mcp.webapp import create_app
 
@@ -198,6 +198,124 @@ def test_only_one_bounded_sheet():
     for data in [report(), report(encrypted=True), tiff(frames=2)]:
         with pytest.raises(raster.RasterLimit):
             raster.render(data, [])
+
+
+def duplicate_setting(*, nested=False, conflict=False):
+    # Write a valid xref first. Rename a placeholder without shifting bytes.
+    output = io.BytesIO()
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=800, height=500)
+    target = page if nested else writer.root_object
+    target[NameObject("/PrevMode")] = NameObject("/UseOC")
+    target[NameObject("/PageMode")] = NameObject("/UseOutlines")
+    if conflict:
+        target[NameObject("/CopyMode")] = NameObject("/TwoPageLeft")
+        target[NameObject("/PageView")] = NameObject("/TwoPageRight")
+    writer.write(output)
+    return output.getvalue().replace(b"/PrevMode", b"/PageMode").replace(b"/CopyMode", b"/PageView")
+
+
+def test_conflicting_viewer_panes_are_checked_in_catalog_only():
+    from pypdf.errors import PdfReadError
+
+    raw = duplicate_setting()
+    issues = []
+    with pytest.raises(PdfReadError):
+        raster._strict(raw)
+    assert raster._preflight(raw, issues) == ("ordinary", None)
+    assert issues == ["check_pdf_view"]
+    for unsafe in (
+        duplicate_setting(nested=True),
+        duplicate_setting(conflict=True),
+        raw.replace(b"/UseOC", b"/Other"),
+        raw.replace(b"/PageMode", b"/PageView"),
+    ):
+        with pytest.raises((PdfReadError, raster.RasterLimit)):
+            raster._preflight(unsafe, [])
+
+
+def test_archive_cells_use_both_labels_and_do_not_repair_characters(monkeypatch):
+    im = Image.new("L", (530, 252), 255)
+    monkeypatch.setattr(issue_cells, "_frames", lambda image: iter([(310, 203, 472, 502, 247)]))
+    blocks = {
+        (314, 207, 468, 243): [(314, 207, 468, 215), (314, 219, 468, 241)],
+        (476, 207, 498, 243): [(476, 207, 498, 215)],
+    }
+    values = {"header": "DRAWINGNO.:", "number": "123456A/010", "rev": "REVISION:"}
+    monkeypatch.setattr(issue_cells, "rows", lambda im, box: list(blocks[box]))
+
+    def passes(im, box, engine, **kwargs):
+        name = "rev" if box[0] == 476 else "number" if box[1] == 219 else "header"
+        value = values[name]
+        return [
+            (value, 87),
+            (value, 93),
+            (values.get("conflict", value) if name == "number" else value, 88),
+        ]
+
+    monkeypatch.setattr(issue_cells, "passes", passes)
+    title = issue_cells.inspect(im, None)
+    assert title["drawing_id"] == "123456A/010" and title["revision"] is None
+    values["header"] = "DATE"
+    assert issue_cells.inspect(im, None) is None
+    values["header"] = "DRAWINGNUMBER"
+    values["rev"] = "SCALE"
+    assert issue_cells.inspect(im, None) is None
+    values["rev"] = "REV"
+    values["conflict"] = "123456A/018"
+    assert issue_cells.inspect(im, None) is None
+
+
+def test_archive_pair_must_recur_at_same_position():
+    number = {"key": "drawing_id", "value": "123/B/456", "bbox": [810, 940, 919, 957]}
+    rev = {"key": "revision", "value": "AC", "bbox": [935, 940, 967, 957]}
+    cells = [number, rev]
+    assert archive.repeated_title([cells, []]) is None
+    assert archive.repeated_title([cells, [number, dict(rev, value="AB")]]) is None
+    assert archive.repeated_title([cells, [number, dict(rev, bbox=[932, 919, 967, 957])]]) is None
+    assert archive.repeated_title([cells, [rev, number]]) is None
+    assert archive.repeated_title([cells, cells, []])["revision"] == "AC"
+
+
+def test_incomplete_digits_only_produce_manual_locations(monkeypatch):
+    from uk_data_mcp.assurance import scan_callouts as calls
+    from uk_data_mcp.assurance.title_block import Word
+
+    def regions(*args):
+        if not args[2]:
+            for i in range(9):
+                a = 143 + i * 60
+                yield calls._road, (a, 180, a + 33, 195), (a + 49, 180, a + 164, 195), 201
+
+    monkeypatch.setattr(calls, "_regions", regions)
+    monkeypatch.setattr(
+        archive.rules.Panel, "line", lambda *args: [Word("639)", 150, 180, 188, 194, 89)]
+    )
+    issues = []
+    areas = list(archive.details(Image.new("L", (1000, 600), 255), None, issues))
+    assert len(areas) == archive.MAX_DETAILS
+    assert areas[0] == {"bbox": [143, 300, 307, 339], "reason": "read_original", "rotate_ccw": 0}
+    assert all("printed" not in item and "value_mm" not in item for item in areas)
+    assert issues == ["check_detail_limit"]
+
+
+def test_bounded_previews_omit_metadata_and_follow_reading_direction():
+    im = Image.new("L", (1800, 1300), 255)
+    im.info["comment"] = "do not copy"
+    item = {"bbox": [210, 62, 229, 200], "rotate_ccw": 270}
+    checks = {"title": None, "dimensions": [], "manual_checks": [item, item]}
+    crops = _worker._evidence(im, checks)
+    assert list(crops) == ["210,62,229,200,270"]
+    with Image.open(io.BytesIO(base64.b64decode(next(iter(crops.values()))))) as cut:
+        assert cut.width > cut.height and "comment" not in cut.info
+    assert (
+        len(
+            _worker._evidence(
+                im, dict(checks, manual_checks=[{"bbox": [i, 62, 300, 264]} for i in range(99)])
+            )
+        )
+        <= 36
+    )
 
 
 def test_cad_allowance_counts_all_glyph_masks_including_repeats():

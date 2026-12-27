@@ -69,6 +69,8 @@ async function harness(inspect=drawing) {
       return {ok:true,blob:async()=>file(url.split("/").at(-1))};
     }
     const cross = {kind:"bridge_scan_review",overview:"png",sha256:"abc",issues:["check_deskew"],
+      manual_checks:[{bbox:[764,230,784,248],rotate_ccw:270,reason:"read_original"}],
+      crops:{"764,230,784,248,270":"iVBORw0KGgo1234","45,98,56,119,0":raw},
       title:{drawing_id:raw,revision:"A01",bbox:[900,930,950,983],revision_bbox:[950,930,980,983],format:"components"},
       dimensions:[{printed:"2.4m",value_mm:"2400",bbox:[164,190,180,203],line_bbox:[25,210,250,213],unit_basis:"printed_suffix"},
         {printed:"234",value_mm:"234",bbox:[45,98,56,119],line_bbox:[27,121,78,124],line_type:"leader",
@@ -547,6 +549,17 @@ test("A bridge cross-check highlights the figure, note and title outside standar
   assert.match(n["bridge-location"].textContent,/Unit note.*608, 782, 807, 795/);
   await n["bridge-readings"].children[0].children[2].click();
   assert.match(n["bridge-location"].textContent,/Revision.*950, 930, 980, 983/);
+  await n["bridge-readings"].children.at(-1).children[1].click();
+  assert.match(n["bridge-location"].textContent,/Area 1.*764, 230, 784, 248/);
+  const closeup=n["bridge-location"].children.at(-2);
+  assert.equal(closeup.src,"data:image/png;base64,iVBORw0KGgo1234");
+  const button=n["bridge-location"].children.at(-1);
+  await button.click();
+  assert.equal(closeup.classList.contains("boost-ink"),true);
+  await button.click();
+  assert.equal(closeup.classList.contains("boost-ink"),false);
+  await card.children[1].children[0].click();
+  assert.equal(n["bridge-location"].children.length,1);
   faults.push("No OCR");
   await n["bridge-read"].click();
   assert.match(n.message.textContent,/No OCR/);
