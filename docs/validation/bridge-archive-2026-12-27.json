@@ -1,0 +1,857 @@
+{
+  "files": {
+    "frb-end": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/truss-end-links/1-aip-strengthening-of-end-link-brackets-issue-3-2010/",
+      "bytes": 2207662,
+      "total": 40,
+      "pages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "kind": "drawing",
+      "sha256": "9e094a3f1b4b1c19847d010587e6c1faf38e9196cdf98f3ed06990cbf7927c89",
+      "text_layer": false,
+      "group": "forth_only",
+      "known_project": true
+    },
+    "frb-study": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/truss-end-links/7-79866-feasibility-study-isd-links-december-20092/",
+      "bytes": 2082340,
+      "total": 53,
+      "pages": [
+        49,
+        53
+      ],
+      "kind": "drawing",
+      "sha256": "2618d65d8beef64cd8c96d6aa34ffed36cb53a9d45281c1bb15b48de34f0e18f",
+      "text_layer": false,
+      "group": "forth_only",
+      "known_project": true
+    },
+    "frb-joint": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5127603-002-aip-roller-shutter-joints-rev-c/",
+      "bytes": 3594818,
+      "total": 36,
+      "pages": [
+        27
+      ],
+      "kind": "drawing",
+      "sha256": "b72d0fe778269b0ea2ce739eb96ba4e310570264c1f3cb20004da4e04fc56453",
+      "text_layer": true,
+      "group": "forth_only",
+      "known_project": true
+    },
+    "frb-extract": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5032119-125-002-rev-a/",
+      "bytes": 465986,
+      "total": 40,
+      "pages": [
+        32,
+        33,
+        34
+      ],
+      "kind": "drawing",
+      "sha256": "7b0a256d72d823f7d3782a44f48569c2989ced9af7c127f57a29a54b3fb112ad",
+      "text_layer": true,
+      "group": "report_controls",
+      "known_project": true
+    },
+    "str-916": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000916-Appendix%202.0%20H%20-%20Northside%20Bridge%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 11609564,
+      "total": 52,
+      "pages": [
+        25,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "kind": "drawing",
+      "sha256": "1a3365ed39710a0fa08b60b5dccf397dcf3e837513241df16c41d75a70551dfe",
+      "text_layer": false,
+      "group": "next_a1",
+      "continuation": true,
+      "known_project": true
+    },
+    "str-942": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000942-Appendix%202.0%20J%20%20Eighton%20Lodge%20North%2C%20Slip%20Road%20and%20South%20Underbridges%20%28WQ%202.0.4%29.pdf",
+      "bytes": 20553862,
+      "total": 112,
+      "pages": [
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "kind": "drawing",
+      "sha256": "9ac39dee44b6bc0a4edf43cd8e417cec0b81b8644ddfb9199a77cb3eae2e3ef7",
+      "text_layer": false,
+      "group": "next_a1",
+      "continuation": true,
+      "known_project": true
+    },
+    "s5-a2": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2024/11-a/foi-202400436810/documents/eir-202400436810---information-released---annex/eir-202400436810---information-released---annex/govscot%3Adocument/EIR%2B202400436810%2B-%2BInformation%2BReleased%2B-%2BAnnex.pdf",
+      "bytes": 7973802,
+      "total": 17,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "756929d365d99c1f584695df8ec6dae4e3066bc92abff582710fe983797bdc17",
+      "text_layer": true,
+      "group": "next_scotland",
+      "continuation": true,
+      "known_project": true
+    },
+    "s5-b3": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2020/02/foi-20-00062/documents/foi-20-00062---annex-c---geotechnical-study-documents/foi-20-00062---annex-c---geotechnical-study-documents/govscot%3Adocument/FOI-20-00062%2B-%2BAnnex%2BC%2B-%2BGeotechnical%2BStudy%2Bdocuments%2B-%2Breduced.pdf",
+      "bytes": 19379952,
+      "total": 125,
+      "pages": [
+        32
+      ],
+      "kind": "drawing",
+      "sha256": "ff0acdd6a00e6df7fb2bdf64aa06f1e5f3cebef79326f7b6df8521c7ed5fb01c",
+      "text_layer": true,
+      "group": "next_scotland",
+      "continuation": true,
+      "known_project": true
+    }
+  },
+  "targets": {
+    "frb-end@26": {
+      "drawing_id_sha256": "bddcfd40de1725eb8ce6081af79d003dfcb8af26c99c422e4248a9ae4055e78f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "End link loads, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "507707c301c6e96d543f5919116ee927418fa14bad016995284b1e47cdceeec0"
+    },
+    "frb-end@27": {
+      "drawing_id_sha256": "5626284987a754126f38cb311f736a8971e9a936a1f75d184ee7711aff71cd70",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "End link loads, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "fd0b2cafc09ad1bbf7bcc6955cc0e3014e24d4c57c8bc4a951b7403cf7921fd3"
+    },
+    "frb-end@28": {
+      "drawing_id_sha256": "e1724050c51fad1a7742f1cb2619e804b634881322b331046ea9f17b8e52f096",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "End link loads, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f02989ddda6b54c03f9b009e9682c0eef8beeeb9831a2652a1c113310a97a767"
+    },
+    "frb-end@29": {
+      "drawing_id_sha256": "251a28583388be71c72adff8a50fa3bc3a9c87cda026c6341827fc5976603539",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "End link loads, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "fda6ae971477d1782fcdd041f2da5fc2538433bc6626df02f9c5daa8dff21973"
+    },
+    "frb-end@30": {
+      "drawing_id_sha256": "a59367b7a81344425f3f04c1c4efd934a3c516173896065f48358c3aaa337246",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "8750",
+          "centre": [
+            137,
+            297
+          ]
+        }
+      ],
+      "note": "Note 4 states that the original construction records are not as built. This sheet is for approval.",
+      "scan": true,
+      "negated": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "d4d0abe0bb75edbd271f92d7355bc41d0c2aad3d992dbb494eac774549571bf4"
+    },
+    "frb-end@31": {
+      "drawing_id_sha256": "41a5899a852c15b892a4899e8946e074fa85c6c8a61158f0d886cc1ab7717125",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2476",
+          "centre": [
+            130,
+            311
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2193",
+          "centre": [
+            284,
+            311
+          ]
+        }
+      ],
+      "note": "Note 4 states that the original construction records are not as built. This sheet is for approval.",
+      "scan": true,
+      "negated": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5fceef48370542fe295a5b7218142081429e93c944409d4363afa485105b113d"
+    },
+    "frb-end@32": {
+      "drawing_id_sha256": "1c0103a1add43f14135d65da1e2ff2119bd0e774de0e72a3b029f209c6e81c7f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Note 4 states that the original construction records are not as built. This sheet is for approval.",
+      "scan": true,
+      "negated": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "443f369f4a2d31468d6d7b78a991b8ced8662b15c0e94c10f9f0c1fc64122f8f"
+    },
+    "frb-end@33": {
+      "drawing_id_sha256": "e2d0e6f0bc1e13613fd7acccd3043fd4167625912e04fe0d78ef0973577584e3",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1087",
+          "centre": [
+            636,
+            45
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "12",
+          "centre": [
+            537,
+            212
+          ]
+        }
+      ],
+      "note": "Note 4 states that the original construction records are not as built. This sheet is for approval.",
+      "scan": true,
+      "negated": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9a791ca0c8173dd0dcb88034948f6e815d37276294a9bb12c1cb6365c66adf6e"
+    },
+    "frb-end@34": {
+      "drawing_id_sha256": "0d8675aee7ebf58567e417502a18ceb15f9503af79b7e18c9421f8c06579cb8f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Proposed construction sequence, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ad750868dd6dbd114aa2e990bf75a85e1a5909de34d22b42adcf13d1fc8c6b17"
+    },
+    "frb-end@35": {
+      "drawing_id_sha256": "27c2875a3b3cc41ebd712544b5901d44cec438c8fa59a76d0e7c3c563452186b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Proposed construction sequence, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "93886b0a58cffa70ae8c9e9638bd6b7910661c8a9c33f542626cbc8db89c732b"
+    },
+    "frb-end@36": {
+      "drawing_id_sha256": "919f789cd30d94ad3b52472ed3326f08e97d1edd212eb1a4dc1b4bdbde297721",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Proposed construction sequence, for approval.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ade01690bf6a7e321b78ed0cc1e2301981b269a5e9de2fee0e78da98ceff7d32"
+    },
+    "frb-study@49": {
+      "drawing_id_sha256": "903be3608306db599a17fa78d2af82cd42062cd227b11f87677c4d26660c08ed",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Stamped in progress.",
+      "scan": true,
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f11f8403d38ee04ea1a58b12b9eb2507a8fd53b31bcfe3289547e21d292b70d4"
+    },
+    "frb-study@53": {
+      "drawing_id_sha256": "4f6dd53e656abef735bf87a943898592542d3449512a1452c2621adbcfe76bbc",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Preliminary option.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "57cf08771eebadd83b41def98caf201f6af3bad68e0dcd94c7891da8340d7c3d"
+    },
+    "frb-joint@27": {
+      "drawing_id_sha256": "a65519761b2f16b96f0bc7babc32599dfb524a23035cf14b8f7941372479b0d7",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Joint replacement for approval in principle. Units for the bare dimension chain are not confirmed on this sheet.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b6cf57f833d39dc98eabadc20108387742dcd6bf30daab537ebac52445e48fc7"
+    },
+    "frb-extract@32": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Forth Road Bridge. Rotated detail reproduced within a report. No issued title panel on this page.",
+      "non_drawing": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ef671281ace807c282a765350175b755be8eee78a88b0ed40bd8f4c5d76bb6f4"
+    },
+    "frb-extract@33": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Forth Road Bridge. Rotated detail reproduced within a report. No issued title panel on this page.",
+      "non_drawing": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4040d4453167fe3e748b9d5a36d107a9c5fc8e5ee9aa19b2dd5e7fd8df0389b5"
+    },
+    "frb-extract@34": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Forth Road Bridge. Rotated detail reproduced within a report. No issued title panel on this page.",
+      "non_drawing": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0c64508caf0053af98f23909988c6da2839ba6e470fee39d142f1301575acfcb"
+    },
+    "str-916@25": {
+      "drawing_id_sha256": "9cf9f0e15374f8a1d1c3b721e0dbf902846f0e07021ea56a87113108a8219a0f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Northside repair detail.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "67bcd55e67ac4ae30e63ef53e208382e624212bc3dfeed232b0a4af6acc24e05"
+    },
+    "str-916@30": {
+      "drawing_id_sha256": "5292b41532712683409fec74af35180ea27fe6b47727b0f2185d27a2616a2e3c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "78db1d179bf5c21e86af1a65d7349669e84518fc2c8127ee76944ec2f27b94f4"
+    },
+    "str-916@31": {
+      "drawing_id_sha256": "ed21cc1713c9613a670f131edcc58870d3087226882c89ed38a55f875bd5204f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "fa8f373cb441315746c9f64767ae042ea46cc5aba062b26d9e30f2d04b0c7993"
+    },
+    "str-916@32": {
+      "drawing_id_sha256": "974b7bca0c6b3ae7a4668bb83b68b70650040345956db3ea9cad2ca7a02d4dc0",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "8e65a296f5787bb3b4082e8eaddacc566926157f2aa4189efeb08be733bb1d95"
+    },
+    "str-916@33": {
+      "drawing_id_sha256": "6999e0860514526afefc1ad27e4d7e10e63d5a0700181602c5d425233cfb19d9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "83020b895fba95e8e640b5a18076361a88fba6e49f66dea6d75de98cc943591c"
+    },
+    "str-916@34": {
+      "drawing_id_sha256": "b29098d412f38dfeb234a9c1a76797bc0a2e52dcdfffe957cbadd0ebdb890a72",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "66369c0c733f16239a44f0ec767e60fc7106f5065558d62fabb0ad2028edc100"
+    },
+    "str-916@35": {
+      "drawing_id_sha256": "82232183032c0cad8240bbe0c7223440f9a6f35b6cbdbc2950553c54196d4f5d",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "def1561b4b6da4a23c06f1e3b74d737332b5d2bee760de5f3ac422c2e4f4ba77"
+    },
+    "str-916@36": {
+      "drawing_id_sha256": "278092655d09c1972ec584f38da4f9102587be7fb193a52eb9577a04ddcb6dec",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial Northside sheet. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1fb11c3ca43a1cbf546b73f06405492db927c2babf0fb1060f35e3485b0b4b5d"
+    },
+    "str-942@64": {
+      "drawing_id_sha256": "b84279afa03aed52ec9b5ae740fd40b3af054d747e142f9d03d13d11f9847ae5",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial underbridge record. Suffix in the number box stays part of the identifier. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e1ef571c155479ee7271fc3a6c38aaf8d5e5a347c6410ad6002b018e8ee8025d"
+    },
+    "str-942@65": {
+      "drawing_id_sha256": "9ed4459fc203ff796dbd15e13cf5ba32a61e1bbcf9bcc0c3560ee87a1544d7d5",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial underbridge record. Suffix in the number box stays part of the identifier. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2c8a26e7f73b12a5e92a8c661dceead1efd03c52788dfaabc470461721164172"
+    },
+    "str-942@66": {
+      "drawing_id_sha256": "9b234ab8c638156988a70d0c8726d50b9425086b89cfa32e93f793cca5141ab2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial underbridge record. Suffix in the number box stays part of the identifier. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "48938009e5cf88c7da5d9d8a1cc3f0078af375cfa655c2e34a7de68769f9e557"
+    },
+    "str-942@67": {
+      "drawing_id_sha256": "0823c743b43ea544511e9b603428e869a62c152a6802af2c5edf19affdcf90f9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial underbridge record. Suffix in the number box stays part of the identifier. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "86f1a26714bbd356df9c610349a6aaf0e8b34116776278b741d6ecf6bbd603a7"
+    },
+    "str-942@68": {
+      "drawing_id_sha256": "a9e5c1a6170dee08d815d0d12942949810402639e3dd65e5a1a5fc9e02d0b4c2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial underbridge record. Suffix in the number box stays part of the identifier. No separate issue.",
+      "scan": true,
+      "highways": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "4da82338e0f30e00c10244fc70ac1afc9358b1d6792acb9085f1ea519991ff87"
+    },
+    "s5-a2@2": {
+      "drawing_id_sha256": "997b9d7ecf84f3ebde071cb1b6891422af11aaa8450d6d857b72c3c69728ee39",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            909,
+            56
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway details. Boxed record mark near upper right.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b682f7258e50cfe8562ea7522d932d367c85e7a8a9c449d87c27c79f2a323ebe"
+    },
+    "s5-a2@3": {
+      "drawing_id_sha256": "e0a6d7d98cd4998880049b2accfd8ae1883151251c6d13ef85bf0d01b4359478",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            909,
+            56
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway details. Boxed record mark near upper right.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6dc5144959bb9da67fb4635c2fd746dd1a19f5439d1fdf2d0e047bf0cc104682"
+    },
+    "s5-a2@4": {
+      "drawing_id_sha256": "68068c1aabc0504cecf04d8237db9145f3dc19dcd02f72e4a292d9ce6c73e7b9",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            909,
+            56
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway details. Boxed record mark near upper right.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4ceabfa83b43b0f6dad44192b2bc964cf7a95ec14f79e239241d75a2807f65c6"
+    },
+    "s5-a2@5": {
+      "drawing_id_sha256": "632987df6580ad74e3e62caeda06c9e4bfb76259c4d1348d8411e266e0202704",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            909,
+            56
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Motorway details. Boxed record mark near upper right.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "471b00f7f1545328edd1d9d7f34c43d0d68ca0eca3fd300c558c601e58f84f1a"
+    },
+    "s5-a2@6": {
+      "drawing_id_sha256": "7a615f24c9d0af75206441bbf6676d6394557b2c57f5827b4d54844e44b6f76c",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            909,
+            56
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            157,
+            129
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            354,
+            129
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "325",
+          "centre": [
+            108,
+            177
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "325",
+          "centre": [
+            305,
+            177
+          ]
+        }
+      ],
+      "note": "A known kerb detail from the earlier image-only copy, here with PDF text. Conditional bedding specification. Retained as a repeated-identifier control.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "00daca87142e5af3cdb12765881b4c41e5614c436ddedc57649a9b98d519ed54",
+      "known_identifier": true
+    },
+    "s5-a2@10": {
+      "drawing_id_sha256": "9e9b31e0fd64e3744ee3bacbddc044c40d3aa6f22e38a2e8e22b099c1d173921",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            914,
+            56
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "16000",
+          "centre": [
+            600,
+            359
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "9000",
+          "centre": [
+            653,
+            378
+          ]
+        }
+      ],
+      "note": "Motorway details. Boxed record mark near upper right.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "02409d175977e8b00b988ccdff4c2f7cd8be7a75a4c4c124028253be854b1bc7"
+    },
+    "s5-b3@32": {
+      "drawing_id_sha256": "1bac229da3e55ddf7bae0456831341f762f7f4b73b776386f94677575e13e2f7",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            878,
+            708
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Foveran additional drainage works. Status field reads AS BUILT, latest revision field reads B.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "22c475f34a66d5d4667d33906f2687e23a9cb6e1e978cadc9d213a55e44aec29"
+    }
+  }
+}
