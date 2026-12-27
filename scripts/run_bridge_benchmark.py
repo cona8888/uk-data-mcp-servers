@@ -1,6 +1,6 @@
 """Run selected Groundwork checks, one batch at a time, with the installed reader.
 
-Use one environment per reader. Save both sides under the same new output directory.
+Use one environment per reader. Give the automatic reader its own results directory.
 The default is the short owner check. The full replay may take several days.
 See docs/validation/bridge-review.md. No downloads without --fetch.
 """
@@ -14,8 +14,10 @@ import sys
 from pathlib import Path
 
 if __package__:
+    from . import check_bridge_reserve as reserve
     from . import compare_bridge_scans as compare
 else:
+    import check_bridge_reserve as reserve
     import compare_bridge_scans as compare
 
 bridge, require = compare.bridge, compare.require
@@ -27,6 +29,9 @@ SUITES = (
     "confirmation",
     "challenge",
     "archive",
+    "reserve",
+    "lines",
+    "extension",
     "copies",
     "repeat",
     "repeat-copies",
@@ -44,22 +49,44 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
-    require(matches, "Unknown assurance modules. Install one of the documented commits.")
+    if not matches:
+        reserve.update.identity()
+        return "automatic"
     return matches[0]
 
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
-    require(side in compare.READERS, "Unknown reader")
+    require(side in {*compare.READERS, "automatic"}, "Unknown reader")
     require(set(suites) <= {*SUITES, "all"} and suites, "Unknown suite")
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
     if "owner" in chosen and side != "trial":
-        yield f"national-{side}", "check_public_highways", [], "owner"
-        yield f"width-{side}", "check_public_width", [], "owner"
-        if side == "after":
+        suffix = "after" if side == "automatic" else side
+        yield f"national-{suffix}", "check_public_highways", [], "owner"
+        yield f"width-{suffix}", "check_public_width", [], "owner"
+        if side in ("after", "automatic"):
             yield "large", "check_large_drawings", [], "owner"
+    if side == "automatic":
+        for case in reserve.update.CASES:
+            name, _, suffix = case.partition("_")
+            if name == "stops":
+                continue
+            if name == "structures":
+                suite = "structures"
+            elif case in reserve.update.HISTORY:
+                suite = "repeat-copies" if suffix else "repeat"
+            else:
+                suite = "copies" if suffix else name
+            if suite in chosen:
+                yield case, "check_bridge_update", [case], "root"
+        if "reserve" in chosen:
+            for case in reserve.CASES:
+                yield case, "check_bridge_reserve", [case], "root"
+        if "stops" in chosen:
+            yield "stops", "check_bridge_update", ["stops"], "root"
+        return
     if side != "trial":
         for _, _, copies, cases in compare.old_groups():
             if cases[0].partition("_")[0] == "structures":
@@ -78,6 +105,14 @@ def jobs(side, suites):
             continue
         if ("copies" if suffix else root) in chosen:
             yield f"{case}-{side}", "check_bridge_scans", [case], "root"
+    if side != "trial":
+        for case in reserve.update.STANDARD:
+            name, _, suffix = case.partition("_")
+            if ("copies" if suffix else name) in chosen:
+                yield f"{case}-{side}", "check_bridge_lines", [case, "--standard"], "root"
+        if "reserve" in chosen:
+            for case in reserve.CASES:
+                yield f"{side}/{case}", "check_bridge_reserve", [case], "root"
     # Run this selected diagnostic alone. Never insert retries into the first pass.
     if "stops" in chosen and side != "trial":
         yield f"stops-{side}", "check_bridge_scans", ["stops"], "root"
@@ -94,7 +129,11 @@ def commands(side, suites, out, cache, fetch=False):
             "--cache",
             str(folder),
             "--out",
-            str(filename),
+            str(
+                filename.parent
+                if program in {"check_bridge_update", "check_bridge_reserve"}
+                else filename
+            ),
         ]
         if fetch and program != "check_public_width":
             command.append("--fetch")
@@ -114,7 +153,12 @@ def main():
     args = parser.parse_args()
     try:
         side = installed()
-        print(f"Testing {side}  {bridge.READERS[compare.READERS[side]]}", flush=True)
+        sha = (
+            reserve.update.REVISION
+            if side == "automatic"
+            else bridge.READERS[compare.READERS[side]]
+        )
+        print(f"Testing {side}  {sha}", flush=True)
         for name in bridge.REFERENCES:
             compare.check_manifest(name)
         plan = list(commands(side, args.suites, args.out, args.cache, args.fetch))
@@ -129,7 +173,10 @@ def main():
                 continue
             print("Running", filename, flush=True)
             subprocess.run(command, check=True)
-            require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
+            if side == "automatic":
+                reserve.update.identity()
+            else:
+                require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
     except (OSError, ImportError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 

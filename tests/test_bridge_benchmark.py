@@ -58,7 +58,8 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         assert len(jobs) == len(planned[side])
         for f, command in jobs:
             assert Path(command[1]).is_file()
-            assert command[command.index("--out") + 1] == str(f)
+            dest = f.parent if f.stem.startswith("reserve") else f
+            assert command[command.index("--out") + 1] == str(dest)
             assert ("--fetch" in command) == (not f.stem.startswith("width-"))
             if f.stem.startswith("national-"):
                 assert Path(command[command.index("--cache") + 1]).name == "highways-20261223"
@@ -68,7 +69,7 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         f"{k}-trial" for k in bench.bridge.CASES if k.startswith("challenge")
     }
     assert planned["after"] == {
-        *(s.removesuffix("before") + "after" for s in planned["before"]),
+        *(s.replace("-before", "-after") for s in planned["before"]),
         "large",
     }
     assert {"national-before", "width-before", "confirmation-before"} <= planned["before"]
@@ -77,6 +78,34 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         list(runner.jobs("trial", ["confirmation"]))
     for _, cmd in runner.commands("after", ["owner"], tmp_path, tmp_path):
         assert "--fetch" not in cmd
+
+
+def test_automatic_replay_plan_has_separate_reference_and_repeat_checks(tmp_path):
+    commands = list(runner.commands("automatic", ["all"], tmp_path, tmp_path))
+    names = [path.stem for path, _ in commands]
+    expected = {
+        *runner.reserve.CASES,
+        *runner.reserve.update.CASES,
+        "large",
+        "width-after",
+        "national-after",
+    }
+    assert len(names) == len(expected)
+    assert set(names) == expected
+    assert names[-1] == "stops"
+    for path, args in commands:
+        assert Path(args[1]).is_file() and "--fetch" not in args
+        target = (
+            path.parent
+            if path.stem in {*runner.reserve.CASES, *runner.reserve.update.CASES}
+            else path
+        )
+        assert Path(args[args.index("--out") + 1]) == target
+    reserve = list(runner.commands("automatic", ["reserve"], tmp_path, tmp_path))
+    assert [f.stem for f, _ in reserve] == list(runner.reserve.CASES)
+    assert all(
+        "--standard" in args for _, args in runner.commands("before", ["lines"], tmp_path, tmp_path)
+    )
 
 
 def test_wrong_installed_reader_or_transport_is_rejected():

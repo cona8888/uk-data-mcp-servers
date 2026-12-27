@@ -78,12 +78,22 @@ async def replay(cache, fetch=False, *, copies=False):
     bridge.check_ocr()
     sha = bridge.reader_hash()
     stage = next((key for key, v in comparison.READERS.items() if v == sha), None)
-    require(stage in STAGES, "Unrecognised reader")
+    if stage is None:
+        if __package__:
+            from . import check_bridge_update as update
+        else:
+            import check_bridge_update as update
+
+        version = update.identity()
+        sources = SOURCES
+        stage = "automatic"
+    else:
+        version = {"reader_sha256": sha, "reader_commit": bridge.READERS[sha]}
+        sources = STAGES[stage]
     refs = changes()
     output = {
         "transport": "stdio",
-        "reader_sha256": sha,
-        "reader_commit": bridge.READERS[sha],
+        **version,
         "review_sha256": PIN,
         "sets": {},
     }
@@ -91,7 +101,7 @@ async def replay(cache, fetch=False, *, copies=False):
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     async with Client(server, read_timeout_seconds=95) as client:
-        for source in STAGES[stage]:
+        for source in sources:
             for case, key, data in samples(source, cache, fetch, refs[source], copies):
                 reply = await client.call_tool(
                     "extract_asset_drawing", {"pdf_base64": scan.nh.encode(data)}
@@ -116,6 +126,8 @@ async def replay(cache, fetch=False, *, copies=False):
                 output["sets"].setdefault(case, {})[key] = row
                 print(stage, case, key, row["status"], flush=True)
     require(sha == bridge.reader_hash(), "Installed reader changed")
+    if stage == "automatic":
+        require(version == update.identity(), "Changed supporting OCR modules")
     return output
 
 
