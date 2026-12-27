@@ -10,6 +10,7 @@ from PIL import Image, ImageFilter, ImageOps
 from ..assurance.dimensions import MAX_PER_PAGE, unit_notes
 from ..assurance.recognition import PAGE, _turned_box, tess_words
 from ..assurance.ruled_scans import bands, profile
+from . import notes
 
 # Limit both CPU spent locating candidate figures and the number of OCR tiles.
 # Only exact readings repeated on independent image treatments are returned.
@@ -237,23 +238,28 @@ def _read_notes(image, engine, rect, factor):
 
 
 def note_for_page(image, engine, turn):
-    """Check note panels at the foot of the sheet. Disagreement means no implied units."""
+    """Read the upper column and the foot separately. Withhold if the units conflict."""
+    above = notes.upper(image, engine)
+    if above and above["unit"] != "mm":
+        return
     found = []
     for rect in ((480, 796, 996, 950), (4, 796, 510, 950)):
         for factor in (1, 1.18):
-            found.extend(_read_notes(image, engine, rect, factor))
-    if not found or {n["unit"] for n in found} != {"mm"}:
+            found.extend((factor, n) for n in _read_notes(image, engine, rect, factor))
+    if found and {n["unit"] for _, n in found} != {"mm"}:
         return
-    for n in found:
-        if not re.fullmatch(r"ALL DIMENSIONS (?:ARE )?IN (?:MILLIMETRES|MM)[.,]?", n["raw"], re.I):
+    if above:
+        return {"unit": "mm", "bbox": page_box(image.size, above["box"], turn)}
+    for factor, n in found:
+        if not re.fullmatch(
+            r"ALL DIMENSIONS (?:ARE )?IN (?:MILLIMETRES|MILLIMETERS|MM)[.,]?", n["raw"], re.I
+        ):
             continue
-        if (
-            sum(
-                m["raw"].upper() == n["raw"].upper()
-                and all(abs(x - y) <= 3 for x, y in zip(m["bbox"], n["bbox"], strict=True))
-                for m in found
-            )
-            >= 2
+        if any(
+            factor != scale
+            and m["raw"].upper() == n["raw"].upper()
+            and all(abs(x - y) <= 3 for x, y in zip(m["bbox"], n["bbox"], strict=True))
+            for scale, m in found
         ):
             return {"unit": "mm", "bbox": page_box((1000, 1000), n["bbox"], turn)}
 
@@ -263,6 +269,7 @@ def callouts(image, engine, turn, issues):
     count = found = 0
     note = None
     checked_units = False
+    seen = []
     for vertical in (False, True):
         view = image.transpose(Image.Transpose.ROTATE_270) if vertical else image
         angle = (turn + 270) % 360 if vertical else turn
@@ -273,6 +280,12 @@ def callouts(image, engine, turn, issues):
             for left_edge, r, leader in candidates:
                 box = caption(view, y, left_edge, r)
                 if not box:
+                    continue
+                if any(
+                    angle == old_angle
+                    and all(abs(x - y) <= 2 for x, y in zip(box, old, strict=True))
+                    for old_angle, old in seen
+                ):
                     continue
                 count += 1
                 if count > MAX_CROPS or found >= MAX_PER_PAGE:
@@ -293,6 +306,7 @@ def callouts(image, engine, turn, issues):
                         issues.append("check_dimension_unit")
                     continue
                 found += 1
+                seen.append((angle, box))
                 yield {
                     "kind": "unassigned",
                     "method": "ocr",
@@ -304,6 +318,7 @@ def callouts(image, engine, turn, issues):
                     ),
                     "line_type": "leader" if leader else "opposing_arrows",
                     "unit_bbox": page_box(view.size, box, angle) if inline else note["bbox"],
+                    **({"unit_rotate_ccw": turn} if turn and not inline else {}),
                     "unit_basis": "printed_suffix" if inline else "general_note",
                     "rotate_ccw": angle,
                 }

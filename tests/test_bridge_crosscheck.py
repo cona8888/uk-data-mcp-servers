@@ -17,7 +17,17 @@ from test_drawing_page import fixture as report
 from test_title_block import sheet
 
 from uk_data_mcp.assurance import _pdf_worker, recognition
-from uk_data_mcp.bridge_check import _worker, archive, issue_cells, linework, raster, service, web
+from uk_data_mcp.bridge_check import (
+    _worker,
+    archive,
+    faded,
+    issue_cells,
+    linework,
+    notes,
+    raster,
+    service,
+    web,
+)
 from uk_data_mcp.civil_server import create_server, invoke
 from uk_data_mcp.webapp import create_app
 
@@ -81,6 +91,8 @@ def test_repeated_mm_note_only(monkeypatch):
         return linework.note_for_page(im, None, 0)
 
     assert check([note]) is None
+    assert check([note, note]) is None
+    assert check([note], [], [note]) is None
     assert check([note], [note], [], [{**note, "unit": "m"}]) is None
     assert check([note], [{**note, "bbox": [406, 705, 455, 734]}]) is None
     other = {**note, "raw": "Dimensions in millimetres for this detail"}
@@ -137,10 +149,106 @@ def test_arrows_ignore_crossing_leader_without_inventing_an_endpoint(monkeypatch
     vertical = list(linework.callouts(turned, None, 0, []))
     assert len(vertical) == 1 and vertical[0]["rotate_ccw"] == 270
     assert vertical[0]["bbox"] == recognition._turned_box(row["bbox"], 270)
+    sideways = list(linework.callouts(turned, None, 90, []))
+    assert sideways[0]["rotate_ccw"] == 0 and sideways[0]["unit_rotate_ccw"] == 90
+    assert sideways[0]["bbox"] == row["bbox"]
     monkeypatch.setattr(linework, "note_for_page", lambda *a: None)
     issues = []
     assert not list(linework.callouts(sketch(), None, 0, issues))
     assert "check_dimension_unit" in issues
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "ALL DIMENSIONS ARE IN MILLIMETRES",
+        "ALL DIMENSIONS IN MILLIMETERS UNLESS OTHERWISE NOTED.",
+        "ALL DIMENSIONS ARE IN MM UNLESS STATED OTHERWISE",
+    ],
+)
+def test_upper_note_must_be_consistent_and_general(phrase):
+    good = (phrase, 90)
+    assert notes.classify([good, good, ("", 0)]) == "mm"
+    assert notes.classify([good, (phrase, 85)]) is None
+    for competing in (
+        "ALL DIMENSIONS ARE IN METRES",
+        "ALL DIMENSIONS IN FEET AND INCHES",
+        "ALL DIMENSIONS IN MM EXCEPT LENGTHS",
+        "ALL DIMENSIONS ARE IN MM AND LEVELS ARE IN M",
+        "DECK DIMENSIONS ARE IN MM",
+        "DIMENSIONS IN MM",
+    ):
+        assert notes.classify([good, good, (competing, 61)]) == "conflict"
+
+
+def test_check_notes_both_ends_before_using_units(monkeypatch):
+    im = Image.new("L", (3000, 2000), 255)
+    box = (2610, 140, 2820, 159)
+    monkeypatch.setattr(notes, "_lines", lambda _: [box])
+    monkeypatch.setattr(notes, "_reading", lambda *a: ("ALL DIMENSIONS IN MM.", 95))
+    monkeypatch.setattr(linework, "_read_notes", lambda *a: [])
+    assert linework.note_for_page(im, None, 270) == {
+        "unit": "mm",
+        "bbox": linework.page_box(im.size, box, 270),
+    }
+    monkeypatch.setattr(linework, "_read_notes", lambda *a: [{"unit": "m"}])
+    assert linework.note_for_page(im, None, 0) is None
+    monkeypatch.setattr(notes, "_reading", lambda *a: ("ALL DIMENSIONS IN M", 95))
+    monkeypatch.setattr(
+        linework, "_read_notes", lambda *a: [{"unit": "mm", "raw": "ALL DIMENSIONS IN MM"}]
+    )
+    assert linework.note_for_page(im, None, 90) is None
+
+
+def test_sideways_requires_repeated_heading_and_unique_direction(monkeypatch):
+    page = Image.new("L", (1200, 1820), 255)
+
+    def check(*phrases):
+        reads = iter(phrases)
+
+        def words(*args):
+            return [SimpleNamespace(token=t, confidence=91) for t in next(reads, "").split()]
+
+        monkeypatch.setattr(notes, "tess_words", words)
+        return notes.sideways(page, None)
+
+    good = "GENERAL ARRANGEMENT"
+    assert check(good, good) == 270
+    assert check("", good, "ARRANGEMENT") == 90
+    assert check(good, good, good, good) == 0
+    assert check("BRIDGE", "BRIDGE") == 0
+    assert check("TITLE", "DRAWING") == 0
+    assert notes.sideways(page.transpose(Image.Transpose.ROTATE_90), None) == 0
+
+
+def test_manual_locations_are_bounded_and_never_include_numbers(monkeypatch):
+    im = Image.new("L", (3000, 2400), 255)
+    monkeypatch.setattr(faded, "_rules", lambda _: [(1, 1, 1)] * 2)
+    monkeypatch.setattr(
+        faded,
+        "_groups",
+        lambda *a: [(0, (x, 450, x + 35, 466)) for x in range(200, 1800, 100)],
+    )
+    assert list(faded.areas(im, 0)) == []
+    assert list(faded.areas(im.resize((1860, 1200)), 90)) == []
+    candidates = list(faded.areas(im, 270))
+    assert len(candidates) == len({tuple(c["bbox"]) for c in candidates}) == 6
+    assert all(c.keys() == {"bbox", "reason", "rotate_ccw"} for c in candidates)
+
+
+def test_rotated_note_preview_uses_own_angle():
+    dim = {
+        "bbox": [301, 400, 375, 410],
+        "rotate_ccw": 0,
+        "unit_basis": "general_note",
+        "unit_bbox": [800, 111, 815, 211],
+        "unit_rotate_ccw": 270,
+    }
+    record = {"title": None, "manual_checks": [], "dimensions": [dim]}
+    crops = _worker._evidence(Image.new("L", (900, 1200), 255), record)
+    assert set(crops) == {"301,400,375,410,0", "800,111,815,211,270"}
+    with Image.open(io.BytesIO(base64.b64decode(crops["800,111,815,211,270"]))) as note:
+        assert note.width > note.height
 
 
 def test_misleading_revision_never_selected(monkeypatch):

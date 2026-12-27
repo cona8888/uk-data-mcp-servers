@@ -606,3 +606,43 @@ test("A stopped automatic read still allows independent crop review",async()=>{
   assert.equal(n["zoom-area"].hidden,true);
   assert.equal(n["zoom-panel"].hidden,true);
 });
+
+test("Only uniquely overlapping readings on the same sheet can flag a disagreement", async()=>{
+  const fig = {kind:"unassigned",method:"ocr",raw:"2450",page:1,value_mm:"2450",
+    bbox:[163,191,179,204],unit_basis:"printed_suffix"};
+  for (const [dimensions,mismatch] of [
+    [[fig],true],
+    [[fig,{...fig,page:2}],true],
+    [[fig,{...fig,bbox:[164,192,180,205]}],false],
+    [[{...fig,page:2}],false],
+    [[{...fig,bbox:[165,206,182,218]}],false],
+    [[{...fig,value_mm:"2400"}],false],
+    [[{...fig,bbox:[0,0,1000,1000]}],false],
+  ]) {
+    const {n,mode,requests,faults}=await harness({...drawing,dimensions});
+    await mode("extract");
+    n.pdf.files=[file("sheet")];
+    await n.single.emit("submit");
+    assert.equal(n["dimension-conflict"].hidden,true);
+    await n["bridge-read"].click();
+    assert.equal(n["dimension-conflict"].hidden,!mismatch);
+    assert.equal(n["bridge-readings"].textContent.includes("Readings differ here"),mismatch);
+    assert.equal(n.sources.textContent.includes("Readings differ here"),mismatch);
+    if (mismatch) {
+      assert.match(n["bridge-readings"].textContent,/2450 mm .*2400 mm/);
+      assert.match(n["dimension-conflict"].textContent,/figure 1/);
+      await n.dimensions.click();
+      assert.equal(requests.at(-1).url,"/api/assurance/dimensions");
+      assert.deepEqual(requests.at(-1).body,{pdf_base64:btoa("sheet")});
+      assert.equal(n["dimension-conflict"].hidden,false);
+      faults.push("Read stopped");
+      await n["bridge-read"].click();
+      assert.match(n.message.textContent,/earlier bridge check/);
+      assert.equal(n["dimension-conflict"].hidden,false);
+      assert.equal(n.sources.textContent.includes("Readings differ here"),true);
+    }
+    await n.single.emit("change");
+    assert.equal(n["dimension-conflict"].hidden,true);
+    assert.equal(n["dimension-conflict"].textContent,"");
+  }
+});

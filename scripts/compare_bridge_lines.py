@@ -32,7 +32,7 @@ CHECKS = {
     FINAL: "a4139ff39e7d40cd633ad736545c4da6fe71ef9e",
 }
 FIELD = ("lines", "lines_mono")
-DEV = tuple(k for k in lines.PANELS if k not in FIELD)
+DEV = ("structures", "highways", "images", "archive")
 FIELDS = ("drawing_id", "revision")
 
 
@@ -163,6 +163,14 @@ def figures(row, ref):
             value["method"] == "ocr"
             and value["kind"] == "unassigned"
             and value["rotate_ccw"] in (0, 90, 180, 270)
+            and (
+                "unit_rotate_ccw" not in value
+                or (
+                    not suffix
+                    and "check_orientation" in row["issues"]
+                    and value["unit_rotate_ccw"] in (90, 270)
+                )
+            )
             and value["line_type"] in ("leader", "opposing_arrows")
             and value["unit_basis"] == ("printed_suffix" if suffix else "general_note")
             and value["value_mm"] is not None

@@ -152,6 +152,8 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 #bridge-readings strong,#bridge-summary{overflow-wrap:anywhere}
 #bridge-readings button{font-size:13px;margin:3px 4px 3px 0}
 #bridge-location img{display:block;max-width:100%;min-width:min(250px,100%);height:auto;margin-top:9px;background:white;border:1px solid var(--line)}
+.dispute{font-size:14px;color:var(--gold);background:var(--warm);border-left:4px solid currentColor;border-radius:3px;padding:10px 12px;margin:8px 0}
+#bridge-readings .dispute{flex-basis:100%}
 @media print{
  #zoom-area,.locate-reading{display:none}
  .bar,aside,.mast,#exports,.skip,#message{display:none}

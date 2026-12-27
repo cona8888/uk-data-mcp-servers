@@ -338,6 +338,12 @@
         const amount = make("dd");
         amount.append(make("strong", reading.value_mm + " mm"),
           make("small", join(["Printed “" + reading.raw + "”", "p." + reading.page])));
+        if (expanded && reading.page === 1 && zoomSource?.references && reading.bbox) {
+          const warning = make("p", "", "dispute");
+          warning.hidden = true;
+          amount.append(warning);
+          zoomSource.references.push({message:warning,bbox:reading.bbox,value:reading.value_mm});
+        }
         const note = reading.unit_note;
         if (note) {
           const kind = reading.unit_basis === "table_heading" ? "Table heading" :
@@ -654,9 +660,48 @@
   for (const id of [...edges, "zoom-turn"]) get(id).addEventListener("input", paintSelection);
   function clearBridge() {
     get("bridge").hidden = true;
+    const warning = get("dimension-conflict");
+    warning.hidden = true;
+    warning.replaceChildren();
+    for (const d of zoomSource?.references || []) {
+      d.message.hidden = true;
+      d.message.replaceChildren();
+    }
     const sheet = get("bridge-canvas");
     sheet.width = sheet.height = 1;
     for (const id of ["bridge-summary","bridge-location","bridge-readings"]) get(id).replaceChildren();
+  }
+  // Require a unique correspondence in both directions on the verified page.
+  // Coincident numbers can have very different meanings. Do not join on value
+  // or choose the closest of two plausible figures in a dimension chain.
+  function conflicts(doc) {
+    const result = new Map();
+    if (!zoomSource?.sha || zoomSource.sha !== doc.sha256 || zoomSource.example) return result;
+    const main = zoomSource.references || [];
+    function overlaps(a, b) {
+      if (![a,b].every(v => Array.isArray(v) && v.length === 4 &&
+          v.every(t => Number.isFinite(t) && t >= 0 && t <= 1000) &&
+          v[2] > v[0] && v[3] > v[1])) return false;
+      for (const i of [0,1]) {
+        const common = Math.min(a[i+2], b[i+2]) - Math.max(a[i], b[i]);
+        if (common < Math.max(a[i+2]-a[i], b[i+2]-b[i]) / 2) return false;
+      }
+      return true;
+    }
+    const pairs = doc.dimensions.map(d => main.filter(m => overlaps(m.bbox,d.bbox)));
+    for (const [i, found] of pairs.entries()) {
+      if (found.length !== 1 || pairs.some((others,j) => j !== i && others.includes(found[0]))) continue;
+      const other = found[0];
+      const number = doc.dimensions[i].value_mm;
+      if (String(number) !== String(other.value)) {
+        const text = "Readings differ here. Read drawing returned " + other.value +
+          " mm and the bridge check returned " + number + " mm. Verify the original figure and unit.";
+        result.set(i, text);
+        other.message.textContent = text;
+        other.message.hidden = false;
+      }
+    }
+    return result;
   }
   function drawBridge(doc, image) {
     const sheet = get("bridge-canvas"), ctx = sheet.getContext("2d");
@@ -670,6 +715,15 @@
       " · " + count + (count === 1 ? " figure" : " figures")));
     if (source) summary.append(make("p", "Original SHA-256 " + source.sha256, "hash"));
     summary.append(make("p", "Sheet SHA-256 " + doc.sha256, "hash"));
+    const disputed = conflicts(doc);
+    if (disputed.size) {
+      const warning = get("dimension-conflict");
+      warning.textContent = "Different values at the same position. Check " +
+        [...disputed.keys()].map(i => "figure " + (i+1)).join(", ") +
+        " on the bridge check. The CSV contains only the main readings and omits these warnings.";
+      warning.hidden = false;
+      summary.append(make("p",warning.textContent,"dispute"));
+    }
     for (const issue of doc.issues) summary.append(make("p",guidance[issue] || label(issue),"quiet"));
     const readings = get("bridge-readings");
     const location = get("bridge-location");
@@ -721,8 +775,10 @@
       const name = "Figure " + (i+1) + " · " + d.printed + " (" + d.value_mm + " mm)";
       const buttons = make("div");
       buttons.append(locate("Figure",name,d.bbox,d.rotate_ccw),locate(d.line_type === "leader" ? "Leader" : "Arrows",name,d.line_bbox));
-      if (d.unit_basis === "general_note") buttons.append(locate("Unit note",name,d.unit_bbox));
-      readings.append(row(make("strong",name),buttons));
+      if (d.unit_basis === "general_note") buttons.append(locate("Unit note",name,d.unit_bbox,d.unit_rotate_ccw));
+      const card = row(make("strong",name),buttons);
+      if (disputed.has(i)) card.append(make("p",disputed.get(i),"dispute"));
+      readings.append(card);
     }
     if (doc.manual_checks?.length) {
       readings.append(make("h3","Read these areas manually"),make("p",
@@ -737,7 +793,10 @@
   async function crossCheck() {
     if (active || get("mode").value !== "extract") return;
     const id = generation, previous = zoomSource?.example ? null : zoomSource;
-    clearBridge();
+    // Preserve an existing discrepancy on this sheet if a re-read stops.
+    // resetView already clears both sets of readings on a file or page change.
+    const hadResult = previous?.sha && !get("bridge").hidden && !get("dimension-conflict").hidden;
+    if (!hadResult) clearBridge();
     busy(true);
     message("Cross-checking the sheet…","Reading dimension lines and title cells with local OCR.");
     try {
@@ -755,12 +814,14 @@
       image.src = "data:image/png;base64," + result.overview;
       await image.decode();
       if (id !== generation) return;
+      clearBridge();
       drawBridge(result,image);
       get("message").hidden = true;
     } catch (e) {
       if (id === generation) {
-        clearBridge();
-        message("Bridge check unavailable",e.message,true);
+        const suffix = hadResult && !get("bridge").hidden ?
+          " The earlier bridge check is still displayed." : "";
+        message("Bridge check unavailable",e.message + suffix,true);
       }
     } finally {
       busy(false);
@@ -799,6 +860,7 @@
           body.digest = result.source_document.sha256;
         }
         zoomSource.sha = result.sha256;
+        zoomSource.references = [];
         zoomSource.turns = new Map();
         for (const {page, problem} of result.problems) {
           if (problem === "check_turn_clockwise") zoomSource.turns.set(page, 90);

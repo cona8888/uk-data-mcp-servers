@@ -31,7 +31,7 @@ def _evidence(image, info):
                 continue
             rotation = item.get("rotate_ccw", 0)
             if key == "unit_bbox" and item.get("unit_basis") == "general_note":
-                rotation = 0
+                rotation = item.get("unit_rotate_ccw", 0)
             token = ",".join(map(str, [*rect, rotation]))
             if token in crops:
                 continue
@@ -61,7 +61,7 @@ def run(data, preview=False, started=None):
     from ..assurance import recognition as ocr
     from ..assurance._pdf_worker import RasterLimit
     from ..assurance.focus import _preview
-    from . import archive, issue_cells, linework, raster
+    from . import archive, faded, issue_cells, linework, notes, raster
 
     info = {"issues": [], "dimensions": [], "title": None, "manual_checks": []}
     issues = info["issues"]
@@ -97,6 +97,11 @@ def run(data, preview=False, started=None):
             image = image.transpose(Image.Transpose.ROTATE_90)
             issues.append("check_orientation")
             turn = 90
+        elif image.width < image.height:
+            turn = notes.sideways(image, engine)
+            if turn:
+                image = image.transpose(getattr(Image.Transpose, f"ROTATE_{turn}"))
+                issues.append("check_orientation")
 
         def restore(item):
             if angle:
@@ -133,6 +138,8 @@ def run(data, preview=False, started=None):
                 raise
             except (ValueError, IndexError, OverflowError):
                 issues.append("check_detail_limit")
+        elif turn and not info["dimensions"] and ocr._time_left(reader.started) > 2:
+            info["manual_checks"].extend(restore(area) for area in faded.areas(image, turn))
     except ocr._TimeLimit:
         issues.append("ocr_time_limit")
     if not info["title"] or not info["title"].get("revision"):
