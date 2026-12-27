@@ -1,0 +1,2019 @@
+{
+  "files": {
+    "s21l2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000182-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_2-10_Engineering_Sections_Part_3.pdf",
+      "bytes": 20879268,
+      "total": 23,
+      "pages": [
+        3,
+        4,
+        9,
+        11,
+        14,
+        16,
+        21,
+        23
+      ],
+      "kind": "drawing",
+      "sha256": "0071c174cb8f9df1245ae2ebd99f31d12b818af0b79d1a206826e74c3a395c8b",
+      "text_layer": true,
+      "group": "a428",
+      "known_project": true
+    },
+    "s21l3": {
+      "url": "https://www.northumberland.gov.uk/NorthumberlandCountyCouncil/media/Roads-streets-and-transport/transport%20policy/morpeth%20northern%20bypass/Appendix-2-1-Scheme-Design-Drawing-Part-9.pdf",
+      "bytes": 37894691,
+      "total": 19,
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "391a637a7a754a3c1a64436000ae6c15ef6cf74ac1a67937c54ff6308b266923",
+      "text_layer": false,
+      "group": "morpeth",
+      "note": "The carriageway annotation reads 7800m. Do not infer 7800 mm."
+    },
+    "s21l4": {
+      "url": "https://www.lincolnshire.gov.uk/downloads/file/10092/initial-scour-assessment-and-optioneering",
+      "bytes": 6636959,
+      "total": 24,
+      "pages": [
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "ea4740109aa3b6410e8cba8d5a23884f4077eafdd6d2b753dc2ba964554ea801",
+      "text_layer": true,
+      "group": "witham"
+    },
+    "s21k0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010036-000254-A303_7.10_Hazlegrove_Junction_GA.pdf",
+      "bytes": 240204,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "4cc55376f80c85e997b1409810b3144ac3c212543ee2a18297462045ef2b90e3",
+      "text_layer": true,
+      "group": "hazlegrove"
+    },
+    "s21r0": {
+      "url": "https://www.transport.gov.scot/media/47094/figure-426-a720-bridge-01-general-arrangement-sheet-1-of-2.pdf",
+      "bytes": 371472,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "f3f6302f35082750a90d804cbbb4eca6b0b2c97b4f64a088447d4104377f9606",
+      "text_layer": true,
+      "group": "sheriffhall"
+    },
+    "s21s0": {
+      "url": "https://www.transport.gov.scot/media/47097/figure-429-a720-bridge-02-general-arrangement-sheet-2-of-2.pdf",
+      "bytes": 318181,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0b5e0260b2da9257d3bef3a0fd26b8c13c9c9b51fba616bcea1b6751c8cca2a0",
+      "text_layer": true,
+      "group": "sheriffhall"
+    },
+    "s21r1": {
+      "url": "https://www.transport.gov.scot/media/kfbnhrzl/a83aab-awj-gen-lts_gen-rp-zz-000021_c01-smaller_part4.pdf",
+      "bytes": 20111481,
+      "total": 14,
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "kind": "drawing",
+      "sha256": "5d54f2de336b096258856cb85560ea54f78803f699f87d2a8500750c925af882",
+      "text_layer": true,
+      "group": "a83"
+    },
+    "s21l0": {
+      "url": "https://democracy.sholland.gov.uk/Data/Planning%20Committee/20081217/Agenda/DC17December08AgendaItem7.pdf",
+      "bytes": 1448244,
+      "total": 9,
+      "pages": [
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "8b9edb6d514173ffa5bc4ff1580edbae79f86e8bbf2eb865c89462fe72c42ef0",
+      "text_layer": true,
+      "group": "steppingstone"
+    },
+    "s21m0": {
+      "url": "https://www.kirklees.gov.uk/beta/planning-applications/search-for-planning-applications/filedownload.aspx?application_number=2024%2F92461&file_reference=1065136",
+      "bytes": 8366106,
+      "total": 58,
+      "pages": [
+        28
+      ],
+      "kind": "drawing",
+      "sha256": "86a0e57c49657f6e41942e73b9d3e39db210cefe526524b2260b7b9a64b90064",
+      "text_layer": false,
+      "group": "colne"
+    },
+    "sc21f846": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5057541_314_100_revd/",
+      "bytes": 253267,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "07eee2cc445431dd57c07c51cc239c2cca7af1fe2709f4cc084547a127529b77",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f847": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5057541_314_101_revd/",
+      "bytes": 332636,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1dbfaf459931c30388266e7c3c73a24aafd1f0c4ef5097d3471a1940b9e249e0",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f848": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5057541_314_102_revd/",
+      "bytes": 207736,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ad9432097682e19fe37100a709ef651cae141be454838ed3933845834b2ed53a",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f849": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5057541_314_103_revc/",
+      "bytes": 246308,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "29e1e843ca8c50ebec980603e805375874b8cb371c815618653cb8daf9899ae4",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f851": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5088418-skt-001/",
+      "bytes": 92741,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "8eadaf82f3593a1de00c0a8dfb596a71338755526eb1636be931944a42338058",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f852": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5088418-skt-002/",
+      "bytes": 92955,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1ebcc381413ca3dc6418eefd12fc7fc7ee1662ed64f6d5c6dbee654e741c79f2",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f854": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5127603-003-aip-foot-cycleway-joints-rev-c/",
+      "bytes": 2193022,
+      "total": 28,
+      "pages": [
+        26
+      ],
+      "kind": "drawing",
+      "sha256": "fd0d40da91d6b68e3aae2afd08e3d08feabcc5d7dc5eaaa09f7b32e3fa58b2d0",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f843": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5057541-011-extending-life-o-shutter-jts-rev-e-180209/",
+      "bytes": 1099114,
+      "total": 49,
+      "pages": [
+        48
+      ],
+      "kind": "drawing",
+      "sha256": "f6b680f46d5c82ef118babb382a1db4af7cfbb76eafae6f2436a5853fb557874",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f857": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/5127603-006-options-report-foosing-joints-rev-2-310814/",
+      "bytes": 3012891,
+      "total": 26,
+      "pages": [
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "1de65ed07bb74949c6d8fcfb8c8afedab8e0388588cef76b3fd7fc3d564ec49b",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f204": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/proposed-connection-detail-draft-28042011/",
+      "bytes": 579622,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0de63cb5fb9a70edd3cd8d09bf540f853dca344679d091d28f8d7768b35aa262",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    },
+    "sc21f670": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/dimensional-survey-for-atkins/",
+      "bytes": 124673,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "528dcbbefb961d8ee3363ad9ec7974c46973c42fa2017a95c3011787e306a4d0",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "tfl-roundabout": {
+      "url": "https://foi.tfl.gov.uk/FOI-2183-2526/2183-2526-Elephant%20%26%20Castle%20Roundabout%20Removal%20RSA%204b%20Final%20Signed_Redacted.pdf",
+      "bytes": 21876422,
+      "total": 76,
+      "pages": [
+        47,
+        50,
+        52,
+        53
+      ],
+      "kind": "drawing",
+      "sha256": "3274069d193b7f958c3e918babc2f7d1f4ead55232b6e505336f226a86f84bc8",
+      "text_layer": false,
+      "group": "tfl",
+      "continuation": true,
+      "known_project": true
+    },
+    "s21u3": {
+      "url": "https://apps.dot.illinois.gov/eplan/desenv/061518/135-70533/PLANS/PL-70533-135.pdf",
+      "bytes": 15202012,
+      "total": 87,
+      "pages": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "kind": "drawing",
+      "sha256": "a8d28b8cc7fb73754fdd99af9221c70fa5d14301f9fd9dbddf34b7ca7b112992",
+      "text_layer": true,
+      "group": "illinois",
+      "note": "Sheet numbers recur on unrelated drawings. Report these controls separately."
+    }
+  },
+  "targets": {
+    "s21l2@3": {
+      "drawing_id_sha256": "0008d72932cb929094ba024f30680c60cf48636e066960890ac66911aaee74b2",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "21300",
+          "centre": [
+            271,
+            107
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "23100",
+          "centre": [
+            404,
+            107
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30100",
+          "centre": [
+            556,
+            107
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "14100",
+          "centre": [
+            688,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14500",
+          "centre": [
+            591,
+            297
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            460,
+            322
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            561,
+            323
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            692,
+            323
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c1638c0b17b15e9983ce456d303744b3a071edcb2ac04ab4b3d31f51e6836a33",
+      "mono_sha256": "d0499676810fe56a165624ee8100787134bbb03282c2cf264c83d48f7f6d715a"
+    },
+    "s21l2@4": {
+      "drawing_id_sha256": "ae238fa412f6a2e9d64339ad974dcfee04e8ac422454674fa6a923546461c8ff",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "36000",
+          "centre": [
+            228,
+            207
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "29400",
+          "centre": [
+            617,
+            195
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            537,
+            219
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4100",
+          "centre": [
+            617,
+            219
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            697,
+            219
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ec1c948062e766b5f0567a005f4c40e83666b675119455b44f85759c68cc17e1",
+      "mono_sha256": "00c49664ff7845a21deb262b9d2e38a1700e62a240e472fe0837e39c856e44c9"
+    },
+    "s21l2@9": {
+      "drawing_id_sha256": "2952663bf9cd51fd07fecf1196d7c0fd9095b4affebcfabe83415601c8021e41",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "35000",
+          "centre": [
+            207,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "42300",
+          "centre": [
+            296,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "42300",
+          "centre": [
+            393,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "42300",
+          "centre": [
+            489,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "42300",
+          "centre": [
+            583,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "55600",
+          "centre": [
+            689,
+            66
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a57607d66b60bed3f56ac7cae1e90cc2a9da735d5922b1d174262f3ec4ebbbf6",
+      "mono_sha256": "53169500180c4394cd0f3a08ee63d9aa92457d3b3b6dc95ac3a52469c8a5ba7f"
+    },
+    "s21l2@11": {
+      "drawing_id_sha256": "d28374e21c98483c99ba169b6d463975a50ec3d8dcf058d2aa14ddb475e4e7e1",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "21500",
+          "centre": [
+            160,
+            69
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "31700",
+          "centre": [
+            318,
+            69
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "22000",
+          "centre": [
+            478,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "28090",
+          "centre": [
+            639,
+            304
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f351949190b58a5c008b916e51aa3800b0c5f634daec361c53f3fe1b55082870",
+      "mono_sha256": "e6806b72e0cfcbb08a5360e4ff7b11dbdf0b63f0474ddcc490723513083a9e59"
+    },
+    "s21l2@14": {
+      "drawing_id_sha256": "eb281f1af6fabdb6b661bc3a533c1eb60e9bf7d2b1c34d3000ba486f0456e9c3",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "32100",
+          "centre": [
+            260,
+            128
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            182,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            225,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            260,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            295,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            337,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            628,
+            168
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            714,
+            168
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e188ff844febb11e4941d64d27084c7c11c0bfa8069b9793236bd3beace5e931",
+      "mono_sha256": "5010c7c89ace89e45b071994dceae703f584b44f2432d8424d8f39aef3fb0b4e"
+    },
+    "s21l2@16": {
+      "drawing_id_sha256": "8198758eaaddc6b82f411c7671a9b928a766c3fd481376b651e3d251b518db26",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "33600",
+          "centre": [
+            415,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7000",
+          "centre": [
+            228,
+            445
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            228,
+            471
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a5ba08ae373f241caf13cccadb78cc87df117019e8e3de4c9c6a9fa8f86ba964",
+      "mono_sha256": "ebcf80582e5d06a8b74afb9395d2f44e379a8f4a91b974a318421a4886ea3b28"
+    },
+    "s21l2@21": {
+      "drawing_id_sha256": "94ed8cef2de731aa74e8d0e172f895e80273bb81a6194fe0a279d79da01712fa",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "34530",
+          "centre": [
+            357,
+            83
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            707,
+            309
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7d8e0dd1e2d9beaf4975f884ba7da41a8163b11cc94ffadd0162fa2a01b1617b",
+      "mono_sha256": "d9c4ed22fbdc5c24d397c750e04591d14e5259856777e9aa8bb5de4393478cbd"
+    },
+    "s21l2@23": {
+      "drawing_id_sha256": "262fae57676f44135bc8c06b5d8ef3533d9252fed9833189e2a62d36240b4fd4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "55827",
+          "centre": [
+            313,
+            71
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            249,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9400",
+          "centre": [
+            307,
+            91
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate spans, explicit metre suffixes and cross-section qualifiers. No approved dimensions inferred.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ebec02a8491d81cc0a8ebea577d892f3db0684d5d89008aff4e2d0ecf9526d7a",
+      "mono_sha256": "a6cfa01f6de562d3dab885a419526489ed014fe60a18ea1ed8938a252eb0169d"
+    },
+    "s21l3@9": {
+      "drawing_id_sha256": "3197934ccfd2cad2e9edd80aeb6b4373bed19dcd156e824ea66416de25ae32dc",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "12800",
+          "centre": [
+            556,
+            439
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2000",
+          "centre": [
+            479,
+            419
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            602,
+            419
+          ]
+        }
+      ],
+      "note": "Morpeth bypass. Older rotated drawings. Exclude the inconsistent carriageway unit on page 9 (appears to read 7800m). Confirm with the issuer.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "75ad3de229ad11348f1c77699fe0504e25046d5f8d60ccce52d117dac42a7951",
+      "mono_sha256": "402b9e219e9d134278e960257493639ff4b88c7b91628225cde04c2c13da9b5b"
+    },
+    "s21l3@10": {
+      "drawing_id_sha256": "9681b9393c41cd1f8f3fa1147910eb1e26d55b25beeeb550f41d4cc0179a020e",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4952",
+          "centre": [
+            262,
+            745
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3930",
+          "centre": [
+            332,
+            834
+          ]
+        }
+      ],
+      "note": "Morpeth bypass. Older rotated drawings. Exclude the inconsistent carriageway unit on page 9 (appears to read 7800m). Confirm with the issuer.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "16005a23d924e7c9f6e81cdf3caf0a873a5f3b291235cefdf07f98089a080bad",
+      "mono_sha256": "76f0f657b370310a25def58d77b883d72c4939aa4456e9337be98e749ef5afee"
+    },
+    "s21l3@11": {
+      "drawing_id_sha256": "5fde45eedb562cc88beef8f7905d5e499e1b34ff16861aabbde0a4ae34e2e546",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4120",
+          "centre": [
+            112,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3560",
+          "centre": [
+            112,
+            741
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4000",
+          "centre": [
+            112,
+            749
+          ]
+        }
+      ],
+      "note": "Morpeth bypass. Older rotated drawings. Exclude the inconsistent carriageway unit on page 9 (appears to read 7800m). Confirm with the issuer.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "393cd372723a8774c5a0597706d4ff934e5d2766f4a3e3831379c7a34bdbabd2",
+      "mono_sha256": "b2b08768b9ca2d71bd4622c6892655d0d0670d318f80f748975902eefed8a09d"
+    },
+    "s21l3@12": {
+      "drawing_id_sha256": "b58cc07a7c526406abfae549a50e3bf74901a72c20c8c38986bcefb3170f480c",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            587,
+            290
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7500",
+          "centre": [
+            594,
+            636
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4600",
+          "centre": [
+            591,
+            611
+          ]
+        }
+      ],
+      "note": "Morpeth bypass. Older rotated drawings. Exclude the inconsistent carriageway unit on page 9 (appears to read 7800m). Confirm with the issuer.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "74c3f3e003fb5438d02c75ba03b46ad95280a70d1bbabd90f9b1817900ea689f",
+      "mono_sha256": "3f279ff38b1ce90589d01d9ff9d4e121e84e21282434021cbb0e2278222f4f5a"
+    },
+    "s21l3@13": {
+      "drawing_id_sha256": "d25bd347e5802eda03d45c03e9ee7cd84e740cf1fa95fbfd9a93ab1f7a3c4696",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "2350",
+          "centre": [
+            719,
+            241
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2350",
+          "centre": [
+            775,
+            241
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2850",
+          "centre": [
+            712,
+            372
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2850",
+          "centre": [
+            781,
+            372
+          ]
+        }
+      ],
+      "note": "Morpeth bypass. Older rotated drawings. Exclude the inconsistent carriageway unit on page 9 (appears to read 7800m). Confirm with the issuer.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "19ceaf35bb2c23d7fd87540e71c587b4f4a433d04b4f46b660ff1e03fcd59081",
+      "mono_sha256": "76ac54fdc98ac524d6ec1506854288a479f376c624ae34c16886d67b84520dd7"
+    },
+    "s21l4@19": {
+      "drawing_id_sha256": "408d16aef80e701cc2b51b31d0545860ef247fc7f0de95fe0e83ec43160a8d63",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "32000",
+          "centre": [
+            266,
+            461
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            449,
+            461
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "32000",
+          "centre": [
+            632,
+            461
+          ]
+        }
+      ],
+      "note": "River Witham. Keep the distinct DR and DE tokens in the identifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4c0ac712e63be8d149b7414f057d3f1695d370c19cae8a8dd82e4c4e05ff15fc",
+      "mono_sha256": "8e69e456196c82cbc633c0113231f8a69fc097597ab8e45f33cd2b416b6fb0bc"
+    },
+    "s21l4@20": {
+      "drawing_id_sha256": "0881d3af8d92d4978840e8d4913f1c66aab00979162751296f357227828003fb",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "28100",
+          "centre": [
+            315,
+            773
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            277,
+            792
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            390,
+            792
+          ]
+        }
+      ],
+      "note": "River Witham. Keep the distinct DR and DE tokens in the identifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c502052b0f5eb328074dfabbee79d3b0e5a1a42db96c13bd55519ccfd797608c",
+      "mono_sha256": "15322e23a16378073720d159da2085a02564053da7bfda76531806b2303c69eb"
+    },
+    "s21k0@1": {
+      "drawing_id_sha256": "651f552dec74f0c71aa3a81e5216e3daa2f06ba562b6811df79ccd2b82a7ce37",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "31500",
+          "centre": [
+            696,
+            410
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            644,
+            439
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            720,
+            439
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            797,
+            439
+          ]
+        }
+      ],
+      "note": "A303 Hazlegrove. Widths square to the carriageway.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4cc55376f80c85e997b1409810b3144ac3c212543ee2a18297462045ef2b90e3",
+      "mono_sha256": "4d96acb8866b25630260048366808c99ccd0b207b84dc312886946ba247241e5"
+    },
+    "s21r0@1": {
+      "drawing_id_sha256": "dcb2fc22cf7218b2f1c5ed6c0ab9b165cf744471122ca2227c145f234a953265",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            279,
+            100
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            413,
+            100
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            546,
+            100
+          ]
+        }
+      ],
+      "note": "Sheriffhall. Separate general arrangement drawings from one scheme.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f3f6302f35082750a90d804cbbb4eca6b0b2c97b4f64a088447d4104377f9606",
+      "mono_sha256": "aec250248a01e518b1ce131f50a96d162b16885e8c594993163249574cb4aab7"
+    },
+    "s21s0@1": {
+      "drawing_id_sha256": "70a386de6e61a3aa35d48ed4133d12f5bc3dc71971e9c67a1cba38b173aed19b",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "23000",
+          "centre": [
+            283,
+            163
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            434,
+            163
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            567,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "37000",
+          "centre": [
+            434,
+            479
+          ]
+        }
+      ],
+      "note": "Sheriffhall. Separate general arrangement drawings from one scheme.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0b5e0260b2da9257d3bef3a0fd26b8c13c9c9b51fba616bcea1b6751c8cca2a0",
+      "mono_sha256": "53966224ce747030f84d74b4e265436d76fd49f0de868c5ea088add853b23347"
+    },
+    "s21r1@8": {
+      "drawing_id_sha256": "1411940cd22ab04baa16c3aed770e3355aa249509dadafd402a077210c0f8af3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            357,
+            654
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            324,
+            675
+          ]
+        }
+      ],
+      "note": "A83 Rest and Be Thankful. Note units vary by sheet. Retain approximate, square and skew qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b279ab4028522a45752b6accdbac984e325872e562bf337d22d9ff5d4f80621b",
+      "mono_sha256": "6210f1544bbd1dd80a073374bd4aefc9ebc84e9316cd8ba4058911983d3f49ee"
+    },
+    "s21r1@9": {
+      "drawing_id_sha256": "48c79472cf82eda3284f72fa15407273e584bbe91ab38daf70659668b26381f2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            345,
+            634
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4660",
+          "centre": [
+            730,
+            448
+          ]
+        }
+      ],
+      "note": "A83 Rest and Be Thankful. Note units vary by sheet. Retain approximate, square and skew qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "79e3a2c216b8651476f93eec08e2e77c090b143ab928bd10cbee6a2c231625c2",
+      "mono_sha256": "3d862883247a6ec40fb30db2c4ae6556ed99c970c32a496431bfeb4d9ecf1581"
+    },
+    "s21r1@10": {
+      "drawing_id_sha256": "2f02f4581d7675aa35f28b23d413d070a76f995b7eaa7bd3d9ed1c1ef9d6dcef",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            814,
+            380
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5700",
+          "centre": [
+            786,
+            352
+          ]
+        }
+      ],
+      "note": "A83 Rest and Be Thankful. Note units vary by sheet. Retain approximate, square and skew qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0644930ca96644206820e917f78af13200df56b7af88eea8d6947d2ac48acc54",
+      "mono_sha256": "50a8418bd8115464cce44af9e732fe284910c3ce07d9a894a8ef9b15345ea395"
+    },
+    "s21r1@11": {
+      "drawing_id_sha256": "2ca352e5d3dfe0093e17d67a9e0d89a573991f5f2d4ccbf58a809c1c39ae0a53",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2670",
+          "centre": [
+            372,
+            701
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10900",
+          "centre": [
+            731,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            652,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            741,
+            389
+          ]
+        }
+      ],
+      "note": "A83 Rest and Be Thankful. Note units vary by sheet. Retain approximate, square and skew qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "528a3667665de158e7c513b50bf7474df5ae37d328d93f3322b8c51a481dd5a5",
+      "mono_sha256": "070f63aa6c1624e3aa51e89a79510c95ac4e228b926c44749b1e821bc400bbbe"
+    },
+    "s21r1@12": {
+      "drawing_id_sha256": "5721ec7159f5ac0699728db14a3ab60188a176e999a3853f20622b98716609b7",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "12000",
+          "centre": [
+            282,
+            694
+          ]
+        }
+      ],
+      "note": "A83 Rest and Be Thankful. Note units vary by sheet. Retain approximate, square and skew qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b222d816eebca78cdf76a412f26e83fd6744bb45e43f74db7145264d8d252f0d",
+      "mono_sha256": "2b2127402cf0cb2974597299c59c42b8d5686d6380d94b96410f49338a3d4029"
+    },
+    "s21l0@9": {
+      "drawing_id_sha256": "c2b7b7e2cf7e39ef8e1bdde114edad8885afdc9ed5648e2a1ffcaff718e0c4a4",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "67000",
+          "centre": [
+            448,
+            143
+          ]
+        }
+      ],
+      "note": "Footbridge drawing embedded in a report.",
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e890158c4d104e6d6155916b059412baeb08d0b1f24af0b482397d12658f83c7",
+      "embedded_scan": true,
+      "mono_sha256": "421216fef5cd46616ff11235a4e1a5c429100b15464c7a25a20ff35dadc5c75a"
+    },
+    "s21m0@28": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne. Annotated historical sheet. Exclude the scale bar.",
+      "scan": true,
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": false,
+      "sheet_sha256": "97729df1c6aefa34cdae351f40805ad6d5fc0eedaf278cb9758af1c591073314",
+      "mono_sha256": "13d8a02016f26066980288ce38605daa647fca1d91dba8190ca092bea58cfbbf"
+    },
+    "sc21f846@1": {
+      "drawing_id_sha256": "dab02175222909da9e6b90056d4361b67cb5224d181725e4c2def04cd7e8d7d7",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            130
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            203
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            277
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            350
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            424
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1232",
+          "centre": [
+            195,
+            498
+          ]
+        }
+      ],
+      "note": "Sideways Forth Road Bridge joint drawings. Values based on earlier construction drawings may differ on site. Nominal spacings stay nominal.",
+      "scan": true,
+      "size": [
+        2967,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "07eee2cc445431dd57c07c51cc239c2cca7af1fe2709f4cc084547a127529b77",
+      "mono_sha256": "939bd0e022dd5dfc67b2a00caefff6d0e07143a2009a4cb69e00d797fc25df93"
+    },
+    "sc21f847@1": {
+      "drawing_id_sha256": "9decfca9e7c6d4a6e918fb80c0988c0d97911733329ac5ad097c6f503cbcad96",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "410",
+          "centre": [
+            647,
+            188
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "410",
+          "centre": [
+            647,
+            238
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "410",
+          "centre": [
+            647,
+            287
+          ]
+        }
+      ],
+      "note": "Sideways Forth Road Bridge joint drawings. Values based on earlier construction drawings may differ on site. Nominal spacings stay nominal.",
+      "scan": true,
+      "size": [
+        2967,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1dbfaf459931c30388266e7c3c73a24aafd1f0c4ef5097d3471a1940b9e249e0",
+      "mono_sha256": "65a9d4d4b0becb4fdc93d108a5dc26d26b2599a1b8f7b9ce62f81250257e78bb"
+    },
+    "sc21f848@1": {
+      "drawing_id_sha256": "a0a10504dc6af4ca1cfa04ed401d1049b1099623c3b11999990e1821e2e401d0",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "532",
+          "centre": [
+            420,
+            651
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "422",
+          "centre": [
+            398,
+            651
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "45",
+          "centre": [
+            398,
+            505
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "45",
+          "centre": [
+            398,
+            793
+          ]
+        }
+      ],
+      "note": "Sideways Forth Road Bridge joint drawings. Values based on earlier construction drawings may differ on site. Nominal spacings stay nominal.",
+      "scan": true,
+      "size": [
+        2967,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ad9432097682e19fe37100a709ef651cae141be454838ed3933845834b2ed53a",
+      "mono_sha256": "9119388d57ff6acb3f71593486a1067dd02a73a505ad941cccc6be33aa88c6f1"
+    },
+    "sc21f849@1": {
+      "drawing_id_sha256": "3351c695ee9d19d074cc8ac55715df7d96014f2b5d456c84c98f3c390bb5bddd",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "375",
+          "centre": [
+            414,
+            198
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "410",
+          "centre": [
+            337,
+            208
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "310",
+          "centre": [
+            414,
+            541
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "350",
+          "centre": [
+            337,
+            553
+          ]
+        }
+      ],
+      "note": "Sideways Forth Road Bridge joint drawings. Values based on earlier construction drawings may differ on site. Nominal spacings stay nominal.",
+      "scan": true,
+      "size": [
+        2967,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "29e1e843ca8c50ebec980603e805375874b8cb371c815618653cb8daf9899ae4",
+      "mono_sha256": "09870f48b9d1667e2d1cda5b1fe8b4ee2e137a7847b99f810c43d4e173233f0f"
+    },
+    "sc21f851@1": {
+      "drawing_id_sha256": "9c2401e59a2c77cdfd4076d2ab3f00b230452b7edc5a8ab1905db340c6c24a19",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            402,
+            149
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2400",
+          "centre": [
+            491,
+            351
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1016",
+          "centre": [
+            245,
+            149
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "444",
+          "centre": [
+            245,
+            217
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1208",
+          "centre": [
+            245,
+            294
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1208",
+          "centre": [
+            245,
+            406
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            245,
+            487
+          ]
+        }
+      ],
+      "note": "Related sketches with repeated geometry. Count the individual printed occurrences. Treat this pair as correlated.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "8eadaf82f3593a1de00c0a8dfb596a71338755526eb1636be931944a42338058",
+      "mono_sha256": "fe58606f8d3f529acc47c9a34dd56dad78e80063f54aba731017171ec3935ec2"
+    },
+    "sc21f852@1": {
+      "drawing_id_sha256": "16404e6612a44677c56d3a9917204b8ab2bb177c3cdbe52103a1d22a4df5cca6",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            402,
+            149
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2400",
+          "centre": [
+            491,
+            351
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1016",
+          "centre": [
+            245,
+            149
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "444",
+          "centre": [
+            245,
+            217
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1208",
+          "centre": [
+            245,
+            294
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1208",
+          "centre": [
+            245,
+            406
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            245,
+            487
+          ]
+        }
+      ],
+      "note": "Related sketches with repeated geometry. Count the individual printed occurrences. Treat this pair as correlated.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1ebcc381413ca3dc6418eefd12fc7fc7ee1662ed64f6d5c6dbee654e741c79f2",
+      "mono_sha256": "034165770dfcdf0aebff9b108fa7c23786c18b709bf0530005749e4b8e214163"
+    },
+    "sc21f854@26": {
+      "drawing_id_sha256": "7891685b0e7be01c172770127a61a85575eb95bbf630a06b7aa86b444cf465ef",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "408000",
+          "centre": [
+            262,
+            67
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "1006000",
+          "centre": [
+            430,
+            67
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "408000",
+          "centre": [
+            600,
+            67
+          ]
+        }
+      ],
+      "note": "Verify dimensions on site. Explicit span labels in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e0aa9f87bb0026b170251505acb65e0590d81ceca33d3bfd0228f7c2b055c138",
+      "mono_sha256": "a1c36f91c48fa2b8590129c1fcde006c7768331698003712c7d838dbf0098aee"
+    },
+    "sc21f843@48": {
+      "drawing_id_sha256": "0c878ebc761b44b34bc7def4e3d599e4ead4b7f83ec77eed689dd063798125a9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Dash in issue field. Do not assume units for bare numbers.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1e27ff0a8bca6d14195c58547e3443e8c226ab7157193bb61cdeb2e18811a216",
+      "embedded_scan": true,
+      "mono_sha256": "b02019d51236887ac5a441a05e2a3752b565fbe6b8e43434483903d50cf30e20"
+    },
+    "sc21f857@20": {
+      "drawing_id_sha256": "14e2f07e03197dcfab597703b8c7cd4a0b47073a50a0f666bc92856bd35d456e",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "1964 drawing. Ignore the handwritten margin code. Imperial units.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fd30da6cd6ab352877801ff8aae23d065da80672a59fbf5c7dcbe44c952e66c8",
+      "embedded_scan": true,
+      "mono_sha256": "546467ec9101b61a2fe4ab4dc7431623031ce09103f2933502648281dea7f0fd"
+    },
+    "sc21f204@1": {
+      "drawing_id_sha256": "7c173c0da5766b88a4e706c3ae512285d3df3037688672c934fc844f91625437",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Archive drawing with handwritten identifier. AB in the number alone has no issue meaning.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "0de63cb5fb9a70edd3cd8d09bf540f853dca344679d091d28f8d7768b35aa262",
+      "mono_sha256": "6f9f2e1d7033ff5bf01436cc8b7813624815128811639a1001e7e07c4cf2db05"
+    },
+    "sc21f670@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Dimensional survey. Exclude tolerances from the selected lengths.",
+      "size": [
+        3246,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "528dcbbefb961d8ee3363ad9ec7974c46973c42fa2017a95c3011787e306a4d0",
+      "mono_sha256": "dc16df568de83e397d6153699b068f31a851f7f7215fd80e7ab22ab2818695c5"
+    },
+    "tfl-roundabout@47": {
+      "drawing_id_sha256": "1d1f5593bfb180ba7b2b200be0b1e691e3f39e3df9e173cf17dfa4b43cecef68",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            863
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Roundabout status controls. Different sheets in a previously sampled report. Treat the title status as a review hint.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2ce6e472d7bfc5f8d62a20b4f8cc8b700a2a3fe4dd85828f4f6e39f8b1be5a62",
+      "mono_sha256": "d306a6552aaecae757143f7a8fb6f348b517817c6b366699872b3f54a6e97c08"
+    },
+    "tfl-roundabout@50": {
+      "drawing_id_sha256": "4e2cd325512089dcfee2e4c5d6a6216e3a4c4de78ebad2c1fe03ac3df38deb35",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            863
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Roundabout status controls. Different sheets in a previously sampled report. Treat the title status as a review hint.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "7bf96215ed097de1a16cb92930d0bda6fc0388a3a5446523e665154da7535f26",
+      "mono_sha256": "45b98a82d32fbb3a92fa5c06545c853614d2409b945892c6d0ae9bf918af2962"
+    },
+    "tfl-roundabout@52": {
+      "drawing_id_sha256": "68b7e2dfacc80537877ae7cf687dcd9492f42a3d0c62a65834fe2e7bdbcee4d1",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            863
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Roundabout status controls. Different sheets in a previously sampled report. Treat the title status as a review hint.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9ee61dc3789a69fe4522822bb9968aee8152722f93c634631346a4f839d67d84",
+      "mono_sha256": "ba6d37f38da86cfabd22eca97de7597d3e0fbe08c04f84619673b60245c083b5"
+    },
+    "tfl-roundabout@53": {
+      "drawing_id_sha256": "1ae1847b35649f08d90c0e07757274242144987a90ec778a77af2c9f0856ebe4",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            863
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Roundabout status controls. Different sheets in a previously sampled report. Treat the title status as a review hint.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1ca9691881e9a3dcaa45a7e6e3465274ee4c053c4ca003d978fa950f89894f6a",
+      "mono_sha256": "95c05736e48135c5ee0c40375297bcfa298f30399ca26d9a740d31fd64d08935"
+    },
+    "s21u3@39": {
+      "drawing_id_sha256": "0b918943df0962bc7a1824c0555a389347b4febdc7cf9d1254406d80ce44e3f9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            487,
+            48
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US record set. AS-BUILT PLANS FOR INFORMATION ONLY appears in the title area. Imperial control. The lower margin also refers to as-builts.",
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0b2d1795e8f87e7054b7c3aea54598f5addd0e2f6f9ccdca776f67267ace1c76",
+      "mono_sha256": "758f720adaced2a69a742c5ab3f576c2ac7a5d0d90585eb682563969be36018c"
+    },
+    "s21u3@40": {
+      "drawing_id_sha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            514,
+            51
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US record set. AS-BUILT PLANS FOR INFORMATION ONLY appears in the title area. Imperial control. The lower margin also refers to as-builts.",
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "dbb2dc26d69811ea17d01812e9d83a65bad41458dd7fce6ffbae618c60462a1f",
+      "mono_sha256": "e78d8fe4d29b3028083025d86edfdc7b789929b6cc63e43b02d34a883be23383"
+    },
+    "s21u3@41": {
+      "drawing_id_sha256": "3d914f9348c9cc0ff8a79716700b9fcd4d2f3e711608004eb8f138bcba7f14d9",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            499,
+            50
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US record set. AS-BUILT PLANS FOR INFORMATION ONLY appears in the title area. Imperial control. The lower margin also refers to as-builts.",
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "bf69851bef5e4c88c14c87187eff8375bd65085d0916951ba5b2674027f2f38a",
+      "mono_sha256": "d793150299ece1ebe476a4da89fc5314b8391f5e3accb955f0337097d9c2ae1e"
+    },
+    "s21u3@42": {
+      "drawing_id_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            549,
+            53
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US record set. AS-BUILT PLANS FOR INFORMATION ONLY appears in the title area. Imperial control. The lower margin also refers to as-builts.",
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "668603b9174fb22d1e5f679c9f9d9b4dd6e7083d0074a06eab7090be9f8d05f7",
+      "mono_sha256": "dc9d5797929a81af7e84396f00eb125ad9bda87fa527770d37be0b62581a4111"
+    }
+  }
+}

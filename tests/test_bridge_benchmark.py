@@ -58,7 +58,7 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         assert len(jobs) == len(planned[side])
         for f, command in jobs:
             assert Path(command[1]).is_file()
-            dest = f.parent if f.stem.startswith("reserve") else f
+            dest = f.parent if f.stem in runner.reserve.ALL else f
             assert command[command.index("--out") + 1] == str(dest)
             assert ("--fetch" in command) == (not f.stem.startswith("width-"))
             if f.stem.startswith("national-"):
@@ -69,7 +69,7 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         f"{k}-trial" for k in bench.bridge.CASES if k.startswith("challenge")
     }
     assert planned["after"] == {
-        *(s.replace("-before", "-after") for s in planned["before"]),
+        *(s.replace("-before", "-after") for s in planned["before"] - set(runner.reserve.FINAL)),
         "large",
     }
     assert {"national-before", "width-before", "confirmation-before"} <= planned["before"]
@@ -116,6 +116,17 @@ def test_wrong_installed_reader_or_transport_is_rejected():
         bench.verify_reader(data, "before")
     with pytest.raises(ValueError):
         bench.verify_reader({**data, "transport": "other"}, "after")
+
+
+def test_last_blind_selection_only_runs_with_paired_readers(tmp_path):
+    for side in ("release", "before"):
+        group = list(runner.commands(side, ["holdout"], tmp_path, tmp_path))
+        assert [f.stem for f, _ in group] == list(runner.reserve.FINAL)
+        for f, cmd in group:
+            assert Path(cmd[cmd.index("--out") + 1]) == f.parent
+    for side in ("after", "automatic", "trial"):
+        with pytest.raises(ValueError):
+            list(runner.jobs(side, ["holdout"]))
 
 
 def test_changed_rows_round_trip_detects_rewritten_values_flags_or_bytes():

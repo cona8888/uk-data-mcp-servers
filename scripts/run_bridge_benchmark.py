@@ -30,6 +30,7 @@ SUITES = (
     "challenge",
     "archive",
     "reserve",
+    "holdout",
     "lines",
     "extension",
     "copies",
@@ -65,6 +66,12 @@ def jobs(side, suites):
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
+    if "holdout" in suites:
+        require(side in ("before", "release"), "Holdout requires the baseline or final reader")
+    if "holdout" in chosen and side in ("before", "release"):
+        for case in reserve.FINAL:
+            stem = "before/" + case if side == "before" else case
+            yield stem, "check_bridge_reserve", [case], "root"
     if "owner" in chosen and side != "trial":
         suffix = "after" if side in ("automatic", "release") else side
         yield f"national-{suffix}", "check_public_highways", [], "owner"

@@ -1,8 +1,9 @@
-"""Replay the last unseen bridge set, including a pinned over-limit sheet conversion.
+"""Replay two previously unseen bridge sets, including a pinned over-limit conversion.
 
 Check a new sheet locally with each installed reader. Each test exercises both
 ordinary tools through stdio. The reserve includes 20 UK sheets and 10 US
 controls. The monochrome stress test omits the one sheet already converted.
+The final holdout has 36 UK bridge sheets plus eight status controls.
 """
 
 from __future__ import annotations
@@ -35,28 +36,40 @@ HOSTS = update.lines.HOSTS | {
     "www.gov.scot",
 }
 CASES = ("reserve", "reserve_mono")
+HOLDOUT = bridge.compare.PUBLIC / "bridge-holdout-2026-12-27.json"
+HOLDOUT_LOCK = "801a0dbb7ac4aedc930d274288cc41a5f32641fbc18714d791d20bd681d05a91"
+FINAL = ("holdout21", "holdout21_mono")
+BASELINE = "45b0d93501cc2feee3660ff45d8c238df1624b045a026f7904c46cdccbfd7e7d"
+ALL = (*CASES, *FINAL)
+FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
 
 
-def manifest():
-    data = RESERVE.read_bytes().replace(b"\r\n", b"\n")
-    require(nh.digest(data) == LOCK, "Changed reference sheets")
+def reference(case):
+    require(case in ALL, "Unknown reserve case")
+    return (HOLDOUT, HOLDOUT_LOCK) if case in FINAL else (RESERVE, LOCK)
+
+
+def manifest(case="reserve"):
+    path, lock = reference(case)
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    require(nh.digest(data) == lock, "Changed reference sheets")
     return json.loads(data)
 
 
 def targets(case):
-    require(case in CASES, "Unknown reserve case")
     return {
         name: r
-        for name, r in manifest()["targets"].items()
-        if case == "reserve" or "mono_sha256" in r
+        for name, r in manifest(case)["targets"].items()
+        if not case.endswith("_mono") or "mono_sha256" in r
     }
 
 
 def samples(case, cache, fetch=False):
-    spec = manifest()
+    spec = manifest(case)
     refs = targets(case)
+    hosts = FINAL_HOSTS if case in FINAL else HOSTS
     for key, original in nh.iter_inputs(
-        spec, cache / bridge.CACHE, fetch, hosts=HOSTS, max_bytes=48 * 1024**2
+        spec, cache / bridge.CACHE, fetch, hosts=hosts, max_bytes=48 * 1024**2
     ):
         info = spec["files"][key]
         with pypdf.PdfReader(io.BytesIO(original)) as reader:
@@ -79,7 +92,7 @@ def samples(case, cache, fetch=False):
                         "Unexpected over-limit PDF",
                     )
                     data, ref = scan.scanned_copy(data, ref, "mono")
-                elif case == "reserve_mono":
+                elif case.endswith("_mono"):
                     require(nh.digest(data) == expected, f"Changed sheet for {name}")
                     data, ref = scan.scanned_copy(data, ref, "mono")
                     expected = ref["mono_sha256"]
@@ -100,6 +113,12 @@ def identity():
 async def run(case, cache, fetch=False):
     bridge.check_ocr()
     version = identity()
+    path, lock = reference(case)
+    if case in FINAL:
+        require(
+            version["reader_sha256"] in {update.RELEASE_READER, BASELINE},
+            "Use the pre-study or final reader for the holdout",
+        )
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
@@ -113,14 +132,14 @@ async def run(case, cache, fetch=False):
     return {
         **version,
         "transport": "stdio",
-        "sources_sha256": {RESERVE.name: LOCK},
+        "sources_sha256": {path.name: lock},
         "sets": {case: {"summary": scan.summary(rows), "rows": rows}},
     }
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("case", choices=CASES, nargs="+")
+    p.add_argument("case", choices=ALL, nargs="+")
     p.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     p.add_argument("--fetch", action="store_true", help="Retrieve missing public PDFs")
     p.add_argument("--out", type=Path, required=True, help="New results directory")

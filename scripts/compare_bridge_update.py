@@ -34,12 +34,14 @@ CASES = (*u.HISTORY, *u.bridge.CASES, *u.STANDARD, *reserve.CASES)
 SERIAL = ("structures", "highways", "lines")
 OUTPUT = c.label_file("automatic")
 PER_CASE = {key: c.label_file("auto-" + key.replace("_", "-")) for key in CASES}
-US = {"california", "calcasieu"}
+US = {"california", "calcasieu", "illinois"}
 
 
-def check_reserve():
+def check_reserve(case="reserve"):
     """Distinct sheets, including different sheets from one previously sampled source."""
-    spec = reserve.manifest()
+    spec = reserve.manifest(case)
+    final = case in reserve.FINAL
+    hosts = reserve.FINAL_HOSTS if final else reserve.HOSTS
     previous = set()
     past_numbers = set()
     for path in {
@@ -48,6 +50,7 @@ def check_reserve():
         *u.bridge.REFERENCES.values(),
         lines.SAMPLE,
         lines.EXTENSION,
+        *([reserve.RESERVE] if final else []),
     }:
         prior = read(path)
         previous.update(
@@ -65,7 +68,7 @@ def check_reserve():
         url = urlsplit(f["url"])
         require(
             url.scheme == "https"
-            and url.netloc in reserve.HOSTS
+            and url.netloc in hosts
             and not url.fragment
             and (f["sha256"] in hashes) == bool(f.get("continuation")),
             f"Invalid source for {k}",
@@ -78,6 +81,9 @@ def check_reserve():
             sheets.add(name)
             if f["group"] not in US:
                 code = spec["targets"][name]["drawing_id_sha256"]
+                if final and name in {"s21m0@28", "sc21f670@1"}:
+                    require(code is None, "Unexpected survey or archive identifier")
+                    continue
                 require(
                     code and code not in past_numbers and code not in ids,
                     f"Repeated UK number on {name}",
@@ -93,8 +99,8 @@ def check_reserve():
 
 def source_path(case):
     base = case.partition("_")[0]
-    if case in reserve.CASES:
-        return reserve.RESERVE
+    if case in reserve.ALL:
+        return reserve.reference(case)[0]
     if case in u.STANDARD:
         return lines.ALL[case]
     if case in u.HISTORY:
@@ -104,7 +110,7 @@ def source_path(case):
 
 def references(case):
     spec = read(source_path(case))
-    if case in reserve.CASES:
+    if case in reserve.ALL:
         spec["targets"] = reserve.targets(case)
     if case.endswith("_degraded"):
         sizes = p.raster_sizes(source_path(case)) if case in u.HISTORY else {}
@@ -149,9 +155,9 @@ def verify_rows(case, rows):
             c.check_history(row, ref)
     else:
         spec = read(source_path(case))
-        if case in reserve.CASES:
+        if case in reserve.ALL:
             spec["targets"] = reserve.targets(case)
-            field = "mono_sha256" if case == "reserve_mono" else "sheet_sha256"
+            field = "mono_sha256" if case.endswith("_mono") else "sheet_sha256"
             require(
                 all(row["sha256"] == spec["targets"][k][field] for k, row in rows.items()),
                 "Unexpected reserve sheet or conversion",
@@ -169,14 +175,22 @@ def groupings(spec, case):
         tags = ["all"]
         if name:
             tags.append(name)
-        if case in reserve.CASES:
+        if case in reserve.ALL:
             if name in US:
                 tags.append("us")
             else:
                 tags.extend(["uk", "known_project" if file.get("known_project") else "new_project"])
                 tags.append("image_only" if not ref["text_layer"] else "some_text")
-                if name != "kishorn":
+                if name not in {"kishorn", "tfl"}:
                     tags.append("uk_bridges")
+                    if case in reserve.FINAL:
+                        tags.append("bridge_text" if ref["text_layer"] else "bridge_image")
+                        if ref.get("embedded_scan") or not ref["text_layer"]:
+                            tags.append("bridge_scans")
+                        if not file.get("known_project"):
+                            tags.append("new_bridges")
+                elif name == "tfl":
+                    tags.append("status_control")
                 if not ref.get("review_input"):
                     tags.append("uk_pdf")
         elif case in extension.FIELD:

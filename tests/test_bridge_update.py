@@ -45,6 +45,26 @@ def test_reader_and_shared_ocr_module_pins():
         update.reserve.targets("not_a_test")
 
 
+def test_release_holdout_keeps_controls_and_related_projects_separate():
+    spec = update.check_reserve("holdout21")
+    groups = update.groupings(spec, "holdout21")
+    refs = spec["targets"]
+    assert len(spec["files"]) == 22 and len(refs) == 44
+    assert len(groups["uk_bridges"]) == 36
+    assert len(groups["new_bridges"]) == 17
+    assert len(groups["bridge_image"]) == 13
+    assert len(groups["bridge_scans"]) == 16
+    controls = set(groups["status_control"]) | set(groups["us"])
+    assert len(controls) == 8
+    assert controls.isdisjoint(groups["uk_bridges"])
+    assert {k for k, r in refs.items() if r["as_built"]} == controls
+    assert sum(len(refs[k]["dimensions"]) for k in groups["uk_bridges"]) == 117
+    assert len({r["mono_sha256"] for r in refs.values()}) == 44
+    assert len(update.reserve.targets("holdout21_mono")) == len(refs)
+    assert update.reserve.BASELINE == update.c.READERS["before"]
+    assert not any(t["value_mm"] == "7800" for t in refs["s21l3@9"]["dimensions"])
+
+
 def test_panel_definitions_resolve_for_every_render():
     assert len(set(update.CASES)) == len(update.PER_CASE) == len(set(update.PER_CASE.values()))
     assert set(update.SERIAL) <= set(update.CASES)
