@@ -180,7 +180,13 @@ def _strict(data):
             content = page.get_contents()
             if content is not None:
                 stream = content.get_data()
-                steps = stream.count(b" l") + stream.count(b" m")
+                lines = stream.count(b" l") + stream.count(b" m")
+                # CAD exporters often draw circles with several cubic
+                # segments. Include those before invoking the text parser,
+                # which would otherwise expand all their operands. Exclude
+                # the common 'cm' (matrix) and 'cs' (colour) operators.
+                curves = stream.count(b" c") - stream.count(b" cm") - stream.count(b" cs")
+                steps = lines + curves
                 if steps > MAX_RENDER_STEPS:
                     no_render.append(len(pages))
                 if len(stream) <= 512 and not fax:
@@ -195,7 +201,14 @@ def _strict(data):
                     dense.append(len(pages))
                     pages.append(None)
                     continue
-            text = page.extract_text()
+            try:
+                text = page.extract_text()
+            except pypdf.errors.LimitReachedError:
+                # Keep form fields blank and report the parser limit even
+                # when another reader can display the title block.
+                dense.append(len(pages))
+                pages.append(None)
+                continue
         except Exception:
             pages.append(None)
             continue

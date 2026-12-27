@@ -136,8 +136,8 @@ def _terminal_arrows(page, transform):
         yield lo, hi, axis
 
 
-def dense_callouts(page, words, note, existing, candidate, transform):
-    """Expose only a printed value and its location on a non-rendered section."""
+def dense_callouts(page, words, note, existing, candidate, transform, *, painted=False):
+    """Read figures over CAD arrows. Distinguish pages where rendering is withheld."""
     if not note or note["unit"] != "mm" or note["method"] != "layout" or len(words) > 4000:
         return
     tokens = {w.token for w in words}
@@ -196,7 +196,11 @@ def dense_callouts(page, words, note, existing, candidate, transform):
                     round(hi),
                     min(1000, round(axis + 0.6)),
                 ],
-                "context": "Embedded PDF text and dimension arrows. Page not rendered. Verify visibility on the original.",
+                "context": (
+                    "Printed figure above paired arrows with extension lines. Confirm the endpoints."
+                    if painted
+                    else "Embedded PDF text and dimension arrows. Page not rendered. Verify visibility on the original."
+                ),
             }
 
 
@@ -307,7 +311,7 @@ def _rules(page, transform, ticks=False):
                 break
 
 
-def interrupted(page, words, note, existing, candidate, transform):
+def interrupted(page, words, note, existing, candidate, transform, oblique=()):
     if not note or note["unit"] != "mm" or note["method"] != "layout" or len(words) > 4000:
         return
     tokens = {w.token for w in words}
@@ -326,16 +330,39 @@ def interrupted(page, words, note, existing, candidate, transform):
         and tokens & {"ELEVATION", "SECTION", "PLAN", "SPAN"}
     ):
         return
-    numbers = [v for v in words if re.fullmatch("[1-9][0-9]{2,5}", v.text) and 2 <= v.height <= 14]
-    if not 1 <= len(numbers) <= 250:
+    culvert = {"CULVERT", "BOX", "SECTION"} <= tokens
+    numbers = [
+        v
+        for v in words
+        if re.fullmatch("[1-9][0-9]{2,5}", v.text) and 2 <= v.height <= (17 if culvert else 14)
+    ]
+    elevation = {"ELEVATION", "PIER"} <= tokens and any(
+        re.fullmatch(r"[1-9]\d{0,2}(?:\.\d{1,3})?m", w.text) for w in words
+    )
+    if not (1 <= len(numbers) <= 250 or elevation):
         return
     seen = [v["bbox"] for v in existing]
-    for vertical, (lo, hi, axis, gaps) in _rules(
-        page,
-        transform,
-        ticks="PARAPET" in tokens
-        and bool(tokens & {"BRIDGE", "FOOTBRIDGE", "OVERBRIDGE", "UNDERBRIDGE"}),
-    ):
+    arrows = list(
+        _rules(
+            page,
+            transform,
+            ticks="PARAPET" in tokens
+            and bool(tokens & {"BRIDGE", "FOOTBRIDGE", "OVERBRIDGE", "UNDERBRIDGE"}),
+        )
+    )
+    if elevation:
+        from .bridge_elevations import metric
+
+        yield from metric(words, arrows, candidate)
+    if culvert:
+        from .culvert_section import openings
+
+        for item in openings(words, numbers, arrows, oblique, note, candidate):
+            seen.append(item["bbox"])
+            yield item
+    if not 1 <= len(numbers) <= 250:
+        return
+    for vertical, (lo, hi, axis, gaps) in arrows:
         matches = []
         for word in numbers:
             across, along = (word.cx, word.cy) if vertical else (word.cy, word.cx)
@@ -355,7 +382,7 @@ def interrupted(page, words, note, existing, candidate, transform):
             elif (
                 not gaps
                 and not vertical
-                and 0.48 * word.height < axis - across < 0.88 * word.height
+                and (0.34 if culvert else 0.48) * word.height < axis - across < 0.88 * word.height
                 and abs(along - (lo + hi) / 2) < min(1.1 * word.height, 0.12 * (hi - lo))
             ):
                 matches.append(word)

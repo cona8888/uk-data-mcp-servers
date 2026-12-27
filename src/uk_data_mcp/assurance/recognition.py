@@ -3682,10 +3682,18 @@ def _dimensions(
             bridge_sections.geometry(oblique, words, note, overview, list(results), dim._candidate)
         )
         if note and source is not None and not isinstance(source, Image.Image):
-            from .dimension_lines import interrupted
+            from .dimension_lines import dense_callouts, interrupted
 
             try:
-                results.extend(interrupted(source, words, note, results, dim._candidate, transform))
+                results.extend(
+                    interrupted(source, words, note, results, dim._candidate, transform, oblique)
+                )
+                if len(results) < dim.MAX_PER_PAGE:
+                    results.extend(
+                        dense_callouts(
+                            source, words, note, results, dim._candidate, transform, painted=True
+                        )
+                    )
             except (ArithmeticError, ValueError, RuntimeError, OSError):
                 # An unsupported path must not erase checked labels on the same sheet.
                 issues.append("check_dimension_unreadable")
@@ -4097,6 +4105,7 @@ class Reader:
         columns = []
         oblique = []
         scan_units = []
+        disputes = []
         frame_figures = []
         frame_checked = False
         hints = []
@@ -4257,6 +4266,23 @@ class Reader:
             and not any(h["key"] in {"drawing_id", "revision"} for h in hits)
             else None
         )
+        from . import repeated_title
+
+        repeated = (
+            repeated_title.find(sheet_words)
+            if not (
+                hits
+                or pair
+                or serial
+                or quote
+                or component
+                or suffix
+                or allow_ocr
+                or garbled
+                or embedded
+            )
+            else None
+        )
         verify_stamp = (
             not status_cell
             and not any(h["key"] == "document_type" for h in hits)
@@ -4278,6 +4304,7 @@ class Reader:
                 or tonal
                 or pair
                 or serial
+                or repeated
                 or verify_stamp
                 or framed
             )
@@ -4312,22 +4339,52 @@ class Reader:
                                 and (not raster or checked_scan)
                                 and isinstance(api, _OCRSession)
                             ):
-                                from . import scan_frames
+                                from . import inspection_sketch, scan_frames
 
                                 try:
-                                    scan_frames.inspect(
-                                        source,
-                                        api,
-                                        extra,
-                                        frame_figures,
-                                        warnings,
-                                        checked_scan=checked_scan,
-                                    )
+                                    if not raster:
+                                        frame_figures.extend(
+                                            inspection_sketch.read(source, api, dim._candidate)
+                                        )
+                                    if not frame_figures:
+                                        scan_frames.inspect(
+                                            source,
+                                            api,
+                                            extra,
+                                            frame_figures,
+                                            warnings,
+                                            checked_scan=checked_scan,
+                                        )
                                     frame_checked = bool(extra)
                                 except _TimeLimit:
                                     raise
                                 except (ValueError, IndexError, OverflowError):
                                     warnings.append("check_frame_ocr")
+                        if (
+                            allow_ocr
+                            and not hits
+                            and not extra
+                            and not adjusted
+                            and not embedded
+                            and not frame_figures
+                            and not checked_scan
+                            and isinstance(api, _OCRSession)
+                            and _time_left(api.started) > 4
+                        ):
+                            from . import scan_chain
+
+                            try:
+                                for figure in scan_chain.read(
+                                    source, sheet_words, api, dim._candidate, disputes
+                                ):
+                                    if len(frame_figures) >= dim.MAX_PER_PAGE:
+                                        warnings.append("check_dimension_limit")
+                                        break
+                                    frame_figures.append(figure)
+                            except _TimeLimit:
+                                raise
+                            except (ValueError, IndexError, OverflowError):
+                                warnings.append("check_dimension_unreadable")
                         if extra:
                             marks, flags = scan_stamp(source, api)
                             warnings.extend(flags)
@@ -4360,6 +4417,8 @@ class Reader:
                                 extra.extend(h for h in marks if h["key"] == "document_type")
                         elif pair:
                             extra, warnings = _confirm_repeated_pair(source, api, pair), []
+                        elif repeated:
+                            repeated_title.inspect(source, api, repeated, sheet_words, extra)
                         elif serial:
                             extra, warnings = _confirm_serial(source, api, serial), []
                             if not extra and embedded:
@@ -4498,7 +4557,9 @@ class Reader:
         ):
             hits = [h for h in hits if h["key"] != "revision" or h["method"] != "ocr"]
             issues.append("check_ocr_revision")
-        disputes = []
+        if disputes:
+            issues.append("check_dimension_conflict")
+            frame_figures = [f for f in frame_figures if not _disputed(f["bbox"], disputes, 0)]
         try:
             turn = _reading_turn(hits, issues)
             if frame_figures or frame_checked and checked_scan:

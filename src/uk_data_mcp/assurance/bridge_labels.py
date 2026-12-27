@@ -267,6 +267,9 @@ def apply_captions(words, items):
         and v.get("line_bbox")
     ]
     tokens = {w.token for w in words}
+    from .section_notes import totals
+
+    totals(figures, items)
     if "CULVERT" in tokens:
         for label, names in [
             ("Pipe arch", {"STEEL", "MULTIPLATE", "PIPE", "ARCH"}),
@@ -324,7 +327,10 @@ def apply_captions(words, items):
 def read(rows, words, note, candidate):
     if len(words) > 2600:
         return
+    from .section_notes import notes
+
     keys = {w.token for w in words}
+    yield from notes(rows, note, candidate)
     yield from _deck_notes(rows, words, candidate)
     if not (
         note

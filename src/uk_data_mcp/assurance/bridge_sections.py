@@ -630,6 +630,10 @@ def oriented(text, raw, bounds, rotation, transform, aspect):
                     yield "clearance", fig, label
             elif len(digits) >= 4:
                 yield "unassigned", fig, None
+            elif len(digits) == 3:
+                # A short bare number is useful only with positive proof
+                # of the two dimension arrows around a section opening.
+                yield "short", fig, None
 
 
 def _underlined(fig, image):
