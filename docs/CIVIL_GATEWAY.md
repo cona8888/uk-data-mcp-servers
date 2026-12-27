@@ -1,6 +1,6 @@
 # UK civil engineering data gateway
 
-`uk-civil-data serve` exposes 31 read-only tools over one stdio MCP connection. It combines Groundwork and public data with civil coverage, local-authority statistics, corridor screening and asset assurance. Install from the repository using `python -m pip install .` with Python 3.11 or newer.
+`uk-civil-data serve` exposes 32 read-only tools over one stdio MCP connection. It combines Groundwork and public data with civil coverage, local-authority statistics, corridor screening and asset assurance. Install from the repository using `python -m pip install .` with Python 3.11 or newer.
 
 ```json
 {"mcpServers":{"uk-civil":{"command":"/absolute/path/.venv/bin/python","args":["-m","uk_data_mcp.civil_server","serve"]}}}
@@ -13,6 +13,10 @@ Try `asset_assurance` with `{"case":"substation","stage":"first"}` or
 `{"case":"highways","stage":"revised"}`. Use `extract_asset_drawing` to inspect one
 PDF. The examples are fictional. The tools cannot obtain owner records, accept work
 or update an asset register. Use only authorised files and clients.
+
+On a scan, try [the bridge cross-check](ASSET_ASSURANCE.md#bridge-scan-cross-check)
+with `check_bridge_scan` and the OCR extra. It inspects one sheet independently.
+Every returned figure needs a visual check of its location and units.
 
 ## Screen a proposed route
 

@@ -84,7 +84,7 @@ async def main():
                 tools=await client.list_tools()
                 tools=getattr(tools,'tools',tools)
                 cold.append((time.perf_counter()-start)*1000)
-                assert len(tools) == len(NAMES) == 31
+                assert len(tools) == len(NAMES) == 32
                 assert {t.name for t in tools} == set(NAMES)
                 assert all(t.annotations.read_only_hint for t in tools)
         outcome['cold_start_ms']=cold

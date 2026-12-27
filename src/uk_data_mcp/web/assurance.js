@@ -33,6 +33,7 @@
   }
   function resetView() {
     generation++;
+    clearBridge();
     lastRequest = null;
     zoomSource = null;
     get("zoom-area").hidden = true;
@@ -46,7 +47,7 @@
   }
   function busy(value) {
     active = value;
-    for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions",
+    for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions", "bridge-read",
       "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
@@ -81,6 +82,15 @@
     return el;
   }
   const guidance = {
+    check_cad_strips: "The drawing contains many small CAD strips. Verify fine linework.",
+    check_reduced_mask: "A large monochrome image was reduced. Inspect the original at full resolution.",
+    check_deskew: "OCR used a straightened copy. Check each position on the original.",
+    check_contrast: "OCR used enhanced contrast. Check faint decimal points.",
+    check_dimension_unit: "No repeated millimetre note for some figures. Check the units manually.",
+    check_title_cells: "Some title cells were unreadable.",
+    check_title_manually: "No complete drawing and revision pair. Check both on the sheet.",
+    check_dimensions_manually: "No figure met the reading checks. Inspect the drawing manually.",
+    check_linework: "The line search was incomplete. Review the original.",
     verify_title_block: "Compare title-block candidates with the original. These readings keep the review open.",
     ocr_unavailable: "OCR unavailable. Restart with launch.py --assurance to install local English OCR.",
     ocr_no_title_block: "OCR found no reliable title block. Read the original manually.",
@@ -639,6 +649,96 @@
     setBox([94, 360, 212, 398]);
   });
   for (const id of [...edges, "zoom-turn"]) get(id).addEventListener("input", paintSelection);
+  function clearBridge() {
+    get("bridge").hidden = true;
+    const sheet = get("bridge-canvas");
+    sheet.width = sheet.height = 1;
+    for (const id of ["bridge-summary","bridge-location","bridge-readings"]) get(id).replaceChildren();
+  }
+  function drawBridge(doc, image) {
+    const sheet = get("bridge-canvas"), ctx = sheet.getContext("2d");
+    sheet.width = image.naturalWidth;
+    sheet.height = image.naturalHeight;
+    ctx.drawImage(image,0,0);
+    const source = doc.source_document;
+    const count = doc.dimensions.length;
+    const summary = get("bridge-summary");
+    summary.append(make("h3", (source ? "Source page " + source.page + " of " + source.pages : "Single sheet") +
+      " · " + count + (count === 1 ? " figure" : " figures")));
+    if (source) summary.append(make("p", "Original SHA-256 " + source.sha256, "hash"));
+    summary.append(make("p", "Sheet SHA-256 " + doc.sha256, "hash"));
+    for (const issue of doc.issues) summary.append(make("p",guidance[issue] || label(issue),"quiet"));
+    const readings = get("bridge-readings");
+    const location = get("bridge-location");
+    location.textContent = "Positions run from 0 to 1000 across and down from the top left.";
+    function locate(title, text, box) {
+      const button = make("button", title);
+      button.type = "button";
+      button.setAttribute("aria-label", title + " for " + text);
+      button.addEventListener("click", () => {
+        ctx.drawImage(image,0,0);
+        const [left, top, right, bottom] = box;
+        const w = sheet.width / 1000, h = sheet.height / 1000;
+        for (const [colour, size] of [["#fff",7], ["#bc390c",3]]) {
+          ctx.strokeStyle = colour;
+          ctx.lineWidth = size;
+          ctx.strokeRect(left*w-3,top*h-3,(right-left)*w+6,(bottom-top)*h+6);
+        }
+        location.textContent = text + " · " + title + " · " + box.join(", ");
+        sheet.scrollIntoView?.({block:"nearest"});
+      });
+      return button;
+    }
+    if (doc.title) {
+      const title = doc.title.drawing_id + " · Revision " + doc.title.revision;
+      const card = row(make("strong", title),locate("Number",title,doc.title.bbox),
+        locate("Revision",title,doc.title.revision_bbox));
+      if (doc.title.format === "components") card.append(make("small",
+        "Joined from two printed rows. Check separators and all components."));
+      readings.append(card);
+    }
+    for (const [i,d] of doc.dimensions.entries()) {
+      const name = "Figure " + (i+1) + " · " + d.printed + " (" + d.value_mm + " mm)";
+      const buttons = make("div");
+      buttons.append(locate("Figure",name,d.bbox),locate(d.line_type === "leader" ? "Leader" : "Arrows",name,d.line_bbox));
+      if (d.unit_basis === "general_note") buttons.append(locate("Unit note",name,d.unit_bbox));
+      readings.append(row(make("strong",name),buttons));
+    }
+    get("bridge").hidden = false;
+  }
+  async function crossCheck() {
+    if (active || get("mode").value !== "extract") return;
+    const id = generation, previous = zoomSource?.example ? null : zoomSource;
+    clearBridge();
+    busy(true);
+    message("Cross-checking the sheet…","Reading dimension lines and title cells with local OCR.");
+    try {
+      const payload = previous?.body || await localInputs("extract");
+      if (id !== generation) return;
+      const result = await (await post("bridge",payload)).json();
+      if (id !== generation) return;
+      if (result.kind !== "bridge_scan_review" || !result.sha256 || !result.overview ||
+          (previous?.sha && previous.sha !== result.sha256) ||
+          (payload.file && (result.source_document?.page !== payload.page ||
+          !result.source_document.sha256 || (payload.digest && payload.digest !== result.source_document.sha256)))) {
+        throw new Error("Could not verify this working sheet. Choose the original file again.");
+      }
+      const image = new Image();
+      image.src = "data:image/png;base64," + result.overview;
+      await image.decode();
+      if (id !== generation) return;
+      drawBridge(result,image);
+      get("message").hidden = true;
+    } catch (e) {
+      if (id === generation) {
+        clearBridge();
+        message("Bridge check unavailable",e.message,true);
+      }
+    } finally {
+      busy(false);
+    }
+  }
+  get("bridge-read").addEventListener("click",crossCheck);
   async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;

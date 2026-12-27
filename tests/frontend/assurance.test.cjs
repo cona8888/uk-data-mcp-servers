@@ -68,20 +68,26 @@ async function harness(inspect=drawing) {
       assert.match(url,/\/(scan|layout|faded)$/);
       return {ok:true,blob:async()=>file(url.split("/").at(-1))};
     }
-    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions)$/);
+    const cross = {kind:"bridge_scan_review",overview:"png",sha256:"abc",issues:["check_deskew"],
+      title:{drawing_id:raw,revision:"A01",bbox:[900,930,950,983],revision_bbox:[950,930,980,983],format:"components"},
+      dimensions:[{printed:"2.4m",value_mm:"2400",bbox:[164,190,180,203],line_bbox:[25,210,250,213],unit_basis:"printed_suffix"},
+        {printed:"234",value_mm:"234",bbox:[45,98,56,119],line_bbox:[27,121,78,124],line_type:"leader",
+         unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge)$/);
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
-      return {ok:true, json:async()=>({...fields,limitations:["Check"], source_document:{
+      return {ok:true, json:async()=>({...(isolated[2]==="bridge"?cross:fields),limitations:["Check"], source_document:{
         page:Number(isolated[1]),pages:64,sha256:"source-fingerprint"}}),blob:async()=>file("export")};
     }
-    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions)$/);
+    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     requests.push({url,body});
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
+    if (url.endsWith("bridge")) return {ok:true,json:async()=>cross};
     if (url.endsWith("selection")) {
       return {ok:true,json:async()=>({...body.selection,page_count:2,sha256:"abc",preview_png:"png",enhanced_png:"high",
         readings:[{text:raw,passes:["Contrast"]},{text:"1.80",passes:["Basic contrast"]}],
@@ -524,6 +530,43 @@ test("Manual area selection reads original bytes, handles disagreement and clear
   assert.equal(n["zoom-canvas"].width,1);
   await n["zoom-read"].click();
   assert.equal(requests.length,count);
+});
+
+test("A bridge cross-check highlights the figure, note and title outside standard exports",async()=>{
+  const {n,mode,requests,faults}=await harness();
+  await mode("extract");
+  n.pdf.files=[file("page")];
+  await n["bridge-read"].click();
+  assert.equal(requests.at(-1).url,"/api/assurance/bridge");
+  assert.equal(n.bridge.hidden,false);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.ok(n["bridge-readings"].textContent.includes(raw));
+  assert.match(n["bridge-readings"].textContent,/2.4m \(2400 mm\)/);
+  const card=n["bridge-readings"].children[2];
+  await card.children[1].children[2].click();
+  assert.match(n["bridge-location"].textContent,/Unit note.*608, 782, 807, 795/);
+  await n["bridge-readings"].children[0].children[2].click();
+  assert.match(n["bridge-location"].textContent,/Revision.*950, 930, 980, 983/);
+  faults.push("No OCR");
+  await n["bridge-read"].click();
+  assert.match(n.message.textContent,/No OCR/);
+  assert.equal(n.bridge.hidden,true);
+  assert.equal(n["bridge-canvas"].width,1);
+  await n.single.emit("submit");
+  await n["bridge-read"].click();
+  assert.equal(n.trace.hidden,false);
+  assert.equal(n.bridge.hidden,false);
+  n["source-page"].value="19";
+  await n["source-page"].emit("input");
+  assert.equal(n.bridge.hidden,true);
+  assert.equal(n["bridge-readings"].textContent,"");
+  await n.single.emit("submit");
+  await n["bridge-read"].click();
+  assert.equal(requests.at(-1).url,"/api/assurance/page/19/bridge");
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.match(n["bridge-summary"].textContent,/Source page 19 of 64/);
+  await n.clear.click();
+  assert.equal(n.bridge.hidden,true);
 });
 
 test("A stopped automatic read still allows independent crop review",async()=>{

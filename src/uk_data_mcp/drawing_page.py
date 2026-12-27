@@ -84,16 +84,28 @@ def _export(result, source):
     )
 
 
-async def inspect_page(request, call_tool):
-    action = request.path_params["action"]
+async def read_page(request):
+    """Validate a streamed PDF and bind the isolated sheet to its source digest."""
     page = request.path_params["page"]
-    if action not in {"extract", "selection", "dimensions"} or request.query_params:
-        raise ValueError("Single pages can only be inspected or exported for review.")
     if not page.isascii() or not page.isdigit() or len(page) > 3 or not 1 <= int(page) <= MAX_PAGES:
         raise ValueError(f"Choose a PDF page from 1 to {MAX_PAGES}.")
     number = int(page)
     if request.headers.get("content-type", "").lower() != "application/pdf":
         raise ValueError("Select a PDF to inspect one page.")
+    data = bytearray()
+    async with asyncio.timeout(30):
+        async for chunk in request.stream():
+            if len(data) + len(chunk) > MAX_SOURCE:
+                raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
+            data.extend(chunk)
+    checkpoint = request.headers.get("x-document-sha256")
+    return await asyncio.to_thread(isolate_page, data, number, checkpoint)
+
+
+async def inspect_page(request, call_tool):
+    action = request.path_params["action"]
+    if action not in {"extract", "selection", "dimensions"} or request.query_params:
+        raise ValueError("Single pages can only be inspected or exported for review.")
     region = request.headers.get("x-drawing-selection")
     params = {"include_previews": action != "dimensions"}
     if action == "selection":
@@ -107,15 +119,7 @@ async def inspect_page(request, call_tool):
     elif region is not None:
         raise ValueError("Selections are separate from automatic readings and exports.")
 
-    data = bytearray()
-    async with asyncio.timeout(30):
-        async for chunk in request.stream():
-            if len(data) + len(chunk) > MAX_SOURCE:
-                raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
-            data.extend(chunk)
-    checkpoint = request.headers.get("x-document-sha256")
-    sheet, source = await asyncio.to_thread(isolate_page, data, number, checkpoint)
-    del data
+    sheet, source = await read_page(request)
     params["pdf_base64"] = base64.b64encode(sheet).decode("ascii")
     async with asyncio.timeout(55):
         result = await call_tool("extract_asset_drawing", params)

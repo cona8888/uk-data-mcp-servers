@@ -83,6 +83,8 @@
               </label>
               <p class="quiet" id="page-help">For a large PDF, enter the page number counting covers. The PDF can be up to 32 MiB and 500 pages. The selected page must fit within 3 MiB.</p>
               <button type="submit" class="primary">Read drawing</button>
+              <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
+              <p class="quiet" id="bridge-help">Use local OCR on a single sheet to find printed figures beside dimension lines. This separate check needs the OCR extra.</p>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
           </section>
@@ -98,6 +100,14 @@
       </aside>
       <div id="results" tabindex="-1">
         <div id="message" role="status" aria-live="polite" class="panel" hidden></div>
+        <section id="bridge" class="panel" aria-labelledby="bridge-heading" hidden>
+          <h2 id="bridge-heading">Bridge scan cross-check</h2>
+          <p class="quiet">Check the original drawing, issue and units. Every figure here is unassigned. These results stay outside the handback checks and the standard CSV.</p>
+          <div id="bridge-summary"></div>
+          <canvas id="bridge-canvas" aria-label="Drawing overview with the selected area highlighted"></canvas>
+          <p id="bridge-location" class="quiet" role="status"></p>
+          <div id="bridge-readings"></div>
+        </section>
         <section id="zoom-area" class="panel" aria-labelledby="zoom-heading" hidden>
           <div class="row">
             <h2 id="zoom-heading">Check small print</h2>

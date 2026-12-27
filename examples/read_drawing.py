@@ -34,7 +34,7 @@ def source(path, sample):
     return data
 
 
-async def extract(data, selection=None):
+async def extract(data, selection=None, *, bridge=False):
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
@@ -42,8 +42,11 @@ async def extract(data, selection=None):
         arguments = {"pdf_base64": base64.b64encode(data).decode("ascii")}
         if selection is not None:
             arguments["selection"] = selection
-        reply = await client.call_tool("extract_asset_drawing", arguments)
+        tool = "check_bridge_scan" if bridge else "extract_asset_drawing"
+        reply = await client.call_tool(tool, arguments)
         doc = reply.structured_content
+        if bridge and doc and doc.get("status") == "error":
+            raise ValueError(doc["error"]["message"])
         if reply.is_error or not doc or doc.get("status") not in {"ok", "partial"}:
             raise ValueError("Extraction failed. Check file type, size and readability.")
         if doc["sha256"] != hashlib.sha256(data).hexdigest():
@@ -54,6 +57,18 @@ async def extract(data, selection=None):
 def show(doc):
     print("Check every suggestion against the original. No approval or register change.")
     print(f"Read status  {doc['status']}    SHA-256  {doc['sha256']}")
+    if doc.get("kind") == "bridge_scan_review":
+        print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
+        if cells := doc["title"]:
+            print(f"Drawing  {cells['drawing_id']}  Revision  {cells['revision']}  {cells['bbox']}")
+        for d in doc["dimensions"]:
+            print(
+                f"{d['printed']}  {d['value_mm']} mm  {d['bbox']}"
+                f"  {d['unit_basis']}  {d['unit_bbox']}"
+            )
+        if doc["issues"]:
+            print("Review flags   " + ", ".join(doc["issues"]))
+        return
     if doc.get("kind") == "drawing_region_review":
         print(f"Selected area on page {doc['page']}    {doc['bbox']}    {doc['rotate']} deg CW")
         for candidate in doc["readings"]:
@@ -88,6 +103,9 @@ def main():
     inputs.add_argument("--sample", choices=("layout", "scan", "faded"), default="faded")
     parser.add_argument("--csv", type=Path, help="New CSV file for checking printed dimensions")
     parser.add_argument(
+        "--bridge", action="store_true", help="Separate OCR of dimension lines and title cells"
+    )
+    parser.add_argument(
         "--box",
         type=int,
         nargs=4,
@@ -104,6 +122,8 @@ def main():
     )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
+    if args.bridge and (args.box or args.csv):
+        parser.error("Use --bridge separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
     if args.box and args.csv:
@@ -136,7 +156,10 @@ def main():
                 f"Working sheet 1 is source page {original['page']} of {original['pages']}."
                 f" Original SHA-256  {original['sha256']}"
             )
-        task = extract(data) if selection is None else extract(data, selection=selection)
+        if args.bridge:
+            task = extract(data, bridge=True)
+        else:
+            task = extract(data) if selection is None else extract(data, selection=selection)
         doc = asyncio.run(task)
         show(doc)
         if args.csv:
