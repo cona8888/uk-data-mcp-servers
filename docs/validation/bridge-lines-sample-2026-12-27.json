@@ -1,0 +1,1045 @@
+{
+  "files": {
+    "opt10": {
+      "url": "https://www.essexhighways.org/uploads/files/0026%20%20%20%20%20option%20study%20report%20jan%202010.pdf",
+      "bytes": 8704526,
+      "total": 56,
+      "pages": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "kind": "drawing",
+      "sha256": "8f6c338ea73c3f4c61f27d221455d570784994cb735d067b7639b308b57859c6",
+      "text_layer": false,
+      "group": "finchingfield"
+    },
+    "opt59": {
+      "url": "https://www.essexhighways.org/uploads/docs/br59---option-study---rev-1-with-apps.pdf",
+      "bytes": 6336531,
+      "total": 51,
+      "pages": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "kind": "drawing",
+      "sha256": "53e461f0c8a148718a1cb313270dce4fe5e7012741b677dc8f05942116038c28",
+      "text_layer": false,
+      "group": "essex_options"
+    },
+    "thick": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010037-000094-2.7%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 5080100,
+      "total": 18,
+      "pages": [
+        8,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "kind": "drawing",
+      "sha256": "cc7bb9380c55d16ae616b96014dd121e4ca5a61015c2f394b3ae7f589d909320",
+      "text_layer": true,
+      "group": "thickthorn"
+    },
+    "clm07": {
+      "url": "https://planningregister.lancashire.gov.uk/Document/Download?fileName=CLM07-LCC-DR-6637-0001+Access+Road+Bridge+GA.pdf&imageId=17&isPlan=False&module=PLA&planId=72126&recordNumber=7798",
+      "bytes": 449863,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "dffa3a36aefed2510fd234bd106fb26ad5fc23a3025f91bd69ba85cfc4d02689",
+      "text_layer": true,
+      "group": "cottam"
+    },
+    "TR010025-000169": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010025-000169-2-14-StructuresDrawings.pdf",
+      "bytes": 42356926,
+      "total": 15,
+      "pages": [
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "9c6e7cc2ef86aae6e09b0644040c3efd1bdb566b681fc10cb688afd26d70ae77",
+      "text_layer": false,
+      "group": "bored_tunnel"
+    },
+    "str-916": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000916-Appendix%202.0%20H%20-%20Northside%20Bridge%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 11609564,
+      "total": 52,
+      "pages": [
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "1a3365ed39710a0fa08b60b5dccf397dcf3e837513241df16c41d75a70551dfe",
+      "text_layer": false,
+      "group": "third_avenue",
+      "continuation": true
+    },
+    "nr-7-0": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/692c0c10-dbeb-4bf8-9cad-f54f22508316",
+      "bytes": 4407912,
+      "total": 32,
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "bc9d0af738495cf91ae2aab8ea96300d80e9590572bfa1d9f6a09eeb8c0a48ca",
+      "text_layer": false,
+      "group": "rail_control",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    }
+  },
+  "targets": {
+    "opt10@35": {
+      "drawing_id_sha256": "df73f1d1e2f26fa45a2cd071f631ccf847085317fdcbb4dd5b3067a033898e66",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Finchingfield. Terminal A in location drawing number and trailing dash on other sheets are not independently labelled revisions. Pages 36 to 39 read clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "6a8e9bc1053e9d70c27cc912687445d9fbaa2f9b52dbf2caaa3094ad4af8ba58"
+    },
+    "opt10@36": {
+      "drawing_id_sha256": "f103d74a9132751b2340dc20789fecf83f43a66ea94d3ba04065d5f3ea5507ff",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "4420",
+          "centre": [
+            290,
+            235
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3610",
+          "centre": [
+            777,
+            246
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4320",
+          "centre": [
+            777,
+            610
+          ]
+        }
+      ],
+      "note": "Finchingfield. Terminal A in location drawing number and trailing dash on other sheets are not independently labelled revisions. Pages 36 to 39 read clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "c4331767d7447b289fc6911306008395af756a6363fbbaa20317b4a6ae6dcd53"
+    },
+    "opt10@37": {
+      "drawing_id_sha256": "97e7e0d6d85526424724e1260277aeadfc7fd2cc95ee70f8d2a67039fd1ef2c2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            170,
+            249
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            169,
+            122
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4100",
+          "centre": [
+            819,
+            524
+          ]
+        }
+      ],
+      "note": "Finchingfield. Terminal A in location drawing number and trailing dash on other sheets are not independently labelled revisions. Pages 36 to 39 read clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ddc53bdec8a2a06c317c29380d00809f1d67fd8779fbb939fa3017e914f0047e"
+    },
+    "opt10@38": {
+      "drawing_id_sha256": "9f44f4be2c0ad10365e3d9878ce0e449456f400da8c08322bb8bf4f17b005fd4",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            174,
+            246
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            173,
+            119
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4100",
+          "centre": [
+            808,
+            523
+          ]
+        }
+      ],
+      "note": "Finchingfield. Terminal A in location drawing number and trailing dash on other sheets are not independently labelled revisions. Pages 36 to 39 read clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1b1d7a225ddeb043cce9635297d4fa6ce455abd92bf3f53b898fb1f8bb5e548e"
+    },
+    "opt10@39": {
+      "drawing_id_sha256": "04e1af3eef864f32ac0d394d47e66e5e10478a02b0f74568fd2b3e145be7a280",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Finchingfield. Terminal A in location drawing number and trailing dash on other sheets are not independently labelled revisions. Pages 36 to 39 read clockwise.",
+      "scan": true,
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "bbfdbbe675cc5b047bd519256d7df5b70416d90020a339689600c8bae1403d89"
+    },
+    "opt59@47": {
+      "drawing_id_sha256": "df0bed4f08f14da06d828c2aa3c7718c31b0dadced15897ae6dd4a5c0ad90e9e",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "11900",
+          "centre": [
+            240,
+            368
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11900",
+          "centre": [
+            230,
+            673
+          ]
+        }
+      ],
+      "note": "No text layer. A dash in the revision box is unresolved. On page 48 both widths are approximate.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "98ae6b1d140755321f4b6512909d7f39aa804b18a64cf0b3562c8ace642a3b6d"
+    },
+    "opt59@48": {
+      "drawing_id_sha256": "f88404286ff733ec41cf3dc72a32f284bfbfbd9a20a0d3392a9b96e094e0fb7e",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "5260",
+          "centre": [
+            669,
+            319
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "6230",
+          "centre": [
+            674,
+            631
+          ]
+        }
+      ],
+      "note": "No text layer. A dash in the revision box is unresolved. On page 48 both widths are approximate.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2705fb1458d7341822b95964722bcfb1cd69d2e471e1a058d70b55b552049b1c"
+    },
+    "opt59@49": {
+      "drawing_id_sha256": "2f72b143b2874fa1826b841f3eff4163752ce8d2b548771bbe3b1fdb97b75948",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "13100",
+          "centre": [
+            273,
+            38
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11900",
+          "centre": [
+            273,
+            245
+          ]
+        }
+      ],
+      "note": "No text layer. A dash in the revision box is unresolved. On page 48 both widths are approximate.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "cfe62c3b3efc128fc0646ac316add55d737a0e7931257621348e9d0701c68a91"
+    },
+    "opt59@50": {
+      "drawing_id_sha256": "cde34b331ad418156e37682f1a164afa7222f82a1093acee7eb072ea99fd6e39",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "No text layer. A dash in the revision box is unresolved. On page 48 both widths are approximate.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b4ffd0ead1f9e85a2c340a478e1dd56340385a7fd72078c073eb2084528dd19f"
+    },
+    "opt59@51": {
+      "drawing_id_sha256": "0e062a9ee32f0902506792179cad1b1ca06bb9d96c3b42ffd00729f29d7e8598",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "7095",
+          "centre": [
+            291,
+            63
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "7702",
+          "centre": [
+            291,
+            287
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3255",
+          "centre": [
+            188,
+            132
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3255",
+          "centre": [
+            388,
+            131
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "13200",
+          "centre": [
+            599,
+            378
+          ]
+        }
+      ],
+      "note": "No text layer. A dash in the revision box is unresolved. On page 48 both widths are approximate.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "03306d65d6b85fee17c08b957cbdc15ab5171d129071174dc5323f3ad97d36ee"
+    },
+    "thick@8": {
+      "drawing_id_sha256": "8d45a534c8cee03b619d140743d0d7043d981d4b8ef3fff818e68b1f94d7dbd9",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            126,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            182,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            328,
+            653
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            269,
+            811
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "772778bb544a8a84d98bb7ef675bd279608d7fc31599f4373de21318c9a33e8f"
+    },
+    "thick@12": {
+      "drawing_id_sha256": "284fd40e2b22ce9fb667675ba6114431bfade82e5896b14a0a29b0f7a22cce7d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "60175",
+          "centre": [
+            326,
+            462
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "59625",
+          "centre": [
+            313,
+            474
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            396,
+            535
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            299,
+            543
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            215,
+            546
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "7300",
+          "centre": [
+            474,
+            561
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            457,
+            619
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            478,
+            619
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "90915c56021ac36b9a005c0577143a3e53e5d971a16077a4212160e7110fc32d"
+    },
+    "thick@13": {
+      "drawing_id_sha256": "493c62ed73b3287f8c72b1141be8a32a6508edac893e94a0ca7fef85966fe720",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "33175",
+          "centre": [
+            336,
+            520
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33504",
+          "centre": [
+            339,
+            528
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "31975",
+          "centre": [
+            329,
+            539
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "32292",
+          "centre": [
+            332,
+            547
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5450",
+          "centre": [
+            399,
+            597
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            299,
+            601
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            177,
+            772
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a9471e40981e7c839e9ae1ced5f6ead380238f0d722a0923a5b0bb9f82d3e5ba"
+    },
+    "thick@14": {
+      "drawing_id_sha256": "44c37b29c2231b523335ae37d6e79b48c383a38bec76a81746a23b324be5d6ca",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "14553",
+          "centre": [
+            360,
+            506
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15824",
+          "centre": [
+            363,
+            514
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13353",
+          "centre": [
+            353,
+            527
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "14519",
+          "centre": [
+            355,
+            535
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            368,
+            580
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            337,
+            603
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            383,
+            603
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            185,
+            769
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "df123ffa6ac31e5e1050d3662c2142efa20528506e7e644cf7a935a2c516914f"
+    },
+    "thick@15": {
+      "drawing_id_sha256": "d82a8d70026acef5b566fb67c51beef5bc135aae9bb834f2ab498964133d0442",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "5000",
+          "centre": [
+            199,
+            749
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            146,
+            774
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2850",
+          "centre": [
+            216,
+            783
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            181,
+            794
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "88651162ac1478fce872841e4bf52288ec04350f1809459beb778b63bdfca6d9"
+    },
+    "thick@16": {
+      "drawing_id_sha256": "93466a0548aec7e9bc0fab5aa5318b2364da71a6d1fe5ba070517dd64e832eb5",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9500",
+          "centre": [
+            211,
+            733
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5650",
+          "centre": [
+            165,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            175,
+            765
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            223,
+            765
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "027462dd7b4c8fc681068ee1fe907420b6131f0af9bbae9e69209ae916c6065a"
+    },
+    "thick@17": {
+      "drawing_id_sha256": "2706caf55621558fdaa6942aa019022dcf0dd01bce5f83376ebc258962d95e8f",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "11500",
+          "centre": [
+            199,
+            749
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5650",
+          "centre": [
+            137,
+            759
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            162,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            204,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            251,
+            780
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d16d765b9c516324cb912c93da7a3a92fee854c66d93de96bc3c39bb8d6e9b95"
+    },
+    "thick@18": {
+      "drawing_id_sha256": "5905449857494583d8b51fd93b0bba7304aa500ea71be41ec66dfaae1f9bcbf3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "6000",
+          "centre": [
+            231,
+            705
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            207,
+            759
+          ]
+        }
+      ],
+      "note": "A47 stage 3. A3 is status. Spans and clearances include qualifications such as clear, square, skew, minimum, nominal, TBC and envelope. Inspect the original.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "58b424a8cc443f299f6ffda556c980ed25f203b8acd3e252909c22b86b6af923"
+    },
+    "clm07@1": {
+      "drawing_id_sha256": "21b6bb4b3c09edb2e644cc83c60e24cf25670aca4f284a5ec941478c1707031e",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "12800",
+          "centre": [
+            272,
+            867
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "23210",
+          "centre": [
+            386,
+            867
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "12800",
+          "centre": [
+            500,
+            867
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            179,
+            892
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2700",
+          "centre": [
+            450,
+            893
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            530,
+            900
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3500",
+          "centre": [
+            422,
+            913
+          ]
+        }
+      ],
+      "note": "Illustrative span line below the canal elevation. Preserve the separate headroom qualifications and check provenance.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "dffa3a36aefed2510fd234bd106fb26ad5fc23a3025f91bd69ba85cfc4d02689"
+    },
+    "TR010025-000169@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Application document number only. Two bare 5030 minimum clearances lack a visible unit statement on this sheet. Do not credit any conversion.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "c6ac12d2ad4662bbdc5db76b8d6e2df36b22b820dc76f33de743a7f654822b26"
+    },
+    "str-916@29": {
+      "drawing_id_sha256": "e10f51e4f0eddc0bd86386c2301cf563c29e5d3b06d42ae06b75741e4906cf14",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "200",
+          "centre": [
+            456,
+            112
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "20",
+          "centre": [
+            484,
+            112
+          ]
+        }
+      ],
+      "note": "July 1991. Handwritten dowel note. Values in level tables are not dimensions.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "15aab4fa198c283c70a312fd1be7abc9885ddfc8fb4a79fd1c2672f311f2a815"
+    },
+    "nr-7-0@12": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Llangollen and Corwen historic railway plan. Chain scale. No printed metric callout selected and no complete numbered title pair.",
+      "scan": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "sheet_sha256": "bdb9a4567f22f4b34fbb31758e17a09820cdbb7ffe5c9762ec37ce8d3b5e6981"
+    },
+    "nr-7-0@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Llangollen and Corwen historic railway plan. Chain scale. No printed metric callout selected and no complete numbered title pair.",
+      "scan": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5766fcb53b083f2c946f6f131dbfb5d25ec5f5c10b4c290b77686804ea62017f"
+    },
+    "nr-7-0@14": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Llangollen and Corwen historic railway plan. Chain scale. No printed metric callout selected and no complete numbered title pair.",
+      "scan": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b79f3ff8eda5eac862d3542ad32c6a9bc716b190374aa28b79f02d0b7c1fd998"
+    }
+  }
+}
