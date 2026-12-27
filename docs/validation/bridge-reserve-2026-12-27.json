@@ -1,0 +1,1298 @@
+{
+  "files": {
+    "study-h-2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000860-EXAD3002%20Applicant%27s%20Comments%20on%20Local%20Impact%20Report.pdf",
+      "bytes": 16004956,
+      "total": 143,
+      "pages": [
+        92,
+        93,
+        94,
+        95
+      ],
+      "kind": "drawing",
+      "sha256": "3989ecd1ba6c294b0df745322a91c3ddcc5746136e786eb5b9a35273a6414fda",
+      "text_layer": true,
+      "group": "north_dene",
+      "known_project": true,
+      "note": "Different report for a previously tested footbridge. Exclude earlier identifiers on pages 89 and 90. Existing and design drawings have different uses."
+    },
+    "k18": {
+      "url": "https://www.warrington.gov.uk/sites/default/files/2019-09/outline_business_case_-_appendix_k_-_scheme_costs_report_-_part_3_of_4.pdf",
+      "bytes": 6491528,
+      "total": 8,
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "3f7f2d1e4aeca4970407fe9cb9a2400a0e9099531639ca766ecc185637e641c7",
+      "text_layer": true,
+      "group": "warrington",
+      "note": "Western Link. Walton and Forrest Way feasibility drawings, revision P. Exclude earlier identifiers on pages 3 and 4. These indicative cross-sections are alternatives.",
+      "known_project": true
+    },
+    "s5-b3": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2020/02/foi-20-00062/documents/foi-20-00062---annex-c---geotechnical-study-documents/foi-20-00062---annex-c---geotechnical-study-documents/govscot%3Adocument/FOI-20-00062%2B-%2BAnnex%2BC%2B-%2BGeotechnical%2BStudy%2Bdocuments%2B-%2Breduced.pdf",
+      "bytes": 19379952,
+      "total": 125,
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "drawing",
+      "sha256": "ff0acdd6a00e6df7fb2bdf64aa06f1e5f3cebef79326f7b6df8521c7ed5fb01c",
+      "text_layer": true,
+      "group": "foveran",
+      "continuation": true,
+      "known_project": true,
+      "note": "Previously sampled report. Four different culvert drawings. Retain the printed issue status as a review hint."
+    },
+    "ma19c": {
+      "url": "https://marine.gov.scot/sites/default/files/deck_replacement_general_arrangement.pdf",
+      "bytes": 279471,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "97db795fd54446c709c3f5f765ef2d7daecf404e27b03be9f822f1c01bf6f2c0",
+      "text_layer": true,
+      "group": "connel"
+    },
+    "ma19f": {
+      "url": "https://marine.gov.scot/sites/default/files/design_report_redacted.pdf",
+      "bytes": 7793727,
+      "total": 80,
+      "pages": [
+        69
+      ],
+      "kind": "drawing",
+      "sha256": "ea8613df16e65f416b63cb24204bfb39d59fe64466e798078d1e9affad5ce3bf",
+      "text_layer": false,
+      "group": "guardbridge"
+    },
+    "ni19": {
+      "url": "https://www.northernireland.gov.uk/sites/default/files/publications/infrastructure/DFI%202023-0086%20-%20Attachment.PDF",
+      "bytes": 3754655,
+      "total": 59,
+      "pages": [
+        59
+      ],
+      "kind": "drawing",
+      "sha256": "9e5accccecc07dc6d5f0913b655e13df183ef981b30d7e35e7cdfac94ceeecfe",
+      "text_layer": true,
+      "group": "moylin"
+    },
+    "pdf20b0": {
+      "url": "https://marine.gov.scot/sites/default/files/drawing_elevation_of_friarton_bridge.pdf",
+      "bytes": 279395,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "3d93b4d4d2287fbe8f9b259591f5f1b49ba01f514195d2006a7bd93e95e8a278",
+      "text_layer": true,
+      "group": "friarton"
+    },
+    "pdf20b5": {
+      "url": "https://marine.gov.scot/sites/default/files/00010815_-_132_rep_01_v1_kishorn_abutment_maintenance_works_environmental_supporting_document_redacted.pdf",
+      "bytes": 5720598,
+      "total": 31,
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "drawing",
+      "sha256": "edb511565844e0757b461f7b0054de629f0ef743cd3fd53e08dcabf656cde977",
+      "text_layer": false,
+      "group": "kishorn"
+    },
+    "ca19b": {
+      "url": "https://ia.cpuc.ca.gov/Environment/Info/dudek/ecosub/TuleAED/Appx_R_Traffic.pdf",
+      "bytes": 6326493,
+      "total": 110,
+      "pages": [
+        107,
+        109
+      ],
+      "kind": "drawing",
+      "sha256": "fcc57f89fe9c50919aa9e6b4c06785ab09282c7d9f9103d66d66a438402f0c7e",
+      "text_layer": false,
+      "group": "california"
+    },
+    "ca19c": {
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/SupDoc/I2106018/4770/467568817.pdf",
+      "bytes": 8996511,
+      "total": 27,
+      "pages": [
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "7f0e0a41cf469f32256620ff48a8d22855616b7b5ab6b2d4524bd6590f8fa349",
+      "text_layer": true,
+      "group": "california"
+    },
+    "pdf20e3": {
+      "url": "https://dotd.la.gov/media/kh0pnrlu/calcasieu-river-moss-bluff-bridge-160928a_031736.pdf",
+      "bytes": 8406881,
+      "total": 52,
+      "pages": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "kind": "drawing",
+      "sha256": "f41033c79003797069c77202739026b7f62c062dc2435e86d8baf0d532f52d82",
+      "text_layer": false,
+      "group": "calcasieu",
+      "note": "Local sheet numbers may recur on unrelated US drawings. Keep this stamp control separate from UK results."
+    }
+  },
+  "targets": {
+    "study-h-2@92": {
+      "drawing_id_sha256": "daa855d843c3ec169dd7ab546bf297675efc42fd6f6a7bf0576b434ae0e47dc0",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "15411",
+          "centre": [
+            285,
+            327
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15246",
+          "centre": [
+            470,
+            327
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15285",
+          "centre": [
+            655,
+            327
+          ]
+        }
+      ],
+      "note": "North Dene footbridge. The design series shows design intent only. No general unit assumed on DES sheets.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "71e20ac2a0617571f53e3f1707d5d7355b7bd29ce529e89966b4cba8bb4932b0",
+      "mono_sha256": "84ec8108c7272d058ac5f304d89d3a8c67fb9a9328d1bf15ac9c9374d72499ea"
+    },
+    "study-h-2@93": {
+      "drawing_id_sha256": "bf4566fe1007baaedeafc9021b2690a4df8b7bc8ebc1fb4286d45a993b44a4f9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "North Dene footbridge. The design series shows design intent only. No general unit assumed on DES sheets.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "6039578cce5f2fb61dde1cf73780524b27f8ae3cc569288dd4916e66c2ea0dc9",
+      "mono_sha256": "511f6aa59b3612aebee59b7c516cafc2490ad5120e5bc8081018a03c47825681"
+    },
+    "study-h-2@94": {
+      "drawing_id_sha256": "7bb62e084963e47b99671b8b504e65ffecc0f1fdee89e3b6b4231d84adbe162c",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            480,
+            463
+          ]
+        }
+      ],
+      "note": "North Dene footbridge. The design series shows design intent only. No general unit assumed on DES sheets.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "347849e5c0f1f2651213b5758926030c4aaae85e63d902034d08bf966d181143",
+      "mono_sha256": "60f326b3637eccf2f6b475239705a67b8afd83745332dd7e62a8ed1b580dc146"
+    },
+    "study-h-2@95": {
+      "drawing_id_sha256": "3cb752efa0230b9dbc38ab652e330f41f3340f49661ad7b567e101cf8e54e382",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            469,
+            476
+          ]
+        }
+      ],
+      "note": "North Dene footbridge. The design series shows design intent only. No general unit assumed on DES sheets.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1ddbc3ecdb25b2e8e4aeda8b5de65a509eadefcee5545b8d3b5acf7a3a36bca6",
+      "mono_sha256": "7e159c264afc91dd28cd657ac611a54798652cbc375b7056de0e85f7b92489fe"
+    },
+    "k18@5": {
+      "drawing_id_sha256": "e601fedaa20c0ddc13a10498d0f9fe8117e9b52f2ed4ae29bef7bba523d8cd85",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1700",
+          "centre": [
+            276,
+            358
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17059",
+          "centre": [
+            378,
+            433
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "500",
+          "centre": [
+            416,
+            471
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3500",
+          "centre": [
+            300,
+            539
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "9760",
+          "centre": [
+            378,
+            539
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3500",
+          "centre": [
+            457,
+            539
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            360,
+            564
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "380ed947e958b62c394015b209509b1608f06a3b67e325c3786eae5c34c97358",
+      "mono_sha256": "dc92111200455fbdba51e83d9d50572cbd335637a9b17c46e8098888f5690cdc"
+    },
+    "k18@6": {
+      "drawing_id_sha256": "bfb74916ff0e57efdd543d86064f70308d4f19f73184e0d109c4de157b0e9264",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8a52174b261c8c47933678db7d3cde6c7c10b278601cccc8dabe3bbbcc0eafba",
+      "mono_sha256": "1cf66dfedbd228337e4897db8b788d9ad4269dc400288d947077b6f1d8954e9d"
+    },
+    "k18@7": {
+      "drawing_id_sha256": "1ab0264d5b8a8a6f635074a6091171b54a341eb939a947713c9f64958b3dc8d5",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6717b8f89fe07c61af70b29d761c4f0230ebe37d064277366f076f3ea3dc5a3a",
+      "mono_sha256": "b2a8a413375fce531803e80bc109602f4d25ae264dcfe26ebc019d635e965cfa"
+    },
+    "k18@8": {
+      "drawing_id_sha256": "53db62d81760e27508a3413f4d875682a42aa0aafaee43e33daf43fc7f84cf3d",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "14300",
+          "centre": [
+            243,
+            269
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14300",
+          "centre": [
+            590,
+            269
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            170,
+            280
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            231,
+            280
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            299,
+            280
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            517,
+            280
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            578,
+            280
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            646,
+            280
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "bf9bf06213c057744d31d35a5467b67c5070e031ca6033d2b87973d28f382ead",
+      "mono_sha256": "484033cca51d81789cd96fb505fe7d17b95197e404609d98416299ca13b0fcbf"
+    },
+    "s5-b3@28": {
+      "drawing_id_sha256": "13f045488f33908a9b3d6c76a978b930733265f543aa9fad2f1016ea6a754e19",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            884,
+            733
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Foveran culvert. Only page 28 has a revision immediately after the drawing number. The As Built status is visibly printed despite the incomplete text layer.",
+      "size": [
+        4200,
+        3246
+      ],
+      "text_layer": true,
+      "sheet_sha256": "abba9232eac81e42f9bc59102e4efa021c4e9c4921f72e164269407b29e4b62d",
+      "mono_sha256": "d9221fa5d096ec74ac6c3a3572582b2ff66888ef1a6824e1a9ede008c8df804d"
+    },
+    "s5-b3@29": {
+      "drawing_id_sha256": "c082ead9c4c493ab4b6ac2475cb06bd980d562684139d65d6059ff2b109a1207",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            884,
+            733
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Foveran culvert. Only page 28 has a revision immediately after the drawing number. The As Built status is visibly printed despite the incomplete text layer.",
+      "size": [
+        4200,
+        3246
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8796321b5ab8e7e24736c584e715a89908ef2627fd576207a19412b357625de4",
+      "mono_sha256": "e615e6f5d49ae3e79079ac2e4a85e5e53d4197ed4afc1c0589c40aa8ffee916f"
+    },
+    "s5-b3@30": {
+      "drawing_id_sha256": "34667482d35ed398877c61c146e2ca7e5c34431e70ad1511f1db5d147a87fcda",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            884,
+            733
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4330",
+          "centre": [
+            470,
+            146
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1800",
+          "centre": [
+            346,
+            177
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1600",
+          "centre": [
+            442,
+            177
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "740",
+          "centre": [
+            579,
+            177
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            442,
+            345
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "800",
+          "centre": [
+            460,
+            338
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1600",
+          "centre": [
+            442,
+            485
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2200",
+          "centre": [
+            443,
+            501
+          ]
+        }
+      ],
+      "note": "Foveran culvert. Only page 28 has a revision immediately after the drawing number. The As Built status is visibly printed despite the incomplete text layer.",
+      "size": [
+        4200,
+        3246
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d25aeee09eedfe4df8d27eea934d48697d41a9d242406030492df3c8e84d4cf1",
+      "mono_sha256": "5049d2c8019facb8af88e46a1f3778b93919f7aa59f0fe72998a7a1669df85f4"
+    },
+    "s5-b3@31": {
+      "drawing_id_sha256": "9280b085af9620e1b073cae17a6537075a5e17f3eb693b8948968042479d4a57",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            884,
+            733
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Foveran culvert. Only page 28 has a revision immediately after the drawing number. The As Built status is visibly printed despite the incomplete text layer.",
+      "size": [
+        4200,
+        3246
+      ],
+      "text_layer": true,
+      "sheet_sha256": "aca425e6fee400f1966f65c69f3cac0f9aaff77456b151beecdda3423a5a523f",
+      "mono_sha256": "7c3d16ce6d4a693f274127e15cf9a2f0d1a42a54edcd61f9050caf2ed7366184"
+    },
+    "ma19c@1": {
+      "drawing_id_sha256": "3039cc1411e080077f5fdc2c6b99bafdbf30cb40ec8d3e0cec5e15067ffa7a4a",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1100",
+          "centre": [
+            947,
+            138
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "20",
+          "centre": [
+            911,
+            273
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "12",
+          "centre": [
+            949,
+            273
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            873,
+            365
+          ]
+        }
+      ],
+      "note": "A828 deck replacement. Draft for comments. The numbered issue boxes run 0 to 2 and the upper history row is 2. Only explicitly unit-labelled lengths selected.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "97db795fd54446c709c3f5f765ef2d7daecf404e27b03be9f822f1c01bf6f2c0",
+      "mono_sha256": "a18a36686c364559e957441f39999507b1778dd7c88a7ab9b8e01cd285df90fe"
+    },
+    "ma19f@69": {
+      "drawing_id_sha256": "d7b4b71f32d21734c7b041f8609a8c8dc87b827a924cb1e2cfb216c4530bb4e7",
+      "revision_sha256": "fbeae7c18667b6987518f3ae61ed8b19038e5961e8e7368597428eff76e4842a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "11582",
+          "centre": [
+            184,
+            594
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11278",
+          "centre": [
+            248,
+            594
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11582",
+          "centre": [
+            313,
+            594
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4420",
+          "centre": [
+            152,
+            637
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "29794",
+          "centre": [
+            248,
+            637
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4877",
+          "centre": [
+            345,
+            637
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34442",
+          "centre": [
+            248,
+            649
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11582",
+          "centre": [
+            583,
+            593
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11278",
+          "centre": [
+            647,
+            593
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11582",
+          "centre": [
+            711,
+            593
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "29794",
+          "centre": [
+            647,
+            637
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34442",
+          "centre": [
+            646,
+            649
+          ]
+        }
+      ],
+      "note": "A91 cathodic protection. PRE. Note 2 requires site confirmation of all dimensions. Dimensions are printed lengths only. The 34,442 mm chain runs between pier centres. Page extract over 3 MiB. The only scored version is the pinned monochrome TIFF.",
+      "scan": true,
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e70801d86d725fcfd12948b1820a51d0d73e6ce40c09a7a19d4f237c6af02f39",
+      "page_bytes": 5116692,
+      "pdf_sha256": "94f53d898f7b947cb230a6cbd83a389daa13c0fe8d170cdff7f8354b68db6c39",
+      "review_input": "mono"
+    },
+    "ni19@59": {
+      "drawing_id_sha256": "c9c53a5e17e796b5070660782775db6af447528ada1d2d1c0e4d9f57f62ea1c8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Moylin East footbridge point cloud survey. S2 information. Small survey offsets have no in-scope property labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a49aff8ff17bf6dec6075f948caafe459ba37f6067a9d7e78114014ec72191ff",
+      "mono_sha256": "ef10d6326509a5c25184b3bf0f4c8aea65231aef1fdf959b0eb0f310efa6a119"
+    },
+    "pdf20b0@1": {
+      "drawing_id_sha256": "ac63e0b4c179ac9ebac4e62127d21b65668a499b88e7dd2c1a26ff2c8bb18aa6",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "63000",
+          "centre": [
+            115,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "75000",
+          "centre": [
+            170,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "75000",
+          "centre": [
+            229,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "75000",
+          "centre": [
+            289,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "75000",
+          "centre": [
+            348,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "114000",
+          "centre": [
+            423,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "174000",
+          "centre": [
+            537,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "114000",
+          "centre": [
+            651,
+            300
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "66000",
+          "centre": [
+            723,
+            300
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "25000",
+          "centre": [
+            512,
+            241
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "114000",
+          "centre": [
+            534,
+            280
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "114000",
+          "centre": [
+            88,
+            744
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "174000",
+          "centre": [
+            431,
+            744
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "114000",
+          "centre": [
+            773,
+            744
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "25000",
+          "centre": [
+            355,
+            565
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "114000",
+          "centre": [
+            422,
+            684
+          ]
+        }
+      ],
+      "note": "M90 Friarton bridge general arrangement. Information only, empty revision field. The intermediate 114 m line is not an additional span. The navigation clearance is printed on the drawing, with no inference about current operating limits.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3d93b4d4d2287fbe8f9b259591f5f1b49ba01f514195d2006a7bd93e95e8a278",
+      "mono_sha256": "5d4cce1a9a18a0b9855a15f380c2ca17ed0a98439786b29030b90b0cae3d63ff"
+    },
+    "pdf20b5@28": {
+      "drawing_id_sha256": "477f4b2cdd3fe2b9fdd7dfb887f98252ef26cecf13eb53289116a1344382256d",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "4180",
+          "centre": [
+            544,
+            217
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4745",
+          "centre": [
+            597,
+            218
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4745",
+          "centre": [
+            654,
+            219
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4745",
+          "centre": [
+            710,
+            219
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4745",
+          "centre": [
+            766,
+            220
+          ]
+        }
+      ],
+      "note": "Kishorn dry dock. Marine abutment control. 2000 is the project number. Construction and consents issues. No record status.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5ac948ae87ea7c75cb1412d3225ec811233f5b1781b999315d9ba1523fd2339d",
+      "mono_sha256": "fff70560ba56a6e99dfa96aeddcbab6c30a4e25e198c5ce75f9058bb79825cc9"
+    },
+    "pdf20b5@29": {
+      "drawing_id_sha256": "fa88d374b9cf5e059fad4a2fe406feae4c49cbf4803083ec521d3c75ee22557c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Kishorn dry dock. Marine abutment control. 2000 is the project number. Construction and consents issues. No record status.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e4efd96420453972154e4400fa0f8e5b37ebd2a05254212552df7d0801e3fc26",
+      "mono_sha256": "01293899d088df295a39ffd487171fc2e3d0fe52674b4f1282fcda38eabca0c6"
+    },
+    "pdf20b5@30": {
+      "drawing_id_sha256": "096012b7ebcaf56d1d63b2784d2b2bbdeae080d72ad6bd1b9f7018e62a3c37d0",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "50",
+          "centre": [
+            288,
+            121
+          ]
+        }
+      ],
+      "note": "Kishorn dry dock. Marine abutment control. 2000 is the project number. Construction and consents issues. No record status.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "287de1452c6ecff361bb13cb7a686fd0e14850df22e35b76959092bdbfc905e9",
+      "mono_sha256": "274472807e859e3ccf4ce45b414117fe5360c5b7805c1d7aa08a06f869a9aeca"
+    },
+    "pdf20b5@31": {
+      "drawing_id_sha256": "9f006addc898a6458ff29db72de90b27e29302c92b9c73e33515df56290bd855",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Kishorn dry dock. Marine abutment control. 2000 is the project number. Construction and consents issues. No record status.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "28d63a11b03a78f8fbd71597c60b263e057e6082f3984bdb2cf714e56f96412a",
+      "mono_sha256": "4d70d3743fbe746985c19d8a810dcf2314150fa4b83adde6659b291955dd3062"
+    },
+    "ca19b@107": {
+      "drawing_id_sha256": "e314cbabbbb13bf1b5aba4f585fdf720f8c2b026c37217c0c23af0cda459c2ce",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            658,
+            675
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Caltrans general plan from a traffic appendix. Use drawing number rather than bridge number or section. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2742
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ff9dada40328084be7cdb440ed76d62edc91dbd07f09de3d68bab0b6ae68ba37",
+      "mono_sha256": "5cc1ff0f3a1773e15930cc7065d8b277abbb251b209ad109d640bebdafe43442"
+    },
+    "ca19b@109": {
+      "drawing_id_sha256": "9e804fcd49cc6f37852de8577bae8301f61ebcdbfd1d119678b4f6f53a58e4dd",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            610,
+            608
+          ]
+        },
+        {
+          "kind": "stamp",
+          "centre": [
+            724,
+            693
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Caltrans general plan from a traffic appendix. Use drawing number rather than bridge number or section. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2738
+      ],
+      "text_layer": false,
+      "sheet_sha256": "c1c710c1fd280607b1272cc18b3f3c1fba2d1824bc65352f5e3161c3daf12e4c",
+      "mono_sha256": "1348f09b69e0ce9261f06eff76a62649d13b690de3e2fb7e6523b05e4e4e6462"
+    },
+    "ca19c@9": {
+      "drawing_id_sha256": "7b0575618e6608b1537c1e5ab8f58484c6bf3352068d38526520387a9d0bfe48",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            509,
+            820
+          ]
+        },
+        {
+          "kind": "stamp",
+          "centre": [
+            853,
+            755
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Cedar Avenue overhead. Two stamps. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2681
+      ],
+      "text_layer": true,
+      "sheet_sha256": "825c968ff714ad12e99e83b5b25ccadf88d5f73cd4ce7c91d26dd5081939021a",
+      "mono_sha256": "0fa004ae5b477382e3a9bacca4a93cdaa54c225a51ae96a8bee4946c9451e7f2"
+    },
+    "ca19c@10": {
+      "drawing_id_sha256": "dbbf7057f1197f7490a566a15bd4f816a604531e41775e45654b8dd218e31517",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            752,
+            971
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Cedar Avenue overhead. As Built in revision history only. No separate issue. Imperial units.",
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2623
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d3b8d5cd9dfe6c370c4d283f3b2704d8fd14b67bf2b88f61d5ca494b1dd81d4b",
+      "mono_sha256": "d32c9ff59927e41fbe4e5b6e3e4ecb5529dda7a69792259a378613947d384173"
+    },
+    "pdf20e3@39": {
+      "drawing_id_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            158,
+            669
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f0f8689e728d09be6c3a9e9af799df9ffc362fecc530f56adf905d60da9a9ce9",
+      "mono_sha256": "8f69b45cf60ce4622a9e001fc06d537c9c524ee41c1667c101ac048190155d9f"
+    },
+    "pdf20e3@40": {
+      "drawing_id_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            152,
+            705
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5ded5fefb8d40c71aaf0b54230901fb56600ec1a090694325aede7e791fb13b4",
+      "mono_sha256": "b2d2c2afddef712e6504dbeaa7183609b4f43a7989627ca67f6be24c99d9c209"
+    },
+    "pdf20e3@41": {
+      "drawing_id_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            172,
+            818
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "92efacaee9e49ad4cc5c615d8a09ed241b60a043ef641fc41ebe4152e4d1693e",
+      "mono_sha256": "6f9e1d27cd001904757356eac885820753f2da911c3264161b6f2788e400166e"
+    },
+    "pdf20e3@42": {
+      "drawing_id_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            159,
+            794
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9eed0622a4b11f2e39b53c354760e3e025bdd057e393d61ba589e1fec74b1e12",
+      "mono_sha256": "e774e16de0bb74e7aa65a7b589b3299cff1b7711a0cca6536f7c44b6011a8ebf"
+    },
+    "pdf20e3@43": {
+      "drawing_id_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            151,
+            765
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "8d7ffce2e36df658e9602f9c16994b97f9294db0eb2f7a6dae014147d0e7d8ef",
+      "mono_sha256": "6b12ae110857030ec260ab65ad278906914de8e9d03915cd99c8943f164a9aec"
+    },
+    "pdf20e3@44": {
+      "drawing_id_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            155,
+            748
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Calcasieu River Bridge. Left margin stamp reads AS BUILT PLANS. Sheet number in upper right. Exclude handwritten archive numbers. Imperial units.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "c102413d10dce3035b75c6a34d7585d6648fa841361674d56613e2a96c9a2a1a",
+      "mono_sha256": "62c71ce1fc7ec05c5cc282c6650d8cd064cda6977ff28183d817536f40d471aa"
+    }
+  }
+}
