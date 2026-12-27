@@ -107,7 +107,15 @@ def _serial_boxes(image):
     """Wide number box beside a narrow revision column in a ruled footer."""
     width, height = image.size
     x = int(0.805 * width)
-    ys = rules(image.crop((x, 0, width, height)), fraction=0.38, gap=5)
+    strip = image.crop((x, 0, width, height))
+    ys = rules(strip, fraction=0.38, gap=5)
+    # A black scanner margin may merge into the very last horizontal
+    # ruling. In that case use its inside edge, leaving the margin out.
+    ink = strip.point(lambda p: 255 if p < 164 else 0)
+    ys = sorted(
+        set(ys)
+        | {a for a, b in bands(profile(ink), 0.38 * 255, 5) if a > height * 0.70 and b - a > 20}
+    )
     for top in reversed(ys[-12:]):
         for end in ys[-12:]:
             if not 18 < (end - top) * 190 / height < 31 or end < height * 0.56:
@@ -141,9 +149,9 @@ def _legacy_title(panel):
             if re.fullmatch(r"[A-Z]{0,6}(?:RAWIN|BAAWIN)[GE][A-Z]{1,3}", name):
                 heading = True
                 break
-        if not heading:
-            continue
-        code = _slash_code(panel, body, (x + 7, split, mid - 6, end - 6))
+        code = _slash_code(panel, body, (x + 7, split, mid - 6, end - 6)) if heading else None
+        if not code and _archive_headers(panel.image, label, (mid + 4, y + 3, right - 4, split)):
+            code = _separated_serial(panel, body)
         if not code:
             continue
         results = [hit("drawing_id", code, "Drawing number (ruled cell)", "ocr")]
@@ -164,6 +172,91 @@ def _legacy_title(panel):
                 results.append(hit("revision", issue, "Revision (ruled cell)", "ocr"))
         return results
     return []
+
+
+def _archive_headers(image, caption, issue):
+    """Two condensed headings above a wide serial and a narrow issue."""
+    rev = _trim(image, issue)
+    if not rev:
+        return False
+    a, t, b, z = caption
+    x, y, r, end = rev
+    h = z - t
+    return (
+        8 <= h <= 24
+        and 0.7 * h < end - y < 1.6 * h
+        and abs(t - y) < 0.65 * h
+        and 5 * h < b - a < 14 * h
+        and h < r - x < 3.6 * h
+    )
+
+
+def _separated_serial(panel, body):
+    """Two slashes with clear gaps bound a separate letter cell.
+
+    A slash can merge with a letter in line OCR. Locate exactly two
+    slanted strokes, then confirm each of the three groups independently.
+    """
+    x, y, r, b = body
+    h = b - y
+    if not 14 <= h <= 32 or not 4.5 * h < r - x < 8 * h:
+        return
+    ink = panel.image.crop(body).point(lambda v: 255 if v < 163 else 0)
+    cols = bands(profile(ink, True), 24, 1)
+    if not 5 <= len(cols) <= 10:
+        return
+    cuts = []
+    for i, (a, z) in enumerate(cols[1:-1], 1):
+        if not (
+            0.22 * h < z - a < 0.47 * h and min(a - cols[i - 1][1], cols[i + 1][0] - z) > 0.15 * h
+        ):
+            continue
+        # A slash leans right at the top on an upright sheet.
+        stroke = ink.crop((a, 0, z, h)).resize((z - a, 3), Image.Resampling.BOX)
+        centres = []
+        for row in (0, 1, 2):
+            masses = stroke.crop((0, row, z - a, row + 1)).tobytes()
+            centres.append(sum(j * c for j, c in enumerate(masses)) / max(1, sum(masses)))
+        if centres[0] > centres[1] > centres[2] and centres[0] - centres[2] > 0.40 * (z - a):
+            cuts.append((x + a, x + z))
+    if len(cuts) != 2:
+        return
+    (a, z), (u, v) = cuts
+    if not (
+        1.35 * h < a - x < 2.7 * h and 1.1 * h < u - z < 2.4 * h and 1.35 * h < r - v < 2.8 * h
+    ):
+        return
+    groups = []
+    for i, box in enumerate(((x, y, a - 1, b), (z + 1, y, u - 1, b), (v + 1, y, r, b))):
+        rect = _trim(panel.image, box)
+        if not rect:
+            return
+        matches = []
+        for variant in (0, 1, 2, 3, 4):
+            result = panel.line(rect, variant, mode=10 if i == 1 else 7)
+            if len(result) != 1 or result[0].confidence < (80 if i == 1 else 78):
+                continue
+            if i == 1 and result[0].text.isdigit():
+                return
+            if re.fullmatch("[A-Z]" if i == 1 else r"\d{3}", result[0].text):
+                matches.append(result[0])
+        if len(matches) < 3 or len({w.text for w in matches}) != 1:
+            return
+        groups.append(min(matches, key=lambda v: v.confidence))
+    code = join(groups, "/")
+    # Check the complete serial too. A confident different code cancels it.
+    same = 0
+    for variant in (0, 1, 2, 3, 4):
+        words = panel.line(body, variant)
+        if not words:
+            continue
+        full = join(words, "")
+        if full.text == code.text:
+            same += 1
+        elif full.confidence >= 60 and re.fullmatch(r"\d+/[A-Z0-9]/\d+", full.text):
+            return
+    if same >= 2:
+        return code
 
 
 def _slash_code(panel, body, frame):
@@ -749,12 +842,29 @@ def spaced_number(words, hits):
         code.update(value=full.text, bbox=bbox(full), label="Drawing number (spaced)")
 
 
+def _split_project(panel, box):
+    """A blurred first digit can touch the project prefix. Require a real ink gap."""
+    x, t, r, z = box
+    ink = panel.image.crop(box).point(lambda v: 255 if v < 160 else 0)
+    spans = bands(profile(ink, True), 24)
+    if not 7 <= len(spans) <= 10:
+        return
+    end = spans[1][1]
+    start = spans[2][0]
+    if not (0.18 * ink.width < end < 0.36 * ink.width and start - end >= 2):
+        return
+    left = _values(panel, (x - 1, t - 2, x + end + 2, z + 3), r"[A-Z]{2}", 85)
+    right = _values(panel, (x + start - 1, t - 3, r + 3, z + 3), r"[0-9]{5,8}", 85)
+    if left and right and len(right.text) == len(spans) - 2:
+        return join([left, right], "")
+
+
 def _cell_components(panel, rect, divider, words):
     """If sparse OCR merged the grid, verify its headings and read each printed cell."""
     tokens = {v.token for v in words}
     if not (
         {"DRAWING", "NUMBER", "REVISION", "PROJECT", "ORIGINATOR"} <= tokens
-        and len(tokens & {"VOLUME", "LOCATION", "TYPE", "ROLE"}) >= 2
+        and len(tokens & {"VOLUME", "LOCATION", "TYPE", "ROLE"}) >= 1
     ):
         return
     left, top, right, end = rect
@@ -791,7 +901,15 @@ def _cell_components(panel, rect, divider, words):
                 return
             cx, cy = (x + r) // 2, (t + z) // 2
             readings = []
-            for variant, f in ((2, 0.78), (2, 0.90), (1, 1), (2, 0.68)):
+            for variant, f in (
+                (2, 0.78),
+                (2, 0.90),
+                (1, 1),
+                (2, 0.68),
+                (2, 0.95),
+                (1, 0.95),
+                (2, 0.73),
+            ):
                 dy = round(h * f)
                 patch = (cx - h - 2, cy - dy, cx + h + 2, cy + dy)
                 result = panel.line(patch, variant, mode=10)
@@ -808,6 +926,25 @@ def _cell_components(panel, rect, divider, words):
             part = _values(
                 panel, (x - 3, t - 4, r + 4, z + 4), patterns[i], 76, variants=(0, 1, 2, 3)
             )
+            if i == 0 and not part:
+                part = _split_project(panel, (x, t, r, z))
+            if i == 4 and not part:
+                # At the original scale a rounded capital D can look like O.
+                # Require three enlarged crops and independent full-grid reads.
+                enlarged = _values(
+                    panel, (x - 3, t - 4, r + 4, z + 4), patterns[i], 86, variants=(0, 1, 2)
+                )
+                if enlarged:
+                    same = [
+                        v
+                        for v in words
+                        if abs(v.cx - enlarged.cx) < 3
+                        and abs(v.cy - enlarged.cy) < 3
+                        and v.confidence >= 70
+                        and re.fullmatch(patterns[i], v.text)
+                    ]
+                    if len(same) >= 2 and all(v.text == enlarged.text for v in same):
+                        part = enlarged
             if not part:
                 return
         parts.append(part)
@@ -819,11 +956,138 @@ def _cell_components(panel, rect, divider, words):
         65,
         variants=(0, 1, 2, 3),
     )
+    if not issue:
+        issue = _values(
+            panel, (divider + 5, y - h, right - 1, end), r"[A-Z]\d{2,3}", 72, variants=(0, 1, 2, 4)
+        )
     if issue and revision(issue.text):
         return [
             hit("revision", issue, "Revision (divided title)", "ocr"),
             hit("drawing_id", join(parts, "-"), "Drawing number (divided title)", "ocr"),
         ]
+
+
+def last_issue(words, number):
+    """Find the single issue letter in a separate cell after Drawing No."""
+    if not re.fullmatch(r"[A-Z]{1,5}/\d{3,7}", number):
+        return
+    codes = [
+        w
+        for w in words
+        if w.text == number
+        and w.confidence >= 85
+        and 885 < w.left < w.right < 961
+        and 942 < w.cy < 986
+        and 5 <= w.height <= 14
+    ]
+    if len(codes) != 1:
+        return
+    code = codes[0]
+    h = code.height
+    upper = sorted(
+        (
+            w
+            for w in words
+            if 860 < w.left < 992 and w.token and 0.82 * h < code.cy - w.cy < 2.2 * h
+        ),
+        key=lambda w: w.left,
+    )
+    if (
+        [w.token for w in upper] != ["DRAWING", "NO", "ISSUE"]
+        or min(w.confidence for w in upper) < 83
+        or max(w.cy for w in upper) - min(w.cy for w in upper) > 0.28 * h
+        or not 0 <= upper[1].left - upper[0].right < 0.6 * h
+        or not 0 < code.left - upper[1].right < 1.9 * h
+        or not h < upper[2].left - code.right < 4 * h
+    ):
+        return
+    lower = sorted(
+        (w for w in words if 860 < w.left < 992 and w.token and abs(w.cy - code.cy) < 0.67 * h),
+        key=lambda w: w.left,
+    )
+    if len(lower) != 2 or lower[0] != code:
+        return
+    issue = lower[1]
+    if (
+        re.fullmatch("[A-HJ-NP-Z]", issue.text)
+        and issue.confidence >= 90
+        and 0.55 * h < issue.height < 1.2 * h
+        and abs(issue.cx - upper[2].cx) < 0.24 * h
+        and abs(issue.bottom - code.bottom) < 0.2 * h
+    ):
+        return hit("revision", issue, "Issue (separate cell)", "ocr")
+
+
+def split_hyphens(words):
+    """A three-part number printed between a labelled heading and the scale.
+
+    A dash in the revision cell is separate. Do not fold it into the
+    drawing identifier or report it as the revision.
+    """
+    if not 8 <= len(words) <= 230:
+        return
+    headers = []
+    for name in words:
+        if name.token != "DRAWING" or name.left < 690 or not 750 < name.cy < 960:
+            continue
+        row = sorted(
+            (
+                w
+                for w in words
+                if name.left <= w.left < name.left + 125 and abs(w.cy - name.cy) < 2 and w.token
+            ),
+            key=lambda w: w.left,
+        )
+        if (
+            len(row) >= 3
+            and [w.token for w in row[:3]] == ["DRAWING", "NO", "REVISION"]
+            and min(w.confidence for w in row[:3]) >= 86
+            and 0 <= row[1].left - name.right < 4
+            and 62 < row[2].left - name.left < 124
+        ):
+            headers.append((name, row[2]))
+    if len(headers) != 1:
+        return
+    name, rev = headers[0]
+    scales = [
+        w
+        for w in words
+        if w.token == "SCALE"
+        and w.confidence >= 85
+        and 0 < w.left - name.left < 26
+        and 19 < w.cy - name.cy < 47
+    ]
+    if len(scales) != 1:
+        return
+    step = scales[0].cy - name.cy
+    components = sorted(
+        (
+            w
+            for w in words
+            if name.left - 3 <= w.cx < rev.left - 1 and 0.16 * step < w.cy - name.cy < 0.83 * step
+        ),
+        key=lambda w: w.left,
+    )
+    if len(components) != 5:
+        return
+    code = join(components, "")
+    if not re.fullmatch(r"[A-Z]{2,5}-[A-Z]{1,4}\d{1,3}-\d{3,5}", code.text) or code.confidence < 83:
+        return
+    if (
+        [w.text for w in components[1::2]] != ["-", "-"]
+        or not 0.21 * step < code.height < 0.48 * step
+        or not 0.30 * step < code.cy - name.cy < 0.63 * step
+        or not 0 <= code.left - name.left < 1.5 * code.height
+        or not 0.6 * code.height < rev.left - code.right < 3.1 * code.height
+        or any(abs(w.cy - code.cy) > 0.25 * code.height for w in components)
+        or any(w.height < 0.80 * code.height for w in components[::2])
+        or any(
+            not 0 < b.left - a.right < 0.75 * code.height
+            for a, b in zip(components, components[1:])
+        )
+    ):
+        return
+    return code
 
 
 def archive_cells(words, crop):

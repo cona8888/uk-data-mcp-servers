@@ -134,7 +134,7 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 #zoom-area h2{margin:0}
 #zoom-area fieldset{min-width:0;border:1px solid var(--line);padding:12px 14px 14px;border-radius:10px;margin:8px 0}
 #zoom-area legend,#zoom-area label{font-size:13px;font-weight:600}
-#zoom-area input{display:block;width:79px;border:1px solid #becfc4;padding:8px;border-radius:8px;min-height:42px;margin-top:6px;font-size:15px;background:#fafbf7}
+#source-page,#zoom-area input{display:block;width:79px;border:1px solid #becfc4;padding:8px;border-radius:8px;min-height:42px;margin-top:6px;font-size:15px;background:#fafbf7}
 .zoom-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 #zoom-canvas{display:block;width:100%;height:auto;outline:1px solid var(--line);cursor:crosshair;touch-action:none}
 #zoom-readings img{display:block;max-width:100%;max-height:300px;margin:10px 0 16px;outline:1px solid var(--line)}

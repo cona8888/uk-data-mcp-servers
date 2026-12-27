@@ -105,6 +105,10 @@ def routes(json_body):
         async with lock:
             try:
                 action = request.path_params["action"]
+                if "page" in request.path_params:
+                    from ..drawing_page import inspect_page
+
+                    return await inspect_page(request, _call)
                 if action not in {"extract", "selection", "dimensions", "review", *FORMAT}:
                     raise ValueError("Unknown asset review action.")
                 params = await json_body(request, MAX_REQUEST)
@@ -171,5 +175,6 @@ def routes(json_body):
         *(Route(path, static) for path in STATIC),
         Route("/api/assurance/examples/{case}/{stage}", bundle),
         Route("/api/assurance/title-example/{kind}", title_example),
+        Route("/api/assurance/page/{page}/{action}", analyse, methods=["POST"]),
         Route("/api/assurance/{action}", analyse, methods=["POST"]),
     ]

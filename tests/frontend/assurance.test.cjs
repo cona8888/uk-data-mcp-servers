@@ -46,7 +46,7 @@ async function harness(inspect=drawing) {
     setAttribute(k,v) { this.attrs[k]=v; }
     append(...items) { this.children.push(...items); }
     replaceChildren(...items) { this.children=items; }
-    reset() { for (const n of this.elements) n.files=[]; }
+    reset() { for (const n of this.elements) { n.files=[]; n.value=""; } }
     remove() {}
     getContext() { return {drawImage(){}, strokeRect(){}}; }
     getBoundingClientRect() { return {left:100,top:50,width:500,height:250}; }
@@ -67,6 +67,15 @@ async function harness(inspect=drawing) {
     if (url.startsWith("/api/assurance/title-example/")) {
       assert.match(url,/\/(scan|layout|faded)$/);
       return {ok:true,blob:async()=>file(url.split("/").at(-1))};
+    }
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions)$/);
+    if (isolated) {
+      assert.equal(options.headers["Content-Type"],"application/pdf");
+      requests.push({url,...options});
+      const fields = isolated[2]==="selection" ?
+        {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
+      return {ok:true, json:async()=>({...fields,limitations:["Check"], source_document:{
+        page:Number(isolated[1]),pages:64,sha256:"source-fingerprint"}}),blob:async()=>file("export")};
     }
     assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions)$/);
     assert.equal(options.method,"POST");
@@ -166,6 +175,48 @@ test("One PDF inspection keeps HTML-like text inert, excludes pack data and hand
   await mode("demo");
   assert.equal(n.pdf.files.length,0);
   assert.equal(n.review.hidden,false);
+});
+
+test("One page of a large PDF keeps its source through an area check and export",async()=>{
+  const {n,mode,requests,downloads}=await harness({...drawing,dimensions:[
+    {page:1,kind:"width",label:"Width",raw:"2 m",value_mm:"2000"}]});
+  await mode("extract");
+  const pdf={size:11*1024*1024};
+  n.pdf.files=[pdf];
+  n["source-page"].value="36";
+  await n.single.emit("submit");
+  assert.equal(n.trace.hidden,false,n.message.textContent);
+  assert.equal(requests.at(-1).url,"/api/assurance/page/36/extract");
+  assert.equal(requests.at(-1).body,pdf);
+  assert.match(n.sources.textContent,/Source PDF page 36 of 64/);
+  assert.match(n.sources.textContent,/source-fingerprint/);
+  assert.equal(n["zoom-page"].max,"1");
+  await n["zoom-open"].click();
+  assert.match(n["zoom-caption"].textContent,/Source PDF page 36/);
+  assert.equal(requests.at(-1).url,"/api/assurance/page/36/selection");
+  assert.equal(requests.at(-1).headers["X-Drawing-Selection"],'{"page":1}');
+  await n.dimensions.click();
+  assert.equal(requests.at(-1).url,"/api/assurance/page/36/dimensions");
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.equal(requests.at(-1).body,pdf);
+  assert.equal(requests.at(-1).headers["X-Drawing-Selection"],undefined);
+  assert.deepEqual(downloads,["drawing-page-36-dimensions.csv"]);
+  n["source-page"].value="35";
+  await n["source-page"].emit("input");
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(n["zoom-area"].hidden,true);
+  const count=requests.length;
+  n["source-page"].value="0";
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/1 to 500/);
+  n["source-page"].value="2";
+  n.pdf.files=[{size:33*1024*1024}];
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/32 MiB/);
+  assert.equal(requests.length,count);
+  await n["try-faded"].click();
+  assert.equal(n["source-page"].value,"");
+  assert.equal(requests.at(-1).url,"/api/assurance/extract");
 });
 
 test("Server errors discard stale results, release controls and never trigger downloads",async()=>{
@@ -354,6 +405,22 @@ test("Dimension CSV rechecks only the selected drawing and clears on input chang
   await mode("demo");
   await n.dimensions.click();
   assert.equal(downloads.length,1);
+});
+
+test("Approval headings suggest rotation for the current page only", async()=>{
+  const {n,mode}=await harness({...drawing,problems:[
+    {problem:"check_proposed_drawing",page:1},{problem:"check_turn_clockwise",page:1}
+  ]});
+  await mode("extract");
+  await n["try-faded"].click();
+  assert.match(n.sources.textContent,/proposed bridge deck/);
+  await n["zoom-open"].click();
+  assert.equal(n["zoom-turn"].value,"90");
+  assert.match(n["zoom-caption"].textContent,/90° clockwise/);
+  n["zoom-page"].value="2";
+  await n["zoom-load"].click();
+  assert.equal(n["zoom-turn"].value,"0");
+  assert.doesNotMatch(n["zoom-caption"].textContent,/clockwise/);
 });
 
 test("Manual area selection reads original bytes, handles disagreement and clears on changes", async()=>{

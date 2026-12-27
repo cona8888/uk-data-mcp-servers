@@ -78,6 +78,10 @@
             <p class="quiet">The faded copy is tilted. Compare the footway width and length across all three versions, or choose a file below.</p>
             <form id="single" autocomplete="off">
               <label class="field">PDF or single-page TIFF<input id="pdf" type="file" accept=".pdf,.tif,.tiff,application/pdf,image/tiff" required></label>
+              <label class="field">One PDF page (optional)
+                <input id="source-page" type="number" min="1" max="500" step="1" placeholder="All" aria-describedby="page-help">
+              </label>
+              <p class="quiet" id="page-help">For a large PDF, enter the page number counting covers. The PDF can be up to 32 MiB and 500 pages. The selected page must fit within 3 MiB.</p>
               <button type="submit" class="primary">Read drawing</button>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
@@ -86,7 +90,8 @@
         </div>
         <details class="panel help">
           <summary>File limits and privacy</summary>
-          <p>Local OCR checks up to four pages per review. Dimensions need printed metric units or a clear sheet note. Groundwork never scales drawings. Up to 3 MiB per file, 12 pages per PDF and 9 MiB in total. Use one asset per review.</p>
+          <p>Local OCR checks up to four pages per review. Dimensions need printed metric units or a clear sheet note. Groundwork never scales drawings. Whole documents are limited to 3 MiB per file, 12 pages per PDF and 9 MiB in total. Use one asset per review.</p>
+          <p>Inspect a drawing can isolate one page from a larger PDF. Check the full document for other sheets, notes and revisions. A single page cannot stand in for a work package.</p>
           <p>Only use authorised files on a trusted computer. The local server reads these inputs in memory and makes no external calls. Keep downloads under your own document controls.</p>
           <p>Check every result against the source. The software cannot accept work, update a register or authorise site activity.</p>
         </details>

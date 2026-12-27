@@ -170,6 +170,8 @@ def unit_notes(words, method):
     for row in rows:
         if 0 < len(starts) < 20:
             row = _wrapped_units(row, starts)
+        if method == "layout" and len(row) > 1 and row[0].text == "•" and row[1].token == "ALL":
+            row = row[1:]
         for i, word in enumerate(row):
             if word.token not in {"DIMENSIONS", "DIMS"}:
                 continue

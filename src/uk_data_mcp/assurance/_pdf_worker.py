@@ -6,7 +6,9 @@ import base64
 import io
 import json
 import logging
+import math
 import sys
+import time
 from contextlib import closing
 
 MAX_PAGES = 12
@@ -16,6 +18,8 @@ MAX_PATH_STEPS = 150_000
 # list. Never send the most complex pages to the rasteriser, even for a
 # preview. PDFium can still provide their native text and coordinates.
 MAX_RENDER_STEPS = 450_000
+MAX_FAX_BYTES = 32 * 1024**2
+MAX_FAX_PREVIEW = 26_000_000
 
 
 def _limits():
@@ -57,6 +61,103 @@ def _tiff(data, reader, show, selection=None):
     return {"pages": [""], "regions": [record], "format": "TIFF", "problem": "image_only"}
 
 
+def _packed_fax(page, content):
+    """Identify one full-sheet CCITT Group 4 bitmap without expanding it.
+
+    A high-resolution one-bit archive scan can fit in fewer decoded
+    bytes than a standard greyscale page. Do not extend the normal pixel
+    allowance to arbitrary images, masks, tiles or overlaid marks.
+    """
+    from .recognition import MAX_PIXELS
+
+    if (
+        page.rotation
+        or page.get("/UserUnit", 1) != 1
+        or any(k in page for k in ("/Annots", "/Group", "/AA"))
+        or len(content.get_data()) > 512
+        or not (resources := page.get("/Resources"))
+        or not set(resources.get_object()) <= {"/XObject", "/ProcSet"}
+    ):
+        return
+    objects = resources.get_object().get("/XObject")
+    if not objects or len(objects.get_object()) != 1:
+        return
+    name = next(iter(objects.get_object()))
+    image = objects.get_object()[name]
+    if (
+        image.get("/Subtype") != "/Image"
+        or image.get("/Filter") != "/CCITTFaxDecode"
+        or image.get("/BitsPerComponent") != 1
+        or image.get("/ColorSpace") != "/DeviceGray"
+        or image.get("/Decode", [0, 1]) not in ([0, 1], [1, 0])
+        or any(
+            k in image
+            for k in ("/Mask", "/SMask", "/ImageMask", "/OC", "/Alternates", "/F", "/FFilter")
+        )
+    ):
+        return
+    w, h = image.get("/Width"), image.get("/Height")
+    if not (
+        isinstance(w, int)
+        and isinstance(h, int)
+        and 1 <= min(w, h) <= max(w, h) <= 24000
+        and w * h > MAX_PIXELS
+        and ((w + 31) // 32) * 4 * h <= MAX_FAX_BYTES
+    ):
+        return
+    params = image.get("/DecodeParms")
+    if not params:
+        return
+    params = params.get_object()
+    if (
+        params.get("/K") != -1
+        or params.get("/Columns") != w
+        or params.get("/Rows") != h
+        or not set(params) <= {"/K", "/Columns", "/Rows", "/BlackIs1"}
+    ):
+        return
+    if any(
+        op not in {b"q", b"Q", b"cm", b"Do", b"BDC", b"EMC"}
+        or (op == b"BDC" and (not args or args[0] == "/OC"))
+        for args, op in content.operations
+    ):
+        return
+    if [args for args, op in content.operations if op == b"Do"] == [[name]]:
+        return int(w), int(h)
+
+
+def _fax_preview(page, size):
+    """Cross-check geometry in PDFium and render only once into a bounded bitmap."""
+    import pypdfium2 as pdf
+
+    objects = list(page.get_objects(max_depth=1))
+    if len(objects) != 1 or objects[0].type != pdf.raw.FPDF_PAGEOBJ_IMAGE:
+        raise RasterLimit("Not a single bitmap")
+    image = objects[0]
+    width, height = page.get_size()
+    left, bottom, right, top = page.get_bbox()
+    expected = (right - left, 0, 0, top - bottom, left, bottom)
+    if (
+        image.get_px_size() != size
+        or image.get_filters() != ["CCITTFaxDecode"]
+        or image.get_metadata().bits_per_pixel != 1
+        or page.get_rotation()
+        or not 1 < min(width, height) <= max(width, height) < 100000
+        or not 0.25 < width / height < 4
+        or not all(
+            abs(x - y) < 0.1 for x, y in zip(image.get_matrix().get(), expected, strict=True)
+        )
+    ):
+        raise RasterLimit("Unverified fax geometry")
+    scale = min(6000 / max(width, height), math.sqrt((MAX_FAX_PREVIEW - 20000) / (width * height)))
+    with closing(
+        page.render(scale=scale, grayscale=True, may_draw_forms=False, draw_annots=False)
+    ) as view:
+        if view.width * view.height > MAX_FAX_PREVIEW:
+            raise RasterLimit("Preview too large")
+        return view.to_pil().copy()
+
+
 def _strict(data):
     import pypdf
 
@@ -68,6 +169,7 @@ def _strict(data):
     pages = []
     dense = []
     no_render = []
+    fax = {}
     size = 0
     for page in reader.pages:
         try:
@@ -81,6 +183,13 @@ def _strict(data):
                 steps = stream.count(b" l") + stream.count(b" m")
                 if steps > MAX_RENDER_STEPS:
                     no_render.append(len(pages))
+                if len(stream) <= 512 and not fax:
+                    try:
+                        if dimensions := _packed_fax(page, content):
+                            fax[len(pages)] = dimensions
+                    except Exception:
+                        # Failure to qualify leaves all the original limits in place.
+                        pass
                 del stream, content
                 if steps > MAX_PATH_STEPS:
                     dense.append(len(pages))
@@ -94,7 +203,7 @@ def _strict(data):
         if size > MAX_CHARS:
             return {"problem": "text_limit"}
         pages.append(text)
-    return {"pages": pages, "dense": dense, "no_render": no_render}
+    return {"pages": pages, "dense": dense, "no_render": no_render, "fax": fax}
 
 
 class RasterLimit(ValueError):
@@ -273,6 +382,7 @@ def read_one(encoded, reader, show, selection=None):
         if len(document) != len(pages):
             return {"problem": "pdf_page_count_mismatch"}
         no_render = result.pop("no_render", [])
+        fax = result.pop("fax", {})
         if selection is not None:
             from .focus import inspect_page
 
@@ -282,6 +392,11 @@ def read_one(encoded, reader, show, selection=None):
             if index in no_render:
                 return {"problem": "check_render_limit"}
             with closing(document[index]) as page:
+                if index in fax:
+                    with _fax_preview(page, fax[index]) as im:
+                        info = inspect_page(im, reader, selection, show, len(pages))
+                        info.setdefault("issues", []).append("check_reduced_scan")
+                        return info
                 _large_image(page)
                 return inspect_page(page, reader, selection, show, len(pages))
         regions = []
@@ -305,6 +420,13 @@ def read_one(encoded, reader, show, selection=None):
                         with closing(page.get_textpage()) as layer:
                             possible_scan = layer.count_chars() < 150
                     try:
+                        if i in fax:
+                            with _fax_preview(page, fax[i]) as im:
+                                info = reader.examine(im, allow_ocr=True, show=show)
+                                info["issues"].append("check_reduced_scan")
+                                regions.append(info)
+                                pages[i] = ""
+                            continue
                         image, full_scan, inset = _large_image(page)
                     except RasterLimit:
                         # Skip *all* rendering, OCR and previews. Native
@@ -356,6 +478,9 @@ def read_one(encoded, reader, show, selection=None):
 
 
 def main():
+    # Include import time in the wall budget. The POSIX CPU limit counts
+    # from process start, including startup and parsing, across all files.
+    started = (time.monotonic(), 0.0)
     _limits()
     logging.disable(logging.CRITICAL)
     import pypdf
@@ -364,7 +489,7 @@ def main():
 
     from .recognition import Reader
 
-    reader = Reader()
+    reader = Reader(started=started)
     results = []
     request = json.load(sys.stdin.buffer)
     if "selection" in request:

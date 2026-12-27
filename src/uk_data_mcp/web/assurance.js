@@ -84,6 +84,7 @@
     ocr_unavailable: "OCR unavailable. Restart with launch.py --assurance to install local English OCR.",
     ocr_no_title_block: "OCR found no reliable title block. Read the original manually.",
     ocr_page_limit: "OCR reached its four-page limit. Inspect this page separately.",
+    page_limit_or_empty: "The PDF is empty or exceeds 12 pages. Enter one PDF page to inspect it separately.",
     ocr_unreadable: "OCR could not read this page. Check the original.",
     title_area_unreadable: "The drawing layout could not be read. Check the original.",
     strict_pdf_rejected: "PDF structure failed validation. Check every reading against the original.",
@@ -91,7 +92,11 @@
     tiff_raster_limit: "Image dimensions or colour mode are unsupported.",
     verify_image_text: "Selectable text overlays a scan. Compare it with the visible sheet.",
     pdf_raster_limit: "Image limit reached. Only the PDF text layer could be checked. Verify every reading against the visible sheet.",
+    check_reduced_scan: "This large black-and-white scan was read at reduced resolution. Check fine details at full resolution in the source PDF.",
     check_orientation: "A sideways scan was turned to read its title. Check the position on the original page.",
+    check_proposed_drawing: "The title appears to describe a proposed bridge deck for approval. Check small dimensions and units on the original. Confirm the as-built record separately.",
+    check_turn_clockwise: "The heading reads upright after turning 90° clockwise. This rotation is preset for selected areas.",
+    check_turn_anticlockwise: "The heading reads upright after turning 90° anticlockwise. This rotation is preset for selected areas.",
     check_ocr_number: "The drawing number may be incomplete or misread. Check all letters, digits and separators on the original.",
     check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
     check_drawing_references: "The sheet refers to another drawing or has a split reference. Check the full owner number and revision together.",
@@ -220,6 +225,12 @@
       doc.fields.reference?.value, doc.fields.submission_id?.value,
       doc.status === "partial" && "Check original"])));
     if (expanded) {
+      if (doc.source_document) {
+        const original = doc.source_document;
+        source.append(make("p", "Source PDF page " + original.page + " of " + original.pages +
+          " is shown as page 1. Check the full PDF for other notes, units and revisions.", "exception"),
+          make("small", "Source PDF SHA-256 " + original.sha256, "hash"));
+      }
       source.append(readingSummary(doc), make("p",
         "These are suggestions. Check the original for missed fields and confirm the issue with the owner.", "quiet"));
     }
@@ -297,7 +308,7 @@
       }
       source.append(dims);
     }
-    source.append(make("small", "SHA-256 " + doc.sha256, "hash"),
+    source.append(make("small", (doc.source_document ? "Working sheet SHA-256 " : "SHA-256 ") + doc.sha256, "hash"),
       make("small", doc.parser + " · Verify the original document."));
     return source;
   }
@@ -355,8 +366,12 @@
     get("trace").hidden = false;
   }
   async function post(action, payload) {
-    const response = await fetch("/api/assurance/" + action, {
-      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
+    const endpoint = payload.file ? "page/" + payload.page + "/" + action : action;
+    const headers = {"Content-Type":payload.file ? "application/pdf" : "application/json"};
+    if (payload.file && payload.selection) headers["X-Drawing-Selection"] = JSON.stringify(payload.selection);
+    if (payload.file && payload.digest) headers["X-Document-SHA256"] = payload.digest;
+    const response = await fetch("/api/assurance/" + endpoint, {
+      method:"POST", headers, body:payload.file || JSON.stringify(payload)
     });
     if (!response.ok) {
       let problem;
@@ -373,7 +388,17 @@
     return btoa(data);
   }
   async function localInputs(mode) {
-    if (mode === "extract") return {pdf_base64:await pdfBytes(get("pdf").files[0])};
+    if (mode === "extract") {
+      const file = get("pdf").files[0], requested = get("source-page").value;
+      if (requested) {
+        const page = Number(requested);
+        if (!Number.isInteger(page) || page < 1 || page > 500) throw new Error("Choose a PDF page from 1 to 500.");
+        if (!file?.size || file.size > 32 * MiB) throw new Error("To inspect one page, choose a PDF up to 32 MiB.");
+        return {file,page};
+      }
+      if (file?.size > 3 * MiB) throw new Error("The whole file exceeds 3 MiB. For a larger PDF, enter one page number.");
+      return {pdf_base64:await pdfBytes(file)};
+    }
     const order = get("order").files[0], register = get("register").files[0];
     if (!order || !register || order.size > 32768 || register.size > 300000) {
       throw new Error("Check the order JSON (32 KiB) and register CSV (300,000 bytes).");
@@ -409,7 +434,7 @@
   function closeSelection() {
     clearSelection();
     get("zoom-page").value = "1";
-    get("zoom-page").max = "12";
+    get("zoom-page").max = zoomSource?.body.file ? "1" : "12";
     get("zoom-panel").hidden = true;
     get("zoom-open").textContent = "Select an area";
     get("zoom-open").setAttribute("aria-expanded", "false");
@@ -521,7 +546,7 @@
     busy(true);
     zoomStatus(read ? "Rereading the selected area…" : "Preparing the page…");
     try {
-      const result = await (await post("selection", {pdf_base64:source.bytes, selection})).json();
+      const result = await (await post("selection", {...source.body, selection})).json();
       if (source !== zoomSource) return;
       if (result.page !== page || !result.preview_png || (source.sha && source.sha !== result.sha256)) {
         throw new Error("Could not verify this page. Read the original file again.");
@@ -536,8 +561,13 @@
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
       get("zoom-page").max = String(result.page_count);
-      get("zoom-caption").textContent = "Page " + page + " of " + result.page_count +
-        (result.contrast_adjusted ? " · Contrast enhanced for selection" : "");
+      const turn = source.turns?.get(page);
+      if (turn) get("zoom-turn").value = String(turn);
+      get("zoom-caption").textContent = (source.body.file ? "Source PDF page " + source.body.page :
+        "Page " + page + " of " + result.page_count) +
+        (result.contrast_adjusted ? " · Contrast enhanced for selection" : "") +
+        (turn ? " · Suggested selection rotation " + turn + "° clockwise" : "") +
+        (result.issues?.includes("check_reduced_scan") ? " · Reduced scan" : "");
       get("zoom-workspace").hidden = false;
       get("zoom-example").hidden = source.example !== "faded";
       paintSelection();
@@ -577,12 +607,26 @@
         body = mode === "demo" ? {case:selected, stage} : await localInputs(mode);
       }
       if (requestId !== generation) return;
-      if (mode === "extract") zoomSource = {bytes:body.pdf_base64, example:sample};
+      if (mode === "extract") {
+        zoomSource = {body, example:sample};
+        get("zoom-page").max = body.file ? "1" : "12";
+      }
       const result = await (await post(mode === "extract" ? "extract" : "review", body)).json();
       if (requestId !== generation) return;
       get("message").hidden = true;
       if (mode === "extract") {
+        if (body.file) {
+          if (result.source_document?.page !== body.page || !result.source_document.sha256) {
+            throw new Error("Could not verify the selected PDF page.");
+          }
+          body.digest = result.source_document.sha256;
+        }
         zoomSource.sha = result.sha256;
+        zoomSource.turns = new Map();
+        for (const {page, problem} of result.problems) {
+          if (problem === "check_turn_clockwise") zoomSource.turns.set(page, 90);
+          if (problem === "check_turn_anticlockwise") zoomSource.turns.set(page, 270);
+        }
         get("zoom-area").hidden = false;
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
@@ -631,7 +675,7 @@
       if (id !== generation) return;
       const a = make("a");
       a.href = URL.createObjectURL(blob);
-      a.download = single ? "drawing-dimensions.csv" :
+      a.download = single ? (lastRequest.file ? "drawing-page-" + lastRequest.page + "-dimensions.csv" : "drawing-dimensions.csv") :
         (lastRequest.case ? selected + "-" + stage : "assurance") + "-" + outputs[kind];
       document.body.append(a);
       a.click();
@@ -669,6 +713,7 @@
   }
   get("mode").addEventListener("change",changeMode);
   get("clear").addEventListener("click",changeMode);
+  get("source-page").addEventListener("input", resetView);
   for (const id of ["single","package"]) {
     get(id).addEventListener("submit",e => {e.preventDefault(); return run();});
     get(id).addEventListener("change",() => {

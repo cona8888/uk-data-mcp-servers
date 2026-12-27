@@ -420,6 +420,208 @@ def _neighbours(box, buckets):
                 yield nearby
 
 
+def _binary(panel, rect, level):
+    """Threshold one small crop while preserving its page coordinates."""
+    patch = panel.image.crop(rect).point(lambda p: 0 if p < level else 255)
+    return Panel(patch, panel.box(rect), panel.ocr)
+
+
+def _joined_width(panel, box, split, y, candidate, note):
+    """A thin scan can join the caption to a figure. Check each part and
+    the complete line. Do not substitute a common carriageway width.
+    """
+    a, t, b, z = box
+    end, start = split
+    rect = (a - 3, t - 2, end + 3, z + 2)
+    styles = (_WIDE, _SHORT, ("sharp", 1.8, 1.8))
+    values = [_single(_read(panel, rect, v)) for v in styles]
+    fig = _vote([v for v in values if v and v.confidence >= 76], _MM, threshold=85)
+    if not fig or len(fig.text) != 4:
+        return
+    # Verify the complete number also survives next to the caption.
+    reads = []
+    for style in (_WIDE, _SHORT, ("sharp", 1.8, 1.8)):
+        line = _read(panel, (a - 3, t - 3, b + 4, z + 2), style)
+        if len(line) > 1 and line[0].confidence >= 74 and _MM.fullmatch(line[0].text):
+            if line[0].text != fig.text:
+                return
+            reads.append(line[0])
+    if len(reads) < 2:
+        return
+    # Morphological closing only on the caption, never on the digits.
+    rect = (start - 4, t - 5, b + 3, z + 5)
+    part = panel.image.crop(rect)
+    im = part.resize((part.width * 3, part.height * 3), Image.Resampling.LANCZOS)
+    im = im.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
+    labels = []
+    for level in (150, 180):
+        mask = im.point(lambda v: 0 if v < level else 255)
+        cleaned = Panel(mask, panel.box(rect), panel.ocr)
+        text = _read(cleaned, (0, 0, *mask.size), ("original", 0.75, 0.90))
+        if not text or join(text, "").text != "CARRIAGEWAY":
+            return
+        labels.append(join(text))
+    label = max(labels, key=lambda v: v.confidence)
+    if label.confidence >= 70:
+        item = candidate(
+            "width",
+            "Carriageway width",
+            fig,
+            fig.text,
+            "mm",
+            "sheet_note",
+            "ocr",
+            note=note,
+            ref=label,
+        )
+        if item:
+            return {**item, "line_bbox": _evidence(panel, (a - 2, y - 1, b + 2, y + 2))}
+
+
+def _surface(panel, box, cut, lower, candidate, note):
+    """Keep the surfacing and waterproofing allowance as a single thickness."""
+    a, t, b, z = box
+    x, u, r, v = lower
+    rect = (a - 3, t - 2, b + 5, z + 1)
+    top = []
+    for style in (_PLAIN, _WIDE, _SOFT):
+        words = _read(panel, rect, style)
+        if len(words) == 3 and words[1].text == "SURFACING" and words[2].text == "&":
+            top.append(words)
+    if len(top) < 2 or len({w[0].text for w in top}) != 1:
+        return
+    bottom = _binary(panel, (x - 1, u - 2, r + 3, v + 2), 180)
+    ending = []
+    for style in (_WIDE, _SHORT, ("original", 2.2, 1.5)):
+        w = _single(_read(bottom, (0, 0, *bottom.image.size), style))
+        if w and w.text == "WATERPROOFING" and w.confidence >= 65:
+            ending.append(w)
+    if len(ending) < 2:
+        return
+    nums = [
+        _single(_read(panel, (a - 3, t - 2, cut + 3, z + 1), style))
+        for style in (_PLAIN, _WIDE, _SHORT)
+    ]
+    fig = _vote(nums, re.compile(r"[1-9]\d{1,2}"), threshold=86)
+    if fig and fig.text == top[0][0].text:
+        ref = join([*top[0][1:], ending[0]])
+        return candidate(
+            "thickness",
+            "Surfacing and waterproofing thickness",
+            fig,
+            fig.text,
+            "mm",
+            "sheet_note",
+            "ocr",
+            note=note,
+            ref=ref,
+        )
+
+
+def _deck_row(panel, box, label_box, candidate, note):
+    """A separated RC deck caption, away from any qualifying words."""
+    a, t, b, z = box
+    x, u, r, v = label_box
+    h = z - t
+    if max(z, v) - min(t, u) > 1.4 * h or r + 2 * h > panel.image.width:
+        return
+    for start, end in ((a - 2 * h, a - 3), (b + 3, x - 3), (r + 3, r + 2 * h)):
+        if end <= start or any(
+            c > 64
+            for c in profile(
+                panel.image.crop((start, t, end, z)).point(lambda v: 255 if v < 145 else 0), True
+            )
+        ):
+            return
+    part = _binary(panel, (x - 3, u + 1, r + 4, v + 2), 150)
+    captions = []
+    for style in (_PLAIN, _INK, _SHARP):
+        w = _read(part, (0, 0, *part.image.size), style)
+        if w and join(w, "").text == "RCDECK" and join(w).confidence >= 72:
+            captions.append(join(w))
+    if len(captions) < 2:
+        return
+    nums = [
+        _single(_read(panel, (a - 3, t - 2, b + 3, z + 2), style))
+        for style in (_SHORT, _SHARP, ("sharp", 1.8, 1.8))
+    ]
+    nums.append(_single(_read(panel, (a - 3, t, b + 3, z + 1), _SHARP)))
+    fig = _vote(nums, re.compile("[1-9][0-9]{2}"), threshold=87, support=3)
+    if fig:
+        return candidate(
+            "thickness",
+            "RC deck thickness",
+            fig,
+            fig.text,
+            "mm",
+            "sheet_note",
+            "ocr",
+            note=note,
+            ref=captions[0],
+        )
+
+
+def _material_rows(panel, rows, buckets):
+    """Select sparse leader and text geometries before running any OCR."""
+    for row in rows:
+        if not 2 <= len(row) <= 16:
+            continue
+        a, t, b, z = box = _rect(row)
+        h = z - t
+        if not (
+            8 <= h <= 19
+            and a > 3 * h
+            and b + 3 * h < panel.image.width
+            and t > 2 * h
+            and t < 0.91 * panel.image.height
+        ):
+            continue
+        if len(row) >= 10 and 8 * h < b - a < 14 * h:
+            cuts = [
+                (left[2], right[0])
+                for left, right in zip(row, row[1:], strict=False)
+                if 0.55 * h < right[0] - left[2] < 0.87 * h
+                and 2.1 * h < left[2] - a < 3.4 * h
+                and 6 * h < b - right[0] < 10 * h
+            ]
+            if len(cuts) == 1 and (witness := _rule(panel.image, box)) and witness[1] >= 155:
+                yield _joined_width, box, cuts[0], witness[0]
+                continue
+        if len(row) <= 3 and 1.6 * h < b - a < 2.6 * h:
+            neighbours = list(_neighbours(box, buckets))
+            if len(neighbours) == 1:
+                x, u, r, v = neighbours[0]
+                if (
+                    1.25 * h < x - b < 2.3 * h
+                    and 5 * h < r - x < 7.2 * h
+                    and not _rule(panel.image, box)
+                ):
+                    yield _deck_row, box, neighbours[0]
+            continue
+        if not (
+            10 <= len(row) <= 16
+            and 8 * h < b - a < 13 * h
+            and 1.25 * h < row[2][2] - a < 2.7 * h
+            and 0.48 * h < row[3][0] - row[2][2] < 1.2 * h
+        ):
+            continue
+        lower = [
+            v
+            for key in range(z // 8, (z + h) // 8 + 1)
+            for v in buckets.get(key, ())[:240]
+            if abs(v[0] - a) < 0.35 * h
+            and z < v[1] < z + 0.7 * h
+            and 6 * h < v[2] - v[0] < 11 * h
+            and 0.65 * h < v[3] - v[1] < 1.25 * h
+        ]
+        if len(lower) != 1:
+            continue
+        # Check for the bent leader line to the left of the number.
+        strip = panel.image.crop((a - h, z - 2, a, z + 4)).point(lambda v: 255 if v < 165 else 0)
+        if max(profile(strip)) > 175:
+            yield _surface, box, row[2][2], lower[0]
+
+
 def _regions(panel, parts, vertical, note, inset):
     rows = _groups(parts)
     buckets = defaultdict(list)
@@ -428,6 +630,8 @@ def _regions(panel, parts, vertical, note, inset):
         if len(row) >= 4:
             box = _rect(row)
             buckets[box[1] // 8].append(box)
+    if note and not inset and not vertical:
+        yield from _material_rows(panel, rows, buckets)
     for row in rows:
         if not 2 <= len(row) <= 6:
             continue

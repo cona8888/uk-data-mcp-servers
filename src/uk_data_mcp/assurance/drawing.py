@@ -246,6 +246,19 @@ def _lines(content, spatial=False):
                 continue
             key = NAMES[match[1].lower()]
             value = match[3].strip()
+            if (
+                key == "drawing_id"
+                and re.fullmatch(r"(?:dwg|drawing) no", match[1], re.I)
+                and any(
+                    re.fullmatch(r"\s*(?:REFER|SEE)(?: TO)?\s*", lines[j], re.I)
+                    for j in (i - 2, i)
+                    if 0 <= j < len(lines)
+                )
+            ):
+                # A CAD export may reverse the two lines of 'refer to /
+                # drawing no'. The cited sheet is not this page's ID.
+                yield i, "problem", "check_drawing_references", None
+                continue
             if spatial and key in {"drawing_id", "revision"} and heading(value):
                 # Two flattened headers can each end in a colon.
                 continue

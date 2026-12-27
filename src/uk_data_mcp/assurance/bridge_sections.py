@@ -11,7 +11,8 @@ from .title_block import Word, join
 
 _LIMITS = re.compile(
     r"\b(?:min(?:imum)?|max(?:imum)?|typ(?:ical)?|nom(?:inal)?|approx\w*|"
-    r"varies|variable|not|at least|up to|or|except|level|aod|scale|to|tbc|offset)\b|[±<>≤≥~%]",
+    r"varies|variable|not|at least|up to|or|except|level|aod|scale|to|tbc|offset|"
+    r"indicative|estimated|assumed|subject|circa|tolerance|tolerances)\b|[±<>≤≥~≈%]",
     re.I,
 )
 _CAPTIONS = {
@@ -22,28 +23,36 @@ _CAPTIONS = {
     "FOOTWAY": ("width", "Footway width"),
     "CENTRALRESERVE": ("width", "Central reserve width"),
     "SLIPROAD": ("width", "Slip road width"),
+    "FOOTWAYCYCLEWAY": ("width", "Footway / cycleway width"),
+    "OVERALLWIDTHOFDECK": ("width", "Overall deck width"),
+    "BETWEENBEARINGCL": ("span", "Span between bearing centrelines"),
 }
 _SIZE = re.compile(r"([1-9]\d?(?:\.\d{1,3})?)m|([1-9]\d{2,5})")
+_BOUND = re.compile(r"(?:NORTH|SOUTH|EAST|WEST)BOUND")
 
 
 def _clear(fig, words, *, vertical=False):
     h = fig.right - fig.left if vertical else fig.height
-    return not any(
-        v is not fig
-        and abs(v.cy - fig.cy) < 1.55 * h
-        and max(v.left - fig.right, fig.left - v.right) < 1.32 * h
-        and (_LIMITS.search(v.text) or v.text in {"-", "–", "+", "*"})
-        and not (
-            v.token == "LEVEL"
-            and abs(v.cy - fig.cy) > 0.5 * h
-            and any(
-                label.token in {"BED", "WATER"}
-                and abs(label.cx - v.cx) < 0.7 * h
-                and 0.8 * h < v.cy - label.cy < 1.8 * h
-                for label in words
-            )
-        )
-        for v in words
+    level = None
+    for v in words:
+        if (
+            v is fig
+            or abs(v.cy - fig.cy) >= 1.55 * h
+            or max(v.left - fig.right, fig.left - v.right) >= 1.32 * h
+        ):
+            continue
+        if not (_LIMITS.search(v.text) or v.text in {"-", "–", "—", "+", "*"}):
+            continue
+        # A single separate BED / LEVEL or WATER / LEVEL label beside
+        # the section can be excluded. Do not search across a crowded grid.
+        if level is not None or v.token != "LEVEL" or abs(v.cy - fig.cy) <= 0.5 * h:
+            return False
+        level = v
+    return level is None or any(
+        label.token in {"BED", "WATER"}
+        and abs(label.cx - level.cx) < 0.7 * h
+        and 0.8 * h < level.cy - label.cy < 1.8 * h
+        for label in words
     )
 
 
@@ -55,12 +64,33 @@ def _pairs(rows, note):
     for row in rows:
         if len(row) > 32:
             continue
+        if general and " ".join(w.text.upper() for w in row) in {
+            "FOOTWAY / CYCLEWAY",
+            "OVERALL WIDTH OF DECK",
+            "BETWEEN BEARING CL",
+        }:
+            labels.append(join(row))
+            continue
         for i, word in enumerate(row):
             if not 1.6 <= word.height <= 18:
                 continue
             if (m := _SIZE.fullmatch(word.text)) and (m[1] or general):
                 figures.append((word, m))
                 continue
+            if i + 1 < len(row) and re.fullmatch(r"[1-9]\d?\.\d{1,3}", word.text):
+                unit = row[i + 1]
+                if (
+                    unit.text == "m"
+                    and -0.10 * word.height < unit.left - word.right < 0.6 * word.height
+                    and abs(unit.cy - word.cy) < 0.25 * word.height
+                ):
+                    value = join([word, unit], "")
+                    figures.append((value, _SIZE.fullmatch(value.text)))
+                continue
+            if _BOUND.fullmatch(word.token) and i + 1 < len(row):
+                road = row[i + 1]
+                if road.token == "CARRIAGEWAY" and 0 <= road.left - word.right < word.height:
+                    labels.append(join([word, road]))
             if word.token in _CAPTIONS and word.text.isalpha():
                 labels.append(word)
             elif word.token in {"CENTRAL", "CLEAR", "SLIP"} and i + 1 < len(row):
@@ -70,11 +100,55 @@ def _pairs(rows, note):
                     and 0 <= other.left - word.right < word.height
                 ):
                     labels.append(join([word, other]))
-    if not labels or len(labels) > 128 or len(figures) > 512:
+    # Multi-line section captions often have the direction or the first
+    # half of "central reserve" directly below the value. Preserve all of
+    # the caption, including an adjacent route if present.
+    words = [w for row in rows for w in row]
+    if len(words) > 5000 or len(labels) > 128 or len(figures) > 512:
+        return
+    stacked = []
+    bases = [v for v in words if v.token in {"CARRIAGEWAY", "RESERVE"}]
+    if len(bases) > 128:
+        return
+    for lower in bases:
+        h = lower.height
+        above = [
+            v
+            for v in words
+            if 0.85 * h < lower.cy - v.cy < 1.75 * h
+            and abs(v.cx - lower.cx) < h
+            and (v.token == "CENTRAL" if lower.token == "RESERVE" else _BOUND.fullmatch(v.token))
+        ]
+        if len(above) == 1:
+            upper = above[0]
+            route = [
+                v
+                for v in words
+                if abs(v.cy - upper.cy) < 0.25 * h
+                and 0 <= upper.left - v.right < 0.6 * h
+                and re.fullmatch(r"[AM]\d{1,4}", v.text)
+            ]
+            stacked.append((upper, lower, join([*route, upper, lower])))
+    if not labels and not stacked:
         return
     for fig, number in figures:
         h = fig.height
         nearby = []
+        for top, bottom, combined in stacked:
+            if (
+                0.72 < bottom.height / h < 1.36
+                and 0.82 < (top.cy - fig.cy) / h < 2.4
+                and abs(bottom.cx - fig.cx) < 0.42 * h
+                and abs(combined.cx - fig.cx) < 0.50 * h
+                and not any(
+                    v not in (top, bottom)
+                    and abs(v.cx - fig.cx) < 0.95 * h
+                    and fig.cy < v.cy < bottom.cy
+                    and _LIMITS.search(v.text)
+                    for v in words
+                )
+            ):
+                nearby.append(combined)
         for cap in labels:
             if not 0.70 < cap.height / h < 1.36:
                 continue
@@ -85,7 +159,7 @@ def _pairs(rows, note):
             }
             if (
                 abs(cap.cx - fig.cx) < 0.42 * h
-                and 0.82 < abs(cap.cy - fig.cy) / h < 1.8
+                and 0.82 < abs(cap.cy - fig.cy) / h < (2.1 if cap.token == "VERGE" else 1.8)
                 or (before or after)
                 and abs(cap.cy - fig.cy) < 0.3 * h
             ):
@@ -94,16 +168,150 @@ def _pairs(rows, note):
             yield fig, number, nearby[0]
 
 
+def _drainage_diameters(words, candidate):
+    """Read an aligned '…mm DIAMETER / DRAINAGE PIPE' leader."""
+    figures = [v for v in words if re.fullmatch(r"[1-9]\d{1,3}mm", v.text)]
+    if len(figures) > 120 or not any(v.token == "DIAMETER" for v in words):
+        return
+    for fig in figures:
+        h = fig.height
+        if not (2 <= h <= 14 and _clear(fig, words)):
+            continue
+        label = [
+            v
+            for v in words
+            if v.token == "DIAMETER"
+            and abs(v.cy - fig.cy) < 0.2 * h
+            and -0.04 * h < v.left - fig.right < 0.55 * h
+        ]
+        lower = [
+            v
+            for v in words
+            if v.token == "DRAINAGE"
+            and abs(v.left - fig.left) < 0.25 * h
+            and 0.9 * h < v.cy - fig.cy < 1.75 * h
+        ]
+        if len(label) != 1 or len(lower) != 1:
+            continue
+        end = [
+            v
+            for v in words
+            if v.token == "PIPE"
+            and abs(v.cy - lower[0].cy) < 0.2 * h
+            and 0 <= v.left - lower[0].right < 0.55 * h
+        ]
+        if len(end) != 1 or not all(_clear(v, words) for v in (*label, *lower, *end)):
+            continue
+        item = candidate(
+            "diameter",
+            "Drainage pipe diameter",
+            fig,
+            fig.text[:-2],
+            "mm",
+            "value",
+            "layout",
+            ref=join([*label, *lower, *end]),
+        )
+        if item:
+            yield item
+
+
+def _materials(rows, words, candidate):
+    """A complete material or anchor legend must name what the figure measures."""
+    examined = 0
+    for row in rows:
+        if not 3 <= len(row) <= 7:
+            continue
+        text = " ".join(v.text for v in row)
+        anchor = re.fullmatch(r"([1-9]\d{1,3})mm DIA(?:METER)?\.? (?:STEEL )?ANCHORS?", text, re.I)
+        wall = re.fullmatch(r"([1-9]\d{1,3})mm THICK (?:ASHLAR |FACING )?STONE", text, re.I)
+        footing = re.fullmatch(r"EXISTING ([1-9]\d?(?:\.\d{1,3})?)[mM] WIDE", text, re.I)
+        if not (anchor or wall or footing):
+            continue
+        examined += 1
+        if examined > 80:
+            return
+        fig = row[1] if footing else row[0]
+        h = fig.height
+        if not (1.7 < h < 16 and _clear(fig, words) and _clear(join(row), words)):
+            continue
+        label = join(row)
+        reference = None
+        if anchor:
+            kind, title, num, unit = "diameter", "Anchor diameter", anchor[1], "mm"
+        else:
+            lower = [
+                v
+                for v in words
+                if 0.85 * h < v.cy - fig.cy < 1.8 * h and -h < v.left - row[0].left < 11 * h
+            ]
+            lower.sort(key=lambda v: v.left)
+            tokens = [v.token for v in lower]
+            if wall and tokens == ["MASONRY", "PIER", "JACKET", "WALL"]:
+                kind, title, num, unit = "thickness", "Pier jacket wall thickness", wall[1], "mm"
+            elif footing and tokens == ["STONE", "MASONRY", "FOUNDATION"]:
+                kind, title, num, unit = (
+                    "width",
+                    "Existing masonry foundation width",
+                    footing[1],
+                    "m",
+                )
+            else:
+                continue
+            # Preserve a following '(refer to note n)' with the evidence.
+            # The note can qualify the measurement. A range such as
+            # 'to 200' or a limit is not a cross-reference.
+            follow = sorted(
+                (
+                    v
+                    for v in words
+                    if 0.85 * h < v.cy - lower[0].cy < 1.65 * h
+                    and -h < v.left - lower[0].left < 12 * h
+                ),
+                key=lambda v: v.left,
+            )
+            if re.fullmatch(r"\(REFER TO NOTE [1-9]\d?\)", " ".join(v.text for v in follow), re.I):
+                reference = join(follow)
+            context = words if not reference else [v for v in words if v != follow[1]]
+            if not all(_clear(w, context) for w in lower):
+                continue
+            label = join([*row, *lower, *([reference] if reference else [])])
+        item = candidate(kind, title, fig, num, unit, "value", "layout", ref=label)
+        if item:
+            if reference:
+                item["context"] = f"{reference.text} Check this note on the original sheet."
+            yield item
+
+
+def _caption_clear(label, words, h):
+    return not any(
+        abs(v.cy - label.cy) < 0.5 * h
+        and max(label.left - v.right, v.left - label.right) < 2 * h
+        and _LIMITS.search(v.text)
+        for v in words
+    )
+
+
 def sections(rows, note, candidate):
     """Widths need a series. Retain the envelope wording on a headroom label."""
-    pairs = list(_pairs(rows, note))
-    if not pairs:
-        return
     words = [w for row in rows for w in row]
-    if len(words) > 8500 or len(pairs) > 160:
+    if len(words) > 5000:
         return
+    yield from _drainage_diameters(words, candidate)
+    yield from _materials(rows, words, candidate)
+    pairs = list(_pairs(rows, note))
+    if not pairs or len(pairs) > 160:
+        return
+    # A qualifier on a caption can apply to the series, even just outside
+    # the label cell. A clear caption with a qualified figure still helps
+    # identify the section layout. Never report the qualified figure.
+    pairs = [
+        (fig, match, label)
+        for fig, match, label in pairs
+        if _caption_clear(label, words, fig.height)
+    ]
     for fig, match, label in pairs:
-        kind, caption = _CAPTIONS[label.token]
+        kind, caption = _CAPTIONS.get(label.token, _CAPTIONS["CARRIAGEWAY"])
         h = fig.height
         if not _clear(fig, words) or not _clear(label, words):
             continue
@@ -113,17 +321,42 @@ def sections(rows, note, candidate):
                 item.token
                 for other, m, item in pairs
                 if other != fig
-                and item.token != label.token
+                and (item.token != label.token or match[1] and label.token == "CARRIAGEWAY")
                 and bool(m[1]) == bool(match[1])
                 and abs(other.cy - fig.cy) < (10 if label.token == "CENTRALRESERVE" else 3.6) * h
-                and 2.5 * h < abs(other.cx - fig.cx) < 27 * h
+                and 2.5 * h
+                < abs(other.cx - fig.cx)
+                < (
+                    36
+                    if match[1]
+                    and label.token == "CARRIAGEWAY"
+                    and abs(other.cy - fig.cy) < 0.4 * h
+                    else 27
+                )
+                * h
             ]
-            if not any(p in {"CARRIAGEWAY", "VERGE", "FOOTWAY", "SLIPROAD"} for p in peers):
+            if not any(
+                p.endswith("CARRIAGEWAY")
+                or p in {"VERGE", "FOOTWAY", "SLIPROAD", "FOOTWAYCYCLEWAY"}
+                for p in peers
+            ) and not (
+                label.token == "CARRIAGEWAY"
+                and not match[1]
+                and any(v.token == "SECTION" for v in words)
+                and any(
+                    v.token in {"FOOTWAYCYCLEWAY", "FOOTWAY", "VERGE", "HARDSTRIP"}
+                    and abs(v.cy - label.cy) < 0.4 * h
+                    and 4 * h < abs(v.cx - label.cx) < 34 * h
+                    and _caption_clear(v, words, h)
+                    for v in words
+                )
+            ):
                 continue
         elif not any(
             other.token in {"CLEARSPAN", "HEADROOM"} and other != label for _, _, other in pairs
         ) and not any(
-            w.token in {"BRIDGE", "ELEVATION", "UNDERPASS", "SECTION", "CULVERT"} for w in words
+            w.token in {"BRIDGE", "ELEVATION", "UNDERPASS", "SECTION", "CULVERT", "FOOTBRIDGE"}
+            for w in words
         ):
             continue
         if kind == "clearance" and any(
@@ -208,6 +441,33 @@ _MARK = re.compile(
 
 def oriented(text, raw, bounds, rotation, transform, aspect):
     """Read sloping pipe codes and vertical dimensions in displayed-page space."""
+    for idx, match in enumerate(
+        re.finditer(r"\bPARAPET +HEIGHT +([1-9]\d{2,3})(?![\w.,%±/–-])", raw, re.I)
+    ):
+        if idx >= 20:
+            break
+        if re.search(
+            r"\b(?:min(?:imum)?|max(?:imum)?|nominal|approx)\.?\s*$",
+            raw[max(0, match.start() - 20) : match.start()],
+            re.I,
+        ):
+            continue
+        data = _oriented_run(text, raw, *match.span(), bounds, rotation, transform)
+        if not data:
+            continue
+        chars, angle = data
+        size = len(match[1])
+        letters, digits = chars[:-size], chars[-size:]
+        if (
+            abs(math.remainder(angle + math.pi / 2, math.tau)) > 0.035
+            or not _linear(letters, angle, aspect)
+            or not _linear(digits, angle, aspect)
+        ):
+            continue
+        name, fig = join(letters, ""), join(digits, "")
+        w = fig.right - fig.left
+        if 0.7 * w < name.cx - fig.cx < 2.2 * w and abs(name.cy - fig.cy) < w:
+            yield "height", fig, name
     for n, m in enumerate(_MARK.finditer(raw)):
         if n >= 512:
             return
@@ -314,15 +574,23 @@ def geometry(oblique, words, note, image, existing, candidate):
                     **item,
                     "context": "Angled diameter label. Check the pipe run on the original.",
                 }
-        elif general and kind == "clearance" and _clear(fig, words, vertical=True):
+        elif general and kind in {"clearance", "height"} and _clear(fig, words, vertical=True):
             item = candidate(
-                kind, "Headroom", fig, fig.text, "mm", "sheet_note", "layout", note=note, ref=label
+                kind,
+                "Headroom" if kind == "clearance" else "Parapet height",
+                fig,
+                fig.text,
+                "mm",
+                "sheet_note",
+                "layout",
+                note=note,
+                ref=label,
             )
             if item:
                 yield {
                     **item,
                     "rotate_ccw": 270,
-                    "context": "Vertical headroom. Check the section and issue.",
+                    "context": "Vertical callout. Check the section and issue.",
                 }
     if (
         not general

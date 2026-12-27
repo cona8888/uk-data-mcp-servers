@@ -9,6 +9,49 @@ from .title_block import drawing_number, hit, join, lines, reliable, status_warn
 _SLASH_SERIAL = re.compile(r"[1-9][0-9]{2,7}/[A-Z]{1,3}/[A-Z]{2,6}[0-9]{1,4}")
 
 
+def wrapped_code(item, words, check):
+    """A continuation in the drawing cell must recur intact in the title.
+
+    Return the original hit for unrelated layouts. Withhold a suspected
+    fragment when the separator or full spelling cannot be confirmed.
+    """
+    if (
+        item["key"] != "drawing_id"
+        or item["label"] != "Drawing number"
+        or not re.fullmatch(r"[A-Z]{2,8}\d[A-Z0-9]{0,4}/\d{1,4}", item["value"])
+    ):
+        return item
+    x, t, r, b = item["bbox"]
+    h = b - t
+    if not (x > 650 and t > 810 and 5 <= h <= 22):
+        return item
+    rest = [
+        v
+        for v in words
+        if abs(v.cx - (r + x) / 2) < 0.28 * h
+        and 0.72 * h < v.cy - (t + b) / 2 < 1.5 * h
+        and re.fullmatch("[A-Z]{3,10}", v.text)
+    ]
+    if not rest or not any(
+        v.token == "PAGE" and 0 < v.left - r < 3 * h and 0 < t - v.cy < 2 * h for v in words
+    ):
+        return item
+    if len(rest) != 1 or rest[0].confidence < 83:
+        return
+    expected = item["value"] + "/" + rest[0].text
+    area = (max(0, x - 250), max(0, t - 135), min(1000, r + 12), t - h)
+    for edge in (5200, 5600):
+        repeat = [v for v in check(area, edge) if v.text == expected and v.confidence >= 70]
+        if len(repeat) != 1:
+            return
+    return {
+        **item,
+        "label": "Drawing number (wrapped and confirmed)",
+        "value": expected,
+        "bbox": [x, t, r, round(rest[0].bottom)],
+    }
+
+
 def faded_locator(words):
     """A dark serial can survive when the field names disappear on a scan."""
     candidates = [
@@ -174,9 +217,30 @@ def suspect(words):
 
 def fragment(h, words):
     """Even an otherwise confident short code may be one component of a larger one."""
-    if h["key"] != "drawing_id" or h["method"] != "ocr" or "/" in h["value"]:
+    if h["key"] != "drawing_id" or h["method"] != "ocr":
         return False
     x, y, r, b = h["bbox"]
+    if h["label"] == "Drawing number":
+        # A PIN directly under Project is not the complete number when
+        # other columns of the component table carry the rest of the code.
+        if re.fullmatch(r"[A-Z]{1,5}\d{4,9}", h["value"]):
+            heads = {w.token for w in words if x - 10 < w.cx < r + 95 and y - 25 < w.cy < y + 2}
+            if {"PROJECT", "ORIGINATOR"} <= heads and any(
+                3 < w.left - r < 64
+                and abs(w.cy - (y + b) / 2) < 0.65 * (b - y)
+                and re.fullmatch(r"[A-Z]{2,6}", w.text)
+                for w in words
+            ):
+                return True
+        # A notes column may cite a different drawing. Prefer abstention
+        # when a second drawing label heads the actual footer to its right.
+        if x < 750 and any(
+            w.token == "DRAWING" and w.left > max(785, r + 55) and y - 35 < w.cy < y + 85
+            for w in words
+        ):
+            return True
+    if "/" in h["value"]:
+        return False
     if b - y > 30 or len(h["value"]) > 25:
         return False
     for w in words:
