@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from dataclasses import replace
 
 from .title_block import join
 
@@ -81,6 +82,70 @@ def _pattern(expression, kind, label):
 
 
 _NOTES = (
+    _pattern(rf"{_UNIT} long for type [A-Z] manhole", "length", "Manhole detail length"),
+    _pattern(
+        rf"(?:[a-z]+ ){{0,5}}(?:sluice|culvert|bridge) {_UNIT} long", "length", "Structure length"
+    ),
+    _pattern(rf"{_UNIT} width", "width", "Width"),
+    _pattern(rf"{_UNIT} wide (?:maintenance|access) road(?: \d+mm)?", "width", "Road width"),
+    _pattern(
+        rf"{_MM} {_DIA} perforated (?:upvc|hdpe|pvc)(?: pipe)?",
+        "diameter",
+        "Perforated pipe diameter",
+    ),
+    _pattern(
+        rf"(?:[a-z0-9]{{1,2}}\. )?(?:all )?(?:lateral drains|gully/channel drain connections|road gully connections) (?:shall be|to be) {_MM} ?(?:dia(?:meter)?|{_DIA})(?: and with class [a-z] bedding)?\.?",
+        "diameter",
+        "Drain connection diameter",
+    ),
+    _pattern(
+        rf"gully connection to be {_MM} dia\.? pipe, bends as required(?:, with \d+mm)?",
+        "diameter",
+        "Gully connection diameter",
+    ),
+    _pattern(rf"{_MM} deep concrete(?: \(gen\d\))?", "depth", "Concrete depth"),
+    _pattern(rf"over-dig {_MM} deep with \w+ material(?: to)?", "depth", "Overdig depth"),
+    _pattern(rf"\({_MM} deep\)", "depth", "Detail depth"),
+    _pattern(
+        rf"\({_MM} thick\) in carriageways & [A-Z]\d+ in (?:landscaping|verge)",
+        "thickness",
+        "Frame thickness in carriageways",
+    ),
+    _pattern(
+        rf"(?:sizes: |clause [a-z0-9:]+, |st\d concrete |mortar bed |m s hooped bars )?{_MM} thick(?: \d+:\d+)?\.?",
+        "thickness",
+        "Detail thickness",
+    ),
+    _pattern(
+        rf"{_MM} concrete (?:base(?: slab below barrel of pipe in class)?|surround to (?:shaft|chamber) section)\.?",
+        "thickness",
+        "Concrete detail thickness",
+    ),
+    _pattern(
+        rf"{_MM} thick (?:st\d mix concrete surround|sharp clean laying sand|pcc [\w ]+ block paving(?: \(block size/spec by [\w ]+\))?)",
+        "thickness",
+        "Material thickness",
+    ),
+    _pattern(
+        rf"{_MM} thick - (?:AC\d+ dense (?:surf|bin|base)|type \d(?: type \d)? (?:gsb|sub-base))",
+        "thickness",
+        "Pavement layer thickness",
+    ),
+    _pattern(
+        rf"{_MM} (?:ac\d+ (?:hdm|dense) (?:bin|base)|hra \d+/\d+f? surf) \d+/\d+ (?:des to cl[. ]+\d+|\(cl [\d.]+\))",
+        "thickness",
+        "Pavement layer thickness",
+    ),
+    _pattern(
+        rf"{_MM} (?:topsoil & turf|washed gravel single sized stone)",
+        "thickness",
+        "Landscape layer thickness",
+    ),
+    _pattern(
+        rf"(?:galvanised steel plates\. )?joints to be {_MM} thick class \d+ mortar to bs en [\d-]+(?: with \d+:\d+ -)?",
+        "thickness",
+        "Mortar joint thickness",
+    ),
     _pattern(
         rf"(?:\w{{1,3}} \d{{2,3}}x\d{{2,3}} )?{_MM} upstand"
         r"(?: e\.?g\.? (?:shared access kerb edge|dropped kerbing to|vehicle))?",
@@ -461,12 +526,85 @@ def continued_layers(rows, candidate):
             )
 
 
+def _gully(row, text, candidate):
+    """Depth and diameter are named independently, in either order."""
+    spec = re.fullmatch(
+        r"(?:\d{1,2}\. )?(?:(?:road )?gullies shall be (?:trapped )?)?"
+        r"(\d+mm (?:diameter|deep)) x (\d+mm (?:diameter|deep)) "
+        r"(?:concrete gully(?: to bs [\d:-]+(?: \d+)?)?|with class [a-z]\d+)",
+        text,
+        re.I,
+    )
+    if not spec or spec[1].split()[-1].lower() == spec[2].split()[-1].lower():
+        return
+    for match in re.finditer(_MM + r" (diameter|deep)", text, re.I):
+        kind = "depth" if match[2].casefold() == "deep" else "diameter"
+        yield from _reading(row, match, kind, f"Gully {kind}", candidate)
+
+
+def _continued_details(rows, candidate):
+    endings = [row for row in rows if row[0].token == "THICK"][:40]
+    for row in rows:
+        if not re.fullmatch(
+            r"(?:manhole cover and frame grading \(|(?:designation \([ivx]+\) )?mortar bed )\d+mm",
+            _line(row),
+            re.I,
+        ):
+            continue
+        first = row[0]
+        aligned = [
+            r
+            for r in endings
+            if abs(r[0].left - first.left) < first.height
+            and 0.8 * first.height < r[0].cy - first.cy < 1.8 * first.height
+            and re.fullmatch(
+                r"thick(?:\) in carriageways & [a-z]\d+ in (?:verge|landscaping))?", _line(r), re.I
+            )
+        ]
+        if len(aligned) == 1:
+            m = re.search(_MM + "$", _line(row), re.I)
+            yield from _reading(row + aligned[0], m, "thickness", "Detail thickness", candidate)
+
+
 def note_readings(rows, candidate):
+    yield from _continued_details(rows, candidate)
     for row in rows:
         if not 1 <= len(row) <= 24:
             continue
         text = _line(row)
         if not re.search(r"\d(?:mm|m | metre)", text, re.I) or _LIMIT.search(text):
+            continue
+        # Two different dimensions are present in a pavement specification.
+        # The aggregate grade belongs to the mix, not the course thickness.
+        course = re.fullmatch(
+            rf"(surface|binder) course - {_MM} thick [a-z ]+ \d+mm [a-z]+", text, re.I
+        )
+        if course and row[3].left - row[2].right < 4 * row[2].height:
+            yield from _reading(row, course, "thickness", "Pavement course thickness", candidate)
+            continue
+        if len(row) == 1 and re.fullmatch(
+            r"\d{1,3}mmHRA\d+/\d+F?surf\d+/\d+desTOCL\.\d+", text, re.I
+        ):
+            # The entire specification can be a single text object. Keep its
+            # full box instead of estimating a width from the font or scale.
+            match = re.match(_MM, text, re.I)
+            if match:
+                fig = replace(row[0], text=match[0])
+                item = candidate(
+                    "thickness",
+                    "Surface course thickness",
+                    fig,
+                    match["size"],
+                    "mm",
+                    "value",
+                    "layout",
+                    ref=row[0],
+                )
+                if item:
+                    yield {
+                        **item,
+                        "context": "Joined text. Check the leading size in the highlighted line.",
+                    }
             continue
         # The numbered legend key or a quantity symbol can sit in its
         # own column. Keep the complete size and its object together.
@@ -477,6 +615,7 @@ def note_readings(rows, candidate):
         ):
             continue
         yield from _diameters(row, text, candidate)
+        yield from _gully(row, text, candidate)
         yield from _schedules(row, text, candidate)
         for rule, kind, label in _NOTES:
             if m := rule.fullmatch(text):

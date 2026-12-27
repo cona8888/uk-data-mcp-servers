@@ -566,9 +566,26 @@ def mark_evidence(doc, ref):
         for hint in doc.get("stamp_hints", [])
         if hint.get("label", "").startswith("Possible oval stamp")
     ]
+    history = [
+        hint["bbox"]
+        for hint in doc.get("stamp_hints", [])
+        if hint.get("context") == "revision_history" and hint.get("review_required")
+    ]
     return {
         "mark_boxes": boxes,
         "mark_matches": found,
+        **(
+            {
+                "history_boxes": history,
+                "history_matches": any(
+                    p["kind"] == "revision" and contains(b, p["centre"])
+                    for p in ref["marks"]
+                    for b in history
+                ),
+            }
+            if history
+            else {}
+        ),
         **(
             {
                 "oval_boxes": oval,

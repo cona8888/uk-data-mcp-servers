@@ -11,8 +11,8 @@ from PIL import Image
 from .drawing import measurement, mm
 from .title_block import bbox, join, lines, reliable
 
-MAX_PER_PAGE = 12
-MAX_PER_DOCUMENT = 24
+MAX_PER_PAGE = 28
+MAX_PER_DOCUMENT = 40
 UNITS = {
     "millimetres": "mm",
     "millimeters": "mm",
@@ -1644,6 +1644,7 @@ def _size_columns(words):
 def labelled(words, method, note=None, *, threshold=85):
     """Read labelled measurements without counting the same printed detail twice."""
     rows = list(_segments(words))
+    from .bridge_sections import sections
     from .drawing_notes import wrap_constraints
     from .layer_notes import detail_sizes
     from .sections import bridge_notes, inline_sections, road_widths
@@ -1656,12 +1657,19 @@ def labelled(words, method, note=None, *, threshold=85):
     if method != "layout":
         yield from _read_rows(words, rows, method, note, threshold)
         return
-    primary = list(_read_rows(words, rows, method, note, threshold))
+    primary = []
+    seen = set()
+    for item in _read_rows(words, rows, method, note, threshold):
+        key = (item["kind"], tuple(item["bbox"]), item["value_mm"])
+        if key not in seen:
+            primary.append(item)
+            seen.add(key)
     # Give labelled schedules precedence over an overlapping short note.
     # Separate columns or different printed locations retain their evidence.
     used = {(v["kind"], tuple(v["bbox"])) for v in primary}
     for readings in (
         bridge,
+        sections(rows, note, _candidate),
         road_widths(rows, note, _candidate),
         inline_sections(rows, _candidate),
         detail_sizes(rows, _candidate),

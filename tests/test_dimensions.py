@@ -207,7 +207,7 @@ def test_horizontal_callouts_need_end_witnesses_and_two_consistent_reads(monkeyp
 
 
 def test_caps_preserve_manual_review_and_page_positions():
-    extras = [(150, 1250 - i * 47, 18, f"Kerb height {150 + i} mm") for i in range(16)]
+    extras = [(150, 1250 - i * 37, 18, f"Kerb height {150 + i} mm") for i in range(dim.MAX_PER_PAGE + 3)]
     doc = extract_documents({"doc": encoded(sheet(*["BM-5280"] * 3, extra=extras))})["doc"]
     assert len(doc["dimensions"]) == dim.MAX_PER_DOCUMENT
     assert sum(item["page"] == 1 for item in doc["dimensions"]) == dim.MAX_PER_PAGE

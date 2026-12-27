@@ -12,6 +12,10 @@ from contextlib import closing
 MAX_PAGES = 12
 MAX_CHARS = 160_000
 MAX_PATH_STEPS = 150_000
+# A small bitmap does not bound the work of painting a huge CAD display
+# list. Never send the most complex pages to the rasteriser, even for a
+# preview. PDFium can still provide their native text and coordinates.
+MAX_RENDER_STEPS = 450_000
 
 
 def _limits():
@@ -63,6 +67,7 @@ def _strict(data):
         return {"problem": "page_limit_or_empty"}
     pages = []
     dense = []
+    no_render = []
     size = 0
     for page in reader.pages:
         try:
@@ -73,9 +78,11 @@ def _strict(data):
             content = page.get_contents()
             if content is not None:
                 stream = content.get_data()
-                too_many_paths = stream.count(b" l") + stream.count(b" m") > MAX_PATH_STEPS
+                steps = stream.count(b" l") + stream.count(b" m")
+                if steps > MAX_RENDER_STEPS:
+                    no_render.append(len(pages))
                 del stream, content
-                if too_many_paths:
+                if steps > MAX_PATH_STEPS:
                     dense.append(len(pages))
                     pages.append(None)
                     continue
@@ -87,7 +94,7 @@ def _strict(data):
         if size > MAX_CHARS:
             return {"problem": "text_limit"}
         pages.append(text)
-    return {"pages": pages, "dense": dense}
+    return {"pages": pages, "dense": dense, "no_render": no_render}
 
 
 class RasterLimit(ValueError):
@@ -240,6 +247,8 @@ def read_one(encoded, reader, show, selection=None):
     import pypdf
     import pypdfium2 as pdf
 
+    if reader.out_of_time():
+        return {"problem": "document_time_limit"}
     data = base64.b64decode(encoded, validate=True)
     if data.startswith((b"II*\x00", b"MM\x00*")):
         return _tiff(data, reader, show, selection)
@@ -263,12 +272,15 @@ def read_one(encoded, reader, show, selection=None):
         pages = result.setdefault("pages", [None] * len(document))
         if len(document) != len(pages):
             return {"problem": "pdf_page_count_mismatch"}
+        no_render = result.pop("no_render", [])
         if selection is not None:
             from .focus import inspect_page
 
             index = selection["page"] - 1
             if not 0 <= index < len(pages):
                 return {"problem": "unknown_page"}
+            if index in no_render:
+                return {"problem": "check_render_limit"}
             with closing(document[index]) as page:
                 _large_image(page)
                 return inspect_page(page, reader, selection, show, len(pages))
@@ -276,7 +288,18 @@ def read_one(encoded, reader, show, selection=None):
         limited = result.pop("dense", [])
         for i, content in enumerate(pages):
             try:
+                if reader.out_of_time():
+                    # Unexamined text cannot contribute a proposal. Preserve
+                    # completed pages and the position of each omitted page.
+                    pages[i] = None
+                    regions.append({"issues": ["document_time_limit"]})
+                    continue
                 with closing(document[i]) as page:
+                    if i in no_render:
+                        info = reader.examine(page, allow_ocr=False, show=False, text_only=True)
+                        info["issues"].extend(["check_cad_text_limit", "check_render_limit"])
+                        regions.append(info)
+                        continue
                     possible_scan = len((content or "").strip()) < 150
                     if i in limited:
                         with closing(page.get_textpage()) as layer:

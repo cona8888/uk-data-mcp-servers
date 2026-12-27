@@ -229,7 +229,7 @@ def test_oval_strip_is_an_additional_view_and_cannot_assign_status(monkeypatch):
     assert hint["shape"] == "oval" and hint["confidence"] is None
     assert hint["review_required"] and "value" not in hint
 
-    def proposed(source, api, hints):
+    def proposed(source, api, hints, notes):
         hints.append(hint.copy())
         return [], []
 

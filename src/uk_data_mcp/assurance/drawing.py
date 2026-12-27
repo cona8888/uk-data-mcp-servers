@@ -87,6 +87,10 @@ def drawing_identifier(value):
     """Also accept bracketed drawing suffixes and spaces inside a divided identifier."""
     if identifier(value):
         return not heading(value)
+    if isinstance(value, str) and re.fullmatch(
+        r"[A-Z]{1,5}-[A-Z]{1,4}[0-9]{5,10} [0-9]{2,5}-[0-9]{2,5} [A-Z]", value
+    ):
+        return True
     return (
         isinstance(value, str)
         and len(value) <= 80
@@ -484,6 +488,8 @@ def review_selection(document, selection, *, include_previews=False):
 
     validate(selection, include_previews)
     result, hashes = _read_documents({"drawing": document}, include_previews, selection)
+    if result.get("problem") == "check_render_limit":
+        raise ValueError("Too much CAD linework to render safely. Review the original drawing.")
     if result.get("problem"):
         raise ValueError("Cannot read this page. Check the file, page number and image limits.")
     return {

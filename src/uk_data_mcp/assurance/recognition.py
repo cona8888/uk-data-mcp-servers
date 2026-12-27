@@ -7,11 +7,21 @@ import io
 import math
 import os
 import re
+import time
 from contextlib import chdir, closing
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
-from . import boxed_stamps, printed_codes, scan_notes, stamp_cells, stamps
+from . import (
+    boxed_stamps,
+    bridge_sections,
+    printed_codes,
+    ruled_scans,
+    scan_callouts,
+    scan_notes,
+    stamp_cells,
+    stamps,
+)
 from . import dimensions as dim
 from .issue_cells import history_hint, qualification
 from .title_block import (
@@ -174,7 +184,7 @@ def _vertical_headers(text, raw, bounds, rotation):
                 yield m[1].lower(), join(glyphs, "")
 
 
-def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=None):
+def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=None, oblique=None):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -188,6 +198,11 @@ def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=N
             watermarks.extend(_diagonal_marks(text, raw, bounds, rotation))
         if columns is not None:
             columns.extend(_vertical_headers(text, raw, bounds, rotation))
+        if oblique is not None:
+            width, height = page.get_size()
+            oblique.extend(
+                bridge_sections.oriented(text, raw, bounds, rotation, transform, height / width)
+            )
         if title_spaces is not None:
             # Loose glyph boxes can swallow a real space. Retain it only
             # for a short printed prefix and its serial, in the title area.
@@ -253,6 +268,44 @@ def region(source, rect, edge=6000):
         return bmp.to_pil().copy()
 
 
+class _TimeLimit(ValueError):
+    """Stop optional OCR without discarding completed, independent checks."""
+
+
+def _time_left(started):
+    wall, cpu = started
+    left = 19 - (time.monotonic() - wall)
+    if os.name == "posix":
+        left = min(left, 12 - (time.process_time() - cpu))
+    return left
+
+
+class _OCRSession:
+    """Give all crops in a pack one budget inside the worker's hard limits."""
+
+    def __init__(self, engine, started):
+        self.engine = engine
+        self.started = started
+        self.stopped = False
+
+    def read(self, img, mode):
+        # Leave time for layout, evidence mapping and returning the result.
+        # Count CPU from process start on systems with the worker CPU limit.
+        left = _time_left(self.started)
+        if self.stopped or left < 0.15:
+            self.stopped = True
+            raise _TimeLimit("OCR budget exhausted")
+        api = self.engine
+        api.SetPageSegMode(mode)
+        api.SetImage(img)
+        api.SetSourceResolution(250)
+        if not api.Recognize(timeout=int(1000 * left)):
+            # Fetching TSV after cancellation would retry without a deadline.
+            self.stopped = True
+            raise _TimeLimit("OCR interrupted")
+        return api.GetTSVText(0)
+
+
 def tess_words(api, img, rect, mode=11):
     x0, t, r, b = rect
     sx, sy = (r - x0) / img.width, (b - t) / img.height
@@ -268,12 +321,8 @@ def tess_words(api, img, rect, mode=11):
             and sum(counts[:200]) < 0.015 * size
         ):
             img = img.point([min(255, round(n * 255 / 207)) for n in range(256)])
-    api.SetPageSegMode(mode)
-    api.SetImage(img)
-    api.SetSourceResolution(250)
-    api.Recognize()
     result = []
-    for line in api.GetTSVText(0).splitlines():
+    for line in api.read(img, mode).splitlines():
         cols = line.split("\t")
         if len(cols) != 12 or cols[0] != "5" or not (0 < len(cols[-1]) <= 100):
             continue
@@ -487,8 +536,11 @@ def _prepare_scan(source):
 
 def _scan_image(page):
     """Render a bounded working copy for a faded image-only PDF."""
-    w, h = page.get_size()
+    raster = isinstance(page, Image.Image)
+    w, h = page.size if raster else page.get_size()
     scale = min(4350 / max(w, h), (15_500_000 / (w * h)) ** 0.5)
+    if raster:
+        return page.convert("L").resize((max(1, round(w * scale)), max(1, round(h * scale))))
     with closing(
         page.render(scale=scale, grayscale=True, may_draw_forms=False, draw_annots=True)
     ) as bmp:
@@ -1133,7 +1185,7 @@ def rescue(source, api, hits, warnings, turn=0, initial=(), hints=None):
         passes.append((WIDE, 5200, "sharpen"))
     # A dense schedule can surround a very small corner title. Bound repeated
     # sparse-text recognition and avoid re-reading the entire schedule.
-    if len(initial) > 165:
+    if len(initial) > 165 or "ocr_detail_limit" in warnings:
         passes = [p for p in passes if p[0][0] >= 700]
         warnings.append("ocr_detail_limit")
     for rect, edge, treatment in passes:
@@ -2463,7 +2515,7 @@ def _slash_fields(source, api, words, hits, warnings):
             hits.append({**mark, "label": "As-built beside sheet number"})
 
 
-def scan(source, api, hints=None):
+def scan(source, api, hints=None, notes=None):
     im = region(source, CORNER)
     words = tess_words(api, im, CORNER) if im.getextrema()[0] < 244 else []
     hits = _in_context(recognise(words, "ocr", component_pass(api, im, words)), CORNER)
@@ -2491,6 +2543,65 @@ def scan(source, api, hints=None):
 
     def has(name):
         return any(v["key"] == name for v in hits)
+
+    # Give small ruled cells priority over repeated, expensive whole-footer
+    # passes. A revision-history entry can only be a pointer for the reader.
+    if len(words) > 5 and (
+        not has("drawing_id")
+        or any(
+            v["key"] == "drawing_id" and re.fullmatch(r"\d+/[A-Z]{1,4}", v["value"]) for v in hits
+        )
+    ):
+        try:
+            title, history = ruled_scans.footer(
+                region(source, ruled_scans.FOOTER, 4320),
+                lambda *args: tess_words(api, *args),
+                notes,
+            )
+            for item in title:
+                if item["key"] == "drawing_id" and item["label"] == "Drawing number (ruled cell)":
+                    hits[:] = [
+                        v
+                        for v in hits
+                        if not (
+                            v["key"] == "drawing_id"
+                            and item["value"].startswith(v["value"] + "/")
+                            and abs(item["bbox"][0] - v["bbox"][0]) < 4
+                            and abs(item["bbox"][1] - v["bbox"][1]) < 4
+                        )
+                    ]
+                if not has(item["key"]):
+                    hits.append(item)
+            if history and hints is not None and not has("document_type"):
+                hints.insert(0, history)
+                warnings.append("check_revision_history")
+        except ValueError:
+            warnings.append("ocr_detail_limit")
+    if not has("drawing_id") and not has("revision") and 4 < len(words) <= 165:
+        hits.extend(
+            ruled_scans.archive_cells(
+                words, lambda rect, edge: tess_words(api, region(source, rect, edge), rect)
+            )
+        )
+    if not has("document_type") and "check_status_options" not in warnings:
+        if status := ruled_scans.status_row(words, locate=True):
+            a, t, b, u = status["bbox"]
+            rect = (max(0, a - 72), max(0, t - 57), min(1000, b + 54), min(1000, u + 54))
+            for edge in (7500, 8600):
+                if (rect[2] - rect[0]) * (rect[3] - rect[1]) * edge**2 > 5_000_000_000_000:
+                    break
+                check = tess_words(api, region(source, rect, edge), rect)
+                warnings.extend(scan_warnings(check))
+                again = ruled_scans.status_row(check)
+                if again and _same_hit(status, again):
+                    hits.append(again)
+                    if len(words) > 100 and not anchors(words)[0]:
+                        warnings.append("ocr_detail_limit")
+                    break
+        if hints is not None and not hints and (weak := ruled_scans.damaged_hint(words)):
+            hints.append(weak)
+            if len(words) > 80 and sum(v.confidence >= 82 for v in words) < 0.25 * len(words):
+                warnings.append("ocr_detail_limit")
 
     def inspect(rect, edge):
         patch = region(source, rect, edge)
@@ -2563,7 +2674,7 @@ def scan(source, api, hints=None):
         fine = inspect(DETAIL, 8500)
         if not has("drawing_id") and (location := _location_pair(words, fine)):
             hits.append(location)
-        if not has("drawing_id") and len(words) <= 165:
+        if not has("drawing_id") and len(words) <= 165 and "ocr_detail_limit" not in warnings:
             wide = inspect(WIDE, 5200)
             if not has("drawing_id"):
                 # Re-read compact divided blocks within a tighter crop.
@@ -2640,6 +2751,7 @@ def scan(source, api, hints=None):
         h
         for h in hits
         if h["key"] == "drawing_id"
+        and h["label"] != "Drawing number (divided title)"
         and h["label"] != "Drawing number (location)"
         and (
             h["label"] == "Drawing number (components)"
@@ -2651,16 +2763,25 @@ def scan(source, api, hints=None):
     if weak and (turn or len(weak) != 1 or not _confirm_components(source, api, weak[0])):
         warnings.append("check_ocr_number")
         hits = [h for h in hits if h["key"] != "drawing_id"]
+    if (
+        len(words) > 165
+        and "ocr_detail_limit" not in warnings
+        and any(h["label"] == "Drawing number (divided title)" for h in hits)
+    ):
+        warnings.append("ocr_detail_limit")
     if hints is not None and not (
         hints or turn or has("document_type") or "check_status_options" in warnings
     ):
         if hint := _framed_hint(source, api):
             hints.append(hint)
-        elif hint := _footer_hint(source, api, words):
+        elif not any(v["label"] == "Drawing number (divided title)" for v in hits) and (
+            hint := _footer_hint(source, api, words)
+        ):
             hints.append(hint)
     serials = [h for h in hits if h["key"] == "drawing_id"]
     if len(serials) > 4 or any(
         ambiguous_ocr_number(item["value"])
+        or re.fullmatch(r"\d+/[A-Z]{1,4}", item["value"])
         or (not turn and printed_codes.fragment(item, words))
         or not _serial_extent(source, api, item)
         for item in serials
@@ -3101,7 +3222,12 @@ def _figure_visible(overview, item):
 def _same_figure(a, b):
     """Coalesce the same occurrence, not identical measurements in different rows."""
     if a["kind"] != b["kind"]:
-        return False
+        if "unassigned" not in {a["kind"], b["kind"]}:
+            return False
+        return all(
+            min(z, d) - max(x, lft) >= 0.8 * max(z - x, d - lft)
+            for x, z, lft, d in ((*a["bbox"][axis::2], *b["bbox"][axis::2]) for axis in (0, 1))
+        )
     if a["method"] != b["method"]:
         for axis in (0, 1):
             x, r = a["bbox"][axis::2]
@@ -3117,7 +3243,19 @@ def _same_figure(a, b):
     )
 
 
-def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
+def _dimensions(
+    source,
+    words,
+    api,
+    issues,
+    turn=0,
+    hits=None,
+    columns=(),
+    oblique=(),
+    scan_units=(),
+    inset=None,
+    inset_api=None,
+):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
         # A sideways image may carry a text layer in the original orientation.
@@ -3125,6 +3263,8 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
         words = []
     native = dim.unit_notes(words, "layout")
     notes = list(native)
+    if not turn:
+        notes.extend(scan_units)
     scan_words = []
     details = []
     rules = []
@@ -3152,8 +3292,12 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
                     _overview_stamp(source, api, scan_words, hits, issues, turn)
             except ValueError:
                 issues.append("ocr_detail_limit")
+        split_title = any(
+            h["label"] in {"Drawing number (divided title)", "Revision (divided title)"}
+            for h in hits or ()
+        )
         if not words and (
-            ("ocr_detail_limit" in issues and not scan_words)
+            ("ocr_detail_limit" in issues and not scan_words and not split_title)
             or any(
                 w.token in {"SUBBASE", "BINDER", "COURSE", "CAPPING"}
                 and w.left < 350
@@ -3166,13 +3310,22 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             except ValueError:
                 if "ocr_detail_limit" not in issues:
                     issues.append("ocr_detail_limit")
-        if not native and (rules or ("ocr_detail_limit" not in issues and len(scan_words) < 200)):
+        if not native and (
+            rules or ("ocr_detail_limit" not in issues and len(scan_words) < 200) or split_title
+        ):
             for rect in ((760, 16, 997, 218), (15, 16, 260, 218)):
                 img = _upright(source, rect, 7100, turn)
                 if img.getextrema()[0] < 244:
                     try:
                         corner = tess_words(api, img, rect)
                         notes.extend(dim.unit_notes(corner, "ocr"))
+                        if wrapped := ruled_scans.wrapped_note(
+                            corner,
+                            lambda pieces, levels: scan_callouts.verified_unit(
+                                img, rect, lambda *args: tess_words(api, *args), pieces, levels
+                            ),
+                        ):
+                            notes.append(wrapped)
                         if pipes := list(dim.pipe_details(corner, "ocr")):
                             second = tess_words(
                                 api, enhance(_upright(source, rect, 5800, turn)), rect
@@ -3218,9 +3371,12 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             overview = region(source, (0, 0, 1000, 1000), 2100)
         results.extend(dim.inline_figures(words, overview))
     if scan_words:
-        results.extend(_read_labels(source, api, scan_words, note, turn))
-        results.extend(_sign_schedule(source, api, scan_words, turn))
-        results.extend(_detail_tables(source, api, scan_words, results, turn))
+        try:
+            results.extend(_read_labels(source, api, scan_words, note, turn))
+            results.extend(_sign_schedule(source, api, scan_words, turn))
+            results.extend(_detail_tables(source, api, scan_words, results, turn))
+        except _TimeLimit:
+            issues.append("ocr_detail_limit")
         if len(results) < dim.MAX_PER_PAGE:
             try:
                 results.extend(_focused_dimensions(source, api, scan_words, turn))
@@ -3248,7 +3404,10 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             if fig:
                 reading = dim.callout(fig, note, rule, "layout")
             elif api is not None:
-                reading = _check_figure(source, api, x, y, turn, note, rule)
+                try:
+                    reading = _check_figure(source, api, x, y, turn, note, rule)
+                except _TimeLimit:
+                    break
             if reading:
                 results.append(reading)
         if (
@@ -3261,13 +3420,50 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             # The note stays in page space. Only the numeral and line turn.
             vertical = dim.rules(overview.transpose(Image.Transpose.ROTATE_270))
             for x, y, rule in vertical[:5]:
-                reading = _check_figure(source, api, x, y, 270, note, rule)
+                try:
+                    reading = _check_figure(source, api, x, y, 270, note, rule)
+                except _TimeLimit:
+                    break
                 if reading:
                     reading["label"] = "Vertical dimension"
                     for field in ("line_bbox", "bbox"):
                         reading[field] = _turned_box(reading[field], 270)
                     reading["rotate_ccw"] = 270
                     results.append(reading)
+    figure_api = inset_api if inset else api
+    if (
+        source is not None
+        and not turn
+        and figure_api is not None
+        and not getattr(figure_api, "stopped", False)
+        and (
+            (inset and inset_api is not None)
+            or (
+                not words
+                and note
+                and note["unit"] == "mm"
+                and note["method"] == "ocr"
+                and len(results) < dim.MAX_PER_PAGE
+            )
+        )
+    ):
+        try:
+            results.extend(
+                scan_callouts.read(
+                    _scan_image(source),
+                    lambda *args: tess_words(figure_api, *args),
+                    dim._candidate,
+                    _turned_box,
+                    note=note,
+                    inset=inset,
+                )
+            )
+        except ValueError:
+            issues.append("ocr_detail_limit")
+    if not turn and (oblique or overview is not None):
+        results.extend(
+            bridge_sections.geometry(oblique, words, note, overview, list(results), dim._candidate)
+        )
     if source is not None and not turn and any(h["method"] == "layout" for h in results):
         if overview is None:
             overview = region(source, (0, 0, 1000, 1000), 2100)
@@ -3307,7 +3503,11 @@ def _dimensions(source, words, api, issues, turn=0, hits=None, columns=()):
             unique.remove(previous)
             conflicts.extend((previous, hit))
             issues.append("check_dimension_conflict")
-        elif hit["method"] == "layout" and previous["method"] != "layout":
+        elif (hit["kind"] != "unassigned" and previous["kind"] == "unassigned") or (
+            hit["kind"] == previous["kind"]
+            and hit["method"] == "layout"
+            and previous["method"] != "layout"
+        ):
             unique[unique.index(previous)] = hit
         if len(unique) > dim.MAX_PER_PAGE:
             issues.append("check_dimension_limit")
@@ -3583,14 +3783,46 @@ def _confirm_serial(source, api, pair):
     ]
 
 
+def _uncited_title(source, api, quote):
+    """A quoted plan can sit directly beside an outlined, image-only title."""
+    edge = quote[2] + 4
+    if edge > 930:
+        return []
+    rect = (edge, max(650, quote[1] - 50), 999, min(1000, quote[3] + 41))
+    pairs = []
+    for resolution in (6300, 8100):
+        ws = tess_words(api, region(source, rect, resolution), rect)
+        candidates = recognise(ws, "ocr")
+        numbers = [v for v in candidates if v["key"] == "drawing_id"]
+        issues = [v for v in candidates if v["key"] == "revision"]
+        if len(numbers) != 1 or len(issues) != 1 or ruled_scans.source_reference(ws, candidates):
+            return []
+        code, issue = numbers[0], issues[0]
+        if (
+            min(code["confidence"], issue["confidence"]) < 85
+            or code["bbox"][0] < edge + 4
+            or issue["bbox"][0] <= code["bbox"][2]
+            or abs(issue["bbox"][1] - code["bbox"][1]) > 5
+        ):
+            return []
+        pairs.append([code, issue])
+    if all(_same_hit(a, b) for a, b in zip(*pairs)) and _serial_extent(source, api, pairs[0][0]):
+        return pairs[0]
+    return []
+
+
 class Reader:
     """One short-lived instance per bundle. Never reuse an OCR engine between requests."""
 
     def __init__(self):
         self.api = None
+        self.started = (time.monotonic(), time.process_time())
         self.remaining = MAX_OCR_PAGES
         self.previews = MAX_PREVIEWS
         self.version = None
+
+    def out_of_time(self):
+        return _time_left(self.started) < 0
 
     def engine(self):
         if self.api is None:
@@ -3601,7 +3833,9 @@ class Reader:
             # A relative model path supports Unicode Windows user directories.
             # This single-threaded worker restores its cwd before reading a sheet.
             with chdir(tessdata.data_path()):
-                self.api = tesserocr.PyTessBaseAPI(path="./", lang="eng", psm=11)
+                self.api = _OCRSession(
+                    tesserocr.PyTessBaseAPI(path="./", lang="eng", psm=11), self.started
+                )
             self.version = tesserocr.tesseract_version().splitlines()[0]
         return self.api
 
@@ -3609,6 +3843,8 @@ class Reader:
         hits = []
         watermarks = []
         columns = []
+        oblique = []
+        scan_units = []
         hints = []
         issues = []
         ocr = None
@@ -3618,12 +3854,15 @@ class Reader:
         angle = 0
         adjusted = False
         outlined = False
+        quote = None
         garbled = False
         raster = isinstance(source, Image.Image)
         if not raster:
             title_spaces = []
             horizontal = []
-            glyphs_all, aspect = _glyphs(source, watermarks, columns, title_spaces, horizontal)
+            glyphs_all, aspect = _glyphs(
+                source, watermarks, columns, title_spaces, horizontal, oblique
+            )
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
                 # Narrow the title search on dense maps. Keep the full page
@@ -3659,7 +3898,12 @@ class Reader:
                     if h["label"] == "Drawing number (components)"
                 )
             sheet_words = words_from_glyphs(glyphs_all, aspect)
-            if not any(h["key"] in {"drawing_id", "revision"} for h in hits):
+            ruled_scans.spaced_number(words, hits)
+            quote = ruled_scans.source_reference(words, hits)
+            if quote:
+                hits = [v for v in hits if v["key"] not in {"drawing_id", "revision"}]
+                issues.append("check_drawing_references")
+            if not quote and not any(h["key"] in {"drawing_id", "revision"} for h in hits):
                 hits.extend(wide_footer(sheet_words))
             # Broken PDF character maps can leave hundreds of selectable
             # punctuation marks where the oriented sheet actually has type.
@@ -3697,6 +3941,10 @@ class Reader:
                     :4
                 ]
             )
+            if not any(h["key"] == "drawing_id" for h in hits):
+                missing = _safe_stamps(ruled_scans.native_footer(dimension_words), issues)
+                known = {h["key"] for h in hits}
+                hits.extend(v for v in missing if v["key"] not in known)
         mixed_title = (
             not raster
             and mixed_image
@@ -3750,6 +3998,7 @@ class Reader:
             not text_only
             and (
                 allow_ocr
+                or quote
                 or mixed_title
                 or outlined
                 or garbled
@@ -3780,17 +4029,20 @@ class Reader:
                 except (ImportError, OSError, RuntimeError, ValueError):
                     issues.append("ocr_unavailable")
                 else:
+                    extra, warnings = [], []
                     try:
                         if allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
-                        if pair:
+                        if quote:
+                            extra, warnings = _uncited_title(source, api, quote), []
+                        elif pair:
                             extra, warnings = _confirm_repeated_pair(source, api, pair), []
                         elif serial:
                             extra, warnings = _confirm_serial(source, api, serial), []
                             if not extra and embedded:
                                 extra, warnings = _inset_record(source, api, inset, hints)
                             elif not extra and mixed_title:
-                                extra, warnings = scan(source, api, hints)
+                                extra, warnings = scan(source, api, hints, scan_units)
                         elif tonal:
                             extra, warnings = [], []
                             if mark := _grey_overprint(source, api, status_cell):
@@ -3801,12 +4053,12 @@ class Reader:
                         elif garbled:
                             # Render the visible ink once, independent of the broken font map.
                             source = _scan_image(source).point(lambda v: 0 if v < 128 else 255)
-                            extra, warnings = scan(source, api, hints)
+                            extra, warnings = scan(source, api, hints, scan_units)
                             warnings.append("verify_image_text")
                         elif outlined and not hits:
                             extra, warnings = _outlined_status(source, api)
                             if allow_ocr and not extra:
-                                extra, further = scan(source, api, hints)
+                                extra, further = scan(source, api, hints, scan_units)
                                 warnings.extend(further)
                         elif verify_stamp and not (allow_ocr or mixed_title):
                             extra, warnings = [], []
@@ -3816,7 +4068,7 @@ class Reader:
                             extra, warnings = scan_stamp(source, api)
                             rescue(source, api, hits, warnings)
                         else:
-                            extra, warnings = scan(source, api, hints)
+                            extra, warnings = scan(source, api, hints, scan_units)
                         if verify_stamp and not any(v["key"] == "document_type" for v in extra):
                             if signed := _check_dated_stamp(source, api):
                                 extra.append(signed)
@@ -3864,6 +4116,17 @@ class Reader:
                         hits = _safe_stamps(hits, issues)
                         if not hits:
                             issues.append("ocr_no_title_block")
+                    except _TimeLimit:
+                        # Keep only fully checked identifiers from a completed
+                        # pass. A status needs all competing-issue checks.
+                        issues.extend(v for v in warnings if v not in issues)
+                        keys = {v["key"] for v in hits}
+                        hits.extend(
+                            h
+                            for h in extra
+                            if h["key"] not in keys and h["key"] in {"drawing_id", "revision"}
+                        )
+                        hits = _safe_stamps(hits, issues)
                     except Exception:
                         issues.append("ocr_unreadable")
         if any(v.text.endswith("_") for v in sheet_words):
@@ -3903,16 +4166,22 @@ class Reader:
             if text_only:
                 # Embedded image budgets still prohibit any rendering. Search the
                 # bounded PDF text geometry for printed labels and units only.
-                dimensions = _dimensions(None, separate_rows, None, issues, columns=columns)
+                dimensions = _dimensions(
+                    None, separate_rows, None, issues, columns=columns, oblique=oblique
+                )
             else:
                 dimensions = _dimensions(
                     source,
                     separate_rows if not raster and not garbled else [],
-                    api if allow_ocr or garbled else None,
+                    api if (allow_ocr or garbled) and not getattr(api, "stopped", False) else None,
                     issues,
                     turn,
                     hits,
                     columns,
+                    oblique if not garbled else (),
+                    scan_units,
+                    inset if embedded else None,
+                    api if embedded else None,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")
@@ -3986,7 +4255,9 @@ class Reader:
         if adjusted:
             for item in [*hits, *hints, *dimensions]:
                 _original(item, source.size, angle)
-        if show and not text_only:
+        if isinstance(api, _OCRSession) and api.stopped:
+            issues.append("ocr_time_limit")
+        if show and not text_only and "ocr_time_limit" not in issues:
             for result in [*hits, *hints, *dimensions]:
                 if self.previews <= 0:
                     break

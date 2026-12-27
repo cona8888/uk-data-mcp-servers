@@ -99,6 +99,8 @@ def _transcribe(reader, original):
     ]
     readings, problems = [], []
     for label, sample, mode in variants:
+        if api.stopped:
+            break
         try:
             # A white border helps when the selected box nearly touches a glyph.
             words = tess_words(api, ImageOps.expand(sample, 14, 255), (0, 0, 1000, 1000), mode)
@@ -119,6 +121,8 @@ def _transcribe(reader, original):
             found = {"text": text, "passes": []}
             readings.append(found)
         found["passes"].append(label)
+    if api.stopped:
+        problems.append("ocr_time_limit")
     if len(readings) > 1:
         problems.append("different_readings")
     if not readings:
