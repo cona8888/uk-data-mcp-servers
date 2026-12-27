@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review public drawings · Groundwork</title>
+<style>
+  * {box-sizing:border-box}
+  :root {--ink:#123d3c;--accent:#08695d;--sky:#516a88;--edge:#cddbd9;--hint:#47635e;--warn:#984017;--paper:#f4f7f6;--light:#e0f0e9}
+  body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  header {background:var(--ink);color:white}
+  main,.intro {margin:auto;max-width:1130px;width:94%;padding-block:22px}
+  .intro {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .intro a {color:#d4f4e5}
+  strong,h1,h2,h3 {line-height:1.22}
+  h1 {font-size:clamp(1.6rem,4vw,2.25rem);margin:6px 0}
+  h2 {font-size:1.24rem;margin:0}
+  h3 {font-size:1.04rem;margin:14px 0 7px}
+  p {margin:5px 0 10px}
+  a {color:var(--accent);text-underline-offset:3px}
+  .kicker {color:#b0ddcf;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+  .filters,.counts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:16px}
+  label {font-size:.9rem;font-weight:650}
+  select {display:block;border:1px solid #73958a;border-radius:5px;background:white;color:var(--ink);font:400 1rem system-ui,sans-serif;padding:9px 7px;margin-top:5px;min-height:44px;width:100%}
+  :focus-visible {outline:3px solid #dc8631;outline-offset:3px}
+  .context {margin:18px 0}
+  .counts {margin:16px 0}
+  .metric,details {background:white;border:1px solid var(--edge);border-radius:7px}
+  .metric {padding:14px}
+  .metric h3 {margin:0 0 8px}
+  .score {display:flex;justify-content:space-between;align-items:baseline;gap:9px}
+  .bar {background:#e4ebe9;margin:4px 0 8px}
+  .bar i {display:block;height:7px;background:var(--accent)}
+  .bar i.old {background:var(--sky)}
+  .muted,small {color:var(--hint);font-size:.89rem}
+  .warning {color:var(--warn);font-weight:600}
+  .guide {border-left:4px solid var(--accent);padding-left:12px;margin:12px 0 24px}
+  .section {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 10px;flex-wrap:wrap}
+  .section label {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .section select {width:auto;max-width:100%;margin:0}
+  details {margin:8px 0;overflow-wrap:anywhere}
+  summary {padding:12px;cursor:pointer;display:grid;grid-template-columns:1.55fr 1fr 1fr .95fr 1fr 25px;gap:14px;align-items:center}
+  summary strong,summary small {display:block}
+  summary::after {content:"+";font-size:1.4rem;text-align:center;color:var(--accent)}
+  summary::-webkit-details-marker {display:none}
+  details[open] summary {background:var(--light)}
+  details[open] summary::after {content:"−"}
+  summary:hover {background:#f0f8f4}
+  .detail {border-top:1px solid var(--edge);padding:16px}
+  .columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+  table {width:100%;border-collapse:collapse;font-size:.93rem;overflow-wrap:anywhere}
+  th,td {text-align:left;vertical-align:top;padding:6px 5px;border-bottom:1px solid var(--edge)}
+  th {font-weight:600}
+  .list {font-size:.92rem;padding-left:21px;margin:8px 0}
+  footer {padding:20px 0 40px}
+  @media (max-width:760px) {
+    summary {grid-template-columns:1fr 1fr 20px;gap:9px}
+    summary span:first-child {grid-column:1/3}
+    summary::after {grid-row:1;grid-column:3}
+    summary span:nth-child(4) {grid-column:1}
+    .section label,.section select {width:100%}
+  }
+  @media print {body {background:white;font-size:11pt} .intro,.intro a,.kicker {color:var(--ink)} details,.metric {break-inside:avoid} .counts {grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><div class="intro">
+  <div><div class="kicker">Groundwork &nbsp; / &nbsp; Infrastructure Asset Assurance</div>
+    <h1>What did the drawing reader find?</h1>
+    Compare two versions on the same public sheets.
+  </div>
+  <a href="https://github.com/cona8888/uk-data-mcp-servers/blob/main/docs/validation/scan-protocol.md" target="_blank" rel="noopener noreferrer">Scoring guide ↗</a>
+</div></header>
+<main>
+  <div class="filters">
+    <label>Drawing set<select id="sample">
+      <option value="supplement">New UK drawings</option>
+      <option value="highways">National Highways · 16</option>
+      <option value="structures">A1 structural scans · 32</option>
+      <option value="stamps">UK stamp follow-up</option>
+      <option value="transfer">Canada and the US</option>
+    </select></label>
+    <label>Input to each reader<select id="copy">
+      <option value="original">Original sheets</option>
+      <option value="mono">Monochrome copies</option>
+      <option value="faded">Faint copies</option>
+      <option value="degraded">Faint, blurred and tilted</option>
+    </select></label>
+    <label>Source sheets<select id="scope">
+      <option value="all">All sheets</option>
+      <option value="scan">No PDF text</option>
+      <option value="text">Some PDF text</option>
+      <option value="highways">National Highways</option>
+      <option value="fresh">Previously unused files</option>
+      <option value="independent">No known overlap</option>
+      <option value="marked">Separate stamp or watermark</option>
+      <option value="targets">Selected dimensions</option>
+    </select></label>
+  </div>
+  <div class="context">
+    <h2 id="total" aria-live="polite"></h2>
+    <p id="basis"></p>
+  </div>
+  <div id="counts" class="counts"></div>
+  <div id="errors"></div>
+  <p class="guide">Each check uses its own eligible sheets or figures. A stamp needs a match at its printed location. A hint alone earns no credit. The image copies repeat the same pages. All readings need review.</p>
+  <div class="section">
+    <h2 id="shown" aria-live="polite"></h2>
+    <label>Show in list<select id="filter">
+      <option value="all">All results</option>
+      <option value="gained">New correct title pairs</option>
+      <option value="wrong">Wrong title fields</option>
+      <option value="status">Missed as-built wording</option>
+      <option value="lost">Newly missed wording</option>
+      <option value="false">False as-built calls</option>
+      <option value="stamp">Missed stamps</option>
+      <option value="hint">Stamp hints only</option>
+      <option value="dimension">Returned dimensions</option>
+      <option value="miss">Missed dimensions</option>
+      <option value="stop">Either reader stopped</option>
+    </select></label>
+  </div>
+  <p class="muted">Each row shows the current result. Expand it for both versions and the publisher’s original. Links open only when you choose one. Some links download a file or open at the start of a PDF.</p>
+  <div id="rows"></div>
+  <footer class="muted">December 2026 · Previous version ea73a96 · Reader aa021b4 · Fixed public examples, one visual reviewer. Recognition cannot establish approval, physical dimensions or an asset’s current condition.</footer>
+  <noscript>Enable local JavaScript to compare results, or read the Markdown report in docs/validation/scan-review.md.</noscript>
+</main>
+<script type="application/json" id="data">/*PUBLIC_ROWS*/</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("data").textContent);
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const notes = {
+  highways: "Repeat test of the 16 familiar National Highways drawings. Six have visible record wording. The original benchmark counts a seventh record with an AB suffix only. This test scores that suffix alone as insufficient.",
+  supplement: "Previously unused UK files. The highway subset contains design documents with no qualifying as-built marks.",
+  stamps: "Selected for UK stamp styles. Includes 29 new pages from previously used files and 13 pages from new files.",
+  structures: "Five new reports from a familiar A1 scheme. All pages are scans. The 20 positive labels are as-constructed amendments from one report. None is a separate stamp.",
+  transfer: "A separate test of Canadian and US drawing conventions. Its scores are outside the UK comparison."
+};
+const words = {
+  correct:"Correct", negative:"No false call", unresolved:"Missed", wrong:"Wrong",
+  spurious:"Unexpected", blank:"Left blank", ambiguous:"Ambiguous", undefined:"No target"
+};
+const selected = (sheet, scope) => ({
+  all:true, scan:!sheet.text, text:sheet.text, highways:sheet.highways,
+  fresh:!sheet.prior, independent:!sheet.prior && !sheet.overlap,
+  marked:sheet.stamp, targets:sheet.targets.length > 0
+})[scope];
+const off = code => ["wrong","spurious"].includes(code);
+const eligible = code => ["correct","wrong","unresolved"].includes(code);
+const match = (sheet, run, focus) => {
+  const a = run.before, b = run.after;
+  return ({
+    all:true, gained:b.score.pair==="correct" && a.score.pair!=="correct",
+    wrong:off(b.score.drawing_id) || off(b.score.revision),
+    status:sheet.positive && b.score.as_built!=="correct",
+    lost:a.score.as_built==="correct" && b.score.as_built!=="correct",
+    false:b.score.as_built==="spurious", stamp:sheet.stamp && !b.stamp, hint:b.hint,
+    dimension:run.figures.length>0, miss:b.targets.some(t=>t!=="correct"),
+    stop:a.stopped || b.stopped || !a.challenged || !b.challenged
+  })[focus];
+};
+const plural = (n, name) => n + " " + name + (n===1?"":"s");
+const good = values => values.filter(x => x==="correct").length;
+const format = v => Number(v).toLocaleString("en-GB", {maximumFractionDigits:6});
+const measure = m => m.kind + " · " + format(m.value_mm) + " mm";
+const position = p => (p[0]/10).toFixed(1) + "% across, " + (p[1]/10).toFixed(1) + "% down";
+const src = s => s.text ? "PDF text present" : "No PDF text";
+const flag = r => r.stamp ? "Located" : "Missed";
+
+function summary(rows, kind, side) {
+  const runs = rows.map(s => s.runs[kind][side]);
+  const pair = runs.filter(r => eligible(r.score.pair));
+  const full = pair.filter(r => [r.score.revision,r.score.drawing_id].every(t => t==="correct" || t==="wrong"));
+  const dimensions = runs.flatMap(r=>r.targets);
+  return {
+    pair:[good(pair.map(r=>r.score.pair)),pair.length],
+    wording:[good(runs.map(r=>r.score.as_built)),rows.filter(x=>x.positive).length],
+    stamps:[runs.filter(r=>r.stamp).length,rows.filter(x=>x.stamp).length],
+    dimensions:[good(dimensions),dimensions.length],
+    wrong:full.filter(r=>r.score.pair==="wrong").length,
+    complete:full.length,
+    falseCalls:runs.filter(r=>r.score.as_built==="spurious").length,
+    negatives:rows.filter(x=>!x.positive).length,
+    stops:runs.filter(r=>r.stopped).length,
+    assurance:runs.filter(r=>!r.challenged).length
+  };
+}
+function metric(label, a, b) {
+  const box = el("section",undefined,"metric");
+  box.append(el("h3",label));
+  if (!a[1]) {
+    box.append(el("p","No eligible targets","muted"));
+    return box;
+  }
+  for (const [name, score] of [["Before",a],["After",b]]) {
+    const [scoreCount, all] = score;
+    const line = el("div",undefined,"score");
+    line.append(el("span",name),el("strong",scoreCount+" / "+all));
+    const track = el("div",undefined,"bar");
+    const fill = el("i",undefined,name==="Before"?"old":"current");
+    fill.style.width = (100*scoreCount/all)+"%";
+    track.append(fill);
+    box.append(line,track);
+  }
+  return box;
+}
+function compareTable(s, run) {
+  const node = el("table");
+  const heading = el("tr");
+  for (const title of ["Check","Before","After"]) heading.append(el("th",title));
+  node.append(heading);
+  const checks = [
+    ["Drawing number", r=>words[r.score.drawing_id]], ["Revision", r=>words[r.score.revision]],
+    ["Both", r=>words[r.score.pair]], ["As-built wording", r=>words[r.score.as_built]],
+    ["Stamp", r=>s.stamp?flag(r):"No target"],
+    ["Hint only", r=>r.hint?"Yes":"No"], ["Selected figures", r=>r.targets.length?good(r.targets)+" / "+r.targets.length:"No targets"],
+    ["Extraction", r=>r.stopped?"Stopped":"Returned"], ["Unrelated issue",r=>r.challenged?"Flagged":"Stopped"]
+  ];
+  for (const [label,fn] of checks) {
+    const row = el("tr");
+    row.append(el("th",label),el("td",fn(run.before)),el("td",fn(run.after)));
+    node.append(row);
+  }
+  return node;
+}
+function bulletList(lines) {
+  const list = el("ul",undefined,"list");
+  for (const line of lines) list.append(el("li",line));
+  return list;
+}
+function details(s, run, kind) {
+  const b = run.after;
+  const detail = el("div",undefined,"detail");
+  const source = el("a","Open publisher’s "+s.format+" · page "+s.page+" ↗");
+  source.href = s.url;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  const cols = el("div",undefined,"columns");
+  const note = el("div");
+  note.append(source,el("p",s.key+" · "+src(s)+(s.prior?" · Earlier file":" · New file"),"muted"));
+  note.append(el("p",s.positive?"Reference includes record wording.":"Reference contains no qualifying record wording."));
+  if (s.note) note.append(el("p",s.note));
+  const methods = Object.entries(b.methods).map(([k,v])=>k.replaceAll("_"," ")+" · "+
+    v.map(m=>({layout:"PDF layout",ocr:"OCR",text:"text"})[m]).join(" + "));
+  if (methods.length) note.append(el("h3","Current evidence"),bulletList(methods));
+  if (s.marks.length) note.append(el("h3","Reference marks on original"),bulletList(
+    s.marks.map(m=>m.kind+" · "+position(m.centre))));
+  if (s.titleOnly) note.append(el("p","Title and marking only. Dimension output excluded."));
+  if (b.issues.length) note.append(el("h3","Review flags"),el("p",b.issues.map(x=>x.replaceAll("_"," ")).join(" · "),"muted"));
+  cols.append(compareTable(s,run),note);
+  detail.append(cols);
+  if (s.targets.length) {
+    detail.append(el("h3","Selected figures on original · before → after"),
+      bulletList(s.targets.map((t,i)=>measure(t)+" · "+position(t.centre)+" · "+
+        words[run.before.targets[i]]+" → "+words[b.targets[i]])));
+  }
+  if (run.figures.length) {
+    detail.append(el("h3","All current readings on "+(kind==="original"?"original":"copy")),
+      el("p","Positions start at the upper left. A reading outside a target can still match printed text.","muted"));
+    const list = el("ul",undefined,"list");
+    run.figures.forEach((f,i)=>{
+      const [l,t,r,d] = f.bbox;
+      const basis = f.unit_basis.replaceAll("_"," ");
+      const audit = run.exceptions?.[i];
+      list.append(el("li",measure(f)+" · "+position([(l+r)/2,(t+d)/2])+" · "+
+        (f.method==="ocr"?"OCR":"PDF layout")+" · unit from "+basis+
+        (run.outside.includes(i)?" · outside targets":" · at target")+
+        (audit?" · check "+audit:run.exceptions?" · print checked":" · verify on original"),audit?"warning":""));
+    });
+    detail.append(list);
+  }
+  return detail;
+}
+function entry(s, kind) {
+  const run = s.runs[kind], r = run.after;
+  const row = el("details"), head = el("summary");
+  const title = el("span");
+  title.append(el("strong",s.label),el("small",s.file+" · p. "+s.page));
+  head.append(title);
+  const cell = (label,value,warn=false) => {
+    const item = el("span");
+    item.append(el("small",label),el("span",value,warn?"warning":""));
+    head.append(item);
+  };
+  const pair = r.stopped ? "Stopped" : r.score.pair==="unresolved" ? "Incomplete" : words[r.score.pair];
+  cell("Title pair",pair,off(r.score.pair));
+  cell("As-built",r.stopped?"Stopped":words[r.score.as_built],off(r.score.as_built) || r.stopped);
+  cell("Stamp",s.stamp?flag(r):"No target");
+  cell("Figures",s.targets.length?good(r.targets)+" / "+s.targets.length:plural(run.figures.length,"reading"));
+  row.append(head);
+  row.addEventListener("toggle",()=>{
+    if(row.open && row.children.length===1) row.append(details(s,run,kind));
+  });
+  return row;
+}
+function show() {
+  const sample = get("sample").value, kind = get("copy").value;
+  const candidates = data[sample], choice = get("scope");
+  for (const o of choice.options) o.disabled = !candidates.some(s=>selected(s,o.value));
+  if (!candidates.some(s=>selected(s,choice.value))) choice.value = "all";
+  const rows = candidates.filter(s=>selected(s,choice.value));
+  const a = summary(rows,kind,"before"), b = summary(rows,kind,"after");
+  get("total").textContent = plural(rows.length,"sheet")+" from "+plural(new Set(rows.map(s=>s.file)).size,"file");
+  get("basis").textContent = notes[sample]+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
+  get("counts").replaceChildren(metric("Correct title pairs",a.pair,b.pair),metric("As-built wording",a.wording,b.wording),
+    metric("Stamps located",a.stamps,b.stamps),metric("Exact figures",a.dimensions,b.dimensions));
+  const info = (label,x)=>label+" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
+    " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls")+
+    " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop");
+  get("errors").replaceChildren(el("p",info("Before",a),"muted"),el("p",info("After",b),"muted"));
+  const list = rows.filter(s=>match(s,s.runs[kind],get("filter").value));
+  get("shown").textContent = "Review "+list.length+" of "+plural(rows.length,"sheet");
+  get("rows").replaceChildren(...(list.length ? list.map(s=>entry(s,kind)) :
+    [el("p","No sheets match this list filter. Choose All results to return to the full selection.")]));
+}
+for (const id of ["sample","scope","copy","filter"]) get(id).addEventListener("change",show);
+show();
+</script>
+</html>

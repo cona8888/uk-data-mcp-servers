@@ -1,0 +1,60 @@
+"""Test the results page without a browser, original drawings or OCR."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from scripts import scan_results as view
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "file:///drawing.pdf",
+        "http://docs.planning.org.uk/page.pdf",
+        "https://invalid.example/page",
+        "https://docs.planning.org.uk/page#part",
+        "https://docs.planning.org.uk/page\n",
+        "https://docs.planning.org.uk@invalid.example/page",
+    ],
+)
+def test_report_links_accept_only_known_public_sources(url):
+    with pytest.raises(ValueError, match="public source"):
+        view.source_link(url, 1)
+
+
+def test_results_escape_markup_and_contain_no_source_pixels():
+    rows = view.collect("supplement", originals_only=True)
+    assert len(rows) == 122
+    assert sum(s["highways"] for s in rows) == 36
+    assert sum(s["positive"] for s in rows) == 22
+    assert sum(s["stamp"] for s in rows) == 3
+    assert sum(len(s["targets"]) for s in rows) == 101
+    assert sum(len(s["runs"]["original"]["figures"]) for s in rows) == 31
+    rows[0]["note"] = "</script><img src=bad>"
+    html = view.render({"supplement": rows})
+    assert html.count("</script>") == 2
+    assert "<img" not in html and "preview_png" not in html and "innerHTML" not in html
+    encoded = html.split('id="data">')[1].split("</script>")[0]
+    assert json.loads(encoded) == {"supplement": rows}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Optional JavaScript runtime")
+def test_public_results_filters_and_sheet_details(tmp_path):
+    node = shutil.which("node")
+    check = Path(__file__).parent / "frontend" / "scan-results.cjs"
+    data = {key: view.collect(key) for key in view.GROUPS}
+    for group, rows in data.items():
+        assert all(set(row["runs"]) == {"original", *view.scan.RENDERS} for row in rows)
+        assert (
+            len(rows)
+            == {"supplement": 122, "highways": 16, "transfer": 32, "stamps": 42, "structures": 32}[
+                group
+            ]
+        )
+    output = tmp_path / "comparison.html"
+    output.write_text(view.render(data), encoding="utf-8")
+    subprocess.run([node, str(check), str(output)], check=True, timeout=25)

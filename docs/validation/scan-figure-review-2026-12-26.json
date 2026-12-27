@@ -1,0 +1,278 @@
+{
+  "cases": {
+    "highways": {
+      "notes": [
+        "The two North Dene sheets support all 11 selected figures and an additional vertical 528 mm on page 37. All 12 have sheet unit notes. Confirm endpoints before assigning them."
+      ],
+      "pages": {
+        "dene@36": {
+          "exceptions": {},
+          "observations": 7,
+          "sha256": "e170b9632daf2456625b89f8c6e50043b1ba2123daa556fc1b94296cc3becf56"
+        },
+        "dene@37": {
+          "exceptions": {},
+          "observations": 5,
+          "sha256": "58f5d47ed433f291ffbb6fa92a6a90d5ac013f3fa818988ce5785c1f591eb89d"
+        }
+      }
+    },
+    "highways_degraded": {
+      "notes": [
+        "The five returned figures match the print on the two North Dene sheets. The reader missed 1829 mm. All readings remain unassigned."
+      ],
+      "pages": {
+        "dene@36": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "87a511d043fbf2139240e1d3196753aa2adbb9d892d64edf2df8336731515f3d"
+        },
+        "dene@37": {
+          "exceptions": {},
+          "observations": 2,
+          "sha256": "3fb0014182363ccba5fb12eed7cbf0bec8cf0300e820ba3e28935d631ff80eb2"
+        }
+      }
+    },
+    "highways_faded": {
+      "notes": [
+        "The five returned figures match the print on the two North Dene sheets. The reader missed 1829 mm. All readings remain unassigned."
+      ],
+      "pages": {
+        "dene@36": {
+          "exceptions": {},
+          "observations": 4,
+          "sha256": "d4bfe961ce829274911e9fe307297a0f7275f35b46184cb5d22dd852c2bfdfb2"
+        },
+        "dene@37": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "533dbdf8aaefd5629c47e4cea2daa24c0814370ce060185f0810fd8f4df4659c"
+        }
+      }
+    },
+    "highways_mono": {
+      "notes": [
+        "The five returned figures match the print on the two North Dene sheets. The reader missed 1829 mm. All readings remain unassigned."
+      ],
+      "pages": {
+        "dene@36": {
+          "exceptions": {},
+          "observations": 4,
+          "sha256": "d4bfe961ce829274911e9fe307297a0f7275f35b46184cb5d22dd852c2bfdfb2"
+        },
+        "dene@37": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "533dbdf8aaefd5629c47e4cea2daa24c0814370ce060185f0810fd8f4df4659c"
+        }
+      }
+    },
+    "stamps": {
+      "notes": [
+        "All 18 suggestions have support on six sheets. Seven are repeated 10 mm mortar bed details. On x6-1 page 61 the Welsh pipe note gives 600 mm and the English note shows a diameter symbol. On aux-245 page 99 the boards are 15 mm each. Check the number of layers before using any thickness.",
+        "No selected dimension targets in this group. The check concerns transcription only."
+      ],
+      "pages": {
+        "aux-239@9": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "025c3c14018bca038cb7eddd78b53f4143851f19b01e40b9060e8e209f9f47fc"
+        },
+        "aux-245@99": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "a3e7053f8f86942939ecee8a6960215318bed6c796ca41552b1eaf5cadb8c370"
+        },
+        "ink-266@2": {
+          "exceptions": {},
+          "observations": 5,
+          "sha256": "d7c29a0f484e2809bfb24e770ab4d15a64e2696339a0023552ca71a7665970e3"
+        },
+        "ink-266@4": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "70d6fbb7c629a37784209573b6ef8338b58582945232c27f08c1e866955b2aa4"
+        },
+        "s5-a2@7": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "125e2ac0d43d5618cfba914b73545dbf8e2a5af03ff12801286adc2bd755d926"
+        },
+        "x6-1@61": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "928a2f6586e97e9efa3db084a4897e88ca6a2cc1b967b91a8321473dd717cbc8"
+        }
+      }
+    },
+    "stamps_degraded": {
+      "notes": [
+        "No dimensions returned on the 42 image copies. No preselected dimension targets."
+      ],
+      "pages": {}
+    },
+    "stamps_faded": {
+      "notes": [
+        "No dimensions returned on the 42 image copies. No preselected dimension targets."
+      ],
+      "pages": {}
+    },
+    "stamps_mono": {
+      "notes": [
+        "No dimensions returned on the 42 image copies. No preselected dimension targets."
+      ],
+      "pages": {}
+    },
+    "structures": {
+      "notes": [
+        "No dimensions returned. Six extractions stopped, including the first viaduct sheet."
+      ],
+      "pages": {}
+    },
+    "structures_degraded": {
+      "notes": [
+        "No dimensions returned on the 32 image copies. All sheets completed."
+      ],
+      "pages": {}
+    },
+    "structures_faded": {
+      "notes": [
+        "No dimensions returned on the 32 image copies. All sheets completed."
+      ],
+      "pages": {}
+    },
+    "structures_mono": {
+      "notes": [
+        "No dimensions returned on the 32 image copies. All sheets completed."
+      ],
+      "pages": {}
+    },
+    "supplement": {
+      "notes": [
+        "The three A47 sections have 20 widths. Page 21 has one unassigned figure with a sheet unit note.",
+        "Page 35 of s-1-4 has three sub-base thicknesses and an unassigned metre value.",
+        "Pages 12 and 14 of study-j-5 repeat the same three diameter callouts.",
+        "Checked print, units and local wording. No inference about endpoints, current issue or installed size."
+      ],
+      "pages": {
+        "proj-nh-3@11": {
+          "exceptions": {},
+          "observations": 4,
+          "sha256": "e42f5dd0653dd972d12599514d70d90540a93f1ff80fbd7fed8ea8e321e01f2e"
+        },
+        "proj-nh-3@12": {
+          "exceptions": {},
+          "observations": 8,
+          "sha256": "a6873878ca4adb0c73480d11bb465258300fd5a3ab08159ff8cf86b5c7ebdf45"
+        },
+        "proj-nh-3@13": {
+          "exceptions": {},
+          "observations": 8,
+          "sha256": "89e9c2604d7c933b7a112a0c6696f9e3b2b1ef989275d9644d85c262fc242e8d"
+        },
+        "proj-nh-3@21": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "da525a5130dbee1353fb4e64518982e0116e2a0f889ef17f50257984558b3e66"
+        },
+        "s-1-4@35": {
+          "exceptions": {},
+          "observations": 4,
+          "sha256": "3a3647d7a4980f005a87afc99bab48b6b0509f4ba9c1b8646c032c5992c6cf97"
+        },
+        "study-j-5@12": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "278b0053128720e21a3f57b653a71d274ccab49e9a22b25dfc909e6ec482ae6c"
+        },
+        "study-j-5@14": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "e77bcd2b828997ff86504d89d06a9c1ede6c92032024c937c05a2437d3841665"
+        }
+      }
+    },
+    "supplement_degraded": {
+      "notes": [
+        "No dimensions returned."
+      ],
+      "pages": {}
+    },
+    "supplement_faded": {
+      "notes": [
+        "The two unassigned numbers are legible at their reported positions. The 5300 mm target also needs the clearance label. The 54000 mm reading is at a different position from the selected length. Neither satisfies the automatic target."
+      ],
+      "pages": {
+        "proj-nh-3@19": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "59b291055ec76951b1c889cfde0d66946229b031d999cdbe865350a26accfbb2"
+        },
+        "proj-nh-3@21": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "7f660d2c88d86bde3a890441280352f35b577364c729977029abcfd2450d1f7a"
+        }
+      }
+    },
+    "supplement_mono": {
+      "notes": [
+        "The two unassigned numbers are legible at their reported positions. The 5300 mm target also needs the clearance label. The 54000 mm reading is at a different position from the selected length. Neither satisfies the automatic target."
+      ],
+      "pages": {
+        "proj-nh-3@19": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "59b291055ec76951b1c889cfde0d66946229b031d999cdbe865350a26accfbb2"
+        },
+        "proj-nh-3@21": {
+          "exceptions": {},
+          "observations": 1,
+          "sha256": "7f660d2c88d86bde3a890441280352f35b577364c729977029abcfd2450d1f7a"
+        }
+      }
+    },
+    "transfer": {
+      "notes": [
+        "All nine printed metric diameters come from three successive pages of the same report. Several refer to existing services. No dimension targets were preselected for this set."
+      ],
+      "pages": {
+        "s-16-0@100": {
+          "exceptions": {},
+          "observations": 2,
+          "sha256": "bcb4d4a5f26ce8fd37c8dea157c433a3d87a5f9fdd3476434cbd9b2b36d963f0"
+        },
+        "s-16-0@98": {
+          "exceptions": {},
+          "observations": 4,
+          "sha256": "cfc9514d92711fb64c56e30126ff57f9ea307b6f2ff922ef128583b74db9fe52"
+        },
+        "s-16-0@99": {
+          "exceptions": {},
+          "observations": 3,
+          "sha256": "6d506517334cc67d468aafc660494b5761a2e24350144c89fb14cc30f9a254e6"
+        }
+      }
+    },
+    "transfer_degraded": {
+      "notes": [
+        "No dimensions returned on this copy. The group has no preselected dimension targets."
+      ],
+      "pages": {}
+    },
+    "transfer_faded": {
+      "notes": [
+        "No dimensions returned on this copy. The group has no preselected dimension targets."
+      ],
+      "pages": {}
+    },
+    "transfer_mono": {
+      "notes": [
+        "No dimensions returned on this copy. The group has no preselected dimension targets."
+      ],
+      "pages": {}
+    }
+  },
+  "reader": "twelfth"
+}

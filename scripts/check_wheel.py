@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import tarfile
 import zipfile
 from pathlib import Path
 
@@ -78,7 +79,30 @@ REQUIRED = (
 )
 
 
+def check_source_distribution():
+    """The optional offline viewer also needs the template in a source install."""
+    archives = list(Path("dist").glob("*.tar.gz"))
+    if not archives:
+        return
+    if len(archives) != 1:
+        raise SystemExit("Expected a single source archive from a clean build.")
+    source = archives[0]
+    with tarfile.open(source, "r:gz") as package:
+        for name in (
+            "scripts/scan_results.py",
+            "scripts/scan_results.html",
+            "scripts/check_selected_ocr.py",
+            "docs/validation/scan-review.md",
+            "docs/validation/groundwork-scan-and-dimension-reliability-2026-12-26.pdf",
+        ):
+            item = package.extractfile(f"{source.name.removesuffix('.tar.gz')}/{name}")
+            if item is None or item.read() != Path(name).read_bytes():
+                raise SystemExit(f"Source distribution file differs: {name}")
+    print("Verified the drawing comparison and report in the source distribution.")
+
+
 def main():
+    check_source_distribution()
     wheels = list(Path("dist").glob("*.whl"))
     if len(wheels) != 1:
         raise SystemExit("Expected exactly one wheel from a clean build.")
