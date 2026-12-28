@@ -9,6 +9,8 @@ From a checkout of this repository with Python 3.11 or newer, run
 ```sh
 python -m pip install .
 python scripts/compare_bridge_microfilm.py
+python scripts/compare_bridge_serial.py
+python scripts/compare_bridge_interruptions.py
 python scripts/bridge_results.py --out output/bridge-results.html
 ```
 
@@ -595,7 +597,9 @@ in the published [main review](bridge-figure-review-2026-12-27.json),
 [full replay review](bridge-final-review-2026-12-27.json) and the
 [archive review](bridge-current-review-2026-12-28.json), followed by the
 [earlier review](bridge-fallback-review-2026-12-28.json) and
-[final review](bridge-historical-review-2026-12-28.json). Each review binds the
+[historical review](bridge-historical-review-2026-12-28.json). The latest
+[review](bridge-microfilm-review-2026-12-28.json) uses the same format.
+Each review binds the
 map of sheet keys to input hashes, then the ordered readings on each page
 to a count, a digest and an exception map. A code of `number`, `unit`,
 `kind`, `location` or `unclear` marks an exception. Omit a page only
@@ -614,6 +618,53 @@ python scripts/compare_bridge_current.py --source output/evidence --runs output/
 python scripts/compare_bridge_fallback.py --source output/evidence --runs output/earlier --old output/run/before --solo output/serial-earlier --audit output/earlier-review.json --save output/evidence
 python scripts/compare_bridge_historical.py --source output/evidence --runs output/historical --old output/run/before --solo output/serial-historical --audit output/historical-review.json --save output/evidence
 python scripts/compare_bridge_microfilm.py --source output/evidence --runs output/final --old output/run/before --solo output/serial-final --audit output/final-review.json --save output/evidence
+```
+
+### Separate checks with one request at a time
+
+Stop the concurrent test jobs first. Keep the original time limits. The
+[serial comparison](bridge-serial-2026-12-28.json) reuses the previously
+recorded one-at-a-time results for the 24 line drawings, and for the
+latest reader on the 32 A1 sheets and 16 National Highways sheets. Run
+the missing pairs plus the two latest trials as follows. Use
+`--standard` on the first two commands to disable the optional second pass.
+
+```sh
+../gw-before/bin/python scripts/check_bridge_lines.py structures --standard --out output/quiet/before/structures.json
+../gw-before/bin/python scripts/check_bridge_lines.py highways --standard --out output/quiet/before/highways.json
+../gw-before/bin/python scripts/check_bridge_reserve.py trial27 --out output/quiet/before
+../gw-historical/bin/python scripts/check_bridge_reserve.py trial27 --out output/quiet/historical
+python scripts/check_bridge_reserve.py trial27 --out output/quiet/microfilm
+../gw-before/bin/python scripts/check_bridge_reserve.py film28 --out output/quiet/before
+python scripts/check_bridge_reserve.py film28 --out output/quiet/microfilm
+```
+
+Review the returned readings on each sheet as above. Key the extra
+reviews by case and reader, e.g. `structures-before` and
+`film28-microfilm`. Reuse a decision only when both the input bytes and
+the complete reading, including its location, match. The saved
+`records` in the serial comparison contain the seven reviews.
+
+The [additional interruption check](bridge-additional-stops-2026-12-28.json)
+selects any remaining inputs where extraction stopped or the assurance
+call failed to return queries on **either** first run. It excludes the
+88 previously selected cases and the complete serial panels. Run the
+same selection in both environments. This is a diagnostic of processing
+failures. Do not use it as an estimate of recognition on new material.
+
+The output also includes `interrupted`. It pairs every first-run stop
+with the two one-at-a-time repeats, counting an input once even if both
+calls failed. Use the earlier 88-input repeat first where it overlaps a
+complete drawing panel, then the full panels and then the additional
+selection. Six A1 inputs belong to both repeat sets. `published` covers
+the earlier 3,937 inputs. `extension` covers the additional trials.
+The four separately counted copier controls are outside both groups.
+
+```sh
+python scripts/compare_bridge_serial.py --source output/evidence --runs output/quiet --audit output/serial-review.json --save output/evidence
+../gw-before/bin/python scripts/compare_bridge_interruptions.py --source output/evidence --out output/additional/before.json
+python scripts/compare_bridge_interruptions.py --source output/evidence --out output/additional/microfilm.json
+python scripts/compare_bridge_interruptions.py --source output/evidence --runs output/additional --save output/evidence
 python scripts/bridge_results.py --source output/evidence --out output/current.html
 ```
 

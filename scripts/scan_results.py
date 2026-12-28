@@ -228,7 +228,7 @@ def render(
         template = template.replace("    <label>Drawing set", picker + "    <label>Drawing set")
         template = template.replace(
             "The image copies repeat the same pages.",
-            "The Final and Archive readers include stress tests on copies. The baseline is the same for each comparison.",
+            "Final and Archive include image stress tests. In Final, choose a serial set to compare both readers under lower load.",
         )
         template = template.replace(
             "Reader " + html.escape(bridge_reader),

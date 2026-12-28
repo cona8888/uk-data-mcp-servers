@@ -58,3 +58,37 @@ def test_public_results_filters_and_sheet_details(tmp_path):
     output = tmp_path / "comparison.html"
     output.write_text(view.render(data), encoding="utf-8")
     subprocess.run([node, str(check), str(output)], check=True, timeout=25)
+
+
+def test_bridge_report_reconstructs_original_and_serial_results(tmp_path):
+    from scripts import bridge_results as bridges
+
+    document = bridges.render()
+    assert document.count("</script>") == 2
+    assert "<img" not in document and "preview_png" not in document and "innerHTML" not in document
+    data = json.loads(document.split('id="data">')[1].split("</script>")[0])
+    assert set(data) == {"final", "previous", "earlier", "archive"}
+    current = data["final"]["data"]
+    for key, count in [
+        ("structures", 32),
+        ("highways", 16),
+        ("lines", 24),
+        ("trial27", 46),
+        ("film28", 74),
+        ("film_us", 32),
+    ]:
+        serial = current["serial_" + key]
+        assert len(current[key]) == len(serial) == count
+        assert [r["key"] for r in serial] == [r["key"] for r in current[key]]
+        assert all(set(r["runs"]) == {"original"} for r in serial)
+        assert all(
+            r["runs"]["original"]["exceptions"] is not None
+            for r in serial
+            if r["runs"]["original"]["figures"]
+        )
+    node = shutil.which("node")
+    if node:
+        output = tmp_path / "bridges.html"
+        output.write_text(document, encoding="utf-8")
+        check = Path(__file__).parent / "frontend" / "scan-results.cjs"
+        subprocess.run([node, str(check), str(output)], check=True, timeout=60)

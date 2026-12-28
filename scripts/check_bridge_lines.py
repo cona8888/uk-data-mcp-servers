@@ -149,8 +149,8 @@ async def measure(client, case, sample):
 async def run(case, cache, fetch=False, *, standard=False):
     require(case in ALL, "Unknown panel")
     require(
-        not standard or ALL[case] in (SAMPLE, EXTENSION),
-        "For historical tests use check_bridge_scans",
+        not standard or case in ("structures", "highways") or ALL[case] in (SAMPLE, EXTENSION),
+        "Use check_bridge_scans for the complete archive or confirmation set",
     )
     bridge.check_ocr()
     fingerprint = bridge.reader_hash()

@@ -12,6 +12,7 @@ if __package__:
     from . import compare_bridge_microfilm as film
     from . import compare_bridge_release as release
     from . import compare_bridge_scans as compare
+    from . import compare_bridge_serial as serial
     from . import compare_bridge_update as automatic
     from . import scan_results as view
 else:
@@ -21,6 +22,7 @@ else:
     import compare_bridge_microfilm as film
     import compare_bridge_release as release
     import compare_bridge_scans as compare
+    import compare_bridge_serial as serial
     import compare_bridge_update as automatic
     import scan_results as view
 
@@ -214,6 +216,33 @@ MICROFILM = {
         "UK retest · 46",
         "Development retest. Choose the previous reader for the first results on the 15 River Coquet scans and the 31 contemporary sheets.",
     ),
+    **{
+        "serial_" + key: (
+            title + " · serial",
+            "Both readers ran one at a time on the same files. Compare the first runs separately. "
+            + note,
+        )
+        for key, (title, note) in {
+            "structures": (
+                SUITES["structures"][0],
+                "Five A1 reports. The majority of title panels belong to one project.",
+            ),
+            "highways": (SUITES["highways"][0], SUITES["highways"][1]),
+            "lines": (
+                ADDITIONAL["lines"][0],
+                "The 24 original UK drawings, including Finchingfield and Thickthorn.",
+            ),
+            "trial27": ("UK retest · 46", "The 15 River Coquet sheets come from one archive."),
+            "film28": (
+                "New UK sheets · 74",
+                "Three additional River Coquet scans. Only four of the 74 drawings come from projects without known overlap.",
+            ),
+            "film_us": (
+                "US imperial controls · 32",
+                "These Louisiana plans have no eligible metric dimensions.",
+            ),
+        }.items()
+    },
 }
 NAMES = {
     "pdf20e2": "Charenton",
@@ -417,8 +446,8 @@ def collect(rows, reviews, *, latest=False):
             labels = [section]
             if section == "development" and not latest:
                 labels.append("trial")
-            if latest and group in automatic.SERIAL:
-                labels.append("serial_" + group)
+            if latest and "serial_" + section in titles:
+                labels.append("serial_" + section)
             scheme = file.get("group")
             prior = (
                 group not in {*compare.bridge.REFERENCES, *extra}
@@ -543,6 +572,7 @@ def render(source=compare.EVIDENCE, *, intermediate=False):
         _, latest_rows, latest_review = release.evaluate(
             film.PLAN, source, rows | new_rows, None, None, None, None, None, True
         )
+        _, repeat, reviews = serial.evaluate(source, latest_rows, latest_review, new_rows)
         baseline = compare.read(source / compare.label_file("figure-review"))["before"]
         first = compare.read(source / automatic.q.OUTPUT)["review"]
         further = compare.read(source / automatic.extension.OUTPUT)["review"]
@@ -571,13 +601,18 @@ def render(source=compare.EVIDENCE, *, intermediate=False):
                 (current.PLAN, rows),
                 (final.PLAN, final_rows),
                 (historical.PLAN, new_rows),
-                (film.PLAN, latest_rows),
             ):
                 record = compare.read(source / plan.details[case])
                 a, b = stage[case]
                 stage[key] = (a, compare.restore(b, record["serial"]))
+        low_load = baseline.copy()
+        for case, repeated in repeat.items():
+            key = case + ":serial"
+            latest_rows[key] = repeated["before"], repeated["microfilm"]
+            low_load[key] = reviews[case]["before"]
+            latest_review[key] = reviews[case]["microfilm"]
         return comparison_html(
-            collect(latest_rows, {"before": baseline, "cases": latest_review}, latest=True),
+            collect(latest_rows, {"before": low_load, "cases": latest_review}, latest=True),
             collect(rows, {"before": baseline, "cases": review}, latest=True),
             collect(final_rows, {"before": baseline, "cases": final_review}, latest=True),
             collect(new_rows, {"before": baseline, "cases": new_review}, latest=True),

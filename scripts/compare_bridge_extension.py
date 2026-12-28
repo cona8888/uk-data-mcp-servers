@@ -13,8 +13,6 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from uk_data_mcp.drawing_checks import paired_figures
-
 if __package__:
     from . import compare_bridge_lines as q
 else:
@@ -110,6 +108,9 @@ def comparison(rows, other, refs):
     A clash is never resolved by choosing the value that suits the reference.
     A point with any conflicting value remains in the denominator.
     """
+    # The frozen pre-study reader can replay ordinary calls without this optional check.
+    from uk_data_mcp.drawing_checks import paired_figures
+
     counts = Counter()
     conflicts = {}
     require(rows.keys() == other.keys() and rows.keys() <= refs.keys(), "Mismatched review set")

@@ -61,9 +61,19 @@ if (nodes.reader) {
   change("sample","film_us");
   check(32);
   assert.match(nodes.basis.textContent,/imperial|Louisiana/);
+  for (const [sample,size] of [["serial_film_us",32],["serial_film28",74],["serial_trial27",46],
+    ["serial_structures",32],["serial_highways",16],["serial_lines",24]]) {
+    change("sample",sample);
+    check(size);
+    assert.match(nodes.basis.textContent,/Both readers ran one at a time/);
+    assert.equal(nodes.copy.value,"original");
+    assert.ok(nodes.copy.options.find(o=>o.value==="mono").disabled);
+  }
+  change("sample","film_us");
   change("reader","previous");
   check(32);
   assert.ok(nodes.sample.options.find(o=>o.value==="film28").disabled);
+  assert.ok(nodes.sample.options.find(o=>o.value==="serial_film28").disabled);
   change("sample","trial27");
   check(46);
   assert.match(nodes.errors.textContent,/Named features \d+ \/ 135/);
@@ -101,7 +111,11 @@ if (nodes.reader) {
   assert.ok(nodes.sample.options.find(o=>o.value==="late").disabled);
   change("copy","degraded");
   change("reader","final");
+  assert.equal(nodes.copy.value,"degraded");
+  assert.ok(!nodes.copy.options.find(o=>o.value==="degraded").disabled);
+  change("reader","previous");
   assert.equal(nodes.copy.value,"original");
+  assert.ok(nodes.copy.options.find(o=>o.value==="degraded").disabled);
   change("reader","archive");
 }
 if (latest) {

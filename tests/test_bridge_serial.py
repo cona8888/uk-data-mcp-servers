@@ -1,0 +1,101 @@
+"""No automatic recovery claims based on substituted retries or different sheets."""
+
+from copy import deepcopy
+
+import pytest
+
+from scripts import compare_bridge_interruptions as interruptions
+from scripts import compare_bridge_serial as serial
+
+u, c = serial.u, serial.c
+
+
+def test_repeats_include_stops_on_either_side_without_repeating_older_panels():
+    group = u.p.receipt("scan-structures", u.p.FINAL)["sets"]["structures"]["rows"]
+    a = {
+        name: {**row, "status": "partial", "queries": ["document_mismatch"]}
+        for name, row in group.items()
+    }
+    b = deepcopy(a)
+    x, y, z = list(a)[:3]
+    a[x]["queries"] = []
+    b[y]["status"] = "stopped"
+    a[z]["status"] = "stopped"
+    b[z]["queries"] = []
+    pairs = {k: (a, b) for k in ("example", "structures", "film28", "trial27")}
+    selection = interruptions.selection(pairs, {"example": {z: {}}})
+    assert selection.keys() == {"example"}
+    for side in selection["example"]:
+        assert side.keys() == {x, y}
+        assert side[x]["sha256"] == a[x]["sha256"]
+    assert not interruptions.failed(
+        {"status": "partial", "queries": ["document_mismatch"], "issues": ["ocr_time_limit"]}
+    )
+    b[y]["sha256"] = "1" * 64
+    with pytest.raises(ValueError, match="Different page bytes"):
+        interruptions.selection(pairs, {})
+
+
+def test_diagnostic_excludes_extra_runs_and_incompatible_reviews():
+    assert serial.extra_cases() == {
+        "structures-before",
+        "highways-before",
+        "trial27-before",
+        "trial27-historical",
+        "trial27-microfilm",
+        "film28-before",
+        "film28-microfilm",
+    }
+    with pytest.raises(ValueError, match="serial readers"):
+        serial.comparison("trial27", {}, {}, {})
+    with pytest.raises(ValueError, match="Missing diagnostics"):
+        interruptions.matrix({}, {"microfilm": {}})
+    with pytest.raises(ValueError, match="Changed interrupted cases"):
+        interruptions.matrix({}, {"before": {"trial27": {}}, "microfilm": {}})
+
+
+def test_replayed_interruptions_still_count_both_calls():
+    result = interruptions.compute()
+    initial, serial_run = result["first"], result["serial"]
+    for index in range(2):
+        assert initial["calls"][index]["inputs"] == serial_run["calls"][index]["inputs"] > 0
+        for stage in (initial, serial_run):
+            values = stage["calls"][index]
+            assert values["affected_inputs"] == len(stage["stopped"][index])
+            assert values["assurance_stops"] + values["challenged"] == values["inputs"]
+    assert initial["paired"].get("neither", 0) == 0
+    assert set(initial["stopped"][0]) | set(initial["stopped"][1])
+    joined = result["interrupted"]
+    for name, part in joined.items():
+        n = sum(part["sources"].values())
+        assert n == len(set().union(*part["first"]["stopped"]))
+        for phase in ("first", "serial"):
+            assert all(count["inputs"] == n for count in part[phase]["calls"])
+            assert (
+                sum(
+                    part[phase]["paired"].get(key, 0)
+                    for key in ("both", "neither", "recovered", "new_stop")
+                )
+                == n
+            )
+        if name == "all":
+            assert part["sources"]["additional"] == initial["calls"][0]["inputs"]
+
+
+def test_shared_interruption_is_counted_once_and_retries_keep_the_same_page():
+    rows = u.p.receipt("scan-structures", u.p.FINAL)["sets"]["structures"]["rows"]
+    name, row = next(iter(rows.items()))
+    passed = {**row, "status": "partial", "queries": ["document_mismatch"]}
+    stopped = {**row, "status": "stopped", "queries": []}
+    first = {"structures": ({name: stopped}, {name: passed})}
+    early = {"structures": {name: stopped}}
+    later = {"structures": {name: passed}}
+    # The other panel gives a different outcome, so it would change the result if used.
+    other = {"structures": {"before": {name: passed}, "microfilm": {name: stopped}}}
+    counts = interruptions.matched_repeats(first, early, early, later, other, {})
+    assert counts["published"]["sources"] == {"earlier": 1, "drawing": 0, "additional": 0}
+    assert counts["all"]["serial"]["stopped"] == [["structures/" + name], []]
+    assert counts["extension"]["serial"]["stopped"] == [[], []]
+    later["structures"][name] = {**passed, "sha256": "f" * 64}
+    with pytest.raises(ValueError, match="Different page bytes"):
+        interruptions.matched_repeats(first, early, early, later, other, {})
