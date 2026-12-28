@@ -529,7 +529,8 @@ def check_trace(item):
         # without identifying the feature or tracing an individual leader.
         # Require the visible label, explicit unit and number box instead.
         box = item.get("line_bbox")
-        if not box and item["unit_basis"] == "value" and item["method"] == "ocr":
+        callout = box is None
+        if callout and item["unit_basis"] == "value" and item["method"] == "ocr":
             nh.require(
                 item.get("label") and item.get("context") and item.get("printed_unit") == "mm",
                 "Missing reference line or callout context",
@@ -539,9 +540,13 @@ def check_trace(item):
         left, top, right, bottom = box
         nh.require(
             all(type(n) is int for n in box)
-            and 0 <= left < right <= 1000
-            and 0 <= top < bottom <= 1000,
-            "Invalid dimension evidence",
+            and 0 <= left <= right <= 1000
+            and 0 <= top <= bottom <= 1000
+            # A straight dimension line may round to zero thickness.
+            # A text label still needs two positive extents.
+            and (left < right or top < bottom)
+            and (not callout or (left < right and top < bottom)),
+            f"Invalid dimension evidence {box}",
         )
     elif not item.get("also_in_text"):
         nh.require(item.get("label_bbox"), "Missing label")

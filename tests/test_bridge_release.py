@@ -106,8 +106,15 @@ def test_unit_bearing_sketch_without_a_line_still_needs_callout_evidence():
         {"context": ""},
         {"label_bbox": []},
         {"label_bbox": [0, 2, 5, 1]},
+        {"label_bbox": [1, 2, 3, 2]},
+        {"line_bbox": [1, 2, 1, 2]},
+        {"line_bbox": [-1, 2, 3, 2]},
+        {"line_bbox": [1, 2, 3, 1001]},
+        {"line_bbox": [1, 2, 3, "2"]},
         {"printed_unit": "m"},
     ]:
         with pytest.raises(ValueError):
             u.scan.check_trace({**item, **change})
     assert u.scan.check_trace({**item, "method": "layout", "line_bbox": [8, 60, 97, 61]})
+    for rule in ([8, 60, 97, 60], [60, 30, 60, 70]):
+        assert u.scan.check_trace({**item, "line_bbox": rule})
