@@ -75,3 +75,57 @@ def test_fallback_guard_and_separate_plan(monkeypatch, tmp_path):
         if path.stem in module.CASES:
             assert "--fallback" in args and "--current" not in args
     assert plans[-1][0].stem == "stops"
+
+
+def test_extra_safety_warnings_cannot_mask_a_width_regression():
+    expected = u.p.receipt("width-scan", u.p.FINAL)
+    assert not u.width_warnings(expected, expected)
+    actual = deepcopy(expected)
+    sample = actual["tests"]["original_as_issued"]
+    sample["queries"].extend(["revision_mismatch", "evidence_mismatch"])
+    assert u.width_warnings(actual, expected) == {"revision_mismatch": 1, "evidence_mismatch": 1}
+    sample["queries"].remove("measurement_unresolved")
+    with pytest.raises(ValueError):
+        u.width_warnings(actual, expected)
+    for key in ["original_as_issued", "transcribed_agreement"]:
+        changed = deepcopy(expected)
+        changed["tests"][key]["register_updated"] = True
+        with pytest.raises(ValueError):
+            u.width_warnings(changed, expected)
+    changed = deepcopy(expected)
+    changed["tests"]["original_as_issued"]["queries"] = ["other_warning"]
+    with pytest.raises(ValueError):
+        u.width_warnings(changed, expected)
+
+
+def test_final_panels_are_exactly_the_replayed_original_inputs(tmp_path):
+    from scripts import compare_bridge_fallback as last
+
+    paired = list(runner.commands("fallback", ["final"], tmp_path, tmp_path))
+    solo = list(runner.commands("fallback", ["serial"], tmp_path, tmp_path))
+    owner = {"national-after", "width-after", "large"}
+    assert len(paired) == len(last.DIRECT) + 4
+    assert {name.stem for name, _ in paired} == {*last.DIRECT, *owner, "labels"}
+    assert {name.stem for name, _ in solo} == {*u.SERIAL, *owner, "stops"}
+    assert last.PLAN.fresh == ("late",)
+    assert last.PLAN.lock == rv.LATE_LOCK
+    assert last.PLAN.previous == archive.PLAN.output
+    assert not last.PLAN.all_inputs and archive.PLAN.all_inputs
+    assert len(last.DIRECT) == 15
+    assert set(last.DIRECT) == {k for k in archive.DIRECT if "_" not in k} | {"late"}
+    for mode, selected in (("current", ["final"]), ("fallback", ["final", "owner"])):
+        with pytest.raises(ValueError):
+            list(runner.jobs(mode, selected))
+
+
+def test_final_release_cannot_be_scored_with_an_earlier_reader():
+    from scripts import compare_bridge_fallback as last
+
+    u.verify_version(last.FALLBACK, last.FALLBACK)
+    assert last.FALLBACK["support_sha256"] == archive.CURRENT["support_sha256"]
+    for k in ("reader_commit", "reader_sha256", "support_sha256", "transport"):
+        altered = {**last.FALLBACK, k: "changed"}
+        with pytest.raises(ValueError, match="Unexpected automatic reader"):
+            u.verify_version(altered, last.FALLBACK)
+    with pytest.raises(ValueError):
+        u.verify_version(archive.CURRENT, last.FALLBACK)

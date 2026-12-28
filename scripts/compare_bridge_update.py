@@ -287,6 +287,28 @@ def audit_rows(rows, review):
     return p.verify_figure_review(rows, review)
 
 
+def width_warnings(actual, expected):
+    """Require the same decisions and challenges. Report extra warnings on the scanned input."""
+    baseline = expected["tests"]["original_as_issued"]
+    measured = actual["tests"]["original_as_issued"]
+    before = Counter(baseline["queries"])
+    after = Counter(measured["queries"])
+    full = dict(expected["tests"], original_as_issued={**baseline, "queries": measured["queries"]})
+    require(
+        actual == {**expected, "tests": full}
+        and before <= after
+        and set(after)
+        <= {
+            "document_mismatch",
+            "measurement_unresolved",
+            "evidence_mismatch",
+            "revision_mismatch",
+        },
+        "Changed width decision, challenge or transcribed control",
+    )
+    return dict(after - before)
+
+
 def owner(control):
     """Preserve all 43 decisions, check all 64 substitutions and count changed warnings."""
     previous = p.receipt("public-highways-scan", p.FINAL)
@@ -294,10 +316,8 @@ def owner(control):
     spec = read(scan.nh.SAMPLE)
     report = control["national"]
     data = report["rows"]
-    require(
-        set(control) == {"national", "width", "large"} and control["width"] == expected,
-        "Changed or missing width checks",
-    )
+    require(set(control) == {"national", "width", "large"}, "Missing owner check")
+    width_extra = width_warnings(control["width"], expected)
     require(
         report == {**previous, "rows": data}
         and data.keys() == previous["rows"].keys()
@@ -352,6 +372,7 @@ def owner(control):
         "substitutions": challenges,
         "changed_queries": sorted(changed_queries),
         "width_controls": len(expected["tests"]),
+        "width_extra_warnings": width_extra,
         "warnings": [warnings(previous["rows"]), warnings(data)],
         "isolated_pages": len(expected_large),
         "isolated_warnings": warnings(large["rows"]),
@@ -383,11 +404,12 @@ def repeat_diagnostic(retry, version=AUTOMATIC):
     }
 
 
-def sensitivity(replays, final, version=AUTOMATIC):
+def sensitivity(replays, final, version=AUTOMATIC, *, copies=True):
     """Score a title correction only when the specific reading can be reconfirmed."""
     result = {}
     changes = q.labels.changes()
-    require(replays.keys() == {"original", "copies"}, "Missing transcription records")
+    scope = {"original", "copies"} if copies else {"original"}
+    require(replays.keys() == scope, "Missing transcription records")
     for kind, record in replays.items():
         verify_version(record, version)
         cases = record["sets"]

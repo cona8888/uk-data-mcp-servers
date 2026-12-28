@@ -73,7 +73,34 @@ def jobs(side, suites):
     require(
         side in {*compare.READERS, "automatic", "release", "current", "fallback"}, "Unknown reader"
     )
-    require(set(suites) <= {*SUITES, "all"} and suites, "Unknown suite")
+    require(set(suites) <= {*SUITES, "all", "final", "serial"} and suites, "Unknown suite")
+    if "final" in suites or "serial" in suites:
+        require(
+            side == "fallback" and len(suites) == 1,
+            "Use final or serial alone with the fallback reader",
+        )
+        yield from jobs(side, ["owner"])
+        if "serial" in suites:
+            yield from jobs(side, ["stops"])
+            cases = ("highways", "structures", "lines")
+        else:
+            cases = tuple(
+                case for case in reserve.update.CASES if "_" not in case and case != "stops"
+            )
+        for case in cases:
+            yield case, "check_bridge_update", [case, "--fallback"], "root"
+        if "final" in suites:
+            for case in (
+                *reserve.CASES,
+                *reserve.FINAL,
+                *reserve.PROOF,
+                *reserve.FIGURES,
+                *reserve.LATE,
+            ):
+                if "_" not in case:
+                    yield case, "check_bridge_reserve", [case], "root"
+            yield "labels", "review_bridge_labels", [], "root"
+        return
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
@@ -182,7 +209,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Local result directory")
     parser.add_argument("--cache", type=Path, default=bridge.scan.nh.ROOT / "data/raw")
-    parser.add_argument("--suites", choices=(*SUITES, "all"), nargs="+", default=["owner"])
+    parser.add_argument(
+        "--suites", choices=(*SUITES, "all", "final", "serial"), nargs="+", default=["owner"]
+    )
     parser.add_argument("--fetch", action="store_true", help="Retrieve missing public sources")
     parser.add_argument("--list", action="store_true", help="Show planned files without running")
     parser.add_argument(

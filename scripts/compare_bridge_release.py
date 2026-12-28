@@ -50,6 +50,7 @@ class Replay:
     review: str
     previous: str
     lock: str
+    all_inputs: bool = True
 
 
 FULL = Replay(
@@ -247,12 +248,11 @@ def evaluate(plan, source, pairs, runs, old, solo, audit, output, include_rows):
             "holdout": plan.lock,
             "previous": earlier,
             "owners": {"first": u.load_owner(runs), "serial": u.load_owner(solo)},
-            "stops": read(runs / "stops.json"),
-            "replays": {
-                "original": read(runs / "labels.json"),
-                "copies": read(runs / "labels_copies.json"),
-            },
+            "stops": read((runs if plan.all_inputs else solo) / "stops.json"),
+            "replays": {"original": read(runs / "labels.json")},
         }
+        if plan.all_inputs:
+            control["replays"]["copies"] = read(runs / "labels_copies.json")
         records = {case: new_record(case, pairs, runs, old, solo, plan) for case in plan.direct}
         history = None
     else:
@@ -260,9 +260,9 @@ def evaluate(plan, source, pairs, runs, old, solo, audit, output, include_rows):
         control = stored["control"]
         review = read(source / plan.review)
         records = {k: read(source / path) for k, path in plan.details.items()}
-        history = read(source / plan.repeats)
+        history = read(source / plan.repeats) if plan.all_inputs else {}
         require(
-            history.keys() == set(OLD) | {"legacy"}
+            history.keys() == (set(OLD) | {"legacy"} if plan.all_inputs else set())
             and c.fingerprint([control, records, history, review]) == stored["sha256"],
             "Changed release receipts",
         )
@@ -279,34 +279,49 @@ def evaluate(plan, source, pairs, runs, old, solo, audit, output, include_rows):
     for case, data in records.items():
         results[case], panels[case], verified = compare_direct(case, pairs, data, review, plan)
         checks.update(verified)
-    repeats, other, verified = additional(pairs, runs, history, panels, review, plan)
-    checks.update(verified)
+    repeats = {}
+    if plan.all_inputs:
+        repeats, other, verified = additional(pairs, runs, history, panels, review, plan)
+        checks.update(verified)
+        legacy = {"before": read(source / c.label_file("legacy"))["before"]}
+        if not runs:
+            legacy[plan.side] = history["legacy"]
+        original, delta = c.legacy(runs, legacy, sides=("before", plan.side))
+        repeats["legacy"] = delta[plan.side]
     require(checks.keys() == review.keys(), "Changed review scope")
-    legacy = {"before": read(source / c.label_file("legacy"))["before"]}
-    if not runs:
-        legacy[plan.side] = history["legacy"]
-    original, delta = c.legacy(runs, legacy, sides=("before", plan.side))
-    repeats["legacy"] = delta[plan.side]
     totals = [Counter(), Counter()]
     for group in results.values():
         for accumulator, counts in zip(totals, group["calls"], strict=True):
             accumulator.update(counts)
     report = {
         "panels": results,
-        "repeat": other,
-        "historical": history_stats(panels),
-        "legacy": original,
         "owners": {k: u.owner(v) for k, v in control["owners"].items()},
         "stops": u.repeat_diagnostic(control["stops"], plan.reader),
         "visual": checks,
-        "title_review": u.sensitivity(control["replays"], panels, plan.reader),
+        "title_review": u.sensitivity(
+            control["replays"], panels, plan.reader, copies=plan.all_inputs
+        ),
         "calls": [dict(t) for t in totals],
     }
+    if plan.all_inputs:
+        report.update(
+            repeat=other,
+            historical=history_stats(panels),
+            legacy=original,
+        )
+    else:
+        # No transformed inputs or legacy tests are borrowed from a different reader.
+        report["changes_since_previous"] = {
+            k: u.stats(k, pairs[k][1], last)
+            for k, (_, last) in panels.items()
+            if k not in plan.fresh
+        }
     if output:
         for case, entry in records.items():
             c.save(output / plan.details[case], entry)
         c.save(output / plan.review, review)
-        c.save(output / plan.repeats, repeats)
+        if plan.all_inputs:
+            c.save(output / plan.repeats, repeats)
         c.save(
             output / plan.output,
             {
@@ -344,7 +359,8 @@ def main(comparison=compute, plan=FULL, description=__doc__):
         print(json.dumps(result, sort_keys=True, indent=2))
         return
     u.display(result)
-    print("Historical first passes, all input types", result["historical"]["all"])
+    if plan.all_inputs:
+        print("Historical first passes, all input types", result["historical"]["all"])
     for case in plan.fresh:
         groups = (
             ("archive_scans", "inspection", "digital", "negative_control")
