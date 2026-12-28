@@ -172,6 +172,26 @@ def unit_notes(words, method):
             row = _wrapped_units(row, starts)
         if method == "layout" and len(row) > 1 and row[0].text == "•" and row[1].token == "ALL":
             row = row[1:]
+        # Some CAD exports merge an entire note into one text object.
+        # Keep the original ink box and the actual raw note. Never use
+        # the unit of the subsequent chainage/level clause for a size.
+        if (
+            method == "layout"
+            and len(row) in (1, 2)
+            and (len(row) == 1 or re.fullmatch(r"\d{1,2}[.]", row[0].text))
+            and re.fullmatch(
+                r"ALLDIMENSIONS(?:ARE)?INMILLIMETRES,ALLCHAINAGES,LEVELS", row[-1].text, re.I
+            )
+        ):
+            notes.append(
+                {
+                    "unit": "mm",
+                    "raw": row[-1].text,
+                    "bbox": bbox(row[-1]),
+                    "method": method,
+                    "confidence": row[-1].confidence,
+                }
+            )
         for i, word in enumerate(row):
             if word.token not in {"DIMENSIONS", "DIMS"}:
                 continue
@@ -1654,6 +1674,12 @@ def labelled(words, method, note=None, *, threshold=85):
     # A complete "between parapet rails" note spans two lines. Inspect
     # the whole neighbourhood, including any qualifiers, before filtering.
     bridge = list(bridge_notes(rows, note, _candidate)) if method == "layout" else []
+    if method == "layout" and len(words) <= 2600:
+        # Axis labels can straddle the unit and qualification. Keep the
+        # complete group for this check, including "along centreline".
+        from .support_spans import labelled as supports
+
+        bridge.extend(supports(words, {w.token for w in words}, note, _candidate))
     if blocked := wrap_constraints(rows):
         rows = [r for r in rows if r[0] not in blocked]
     if method != "layout":

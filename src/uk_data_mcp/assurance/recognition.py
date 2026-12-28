@@ -16,6 +16,7 @@ from . import (
     boxed_stamps,
     bridge_sections,
     component_grid,
+    outlined_grid,
     printed_codes,
     ruled_scans,
     scan_callouts,
@@ -1735,6 +1736,11 @@ def _headed_status(words):
 
 def _framed_hint(source, api):
     """Locate damaged stamp text in wide ruled cells. Never sets document_type."""
+    sheet = (802, 820, 962, 945)
+    if hint := ruled_scans.sheet_hint(
+        region(source, sheet, 5280), sheet, lambda *args: tess_words(api, *args)
+    ):
+        return hint
     rect = (745, 770, 1000, 996)
     image = enhance(region(source, rect, 4000))
     width, height = image.size
@@ -4113,12 +4119,14 @@ class Reader:
         ocr = None
         api = None
         sheet_words = []
+        overprint = False
         original = source
         angle = 0
         adjusted = False
         outlined = False
         quote = None
         component = None
+        outlined_cells = None
         doubtful_revisions = []
         suffix = None
         garbled = False
@@ -4138,6 +4146,7 @@ class Reader:
             if len(glyphs) > 12000:
                 raise ValueError("Dense title area")
             words = component_grid.undouble(words_from_glyphs(glyphs, aspect))
+            overprint = component_grid.overprint(words, glyphs)
             hits = recognise(words, "layout")
             for h in hits:
                 if h["key"] == "drawing_id" and h["label"] == "Drawing number":
@@ -4216,6 +4225,8 @@ class Reader:
             if not quote and not any(h["key"] == "drawing_id" for h in hits):
                 component = component_grid.grid(words)
                 suffix = component_grid.suffix(words, hits)
+                if not component and not suffix and not overprint:
+                    outlined_cells = outlined_grid.find(words)
                 if component:
                     # The embedded text may itself be imperfect OCR. Never keep
                     # a confusable title revision if the ink check cannot run.
@@ -4295,6 +4306,7 @@ class Reader:
             and (
                 allow_ocr
                 or component
+                or outlined_cells
                 or suffix
                 or quote
                 or mixed_title
@@ -4346,7 +4358,13 @@ class Reader:
                                         frame_figures.extend(
                                             inspection_sketch.read(source, api, dim._candidate)
                                         )
-                                    if not frame_figures:
+                                    if not frame_figures and not raster:
+                                        from . import outline_dimensions
+
+                                        outline_dimensions.inspect(
+                                            source, api, extra, frame_figures, warnings
+                                        )
+                                    if not frame_figures and not extra:
                                         scan_frames.inspect(
                                             source,
                                             api,
@@ -4354,6 +4372,7 @@ class Reader:
                                             frame_figures,
                                             warnings,
                                             checked_scan=checked_scan,
+                                            hints=hints,
                                         )
                                     frame_checked = bool(extra)
                                 except _TimeLimit:
@@ -4391,8 +4410,14 @@ class Reader:
                             extra.extend(h for h in marks if h["key"] == "document_type")
                         elif quote:
                             extra, warnings = _uncited_title(source, api, quote), []
-                        elif component or suffix:
-                            if component:
+                        elif component or suffix or outlined_cells:
+                            if outlined_cells:
+                                extra = outlined_grid.read(
+                                    outlined_cells,
+                                    lambda rect, size: region(source, rect, size),
+                                    lambda *args: tess_words(api, *args),
+                                )
+                            elif component:
                                 extra = component_grid.read(
                                     component,
                                     lambda rect: region(source, rect, 4200),
@@ -4525,6 +4550,9 @@ class Reader:
                         issues.append("check_dense_title")
                     except Exception:
                         issues.append("ocr_unreadable")
+        if overprint:
+            hits = [v for v in hits if v["key"] not in {"drawing_id", "revision"}]
+            issues.append("check_drawing_references")
         if any(v.text.endswith("_") for v in sheet_words):
             headings = [v for v in anchors(sheet_words)[0] if v.top >= 550 and v.left >= 460]
             if len(headings) > 1 and any(

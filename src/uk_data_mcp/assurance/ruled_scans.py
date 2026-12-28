@@ -544,6 +544,77 @@ def status_row(words, *, locate=False):
             }
 
 
+def sheet_hint(image, rect, ocr):
+    """Flag damaged wording below a sheet caption. Never supplies status.
+
+    The recognition of letters can change with contrast on half-tone
+    copies. Require the complete word sequence at two sizes in a framed
+    cell. A reviewer still has to read the status and any qualifications.
+    """
+    rows = rules(image)
+    edges = rules(image, True, 0.66)
+    if len(edges) != 2 or len(rows) < 6:
+        return
+    left, right = edges
+    width = right - left
+    y, bottom = rows[:2]
+    if not (
+        480 <= width <= 910
+        and 0.13 * width <= y <= 0.25 * width
+        and 0.075 * width <= bottom - y <= 0.11 * width
+        and all(0.03 * width < b - a < 0.05 * width for a, b in zip(rows[1:4], rows[2:5]))
+        and 0.1 * width < rows[5] - rows[4] < 0.14 * width
+    ):
+        return
+    panel = Panel(image, rect, ocr)
+    offset = round(0.2 * width)
+    caption = (left + offset, y - round(0.09 * width), right - offset, y - 6)
+    if not any(
+        re.fullmatch(
+            r"SHEET\d{1,2}\.?[O0]F(?:\d{1,2}|&)", "".join(w.text for w in panel.line(caption, n))
+        )
+        for n in (0, 3, 1)
+    ):
+        return
+    box = (left + round(0.22 * width), y + 5, right - 10, bottom - 5)
+    patch = image.crop(box)
+    votes = {}
+    for fraction, tone in (
+        (0.65, True),
+        (0.87, True),
+        (0.5, False),
+        (0.65, False),
+        (0.87, False),
+        (1, False),
+        (1.23, False),
+    ):
+        if fraction in votes:
+            continue
+        scaled = patch.resize(
+            tuple(round(a * fraction) for a in patch.size), Image.Resampling.LANCZOS
+        )
+        sample = (
+            ImageOps.autocontrast(scaled, cutoff=2)
+            if tone
+            else scaled.filter(ImageFilter.UnsharpMask(3, 200, 2))
+        )
+        words = ocr(ImageOps.expand(sample, 10, 255), rect, 7)
+        if not words or "".join(w.text for w in words).strip("|").upper() != "ASBUILT":
+            continue
+        confidence = min(w.confidence for w in words)
+        if confidence < 30:
+            continue
+        votes[fraction] = confidence
+        if len(votes) == 2:
+            return {
+                "method": "ocr",
+                "bbox": bbox(Word("", *panel.box((left, y, right, bottom)))),
+                "label": "Blurred status cell below sheet number. Check the original.",
+                "confidence": min(votes.values()),
+                "review_required": True,
+            }
+
+
 def damaged_hint(words):
     """Uncertain ink beside a short suitability code is only a review pointer."""
     for w in words:

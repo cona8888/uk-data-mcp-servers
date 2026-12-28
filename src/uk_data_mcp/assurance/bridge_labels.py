@@ -22,6 +22,7 @@ _ROAD = {
     "HARD STRIP": "Hard strip",
     "VERGE": "Verge",
     "FOOTWAY / CYCLEWAY": "Footway / cycleway",
+    "FOOTWAY/CYCLEWAY": "Footway / cycleway",
     "CENTRAL RESERVE": "Central reserve",
     "FOOTWAY / CYCLEWAY / BRIDLEWAY": "Footway / cycleway / bridleway",
 }

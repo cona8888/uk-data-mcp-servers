@@ -30,6 +30,39 @@ def compatible(doubtful, checked):
     )
 
 
+def overprint(words, glyphs):
+    """Detect two text layers painted in the same numeric identifier cell.
+
+    Sorting by x interleaves two issue numbers. Even when the repetitions
+    look identical, leave the identity for comparison with the visible ink.
+    """
+    if not {"ORIGINATOR", "TYPE", "ROLE", "NUMBER"} <= {v.token for v in words}:
+        return False
+    for word in words:
+        if not (word.left > 600 and word.cy > 720 and re.fullmatch(r"\d{6,30}", word.text)):
+            continue
+        if not any(
+            v.token == "NUMBER"
+            and abs(v.cx - word.cx) < 2 * word.height
+            and 0.3 * word.height < abs(v.cy - word.cy) < 2 * word.height
+            for v in words
+        ):
+            continue
+        places = sorted(
+            v.cx
+            for v in glyphs
+            if v.text.isdigit()
+            and abs(v.cy - word.cy) < 0.22 * word.height
+            and word.left <= v.cx <= word.right
+        )
+        if (
+            len(places) == len(word.text)
+            and sum(b - a < 0.11 * word.height for a, b in zip(places, places[1:])) >= 3
+        ):
+            return True
+    return False
+
+
 def undouble(words):
     """Collapse exact overprinted headings only. Never deduplicate a number."""
     fixed = {}

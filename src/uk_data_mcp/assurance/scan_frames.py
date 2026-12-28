@@ -221,17 +221,138 @@ def _section_widths(image, engine, figures):
             )
 
 
-def inspect(page, api, hits, figures, warnings, *, checked_scan=False):
+def _legacy(page, api, hits, figures, warnings, hints):
+    """Use the narrow amendment table before whole-image OCR on old plots.
+
+    A matching history row is a review pointer only. It does not supply
+    the current document status, number, revision or construction date.
+    """
+    from . import dimensions as dim
+    from . import scan_callouts
+    from .recognition import _scan_image, _turned_box, region, tess_words
+
+    footer = region(page, ruled_scans.FOOTER, 4320)
+    tables = list(ruled_scans._tables(footer))
+    if not 1 <= len(tables) <= 5 or not next(ruled_scans._serial_boxes(footer), None):
+        return False
+
+    def ocr(*args):
+        return tess_words(api, *args)
+
+    notes = []
+    title, history = ruled_scans.footer(footer, ocr, notes)
+    if not history or len(notes) != 1 or notes[0]["unit"] != "mm" or len(title) != 2:
+        return False
+    if {v["key"] for v in title} != {"drawing_id", "revision"}:
+        return False
+    hits.extend(title)
+    hints.append(history)
+    warnings.extend(("check_revision_history", "check_frame_ocr"))
+    with _scan_image(page) as view:
+        for item in scan_callouts.read(view, ocr, dim._candidate, _turned_box, note=notes[0]):
+            if len(figures) >= MAX_PER_PAGE:
+                warnings.append("check_dimension_limit")
+                break
+            figures.append(item)
+    return True
+
+
+def _divided(page, api, hits, figures, warnings):
+    """Reserve the OCR budget for the lane schedule on dense, divided sheets.
+
+    A pointer to another sheet's notes does not establish units. Qualify
+    only a repeated, complete unit statement on this page, followed by
+    a full component title with a separately verified revision.
+    """
+    from . import dimensions as dim
+    from . import scan_callouts
+    from .recognition import _scan_image, _turned_box, region, tess_words
+
+    rect = (842, 18, 991, 81)
+    notes = []
+    for size in (6350, 7600, 5700):
+        values = tess_words(api, region(page, rect, size), rect, 6)
+        if unit := ruled_scans.wrapped_note(values):
+            if unit["unit"] != "mm":
+                return False
+            notes.append(unit)
+        if len(notes) >= 2:
+            break
+        if not notes and size == 6350:
+            # A reference to a companion drawing is not a unit note.
+            # The local title can still stand on its own.
+            if "REFER TO DRAWING" not in " ".join(w.token for w in values):
+                return False
+            break
+    if notes and (
+        len(notes) != 2 or max(abs(a - b) for a, b in zip(notes[0]["bbox"], notes[1]["bbox"])) > 3
+    ):
+        return False
+
+    def ocr(*args):
+        return tess_words(api, *args)
+
+    info, history = ruled_scans.footer(region(page, ruled_scans.FOOTER, 4320), ocr)
+    if history or sorted(t["label"] for t in info) != [
+        "Drawing number (divided title)",
+        "Revision (divided title)",
+    ]:
+        return False
+    # The status is a separate field. A drawing for information is
+    # still a design record even if the underlying scheme is complete.
+    status = (838, 909, 963, 941)
+    for size in (4650, 5880):
+        words = tess_words(api, region(page, status, size), status)
+        if not {"DRAWING", "STATUS", "FOR", "INFORMATION"} <= {w.token for w in words}:
+            return False
+        if any(w.token in {"AS", "BUILT", "RECORD", "NOT", "VOID"} for w in words):
+            return False
+    hits.extend(info)
+    warnings.append("check_frame_ocr")
+    if not notes:
+        return True
+    with _scan_image(page) as copy:
+        for value in scan_callouts.read(copy, ocr, dim._candidate, _turned_box, note=notes[0]):
+            if len(figures) >= MAX_PER_PAGE:
+                warnings.append("check_dimension_limit")
+                break
+            figures.append(value)
+    return True
+
+
+def inspect(page, api, hits, figures, warnings, *, checked_scan=False, hints=None):
     """Append only completed independent readings, including on a soft OCR timeout."""
     if checked_scan:
         if not 1.2 < page.width / page.height < 1.85:
             return
         working = nullcontext(page)
     else:
+        import pypdfium2 as pdf
+
+        count = pdf.raw.FPDFPage_CountObjects(page)
+        w, h = page.get_size()
+        if hints is not None and 4 <= count <= 90 and w > h > 590 and not page.get_rotation():
+            first = next(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE]), None)
+            if first:
+                wide, high = first.get_px_size()
+                if (
+                    2400 <= wide <= 5200
+                    and high <= wide / 4
+                    and _legacy(page, api, hits, figures, warnings, hints)
+                ):
+                    return
         if not _eligible(page):
+            return
+        if page.get_rotation() in {90, 270} and _divided(page, api, hits, figures, warnings):
             return
         working = raster.render_checked_page(page)
     with working as image:
+        from . import contract_detail
+
+        if checked_scan or page.get_rotation():
+            contract_detail.inspect(image, api, hits, figures, warnings)
+            if hits:
+                return
         title = issue_cells.inspect(image, api, allow_missing_issue=True)
         if not title:
             return

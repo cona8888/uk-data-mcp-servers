@@ -1612,6 +1612,10 @@ def ambiguous_ocr_number(text):
         or re.search(r"[0-9][ol][0-9]", text)
         or re.fullmatch(r"[0-9]+of[0-9]*", text, re.I)
         or re.search(r"[0-9][OI][0-9]", text)
+        # A mixed reference cell such as ABC1 can conceal a digit
+        # at a letter/serial boundary. Do not silently replace O with 0.
+        or text.count("-") >= 5
+        and re.search(r"-[A-Z]{2}[OI]\d{1,3}-", text)
         # A slash followed by a word may be just the first part of a description.
         or re.search(r"[/_-][A-Za-z][a-z]{3,}$", text)
         or text.count("-") >= 4

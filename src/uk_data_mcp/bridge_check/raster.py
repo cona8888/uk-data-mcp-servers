@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import math
 import re
+import zlib
 from contextlib import closing
 
 from ..assurance import _pdf_worker as pdf_worker
@@ -38,6 +39,62 @@ def _small_strips(page):
         if other > 16 or w * h > 450_000:
             return False
     return 90 < count <= 8192
+
+
+def _exact_band(data, width, compressed):
+    """A horizontal 1-bit image may carry exactly one extra LF byte."""
+    if not 1 <= width <= 1024 or not 0 < len(data) <= 160:
+        return False
+    size = (width + 7) // 8
+    if compressed:
+        try:
+            decoder = zlib.decompressobj()
+            data = decoder.decompress(data, size + 2)
+            if not decoder.eof or decoder.unconsumed_tail:
+                return False
+            if decoder.unused_data not in (b"", b"\n") or (
+                decoder.unused_data and len(data) != size
+            ):
+                return False
+        except zlib.error:
+            return False
+    return len(data) == size or (len(data) == size + 1 and data.endswith(b"\n"))
+
+
+def _indexed_strips(page):
+    """Verify every individual band of older plotted CAD hatching.
+
+    Keep the general image limit unchanged. This path accepts only a flat
+    sheet of short monochrome scan lines, with a separately bounded stream
+    for each band. Reject nested objects and mixed images. Pixels from
+    this check are discarded. The viewer renders the original page.
+    """
+    import pypdfium2 as pdf
+
+    if not 256 <= pdf.raw.FPDFPage_CountObjects(page) <= 100_000:
+        return False
+    pixels = total = count = 0
+    for obj in page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE]):
+        count += 1
+        width, height = obj.get_px_size()
+        pixels += width
+        if (
+            count > 24_000
+            or pixels > 12_000_000
+            or height != 1
+            or not 1 <= width <= 1024
+            or getattr(obj, "container", None) is not None
+            or obj.get_metadata().bits_per_pixel != 1
+        ):
+            return False
+        filters = obj.get_filters()
+        if filters not in ([], ["FlateDecode"]):
+            return False
+        data = bytes(obj.get_data())
+        total += len(data)
+        if total > 1_500_000 or not _exact_band(data, width, bool(filters)):
+            return False
+    return count >= 256
 
 
 def _fax_mask(page):
@@ -177,11 +234,11 @@ def _preflight(data, issues=None):
         ):
             raise
         modes = re.findall(
-            rb"/PageMode[\x00\t\n\f\r ]+(/UseOC|/UseOutlines)(?=[\x00\t\n\f\r />])", data
+            rb"/PageMode[\x00\t\n\f\r ]+(/UseOC|/UseOutlines|/UseThumbs)(?=[\x00\t\n\f\r />])", data
         )
         if (
             len(modes) != 2
-            or len(set(modes)) != 2
+            or set(modes) not in ({b"/UseOC", b"/UseOutlines"}, {b"/UseOC", b"/UseThumbs"})
             or data.count(b"/PageMode") != 2
             or b"/PrevMode" in data
         ):
@@ -223,7 +280,7 @@ def _pdf(data, issues):
                 try:
                     pdf_worker._large_image(page)
                 except RasterLimit:
-                    if not _small_strips(page):
+                    if not _small_strips(page) and not _indexed_strips(page):
                         raise
                     issues.append("check_cad_strips")
             return render_checked_page(page, ordinary=shape == "ordinary")
