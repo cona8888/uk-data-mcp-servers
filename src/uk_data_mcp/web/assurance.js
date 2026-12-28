@@ -879,15 +879,25 @@
       }
       if (body.file) body.digest = result.source_document.sha256;
       source.sha = result.sha256;
-      const hit = result.footer || result.stamp;
+      const hit = result.footer || result.stamp || result.wording;
       panel.replaceChildren();
       if (hit) {
-        const title = result.footer ? "ProjectWise footer" : "Possible stamp wording";
+        const title = result.footer ? "ProjectWise footer" :
+          result.wording ? "Possible record wording" : "Possible stamp wording";
         const heading = make("strong",title);
         panel.append(result.issues.includes("check_render_limit") ? heading : row(heading,locator(hit,title)),make("p",hit.source_text),
           make("p",result.footer ?
             "Compare this file reference with the register and title. Stamp search skipped." :
+            result.wording ? "Check the wording, issue panel and qualifications on the original. A label can be covered or superseded. Full scan search skipped." :
             "Read the full stamp and surrounding notes. Wording alone cannot confirm as-built status."));
+        if (result.issues.includes("check_record_basis")) {
+          panel.append(make("p","Read the qualification with this wording. Check who supplied the information and whether a site survey took place.","exception"));
+          if (hit.note_bbox) panel.append(locator({...hit,bbox:hit.note_bbox},"Full qualification"));
+        }
+        if (result.issues.some(k=>["check_status_options","check_preliminary","check_superseded",
+          "check_void","check_cancelled","check_withdrawn","check_obsolete"].includes(k))) {
+          panel.append(make("p","Other status wording or choices appear on this sheet. Verify the issued version and look for cancellations.","exception"));
+        }
       } else if (result.number) {
         const other = {...result.number,bbox:result.number.repeat_bbox};
         panel.append(make("strong","Possible drawing number"),make("p",result.number.source_text),
@@ -916,7 +926,7 @@
         }
         panel.append(make("p","Stamp search skipped on this small drawing."));
       } else if (result.issues.includes("stamp_not_checked") && !result.issues.includes("ocr_unavailable")) {
-        panel.append(make("p","No clear reference. The stamp search needs a supported landscape scan. Check the original."));
+        panel.append(make("p","No clear reference. Check the standard result for status text. Framed stamp search skipped. Inspect the original."));
       } else if (result.issues.includes("ocr_unavailable")) {
         panel.append(make("p","No matching footer."));
       } else if (result.issues.includes("ocr_time_limit")) {
@@ -925,11 +935,11 @@
         panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
       }
       if (result.issues.includes("check_render_limit")) {
-        panel.append(make("p","Text only. The sheet is too complex to render here. Open the original PDF.","exception"));
+        panel.append(make("p","Text only. The sheet exceeds rendering limits here. Image check incomplete. Open the original PDF.","exception"));
       }
-        if (result.issues.includes("stamp_search_limit")) {
-          panel.append(make("p","Too much linework to finish checking stamp frames. Check the original.","exception"));
-        }
+      if (result.issues.includes("stamp_search_limit")) {
+        panel.append(make("p","Too much linework to finish checking stamp frames. Check the original.","exception"));
+      }
       if (result.issues.includes("ocr_unavailable")) {
         panel.append(make("p","Install the OCR extra to check scanned print.","exception"));
       }

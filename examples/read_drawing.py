@@ -82,12 +82,19 @@ def show_archive(doc):
         ("footer", "Possible footer number"),
         ("number", "Repeated drawing number"),
         ("caption", "Possible bridge caption"),
+        ("wording", "Possible record wording"),
         ("stamp", "Possible stamp"),
     ):
         if mark := doc.get(field):
             print(f"{label}  {ascii(mark['source_text'])}  {mark['bbox']}")
             if "repeat_bbox" in mark:
                 print(f"Repeated at  {mark['repeat_bbox']}")
+            if "note_bbox" in mark:
+                print(f"Read the whole note  {mark['note_bbox']}")
+    if "check_record_basis" in doc["issues"]:
+        print("Read the qualification. Check who supplied the information and any site survey.")
+    if "check_render_limit" in doc["issues"]:
+        print("Text only. Image check incomplete. Inspect the original.")
     if image := doc.get("inset"):
         print(f"Small drawing  {image['bbox']}   Source pixels  {image['source_pixels']}")
         for area in image.get("corners", []):

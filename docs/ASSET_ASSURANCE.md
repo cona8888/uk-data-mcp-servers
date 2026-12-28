@@ -136,8 +136,14 @@ without `--archive`. Only the standard review can export a CSV.
   box on the right. It must read the complete phrase more than once.
   Look for cancellations, adjacent notes and any qualifications.
   It can miss faint lettering, amendment rows, round stamps and small scans.
+* **Possible record wording** points to a printed label or a small image
+  with a survey note. Read the whole note. Check who supplied the information,
+  what was surveyed and whether the label applies to the current issue.
+  A PDF text layer can be covered by later marks. The check can stop at a
+  label without searching the full image for other stamps.
 * Choose **Locate on sheet** if a preview is available. On dense pages
-  check the footer in the original PDF. An incomplete check or an empty
+  or an image over the rendering limit, inspect the original PDF.
+  Groundwork may still show a text location. An incomplete check or an empty
   result leaves the question open. Archive leads cannot change the
   standard drawing fields, CSV, handback decision or register.
 

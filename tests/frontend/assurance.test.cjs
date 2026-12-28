@@ -782,6 +782,32 @@ test("Printed leads, captions and repeated references stay in archive review",as
   }
 });
 
+test("Show the full qualification with an archive label and keep skipped images explicit",async()=>{
+  const wording={page:1,source_text:"AS BUILT",bbox:[120,110,185,130]};
+  for (const skipped of [false,true]) {
+    const check={kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
+      wording:skipped ? wording : {...wording,note_bbox:[100,100,200,200]}};
+    check.issues.push(skipped?"check_render_limit":"check_record_basis");
+    const {n,mode}=await harness(drawing,reviewDigest,check);
+    await mode("extract");
+    n.pdf.files=[file("test")];
+    await n.single.emit("submit");
+    const prior=n.sources.textContent;
+    await n["archive-read"].click();
+    const output=n["archive-results"].textContent;
+    assert.match(output,/Possible record wording/);
+    assert.doesNotMatch(output,/Possible stamp wording/);
+    if (skipped) {
+      assert.match(output,/Image check incomplete/);
+      assert.doesNotMatch(output,/Locate on sheet/);
+    } else {
+      assert.match(output,/site survey/);
+      assert.equal(output.match(/Locate on sheet/g).length,2);
+    }
+    assert.equal(n.sources.textContent,prior);
+  }
+});
+
 test("Crowded stamps require manual review",async()=>{
   const check={kind:"archive_marks",sha256:"abc",issues:["stamp_search_limit"]};
   const {n,mode}=await harness(drawing,reviewDigest,check);

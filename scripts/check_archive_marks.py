@@ -93,6 +93,17 @@ def score(result, target, digest):
             if mark["kind"] == "stamp"
         )
         row.update(stamp=match and target["as_built"] is True, bbox=hit["bbox"])
+    if hit := result.get("wording"):
+        require(not result.get("stamp") and not result.get("footer"), "Ambiguous record lead")
+        a, b, r, z = hit["bbox"]
+        kinds = {
+            mark["kind"]
+            for mark in target.get("marks", [])
+            if a <= mark["centre"][0] <= r and b <= mark["centre"][1] <= z
+        }
+        row.update(wording=hit["method"], bbox=hit["bbox"], locations=sorted(kinds))
+        if "note_bbox" in hit:
+            row.update(note_bbox=hit["note_bbox"])
     return row
 
 
@@ -109,6 +120,10 @@ def summary(rows):
             if row.get("stamp")
             else "other_mark"
             if "stamp" in row
+            else "wording_at_stamp"
+            if "stamp" in row.get("locations", [])
+            else "wording_elsewhere"
+            if "wording" in row
             else "correct_repeat"
             if row.get("repeated")
             else "other_repeat"
@@ -144,7 +159,13 @@ async def run(cache, fetch):
                 print(panel, name, summary({name: rows[name]}), flush=True)
             require(len(rows) == count, "Missing sheets")
             sets[panel] = {"rows": rows, "summary": summary(rows)}
-    from uk_data_mcp import _archive_worker, _report_insets, _short_stamp, archive_review
+    from uk_data_mcp import (
+        _archive_wording,
+        _archive_worker,
+        _report_insets,
+        _short_stamp,
+        archive_review,
+    )
 
     return {
         "scope": "post-review retest",
@@ -152,7 +173,13 @@ async def run(cache, fetch):
         "reader": reserve.identity(),
         "archive_modules": {
             m.__name__: reserve.nh.digest(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n"))
-            for m in (_archive_worker, _report_insets, _short_stamp, archive_review)
+            for m in (
+                _archive_worker,
+                _archive_wording,
+                _report_insets,
+                _short_stamp,
+                archive_review,
+            )
         },
         "sets": sets,
     }

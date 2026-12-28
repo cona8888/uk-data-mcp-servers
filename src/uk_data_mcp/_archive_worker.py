@@ -89,12 +89,58 @@ def _footer(page, layer):
     }
 
 
+def _text_checks(page, layer, issues, reader, result):
+    """Check printed text and small notices without allocating an unchecked raster."""
+    import pypdfium2 as pdf
+
+    from . import _archive_wording, _report_insets
+
+    count = layer.count_chars()
+    objects = pdf.raw.FPDFPage_CountObjects(page)
+    if not count:
+        return
+    if result is not None:
+        if found := _archive_wording.locate(page, layer, issues):
+            result["wording"] = found
+            if "check_render_limit" not in issues:
+                try:
+                    limits._large_image(page)
+                except limits.RasterLimit:
+                    issues.extend(("check_render_limit", "archive_image_skipped"))
+            issues.append("no_full_scan")
+            return
+    if "check_render_limit" in issues:
+        return
+    if objects > 60_000 and count >= 150:
+        issues.append("no_full_scan")
+        return
+    try:
+        full = limits._large_image(page)[1]
+    except limits.RasterLimit:
+        # Text was already checked. Preserve the failure of the image search,
+        # including when only an invisible OCR layer was present.
+        issues.extend(("check_render_limit", "archive_image_skipped"))
+        return
+    if full:
+        return
+    if reader is not None and result is not None:
+        if 150 <= count <= 18_000 and 1 <= objects <= 60_000:
+            if found := _archive_wording.notice(page, reader, issues):
+                result["wording"] = found
+                issues.append("no_full_scan")
+                return
+        if objects <= 12_000:
+            _report_insets.inspect(page, layer, reader, result)
+    if count >= 150 or (result and (result.get("inset") or result.get("number"))):
+        issues.append("no_full_scan")
+
+
 def _pdf(data, issues, *, reader=None, result=None):
     import pypdfium2 as pdf
 
     # Text only. Avoid rasterising dense CAD sheets for file references.
     try:
-        raster._preflight(data, issues)
+        kind, _ = raster._preflight(data, issues)
     except limits.RasterLimit as exc:
         # A path-heavy page can be eligible for text review in the main
         # reader, yet ineligible to render. Require its strict text checks.
@@ -104,6 +150,7 @@ def _pdf(data, issues, *, reader=None, result=None):
         if len(checked.get("pages", [])) != 1 or checked.get("dense") != [0]:
             raise
         issues.append("check_render_limit")
+        kind = "text"
     with pdf.PdfDocument(data) as document:
         if len(document) != 1 or pdf.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
             raise limits.RasterLimit("Page count")
@@ -113,23 +160,9 @@ def _pdf(data, issues, *, reader=None, result=None):
                 raise limits.RasterLimit("Geometry")
             with closing(page.get_textpage()) as layer:
                 hit = _footer(page, layer)
-                if hit or "check_render_limit" in issues:
+                if hit or kind not in {"text", "ordinary"}:
                     return hit
-                # A footer may be useful on a vector sheet. Do not run a
-                # photographic stamp search across native linework.
-                if pdf.raw.FPDFPage_CountObjects(page) > 12000:
-                    if layer.count_chars() >= 150:
-                        issues.append("no_full_scan")
-                elif layer.count_chars() and not limits._large_image(page)[1]:
-                    if reader is not None and result is not None:
-                        from . import _report_insets
-
-                        _report_insets.inspect(page, layer, reader, result)
-                    if layer.count_chars() < 150 and not (
-                        result and (result.get("inset") or result.get("number"))
-                    ):
-                        return
-                    issues.append("no_full_scan")
+                _text_checks(page, layer, issues, reader, result)
 
 
 def _stamp(image, api):

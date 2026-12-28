@@ -110,7 +110,12 @@ def test_dense_sheet_uses_text_only_and_requires_strict_checks(monkeypatch):
     for value in ["unresolved", VALUE]:
         result = worker.run(drawing(value=value), None)
         assert bool(result["footer"]) == (value == VALUE)
-        assert result["issues"] == ["check_render_limit", "stamp_not_checked"]
+        if value == VALUE:
+            assert "wording" not in result
+            assert result["issues"] == ["check_render_limit", "stamp_not_checked"]
+        else:
+            assert result["wording"]["source_text"] == "AS BUILT"
+            assert result["issues"] == ["check_render_limit", "no_full_scan", "stamp_not_checked"]
 
 
 def test_archive_pass_keeps_full_phrase_and_original_coordinates(monkeypatch):
