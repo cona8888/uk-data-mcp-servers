@@ -88,6 +88,7 @@ async def replay(cache, fetch=False, *, copies=False):
             "release": sha == update.RELEASE_READER,
             "current": sha == update.CURRENT_READER,
             "fallback": sha == update.FALLBACK_READER,
+            "historical": sha == update.HISTORICAL_READER,
         }
         version = update.identity(**variant)
         sources = SOURCES

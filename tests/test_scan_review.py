@@ -41,6 +41,14 @@ def observed(*items, targets=(POINT,)):
     return result
 
 
+def test_grid_spacing_is_a_distinct_measurement():
+    target = {**POINT, "kind": "spacing"}
+    assert observed(reading(kind="spacing"), targets=(target,))["targets"][0]["located"] == "correct"
+    assert observed(reading(kind="spacing"))["targets"][0]["located"] == "wrong"
+    with pytest.raises(ValueError, match="Invalid dimension receipt"):
+        observed(reading(kind="unknown_kind"))
+
+
 def test_dimension_scoring_distinguishes_location_kind_value_and_duplicate_candidates():
     correct = observed(reading())
     assert correct["targets"] == [{"kind": "width", "located": "correct", "value_only": True}]

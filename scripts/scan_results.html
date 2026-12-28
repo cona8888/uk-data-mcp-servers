@@ -198,11 +198,14 @@ function summary(rows, kind, side) {
   const dimensions = runs.flatMap(r=>r.targets);
   return {
     pair:[good(pair.map(r=>r.score.pair)),pair.length],
+    ids:[good(runs.map(r=>r.score.drawing_id)),runs.filter(r=>eligible(r.score.drawing_id)).length],
     wording:[good(runs.map(r=>r.score.as_built)),rows.filter(x=>x.positive).length],
     stamps:[runs.filter(r=>r.stamp).length,rows.filter(x=>x.stamp).length],
     dimensions:[good(dimensions),dimensions.length],
     wrong:full.filter(r=>r.score.pair==="wrong").length,
     complete:full.length,
+    wrongIds:runs.filter(r=>off(r.score.drawing_id)).length,
+    limits:runs.filter(r=>r.issues.some(i=>["ocr_time_limit","document_time_limit"].includes(i))).length,
     falseCalls:runs.filter(r=>r.score.as_built==="spurious").length,
     negatives:rows.filter(x=>!x.positive).length,
     stops:runs.filter(r=>r.stopped).length,
@@ -343,7 +346,7 @@ function show() {
   if (panel) {
     for (const option of sets.options) {
       option.disabled = !data[option.value];
-      option.textContent = panel.labels[option.value] || sourceRows.final.labels[option.value]+" · final only";
+      option.textContent = panel.labels[option.value] || sourceRows.final.labels[option.value]+" · unavailable";
     }
     if (!data[sets.value]) sets.value = sets.options[0].value;
   }
@@ -359,7 +362,9 @@ function show() {
   get("total").textContent = plural(rows.length,"sheet")+" from "+plural(new Set(rows.map(s=>s.file)).size,"file");
   get("basis").textContent = (candidates[0].basis || notes[sample])+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
   const figuresOnly = rows.every(s=>s.figureOnly);
-  get("counts").replaceChildren(metric("Correct title pairs",a.pair,b.pair),metric("As-built wording",a.wording,b.wording),
+  const titleScore = a.pair[1] || !a.ids[1] ? metric("Correct title pairs",a.pair,b.pair) :
+    metric("Drawing numbers",a.ids,b.ids);
+  get("counts").replaceChildren(titleScore,metric("As-built wording",a.wording,b.wording),
     metric("Stamps located",a.stamps,b.stamps),metric("Exact figures",a.dimensions,b.dimensions));
   if (figuresOnly) {
     const at = side=>rows.flatMap(s=>s.targets.map((t,i)=>[t,s.runs[kind][side].targets[i]]))
@@ -374,7 +379,9 @@ function show() {
   }
   const info = (label,x)=>label+(figuresOnly?"":" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
     " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls"))+
-    " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop");
+    (!figuresOnly && x.ids[1]?" · Drawing numbers "+x.ids[0]+" / "+x.ids[1]+" correct, "+x.wrongIds+" wrong or unexpected":"")+
+    " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop")+
+    (x.limits?" · "+plural(x.limits,"page")+" with time limits":"");
   get("errors").replaceChildren(el("p",info("Before",a),"muted"),el("p",info("After",b),"muted"));
   if (candidates[0].basis) {
     const history=rows.filter(s=>s.history);

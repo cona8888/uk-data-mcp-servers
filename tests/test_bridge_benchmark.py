@@ -77,6 +77,7 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
                 + runner.reserve.PROOF
                 + runner.reserve.FIGURES
                 + runner.reserve.LATE
+                + runner.reserve.TRIAL
             )
         ),
         "large",

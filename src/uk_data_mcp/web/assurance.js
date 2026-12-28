@@ -133,7 +133,7 @@
     check_dimension_conflict: "Two readings disagree at the same position. The figure was withheld. Check the original.",
     check_frame_ocr: "OCR checked the ruled title cells and printed dimension lines. Verify the revision, measurement basis and status on the original.",
     check_missing_issue: "The title cell gave no clear revision. Check the issue against the drawing register.",
-    check_archive_number: "The drawing number in the separate archive cell was unclear. Check all characters, including the suffix, on the original.",
+    check_archive_number: "The drawing number was unclear. Check the title block and any handwritten suffix against the original.",
     check_dimension: "Check the printed dimensions, units and endpoints on the original.",
     check_dimension_units: "Conflicting unit notes. Figures without an explicit unit were withheld.",
     check_dimension_limit: "Only part of the dimension list is shown. Review the remaining figures on the original.",
@@ -356,7 +356,8 @@
         }
         const note = reading.unit_note;
         if (note) {
-          const kind = reading.unit_basis === "table_heading" ? "Table heading" :
+          const kind = note.scope === "figure" ? "Figure caption" :
+            reading.unit_basis === "table_heading" ? "Table heading" :
             reading.unit_basis === "row_unit" ? "Row unit" : "Unit note";
           amount.append(make("small", join([kind + " “" + note.raw + "”",
             note.method === "ocr" ? "OCR" : "PDF layout",

@@ -363,6 +363,8 @@ test("Dimension evidence and uncertain stamps remain review-only with the origin
     dimensions:[
       {...evidence,kind:"unassigned",raw:"2286",value_mm:"2286",unit_basis:"sheet_note",
         unit_note:note,line_bbox:[605,775,739,775]},
+      {...evidence,kind:"span",raw:"20",value_mm:"20000",unit_basis:"sheet_note",
+        unit_note:{...note,scope:"figure",raw:"Figure 2. Dimensions in metres"}},
       {...evidence,kind:"width",label:"Footway width",raw:"1.8",value_mm:"1800",
         unit_basis:"label",printed_unit:"m",pass:"detail"}
     ]});
@@ -371,6 +373,7 @@ test("Dimension evidence and uncertain stamps remain review-only with the origin
   await n.single.emit("submit");
   assert.match(n.sources.textContent,/Unclear stamp · no status assigned/);
   assert.match(n.sources.textContent,/Unassigned figure.*2286 mm.*All dimensions in mm/);
+  assert.match(n.sources.textContent,/Figure caption.*Figure 2. Dimensions in metres/);
   assert.match(n.sources.textContent,/Dimension line on page 2.*60.5%/);
   assert.match(n.sources.textContent,/1800 mm.*Unit in label \(m\).*Value rechecked/);
   assert.match(n.sources.textContent,/cannot trigger a register edit/);

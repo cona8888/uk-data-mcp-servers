@@ -43,6 +43,24 @@ const latest = nodes.sample.options.some(o=>o.value==="reserve");
 if (nodes.reader) {
   check(32);
   assert.equal(nodes.reader.value,"final");
+  change("sample","trial27");
+  check(46);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 135/);
+  change("scope","highways");
+  check(29);
+  change("scope","scanned");
+  check(15);
+  assert.match(nodes.counts.textContent,/Drawing numbers/);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 10/);
+  assert.match(nodes.basis.textContent,/River Coquet/);
+  change("scope","marked");
+  check(15);
+  change("scope","independent");
+  check(17);
+  change("scope","all");
+  change("reader","earlier");
+  check(32);
+  assert.ok(nodes.sample.options.find(o=>o.value==="trial27").disabled);
   change("sample","late");
   check(50);
   assert.ok(nodes.copy.options.find(o=>o.value==="mono").disabled);
@@ -50,6 +68,8 @@ if (nodes.reader) {
   change("scope","independent");
   check(39);
   change("scope","scanned");
+  check(10);
+  change("scope","scan");
   check(12);
   change("scope","all");
   change("sample","drainage");
@@ -201,7 +221,7 @@ if (latest) {
   change("scope","all");
 }
 let earlier = false, dispute = false;
-for (const version of (nodes.reader ? ["archive","final"] : ["single"])) {
+for (const version of (nodes.reader ? ["archive","earlier","final"] : ["single"])) {
 if (nodes.reader) change("reader",version);
 for (const sample of nodes.sample.options) {
   if (sample.disabled) continue;
@@ -227,7 +247,7 @@ for (const sample of nodes.sample.options) {
 }
 if (bridges) {
   assert.ok(earlier && dispute);
-  assert.match(html,nodes.reader?/Reader 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
+  assert.match(html,nodes.reader?/Reader 3250815 · Earlier 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
   assert.doesNotMatch(html,/scan-protocol\.md|aa021b4/);
 } else {
   change("sample","supplement");

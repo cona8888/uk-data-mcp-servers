@@ -177,6 +177,7 @@ DIMENSIONS = (
     "diameter",
     "clearance",
     "span",
+    "spacing",
     "radius",
     "bore",
     "cover",

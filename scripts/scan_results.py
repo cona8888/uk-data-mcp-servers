@@ -136,8 +136,12 @@ def render(
     archive=None,
     archive_titles=None,
     archive_reader=None,
+    earlier=None,
+    earlier_reader=None,
+    earlier_titles=None,
 ):
     document = data
+    compare.require(earlier is None or archive is not None, "Missing archive reader")
     if archive is not None:
         compare.require(
             titles
@@ -153,6 +157,15 @@ def render(
             "final": {"data": data, "labels": titles},
             "archive": {"data": archive, "labels": archive_titles},
         }
+    if earlier is not None:
+        compare.require(
+            earlier_titles
+            and earlier_reader
+            and list(earlier_titles) == list(earlier)
+            and set(archive) <= set(earlier) <= set(data),
+            "Unexpected earlier reader comparison",
+        )
+        document["earlier"] = {"data": earlier, "labels": earlier_titles}
     payload = json.dumps(document, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     compare.require(template.count("/*PUBLIC_ROWS*/") == 1, "Unexpected template")
@@ -182,9 +195,15 @@ def render(
             "Historic bridge scans and new public drawings. Compare both readers on the same sheets.",
         )
     if archive is not None:
+        middle = (
+            f'      <option value="earlier">Earlier · {html.escape(earlier_reader)}</option>\n'
+            if earlier is not None
+            else ""
+        )
         picker = (
             '    <label>Compare baseline with<select id="reader">\n'
             f'      <option value="final">Final · {html.escape(bridge_reader)}</option>\n'
+            f"{middle}"
             f'      <option value="archive">Archive · {html.escape(archive_reader)}</option>\n'
             "    </select></label>\n"
         )
@@ -195,7 +214,11 @@ def render(
         )
         template = template.replace(
             "Reader " + html.escape(bridge_reader),
-            "Reader " + html.escape(bridge_reader) + " · Archive " + html.escape(archive_reader),
+            "Reader "
+            + html.escape(bridge_reader)
+            + (" · Earlier " + html.escape(earlier_reader) if earlier is not None else "")
+            + " · Archive "
+            + html.escape(archive_reader),
         )
     return template.replace("/*PUBLIC_ROWS*/", payload)
 
