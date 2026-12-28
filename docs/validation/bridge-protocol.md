@@ -11,6 +11,8 @@ python -m pip install .
 python scripts/compare_bridge_microfilm.py
 python scripts/compare_bridge_serial.py
 python scripts/compare_bridge_interruptions.py
+python scripts/compare_bridge_interruptions.py --host
+python scripts/compare_archive_marks.py --plot-retest
 python scripts/bridge_results.py --out output/bridge-results.html
 ```
 
@@ -492,6 +494,19 @@ Allow several days on one computer. The recorded first passes used
 concurrent batches, each with its own stdio server and one request at
 a time. For a lower-load reproduction the runner works sequentially.
 Do not run other benchmark jobs during the serial diagnostics.
+
+The test host restarted while 15 groups were still being processed.
+The [surviving log](bridge-host-interruption-2026-12-28.json) gives
+671 printed grades from 1,211 planned inputs. Thirteen groups belonged
+to the revised reader and two to development versions. These logs
+have no extraction status, dimension records or complete warnings.
+The first completed runs include all 15 groups restarted in full,
+using up to seven concurrent jobs. The finished groups were retained.
+The 106-sheet test had already completed on both readers. Run the
+interruption comparison with `--host` to check saved grades against the
+corresponding completed groups. This diagnostic depends on the saved
+log and original receipts. It is separate from the paired stop checks.
+
 Use the current environment from the short example and make eight more
 environments. These examples use POSIX executable paths. On Windows
 use `..\gw-before\Scripts\python.exe` and `..\gw-trial\Scripts\python.exe`.
@@ -671,3 +686,127 @@ python scripts/bridge_results.py --source output/evidence --out output/current.h
 The published viewer reports the first runs and separates lower-load
 diagnostics. Production files should be reviewed under the owner's own
 arrangements with the original drawings and a second reviewer.
+
+## Additional archive checks
+
+[Worked examples](../ASSET_ASSURANCE.md#archive-marks) ·
+[Saved comparisons](bridge-small-drawings-2026-12-28.json) ·
+[Offline verification](../../scripts/compare_archive_marks.py)
+
+The archive check is an **optional, separate search** for places to look.
+It cannot fill a field in the main reader, change a query or supply a
+measurement for export. Keep the two sets of results separate.
+
+Six additional selections use different working sheets from the main
+study. Two share a viaduct report. Each selection was fixed before
+testing either version of the standard reader on those pages.
+
+| Selection | Origin and limits |
+|---|---|
+| [Eight pages](bridge-insets-2026-12-28.json) | Six UK reports. Two sideways Highways Agency inspection drawings, two Warwickshire illustrations, Lydbrook, an Ely to Littleport concept and two Connel sheets. All nine selected dimensions come from Ely. Figures without adequate unit evidence at Lydbrook were left ungraded. |
+| [Railway and survey pages](bridge-rail-2026-12-28.json) | Seven Cairngorm viaduct diagrams with 44 selected figures, plus 12 historical plans from four National Highways records. These sheets informed development of the sideways search. |
+| [Further survey drawings](bridge-rail-figures-2026-12-28.json) | The other 22 pages of the 30-figure sequence after excluding the seven above and development page 244. The 292 points cover selected three-digit figures, horizontal after rotation. Page selection [followed](https://github.com/cona8888/uk-data-mcp-servers/commit/af25d5a26e94c79e709a23abf17393ac5ea2925b) the [first sideways reader](https://github.com/cona8888/uk-data-mcp-servers/tree/0f2d227288a070631e8da9aff9abd13fc31fe142). These were new pages with familiar typography and details. |
+| [Record checks](bridge-records-2026-12-28.json) | [Selected](https://github.com/cona8888/uk-data-mcp-servers/commit/e2ba46bd241f21cb6138cfce5002805daf26805f) after the first sideways reader. Fourteen UK illustrations from Aberdeenshire, Grimsby and York. New Zealand controls include seven imperial sheets, one second copy, two metric sheets and 12 versions of one annotated plan. See the [first results](bridge-record-check-2026-12-28.json). |
+| [Further drawings](bridge-addendum-2026-12-28.json) | [Selected](https://github.com/cona8888/uk-data-mcp-servers/commit/8e55fb991a670dfcc6787c4cda551b686c338d1f) after the [closer reading change](https://github.com/cona8888/uk-data-mcp-servers/tree/8834eab4f735c6a7a40e54b57f0053edae0e1640). Eight Forth Road Bridge sheets, three A83 options, ten historical plans, a Cardiff bascule bridge detail, a Cairngorm engineering illustration and five New Zealand pages. Six plans come from three previously used PDFs. See the [paired results](bridge-addendum-check-2026-12-28.json). |
+| [Forth options](bridge-plots-2026-12-28.json) | [All 27 drawings](https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/) in Transport Scotland’s Appendix B. [Selection](https://github.com/cona8888/uk-data-mcp-servers/commit/79f40c02aa920950e6b516767bbe17fb1d3e24be) followed the [first plot change](https://github.com/cona8888/uk-data-mcp-servers/tree/d4efdca19307212d553764d2054f88ec741f304d). See the [first results](bridge-plot-check-2026-12-28.json). |
+
+The last two selections had distinct render hashes from earlier
+working pages. This check detects identical renderings. Similar
+designs or labels may still recur. The Cardiff caption describes reproduced as-built
+extracts. It does not establish a current issue. In the New Zealand
+sample the Pohue Stream detail has an as-built heading without a frame.
+Score that separately from stamp locations. Do not infer metric units
+from the scale, date or location of an old drawing.
+
+For a path width, require an explicit unit, the width label, the
+correct value in millimetres and a matching location. For a sideways
+figure, require the correct digits at the selected point and a
+millimetres note in the same orientation. The feature remains unassigned.
+Each target can score at most once. Other readings need visual review
+even if they are genuine dimensions. Neither selection is a complete
+inventory of the sheets.
+
+The 250-page archive replay covers the eight pages above, the 106- and
+46-page trials, 16 National Highways sheets, 42 stamp checks and the 32
+A1 sheets. Those are development and repeat checks. Count a frame only
+if it encloses a reference stamp centre on a positive sheet. A printed
+phrase at that location has a different result code. Neither observation
+establishes the current drawing status. The recorded interruption in an
+early archive run contains only the available partial scores. Exclude it
+from completed totals. The viewer covers the standard reader and earlier
+cross-checks. Use the separate archive comparator for the following tests.
+
+The [327-page retest](bridge-archive-repeat-2026-12-28.json) ran the
+closer reading change on all four earlier selections and the other 242
+working sheets. It includes the original 250, the two further railway and
+survey sets (19 and 22) and the record checks (36). Do not add these
+observations to a first trial. The `--repeat` comparison pairs by sheet
+and reference point, preserving both new matches and previously correct
+figures lost. For the prior version of the archive check use the
+[first sideways reader](https://github.com/cona8888/uk-data-mcp-servers/tree/0f2d227288a070631e8da9aff9abd13fc31fe142)
+with the current runner scripts.
+
+The [355-page replay](bridge-plot-recovery-2026-12-28.json) added the
+28 further pages and used a restricted check on path drawings with
+uncompressed colour strips. Then two archive versions and both standard
+readers ran on the 27 Forth option plots. One setup attempt lacked the
+English language data and was corrected before a sheet was submitted.
+The two archive versions produced identical scores on the 27 plots.
+These are different sheets from the same crossing programme.
+
+The [382-page replay](bridge-plot-retest-2026-12-28.json) used the
+[extended reader](https://github.com/cona8888/uk-data-mcp-servers/tree/c07542a39cf740ba5a95ec366b2ccc20e4de8cda)
+after seeing the first results. It accepts a narrow set of one-row
+RGB strips with validated size, colour space, predictor and pixel count.
+A number needs two agreeing readings at **each** of two printed
+headings. A revision needs two matching readings in the lower cell.
+For main spans, require two matching lines, an explicit metre suffix
+and a match at the chosen label in the general arrangement title
+or tower note. These are preliminary options. Do not infer a dimension
+from scaled geometry or add the results to the standard totals.
+
+**Reference correction.** Sheet [481](https://www.transport.gov.scot/media/24930/j10568c-b481.pdf)
+shows S/481 in both title cells. The original manifest has D/481.
+We rechecked all 27 lower title blocks and both cells on this sheet.
+The comparator keeps the locked marks and shows the effect of the
+correction separately. Both standard readers left that pair open.
+Review against the originals remains a single review process.
+
+To replay from the checkout, use the same environments and OCR installation
+as above. Supply `--fetch` on the first call for each missing set, subject
+to the publisher's terms. Use new output paths on every run.
+
+```sh
+../gw-before/bin/python scripts/check_bridge_insets.py --out output/before-insets.json
+python scripts/check_bridge_insets.py --out output/after-insets.json
+../gw-before/bin/python scripts/check_bridge_insets.py --rail --out output/before-rail.json
+python scripts/check_bridge_insets.py --rail --out output/after-rail.json
+../gw-before/bin/python scripts/check_bridge_insets.py --diagrams --out output/before-diagrams.json
+python scripts/check_bridge_insets.py --diagrams --out output/after-diagrams.json
+python scripts/check_archive_marks.py --out output/archive-retest.json
+python scripts/check_archive_marks.py --rail --out output/archive-rail.json
+python scripts/check_archive_marks.py --diagrams --out output/archive-diagrams.json
+../gw-before/bin/python scripts/check_bridge_insets.py --records --out output/before-records.json
+python scripts/check_bridge_insets.py --records --out output/after-records.json
+python scripts/check_archive_marks.py --records --out output/archive-records.json
+../gw-before/bin/python scripts/check_bridge_insets.py --addendum --out output/before-addendum.json
+python scripts/check_bridge_insets.py --addendum --out output/after-addendum.json
+python scripts/check_archive_marks.py --addendum --out output/archive-addendum.json
+../gw-before/bin/python scripts/check_bridge_insets.py --plots --out output/before-plots.json
+python scripts/check_bridge_insets.py --plots --out output/after-plots.json
+python scripts/check_archive_marks.py --plots --out output/archive-plots.json
+python scripts/compare_archive_marks.py --json
+python scripts/compare_archive_marks.py --records --json
+python scripts/compare_archive_marks.py --repeat --json
+python scripts/compare_archive_marks.py --addendum --json
+python scripts/compare_archive_marks.py --recovery --json
+python scripts/compare_archive_marks.py --plots --json
+python scripts/compare_archive_marks.py --plot-retest --json
+```
+
+The last seven commands check the published records offline. Compare the new
+summaries and sheet hashes to those records. To check a candidate, open
+the original PDF page from the selection, find the reported box in
+thousandths of the displayed sheet, then check its orientation, units,
+leader and endpoints. A missing location, skipped search or unreadable
+note leaves the question open.

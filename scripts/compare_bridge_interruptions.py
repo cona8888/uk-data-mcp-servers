@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import logging
 import sys
+from collections import Counter
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
@@ -26,6 +28,8 @@ else:
 film, full, c, u = serial.film, serial.full, serial.c, serial.u
 p, scan, read, require = c.previous, c.scan, c.read, c.require
 OUTPUT = "bridge-additional-stops-2026-12-28.json"
+HOST_FILE = "bridge-host-interruption-2026-12-28.json"
+HOST_LOCK = "b7677fae278d028b1e26a478a1c18fd69ddca4a22f1f2224793424d1995a4da4"
 VERSIONS = {"before": serial.BEFORE, "microfilm": film.MICROFILM}
 
 
@@ -219,6 +223,73 @@ def first_runs(source):
     return selection(panels, old), panels, previous, review
 
 
+def logged_scores(record, completed):
+    """Check the surviving stdout grades. No status or OCR data survived for these rows."""
+    output = {}
+    used = set()
+    for reader, panels in completed.items():
+        before, after = [], []
+        count = planned = 0
+        for panel in record.values():
+            if panel["reader"] != reader:
+                continue
+            case = panel["sample"]
+            require(case in panels and (reader, case) not in used, "Changed interrupted panel")
+            used.add((reader, case))
+            rows = panels[case][1]
+            a, b = panel["interrupted_scores"], panel["completed_scores"]
+            require(
+                a.keys() == b.keys()
+                and a.keys() <= rows.keys()
+                and len(a) == panel["logged"]
+                and len(rows) == panel["input_count"]
+                and all(b[k] == rows[k]["score"] for k in a),
+                "Changed completed title or status grade",
+            )
+            diff = {k: {"interrupted": a[k], "completed": b[k]} for k in a if a[k] != b[k]}
+            require(diff == panel["changes"], "Changed host differences")
+            count += 1
+            planned += len(rows)
+            before.extend(a.values())
+            after.extend(b[k] for k in a)
+        require(count, "Missing interrupted panel")
+        output[reader] = {
+            "panels": count,
+            "planned": planned,
+            "logged": len(before),
+            "changed": sum(a != b for a, b in zip(before, after, strict=True)),
+            "grades": {
+                name: [
+                    dict(Counter(row[name] for row in side if name in row))
+                    for side in (before, after)
+                ]
+                for name in ("drawing_id", "revision", "pair", "as_built")
+            },
+        }
+    require(len(used) == len(record), "Unknown reader in host log")
+    return output
+
+
+def host(source=c.EVIDENCE):
+    """Reconcile the interrupted session separately from individual worker failures."""
+    raw = (source / HOST_FILE).read_bytes().replace(b"\r\n", b"\n")
+    require(hashlib.sha256(raw).hexdigest() == HOST_LOCK, "Changed host evidence")
+    _, release, _ = full.compute(source=source, include_rows=True)
+    _, current, _ = full.evaluate(
+        film.archive.PLAN, source, release, None, None, None, None, None, True
+    )
+    _, mid, _ = full.evaluate(
+        film.fallback.PLAN, source, current, None, None, None, None, None, True
+    )
+    _, previous, _ = full.evaluate(film.prior.PLAN, source, mid, None, None, None, None, None, True)
+    _, latest, _ = full.evaluate(
+        film.PLAN, source, current | previous, None, None, None, None, None, True
+    )
+    return logged_scores(
+        json.loads(raw)["panels"], {"release": release, "current": current, "microfilm": latest}
+    )
+
+
 def compute(source=c.EVIDENCE, *, runs=None, output=None):
     chosen, panels, previous, review = first_runs(source)
     first = read(source / film.PLAN.output)["sha256"]
@@ -250,13 +321,16 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--out", type=Path, help="Run with the installed reader and save a new file")
     group.add_argument("--runs", type=Path, help="Read fresh before.json and microfilm.json")
+    group.add_argument("--host", action="store_true", help="Audit the separate host interruption")
     parser.add_argument("--cache", type=Path, default=scan.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--save", type=Path, help="Save verified paired differences")
     args = parser.parse_args()
     if args.fetch and not args.out or args.save and not args.runs:
         parser.error("Use --fetch with --out or --save with --runs")
-    if args.out:
+    if args.host:
+        print(json.dumps(host(args.source), indent=2))
+    elif args.out:
         if args.out.exists():
             parser.error("Use a new output path")
         logging.getLogger("pypdf").setLevel(logging.ERROR)

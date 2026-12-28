@@ -10,6 +10,38 @@ from scripts import compare_bridge_serial as serial
 u, c = serial.u, serial.c
 
 
+def test_host_log_scores_are_separate_from_stop_counts():
+    report = interruptions.host()
+    assert sum(v["panels"] for v in report.values()) == 15
+    assert sum(v["logged"] for v in report.values()) == 671
+    assert sum(v["planned"] for v in report.values()) == 1211
+    assert sum(v["changed"] for v in report.values()) == 84
+    latest = report["microfilm"]
+    assert latest["logged"] == 570 and latest["changed"] == 71
+    start, end = latest["grades"]["pair"]
+    assert sum(start.values()) == sum(end.values()) == 388
+    assert start["correct"] == 59 and end["correct"] == 72
+    assert start["wrong"] == 4 and end["wrong"] == 5
+
+
+def test_host_log_cannot_substitute_a_different_grade_or_omit_a_change():
+    record = c.read(c.EVIDENCE / interruptions.HOST_FILE)["panels"]["21-verify_mono"]
+    rows = {k: {"score": deepcopy(v)} for k, v in record["completed_scores"].items()}
+    for i in range(record["input_count"] - len(rows)):
+        rows[str(i)] = {}
+    panels = {"release": {"verify_mono": ({}, rows)}}
+    result = interruptions.logged_scores({"sample": record}, panels)
+    assert result["release"]["changed"] == 9
+    key = next(iter(record["changes"]))
+    rows[key]["score"] = record["interrupted_scores"][key]
+    with pytest.raises(ValueError, match="Changed completed"):
+        interruptions.logged_scores({"sample": record}, panels)
+    rows[key]["score"] = record["completed_scores"][key]
+    record["changes"].pop(key)
+    with pytest.raises(ValueError, match="Changed host differences"):
+        interruptions.logged_scores({"sample": record}, panels)
+
+
 def test_repeats_include_stops_on_either_side_without_repeating_older_panels():
     group = u.p.receipt("scan-structures", u.p.FINAL)["sets"]["structures"]["rows"]
     a = {
