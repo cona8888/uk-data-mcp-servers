@@ -103,7 +103,7 @@ full file open to check other sheets, issue history and qualifications.
 
 ### Archive marks
 
-After **Read drawing**, expand **Check the footer or a faded stamp** and
+After **Read drawing**, expand **Check archive marks and small drawings** and
 choose **Check archive marks**. The separate MCP tool `check_archive_marks`
 accepts one PDF sheet or TIFF in `pdf_base64` up to 3 MiB. Use the same
 working sheet as the main check. Compare its SHA-256 and original page.
@@ -111,8 +111,14 @@ working sheet as the main check. Compare its SHA-256 and original page.
 * A ProjectWise footer can identify one sheet of a multi-sheet submission.
   Check the number after “Drawing No.” below the frame against the
   title and the register. The PDF may contain covered or outdated text.
-* If there is no clear footer, local OCR searches for one sloping or
-  horizontal framed stamp on a large landscape scan. It must read the
+* On some drawings a reference appears twice on the right. Compare the
+  heading and the repeat with the issued drawing. On a small report image,
+  check the suggested bridge name or width against the actual detail.
+  A width may describe the path beside the bridge. Never infer the width
+  of a whole deck from a local label. If a drawing is sideways, select one
+  of the suggested corners and read the area at the indicated rotation.
+* On supported landscape scans, local OCR searches for one sloping or
+  horizontal framed stamp. It must read the
   complete phrase more than once. Check the context and any qualifications.
   It can miss faint lettering, amendment rows, round stamps and small scans.
 * Choose **Locate on sheet** if a preview is available. On dense pages

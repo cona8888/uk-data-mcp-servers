@@ -89,7 +89,7 @@ def _footer(page, layer):
     }
 
 
-def _pdf(data, issues):
+def _pdf(data, issues, *, reader=None, result=None):
     import pypdfium2 as pdf
 
     # Text only. Avoid rasterising dense CAD sheets for file references.
@@ -117,9 +117,18 @@ def _pdf(data, issues):
                     return hit
                 # A footer may be useful on a vector sheet. Do not run a
                 # photographic stamp search across native linework.
-                if layer.count_chars() >= 150 and (
-                    pdf.raw.FPDFPage_CountObjects(page) > 12000 or not limits._large_image(page)[1]
-                ):
+                if pdf.raw.FPDFPage_CountObjects(page) > 12000:
+                    if layer.count_chars() >= 150:
+                        issues.append("no_full_scan")
+                elif layer.count_chars() and not limits._large_image(page)[1]:
+                    if reader is not None and result is not None:
+                        from . import _report_insets
+
+                        _report_insets.inspect(page, layer, reader, result)
+                    if layer.count_chars() < 150 and not (
+                        result and (result.get("inset") or result.get("number"))
+                    ):
+                        return
                     issues.append("no_full_scan")
 
 
@@ -155,15 +164,17 @@ def run(data, started):
 
     issues = []
     result = {"footer": None, "stamp": None, "issues": issues}
+    reader = ocr.Reader(started=started)
     try:
         if data.startswith(b"%PDF-"):
-            result["footer"] = _pdf(data, issues)
+            result["footer"] = _pdf(data, issues, reader=reader, result=result)
+            if reader.version:
+                result["engine"] = reader.version
             if result["footer"] or "check_render_limit" in issues or "no_full_scan" in issues:
                 issues.append("stamp_not_checked")
                 return result
         else:
             issues.append("no_pdf_footer")
-        reader = ocr.Reader(started=started)
         try:
             api = reader.engine()
         except (RuntimeError, ImportError, OSError):

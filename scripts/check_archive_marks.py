@@ -10,37 +10,81 @@ import json
 import logging
 import sys
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
 if __package__:
+    from . import check_bridge_insets as insets
     from . import check_bridge_reserve as reserve
 else:
+    import check_bridge_insets as insets
     import check_bridge_reserve as reserve
 
 require = reserve.require
-PANELS = {"film28": 106, "trial27": 46, "highways": 16}
+PANELS = {"insets": 8, "film28": 106, "trial27": 46, "highways": 16}
 
 
 def score(result, target, digest):
     if result.get("status") == "error":
-        return {"stopped": True, "sha256": digest}
+        row = {"stopped": True, "sha256": digest}
+        if "render limits" in result.get("error", {}).get("message", ""):
+            row["render_limit"] = True
+        return row
     require(
         result.get("status") == "partial"
         and result["sha256"] == digest
         and result["kind"] == "archive_marks"
         and result["review_required"] is True
-        and not ("fields" in result or "decision" in result),
+        and not ({"fields", "decision", "dimensions"} & result.keys()),
         "Unverified archive reply",
     )
     row = {"sha256": digest, "issues": result["issues"]}
-    if hit := result.get("footer"):
+    if hit := result.get("footer") or result.get("number"):
         actual = hashlib.sha256(hit["source_text"].encode("ascii")).hexdigest()
         expect = target.get("drawing_id_sha256")
         if not expect and target.get("drawing_id"):
             expect = hashlib.sha256(target["drawing_id"].encode("ascii")).hexdigest()
-        row.update(footer=actual == expect, number_sha256=actual, bbox=hit["bbox"])
+        row.update(number_sha256=actual, bbox=hit["bbox"])
+        if result.get("number"):
+            row.update(repeated=actual == expect, repeat_bbox=hit["repeat_bbox"])
+        else:
+            row["footer"] = actual == expect
+    if "inset" in result:
+        row["inset"] = result["inset"]
+    if hit := result.get("caption"):
+        row["caption_sha256"] = hashlib.sha256(hit["source_text"].encode("ascii")).hexdigest()
+        row["caption_bbox"] = hit["bbox"]
+    if leads := result.get("printed_leads"):
+        remaining = set(range(len(target.get("dimensions", []))))
+        row["widths"] = []
+        for item in leads:
+            amount, label = item["source_text"].lower().split()
+            require(amount.endswith("m") and label == "wide", "Unsupported width label")
+            value = Decimal(amount[:-1]) * 1000
+            require(
+                value.is_finite() and value == value.to_integral_value() and 0 < value < 100000,
+                "Unsupported width",
+            )
+            matches = [
+                i
+                for i in remaining
+                if target["dimensions"][i]["kind"] == "width"
+                and value == Decimal(target["dimensions"][i]["value_mm"])
+                and reserve.scan.contains(item["bbox"], target["dimensions"][i]["centre"])
+            ]
+            index = matches[0] if len(matches) == 1 else None
+            if index is not None:
+                remaining.remove(index)
+            row["widths"].append(
+                {
+                    "bbox": item["bbox"],
+                    "label_bbox": item["label_bbox"],
+                    "value_mm": format(value.quantize(Decimal(1)), "f"),
+                    "matched_index": index,
+                }
+            )
     if hit := result.get("stamp"):
         a, b, r, z = hit["bbox"]
         match = any(
@@ -65,6 +109,12 @@ def summary(rows):
             if row.get("stamp")
             else "other_mark"
             if "stamp" in row
+            else "correct_repeat"
+            if row.get("repeated")
+            else "other_repeat"
+            if "repeated" in row
+            else "small_drawing"
+            if "inset" in row
             else "blank"
             for row in rows.values()
         )
@@ -80,8 +130,12 @@ async def run(cache, fetch):
     async with Client(server, read_timeout_seconds=50) as client:
         for panel, count in PANELS.items():
             rows = {}
-            sample = reserve.scan.samples if panel == "highways" else reserve.samples
-            for name, data, target in sample(panel, cache, fetch):
+            if panel == "insets":
+                sheets = insets.samples(insets.manifest(), cache, fetch)
+            else:
+                sample = reserve.scan.samples if panel == "highways" else reserve.samples
+                sheets = sample(panel, cache, fetch)
+            for name, data, target in sheets:
                 encoded = base64.b64encode(data).decode("ascii")
                 reply = await client.call_tool("check_archive_marks", {"pdf_base64": encoded})
                 require(name not in rows, "Duplicate sheet")
@@ -90,7 +144,18 @@ async def run(cache, fetch):
                 print(panel, name, summary({name: rows[name]}), flush=True)
             require(len(rows) == count, "Missing sheets")
             sets[panel] = {"rows": rows, "summary": summary(rows)}
-    return {"scope": "post-review retest", "transport": "stdio", "sets": sets}
+    from uk_data_mcp import _archive_worker, _report_insets, archive_review
+
+    return {
+        "scope": "post-review retest",
+        "transport": "stdio",
+        "reader": reserve.identity(),
+        "archive_modules": {
+            m.__name__: reserve.nh.digest(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n"))
+            for m in (_archive_worker, _report_insets, archive_review)
+        },
+        "sets": sets,
+    }
 
 
 def main():

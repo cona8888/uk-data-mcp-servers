@@ -30,7 +30,7 @@ function response(body) {
   };
 }
 const reviewDigest = "c".repeat(64);
-async function harness(inspect=drawing, digest=reviewDigest) {
+async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null) {
   const requests = [], downloads = [], faults = [];
   const reviewHeaders = {get:key=>key==="X-Dimensions-SHA256" ? digest : null};
   class Element {
@@ -77,7 +77,7 @@ async function harness(inspect=drawing, digest=reviewDigest) {
       dimensions:[{printed:"2.4m",value_mm:"2400",bbox:[164,190,180,203],line_bbox:[25,210,250,213],unit_basis:"printed_suffix"},
         {printed:"234",value_mm:"234",bbox:[45,98,56,119],line_bbox:[27,121,78,124],line_type:"leader",
          unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
-    const archive = {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
+    const archive = archiveResult || {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
       footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
     const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive)$/);
     if (isolated) {
@@ -727,6 +727,59 @@ test("The optional two-pass review uses the original file and page sequentially"
   assert.equal(n.bridge.hidden,true);
   assert.equal(n.trace.hidden,true);
   assert.equal(n["dimension-conflict"].hidden,true);
+});
+
+test("Small drawings offer both rotations, distinct from confirmed readings",async()=>{
+  const inset={source_pixels:[600,800],corners:[
+    {page:1,bbox:[750,164,878,291],rotate_ccw:270},
+    {page:1,bbox:[164,695,311,852],rotate_ccw:90},
+  ]};
+  const report={kind:"archive_marks",sha256:"abc",issues:["check_orientation"],inset};
+  const {n,mode}=await harness(drawing,reviewDigest,report);
+  await mode("extract");
+  n.pdf.files=[file("test")];
+  await n.single.emit("submit");
+  const prior=n.sources.textContent;
+  await n["archive-read"].click();
+  const panel=n["archive-results"];
+  assert.match(panel.textContent,/600 × 800/);
+  assert.match(panel.textContent,/Neither orientation/);
+  const locate=node=>node.className==="locate-reading"?[node]:(node.children||[]).flatMap(locate);
+  const buttons=locate(panel);
+  assert.equal(buttons.length,2);
+  await buttons[0].click();
+  assert.equal(n["zoom-turn"].value,"90");
+  await buttons[1].click();
+  assert.equal(n["zoom-turn"].value,"270");
+  assert.equal(n.sources.textContent,prior);
+});
+
+test("Printed leads, captions and repeated references stay in archive review",async()=>{
+  const hit={page:1,source_text:raw,bbox:[98,76,245,78]};
+  for (const items of [
+    {number:{...hit,repeat_bbox:[783,929,976,968]}},
+    {inset:{source_pixels:[880,690]},caption:hit,printed_leads:[{...hit,source_text:"3.0m wide",
+      label_bbox:[98,76,252,85],rotate_ccw:270}]},
+    {footer:hit,issues:["check_render_limit","stamp_not_checked"]},
+  ]) {
+    const check={kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],...items};
+    const {n,mode}=await harness(drawing,reviewDigest,check);
+    await mode("extract");
+    n.pdf.files=[file("test")];
+    await n.single.emit("submit");
+    const prior=n.sources.textContent;
+    await n["archive-read"].click();
+    const panel=n["archive-results"];
+    assert.ok(panel.textContent.includes(raw));
+    if (items.footer) {
+      assert.match(panel.textContent,/Text only/);
+      assert.doesNotMatch(panel.textContent,/Locate on sheet/);
+    } else {
+      assert.equal(panel.textContent.match(/Locate on sheet/g).length,2);
+      assert.match(panel.textContent,items.number?/Repeated below/:/3\.0m wide/);
+    }
+    assert.equal(n.sources.textContent,prior);
+  }
 });
 
 test("An archive lead stays on one verified sheet and outside the main review",async()=>{

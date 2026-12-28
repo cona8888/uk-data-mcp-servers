@@ -888,17 +888,50 @@
           make("p",result.footer ?
             "Compare this file reference with the register and title. Stamp search skipped." :
             "Read the full stamp and surrounding notes. Wording alone cannot confirm as-built status."));
-      } else if (result.issues.includes("stamp_not_checked")) {
-        panel.append(make("p","No clear footer. The stamp search needs a supported landscape scan. Check the original."));
+      } else if (result.number) {
+        const other = {...result.number,bbox:result.number.repeat_bbox};
+        panel.append(make("strong","Possible drawing number"),make("p",result.number.source_text),
+          row(make("span","Heading"),locator(result.number,"Number under heading")),
+          row(make("span","Repeated below"),locator(other,"Repeated number")),
+          make("p","Check both copies and the issued register. Stamp search skipped."));
+      } else if (result.inset) {
+        const [w,h] = result.inset.source_pixels;
+        panel.append(make("strong","Embedded drawing · " + w + " × " + h + " pixels"));
+        if (result.caption) panel.append(row(make("p",result.caption.source_text),
+          locator(result.caption,"Possible bridge caption")));
+        for (const lead of result.printed_leads || []) {
+          panel.append(row(make("p",lead.source_text),
+            locator({...lead,bbox:lead.label_bbox},"Printed width and unit")));
+        }
+        if (result.issues.includes("check_orientation")) {
+          panel.append(make("p","The embedded image may be sideways. Choose a possible title corner, then read the selected area. Neither orientation has been verified."));
+          for (const corner of result.inset.corners || []) {
+            const note = "Try " + (360 - corner.rotate_ccw) + "° clockwise";
+            panel.append(row(make("span",note),locator(corner,note)));
+          }
+        } else if (result.printed_leads?.length) {
+          panel.append(make("p","Check the decimal point and the two ends of each width. It may describe an approach path or only part of the deck."));
+        } else {
+          panel.append(make("p","No clear width. Check the original or request a larger copy."));
+        }
+        panel.append(make("p","Stamp search skipped on this small drawing."));
+      } else if (result.issues.includes("stamp_not_checked") && !result.issues.includes("ocr_unavailable")) {
+        panel.append(make("p","No clear reference. The stamp search needs a supported landscape scan. Check the original."));
       } else if (result.issues.includes("ocr_unavailable")) {
-        panel.append(make("p","No matching footer. Install the OCR extra to check scanned stamps."));
+        panel.append(make("p","No matching footer."));
       } else if (result.issues.includes("ocr_time_limit")) {
-        panel.append(make("p","The stamp search ran out of time. Check the original or retry on its own."));
+        panel.append(make("p","The archive check ran out of time. Check the original or retry on its own."));
       } else {
         panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
       }
       if (result.issues.includes("check_render_limit")) {
         panel.append(make("p","Text only. The sheet is too complex to render here. Open the original PDF.","exception"));
+      }
+      if (result.issues.includes("ocr_unavailable")) {
+        panel.append(make("p","Install the OCR extra to check scanned print.","exception"));
+      }
+      if (result.issues.includes("inset_search_limit") || (result.inset && result.issues.includes("ocr_time_limit"))) {
+        panel.append(make("p","Some of the small drawing could not be checked. Inspect the original.","exception"));
       }
       panel.append(make("p","For visual review only. The standard result, CSV and assurance checks stay unchanged.","quiet"));
     } catch (e) {
