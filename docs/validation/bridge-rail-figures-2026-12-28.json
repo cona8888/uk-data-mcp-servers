@@ -1,0 +1,2616 @@
+{
+  "files": {
+    "cairn30": {
+      "url": "https://www.hie.co.uk/media/10155/cowi-uk-ltd_-cairngorm-funicular-railway-viaduct-appraisal-report-december-2018.pdf",
+      "caption": "Highlands and Islands Enterprise, Cairngorm funicular viaduct appraisal, 2018. Further 22 drawings in the same 30-figure sequence. Exclude development page 244.",
+      "kind": "drawing",
+      "pages": [
+        245,
+        246,
+        248,
+        250,
+        252,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        269,
+        271,
+        272
+      ],
+      "total": 311,
+      "bytes": 31021784,
+      "sha256": "c55e28da8eb9c2f31a718587a901dfc41df7f237a122ef81439b4aa4ece40096"
+    }
+  },
+  "targets": {
+    "cairn30@245": {
+      "sheet_sha256": "13fed600dcc22eef61b3fff1e03edf71c402c0d99a22e3323ff0aca20a6835f4",
+      "render_sha256": "cdb462b6cbb2707cdf0f70892fd75330a0e40f06e90ca5d8ddfc91471255c465",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            239,
+            596
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            239,
+            575
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            497,
+            730
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            497,
+            692
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            497,
+            623
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            497,
+            578
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            497,
+            293
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            536,
+            644
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            536,
+            603
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            536,
+            416
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            536,
+            378
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            536,
+            313
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@246": {
+      "sheet_sha256": "6555fde381fd2ba32205d6833ed05057aa5507a4fe1d653c55600421669d3f94",
+      "render_sha256": "b95fbef3698f2fc00c53832733d3b4be4f65079f447b592e914ea785f51389b5",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            273,
+            606
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "175",
+          "centre": [
+            273,
+            578
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            273,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            273,
+            416
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            520,
+            685
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            520,
+            649
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            520,
+            608
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            520,
+            572
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            520,
+            426
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            520,
+            384
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            520,
+            316
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            520,
+            277
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            560,
+            738
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            560,
+            706
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            560,
+            629
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            560,
+            448
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            560,
+            407
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            560,
+            333
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@248": {
+      "sheet_sha256": "812183dd46554f1376e8987510dbf90f21271351bec34fa33f4ecd065bd4c7d5",
+      "render_sha256": "02cd876ce970c96018cfcae7e64f98fc9b040d6626172b903bd5f6f47aeb4a28",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            281,
+            605
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "210",
+          "centre": [
+            281,
+            577
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "225",
+          "centre": [
+            281,
+            440
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            281,
+            405
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            530,
+            756
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            530,
+            647
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            530,
+            608
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            530,
+            571
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            530,
+            432
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            530,
+            393
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            530,
+            326
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            568,
+            703
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            413
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            568,
+            371
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@250": {
+      "sheet_sha256": "a668f9a9da7e7ae55717912c3522bd3e78aef8f05062f0f311247089054da0f1",
+      "render_sha256": "bce1ebdfc5a7f49febfcc5e9bacc7c8287a0676b42a23e14186ee3c4d2fee6de",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            288,
+            446
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            288,
+            417
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            532,
+            682
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            532,
+            646
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            532,
+            606
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            532,
+            571
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            532,
+            437
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            532,
+            398
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            571,
+            734
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            571,
+            701
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            571,
+            625
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            571,
+            421
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            571,
+            376
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            571,
+            341
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@252": {
+      "sheet_sha256": "b622cf53eb3beac6cc01fe8f1f4717c94960902f6966d95bbe2fbbf08f73dd75",
+      "render_sha256": "dc96c2332c646aeb19260cd670c6c3e42d544420416782a87459b38c9950f9d9",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            286,
+            614
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "195",
+          "centre": [
+            286,
+            585
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "240",
+          "centre": [
+            286,
+            436
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            534,
+            701
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            534,
+            665
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "195",
+          "centre": [
+            534,
+            627
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            534,
+            585
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            534,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            534,
+            405
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            534,
+            324
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            572,
+            754
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            572,
+            607
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            572,
+            380
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            572,
+            344
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@254": {
+      "sheet_sha256": "28ff202541b0b52fd79ef56268734d8c163bac28088a547a22baf2dab0314ccf",
+      "render_sha256": "c376216b80ae6e5950e5b2077b06814f60151dd4a8d2955498ce3680f7b1ebaa",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            542,
+            711
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            542,
+            673
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            542,
+            595
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            542,
+            560
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            542,
+            422
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "200",
+          "centre": [
+            542,
+            331
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            542,
+            270
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            581,
+            619
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            581,
+            399
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            581,
+            360
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            581,
+            297
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            581,
+            243
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@255": {
+      "sheet_sha256": "de9fde4f9f01ce307ca9f47d51d8e8c59b3497e45c146bd4bdab4d810b22aa78",
+      "render_sha256": "f0f2784a742634552b118e3ed29516992f44e62ca98f910eb5cc2d2acae62e41",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "325",
+          "centre": [
+            269,
+            419
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            529,
+            714
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            529,
+            656
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            529,
+            614
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            529,
+            573
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            529,
+            412
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            529,
+            373
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            529,
+            321
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            529,
+            276
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            568,
+            684
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            568,
+            632
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            594
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            568,
+            438
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            568,
+            349
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@256": {
+      "sheet_sha256": "a1a74d47162f195a693463c3973b5fd39bc1dcb4a9e0a506fbf5584059fa8bd1",
+      "render_sha256": "b793b68b8cea7c43da7c29886b8d46778df5b27210165e3491ce572d79df6087",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "175",
+          "centre": [
+            286,
+            606
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            286,
+            577
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            286,
+            444
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            286,
+            413
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            539,
+            725
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            539,
+            687
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            539,
+            609
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            539,
+            573
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            539,
+            402
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            581,
+            633
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            581,
+            427
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            581,
+            345
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@257": {
+      "sheet_sha256": "c94aa1c7e4f638f8db0f7ec608e255241ef602a2f7310ce4ae7ca40492018481",
+      "render_sha256": "9dcbed733722f1368da29cd3e06d2e6b23f3cef245f3ed61c8f0840ca30bfb4c",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            272,
+            605
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            272,
+            576
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            530,
+            725
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            530,
+            612
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            530,
+            574
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            530,
+            431
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            530,
+            389
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            530,
+            343
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            530,
+            304
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            569,
+            635
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            569,
+            409
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            569,
+            366
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            569,
+            324
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            569,
+            286
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@258": {
+      "sheet_sha256": "3946475f0871aff6d280e5a95c18cd1d63d62a3361593c57b2554e16fb1f11c0",
+      "render_sha256": "984d310539289904a5ed8e162aef131ddb6832420984b929f13dbdce5c0f108d",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            270,
+            607
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            270,
+            580
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            270,
+            449
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            270,
+            416
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            516,
+            630
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "185",
+          "centre": [
+            516,
+            583
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            516,
+            417
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            552,
+            652
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            552,
+            610
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "235",
+          "centre": [
+            552,
+            446
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            552,
+            393
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@259": {
+      "sheet_sha256": "9f1d8e7e0df6958fa97204f7306ee3279eb69dcce19d5bd60a068fb11d066fac",
+      "render_sha256": "5ecda6705194d14bfc685d6840bafc5fcd5d06a8f44b71c83f3f1971d7ded64c",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "250",
+          "centre": [
+            290,
+            599
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            290,
+            569
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            542,
+            573
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            542,
+            535
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            542,
+            506
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            542,
+            468
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "210",
+          "centre": [
+            580,
+            602
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            580,
+            553
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            580,
+            486
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            580,
+            448
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@260": {
+      "sheet_sha256": "a5412eaa8f4a53c4a195c0d95bfd8556bc193946387a658d185ff0ed2763aa77",
+      "render_sha256": "fbad55649459cbbf315c0ab996131d1a266be913ac1b11d658a3d19e5f7d85a8",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            274,
+            606
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            274,
+            579
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            274,
+            442
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            274,
+            410
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            533,
+            423
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            533,
+            380
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            572,
+            625
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            572,
+            444
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            572,
+            404
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@261": {
+      "sheet_sha256": "f39f89a6b9afcdbc9d1828dc03f44d8e23ccc4f9cffdecb5e4cca712f14b6009",
+      "render_sha256": "b0f8d4928ea645ec880013b85d4ab0eeb9eb1f55db376cea24a587191e3f71f1",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "245",
+          "centre": [
+            276,
+            583
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "260",
+          "centre": [
+            276,
+            439
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            276,
+            403
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            534,
+            697
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            534,
+            627
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            534,
+            583
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            576,
+            678
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            576,
+            647
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            576,
+            607
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            576,
+            451
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "190",
+          "centre": [
+            576,
+            377
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@262": {
+      "sheet_sha256": "8e2fdb7f4d70435dbdcd0ac31794decef26c21d0652b6e43a0372b60af6a0134",
+      "render_sha256": "f63e09c783685a6fae9476e2e31833b34400e4db5d5fb4c494a54823a81c969b",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "250",
+          "centre": [
+            254,
+            584
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            254,
+            443
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            254,
+            412
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            511,
+            690
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            511,
+            648
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            511,
+            608
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            511,
+            382
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            551,
+            627
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            551,
+            589
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            551,
+            444
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@263": {
+      "sheet_sha256": "c59f1cfff1b7ea1ffaf88f81b6f19552e675ace982d6af436773ff36f3c029b3",
+      "render_sha256": "ffcd7a979d94f41bd878f5b6ac974447fc69ced0670a846feb2f22debd12e83e",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            246,
+            601
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            246,
+            572
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            246,
+            441
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            246,
+            410
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            501,
+            711
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            501,
+            575
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            501,
+            397
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            501,
+            333
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            541,
+            685
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            541,
+            639
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            541,
+            416
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            541,
+            379
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            541,
+            313
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            541,
+            276
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@264": {
+      "sheet_sha256": "56b6b6dd197f4c36f2e818490c7b86f69f1b7c1f338d00be89ac2d56cfb4596d",
+      "render_sha256": "e7269dd43fb535ed8e4663762d9e74e651737251f2548efffa2ac3420631b64c",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            257,
+            614
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "260",
+          "centre": [
+            257,
+            586
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "190",
+          "centre": [
+            257,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            257,
+            411
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            515,
+            738
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            515,
+            700
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            515,
+            660
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            515,
+            616
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            515,
+            405
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            515,
+            324
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            554,
+            758
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            554,
+            719
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            554,
+            636
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            554,
+            594
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            554,
+            382
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            554,
+            344
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            554,
+            302
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@265": {
+      "sheet_sha256": "973c9177924928b685ae6e1953bee5e2d35bc9a6352d0a6566ed0b65ea6678fb",
+      "render_sha256": "7de51b6958935fb09a4db3b8f6d06d6d5958942657a18a8f93e19e0af60e3675",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            272,
+            608
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "230",
+          "centre": [
+            272,
+            579
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "200",
+          "centre": [
+            272,
+            438
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            272,
+            406
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            528,
+            756
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            528,
+            711
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            528,
+            652
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            528,
+            605
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            528,
+            392
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            528,
+            349
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "185",
+          "centre": [
+            528,
+            303
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            568,
+            736
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "145",
+          "centre": [
+            568,
+            680
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            585
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            568,
+            446
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            568,
+            370
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            330
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@266": {
+      "sheet_sha256": "721ad1887ba8edec5af1cc2ad2f45b6e2256edcae8235b93345fe766bc819310",
+      "render_sha256": "31ec761c28a0370e22d697d2194e618dc3c894e715bb38d00ae6899392a00c91",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "205",
+          "centre": [
+            299,
+            468
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "235",
+          "centre": [
+            299,
+            439
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "205",
+          "centre": [
+            554,
+            596
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            554,
+            547
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            554,
+            480
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            554,
+            439
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            568,
+            503
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@267": {
+      "sheet_sha256": "00b6927dec45c7ea489942fd387fece4743de806def75d4b18a9e1c1394acc07",
+      "render_sha256": "47f8cca2467f1bbc5c6ad4dfdc881c75166dc94e8c21410203de013ed2ec2c91",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "175",
+          "centre": [
+            276,
+            610
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "215",
+          "centre": [
+            276,
+            580
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "220",
+          "centre": [
+            276,
+            434
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            276,
+            400
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "152",
+          "centre": [
+            539,
+            775
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "175",
+          "centre": [
+            539,
+            656
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            539,
+            615
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            539,
+            574
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            539,
+            390
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            539,
+            310
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            539,
+            269
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            580,
+            719
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            580,
+            595
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            580,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            580,
+            369
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            580,
+            331
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            580,
+            290
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            580,
+            218
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            580,
+            180
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@269": {
+      "sheet_sha256": "dc35e9d7b5783521e4889624e36fceab0e0730931b0ebaf98817121032ca350c",
+      "render_sha256": "13677b0469ecdb200c4d279396f92582e8ac519aaee672c47c79f0f0c2e6aa3a",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "175",
+          "centre": [
+            274,
+            612
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "215",
+          "centre": [
+            274,
+            583
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "235",
+          "centre": [
+            274,
+            443
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            274,
+            410
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            532,
+            697
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            532,
+            655
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            532,
+            575
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            532,
+            320
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            572,
+            716
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            572,
+            677
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            572,
+            633
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            572,
+            595
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            572,
+            416
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "200",
+          "centre": [
+            572,
+            376
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            572,
+            300
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@271": {
+      "sheet_sha256": "7798d018160479fdd16b4dbd37b4440c7bd448e6048603797b2ac0c307e033ab",
+      "render_sha256": "2c512c326ed1fb627a917f97d756dfd3f827fce85078bc69cdffd6813d084ed0",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            266,
+            601
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            266,
+            572
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            528,
+            697
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "165",
+          "centre": [
+            528,
+            649
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            756
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            568,
+            719
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "115",
+          "centre": [
+            568,
+            673
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "123",
+          "centre": [
+            568,
+            622
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            568,
+            586
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "120",
+          "centre": [
+            568,
+            443
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            568,
+            404
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            568,
+            365
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@272": {
+      "sheet_sha256": "d7df711e0c76130e9e42c644106aae4aa06a0b11c0949ae688a299fff230914a",
+      "render_sha256": "98703c5d6121581726428f255806cbaa09050402baf6787a47c789b1d3f4eda8",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "180",
+          "centre": [
+            300,
+            612
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "195",
+          "centre": [
+            300,
+            581
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            300,
+            447
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "210",
+          "centre": [
+            300,
+            418
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "265",
+          "centre": [
+            300,
+            373
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            567,
+            778
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "105",
+          "centre": [
+            567,
+            738
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            567,
+            666
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            567,
+            621
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            567,
+            580
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            567,
+            432
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            567,
+            394
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            567,
+            347
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            567,
+            302
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            567,
+            262
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "110",
+          "centre": [
+            567,
+            219
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    }
+  }
+}
