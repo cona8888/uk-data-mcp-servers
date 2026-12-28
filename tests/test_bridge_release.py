@@ -81,3 +81,33 @@ def test_changes_to_the_release_and_model_are_detected():
     for key in release.RELEASE:
         with pytest.raises(ValueError):
             u.verify_version({**release.RELEASE, key: "modified"}, release.RELEASE)
+
+
+def test_unit_bearing_sketch_without_a_line_still_needs_callout_evidence():
+    item = {
+        "method": "ocr",
+        "kind": "unassigned",
+        "value_mm": "25",
+        "unit": "mm",
+        "review_required": True,
+        "page": 1,
+        "printed_unit": "mm",
+        "unit_basis": "value",
+        "label": "Inspection callout",
+        "context": "Confirm which leader applies.",
+        "bbox": [50, 60, 60, 70],
+        "label_bbox": [40, 30, 70, 45],
+    }
+    assert u.scan.check_trace(item)["kind"] == "unassigned"
+    for change in [
+        {"label": ""},
+        {"unit_basis": "label"},
+        {"method": "layout"},
+        {"context": ""},
+        {"label_bbox": []},
+        {"label_bbox": [0, 2, 5, 1]},
+        {"printed_unit": "m"},
+    ]:
+        with pytest.raises(ValueError):
+            u.scan.check_trace({**item, **change})
+    assert u.scan.check_trace({**item, "method": "layout", "line_bbox": [8, 60, 97, 61]})

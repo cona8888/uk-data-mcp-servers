@@ -525,7 +525,24 @@ def check_trace(item):
             "Missing unit note",
         )
     if item["kind"] == "unassigned":
-        nh.require(item.get("line_bbox"), "Missing reference line")
+        # A unit-bearing pair on a labelled inspection detail can be read
+        # without identifying the feature or tracing an individual leader.
+        # Require the visible label, explicit unit and number box instead.
+        box = item.get("line_bbox")
+        if not box and item["unit_basis"] == "value" and item["method"] == "ocr":
+            nh.require(
+                item.get("label") and item.get("context") and item.get("printed_unit") == "mm",
+                "Missing reference line or callout context",
+            )
+            box = item.get("label_bbox")
+        nh.require(box and len(box) == 4, "Missing reference line or callout label")
+        left, top, right, bottom = box
+        nh.require(
+            all(type(n) is int for n in box)
+            and 0 <= left < right <= 1000
+            and 0 <= top < bottom <= 1000,
+            "Invalid dimension evidence",
+        )
     elif not item.get("also_in_text"):
         nh.require(item.get("label_bbox"), "Missing label")
     return {k: item[k] for k in ("kind", "value_mm", "bbox", "method", "unit_basis")}
