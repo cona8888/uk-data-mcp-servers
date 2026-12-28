@@ -89,7 +89,52 @@ def test_no_note_no_number_even_if_the_image_is_clear(monkeypatch):
     assert not result
 
 
+def test_reduced_note_fallback_needs_both_complete_reads_and_no_competing_unit(monkeypatch):
+    text = "Not to Scale. Dimensions in (mm)"
+
+    def words(phrase):
+        return [
+            Word(t, 911 + i * 45, 721, 951 + i * 45, 734, 93) for i, t in enumerate(phrase.split())
+        ]
+
+    for first, last, accept in [
+        ("", text, True),
+        ("", "", False),
+        ("", text + " unless indicated", False),
+        (text.replace("(mm)", "(m)"), text, False),
+        ("Except: " + text, text, False),
+    ]:
+        answers = iter([words(first), words(text), words(last)])
+        monkeypatch.setattr(survey.ocr, "tess_words", lambda *_: next(answers))
+        with Image.new("L", (1200, 850), 255) as img:
+            assert bool(survey._note(img, None)) == accept
+
+
+def test_tight_crop_vetoes_a_tick_misread_as_a_digit(monkeypatch):
+    for token, confidence, approve in [("415", 97, False), ("115", 65, False), ("115", 98, True)]:
+        reads = iter([("115", 96), (token, confidence), ("115", 94)])
+
+        def ocr(*_):
+            value, confidence = next(reads)
+            return [Word(value, 15, 16, 74, 60, confidence)]
+
+        monkeypatch.setattr(survey.ocr, "tess_words", ocr)
+        with Image.new("L", (55, 36), 255) as im:
+            assert survey._confirm(im, (10, 4, 39, 21), None, "115") is approve
+
+
+def test_reduced_number_still_requires_complete_separate_digits():
+    with Image.new("L", (180, 60), 255) as im:
+        draw = ImageDraw.Draw(im)
+        for x in (72, 83, 94):
+            draw.rectangle((x, 24, x + 6, 36), fill=0)
+        assert survey._row_below(im, 20, 65, 108, 13) == (72, 24, 101, 37)
+        draw.rectangle((80, 34, 81, 36), fill=0)
+        assert survey._row_below(im, 20, 65, 108, 13) is None
+
+
 def test_conflict_discards_both_readings(monkeypatch):
+    monkeypatch.setattr(survey, "_confirm", lambda *_: True)
     monkeypatch.setattr(
         survey,
         "_regions",
@@ -104,6 +149,15 @@ def test_conflict_discards_both_readings(monkeypatch):
     with Image.new("L", (1200, 800), 255) as view:
         assert survey._figures(view, None, (0, 0, 1000, 1000), 270, issues) == []
     assert issues == ["inset_conflict"]
+
+
+def test_two_views_are_required_below_the_rule_on_reductions(monkeypatch):
+    box, line = (307, 107, 335, 118), (296, 97, 347, 121)
+    monkeypatch.setattr(survey, "_regions", lambda *_: [(box, line)])
+    monkeypatch.setattr(survey, "_number", lambda *_: "415")
+    monkeypatch.setattr(survey, "_confirm", lambda *_: False)
+    with Image.new("L", (1200, 800), 255) as view:
+        assert survey._figures(view, None, (0, 0, 1000, 1000), 270, []) == []
 
 
 def test_repeat_cannot_score_twice_and_locations_must_match():

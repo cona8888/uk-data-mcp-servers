@@ -75,6 +75,49 @@ def test_disagreement_low_confidence_and_nearby_text_are_rejected(monkeypatch, o
         assert not stamp._phrasing(row, None)
 
 
+def inset_box(img, x, *, closed=True):
+    dr = ImageDraw.Draw(img)
+    if closed:
+        dr.rectangle((x, 120, x + 88, 164), outline=0)
+    else:
+        dr.line((x, 120, x + 88, 120), fill=0)
+    for a, b in ((9, 15), (18, 24), (34, 40), (44, 50), (53, 55), (58, 66), (70, 78)):
+        dr.rectangle((x + a, 125, x + b, 134), fill=0)
+    for y in (141, 149, 156):
+        dr.rectangle((x + 6, y, x + 68, y + 2), fill=0)
+
+
+def test_reduced_certification_form_requires_a_single_closed_frame(monkeypatch):
+    monkeypatch.setattr(ocr, "tess_words", lambda *_: reading())
+    with Image.new("L", (900, 600), 255) as img:
+        inset_box(img, 475, closed=False)
+        assert stamp.embedded(img, None) is None
+        inset_box(img, 475)
+        assert stamp.embedded(img, None) == (475, 120, 564, 165)
+        inset_box(img, 235)
+        assert stamp.embedded(img, None) is None
+
+
+def test_reduced_certification_form_rejects_any_extra_word(monkeypatch):
+    monkeypatch.setattr(ocr, "tess_words", lambda *_: [Word("NOT", 1, 2, 13, 18, 99), *reading()])
+    with Image.new("L", (900, 600), 255) as img:
+        inset_box(img, 475)
+        assert stamp.embedded(img, None) is None
+
+
+def test_inset_result_survives_skipping_the_full_page(monkeypatch):
+    phrase = {"source_text": "AS BUILT", "bbox": [452, 520, 509, 547], "method": "inset_ocr"}
+
+    def embed(data, issues, *, reader, result):
+        result["stamp"] = phrase
+        issues.append("no_full_scan")
+
+    monkeypatch.setattr(worker, "_pdf", embed)
+    result = worker.run(b"%PDF-placeholder", (time.monotonic(), time.process_time()))
+    assert result["issues"] == ["no_full_scan"]
+    assert result["stamp"] == phrase
+
+
 def test_crowded_rectangles_are_bounded_and_partial(monkeypatch):
     with Image.new("L", (4800, 240), 0) as ink:
         d = ImageDraw.Draw(ink)

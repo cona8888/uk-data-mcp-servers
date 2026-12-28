@@ -209,7 +209,8 @@ def run(data, started):
             if reader.version:
                 result["engine"] = reader.version
             if result["footer"] or "check_render_limit" in issues or "no_full_scan" in issues:
-                issues.append("stamp_not_checked")
+                if not result["stamp"]:
+                    issues.append("stamp_not_checked")
                 return result
         else:
             issues.append("no_pdf_footer")

@@ -141,6 +141,75 @@ def _phrasing(row, api):
     return True
 
 
+def _boxes(mask):
+    """Small, taller forms with room for lines below a heading."""
+    bars = _sides(mask)
+    proposals = 0
+    for j, (x, t, r, b) in enumerate(bars):
+        h = b - t
+        if not 42 <= h <= 100 or r - x > 5 or t < 8 or b + 8 > mask.height:
+            continue
+        for u, y, v, z in bars[j + 1 :]:
+            if u - x > 2.5 * h:
+                break
+            if v - u > 5 or not 1.52 * h < v - x < 2.36 * h or max(abs(t - y), abs(b - z)) > 6:
+                continue
+            proposals += 1
+            if proposals > 240:
+                raise ocr._DenseArea("Crowded inset")
+            with mask.crop((r, t - 8, u, b + 8)) as patch:
+                rules = [(i, q) for i, q in bands(profile(patch), 167) if q - i < 5]
+            top = [i for i, _ in rules if 3 < i < 14]
+            end = [q for _, q in rules if h + 3 < q < h + 14]
+            if top and end and 1.67 < (v - x) / (end[0] - top[0]) < 2.24:
+                yield x, t - 8 + top[0], v, t - 8 + end[0]
+
+
+def _heading(image, rect):
+    x, t, r, b = rect
+    h = b - t
+    mask = image.crop((x + 3, t + 3, r - 3, b - 2)).point(lambda c: 255 if c < 148 else 0)
+    rows = bands(profile(mask), 42, 1)
+    if not 3 <= len(rows) <= 6:
+        return
+    y, z = rows[0]
+    if not 0.14 * h < z - y < 0.31 * h or y > 0.15 * h or rows[1][0] - z < 2:
+        return
+    if any(end - start >= z - y for start, end in rows[1:]):
+        return
+    # Reserve margins around both words. Require the main gap after
+    # the short first word. Do not read a substring of a long status.
+    cols = bands(profile(mask.crop((0, y, mask.width, z)), True), 30)
+    if not cols or cols[0][0] < 3 or cols[-1][1] < 0.83 * mask.width:
+        return
+    if not any(
+        0.20 * mask.width < end < 0.33 * mask.width and start - end >= 0.06 * mask.width
+        for (_, end), (start, _) in zip(cols, cols[1:], strict=False)
+    ):
+        return
+    return x + 5, t + 1 + y, r - 5, t + 5 + z
+
+
+def embedded(image, api):
+    """Return at most one frame, without reading any of the details below."""
+    if not 700 <= image.width <= 1500 or not 1.22 <= image.width / image.height <= 1.8:
+        return
+    found = None
+    for level in (163, 184):
+        ink = image.point(lambda v, limit=level: 255 if v < limit else 0)
+        for frame in _boxes(ink):
+            if found and max(abs(a - b) for a, b in zip(found[0], frame, strict=True)) < 5:
+                continue
+            if box := _heading(image, frame):
+                if found:
+                    return
+                found = frame, box
+    if found:
+        with image.crop(found[1]) as row:
+            if _phrasing(row, api):
+                return found[0]
+
+
 def find(image, api):
     """Inspect complete frames on the right and return at most one located phrase."""
     w, h = image.size

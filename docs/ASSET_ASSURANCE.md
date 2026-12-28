@@ -143,6 +143,16 @@ tick marks with the original. The figures describe local details of two
 elevations. Do not add them, assign them to the whole bridge or treat
 them as current surveyed dimensions.
 
+On small scans a tick can run into the first digit. In the archive
+check, small labels below the line get three further readings with a
+tighter crop. If the views disagree, the figure stays out. See the
+[viaduct results](validation/bridge-review.md#further-drawings).
+
+On a reduced landscape drawing, the check can also locate a boxed
+**AS BUILT** heading above smaller certification lines. It reads the
+heading only. Inspect the full stamp, any strike-through, the current
+issue and the register before relying on the record.
+
 * A ProjectWise footer can identify one sheet of a multi-sheet submission.
   Check the number after “Drawing No.” below the frame against the
   title and the register. The PDF may contain covered or outdated text.

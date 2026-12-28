@@ -318,6 +318,16 @@ def _scan(page, reader, result, frame):
                         break
                     if value := _width(img, view, api, area, clockwise, rule):
                         result.setdefault("printed_leads", []).append(value)
+        if not (result.get("printed_leads") or result.get("caption")):
+            from . import _short_stamp
+
+            if frame_box := _short_stamp.embedded(img, api):
+                result["stamp"] = {
+                    "method": "inset_ocr",
+                    "page": 1,
+                    "source_text": "AS BUILT",
+                    "bbox": _map(area, img.size, frame_box),
+                }
 
 
 def inspect(page, layer, reader, result):

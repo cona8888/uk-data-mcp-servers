@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import re
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 from .assurance import recognition as ocr
 from .assurance.ruled_scans import bands, profile
@@ -51,10 +51,26 @@ def _image(page):
 
 def _note(view, api):
     """Require the full, unqualified line twice in the title area."""
-    checked = []
     readings = ((0.585, 0.765, 0.91, 2), (0.625, 0.798, 0.91, 3))
     if view.height < 1000:
         readings = ((0.610, 0.819, 0.885, 1.6), (0.600, 0.810, 0.873, 1.5))
+    try:
+        note = _read_note(view, api, readings)
+        if note or view.height >= 1000:
+            return note
+        # A faint small title often breaks into words at the first sampling
+        # grid. Re-read the full line. Both views must include its margins.
+        return _read_note(view, api, ((0.67, 0.81, 0.884, 2), (0.7, 0.823, 0.879, 3.3)))
+    except _ConflictingNote:
+        return None
+
+
+class _ConflictingNote(Exception):
+    """A tighter crop cannot resolve competing units or a qualification."""
+
+
+def _read_note(view, api, readings):
+    checked = []
     for left, top, bottom, scale in readings:
         rect = (
             round(left * view.width),
@@ -73,11 +89,19 @@ def _note(view, api):
         for row in lines(words):
             # An abraded crossbar in the heading is common. Keep the actual
             # instruction verbatim and never drop a qualification or exclusion.
-            if len(row) == 7 and re.fullmatch(r"No[ti]e:", row[0].text, re.I):
+            if len(row) == 7 and re.fullmatch(r"No(?:t|i|it)e:", row[0].text, re.I):
                 row = row[1:]
             text = join(row)
+            phrase = re.fullmatch(r"Not to Scale\. Dimensions in \(mm\)\.?", text.text, re.I)
+            if not phrase and (
+                re.search(r"\bdimensions\s+in\s+\(?(?:m|cm|in|ft)\b", text.text, re.I)
+                or re.search(r"\b(?:except|unless|excluding|only)\b", text.text, re.I)
+                or re.search(r"Not to Scale\. Dimensions in \(mm\)", text.text, re.I)
+                or re.fullmatch(r"Scale\. Dimensions in \(mm\)\.?", text.text, re.I)
+            ):
+                raise _ConflictingNote
             if (
-                re.fullmatch(r"Not to Scale\. Dimensions in \(mm\)\.?", text.text, re.I)
+                phrase
                 and text.confidence >= 76
                 and min(w.confidence for w in row[-3:]) >= 88
                 and text.left > rect[0] + 6
@@ -85,12 +109,15 @@ def _note(view, api):
                 and 8 <= text.height <= 30
             ):
                 notes.append(text)
-        if len(notes) != 1:
+        if len(notes) > 1:
+            raise _ConflictingNote
+        if not notes:
             return
         checked.append(notes[0])
     a, b = checked
     if a.text == b.text and abs(a.cx - b.cx) + abs(a.cy - b.cy) < 3:
         return a
+    raise _ConflictingNote
 
 
 def _tick(pixels, x, y, h, direction=1):
@@ -196,6 +223,60 @@ def _number(im, box, api):
     return token
 
 
+def _row_below(view, y, a, b, h):
+    """Read a short row immediately below a pair of ticks on a reduced drawing."""
+    if h >= 16 or not 2 * h <= b - a < 6 * h:
+        return
+    # A descending slash can touch the top of the last digit. Find intact,
+    # separated strokes. Never fill gaps, erase a witness or change the
+    # source used to read the number. Keep short strokes between digits.
+    for shift, level in ((2, 144), (3, 121), (3, 146), (2, 118), (4, 124)):
+        t = y + shift
+        mask = view.crop((a + 1, t, b - 1, y + int(1.56 * h))).point(
+            lambda c, limit=level: 255 if c < limit else 0
+        )
+        n = mask.width
+        chars = []
+        for i, j in bands(profile(mask, True), 4):
+            _, top, _, bottom = mask.crop((i, 0, j, mask.height)).getbbox()
+            if (j <= 0.42 * h or i >= n - 0.42 * h) and bottom < 0.31 * h:
+                continue
+            if i >= n - 2 or j <= 2:
+                continue
+            chars.append((i, j, top, bottom))
+        if not 3 <= len(chars) <= 4:
+            continue
+        if any(
+            z > 0.33 * h or not 0.70 * h <= q - z <= 1.21 * h or not 0.18 * h <= j - i <= 0.91 * h
+            for i, j, z, q in chars
+        ):
+            continue
+        if any(
+            right[0] - left[1] > 0.535 * h for left, right in zip(chars, chars[1:], strict=False)
+        ):
+            continue
+        u, v = chars[0][0], chars[-1][1]
+        end = max(c[3] for c in chars)
+        if abs(u + v - n) <= 0.46 * h and end < mask.height:
+            return a + 1 + u, t + min(c[2] for c in chars), a + 1 + v, t + end
+
+
+def _confirm(view, box, api, token):
+    """Compare the original three reads to three tight, unaltered digit crops.
+
+    A witness near the first digit can make a 1 look like a 4 at every
+    scale when the surrounding tick is in the image.
+    """
+    with view.crop(box) as digits:
+        for height, ratio, mode in ((42, 1, 7), (47, 1.08, 8), (56, 0.95, 6)):
+            size = round(digits.width * height * ratio / digits.height), height
+            with digits.resize(size, Image.Resampling.LANCZOS) as tile:
+                words = ocr.tess_words(api, ImageOps.expand(tile, 16, 255), ocr.PAGE, mode)
+            if len(words) != 1 or words[0].text != token or words[0].confidence < 85:
+                return False
+    return True
+
+
 def _map(area, view, rect, turn):
     """Return original sheet coordinates, in thousandths of the displayed page."""
     x, y, r, b = area
@@ -228,12 +309,22 @@ def _regions(view, h):
             yield box, (a - 2, min(box[1] - 3, y - h // 2), b + 2, max(y + h // 2, box[3] + 3))
 
 
+def _candidates(view, h):
+    for box, line in _regions(view, h):
+        # A label below the line is close to the diagonal at the right.
+        yield box, line, h < 16 and box[1] - line[1] >= h // 2
+    if h < 16:
+        for y, a, b in _pairs(view, h, -1):
+            if box := _row_below(view, y, a, b, h):
+                yield box, (a - 2, y - h // 2, b + 2, box[3] + 3), True
+
+
 def _figures(view, api, area, turn, issues):
     h = round(view.height * 0.0147)
     checks = 0
     found = {}
     seen = set()
-    for box, line in _regions(view, h):
+    for box, line, close in _candidates(view, h):
         if box in seen:
             continue
         seen.add(box)
@@ -242,6 +333,8 @@ def _figures(view, api, area, turn, issues):
             break
         checks += 1
         if token := _number(view, box, api):
+            if close and not _confirm(view, box, api, token):
+                continue
             centre = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
             key = next(
                 (p for p in found if abs(p[0] - centre[0]) + abs(p[1] - centre[1]) < h), centre
