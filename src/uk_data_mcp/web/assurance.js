@@ -473,6 +473,17 @@
     }
     return response;
   }
+  // The first successful check pins the sheet, even after a stopped main read.
+  function matchesSheet(source, result) {
+    const body = source.body, original = result?.source_document;
+    return Boolean(result?.sha256 && (!source.sha || source.sha === result.sha256) &&
+      (!body.file || (original?.page === body.page && original.sha256 &&
+        (!body.digest || body.digest === original.sha256))));
+  }
+  function rememberSheet(source, result) {
+    if (source.body.file) source.body.digest = result.source_document.sha256;
+    source.sha = result.sha256;
+  }
   async function pdfBytes(file) {
     if (!file?.size || file.size > 3 * MiB) throw new Error("Choose a non-empty PDF or single-page TIFF up to 3 MiB.");
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -645,7 +656,7 @@
     try {
       const result = await (await post("selection", {...source.body, selection})).json();
       if (source !== zoomSource) return;
-      if (result.page !== page || !result.preview_png || (source.sha && source.sha !== result.sha256)) {
+      if (result.page !== page || !result.preview_png || !matchesSheet(source,result)) {
         throw new Error("Could not verify this page. Read the original file again.");
       }
       if (read) return showReadings(result);
@@ -653,7 +664,7 @@
       image.src = "data:image/png;base64," + result.preview_png;
       await image.decode();
       if (source !== zoomSource) return;
-      source.sha = result.sha256;
+      rememberSheet(source,result);
       overview = {page, image};
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
@@ -822,9 +833,10 @@
     }
     get("bridge").hidden = false;
   }
-  async function crossCheck(incomplete = "") {
+  async function crossCheck() {
     if (active || get("mode").value !== "extract") return;
     const id = generation, previous = zoomSource?.example ? null : zoomSource;
+    const incomplete = previous?.failure;
     // Preserve an existing discrepancy on this sheet if a re-read stops.
     // resetView already clears both sets of readings on a file or page change.
     const hadResult = previous?.sha && !get("bridge").hidden && !get("dimension-conflict").hidden;
@@ -836,25 +848,24 @@
       if (id !== generation) return;
       const result = await (await post("bridge",payload)).json();
       if (id !== generation) return;
-      if (result.kind !== "bridge_scan_review" || !result.sha256 || !result.overview ||
-          (previous?.sha && previous.sha !== result.sha256) ||
-          (payload.file && (result.source_document?.page !== payload.page ||
-          !result.source_document.sha256 || (payload.digest && payload.digest !== result.source_document.sha256)))) {
+      if (result.kind !== "bridge_scan_review" || !result.overview ||
+          !matchesSheet(previous || {body:payload},result)) {
         throw new Error("Could not verify this working sheet. Choose the original file again.");
       }
       const image = new Image();
       image.src = "data:image/png;base64," + result.overview;
       await image.decode();
       if (id !== generation) return;
+      if (previous) rememberSheet(previous,result);
       clearBridge();
       drawBridge(result,image);
-      if (incomplete) message("Standard read unavailable",incomplete + " Only the bridge check is shown.",true);
+      if (incomplete) message("Standard read unavailable",incomplete + " The bridge check is separate. No standard figures are available.",true);
       else get("message").hidden = true;
     } catch (e) {
       if (id === generation) {
         const suffix = hadResult && !get("bridge").hidden ?
           " The earlier bridge check is still displayed." : "";
-        if (incomplete) message("Both checks unavailable",incomplete + " " + e.message,true);
+        if (incomplete) message("Standard and bridge checks unavailable",incomplete + " " + e.message,true);
         else message("Bridge check unavailable",e.message + suffix,true);
       }
     } finally {
@@ -872,16 +883,19 @@
     try {
       const result = await (await post("archive", body)).json();
       if (id !== generation || source !== zoomSource) return;
-      if (result.kind !== "archive_marks" || !result.sha256 ||
-          (source.sha && result.sha256 !== source.sha) ||
-          (body.file && (result.source_document?.page !== body.page ||
-            !result.source_document.sha256 || (body.digest && body.digest !== result.source_document.sha256)))) {
+      if (result.kind !== "archive_marks" || !matchesSheet(source,result)) {
         throw new Error("Could not verify this working sheet. Choose the original file again.");
       }
-      if (body.file) body.digest = result.source_document.sha256;
-      source.sha = result.sha256;
+      rememberSheet(source,result);
       const hit = result.footer || result.stamp || result.wording;
       panel.replaceChildren();
+      if (source.failure) {
+        const original = result.source_document;
+        panel.append(make("p","Separate archive check. The standard read failed and no CSV is available.","exception"));
+        if (original) panel.append(make("p","Source page " + original.page + " of " + original.pages +
+          " · Original SHA-256 " + original.sha256,"hash"));
+        panel.append(make("p","Sheet SHA-256 " + result.sha256,"hash"));
+      }
       if (hit) {
         const title = result.footer ? "ProjectWise footer" :
           result.wording ? "Possible record wording" : "Possible stamp wording";
@@ -971,7 +985,7 @@
     const requestId = resetView(), mode = get("mode").value;
     const both = !sample && mode === "extract" && get("also-bridge").checked;
     const archive = !sample && mode === "extract" && get("also-archive").checked;
-    let incomplete = "", retryBridge = false;
+    let followUp = null;
     busy(true);
     message("Checking the documents…", "Reading the source on this computer. Scans can take a few seconds.");
     try {
@@ -990,18 +1004,17 @@
         zoomSource = {body, example:sample};
         get("zoom-page").max = body.file ? "1" : "12";
       }
+      if (mode === "extract") followUp = zoomSource;
       const response = await post(mode === "extract" ? "extract" : "review", body);
       const result = await response.json();
       if (requestId !== generation) return;
       get("message").hidden = true;
       if (mode === "extract") {
-        if (body.file) {
-          if (result.source_document?.page !== body.page || !result.source_document.sha256) {
-            throw new Error("Could not verify the selected PDF page.");
-          }
-          body.digest = result.source_document.sha256;
+        if (!matchesSheet(zoomSource,result)) {
+          zoomSource = null;
+          throw new Error("Could not verify the selected drawing. Choose the original file again.");
         }
-        zoomSource.sha = result.sha256;
+        rememberSheet(zoomSource,result);
         zoomSource.references = [];
         zoomSource.turns = new Map();
         for (const {page, problem} of result.problems) {
@@ -1012,7 +1025,6 @@
         get("trace").hidden = false;
         get("trace-note").textContent = result.limitations[0];
         get("sources").replaceChildren(drawSource(result, true));
-        retryBridge = both;
         if (result.dimensions?.length) {
           lastRequest = body;
           zoomSource.reviewDigest = response.headers.get("X-Dimensions-SHA256");
@@ -1039,17 +1051,14 @@
         zoomSource = source;
         get("zoom-area").hidden = !source;
         message("Review unavailable", e.message, true);
-        if (both && source?.body && !source.sha) {
-          incomplete = e.message || "Standard read failed.";
-          retryBridge = true;
-        }
+        if (source) source.failure = e.message || "Standard read failed.";
       }
     } finally {
       busy(false);
     }
-    const saved = zoomSource;
-    if (retryBridge && (requestId === generation || incomplete)) await crossCheck(incomplete);
-    if (archive && requestId === generation && saved?.sha && saved === zoomSource) {
+    if (!followUp || followUp !== zoomSource) return;
+    if (both) await crossCheck();
+    if (archive && followUp === zoomSource) {
       get("archive-panel").open = true;
       await archiveCheck();
     }

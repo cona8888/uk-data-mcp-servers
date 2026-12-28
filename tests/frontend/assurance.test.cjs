@@ -83,6 +83,7 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null)
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
+      if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
       return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:isolated[2]==="archive"?archive:fields),limitations:["Check"], source_document:{
@@ -897,7 +898,7 @@ test("A bridge-only result after a failed read never conceals the failed call",a
     assert.equal(requests.at(-2).url,"/api/assurance/extract");
     assert.equal(requests.at(-1).url,"/api/assurance/bridge");
     assert.match(n.message.textContent,/First read stopped/);
-    assert.match(n.message.textContent,bothFailed?/Limit exceeded/:/Only the bridge check/);
+    assert.match(n.message.textContent,bothFailed?/Limit exceeded/:/bridge check is separate/);
     assert.equal(n["dimension-export"].hidden,true);
     assert.equal(n.bridge.hidden,bothFailed);
     assert.equal(n.trace.hidden,true);
@@ -919,4 +920,87 @@ test("Do not cross-check a demo, missing file or a changed sheet",async()=>{
   assert.equal(n.trace.hidden,false);
   assert.equal(n.bridge.hidden,true);
   assert.equal(n["dimension-conflict"].hidden,true);
+});
+
+test("Requested archive checks survive a stopped standard or bridge read",async()=>{
+  for (const page of [null, 53]) for (const bridge of ["off","ok","stopped"]) {
+    const {n,requests,mode,faults}=await harness();
+    await mode("extract");
+    n.pdf.files=[file("Report")];
+    if (page) n["source-page"].value=String(page);
+    n["also-archive"].checked=true;
+    n["also-bridge"].checked=bridge!=="off";
+    faults.push("First read stopped");
+    if (bridge==="stopped") faults.push("Bridge stopped");
+    await n.single.emit("submit");
+    const path="/api/assurance/"+(page?"page/53/":"");
+    assert.equal(requests.at(-1).url,path+"archive");
+    assert.equal(requests.filter(r=>r.url===path+"archive").length,1);
+    assert.match(n.message.textContent,/First read stopped/);
+    if (bridge==="stopped") assert.match(n.message.textContent,/Bridge stopped/);
+    assert.equal(n.bridge.hidden,bridge!=="ok");
+    assert.equal(n["archive-panel"].open,true);
+    assert.match(n["archive-results"].textContent,/ProjectWise footer/);
+    assert.match(n["archive-results"].textContent,/Sheet SHA-256 abc/);
+    assert.match(n["archive-results"].textContent,/no CSV is available/);
+    if (page) assert.match(n["archive-results"].textContent,/Source page 53 of 64/);
+    assert.equal(n["dimension-export"].hidden,true);
+    assert.equal(n.trace.hidden,true);
+    if (page) {
+      assert.equal(requests.at(-1).headers["X-Document-SHA256"],
+        bridge==="ok"?"source-fingerprint":undefined);
+      await n["bridge-read"].click();
+      assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+      assert.match(n.message.textContent,/First read stopped/);
+      n["source-page"].value="12";
+      await n["source-page"].emit("input");
+      assert.equal(n["archive-results"].textContent,"");
+      assert.equal(n.bridge.hidden,true);
+    }
+  }
+});
+
+test("Hold conflicting archive results after a bridge-only recovery",async()=>{
+  const wrong={kind:"archive_marks",sha256:"different",issues:[],
+    footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
+  const {n,mode,faults}=await harness(drawing,reviewDigest,wrong);
+  await mode("extract");
+  n.pdf.files=[file("Report")];
+  n["also-archive"].checked=true;
+  n["also-bridge"].checked=true;
+  faults.push("First read stopped");
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/First read stopped/);
+  assert.match(n["archive-results"].textContent,/Could not verify/);
+  assert.ok(!n["archive-results"].textContent.includes(raw));
+  assert.equal(n.bridge.hidden,false);
+  assert.equal(n["dimension-export"].hidden,true);
+});
+
+test("Keep archive and standard failures visible without exporting a partial result",async()=>{
+  const {n,mode,faults}=await harness();
+  await mode("extract");
+  n.pdf.files=[file("Report")];
+  n["also-archive"].checked=true;
+  faults.push("First read stopped","Archive unavailable");
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/First read stopped/);
+  assert.match(n["archive-results"].textContent,/Archive unavailable/);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(n["zoom-area"].hidden,false);
+});
+
+test("Do not retry an unverified first response on a selected report page",async()=>{
+  const {n,mode,requests}=await harness({...drawing,sha256:""});
+  await mode("extract");
+  n.pdf.files=[file("Report")];
+  n["source-page"].value="53";
+  n["also-archive"].checked=true;
+  n["also-bridge"].checked=true;
+  await n.single.emit("submit");
+  assert.match(n.message.textContent,/Could not verify/);
+  assert.equal(requests.at(-1).url,"/api/assurance/page/53/extract");
+  assert.equal(n["archive-results"].textContent,"");
+  assert.equal(n["zoom-area"].hidden,true);
+  assert.equal(n["dimension-export"].hidden,true);
 });

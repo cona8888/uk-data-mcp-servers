@@ -109,6 +109,12 @@ choose **Check archive marks**. The separate MCP tool `check_archive_marks`
 accepts one PDF sheet or TIFF in `pdf_base64` up to 3 MiB. Use the same
 working sheet as the main check. Compare its SHA-256 and original page.
 
+If the standard read stops, Groundwork still runs any separate checks
+you selected on the same input. The first successful response identifies
+the sheet for the other checks. The original error stays visible and
+CSV export stays off. A conflicting fingerprint blocks the second result.
+If the page itself cannot be verified, select the source again.
+
 To try the command line, save the [Ely to Littleport feasibility
 study](<https://eastcambs.gov.uk/sites/default/files/2024-11/Ely-Littleport%20Feasibility%20Study%202024%20reduced.pdf#page=84>)
 as `ely.pdf`. In a checkout with OCR installed, run
