@@ -56,7 +56,8 @@ def test_page_isolation_and_csv_through_mcp(client):
     assert doc["dimensions"][0]["value_mm"] == "2350"
     assert doc["page_count"] == 1 and "pdf_base64" not in doc
     assert "decision" not in doc
-    headers = {**HEADERS, "X-Document-SHA256": original}
+    digest = reply.headers[drawing_page.REVIEW_DIGEST]
+    headers = {**HEADERS, "X-Document-SHA256": original, drawing_page.REVIEW_DIGEST: digest}
     reply = client.post(PAGE + "dimensions", content=pdf, headers=headers)
     assert reply.status_code == 200
     rows = csv.DictReader(io.StringIO(reply.content.decode("utf-8-sig")))
@@ -65,6 +66,7 @@ def test_page_isolation_and_csv_through_mcp(client):
     assert row["page"] == "1" and row["source_sha256"] == expected
     assert row["source_page"] == "14" and row["source_pages"] == "14"
     assert row["source_document_sha256"] == original
+    assert digest == hashlib.sha256(reply.content).hexdigest()
     page = client.post(
         PAGE + "selection",
         content=pdf,
@@ -131,3 +133,63 @@ def test_sheet_size_still_limited(monkeypatch):
     monkeypatch.setattr("uk_data_mcp.assurance.drawing.MAX_PDF", 250)
     with pytest.raises(PageError, match="size"):
         copy_page(fixture(), 14)
+
+
+@pytest.mark.parametrize("single_page", [True, False])
+def test_recheck_cannot_silently_change_export(client, monkeypatch, single_page):
+    from uk_data_mcp.assurance import web
+
+    sha = hashlib.sha256(b"%PDF-verified").hexdigest()
+    drawing = {
+        "kind": "asset_drawing_extraction",
+        "dimensions": [
+            {
+                "kind": "width",
+                "page": 1,
+                "label": "Width",
+                "raw": "2.4m",
+                "printed_unit": "m",
+                "unit_basis": "value",
+                "value_mm": "2400",
+                "method": "ocr",
+                "bbox": [80, 240, 110, 260],
+            }
+        ],
+        "sha256": sha,
+        "problems": [],
+    }
+
+    async def read(tool, params):
+        assert tool == "extract_asset_drawing"
+        return drawing
+
+    monkeypatch.setattr(web, "_call", read)
+    monkeypatch.setattr(drawing_page, "_isolate", lambda *_: (14, b"%PDF-verified"))
+    if single_page:
+        url, args = PAGE, {"content": b"%PDF-original"}
+    else:
+        url, args = "/api/assurance/", {"json": {"pdf_base64": "JVBERi0="}}
+    headers = dict(HEADERS) if single_page else {}
+    first = client.post(url + "extract", headers=headers, **args)
+    key = drawing_page.REVIEW_DIGEST
+    headers[key] = first.headers[key]
+    response = client.post(url + "dimensions", headers=headers, **args)
+    assert response.status_code == 200
+    assert hashlib.sha256(response.content).hexdigest() == headers[key]
+    item = drawing["dimensions"][0]
+    for field, value in (
+        ("kind", "clearance"),
+        ("value_mm", "2430"),
+        ("bbox", [70, 240, 110, 260]),
+    ):
+        previous = item[field]
+        item[field] = value
+        changed = client.post(url + "dimensions", headers=headers, **args)
+        assert changed.status_code == 409 and "No CSV" in changed.json()["error"]
+        assert "content-disposition" not in changed.headers
+        item[field] = previous
+    drawing["problems"].append({"page": 1, "problem": "ocr_time_limit"})
+    assert client.post(url + "dimensions", headers=headers, **args).status_code == 409
+    # Non-browser clients can request an independent export.
+    del headers[key]
+    assert client.post(url + "dimensions", headers=headers, **args).status_code == 200

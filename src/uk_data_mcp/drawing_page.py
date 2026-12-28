@@ -7,10 +7,12 @@ import base64
 import csv
 import hashlib
 import io
+import json
 import subprocess
 import sys
 
 from starlette.responses import JSONResponse, Response
+from starlette.routing import Route
 
 from ._page_worker import MAX_PAGES, MAX_SOURCE
 from .assurance.drawing import MAX_PDF
@@ -74,6 +76,49 @@ def page_dimensions_csv(result, source) -> bytes:
     for row in rows:
         writer.writerow([*row, source["page"], source["pages"], source["sha256"]])
     return stream.getvalue().encode("utf-8-sig")
+
+
+REVIEW_DIGEST = "X-Dimensions-SHA256"
+
+
+def with_review_check(route: Route) -> Route:
+    """Bind the workspace CSV to the automatic figures the user actually saw.
+
+    OCR can run out of time at different positions on identical bytes. Compute
+    the digest from the exact same exporter, including warnings and provenance.
+    This needs no document cache or client-supplied rows. Direct API clients
+    can still request an independent export without a previous review.
+    """
+    if route.path not in ("/api/assurance/{action}", "/api/assurance/page/{page}/{action}"):
+        return route
+
+    async def checked(request):
+        response = await route.endpoint(request)
+        if response.status_code != 200:
+            return response
+        action = request.path_params["action"]
+        if action == "extract":
+            doc = json.loads(response.body)
+            if doc.get("kind") == "asset_drawing_extraction" and doc.get("dimensions"):
+                source = doc.get("source_document")
+                csv_data = page_dimensions_csv(doc, source) if source else dimensions_csv(doc)
+                response.headers[REVIEW_DIGEST] = hashlib.sha256(csv_data).hexdigest()
+        elif action == "dimensions" and REVIEW_DIGEST in request.headers:
+            if request.headers.getlist(REVIEW_DIGEST) != [
+                hashlib.sha256(response.body).hexdigest()
+            ]:
+                return JSONResponse(
+                    {
+                        "error": (
+                            "The recheck differs from the figures or warnings on screen. "
+                            "No CSV was saved. Read the drawing again and check the original."
+                        )
+                    },
+                    status_code=409,
+                )
+        return response
+
+    return Route(route.path, checked, methods=route.methods, name=route.name)
 
 
 def _export(result, source):

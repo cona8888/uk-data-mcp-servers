@@ -29,8 +29,10 @@ function response(body) {
       detail:raw,query:"Check the record"})),
   };
 }
-async function harness(inspect=drawing) {
+const reviewDigest = "c".repeat(64);
+async function harness(inspect=drawing, digest=reviewDigest) {
   const requests = [], downloads = [], faults = [];
+  const reviewHeaders = {get:key=>key==="X-Dimensions-SHA256" ? digest : null};
   class Element {
     constructor(tag) {
       this.tag = tag;
@@ -81,12 +83,14 @@ async function harness(inspect=drawing) {
       requests.push({url,...options});
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
-      return {ok:true, json:async()=>({...(isolated[2]==="bridge"?cross:fields),limitations:["Check"], source_document:{
+      return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:fields),limitations:["Check"], source_document:{
         page:Number(isolated[1]),pages:64,sha256:"source-fingerprint"}}),blob:async()=>file("export")};
     }
     assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
+    if (url.endsWith("/dimensions")) assert.equal(options.headers["X-Dimensions-SHA256"],reviewDigest);
+    else assert.equal(options.headers["X-Dimensions-SHA256"],undefined);
     requests.push({url,body});
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
     if (url.endsWith("bridge")) return {ok:true,json:async()=>cross};
@@ -96,7 +100,7 @@ async function harness(inspect=drawing) {
         issues:["different_readings"]})};
     }
     const result=url.endsWith("extract")?{...inspect,limitations:["Check source"]}:response(body);
-    return {ok:true, json:async()=>result, blob:async()=>file("example")};
+    return {ok:true, headers:reviewHeaders, json:async()=>result, blob:async()=>file("example")};
   };
   class Image {
     async decode() { this.naturalWidth=1500; this.naturalHeight=800; }
@@ -205,6 +209,7 @@ test("One page of a large PDF keeps its source through an area check and export"
   assert.equal(requests.at(-1).headers["X-Drawing-Selection"],'{"page":1}');
   await n.dimensions.click();
   assert.equal(requests.at(-1).url,"/api/assurance/page/36/dimensions");
+  assert.equal(requests.at(-1).headers["X-Dimensions-SHA256"],reviewDigest);
   assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
   assert.equal(requests.at(-1).body,pdf);
   assert.equal(requests.at(-1).headers["X-Drawing-Selection"],undefined);
@@ -391,6 +396,21 @@ test("Switching to a title example clears the private upload and reads only the 
     assert.equal(n.sources.children.at(-1).href,"/api/assurance/title-example/"+kind);
     assert.equal(n["dimension-export"].hidden,true);
     assert.equal(n.exports.hidden,true);
+  }
+});
+
+test("CSV stays unavailable if the result cannot be tied to the reviewed figures",async()=>{
+  for (const digest of [null,"","bad","f".repeat(65)]) {
+    const {n,mode,requests,downloads}=await harness({...drawing,dimensions:[
+      {page:1,kind:"width",label:"Width",raw:"2 m",value_mm:"2000"}
+    ]},digest);
+    await mode("extract");
+    await n["try-scan"].click();
+    const count=requests.length;
+    await n.dimensions.click();
+    assert.equal(requests.length,count);
+    assert.equal(downloads.length,0);
+    assert.match(n["dimensions-message"].textContent,/verify the review/);
   }
 });
 

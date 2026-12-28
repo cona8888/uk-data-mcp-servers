@@ -443,6 +443,12 @@
   async function post(action, payload) {
     const endpoint = payload.file ? "page/" + payload.page + "/" + action : action;
     const headers = {"Content-Type":payload.file ? "application/pdf" : "application/json"};
+    if (action === "dimensions") {
+      if (!/^[a-f0-9]{64}$/.test(zoomSource?.reviewDigest || "")) {
+        throw new Error("Could not verify the review. Reload Groundwork and read the drawing again.");
+      }
+      headers["X-Dimensions-SHA256"] = zoomSource.reviewDigest;
+    }
     if (payload.file && payload.selection) headers["X-Drawing-Selection"] = JSON.stringify(payload.selection);
     if (payload.file && payload.digest) headers["X-Document-SHA256"] = payload.digest;
     const response = await fetch("/api/assurance/" + endpoint, {
@@ -866,7 +872,8 @@
         zoomSource = {body, example:sample};
         get("zoom-page").max = body.file ? "1" : "12";
       }
-      const result = await (await post(mode === "extract" ? "extract" : "review", body)).json();
+      const response = await post(mode === "extract" ? "extract" : "review", body);
+      const result = await response.json();
       if (requestId !== generation) return;
       get("message").hidden = true;
       if (mode === "extract") {
@@ -890,10 +897,11 @@
         retryBridge = both;
         if (result.dimensions?.length) {
           lastRequest = body;
+          zoomSource.reviewDigest = response.headers.get("X-Dimensions-SHA256");
           get("dimension-export").hidden = false;
           const count = result.dimensions.length;
           get("dimensions-message").textContent = count + (count === 1 ? " figure" : " figures") +
-            " for manual review. The export rechecks the file and excludes images.";
+            " for manual review. The CSV must match these readings and warnings. Images are excluded.";
         }
         if (sample) {
           const link = make("a", "Open the fictional " + examples[sample] + " ↗", "file-link");

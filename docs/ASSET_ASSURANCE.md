@@ -52,6 +52,9 @@ You can also select one authorised PDF or single-page TIFF and click
    width, a pipe diameter and a foundation width can share one sheet.
    **Download dimensions CSV** re-reads that file locally. Each row includes
    the printed value, unit source, page, location, warnings and file fingerprint.
+   If a second OCR pass changes a figure or a warning in the export,
+   Groundwork blocks the download. Read the drawing again on its own
+   and check it against the original.
 4. Leave gaps open. Ask for the native issue, current transmittal or a
    clearer scan if the text is missing, conflicting or unclear.
 
