@@ -221,7 +221,7 @@ def _section_widths(image, engine, figures):
             )
 
 
-def _legacy(page, api, hits, figures, warnings, hints):
+def _legacy(page, api, hits, figures, warnings, hints, disputes=None):
     """Use the narrow amendment table before whole-image OCR on old plots.
 
     A matching history row is a review pointer only. It does not supply
@@ -249,7 +249,9 @@ def _legacy(page, api, hits, figures, warnings, hints):
     hints.append(history)
     warnings.extend(("check_revision_history", "check_frame_ocr"))
     with _scan_image(page) as view:
-        for item in scan_callouts.read(view, ocr, dim._candidate, _turned_box, note=notes[0]):
+        for item in scan_callouts.read(
+            view, ocr, dim._candidate, _turned_box, note=notes[0], disputes=disputes
+        ):
             if len(figures) >= MAX_PER_PAGE:
                 warnings.append("check_dimension_limit")
                 break
@@ -320,7 +322,7 @@ def _divided(page, api, hits, figures, warnings):
     return True
 
 
-def inspect(page, api, hits, figures, warnings, *, checked_scan=False, hints=None):
+def inspect(page, api, hits, figures, warnings, *, checked_scan=False, hints=None, disputes=None):
     """Append only completed independent readings, including on a soft OCR timeout."""
     if checked_scan:
         if not 1.2 < page.width / page.height < 1.85:
@@ -338,7 +340,7 @@ def inspect(page, api, hits, figures, warnings, *, checked_scan=False, hints=Non
                 if (
                     2400 <= wide <= 5200
                     and high <= wide / 4
-                    and _legacy(page, api, hits, figures, warnings, hints)
+                    and _legacy(page, api, hits, figures, warnings, hints, disputes)
                 ):
                     return
         if not _eligible(page):

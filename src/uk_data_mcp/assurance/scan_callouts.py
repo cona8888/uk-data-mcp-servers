@@ -679,7 +679,55 @@ def _regions(panel, parts, vertical, note, inset):
                 yield _span, box, y
 
 
-def read(image, ocr, candidate, turn_box, *, note=None, inset=None):
+def _damaged(panel, box):
+    """A missing label never supplies a measurement.
+
+    For a damaged figure test a larger, unthresholded crop against two
+    renderings of the isolated ink. Surface a disagreement only. Even
+    unanimous digits cannot supply the lost label or create a candidate.
+    """
+    x, y, r, b = box
+    h = b - y
+    if not (
+        9 <= h <= 17
+        and 1.85 * h < r - x < 3 * h
+        and x >= 6
+        and y >= 4
+        and r + 6 < panel.image.width
+        and b + 4 < panel.image.height
+    ):
+        return
+    outer = (x - 5, y - 3, r + 5, b + 3)
+    wider = [_single(_read(panel, outer, mode)) for mode in (_WIDE, _SHORT)]
+    first = _vote(wider, _MM, threshold=80)
+    if not first or len(first.text) != 4 or min(v.confidence for v in wider) < 70:
+        return
+    box = (x - 3, y - 2, r + 3, b + 2)
+    conflicts = []
+    for level in (111, 176):
+        detail = _binary(panel, box, level)
+        rect = (0, 0, detail.image.width, detail.image.height)
+        group = [_single(_read(detail, rect, mode)) for mode in (_PLAIN, ("original", 1.9, 1.9))]
+        other = _vote(group, _MM, threshold=82)
+        if not other or min(v.confidence for v in group) < 70:
+            continue
+        if (
+            other.text != first.text
+            and len(other.text) == len(first.text)
+            and sum(i != j for i, j in zip(first.text, other.text)) == 1
+        ):
+            conflicts.append(other.text)
+    if len(set(conflicts)) == 1:
+        return {
+            "method": "ocr",
+            "bbox": _evidence(panel, box),
+            "wide_read": first.text,
+            "isolated_read": conflicts[0],
+            "review_required": True,
+        }
+
+
+def read(image, ocr, candidate, turn_box, *, note=None, inset=None, disputes=None):
     """Yield page-space review evidence. Explicit metres are local to the figure."""
     if not inset and (not note or note["unit"] != "mm"):
         return
@@ -698,6 +746,12 @@ def read(image, ocr, candidate, turn_box, *, note=None, inset=None):
                 raise ValueError("Callout tile limit")
             item = func(panel, *args, candidate) if inset else func(panel, *args, candidate, note)
             if not item:
+                if disputes is not None and len(disputes) < 6 and func in {_caption, _road}:
+                    if issue := _damaged(panel, args[0]):
+                        issue["rotate_ccw"] = 270 if vertical else 0
+                        if vertical:
+                            issue["bbox"] = turn_box(issue["bbox"], 270)
+                        disputes.append(issue)
                 continue
             if vertical:
                 for name in ("bbox", "label_bbox", "line_bbox"):

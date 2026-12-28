@@ -4114,6 +4114,7 @@ class Reader:
         disputes = []
         frame_figures = []
         frame_checked = False
+        illustration = False
         hints = []
         issues = []
         ocr = None
@@ -4182,7 +4183,9 @@ class Reader:
                 hits.extend(wide_footer(sheet_words))
             # Broken PDF character maps can leave hundreds of selectable
             # punctuation marks where the oriented sheet actually has type.
-            garbled = (
+            from . import issue_panel
+
+            garbled = (not hits and issue_panel.damaged(glyphs_all, sheet_words, aspect)) or (
                 not allow_ocr
                 and not hits
                 and aspect > 1.13
@@ -4342,7 +4345,40 @@ class Reader:
                 else:
                     extra, warnings = [], []
                     try:
-                        if allow_ocr and not sheet_words:
+                        if not hits and (garbled or (raster and allow_ocr)):
+                            from . import issue_panel
+
+                            if garbled:
+                                warnings.append("verify_image_text")
+                            extra.extend(issue_panel.read(source, api))
+                            if extra:
+                                warnings.append("check_frame_ocr")
+                                if not any(h["key"] == "drawing_id" for h in extra):
+                                    warnings.append("check_archive_number")
+                                if garbled and not raster:
+                                    from . import grid_spacing
+
+                                    for figure in grid_spacing.read(source, api):
+                                        frame_figures.append(figure)
+                                        if len(frame_figures) >= dim.MAX_PER_PAGE:
+                                            warnings.append("check_dimension_limit")
+                                            break
+                        if (
+                            allow_ocr
+                            and sheet_words
+                            and not raster
+                            and not hits
+                            and not extra
+                            and isinstance(api, _OCRSession)
+                        ):
+                            from . import article_sections
+
+                            if heading := article_sections.plate_caption(sheet_words):
+                                frame_figures.extend(
+                                    article_sections.plate(source, api, sheet_words, heading)
+                                )
+                                illustration = bool(frame_figures)
+                        if not extra and allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
                             if (
                                 not hits
@@ -4359,11 +4395,37 @@ class Reader:
                                             inspection_sketch.read(source, api, dim._candidate)
                                         )
                                     if not frame_figures and not raster:
+                                        from . import article_sections, report_figures
+
+                                        for callout in report_figures.read(source, api):
+                                            if len(frame_figures) >= dim.MAX_PER_PAGE:
+                                                warnings.append("check_dimension_limit")
+                                                break
+                                            frame_figures.append(callout)
+                                        if not frame_figures:
+                                            frame_figures.extend(
+                                                article_sections.elevation(source, api)
+                                            )
+                                        illustration = bool(frame_figures)
+                                    if not frame_figures and not raster:
                                         from . import outline_dimensions
 
                                         outline_dimensions.inspect(
                                             source, api, extra, frame_figures, warnings
                                         )
+                                    if not frame_figures and not extra and not raster:
+                                        from . import paired_elevation, scheme_panel
+
+                                        for reading in paired_elevation.read(source, api):
+                                            frame_figures.append(reading)
+                                        if frame_figures:
+                                            warnings.append("check_frame_ocr")
+                                            extra.extend(scheme_panel.read(source, api))
+                                    if not frame_figures and not extra and not raster:
+                                        from . import ruled_folio
+
+                                        if folio := ruled_folio.read(source, api, warnings):
+                                            extra.append(folio)
                                     if not frame_figures and not extra:
                                         scan_frames.inspect(
                                             source,
@@ -4373,6 +4435,7 @@ class Reader:
                                             warnings,
                                             checked_scan=checked_scan,
                                             hints=hints,
+                                            disputes=disputes,
                                         )
                                     frame_checked = bool(extra)
                                 except _TimeLimit:
@@ -4408,6 +4471,9 @@ class Reader:
                             marks, flags = scan_stamp(source, api)
                             warnings.extend(flags)
                             extra.extend(h for h in marks if h["key"] == "document_type")
+                        elif illustration:
+                            # A scoped report figure cannot establish drawing issue or status.
+                            pass
                         elif quote:
                             extra, warnings = _uncited_title(source, api, quote), []
                         elif component or suffix or outlined_cells:
@@ -4480,7 +4546,8 @@ class Reader:
                             if signed := _check_dated_stamp(source, api):
                                 extra.append(signed)
                         if (
-                            (embedded or framed or (allow_ocr and not sheet_words))
+                            not illustration
+                            and (embedded or framed or (allow_ocr and not sheet_words))
                             and not any(v["key"] == "document_type" for v in hits + extra)
                             and "check_status_options" not in issues + warnings
                         ):
@@ -4519,6 +4586,7 @@ class Reader:
                             and not hits
                             and not extra
                             and isinstance(api, _OCRSession)
+                            and not illustration
                             and _time_left(api.started) > 1.2
                         ):
                             from . import archive_number
@@ -4682,6 +4750,12 @@ class Reader:
         elif not hints and (entry := history_hint(sheet_words)):
             hints.append(entry)
         if hints:
+            # A completed history check is still relevant when later OCR runs
+            # out of time. Keep the context even if the optional pass failed.
+            if any(h.get("context") == "revision_history" for h in hints) and (
+                "check_revision_history" not in issues
+            ):
+                issues.append("check_revision_history")
             issues.append("check_stamp_text")
         for h in hits:
             if h.get("record_note") and "check_record_basis" not in issues:

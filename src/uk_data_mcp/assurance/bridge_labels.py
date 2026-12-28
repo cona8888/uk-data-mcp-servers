@@ -271,6 +271,21 @@ def apply_captions(words, items):
     from .section_notes import totals
 
     totals(figures, items)
+    if (
+        "BRIDGE" in tokens
+        and "PLAN" in tokens
+        and ("ELEVATION" in tokens or {"COLUMNS", "BEARINGS", "SECTION"} <= tokens)
+    ):
+        from . import dimensions, section_axes
+
+        section_axes.qualify(list(dimensions._segments(words)), words, figures, _open_area)
+    if {"CULVERT", "PIPE", "SECTION", "DIA", "PLAN"} <= tokens:
+        from . import dimensions, pipe_sections
+
+        rows = list(dimensions._segments(words))
+        pipe_sections.printed_totals(rows, words, items, _open_area, dimensions._candidate)
+        remaining = [v for v in figures if v["kind"] == "unassigned"]
+        pipe_sections.lengths(rows, words, remaining, items, _open_area)
     if "CULVERT" in tokens:
         for label, names in [
             ("Pipe arch", {"STEEL", "MULTIPLATE", "PIPE", "ARCH"}),
@@ -351,6 +366,14 @@ def read(rows, words, note, candidate):
         }
     ):
         return
+    if {"DECK", "SLAB", "BRIDGE", "SURFACING", "SECTION"} <= keys:
+        from .section_axes import minima
+
+        yield from minima(rows, words, candidate, note)
+    if {"CULVERT", "PIPE", "SECTION", "DIA"} <= keys:
+        from .pipe_sections import diameters
+
+        yield from diameters(rows, words, candidate, _open_area)
     for fig, title in _annotated_spans(rows):
         if 2 <= fig.height < 12 and _open_area(join([fig, title]), words, fig.height):
             item = candidate(
