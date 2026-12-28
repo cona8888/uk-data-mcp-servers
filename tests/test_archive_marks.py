@@ -81,6 +81,38 @@ def test_does_not_read_an_invisible_or_unverified_text_layer(mode):
     assert worker._pdf(out.getvalue(), []) is None
 
 
+def test_footers_can_touch_or_follow_a_label_but_not_a_path():
+    raw = drawing(value="")
+    pdf = PdfReader(io.BytesIO(raw))
+    content = pdf.pages[0].get_contents().get_data()
+    doc = PdfWriter()
+    page = doc.add_page(pdf.pages[0])
+    part = DecodedStreamObject()
+    part.set_data(
+        content.replace(LABEL.encode().hex().encode(), (LABEL + VALUE).encode().hex().encode())
+    )
+    page[NameObject("/Contents")] = doc._add_object(part)
+    out = io.BytesIO()
+    doc.write(out)
+    assert worker._pdf(out.getvalue(), [])["source_text"] == VALUE
+    assert worker._pdf(drawing(value="path." + VALUE), []) is None
+
+
+def test_dense_sheet_uses_text_only_and_requires_strict_checks(monkeypatch):
+    def dense(*args):
+        raise worker.limits.RasterLimit("Dense drawing")
+
+    monkeypatch.setattr(worker.raster, "_preflight", dense)
+    monkeypatch.setattr(worker.raster, "render", lambda *_: pytest.fail("unexpected render"))
+    with pytest.raises(worker.limits.RasterLimit):
+        worker._pdf(drawing(), [])
+    monkeypatch.setattr(worker.limits, "_strict", lambda _: {"dense": [0], "pages": [None]})
+    for value in ["unresolved", VALUE]:
+        result = worker.run(drawing(value=value), None)
+        assert bool(result["footer"]) == (value == VALUE)
+        assert result["issues"] == ["check_render_limit", "stamp_not_checked"]
+
+
 def test_archive_pass_keeps_full_phrase_and_original_coordinates(monkeypatch):
     class Api:
         started = (time.monotonic(), time.process_time())

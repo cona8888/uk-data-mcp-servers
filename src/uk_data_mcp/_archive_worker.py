@@ -65,7 +65,10 @@ def _footer(page, layer):
     text = layer.get_text_bounded(left, bottom, r, bottom + 0.06 * (top - bottom))
     if len(text) > 4096 or text.count(_LABEL) != 1:
         return
-    numbers = _NUMBER.findall(text)
+    # Some exporters concatenate the number with the label's final stop.
+    # Insert a boundary after this exact label only. The positions of the
+    # unchanged, printed glyphs below still have to agree.
+    numbers = _NUMBER.findall(text.replace(_LABEL, _LABEL + " "))
     if len(numbers) != 1 or not any("A" <= v <= "Z" for v in numbers[0]):
         return
     value = numbers[0]
@@ -90,7 +93,17 @@ def _pdf(data, issues):
     import pypdfium2 as pdf
 
     # Text only. Avoid rasterising dense CAD sheets for file references.
-    raster._preflight(data, issues)
+    try:
+        raster._preflight(data, issues)
+    except limits.RasterLimit as exc:
+        # A path-heavy page can be eligible for text review in the main
+        # reader, yet ineligible to render. Require its strict text checks.
+        if str(exc) != "Dense drawing":
+            raise
+        checked = limits._strict(data)
+        if len(checked.get("pages", [])) != 1 or checked.get("dense") != [0]:
+            raise
+        issues.append("check_render_limit")
     with pdf.PdfDocument(data) as document:
         if len(document) != 1 or pdf.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
             raise limits.RasterLimit("Page count")
@@ -99,7 +112,15 @@ def _pdf(data, issues):
             if not 1 < min(w, h) <= max(w, h) < 100000 or not 0.25 < w / h < 4:
                 raise limits.RasterLimit("Geometry")
             with closing(page.get_textpage()) as layer:
-                return _footer(page, layer)
+                hit = _footer(page, layer)
+                if hit or "check_render_limit" in issues:
+                    return hit
+                # A footer may be useful on a vector sheet. Do not run a
+                # photographic stamp search across native linework.
+                if layer.count_chars() >= 150 and (
+                    pdf.raw.FPDFPage_CountObjects(page) > 12000 or not limits._large_image(page)[1]
+                ):
+                    issues.append("no_full_scan")
 
 
 def _stamp(image, api):
@@ -137,7 +158,7 @@ def run(data, started):
     try:
         if data.startswith(b"%PDF-"):
             result["footer"] = _pdf(data, issues)
-            if result["footer"]:
+            if result["footer"] or "check_render_limit" in issues or "no_full_scan" in issues:
                 issues.append("stamp_not_checked")
                 return result
         else:

@@ -883,16 +883,22 @@
       panel.replaceChildren();
       if (hit) {
         const title = result.footer ? "ProjectWise footer" : "Possible stamp wording";
-        panel.append(row(make("strong",title),locator(hit,title)),make("p",hit.source_text),
+        const heading = make("strong",title);
+        panel.append(result.issues.includes("check_render_limit") ? heading : row(heading,locator(hit,title)),make("p",hit.source_text),
           make("p",result.footer ?
             "Compare this file reference with the register and title. Stamp search skipped." :
             "Read the full stamp and surrounding notes. Wording alone cannot confirm as-built status."));
+      } else if (result.issues.includes("stamp_not_checked")) {
+        panel.append(make("p","No clear footer. The stamp search needs a supported landscape scan. Check the original."));
       } else if (result.issues.includes("ocr_unavailable")) {
         panel.append(make("p","No matching footer. Install the OCR extra to check scanned stamps."));
       } else if (result.issues.includes("ocr_time_limit")) {
         panel.append(make("p","The stamp search ran out of time. Check the original or retry on its own."));
       } else {
         panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
+      }
+      if (result.issues.includes("check_render_limit")) {
+        panel.append(make("p","Text only. The sheet is too complex to render here. Open the original PDF.","exception"));
       }
       panel.append(make("p","For visual review only. The standard result, CSV and assurance checks stay unchanged.","quiet"));
     } catch (e) {
