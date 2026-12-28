@@ -20,6 +20,7 @@ _ROAD = {
     "HARD SHOULDER": "Hard shoulder",
     "HARD S/DER": "Hard shoulder",
     "HARD STRIP": "Hard strip",
+    "H/S": "H/S",
     "VERGE": "Verge",
     "FOOTWAY / CYCLEWAY": "Footway / cycleway",
     "FOOTWAY/CYCLEWAY": "Footway / cycleway",
@@ -343,7 +344,10 @@ def apply_captions(words, items):
 def read(rows, words, note, candidate):
     if len(words) > 2600:
         return
+    from .qualified_bridge import assumed_clearance, spans
     from .section_notes import notes
+
+    yield from assumed_clearance(rows, candidate)
 
     keys = {w.token for w in words}
     yield from notes(rows, note, candidate)
@@ -366,6 +370,7 @@ def read(rows, words, note, candidate):
         }
     ):
         return
+    yield from spans(rows, words, note, candidate)
     if {"DECK", "SLAB", "BRIDGE", "SURFACING", "SECTION"} <= keys:
         from .section_axes import minima
 

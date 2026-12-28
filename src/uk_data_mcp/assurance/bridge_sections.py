@@ -546,6 +546,9 @@ _MARK = re.compile(
 
 def oriented(text, raw, bounds, rotation, transform, aspect):
     """Read sloping pipe codes and vertical dimensions in displayed-page space."""
+    from .qualified_bridge import minima
+
+    yield from minima(text, raw, bounds, rotation, transform, aspect)
     for index, match in enumerate(
         re.finditer(r"(?<![\w.,+±/–-])([1-9]\d{2,4}mm) +HEADROOM +ENVELOPE(?![\w-])", raw, re.I)
     ):
@@ -722,6 +725,32 @@ def geometry(oblique, words, note, image, existing, candidate):
                     **item,
                     "rotate_ccw": 270,
                     "context": "Printed headroom envelope. Verify actual clearance separately.",
+                }
+        elif general and kind == "minimum" and _clear(fig, words, vertical=True):
+            state = next(
+                (
+                    v.capitalize() + " "
+                    for v in label.text.split()
+                    if v.upper() in {"PROPOSED", "EXISTING"}
+                ),
+                "",
+            )
+            item = candidate(
+                "clearance",
+                (state + "minimum headroom").capitalize(),
+                fig,
+                fig.text,
+                "mm",
+                "sheet_note",
+                "layout",
+                note=note,
+                ref=label,
+            )
+            if item:
+                yield {
+                    **item,
+                    "rotate_ccw": 270,
+                    "context": "Drawing minimum. Check whether this is an existing or proposed section. Verify actual clearance separately.",
                 }
         elif general and kind in {"clearance", "height"} and _clear(fig, words, vertical=True):
             item = candidate(

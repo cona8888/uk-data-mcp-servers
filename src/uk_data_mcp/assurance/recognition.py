@@ -4113,6 +4113,7 @@ class Reader:
         scan_units = []
         disputes = []
         frame_figures = []
+        film = False
         frame_checked = False
         illustration = False
         hints = []
@@ -4149,6 +4150,9 @@ class Reader:
             words = component_grid.undouble(words_from_glyphs(glyphs, aspect))
             overprint = component_grid.overprint(words, glyphs)
             hits = recognise(words, "layout")
+            from .qualified_bridge import title_letter
+
+            title_letter(words, hits)
             for h in hits:
                 if h["key"] == "drawing_id" and h["label"] == "Drawing number":
                     x, y, r, b = h["bbox"]
@@ -4378,7 +4382,19 @@ class Reader:
                                     article_sections.plate(source, api, sheet_words, heading)
                                 )
                                 illustration = bool(frame_figures)
-                        if not extra and allow_ocr and not sheet_words:
+                        if (
+                            not hits
+                            and not extra
+                            and allow_ocr
+                            and not sheet_words
+                            and not raster
+                            and not embedded
+                            and isinstance(api, _OCRSession)
+                        ):
+                            from . import microfilm
+
+                            film = microfilm.inspect(source, api, extra, frame_figures, warnings)
+                        if not film and not extra and allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
                             if (
                                 not hits
@@ -4449,6 +4465,7 @@ class Reader:
                             and not adjusted
                             and not embedded
                             and not frame_figures
+                            and not film
                             and not checked_scan
                             and isinstance(api, _OCRSession)
                             and _time_left(api.started) > 4
@@ -4467,7 +4484,10 @@ class Reader:
                                 raise
                             except (ValueError, IndexError, OverflowError):
                                 warnings.append("check_dimension_unreadable")
-                        if extra:
+                        if film:
+                            # Archive headings and scale cards are outside the original drawing.
+                            pass
+                        elif extra:
                             marks, flags = scan_stamp(source, api)
                             warnings.extend(flags)
                             extra.extend(h for h in marks if h["key"] == "document_type")
@@ -4542,11 +4562,16 @@ class Reader:
                             rescue(source, api, hits, warnings)
                         else:
                             extra, warnings = scan(source, api, hints, scan_units)
-                        if verify_stamp and not any(v["key"] == "document_type" for v in extra):
+                        if (
+                            not film
+                            and verify_stamp
+                            and not any(v["key"] == "document_type" for v in extra)
+                        ):
                             if signed := _check_dated_stamp(source, api):
                                 extra.append(signed)
                         if (
-                            not illustration
+                            not film
+                            and not illustration
                             and (embedded or framed or (allow_ocr and not sheet_words))
                             and not any(v["key"] == "document_type" for v in hits + extra)
                             and "check_status_options" not in issues + warnings
@@ -4587,6 +4612,7 @@ class Reader:
                             and not extra
                             and isinstance(api, _OCRSession)
                             and not illustration
+                            and not film
                             and _time_left(api.started) > 1.2
                         ):
                             from . import archive_number
@@ -4658,7 +4684,7 @@ class Reader:
             frame_figures = [f for f in frame_figures if not _disputed(f["bbox"], disputes, 0)]
         try:
             turn = _reading_turn(hits, issues)
-            if frame_figures or frame_checked and checked_scan:
+            if film or frame_figures or frame_checked and checked_scan:
                 dimensions = frame_figures
             elif text_only:
                 # Embedded image budgets still prohibit any rendering. Search the
