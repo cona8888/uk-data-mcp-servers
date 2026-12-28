@@ -131,9 +131,10 @@ without `--archive`. Only the standard review can export a CSV.
   A width may describe the path beside the bridge. Never infer the width
   of a whole deck from a local label. If a drawing is sideways, select one
   of the suggested corners and read the area at the indicated rotation.
-* On supported landscape scans, local OCR searches for one sloping or
-  horizontal framed stamp. It must read the
-  complete phrase more than once. Check the context and any qualifications.
+* On supported landscape scans, local OCR searches for a sloping or
+  horizontal framed stamp. It can also check a short **AS BUILT**
+  box on the right. It must read the complete phrase more than once.
+  Look for cancellations, adjacent notes and any qualifications.
   It can miss faint lettering, amendment rows, round stamps and small scans.
 * Choose **Locate on sheet** if a preview is available. On dense pages
   check the footer in the original PDF. An incomplete check or an empty

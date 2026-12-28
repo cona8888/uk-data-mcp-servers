@@ -23,7 +23,7 @@ else:
     import check_bridge_reserve as reserve
 
 require = reserve.require
-PANELS = {"insets": 8, "film28": 106, "trial27": 46, "highways": 16}
+PANELS = {"insets": 8, "film28": 106, "trial27": 46, "highways": 16, "stamps": 42, "structures": 32}
 
 
 def score(result, target, digest):
@@ -133,7 +133,7 @@ async def run(cache, fetch):
             if panel == "insets":
                 sheets = insets.samples(insets.manifest(), cache, fetch)
             else:
-                sample = reserve.scan.samples if panel == "highways" else reserve.samples
+                sample = reserve.samples if panel in reserve.ALL else reserve.scan.samples
                 sheets = sample(panel, cache, fetch)
             for name, data, target in sheets:
                 encoded = base64.b64encode(data).decode("ascii")
@@ -144,7 +144,7 @@ async def run(cache, fetch):
                 print(panel, name, summary({name: rows[name]}), flush=True)
             require(len(rows) == count, "Missing sheets")
             sets[panel] = {"rows": rows, "summary": summary(rows)}
-    from uk_data_mcp import _archive_worker, _report_insets, archive_review
+    from uk_data_mcp import _archive_worker, _report_insets, _short_stamp, archive_review
 
     return {
         "scope": "post-review retest",
@@ -152,7 +152,7 @@ async def run(cache, fetch):
         "reader": reserve.identity(),
         "archive_modules": {
             m.__name__: reserve.nh.digest(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n"))
-            for m in (_archive_worker, _report_insets, archive_review)
+            for m in (_archive_worker, _report_insets, _short_stamp, archive_review)
         },
         "sets": sets,
     }

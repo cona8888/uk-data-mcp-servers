@@ -135,6 +135,7 @@ def _pdf(data, issues, *, reader=None, result=None):
 def _stamp(image, api):
     from PIL import Image
 
+    from . import _short_stamp
     from .assurance import microfilm, recognition
 
     if not 1.05 <= image.width / image.height <= 1.85 or image.width < 3100:
@@ -150,6 +151,10 @@ def _stamp(image, api):
             (5000, round(5000 * image.height / image.width)), Image.Resampling.LANCZOS
         ) as reduced:
             hit = microfilm.stamp(reduced, api)
+    if not hit:
+        if recognition._time_left(api.started) < 1.5:
+            raise recognition._TimeLimit("Incomplete rectangular stamp search")
+        hit = _short_stamp.find(image, api)
     if hit:
         return {
             "page": 1,
@@ -185,6 +190,8 @@ def run(data, started):
             result["stamp"] = _stamp(image, api)
     except ocr._TimeLimit:
         issues.append("ocr_time_limit")
+    except ocr._DenseArea:
+        issues.append("stamp_search_limit")
     except limits.RasterLimit:
         return {"problem": "check_render_limit"}
     return result

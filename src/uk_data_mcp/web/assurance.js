@@ -927,6 +927,9 @@
       if (result.issues.includes("check_render_limit")) {
         panel.append(make("p","Text only. The sheet is too complex to render here. Open the original PDF.","exception"));
       }
+        if (result.issues.includes("stamp_search_limit")) {
+          panel.append(make("p","Too much linework to finish checking stamp frames. Check the original.","exception"));
+        }
       if (result.issues.includes("ocr_unavailable")) {
         panel.append(make("p","Install the OCR extra to check scanned print.","exception"));
       }

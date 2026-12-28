@@ -782,6 +782,17 @@ test("Printed leads, captions and repeated references stay in archive review",as
   }
 });
 
+test("Crowded stamps require manual review",async()=>{
+  const check={kind:"archive_marks",sha256:"abc",issues:["stamp_search_limit"]};
+  const {n,mode}=await harness(drawing,reviewDigest,check);
+  await mode("extract");
+  n.pdf.files=[file("test")];
+  await n.single.emit("submit");
+  await n["archive-read"].click();
+  assert.match(n["archive-results"].textContent,/Too much linework/);
+  assert.doesNotMatch(n["archive-results"].textContent,/Possible stamp wording/);
+});
+
 test("An archive lead stays on one verified sheet and outside the main review",async()=>{
   for (const page of ["","53"]) {
     const {n,requests,mode,faults}=await harness();
