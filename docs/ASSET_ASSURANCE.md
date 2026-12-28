@@ -7,8 +7,8 @@ specified attachments and drafts questions for the next reviewer.
 **The two training examples use fictional records.** No asset owner participated
 in these reviews. Groundwork suggests drawing numbers, revisions, record
 marks and printed dimensions. Evidence quality varies by sheet. See the
-[illustrated comparison](validation/groundwork-scan-and-dimension-reliability-2026-12-26.pdf)
-or [detailed checks on unseen drawings](validation/scan-review.md).
+[illustrated comparison](validation/groundwork-bridge-reliability-2026-12-27.pdf)
+or [detailed checks on unseen drawings](validation/bridge-review.md).
 Check each candidate against the original, even when extraction reports `ok`.
 
 ## Try both examples
@@ -60,6 +60,92 @@ locally with the English Tesseract model. An engine score measures character
 recognition and cannot tell you the probability that the field is correct.
 Groundwork flags spatial and OCR suggestions for manual review. They keep
 register proposals on hold. Inspecting a sheet never accepts work.
+
+### Check a bridge report
+
+1. Choose **Inspect a drawing**, select an authorised PDF and enter **One PDF
+   page**. Count from 1, including the cover. Use the PDF page number even
+   when the drawing sheet or printed page number is different.
+2. Choose **Read drawing**. Check the source page, drawing number and issue.
+   A mention of as-built work in a revision row may refer to an earlier issue.
+3. Choose **Locate on sheet** beside a figure or possible mark. Compare it
+   with the original, including its units, witness lines and adjacent notes.
+   If the label or units are unclear, keep the reading open.
+4. Use **Download dimensions CSV** to record the automatic readings. Keep
+   the PDF with the export. Each row identifies the working sheet as page 1
+   and retains the original page, page count and both SHA-256 fingerprints.
+
+Try page 53 of the [Eighton Lodge report](validation/bridge-review.md#eighton-lodge).
+In the test run, the reader suggested drawing `602/B/300` and revision `AC`.
+It found **5,700 mm** beside the headroom label and two widths of **7,300 mm**
+and **11,000 mm**. It also returned **160 mm** for thickness and **27,930 mm**
+with no assigned feature. Check the section and the sheet's millimetres
+note before referring to those values. None establishes the current clearance
+or confirms the work carried out on site.
+
+For a faded microfilm example, try page 227 of the
+[River Coquet report](validation/bridge-review.md#river-coquet).
+Look for the **AS CONSTRUCTED** mark and compare the suffix on
+`534/C/71ZA` with the original. The print suggests three thicknesses
+(50, 40 and 60 mm) and a 175 mm kerb height. Follow the leaders to
+their details before using them. The revision remains open.
+
+Single-page inspection accepts PDFs up to 48 MiB and 500 pages if the
+isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the
+full file open to check other sheets, issue history and qualifications.
+
+### Bridge scan cross-check
+
+Select **Include the bridge cross-check** before **Read drawing** to run
+both passes. To run just the extra pass, choose **Cross-check bridge scan**.
+Use one sheet and the local English OCR installation. Each result needs
+review, including any where the two passes agree.
+
+* The standard reader looks for a drawing number, issue, status and printed
+  dimensions. It can distinguish square and skew spans, carriageways,
+  shoulders and individual section widths where the labels support them.
+  A segment width is only one part of a section. Check which section,
+  side, option and construction stage the dimension refers to.
+* The cross-check looks again at ruled cells, arrows, leaders and unit
+  notes. It can return extra figures and suggest areas to read manually.
+  It shares the OCR engine and parts of the line and cell recognition code
+  with the standard reader. Two matching readings can share an error.
+  Cross-check figures stay unassigned and out of the CSV and handback decision.
+* A conflict within the standard OCR pass can withhold a figure. Read
+  both versions and locate the mark on the original. A separate warning
+  appears if the two tools return different values at the same location.
+  That warning does not change the standard result. Resolve it before
+  using an export. No warning can confirm that a figure is correct.
+
+From the repository root, try these commands with an authorised local file.
+The page number counts PDF pages from 1. Omit `--source-page` for a single
+sheet. Use `--bridge` in place of `--compare` for the extra pass alone.
+
+```sh
+python examples/read_drawing.py "bridge-report.pdf" --source-page 53 --compare
+python examples/read_drawing.py "bridge-report.pdf" --source-page 53 --csv review.csv
+```
+
+In an MCP client, call `extract_asset_drawing` and `check_bridge_scan` with
+the same one-page PDF or TIFF encoded as `pdf_base64` (up to 3 MiB before
+encoding). Compare the sheet SHA-256 values before comparing boxes.
+Each box gives left, top, right and bottom in thousandths of the page
+from the upper left. Keep every original and its page reference. Use an
+approved client for any sensitive material.
+
+**If the reader stops or only reads part of a page**, keep the review open.
+Retry one sheet at a time, with other processing idle. Keep the first
+failure in the record. For a very complex drawing, request a legible
+single-sheet export from the source or check the original manually.
+A render limit can leave readable PDF labels but no preview. An OCR time
+limit can leave useful readings and an unfinished search. Neither means the
+missing items are absent from the drawing.
+
+On a scan, a possible amendment can appear alongside a general stamp
+warning and an OCR time limit. Inspect the dated row even when the
+specific revision warning is missing. Check the issue cell separately.
+On imperial plans, a blank metric list is a reason to read the original
+units. Groundwork does not convert feet and inches to metric from a scan.
 
 ### Check small print
 
@@ -157,6 +243,14 @@ and choose a new CSV name. For example, use
 Rows are for manual review. A missing result leaves the question open.
 The CSV includes a fingerprint so you can check that you still have the
 same source file. Keep exports with the original under the same access controls.
+
+For a sheet in a longer PDF, run
+`python examples/read_drawing.py "bridge.pdf" --source-page 53 --csv output/bridge.csv`.
+The local helper isolates one sheet and sends just that sheet to the civil
+MCP. For a close-up on the Eighton Lodge example, replace the CSV option
+with `--box 366 696 396 748 --rotate 90`. In our run one pass read
+`5700 HEADROOM` and another misread the first digit as a letter. Check
+the ink on the source. The box is always on working sheet 1 in single-page mode.
 
 ### Connect a client
 
@@ -289,7 +383,7 @@ technical issue remains open.
   unusual layouts may be unresolved. Check each page of the original.
 - OCR reads printed metric values. It never measures a drawing from scale
   or calculates dimensions from coordinates. The inspector lists up to
-  12 dimension readings per page and 24 per document. Checkboxes, CAD
+  28 dimension readings per page and 40 per document. Checkboxes, CAD
   geometry, signatures and approval require human review. A warning about
   supersession can also be triggered by an instruction to check for it.
 - One asset and one file per role. Up to 3 MiB per file, 12 pages per PDF,

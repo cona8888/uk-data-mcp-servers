@@ -15,8 +15,9 @@ PDF. The examples are fictional. The tools cannot obtain owner records, accept w
 or update an asset register. Use only authorised files and clients.
 
 On a scan, try [the bridge cross-check](ASSET_ASSURANCE.md#bridge-scan-cross-check)
-with `check_bridge_scan` and the OCR extra. It inspects one sheet independently.
-Every returned figure needs a visual check of its location and units.
+with `check_bridge_scan` and the OCR extra. This separate pass shares some
+code and the English OCR model with the standard reader. Confirm the printed
+value, its location and units on the original even if the readings agree.
 
 ## Screen a proposed route
 

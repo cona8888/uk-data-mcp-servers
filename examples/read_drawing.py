@@ -113,7 +113,7 @@ def show(doc):
 
 
 async def compare_sheet(data):
-    """Run independent reads sequentially so a busy or stopped worker is explicit."""
+    """Run two checks sequentially so a busy or stopped worker is explicit."""
     results = []
     for bridge in (False, True):
         try:

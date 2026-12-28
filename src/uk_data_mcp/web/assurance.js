@@ -468,7 +468,7 @@
       if (requested) {
         const page = Number(requested);
         if (!Number.isInteger(page) || page < 1 || page > 500) throw new Error("Choose a PDF page from 1 to 500.");
-        if (!file?.size || file.size > 32 * MiB) throw new Error("To inspect one page, choose a PDF up to 32 MiB.");
+        if (!file?.size || file.size > 48 * MiB) throw new Error("To inspect one page, choose a PDF up to 48 MiB.");
         return {file,page};
       }
       if (file?.size > 3 * MiB) throw new Error("The whole file exceeds 3 MiB. For a larger PDF, enter one page number.");

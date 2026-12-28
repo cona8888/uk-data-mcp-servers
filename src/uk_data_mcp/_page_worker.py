@@ -9,7 +9,7 @@ import sys
 
 from .assurance._pdf_worker import _limits
 
-MAX_SOURCE = 32 * 1024**2
+MAX_SOURCE = 48 * 1024**2
 MAX_PAGES = 500
 
 

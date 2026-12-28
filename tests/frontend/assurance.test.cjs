@@ -189,7 +189,7 @@ test("One page of a large PDF keeps its source through an area check and export"
   const {n,mode,requests,downloads}=await harness({...drawing,dimensions:[
     {page:1,kind:"width",label:"Width",raw:"2 m",value_mm:"2000"}]});
   await mode("extract");
-  const pdf={size:11*1024*1024};
+  const pdf={size:48*1024*1024};
   n.pdf.files=[pdf];
   n["source-page"].value="36";
   await n.single.emit("submit");
@@ -218,9 +218,9 @@ test("One page of a large PDF keeps its source through an area check and export"
   await n.single.emit("submit");
   assert.match(n.message.textContent,/1 to 500/);
   n["source-page"].value="2";
-  n.pdf.files=[{size:33*1024*1024}];
+  n.pdf.files=[{size:48*1024*1024+1}];
   await n.single.emit("submit");
-  assert.match(n.message.textContent,/32 MiB/);
+  assert.match(n.message.textContent,/48 MiB/);
   assert.equal(requests.length,count);
   await n["try-faded"].click();
   assert.equal(n["source-page"].value,"");
