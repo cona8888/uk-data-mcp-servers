@@ -214,6 +214,10 @@ def test_span_is_a_separate_label_with_units_and_locator(monkeypatch):
 def test_withhold_unclear_or_ambiguous_main_spans(text):
     headings = wording("GENERAL ARRANGEMENT", top=840)
     assert plots._span_line(headings + wording(text), "title") is None
+
+
+def test_heading_and_confidence_required_for_main_spans():
+    headings = wording("GENERAL ARRANGEMENT", top=840)
     assert plots._span_line(wording("360m MAIN SPANS"), "title") is None
     assert plots._span_line(headings + wording("360m MAIN SPAN", confidence=80), "title") is None
     assert plots._span_line(wording("Do not use 360m main span."), "note") is None

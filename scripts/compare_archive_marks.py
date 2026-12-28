@@ -32,6 +32,10 @@ ADDENDUM_FILE = study.c.EVIDENCE / "bridge-addendum-check-2026-12-28.json"
 ADDENDUM_LOCK = "4cd8d939170182f5a93ab4e91c79377028107c62811e74c52fc4eed8724c1387"
 RECOVERY_FILE = study.c.EVIDENCE / "bridge-plot-recovery-2026-12-28.json"
 RECOVERY_LOCK = "d3b3e0083a56a76ef64c25f3de7ca511b1f51bd0e28d3e162d23837d2bb13e73"
+PLOTS_FILE = study.c.EVIDENCE / "bridge-plot-check-2026-12-28.json"
+PLOTS_LOCK = "5e0713c71024e8d2603ca4cac6b76d907779535c20403e232e60a626bb413d7d"
+PLOT_RETEST_FILE = study.c.EVIDENCE / "bridge-plot-retest-2026-12-28.json"
+PLOT_RETEST_LOCK = "8be748c4fa01f6bd76f14e7541c6c9617e2e32a7c47e390ac80d881f161b7055"
 CASES = {
     "first": 168,
     "dense": 168,
@@ -111,14 +115,29 @@ def dimensions(row, ref, field, kind):
     free = set(range(len(points)))
     matches = 0
     for hit in row.get(field, []):
-        if field == "figures":
-            require(row["note"]["rotate_ccw"] in (90, 270), "Missing unit reference")
+        if field in ("figures", "spans"):
+            if field == "figures":
+                require(row["note"]["rotate_ccw"] in (90, 270), "Missing unit reference")
             x, y, r, b = hit["bbox"]
             a, t, u, z = hit["line_bbox"]
             require(
                 0 <= a <= x < r <= u <= 1000 and 0 <= t <= y < b <= z <= 1000,
                 "Invalid line location",
             )
+            if field == "spans":
+                require(
+                    len(row[field]) == 1
+                    and "repeated" in row
+                    and hit["value_mm"].isascii()
+                    and hit["value_mm"].isdecimal()
+                    and hit["value_mm"].endswith("000")
+                    and 10_000 <= int(hit["value_mm"]) <= 9_999_000
+                    and (
+                        (hit["context"] == "title" and 830 <= a < u <= 993 and 803 <= t < z <= 900)
+                        or (hit["context"] == "note" and 833 <= a < u <= 992 and 30 <= t < z <= 154)
+                    ),
+                    "Invalid span context",
+                )
         ids = [
             i
             for i in free
@@ -157,7 +176,6 @@ def panel_score(panel, group):
             left, t, r, z = row["bbox"]
             require(
                 "repeated" in row
-                and "plot_titles_only" in row["issues"]
                 and 0 <= left < r <= 200
                 and 0 <= t < z <= 75
                 and 815 <= a < b < x < right <= 1000
@@ -172,6 +190,7 @@ def panel_score(panel, group):
                 == row["revision_sha256"]
             )
             require(row["cell_revision"] == correct, "Wrong revision grade")
+            totals["correct_revisions" if correct else "other_revisions"] += 1
             totals["correct_pairs" if correct and row["repeated"] else "other_pairs"] += 1
         if "stamp" in row:
             require(
@@ -183,8 +202,10 @@ def panel_score(panel, group):
         totals["positions"] += len(ref["dimensions"])
         totals["notes"] += int("note" in row)
         totals["marked_locations"] += sum(m["kind"] == "stamp" for m in ref["marks"])
-        totals["sheets_with_figures"] += int(bool(row.get("figures") or row.get("widths")))
-        for field, kind in (("figures", "unassigned"), ("widths", "width")):
+        totals["sheets_with_figures"] += int(
+            any(row.get(k) for k in ("figures", "widths", "spans"))
+        )
+        for field, kind in (("figures", "unassigned"), ("widths", "width"), ("spans", "span")):
             totals["matched"] += dimensions(row, ref, field, kind)
             totals["returned"] += len(row.get(field, []))
     outcome = marks.summary(rows)
@@ -241,7 +262,7 @@ def compare_records(record, panel="records"):
             "grades": marks.summary(rows),
             "issues": dict(Counter(i for row in rows.values() for i in row.get("issues", []))),
             "returned": sum(
-                len(row.get(f, [])) for row in rows.values() for f in ("widths", "figures")
+                len(row.get(f, [])) for row in rows.values() for f in ("widths", "figures", "spans")
             ),
         }
         output[name] = result
@@ -252,7 +273,7 @@ def matched_points(rows):
     return {
         (sheet, point["matched_index"])
         for sheet, row in rows.items()
-        for field in ("figures", "widths")
+        for field in ("figures", "widths", "spans")
         for point in row.get(field, [])
         if point["matched_index"] is not None
     }
@@ -275,6 +296,53 @@ def compare_recovery(replay):
     prior = load(REPEAT_FILE, REPEAT_LOCK)
     prior["addendum"] = load(ADDENDUM_FILE, ADDENDUM_LOCK)["archive"]
     return compare_passes(prior, replay)
+
+
+def compare_plots(record):
+    """Both versions of the optional tool saw the same new plots before development."""
+    require(record["prior"]["sets"] == record["archive"]["sets"], "Different first reads")
+    require(
+        record["prior"]["archive_modules"]
+        == load(REPEAT_FILE, REPEAT_LOCK)["default"]["archive_modules"]
+        and record["archive"]["archive_modules"]
+        == load(RECOVERY_FILE, RECOVERY_LOCK)["default"]["archive_modules"],
+        "Unexpected plot reader",
+    )
+    return compare_records(record, "plots")
+
+
+def compare_plot_retest(replay):
+    """Leave the first grade untouched. Show the effect of a manual erratum separately."""
+    prior = load(RECOVERY_FILE, RECOVERY_LOCK)
+    trial = load(PLOTS_FILE, PLOTS_LOCK)
+    compare_plots(trial)
+    prior["plots"] = trial["archive"]
+    result = compare_passes(prior, replay)
+    key = "b57_481@1"
+    ref = targets("plots")[key]
+    require(
+        ref["drawing_id"] == "FRC/C/076/D/481"
+        and ref["sheet_sha256"]
+        == "cf9539179b144fb06c85a7f26a599d0e37932e7ea70db8bd2332b2b776e6db9b"
+        and all(
+            trial["standard"]["plots"][side]["rows"][key]["score"]["pair"] == "unresolved"
+            for side in ("before", "microfilm")
+        ),
+        "Changed plot reference",
+    )
+    row = replay["plots"]["sets"]["plots"]["rows"][key]
+    # Both printed cells show S. The locked reference transcribed D.
+    amended = hashlib.sha256(b"FRC/C/076/S/481").hexdigest()
+    delta = int(row.get("cell_revision") is True) * (
+        int(row.get("number_sha256") == amended) - int(row.get("repeated") is True)
+    )
+    result["plots"]["erratum"] = {
+        "key": key,
+        "original": ref["drawing_id"],
+        "checked": "FRC/C/076/S/481",
+        "correct_pairs_after_review": result["plots"]["after"].get("correct_pairs", 0) + delta,
+    }
+    return result
 
 
 def compare_passes(prior, replay):
@@ -319,19 +387,34 @@ def main():
     choice.add_argument("--repeat", action="store_true", help="Compare archive reader versions")
     choice.add_argument("--addendum", action="store_true", help="28 additional pages")
     choice.add_argument("--recovery", action="store_true", help="Check the 355-page replay")
+    choice.add_argument(
+        "--plots", action="store_true", help="27 further scheme assessment drawings"
+    )
+    choice.add_argument("--plot-retest", action="store_true", help="Check the 382-page replay")
     args = parser.parse_args()
-    if args.recovery:
-        report = compare_recovery(load(RECOVERY_FILE, RECOVERY_LOCK))
+    if args.recovery or args.plot_retest:
+        if args.plot_retest:
+            report = compare_plot_retest(load(PLOT_RETEST_FILE, PLOT_RETEST_LOCK))
+        else:
+            report = compare_recovery(load(RECOVERY_FILE, RECOVERY_LOCK))
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True))
         else:
-            print("Archive retest     sheets   changes   stops before / after    title pairs")
+            print(
+                "Archive retest     sheets   changes   stops before / after    title pairs    dimensions before / after"
+            )
             for k, v in report.items():
                 a, b = v["before"], v["after"]
                 print(
                     f"{k:16} {b['sheets']:>7} {len(v['changed_sheets']):>9}"
                     f"       {a['grades'].get('stopped', 0):>5} / {b['grades'].get('stopped', 0):<5}"
                     f"          {b.get('correct_pairs', 0)}"
+                    f"              {a['matched']:>3} / {b['matched']:<3} of {b['positions']}"
+                )
+            if args.plot_retest:
+                err = report["plots"]["erratum"]
+                print(
+                    f"Sheet 481, S in both cells. With this correction the plots have {err['correct_pairs_after_review']}/27 correct pairs."
                 )
         return
     if args.repeat:
@@ -351,8 +434,10 @@ def main():
                 f"   {a['grades'].get('stamp_hit', 0):>7} / {b['grades'].get('stamp_hit', 0)}"
             )
         return
-    if args.records or args.addendum:
-        if args.addendum:
+    if args.records or args.addendum or args.plots:
+        if args.plots:
+            report = compare_plots(load(PLOTS_FILE, PLOTS_LOCK))
+        elif args.addendum:
             report = compare_records(load(ADDENDUM_FILE, ADDENDUM_LOCK), "addendum")
         else:
             report = compare_records(load(CONTROL_FILE, CONTROL_LOCK))

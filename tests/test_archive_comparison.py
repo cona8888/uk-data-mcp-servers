@@ -120,11 +120,14 @@ def test_archive_comparison_binds_the_code_and_preserves_first_exposures():
         "_survey_figures",
     }
     recovery = archive.load(archive.RECOVERY_FILE, archive.RECOVERY_LOCK)
-    for module, sha in recovery["default"]["archive_modules"].items():
+    plots = archive.load(archive.PLOTS_FILE, archive.PLOTS_LOCK)
+    latest = archive.load(archive.PLOT_RETEST_FILE, archive.PLOT_RETEST_LOCK)
+    assert recovery["default"]["archive_modules"] == plots["archive"]["archive_modules"]
+    for module, sha in latest["default"]["archive_modules"].items():
         path = Path(__file__).resolve().parents[1] / "src" / (module.replace(".", "/") + ".py")
         assert sha == hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     for text in ("source_text", "preview_png", "pdf_base64"):
-        assert text not in json.dumps([data, replay])
+        assert text not in json.dumps([data, replay, recovery, plots, latest])
     refs = [archive.targets(k) for k in archive.GROUPS]
     assert len({v["render_sha256"] for group in refs for v in group.values()}) == 49
     assert not any("cairn30@244" in group for group in refs)
@@ -199,3 +202,55 @@ def test_do_not_count_three_extra_figures_in_the_selected_sample():
         if t["matched_index"] is None
     }
     assert extra == {("cairn30@262", "402"), ("cairn30@262", "122"), ("cairn30@266", "130")}
+
+
+def test_further_plots_separate_first_pass_and_later_recovery():
+    trial = archive.compare_plots(archive.load(archive.PLOTS_FILE, archive.PLOTS_LOCK))
+    sets = [archive.targets(k) for k in (*archive.GROUPS, *archive.CONTROLS)]
+    assert len({v["render_sha256"] for r in sets for v in r.values()}) == 140
+    assert len({v["sheet_sha256"] for r in sets for v in r.values()}) == 140
+    for side in ("before", "microfilm"):
+        assert sum(v[side]["pages"] for v in trial.values()) == 27
+        assert sum(v[side]["queries_returned"] for v in trial.values()) == 27
+        assert sum(v[side]["positions"] for v in trial.values()) == 10
+        assert sum(v[side]["matched"] for v in trial.values()) == 0
+        assert sum(v[side]["titles"]["pair"].get("correct", 0) for v in trial.values()) == 9
+        assert sum(v[side]["limits"].get("pdf_raster_limit", 0) for v in trial.values()) == 18
+    replay = archive.load(archive.PLOT_RETEST_FILE, archive.PLOT_RETEST_LOCK)
+    stats = archive.compare_plot_retest(replay)
+    assert sum(v["after"]["sheets"] for v in stats.values()) == 382
+    assert not any(v["after"]["grades"].get("stopped") for v in stats.values())
+    assert {k for k, v in stats.items() if v["changed_sheets"]} == {"addendum", "plots"}
+    assert stats["addendum"]["after"]["correct_pairs"] == 8
+    assert stats["plots"]["before"]["grades"]["stopped"] == 18
+    final = stats["plots"]["after"]
+    assert final["issues"]["plot_crops_only"] == final["issues"]["stamp_not_checked"] == 18
+    assert final["issues"]["stamp_search_limit"] == 2
+    assert final["correct_pairs"] == 23 and final["other_pairs"] == 1
+    assert final["correct_revisions"] == 24
+    assert stats["plots"]["erratum"]["correct_pairs_after_review"] == 24
+    assert final["matched"] == final["returned"] == len(stats["plots"]["gains"]) == 9
+    assert final["positions"] == 10 and not stats["plots"]["losses"]
+    rows = replay["plots"]["sets"]["plots"]["rows"]
+    assert "spans" not in rows["b57_011@1"]
+    assert rows["b57_481@1"]["repeated"] is False
+    assert sum(v["spans"][0]["context"] == "note" for v in rows.values() if "spans" in v) == 5
+
+
+@pytest.mark.parametrize("field", ["context", "value_mm", "line_bbox", "matched_index", "copy"])
+def test_span_must_be_a_single_printed_value_at_the_expected_point(field):
+    group = archive.load(archive.PLOT_RETEST_FILE, archive.PLOT_RETEST_LOCK)["plots"]["sets"][
+        "plots"
+    ]
+    values = group["rows"]["b57_001@1"]["spans"]
+    if field == "copy":
+        values.append({**values[0], "matched_index": None})
+    else:
+        values[0][field] = {
+            "context": "note",
+            "value_mm": "720000",
+            "line_bbox": [0, 0, 1000, 1000],
+            "matched_index": None,
+        }[field]
+    with pytest.raises(ValueError):
+        archive.panel_score("plots", group)
