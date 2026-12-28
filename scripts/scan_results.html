@@ -89,6 +89,7 @@
       <option value="all">All sheets</option>
       <option value="scan">No PDF text</option>
       <option value="text">Some PDF text</option>
+      <option value="scanned">Identified scans, including embedded scans</option>
       <option value="highways">National Highways</option>
       <option value="fresh">Previously unused files</option>
       <option value="independent">No known overlap</option>
@@ -117,6 +118,9 @@
       <option value="dimension">Returned dimensions</option>
       <option value="miss">Missed dimensions</option>
       <option value="stop">Either reader stopped</option>
+      <option value="timeLimit">OCR or document time limit</option>
+      <option value="guard">Raster or rendering limit</option>
+      <option value="conflict">Conflicting measurements</option>
       <option value="figureGain">New correct dimensions</option>
       <option value="figureLoss">Previously correct dimensions lost</option>
       <option value="figureCheck">Figure review exceptions</option>
@@ -133,7 +137,8 @@
 <script>
 "use strict";
 const get = id => document.getElementById(id);
-const data = JSON.parse(get("data").textContent);
+const sourceRows = JSON.parse(get("data").textContent);
+const reader = sourceRows.final && sourceRows.archive ? get("reader") : null;
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -152,7 +157,7 @@ const words = {
   spurious:"Unexpected", blank:"Left blank", ambiguous:"Ambiguous", undefined:"No target"
 };
 const selected = (sheet, scope) => ({
-  all:true, scan:!sheet.text, text:sheet.text, highways:sheet.highways,
+  all:true, scan:!sheet.text, scanned:!!sheet.scanned, text:sheet.text, highways:sheet.highways,
   fresh:!sheet.prior, independent:!sheet.prior && !sheet.overlap,
   marked:sheet.stamp, targets:sheet.targets.length > 0
 })[scope];
@@ -162,15 +167,18 @@ const match = (sheet, run, focus) => {
   const a = run.before, b = run.after;
   return ({
     all:true, gained:b.score.pair==="correct" && a.score.pair!=="correct",
-    wrong:off(b.score.drawing_id) || off(b.score.revision),
+    wrong:!sheet.figureOnly && (off(b.score.drawing_id) || off(b.score.revision)),
     status:sheet.positive && b.score.as_built!=="correct",
     lost:a.score.as_built==="correct" && b.score.as_built!=="correct",
-    false:b.score.as_built==="spurious", stamp:sheet.stamp && !b.stamp, hint:b.hint,
+    false:!sheet.figureOnly && b.score.as_built==="spurious", stamp:sheet.stamp && !b.stamp, hint:b.hint,
     dimension:run.figures.length>0, miss:b.targets.some(t=>t!=="correct"),
     figureGain:b.targets.some((t,i)=>t==="correct" && a.targets[i]!=="correct"),
     figureLoss:a.targets.some((t,i)=>t==="correct" && b.targets[i]!=="correct"),
     figureCheck:Object.keys(run.exceptions||{}).length>0,
-      unassigned:run.figures.some(f=>f.kind==="unassigned"),
+    unassigned:run.figures.some(f=>f.kind==="unassigned"),
+    timeLimit:b.issues.some(issue=>["ocr_time_limit","document_time_limit"].includes(issue)),
+    guard:b.issues.some(issue=>["check_render_limit","pdf_raster_limit","tiff_raster_limit"].includes(issue)),
+    conflict:b.issues.includes("check_dimension_conflict"),
     history:b.history,
     stop:a.stopped || b.stopped || !a.challenged || !b.challenged
   })[focus];
@@ -232,7 +240,11 @@ function compareTable(s, run) {
     ["Hint only", r=>r.hint?"Yes":"No"], ["Selected figures", r=>r.targets.length?good(r.targets)+" / "+r.targets.length:"No targets"],
     ["Extraction", r=>r.stopped?"Stopped":"Returned"], ["Unrelated issue",r=>r.challenged?"Flagged":"Stopped"]
   ];
-  if (s.history) checks.push(["Revision history located", r=>r.history?"Hint only":"Missed"]);
+  if (s.figureOnly) checks.splice(0,6);
+  if (s.history) checks.push(["Revision history located", r=>{
+    if (!r.history) return "Missed";
+    return r.issues.includes("check_revision_history") ? "Hint only" : "Hint only · general warning at OCR limit";
+  }]);
   for (const [label,fn] of checks) {
     const row = el("tr");
     row.append(el("th",label),el("td",fn(run.before)),el("td",fn(run.after)));
@@ -255,8 +267,9 @@ function details(s, run, kind) {
   const cols = el("div",undefined,"columns");
   const note = el("div");
   note.append(source,el("p",s.key+" · "+src(s)+(s.prior?" · Earlier file":" · New file"),"muted"));
-  note.append(el("p",s.positive?"Reference includes record wording.":"Reference contains no qualifying record wording."));
+  if (!s.figureOnly) note.append(el("p",s.positive?"Reference includes record wording.":"Reference contains no qualifying record wording."));
   if (s.note) note.append(el("p",s.note));
+  if (s.converted) note.append(el("p","Both readers used one monochrome TIFF prepared from the oversized PDF page. No second copy was scored.","warning"));
   if (s.dispute) note.append(el("p",s.dispute,"warning"));
   if (s.history) note.append(el("p","An amendment row can describe earlier work. A hint does not establish the current issue."));
   const methods = Object.entries(b.methods).map(([k,v])=>k.replaceAll("_"," ")+" · "+
@@ -275,7 +288,7 @@ function details(s, run, kind) {
   }
   function readings(title, figures, outside, exceptions) {
     if (!figures?.length) return;
-    detail.append(el("h3",title+" on "+(kind==="original"?"original":"copy")));
+    detail.append(el("h3",title+" on "+(kind==="original"&&!s.converted?"original":"copy")));
     const list = el("ul",undefined,"list");
     figures.forEach((f,i)=>{
       const [l,t,r,d] = f.bbox;
@@ -307,9 +320,15 @@ function entry(s, kind) {
     head.append(item);
   };
   const pair = r.stopped ? "Stopped" : r.score.pair==="unresolved" ? "Incomplete" : words[r.score.pair];
-  cell("Title pair",pair,off(r.score.pair));
-  cell("As-built",r.stopped?"Stopped":words[r.score.as_built],off(r.score.as_built) || r.stopped);
-  cell("Stamp",s.stamp?flag(r):"No target");
+  if (s.figureOnly) {
+    cell("Type","Illustration");
+    cell("Extraction",r.stopped?"Stopped":"Returned",r.stopped);
+    cell("Limits",r.issues.some(v=>v.includes("limit"))?"Check":"None");
+  } else {
+    cell("Title pair",pair,off(r.score.pair));
+    cell("As-built",r.stopped?"Stopped":words[r.score.as_built],off(r.score.as_built) || r.stopped);
+    cell("Stamp",s.stamp?flag(r):"No target");
+  }
   cell("Figures",s.targets.length?good(r.targets)+" / "+s.targets.length:plural(run.figures.length,"reading"));
   row.append(head);
   row.addEventListener("toggle",()=>{
@@ -318,22 +337,51 @@ function entry(s, kind) {
   return row;
 }
 function show() {
-  const sample = get("sample").value, kind = get("copy").value;
-  const candidates = data[sample], choice = get("scope");
+  const panel = reader ? sourceRows[reader.value] : null;
+  const data = panel ? panel.data : sourceRows;
+  const sets = get("sample");
+  if (panel) {
+    for (const option of sets.options) {
+      option.disabled = !data[option.value];
+      option.textContent = panel.labels[option.value] || sourceRows.final.labels[option.value]+" · final only";
+    }
+    if (!data[sets.value]) sets.value = sets.options[0].value;
+  }
+  const sample = sets.value, copy = get("copy");
+  for (const option of copy.options) option.disabled = !data[sample].some(s=>s.runs[option.value]);
+  if (!data[sample].some(s=>s.runs[copy.value])) copy.value = "original";
+  const kind = copy.value;
+  const candidates = data[sample].filter(s=>s.runs[kind]), choice = get("scope");
   for (const o of choice.options) o.disabled = !candidates.some(s=>selected(s,o.value));
   if (!candidates.some(s=>selected(s,choice.value))) choice.value = "all";
   const rows = candidates.filter(s=>selected(s,choice.value));
   const a = summary(rows,kind,"before"), b = summary(rows,kind,"after");
   get("total").textContent = plural(rows.length,"sheet")+" from "+plural(new Set(rows.map(s=>s.file)).size,"file");
   get("basis").textContent = (candidates[0].basis || notes[sample])+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
+  const figuresOnly = rows.every(s=>s.figureOnly);
   get("counts").replaceChildren(metric("Correct title pairs",a.pair,b.pair),metric("As-built wording",a.wording,b.wording),
     metric("Stamps located",a.stamps,b.stamps),metric("Exact figures",a.dimensions,b.dimensions));
-  const info = (label,x)=>label+" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
-    " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls")+
+  if (figuresOnly) {
+    const at = side=>rows.flatMap(s=>s.targets.map((t,i)=>[t,s.runs[kind][side].targets[i]]))
+      .filter(([t])=>t.kind!=="unassigned").map(([,score])=>score);
+    const named=side=>[good(at(side)),at(side).length];
+    const returned=side=>[rows.filter(s=>!s.runs[kind][side].stopped).length,rows.length];
+    const checked=side=>[rows.filter(s=>s.runs[kind][side].challenged).length,rows.length];
+    get("counts").replaceChildren(metric("Exact figures",a.dimensions,b.dimensions),
+      metric("Named features",named("before"),named("after")),
+      metric("Pages processed",returned("before"),returned("after")),
+      metric("Issue checks",checked("before"),checked("after")));
+  }
+  const info = (label,x)=>label+(figuresOnly?"":" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
+    " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls"))+
     " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop");
   get("errors").replaceChildren(el("p",info("Before",a),"muted"),el("p",info("After",b),"muted"));
   if (candidates[0].basis) {
     const history=rows.filter(s=>s.history);
+    const generic=history.filter(s=>{
+      const r=s.runs[kind].after;
+      return r.history && !r.issues.includes("check_revision_history");
+    }).length;
     const gained=rows.reduce((n,s)=>n+s.runs[kind].after.targets.filter((t,i)=>t==="correct" && s.runs[kind].before.targets[i]!=="correct").length,0);
     const lost=rows.reduce((n,s)=>n+s.runs[kind].before.targets.filter((t,i)=>t==="correct" && s.runs[kind].after.targets[i]!=="correct").length,0);
     const complete=rows.filter(s=>s.runs[kind].figures.length);
@@ -342,8 +390,15 @@ function show() {
     const exceptions=audited.reduce((n,s)=>n+Object.keys(s.runs[kind].exceptions).length,0);
     const unassigned=complete.reduce((n,s)=>n+s.runs[kind].figures.filter(f=>f.kind==="unassigned").length,0);
     const returned=complete.reduce((n,s)=>n+s.runs[kind].figures.length,0);
+    const limited=rows.filter(s=>match(s,s.runs[kind],"timeLimit")).length;
+    const guard=rows.filter(s=>match(s,s.runs[kind],"guard")).length;
+    const named=rows.reduce((n,s)=>n+s.targets.filter((t,i)=>t.kind!=="unassigned" && s.runs[kind].after.targets[i]==="correct").length,0);
+    const namedTotal=rows.reduce((n,s)=>n+s.targets.filter(t=>t.kind!=="unassigned").length,0);
     get("errors").append(el("p","Selected dimensions gained "+gained+" · lost "+lost+
+      (namedTotal?" · Named features "+named+" / "+namedTotal:"")+
       (history.length?" · Revision history hints "+history.filter(s=>s.runs[kind].after.history).length+" / "+history.length:"")+
+      (generic?" · With only a general warning "+generic:"")+
+      (limited?" · Time limits "+limited:"")+(guard?" · Rendering limits "+guard:"")+
       (returned?" · Readings "+returned+" · unassigned "+unassigned:"")+
       (printed?" · Printed figures checked "+printed+" · exceptions "+exceptions:""),"muted"));
   }
@@ -352,6 +407,7 @@ function show() {
   get("rows").replaceChildren(...(list.length ? list.map(s=>entry(s,kind)) :
     [el("p","No sheets match this list filter. Choose All results to return to the full selection.")]));
 }
+if (reader) reader.addEventListener("change",show);
 for (const id of ["sample","scope","copy","filter"]) get(id).addEventListener("change",show);
 show();
 </script>

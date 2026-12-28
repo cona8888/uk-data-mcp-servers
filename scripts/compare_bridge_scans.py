@@ -123,9 +123,23 @@ def check_history(row, target):
         for mark in target.get("marks", [])
         for box in boxes
     )
+    # An OCR deadline can interrupt a pass after it appended a dated
+    # amendment hint but before the caller received its specific warning.
+    # Validate the review-only evidence separately and count these cases.
+    partial = (
+        match
+        and row.get("status") == "partial"
+        and row.get("score", {}).get("as_built") == "unresolved"
+        and {"ocr_time_limit", "check_stamp_text"} <= set(row.get("issues", ()))
+        and not row.get("has_stamp")
+        and not row.get("mark_boxes")
+    )
     require(
         row.get("history_matches", False) is match
-        and (not boxes or (row["hint_only"] and "check_revision_history" in row["issues"])),
+        and (
+            not boxes
+            or (row["hint_only"] and ("check_revision_history" in row["issues"] or partial))
+        ),
         "Unsupported revision history hint",
     )
 
@@ -346,6 +360,11 @@ def metrics(a, b, refs, *, checked_points=False):
             for t in row.get("targets", [])
         )
         info["history_located"] = sum(bool(rows[k].get("history_matches")) for k in history)
+        info["history_generic_warning"] = sum(
+            bool(rows[k].get("history_matches"))
+            and "check_revision_history" not in rows[k]["issues"]
+            for k in history
+        )
         info["history_as_status"] = sum(rows[k]["score"]["as_built"] == "correct" for k in history)
         info["figure_methods"] = dict(
             Counter(f["method"] for r in rows.values() for f in r["readings"])

@@ -184,6 +184,31 @@ def test_revision_row_is_cited_and_never_silently_upgraded():
             bench.check_history({**row, **changes}, ref)
 
 
+def test_interrupted_history_hint_needs_a_matching_review_box_and_both_warnings():
+    ref = {"marks": [{"kind": "revision", "centre": [210, 312]}]}
+    row = {
+        "history_boxes": [[201, 300, 218, 319]],
+        "history_matches": True,
+        "hint_only": True,
+        "status": "partial",
+        "score": {"as_built": "unresolved"},
+        "issues": ["check_stamp_text", "ocr_time_limit"],
+    }
+    bench.check_history(row, ref)
+    for changes in (
+        {"status": "ok"},
+        {"issues": ["ocr_time_limit"]},
+        {"issues": ["check_stamp_text"]},
+        {"hint_only": False},
+        {"has_stamp": True},
+        {"mark_boxes": [[201, 300, 218, 319]]},
+        {"score": {"as_built": "correct"}},
+        {"history_boxes": [[201, 610, 218, 625]], "history_matches": False},
+    ):
+        with pytest.raises(ValueError):
+            bench.check_history({**row, **changes}, ref)
+
+
 def test_processing_either_or_both_calls_are_counted_without_replacing_failures():
     ok = {"status": "partial", "queries": ["document_mismatch"], "issues": []}
     rows = {

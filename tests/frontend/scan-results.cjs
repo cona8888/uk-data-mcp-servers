@@ -39,7 +39,97 @@ function check(count, text) {
   if (text) assert.ok(nodes.counts.textContent.includes(text),text);
 }
 const bridges = nodes.sample.value==="structures";
-if (bridges) {
+const latest = nodes.sample.options.some(o=>o.value==="reserve");
+if (nodes.reader) {
+  check(32);
+  assert.equal(nodes.reader.value,"final");
+  change("sample","late");
+  check(50);
+  assert.ok(nodes.copy.options.find(o=>o.value==="mono").disabled);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 90/);
+  change("scope","independent");
+  check(39);
+  change("scope","scanned");
+  check(12);
+  change("scope","all");
+  change("sample","drainage");
+  check(17);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 34/);
+  change("reader","archive");
+  check(32);
+  assert.ok(nodes.sample.options.find(o=>o.value==="late").disabled);
+  change("copy","degraded");
+  change("reader","final");
+  assert.equal(nodes.copy.value,"original");
+  change("reader","archive");
+}
+if (latest) {
+  check(32);
+  assert.match(nodes.errors.textContent,/Revision history hints 20 \/ 20/);
+  change("sample","highways");
+  check(16, "13 / 13");
+  change("sample","proof");
+  check(57);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 250/);
+  change("scope","independent");
+  check(28);
+  change("scope","scanned");
+  check(6);
+  change("scope","scan");
+  check(3);
+  change("scope","all");
+  change("copy","mono");
+  check(56);
+  change("copy","original");
+  change("sample","proof_tfl");
+  check(4);
+  change("sample","proof_us");
+  check(5);
+  change("sample","technical");
+  check(14);
+  assert.ok(!nodes.counts.textContent.includes("title pairs"));
+  assert.match(nodes.counts.textContent,/\d+ \/ 45/);
+  assert.ok(nodes.copy.options.find(o=>o.value==="mono").disabled);
+  change("scope","targets");
+  check(7);
+  change("scope","all");
+  change("sample","inspection");
+  check(5);
+  change("sample","digital");
+  check(2);
+  change("sample","holdout21");
+  check(36);
+  change("scope","independent");
+  check(17);
+  change("scope","scan");
+  check(13);
+  change("scope","all");
+  change("copy","mono");
+  check(36);
+  change("copy","original");
+  change("sample","holdout_tfl");
+  check(4);
+  change("sample","holdout_us");
+  check(4);
+  change("sample","reserve");
+  check(20);
+  assert.ok(nodes.copy.options.find(o=>o.value==="faded").disabled);
+  change("copy","mono");
+  check(19);
+  change("sample","serial_structures");
+  assert.equal(nodes.copy.value,"original");
+  check(32);
+  change("sample","lines");
+  check(24);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 51/);
+  change("sample","extension");
+  check(27);
+  change("sample","new");
+  check(104);
+  change("scope","scan");
+  check(50);
+  change("scope","all");
+} else if (bridges) {
   check(32,"25 / 26");
   assert.ok(nodes.counts.textContent.includes("13 / 15"));
   assert.match(nodes.errors.textContent,/Revision history hints 20 \/ 20/);
@@ -111,9 +201,13 @@ if (bridges) {
   change("scope","all");
 }
 let earlier = false, dispute = false;
+for (const version of (nodes.reader ? ["archive","final"] : ["single"])) {
+if (nodes.reader) change("reader",version);
 for (const sample of nodes.sample.options) {
+  if (sample.disabled) continue;
   change("sample",sample.value);
   for (const kind of nodes.copy.options) {
+    if (kind.disabled) continue;
     change("copy",kind.value);
     for(const row of nodes.rows.children) {
       row.open=true;
@@ -130,9 +224,10 @@ for (const sample of nodes.sample.options) {
     change("filter","all");
   }
 }
+}
 if (bridges) {
   assert.ok(earlier && dispute);
-  assert.match(html,/Reader 21d4b23/);
+  assert.match(html,nodes.reader?/Reader 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
   assert.doesNotMatch(html,/scan-protocol\.md|aa021b4/);
 } else {
   change("sample","supplement");

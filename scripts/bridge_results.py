@@ -6,10 +6,18 @@ import argparse
 from pathlib import Path
 
 if __package__:
+    from . import compare_bridge_current as current
+    from . import compare_bridge_fallback as final
+    from . import compare_bridge_release as release
     from . import compare_bridge_scans as compare
+    from . import compare_bridge_update as automatic
     from . import scan_results as view
 else:
+    import compare_bridge_current as current
+    import compare_bridge_fallback as final
+    import compare_bridge_release as release
     import compare_bridge_scans as compare
+    import compare_bridge_update as automatic
     import scan_results as view
 
 SUITES = {
@@ -19,7 +27,7 @@ SUITES = {
     ),
     "new": (
         "New UK sheets · 104",
-        "First test after the final code freeze. Four repeated identifiers are separate. Several pages come from the same projects. No UK sheet here has qualifying as-built wording.",
+        "First test of the intermediate reader. Four repeated identifiers are separate. Several pages come from the same projects. No UK sheet here has qualifying as-built wording.",
     ),
     "highways": (
         "National Highways · 16",
@@ -74,8 +82,160 @@ SUITES = {
         "Repeat test of Canadian and US drawing conventions. These scores are separate from the UK comparison.",
     ),
 }
+ADDITIONAL = {
+    "reserve": (
+        "UK development retest · 20",
+        "First seen by the earlier automatic reader. Twelve sheets come from familiar schemes. The Guardbridge sheet was converted to TIFF before either test. The copy test omits this sheet.",
+    ),
+    "reserve_us": (
+        "Earlier US controls · 10",
+        "Imperial sheets. Six repeat a margin stamp. One has wording in revision history only. Kept outside the UK figures.",
+    ),
+    "lines": (
+        "Additional UK drawings · 24",
+        "Retest includes the Thickthorn sections and Finchingfield scans. Only the original and monochrome inputs were tested.",
+    ),
+    "extension": (
+        "Further UK drawings · 27",
+        "Retest of 22 UK drawings and five inspection sketches. The Warrington options reuse cross-sections.",
+    ),
+    "extension_other": (
+        "Further overseas controls · 10",
+        "Two Australian and eight US controls in a separate comparison.",
+    ),
+}
+CURRENT = {
+    "structures": SUITES["structures"],
+    "highways": SUITES["highways"],
+    "proof": (
+        "Unseen UK bridges · 57",
+        "First test on these sheets. Choose No known scheme overlap for the 28 from other projects. A428 options contribute 136 of 268 points. Check minimum and approximate dimensions on the originals.",
+    ),
+    "proof_tfl": (
+        "Unseen TfL controls · 4",
+        "Additional sheets from familiar files. Inspect the status in the title block. An as-built label does not establish approval.",
+    ),
+    "proof_us": (
+        "Unseen Illinois controls · 5",
+        "One US contract with the same as-built note on five sheets, for information only. Excluded from UK scores.",
+    ),
+    "technical": (
+        "Historical technical figures · 14",
+        "Scans from technical papers. The 45 selected points include decimal metre labels, printed millimetres and mixed units. Seven pages have no metric targets. No title or issue expected.",
+    ),
+    "inspection": (
+        "Forth inspection sketches · 5",
+        "Five new pages from a familiar inspection series. Includes internal and external spring diameters. Readings from one joint are correlated.",
+    ),
+    "digital": (
+        "River Tame illustrations · 2",
+        "Two digital comparison pages. Figures, sketches and illustrations are scored separately from issued drawings.",
+    ),
+    "holdout21": (
+        "UK bridge retest · 36",
+        "Previously used during development. Thirteen sheets have no text layer. No as-built mark is expected.",
+    ),
+    "holdout_tfl": (
+        "TfL retest · 4",
+        "Different drawings in a previously sampled file. The same small title status appears four times. No selected dimension points.",
+    ),
+    "holdout_us": (
+        "Illinois retest · 4",
+        "Four US sheets from one contract with a repeated as-built notice. Imperial units. Excluded from UK results.",
+    ),
+    **ADDITIONAL,
+    **{k: v for k, v in SUITES.items() if k not in {"trial", "new", "structures", "highways"}},
+    "new": (
+        "UK confirmation retest · 104",
+        "These 104 sheets were new to the intermediate reader. The final reader has a separate test on previously unseen drawings.",
+    ),
+    **{
+        f"serial_{name}": (
+            SUITES.get(name, ADDITIONAL.get(name))[0] + " · serial",
+            "Original sheets replayed under lower load. The earlier reader is the same baseline as in the first comparison. This repeat never replaces a first pass.",
+        )
+        for name in automatic.SERIAL
+    },
+}
+FINAL = {
+    "structures": SUITES["structures"],
+    "highways": SUITES["highways"],
+    "late": (
+        "New UK bridge sheets · 50",
+        "First use for the final reader. Select No known scheme overlap for 39 sheets from other projects. The two Grantham scans supply 20 of 21 selected points on image-only plans. The older Station Way drawings use imperial dimensions.",
+    ),
+    "drainage": (
+        "New A83 culvert sheets · 17",
+        "New drawings from a familiar scheme. Two selected dimensions per section. These repeated details are excluded from the bridge results.",
+    ),
+    **{k: v for k, v in CURRENT.items() if k not in {"structures", "highways"}},
+    "proof": (
+        "Earlier UK bridges · 57",
+        "Retest of the archive reader’s first 57 bridge sheets. A428 options supply 136 of 268 points. Check qualifiers on the drawing, including minimum and approximate values.",
+    ),
+    "proof_tfl": ("Earlier TfL controls · 4", CURRENT["proof_tfl"][1]),
+    "proof_us": ("Earlier Illinois controls · 5", CURRENT["proof_us"][1]),
+    "inspection": (
+        "Forth inspection retest · 5",
+        "Development retest of SW3 inspection sketches on a familiar set of forms. Several repeat an earlier inspection in a different orientation.",
+    ),
+}
 NAMES = {
+    "r26h0": "Station Way",
+    "r26h1": "Wick footbridge",
+    "q26o1": "Pyle",
+    "q26o4": "A607 Grantham Road",
+    "r26b3": "A61 Old Mill",
+    "r26b5": "Elland",
+    "r26f5": "Colne Valley",
+    "q26k1": "A720 Sheriffhall",
+    "q26k4": "A720 Sheriffhall",
+    "q26p1": "Avon",
+    "q26n0": "Sizewell C",
+    "r26a1": "A83 culvert",
     **view.LABELS,
+    "f24a0": "Leckwith",
+    "f24b0": "A9 options",
+    "f24b2": "A9 structure sketches",
+    "f24c0": "A303 Hazlegrove",
+    "f24c1": "Sizewell C",
+    "f24c4": "A5025 Anglesey",
+    "f24e2": "Govan to Partick",
+    "f24e3": "Cherwell",
+    "f24s5": "Darley Abbey",
+    "f24aa0": "Illinois record plans",
+    "f24ab0": "Winterstoke Road",
+    "f24ab1": "Otley",
+    "fn24f1056": "Forth archive",
+    "fn24f103": "Forth component sketch",
+    "fn24f903": "Forth joint sketches",
+    "fn24f905": "Forth joint sketches",
+    "rochester": "A2 Rochester Way",
+    "tfl-cycle": "TfL cycle scheme",
+    "w25D1": "Adur and Marlow–Bisham",
+    "w25H304": "Portrack Viaduct",
+    "w25H38": "Float Viaduct",
+    "w25B0": "Arch reinforcement",
+    "w25H35": "Hermiston Aqueduct",
+    "w25G2": "Glasgow bridges",
+    "w25y3": "Kingston Bridge",
+    "w25H339": "River Tame",
+    "sc21f1054": "Forth SW3 inspection",
+    "s21l2": "A428 bridge options",
+    "s21l3": "Morpeth bypass",
+    "s21l4": "River Witham",
+    "s21k0": "A303 Hazlegrove",
+    "s21r0": "Sheriffhall M10",
+    "s21s0": "Sheriffhall M20",
+    "s21r1": "A83 Rest and Be Thankful",
+    "s21l0": "Steppingstone footbridge",
+    "s21m0": "River Colne",
+    "tfl-roundabout": "Elephant and Castle",
+    "s21u3": "McLean County",
+    **{
+        f"sc21f{i}": "Forth Road Bridge"
+        for i in (204, 670, 843, 846, 847, 848, 849, 851, 852, 854, 857)
+    },
     "tr059": "A1 Morpeth to Ellingham",
     "TR010065-000122": "A46 Newark",
     "TR010031-000941": "Allerdene steelwork",
@@ -106,6 +266,30 @@ NAMES = {
     "lea": "Lea Joyner Bridge",
     "record17": "Illinois structures",
     "horseranch": "California drainage",
+    "study-h-2": "North Dene footbridge",
+    "k18": "Western Link options",
+    "ma19c": "Connel Bridge",
+    "ma19f": "Guardbridge",
+    "ni19": "Moylin East footbridge",
+    "pdf20b0": "Friarton Bridge",
+    "pdf20b5": "Kishorn dry dock",
+    "ca19b": "California bridge plans",
+    "ca19c": "Cedar Avenue",
+    "pdf20e3": "Calcasieu River Bridge",
+    "opt10": "Finchingfield Bridge",
+    "opt59": "Essex options",
+    "thick": "A47 Thickthorn",
+    "clm07": "Cottam",
+    "TR010025-000169": "Bored tunnel",
+    "nr-7-0": "Railway controls",
+    "warr8": "Western Link options",
+    "warr6": "Western Link options",
+    "bish18": "Bishopsford Bridge",
+    "rs-z12-2": "Lydbrook",
+    "forth35x1": "Forth inspection sketches",
+    "nrw18": "Australian controls",
+    "us39": "US record sheets",
+    "us40": "US controls",
 }
 GROUPS = (
     "structures",
@@ -120,6 +304,18 @@ GROUPS = (
 
 
 def suite(group, file, ref):
+    if group == "late":
+        return "drainage" if file["group"] == "omr_culvert" else "late"
+    if group == "proof":
+        return {"illinois": "proof_us", "tfl": "proof_tfl"}.get(file["group"], group)
+    if group == "figures":
+        return {"tame": "digital", "forth": "inspection"}.get(file["group"], "technical")
+    if group == "holdout21":
+        return {"illinois": "holdout_us", "tfl": "holdout_tfl"}.get(file["group"], group)
+    if group == "reserve":
+        return "reserve_us" if file["group"] in automatic.US else "reserve"
+    if group == "extension":
+        return "extension" if file["country"] == "UK" else "extension_other"
     if group == "archive":
         return file["group"]
     if group in ("confirmation", "challenge"):
@@ -133,12 +329,19 @@ def suite(group, file, ref):
     return group
 
 
-def collect(rows, reviews):
-    """Only drawing inputs with four paired runs. Keep overlapping material separate."""
-    data = {k: [] for k in SUITES}
-    for group in GROUPS:
+def collect(rows, reviews, *, latest=False):
+    """Keep overlapping material separate. Expose only the actual tested input types."""
+    titles = FINAL if "late" in rows else CURRENT if latest else SUITES
+    data = {k: [] for k in titles}
+    extra = ("lines", "extension", "reserve", "holdout21", "proof", "figures")
+    if "late" in rows:
+        extra += ("late",)
+    groups = (*GROUPS, *extra) if latest else GROUPS
+    for group in groups:
         if group in compare.bridge.REFERENCES:
             spec = compare.check_manifest(group)
+        elif group in extra:
+            spec = automatic.references(group)
         else:
             spec = compare.read(compare.previous.GROUPS["scan-" + group][0])
         for k, ref in spec["targets"].items():
@@ -147,10 +350,14 @@ def collect(rows, reviews):
             f, _, page = k.partition("@")
             file = spec["files"][f]
             section = suite(group, file, ref)
-            labels = [section] + (["trial"] if section == "development" else [])
+            labels = [section]
+            if section == "development" and not latest:
+                labels.append("trial")
+            if latest and group in automatic.SERIAL:
+                labels.append("serial_" + group)
             scheme = file.get("group")
             prior = (
-                group not in compare.bridge.REFERENCES
+                group not in {*compare.bridge.REFERENCES, *extra}
                 or scheme == "smithy"
                 or bool(file.get("continuation"))
             )
@@ -161,19 +368,37 @@ def collect(rows, reviews):
                     "file": f,
                     "label": NAMES.get(f, "A47 Cantley Lane" if f.startswith("cantley") else f),
                     "page": int(page or 1),
-                    "url": view.source_link(file["url"], page or 1, compare.bridge.HOSTS),
+                    "url": view.source_link(
+                        file["url"],
+                        page or 1,
+                        automatic.reserve.hosts_for(group)
+                        if group in automatic.reserve.ALL
+                        else automatic.reserve.FINAL_HOSTS,
+                    ),
                     "format": "TIFF" if file["kind"] == "tiff" else "PDF",
                     "text": ref["text_layer"],
+                    "scanned": bool(
+                        group in {"proof", "holdout21", "figures", "structures", "late"}
+                        and (
+                            ref.get("embedded_scan")
+                            or (not ref["text_layer"] and not ref.get("outlined"))
+                        )
+                    ),
+                    "figureOnly": group == "figures",
                     "prior": prior,
                     "overlap": bool(
                         file.get("known_project")
                         or ref.get("known_identifier")
                         or scheme in ("newark", "smithy")
+                        or scheme in ("forth_inspection", "north_dene", "warrington", "foveran")
                     ),
                     "highways": bool(
                         group == "highways"
                         or ref.get("highways")
                         or scheme in compare.HIGHWAYS
+                        or scheme in ("third_avenue", "a1_culvert", "north_dene", "thickthorn")
+                        or scheme in ("a428", "hazlegrove")
+                        or (group == "proof" and scheme == "a1")
                         or f == "TR010031-000941"
                     ),
                     "positive": ref["as_built"],
@@ -183,7 +408,8 @@ def collect(rows, reviews):
                     "marks": ref["marks"],
                     "targets": ref["dimensions"],
                     "titleOnly": bool(ref.get("title_only")),
-                    "basis": SUITES[name][1],
+                    "basis": titles[name][1],
+                    "converted": ref.get("review_input") == "mono",
                     "runs": {},
                 }
                 if k == "tr059@33":
@@ -191,10 +417,19 @@ def collect(rows, reviews):
                         "Check the issue cell. The locked reference reads 0. The drawing appears to show 1. "
                         "The original scoring is preserved."
                     )
+                if k.startswith("blackthorn@") and 86 <= item["page"] <= 96:
+                    item["dispute"] = (
+                        "The reference has an extra zero in the project number. The original score is preserved. See the separate transcription review."
+                    )
                 for render in ("original", *compare.scan.RENDERS):
                     case = group if render == "original" else f"{group}_{render}"
                     if name == "trial":
                         case = "trial_" + case
+                    if name.startswith("serial_"):
+                        case = case + ":serial"
+                    if case not in rows or k not in rows[case][0]:
+                        compare.require(latest and render != "original", "Missing original result")
+                        continue
                     a, b = rows[case]
                     after = reviews.get("cases", {}).get(case, {}).get("pages", {}).get(k)
                     first = case.removeprefix("trial_")
@@ -213,7 +448,54 @@ def collect(rows, reviews):
     return data
 
 
-def render(source=compare.EVIDENCE):
+def comparison_html(release_data, archive_data):
+    return view.render(
+        release_data,
+        titles={k: v[0] for k, v in FINAL.items()},
+        bridge_reader=final.FALLBACK["reader_commit"][:7],
+        archive=archive_data,
+        archive_reader=current.CURRENT["reader_commit"][:7],
+        archive_titles={k: v[0] for k, v in CURRENT.items()},
+    )
+
+
+def render(source=compare.EVIDENCE, *, intermediate=False):
+    if not intermediate:
+        _, rows, review = current.compute(source=source, include_rows=True)
+        _, final_rows, final_review = release.evaluate(
+            final.PLAN, source, rows, None, None, None, None, None, True
+        )
+        baseline = compare.read(source / compare.label_file("figure-review"))["before"]
+        first = compare.read(source / automatic.q.OUTPUT)["review"]
+        further = compare.read(source / automatic.extension.OUTPUT)["review"]
+        for case in automatic.q.FIELD:
+            baseline[case] = first[case + "-before"]
+        for case in automatic.extension.FIELD:
+            baseline[case] = further[case + "-before"]
+        earlier = compare.read(source / automatic.OUTPUT)["review"]
+        for case in automatic.reserve.CASES:
+            baseline[case] = earlier[case + ":old"]
+        holdout = compare.read(source / release.REVIEW)
+        for case in release.HOLDOUT:
+            baseline[case] = holdout[case + ":old"]
+        for case in current.PROOF:
+            baseline[case] = review[case + ":old"]
+        automatic.check_reserve("late")
+        for case in final.PLAN.fresh:
+            baseline[case] = final_review[case + ":old"]
+        for case in automatic.SERIAL:
+            key = case + ":serial"
+            baseline[key] = baseline[case]
+            record = compare.read(source / current.PLAN.details[case])
+            a, b = rows[case]
+            rows[key] = (a, compare.restore(b, record["serial"]))
+            record = compare.read(source / final.PLAN.details[case])
+            a, b = final_rows[case]
+            final_rows[key] = (a, compare.restore(b, record["serial"]))
+        return comparison_html(
+            collect(final_rows, {"before": baseline, "cases": final_review}, latest=True),
+            collect(rows, {"before": baseline, "cases": review}, latest=True),
+        )
     report, rows = compare.compute(include_rows=True, source=source)
     reviews = {}
     if "visual_audit" in report:
@@ -227,10 +509,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Choose a new HTML file")
     parser.add_argument("--source", type=Path, default=compare.EVIDENCE)
+    parser.add_argument(
+        "--intermediate",
+        action="store_true",
+        help="Show the previous trial and intermediate reader instead",
+    )
     args = parser.parse_args()
     if args.out.exists() or args.out.suffix.lower() != ".html":
         parser.error("Choose a new .html file.")
-    document = render(args.source)
+    document = render(args.source, intermediate=args.intermediate)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         f.write(document)

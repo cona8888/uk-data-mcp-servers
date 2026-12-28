@@ -128,8 +128,32 @@ def collect(group, *, originals_only=False):
     return list(pages.values())
 
 
-def render(data, *, titles=None):
-    payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
+def render(
+    data,
+    *,
+    titles=None,
+    bridge_reader=None,
+    archive=None,
+    archive_titles=None,
+    archive_reader=None,
+):
+    document = data
+    if archive is not None:
+        compare.require(
+            titles
+            and bridge_reader
+            and archive_titles
+            and archive_reader
+            and list(archive_titles) == list(archive)
+            and set(archive) <= set(data)
+            and next(iter(data)) in archive,
+            "Unexpected reader comparison",
+        )
+        document = {
+            "final": {"data": data, "labels": titles},
+            "archive": {"data": archive, "labels": archive_titles},
+        }
+    payload = json.dumps(document, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     compare.require(template.count("/*PUBLIC_ROWS*/") == 1, "Unexpected template")
     if titles:
@@ -141,17 +165,37 @@ def render(data, *, titles=None):
             for k, v in titles.items()
         )
         template = template[:first] + options + template[last:]
-        template = template.replace("scan-protocol.md", "bridge-review.md")
+        template = template.replace("scan-protocol.md", "bridge-protocol.md")
         template = template.replace("scan-review.md", "bridge-review.md")
         template = template.replace("Previously unused files", "New files for this study")
         template = template.replace("No known overlap", "No known scheme overlap")
         template = template.replace(
             "Previous version ea73a96 · Reader aa021b4",
-            "Previous version 67caa30 · Reader 21d4b23 · Trial af41a95",
+            ("Previous version 67caa30 · Reader " + html.escape(bridge_reader))
+            if bridge_reader
+            else "Previous version 67caa30 · Reader 21d4b23 · Trial af41a95",
         )
+        if bridge_reader:
+            template = template.replace("Original sheets</option>", "First input</option>")
         template = template.replace(
             "Compare two versions on the same public sheets.",
             "Historic bridge scans and new public drawings. Compare both readers on the same sheets.",
+        )
+    if archive is not None:
+        picker = (
+            '    <label>Compare baseline with<select id="reader">\n'
+            f'      <option value="final">Final · {html.escape(bridge_reader)}</option>\n'
+            f'      <option value="archive">Archive · {html.escape(archive_reader)}</option>\n'
+            "    </select></label>\n"
+        )
+        template = template.replace("    <label>Drawing set", picker + "    <label>Drawing set")
+        template = template.replace(
+            "The image copies repeat the same pages.",
+            "Choose Archive for the earlier stress tests on copies. The baseline is the same for each comparison.",
+        )
+        template = template.replace(
+            "Reader " + html.escape(bridge_reader),
+            "Reader " + html.escape(bridge_reader) + " · Archive " + html.escape(archive_reader),
         )
     return template.replace("/*PUBLIC_ROWS*/", payload)
 
