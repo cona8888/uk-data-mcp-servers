@@ -9,6 +9,7 @@ if __package__:
     from . import compare_bridge_current as current
     from . import compare_bridge_fallback as final
     from . import compare_bridge_historical as historical
+    from . import compare_bridge_microfilm as film
     from . import compare_bridge_release as release
     from . import compare_bridge_scans as compare
     from . import compare_bridge_update as automatic
@@ -17,6 +18,7 @@ else:
     import compare_bridge_current as current
     import compare_bridge_fallback as final
     import compare_bridge_historical as historical
+    import compare_bridge_microfilm as film
     import compare_bridge_release as release
     import compare_bridge_scans as compare
     import compare_bridge_update as automatic
@@ -196,7 +198,32 @@ HISTORICAL = {
         "Development retest. Each section has an overall length and a pipe diameter. Do not combine these results with bridges.",
     ),
 }
+MICROFILM = {
+    "structures": SUITES["structures"],
+    "highways": SUITES["highways"],
+    "film28": (
+        "New UK sheets · 74",
+        "First test after the reader was frozen. Three River Coquet microfilm scans are from one bridge. Select Identified scans for those three and two Essex traffic sheets. Four sheets come from two schemes with no known overlap. The rest are new drawings on familiar schemes.",
+    ),
+    "film_us": (
+        "US imperial controls · 32",
+        "Three Louisiana bridge archives. Check for invented metric readings or record marks. Drawing numbers and issues are outside this test.",
+    ),
+    **{k: v for k, v in HISTORICAL.items() if k not in {"structures", "highways"}},
+    "trial27": (
+        "UK retest · 46",
+        "Development retest. Choose the previous reader for the first results on the 15 River Coquet scans and the 31 contemporary sheets.",
+    ),
+}
 NAMES = {
+    "pdf20e2": "Charenton",
+    "pdf20e4": "Bayou Teche",
+    "pdf20e5": "Abbeville",
+    "f24d2": "Buttsbury Bridge",
+    "TR010040-000594": "A47 Blofield",
+    "TR010054-000759": "M54 to M6 link",
+    "TR010063-000448": "M5 junction 10",
+    "m3-structure": "M3 junction 9",
     "z27j0": "River Coquet Bridge",
     "z27h0": "A19 Downhill Lane",
     "z27h1": "Lower Thames Crossing",
@@ -325,6 +352,8 @@ GROUPS = (
 
 
 def suite(group, file, ref):
+    if group == "film28":
+        return "film_us" if file["group"] in automatic.US else group
     if group == "late":
         return "drainage" if file["group"] == "omr_culvert" else "late"
     if group == "proof":
@@ -353,7 +382,9 @@ def suite(group, file, ref):
 def collect(rows, reviews, *, latest=False):
     """Keep overlapping material separate. Expose only the actual tested input types."""
     titles = (
-        HISTORICAL
+        MICROFILM
+        if "film28" in rows
+        else HISTORICAL
         if "trial27" in rows
         else FINAL
         if "late" in rows
@@ -367,6 +398,8 @@ def collect(rows, reviews, *, latest=False):
         extra += ("late",)
     if "trial27" in rows:
         extra += ("trial27",)
+    if "film28" in rows:
+        extra += ("film28",)
     groups = (*GROUPS, *extra) if latest else GROUPS
     for group in groups:
         if group in compare.bridge.REFERENCES:
@@ -409,7 +442,16 @@ def collect(rows, reviews, *, latest=False):
                     "format": "TIFF" if file["kind"] == "tiff" else "PDF",
                     "text": ref["text_layer"],
                     "scanned": bool(
-                        group in {"proof", "holdout21", "figures", "structures", "late", "trial27"}
+                        group
+                        in {
+                            "proof",
+                            "holdout21",
+                            "figures",
+                            "structures",
+                            "late",
+                            "trial27",
+                            "film28",
+                        }
                         and automatic.is_bridge_scan(scheme, ref)
                     ),
                     "figureOnly": group == "figures",
@@ -426,6 +468,8 @@ def collect(rows, reviews, *, latest=False):
                         or scheme in compare.HIGHWAYS
                         or scheme in ("third_avenue", "a1_culvert", "north_dene", "thickthorn")
                         or scheme in ("a428", "hazlegrove", "coquet", "lower_thames", "downhill")
+                        or scheme
+                        in {"coquet_new", "m3_junction", "m54_link", "blofield", "lower_thames_new"}
                         or (group == "proof" and scheme == "a1")
                         or f == "TR010031-000941"
                     ),
@@ -476,11 +520,14 @@ def collect(rows, reviews, *, latest=False):
     return data
 
 
-def comparison_html(release_data, archive_data, earlier_data):
+def comparison_html(release_data, archive_data, earlier_data, previous_data):
     return view.render(
         release_data,
-        titles={k: v[0] for k, v in HISTORICAL.items()},
-        bridge_reader=historical.HISTORICAL["reader_commit"][:7],
+        titles={k: v[0] for k, v in MICROFILM.items()},
+        bridge_reader=film.MICROFILM["reader_commit"][:7],
+        previous=previous_data,
+        previous_reader=historical.HISTORICAL["reader_commit"][:7],
+        previous_titles={k: v[0] for k, v in HISTORICAL.items()},
         earlier=earlier_data,
         earlier_reader=final.FALLBACK["reader_commit"][:7],
         earlier_titles={k: v[0] for k, v in FINAL.items()},
@@ -492,13 +539,9 @@ def comparison_html(release_data, archive_data, earlier_data):
 
 def render(source=compare.EVIDENCE, *, intermediate=False):
     if not intermediate:
-        _, rows, review = current.compute(source=source, include_rows=True)
-        _, final_rows, final_review = release.evaluate(
-            final.PLAN, source, rows, None, None, None, None, None, True
-        )
-        automatic.check_reserve("trial27")
-        _, new_rows, new_review = release.evaluate(
-            historical.PLAN, source, final_rows, None, None, None, None, None, True
+        (rows, review), (final_rows, final_review), (new_rows, new_review) = film.stages(source)
+        _, latest_rows, latest_review = release.evaluate(
+            film.PLAN, source, rows | new_rows, None, None, None, None, None, True
         )
         baseline = compare.read(source / compare.label_file("figure-review"))["before"]
         first = compare.read(source / automatic.q.OUTPUT)["review"]
@@ -515,27 +558,29 @@ def render(source=compare.EVIDENCE, *, intermediate=False):
             baseline[case] = holdout[case + ":old"]
         for case in current.PROOF:
             baseline[case] = review[case + ":old"]
-        automatic.check_reserve("late")
         for case in final.PLAN.fresh:
             baseline[case] = final_review[case + ":old"]
         for case in historical.PLAN.fresh:
             baseline[case] = new_review[case + ":old"]
+        for case in film.PLAN.fresh:
+            baseline[case] = latest_review[case + ":old"]
         for case in automatic.SERIAL:
             key = case + ":serial"
             baseline[key] = baseline[case]
-            record = compare.read(source / current.PLAN.details[case])
-            a, b = rows[case]
-            rows[key] = (a, compare.restore(b, record["serial"]))
-            record = compare.read(source / final.PLAN.details[case])
-            a, b = final_rows[case]
-            final_rows[key] = (a, compare.restore(b, record["serial"]))
-            record = compare.read(source / historical.PLAN.details[case])
-            a, b = new_rows[case]
-            new_rows[key] = (a, compare.restore(b, record["serial"]))
+            for plan, stage in (
+                (current.PLAN, rows),
+                (final.PLAN, final_rows),
+                (historical.PLAN, new_rows),
+                (film.PLAN, latest_rows),
+            ):
+                record = compare.read(source / plan.details[case])
+                a, b = stage[case]
+                stage[key] = (a, compare.restore(b, record["serial"]))
         return comparison_html(
-            collect(new_rows, {"before": baseline, "cases": new_review}, latest=True),
+            collect(latest_rows, {"before": baseline, "cases": latest_review}, latest=True),
             collect(rows, {"before": baseline, "cases": review}, latest=True),
             collect(final_rows, {"before": baseline, "cases": final_review}, latest=True),
+            collect(new_rows, {"before": baseline, "cases": new_review}, latest=True),
         )
     report, rows = compare.compute(include_rows=True, source=source)
     reviews = {}

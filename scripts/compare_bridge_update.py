@@ -39,7 +39,7 @@ REVIEW_HISTORY = tuple(
 SERIAL = ("structures", "highways", "lines")
 OUTPUT = c.label_file("automatic")
 PER_CASE = {key: c.label_file("auto-" + key.replace("_", "-")) for key in CASES}
-US = {"california", "calcasieu", "illinois"}
+US = {"california", "calcasieu", "illinois", "louisiana_history"}
 
 
 def check_reserve(case="reserve"):
@@ -48,7 +48,8 @@ def check_reserve(case="reserve"):
     final = case in reserve.FINAL
     proof = case in reserve.PROOF
     figure = case in reserve.FIGURES
-    trial = case in reserve.TRIAL
+    film = case in reserve.FILM
+    trial = case in reserve.TRIAL or film
     late = case in reserve.LATE or trial
     hosts = reserve.hosts_for(case)
     previous = set()
@@ -64,6 +65,7 @@ def check_reserve(case="reserve"):
         *([reserve.PROOF_PATH] if figure or late else []),
         *([reserve.FIGURE_PATH] if late else []),
         *([reserve.LATE_PATH] if trial else []),
+        *([reserve.TRIAL_PATH] if film else []),
     }:
         prior = read(path)
         previous.update(
@@ -227,8 +229,9 @@ def groupings(spec, case):
             else:
                 tags.extend(["uk", "known_project" if file.get("known_project") else "new_project"])
                 tags.append("image_only" if not ref["text_layer"] else "some_text")
-                if case in (*reserve.LATE, *reserve.TRIAL):
-                    tags.append("drainage" if name == "omr_culvert" else "bridge")
+                family = ref.get("asset_family", "drainage" if name == "omr_culvert" else "bridge")
+                if case in (*reserve.LATE, *reserve.TRIAL, *reserve.FILM):
+                    tags.append(family)
                     if ref.get("imperial"):
                         tags.append("imperial")
                     if ref.get("revision_history"):
@@ -239,9 +242,15 @@ def groupings(spec, case):
                         tags.append("no_selected_dimensions")
                     if ref.get("review_input"):
                         tags.append("converted")
-                if name not in {"kishorn", "tfl", "omr_culvert"}:
+                if name not in {"kishorn", "tfl"} and family == "bridge":
                     tags.append("uk_bridges")
-                    if case in (*reserve.FINAL, *reserve.PROOF, *reserve.LATE, *reserve.TRIAL):
+                    if case in (
+                        *reserve.FINAL,
+                        *reserve.PROOF,
+                        *reserve.LATE,
+                        *reserve.TRIAL,
+                        *reserve.FILM,
+                    ):
                         tags.append("bridge_text" if ref["text_layer"] else "bridge_image")
                         # Some CAD exports draw the text as paths. Keep the original
                         # labels unchanged and separate those pages from paper scans.

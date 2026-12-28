@@ -43,6 +43,27 @@ const latest = nodes.sample.options.some(o=>o.value==="reserve");
 if (nodes.reader) {
   check(32);
   assert.equal(nodes.reader.value,"final");
+  change("sample","film28");
+  check(74);
+  assert.match(nodes.errors.textContent,/Named features \d+ \/ 258/);
+  assert.match(nodes.basis.textContent,/River Coquet/);
+  change("scope","scanned");
+  check(5);
+  change("scope","marked");
+  check(3);
+  change("scope","scan");
+  check(1);
+  change("scope","highways");
+  check(60);
+  change("scope","independent");
+  check(4);
+  change("scope","all");
+  change("sample","film_us");
+  check(32);
+  assert.match(nodes.basis.textContent,/imperial|Louisiana/);
+  change("reader","previous");
+  check(32);
+  assert.ok(nodes.sample.options.find(o=>o.value==="film28").disabled);
   change("sample","trial27");
   check(46);
   assert.match(nodes.errors.textContent,/Named features \d+ \/ 135/);
@@ -221,7 +242,7 @@ if (latest) {
   change("scope","all");
 }
 let earlier = false, dispute = false;
-for (const version of (nodes.reader ? ["archive","earlier","final"] : ["single"])) {
+for (const version of (nodes.reader ? ["archive","earlier","previous","final"] : ["single"])) {
 if (nodes.reader) change("reader",version);
 for (const sample of nodes.sample.options) {
   if (sample.disabled) continue;
@@ -247,7 +268,7 @@ for (const sample of nodes.sample.options) {
 }
 if (bridges) {
   assert.ok(earlier && dispute);
-  assert.match(html,nodes.reader?/Reader 3250815 · Earlier 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
+  assert.match(html,nodes.reader?/Reader 4ce27e6 · Previous 3250815 · Earlier 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
   assert.doesNotMatch(html,/scan-protocol\.md|aa021b4/);
 } else {
   change("sample","supplement");

@@ -248,7 +248,9 @@ def evaluate(plan, source, pairs, runs, old, solo, audit, output, include_rows):
             "holdout": plan.lock,
             "previous": earlier,
             "owners": {"first": u.load_owner(runs), "serial": u.load_owner(solo)},
-            "stops": read((runs if plan.all_inputs else solo) / "stops.json"),
+            "stops": read(
+                (runs if plan.all_inputs and plan.side != "microfilm" else solo) / "stops.json"
+            ),
             "replays": {"original": read(runs / "labels.json")},
         }
         if plan.all_inputs:

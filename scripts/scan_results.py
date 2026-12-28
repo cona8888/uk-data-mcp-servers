@@ -139,6 +139,9 @@ def render(
     earlier=None,
     earlier_reader=None,
     earlier_titles=None,
+    previous=None,
+    previous_reader=None,
+    previous_titles=None,
 ):
     document = data
     compare.require(earlier is None or archive is not None, "Missing archive reader")
@@ -166,6 +169,16 @@ def render(
             "Unexpected earlier reader comparison",
         )
         document["earlier"] = {"data": earlier, "labels": earlier_titles}
+    if previous is not None:
+        compare.require(
+            previous_titles
+            and previous_reader
+            and earlier is not None
+            and list(previous_titles) == list(previous)
+            and set(earlier) <= set(previous) <= set(data),
+            "Unexpected previous reader comparison",
+        )
+        document["previous"] = {"data": previous, "labels": previous_titles}
     payload = json.dumps(document, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     compare.require(template.count("/*PUBLIC_ROWS*/") == 1, "Unexpected template")
@@ -200,6 +213,11 @@ def render(
             if earlier is not None
             else ""
         )
+        if previous is not None:
+            middle = (
+                f'      <option value="previous">Previous · {html.escape(previous_reader)}</option>\n'
+                + middle
+            )
         picker = (
             '    <label>Compare baseline with<select id="reader">\n'
             f'      <option value="final">Final · {html.escape(bridge_reader)}</option>\n'
@@ -210,12 +228,13 @@ def render(
         template = template.replace("    <label>Drawing set", picker + "    <label>Drawing set")
         template = template.replace(
             "The image copies repeat the same pages.",
-            "Choose Archive for the earlier stress tests on copies. The baseline is the same for each comparison.",
+            "The Final and Archive readers include stress tests on copies. The baseline is the same for each comparison.",
         )
         template = template.replace(
             "Reader " + html.escape(bridge_reader),
             "Reader "
             + html.escape(bridge_reader)
+            + (" · Previous " + html.escape(previous_reader) if previous is not None else "")
             + (" · Earlier " + html.escape(earlier_reader) if earlier is not None else "")
             + " · Archive "
             + html.escape(archive_reader),

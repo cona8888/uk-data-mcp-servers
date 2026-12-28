@@ -31,32 +31,50 @@ FALLBACK = "1814e4fab3080ae238d24170e57c4abc7ef9728d"
 FALLBACK_READER = "81e1f9ddedc35fdadf41b18f5fbf80a13b332863a16909c151546f38daf2bb01"
 HISTORICAL = "32508150fb63035a4252fbdbe073e4c7c48bc1b7"
 HISTORICAL_READER = "0363a648fa5f624b4cd0af79bc2ce5684740fae3022185d5e4b38dce4893cffe"
+MICROFILM = "4ce27e6f24c7f517313db627ae854c059b5b951e"
+MICROFILM_READER = "9671590a30bb1ae365d2fe41caa2bef73080dd64a02c578ca03313261d0c08eb"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
 CASES = (*HISTORY, *bridge.CASES, *STANDARD, "stops")
 
 
-def identity(*, release=False, current=False, fallback=False, historical=False):
+def identity(*, release=False, current=False, fallback=False, historical=False, microfilm=False):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
-    require(sum((current, release, fallback, historical)) <= 1, "Choose one reader")
+    require(sum((current, release, fallback, historical, microfilm)) <= 1, "Choose one reader")
     if current:
         expected, revision = CURRENT_READER, CURRENT
     if fallback:
         expected, revision = FALLBACK_READER, FALLBACK
     if historical:
         expected, revision = HISTORICAL_READER, HISTORICAL
-    support = CURRENT_SUPPORT if current or fallback or historical else SUPPORT
+    if microfilm:
+        expected, revision = MICROFILM_READER, MICROFILM
+    support = CURRENT_SUPPORT if current or fallback or historical or microfilm else SUPPORT
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
     require(lines.crosscheck_hash() == support, "Changed supporting OCR modules")
     return {"reader_commit": revision, "reader_sha256": expected, "support_sha256": support}
 
 
 async def run(
-    case, cache, fetch=False, *, release=False, current=False, fallback=False, historical=False
+    case,
+    cache,
+    fetch=False,
+    *,
+    release=False,
+    current=False,
+    fallback=False,
+    historical=False,
+    microfilm=False,
 ):
     require(case in CASES, "Unknown reader check")
-    selected = dict(release=release, current=current, fallback=fallback, historical=historical)
+    selected = dict(
+        release=release,
+        current=current,
+        fallback=fallback,
+        historical=historical,
+        microfilm=microfilm,
+    )
     version = identity(**selected)
     if case in STANDARD:
         result = await lines.run(case, cache, fetch, standard=True)
@@ -83,6 +101,7 @@ def main():
     stage = p.add_mutually_exclusive_group()
     stage.add_argument("--release", action="store_true", help="Require the full replay reader")
     stage.add_argument("--current", action="store_true", help="Require the archive reader")
+    stage.add_argument("--microfilm", action="store_true", help="Require the microfilm reader")
     stage.add_argument(
         "--historical", action="store_true", help="Require the historic drawings reader"
     )
@@ -109,6 +128,7 @@ def main():
                 current=options.current,
                 fallback=options.fallback,
                 historical=options.historical,
+                microfilm=options.microfilm,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:

@@ -7,6 +7,7 @@ The holdout has 36 UK bridge sheets plus eight status controls. The archive
 reader has 57 further UK bridge sheets and nine controls. The illustrations
 form an additional dimension-only test on 21 pages. The final independent
 batch includes culverts, bridge options and historic repair sheets.
+The microfilm study scores UK sheets separately from imperial controls.
 """
 
 from __future__ import annotations
@@ -55,7 +56,10 @@ LATE = ("late",)
 TRIAL_PATH = bridge.compare.PUBLIC / "bridge-trial-2026-12-28.json"
 TRIAL_LOCK = "bc1d1f19f7fb21bd5f4d8149860e4ab1d38c9195e33c2378074d860bc489392a"
 TRIAL = ("trial27",)
-ALL = (*CASES, *FINAL, *PROOF, *FIGURES, *LATE, *TRIAL)
+FILM_PATH = bridge.compare.PUBLIC / "bridge-film-2026-12-28.json"
+FILM_LOCK = "1f43db6303df5ca4b51c7aca4f2b28c7eb2c12ee4ab648458a32742e41c578fa"
+FILM = ("film28",)
+ALL = (*CASES, *FINAL, *PROOF, *FIGURES, *LATE, *TRIAL, *FILM)
 FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
 PROOF_HOSTS = FINAL_HOSTS | {
     "www.otleytowncouncil.gov.uk",
@@ -65,6 +69,12 @@ PROOF_HOSTS = FINAL_HOSTS | {
 
 
 def hosts_for(case):
+    if case in FILM:
+        return {
+            "nsip-documents.planninginspectorate.gov.uk",
+            "www.essexhighways.org",
+            "dotd.la.gov",
+        }
     if case in TRIAL:
         return {"nsip-documents.planninginspectorate.gov.uk", "www.transport.gov.scot"}
     if case in LATE:
@@ -87,6 +97,8 @@ def hosts_for(case):
 
 def reference(case):
     require(case in ALL, "Unknown reserve case")
+    if case in FILM:
+        return FILM_PATH, FILM_LOCK
     if case in TRIAL:
         return TRIAL_PATH, TRIAL_LOCK
     if case in LATE:
@@ -151,6 +163,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.MICROFILM_READER:
+        return update.identity(microfilm=True)
     if signature == update.HISTORICAL_READER:
         return update.identity(historical=True)
     if signature == update.FALLBACK_READER:
@@ -177,25 +191,43 @@ async def run(case, cache, fetch=False):
                 update.CURRENT_READER,
                 update.FALLBACK_READER,
                 update.HISTORICAL_READER,
+                update.MICROFILM_READER,
                 BASELINE,
             },
             "Use the pre-study, full replay or archive reader for the holdout",
         )
+    if case in FILM:
+        require(
+            version["reader_sha256"] in {update.MICROFILM_READER, BASELINE},
+            "Use the pre-study or microfilm reader for the film sample",
+        )
     if case in TRIAL:
         require(
-            version["reader_sha256"] in {update.HISTORICAL_READER, BASELINE},
-            "The historical sample requires the previous public or historical reader",
+            version["reader_sha256"]
+            in {update.HISTORICAL_READER, update.MICROFILM_READER, BASELINE},
+            "Use the pre-study, historic drawings or microfilm reader for the trial",
         )
     if case in LATE:
         require(
             version["reader_sha256"]
-            in {update.FALLBACK_READER, update.HISTORICAL_READER, BASELINE},
-            "Use the pre-study, faint scan or historic drawings reader for these sheets",
+            in {
+                update.FALLBACK_READER,
+                update.HISTORICAL_READER,
+                update.MICROFILM_READER,
+                BASELINE,
+            },
+            "Use the pre-study, faint scan, historic drawings or microfilm reader for these sheets",
         )
     if case in (*PROOF, *FIGURES):
         require(
             version["reader_sha256"]
-            in {update.CURRENT_READER, update.FALLBACK_READER, update.HISTORICAL_READER, BASELINE},
+            in {
+                update.CURRENT_READER,
+                update.FALLBACK_READER,
+                update.HISTORICAL_READER,
+                update.MICROFILM_READER,
+                BASELINE,
+            },
             "Use the pre-study or archive reader for the last sample",
         )
     server = StdioServerParameters(

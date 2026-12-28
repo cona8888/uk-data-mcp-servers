@@ -35,6 +35,7 @@ SUITES = (
     "figures",
     "late",
     "trial27",
+    "film28",
     "lines",
     "extension",
     "copies",
@@ -54,6 +55,9 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
+    if digest == reserve.update.MICROFILM_READER:
+        reserve.update.identity(microfilm=True)
+        return "microfilm"
     if digest == reserve.update.HISTORICAL_READER:
         reserve.update.identity(historical=True)
         return "historical"
@@ -75,14 +79,23 @@ def installed():
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
     require(
-        side in {*compare.READERS, "automatic", "release", "current", "fallback", "historical"},
+        side
+        in {
+            *compare.READERS,
+            "automatic",
+            "release",
+            "current",
+            "fallback",
+            "historical",
+            "microfilm",
+        },
         "Unknown reader",
     )
     require(set(suites) <= {*SUITES, "all", "final", "serial"} and suites, "Unknown suite")
     if "final" in suites or "serial" in suites:
         require(
-            side in {"fallback", "historical"} and len(suites) == 1,
-            "Use final or serial alone with the fallback or historical reader",
+            side in {"fallback", "historical", "microfilm"} and len(suites) == 1,
+            "Use final or serial alone with a reader that supports that suite",
         )
         yield from jobs(side, ["owner"])
         if "serial" in suites:
@@ -101,21 +114,38 @@ def jobs(side, suites):
                 *reserve.PROOF,
                 *reserve.FIGURES,
                 *reserve.LATE,
-                *(reserve.TRIAL if side == "historical" else ()),
+                *(reserve.TRIAL if side in {"historical", "microfilm"} else ()),
+                *(reserve.FILM if side == "microfilm" else ()),
             ):
                 if "_" not in case:
                     yield case, "check_bridge_reserve", [case], "root"
             yield "labels", "review_bridge_labels", [], "root"
+            if side == "microfilm":
+                # Keep serial diagnostics separate. Use one plan for all remaining
+                # old inputs, including copies and the additional label check.
+                originals = set(cases)
+                for stem, tool, opts, scope in jobs(side, ["all"]):
+                    if stem in originals or stem == "stops" or scope == "owner":
+                        continue
+                    if tool == "check_bridge_reserve" and "_" not in stem:
+                        continue
+                    yield stem, tool, opts, scope
+                yield "labels_copies", "review_bridge_labels", ["--copies"], "root"
         return
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
     for suite, cases, eligible in (
-        ("holdout", reserve.FINAL, ("before", "release", "current", "fallback", "historical")),
-        ("proof", reserve.PROOF, ("before", "current", "fallback", "historical")),
-        ("figures", reserve.FIGURES, ("before", "current", "fallback", "historical")),
-        ("late", reserve.LATE, ("before", "fallback", "historical")),
-        ("trial27", reserve.TRIAL, ("before", "historical")),
+        (
+            "holdout",
+            reserve.FINAL,
+            ("before", "release", "current", "fallback", "historical", "microfilm"),
+        ),
+        ("proof", reserve.PROOF, ("before", "current", "fallback", "historical", "microfilm")),
+        ("figures", reserve.FIGURES, ("before", "current", "fallback", "historical", "microfilm")),
+        ("late", reserve.LATE, ("before", "fallback", "historical", "microfilm")),
+        ("trial27", reserve.TRIAL, ("before", "historical", "microfilm")),
+        ("film28", reserve.FILM, ("before", "microfilm")),
     ):
         if suite in suites:
             require(side in eligible, f"{suite} requires one of {eligible}")
@@ -127,14 +157,22 @@ def jobs(side, suites):
     if "owner" in chosen and side != "trial":
         suffix = (
             "after"
-            if side in ("automatic", "release", "current", "fallback", "historical")
+            if side in ("automatic", "release", "current", "fallback", "historical", "microfilm")
             else side
         )
         yield f"national-{suffix}", "check_public_highways", [], "owner"
         yield f"width-{suffix}", "check_public_width", [], "owner"
-        if side in ("after", "automatic", "release", "current", "fallback", "historical"):
+        if side in (
+            "after",
+            "automatic",
+            "release",
+            "current",
+            "fallback",
+            "historical",
+            "microfilm",
+        ):
             yield "large", "check_large_drawings", [], "owner"
-    if side in ("automatic", "release", "current", "fallback", "historical"):
+    if side in ("automatic", "release", "current", "fallback", "historical", "microfilm"):
         mode = [] if side == "automatic" else [f"--{side}"]
         for case in reserve.update.CASES:
             name, _, suffix = case.partition("_")
@@ -151,7 +189,7 @@ def jobs(side, suites):
         if "reserve" in chosen:
             for case in reserve.CASES:
                 yield case, "check_bridge_reserve", [case], "root"
-        if side in ("release", "current", "fallback", "historical"):
+        if side in ("release", "current", "fallback", "historical", "microfilm"):
             for _, _, copies, cases in compare.old_groups():
                 suite = "repeat-copies" if copies else "repeat"
                 if suite not in chosen or cases[0] in reserve.update.HISTORY:
@@ -232,7 +270,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.HISTORICAL
+            reserve.update.MICROFILM
+            if side == "microfilm"
+            else reserve.update.HISTORICAL
             if side == "historical"
             else reserve.update.FALLBACK
             if side == "fallback"
@@ -259,12 +299,13 @@ def main():
                 continue
             print("Running", filename, flush=True)
             subprocess.run(command, check=True)
-            if side in ("automatic", "release", "current", "fallback", "historical"):
+            if side in ("automatic", "release", "current", "fallback", "historical", "microfilm"):
                 reserve.update.identity(
                     release=side == "release",
                     current=side == "current",
                     fallback=side == "fallback",
                     historical=side == "historical",
+                    microfilm=side == "microfilm",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
