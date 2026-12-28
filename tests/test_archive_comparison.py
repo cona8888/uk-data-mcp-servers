@@ -9,6 +9,39 @@ import pytest
 from scripts import compare_archive_marks as archive
 
 
+def test_record_checks_do_not_pool_different_countries_or_annotated_copies():
+    data = archive.load(archive.CONTROL_FILE, archive.CONTROL_LOCK)
+    report = archive.compare_records(data)
+    assert (
+        data["archive"]["archive_modules"] == archive.load()["archive"]["retest"]["archive_modules"]
+    )
+    assert len({v["render_sha256"] for v in archive.targets("records").values()}) == 36
+    for group, size, count, stamps in [
+        ("uk", 14, 2, 0),
+        ("nz_imperial", 7, 0, 1),
+        ("nz_duplicate", 1, 0, 1),
+        ("nz_metric", 2, 5, 0),
+        ("nz_plan", 1, 7, 1),
+        ("nz_annotations", 11, 77, 11),
+    ]:
+        for side in ("before", "microfilm"):
+            result = report[group][side]
+            assert result["pages"] == result["queries_returned"] == size
+            assert result["stopped"] == result["matched"] == result["readings"] == 0
+            assert result["positions"] == count
+            assert result["located_stamps"] == stamps
+        extra = report[group]["archive"]
+        assert extra["returned"] == 0 and "stopped" not in extra["grades"]
+    assert report["nz_imperial"]["microfilm"]["stamp_targets"] == 3
+    assert report["nz_annotations"]["microfilm"]["titles"]["pair"]["correct"] == 7
+    assert report["nz_annotations"]["archive"]["issues"]["stamp_search_limit"] == 11
+    with pytest.raises(ValueError):
+        archive.insets.manifest(True, False, True)
+    data["standard"]["records"]["before"]["rows"].pop("nz43a@93")
+    with pytest.raises(ValueError, match="Changed standard sample"):
+        archive.compare_records(data)
+
+
 def test_checked_runs_keep_the_limits_and_the_fixed_denominators():
     data = archive.load()
     report = archive.compare(data)

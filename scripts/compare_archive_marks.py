@@ -19,6 +19,9 @@ require, insets = marks.require, marks.insets
 RECORD = study.c.EVIDENCE / "bridge-small-drawings-2026-12-28.json"
 LOCK = "d71bc75c3de7bf72ffe5914761606cb250b6092192c8fee283bb093c875a41af"
 GROUPS = {"insets": (False, False), "rail": (True, False), "diagrams": (False, True)}
+CONTROLS = {"records": (False, False, True)}
+CONTROL_FILE = study.c.EVIDENCE / "bridge-record-check-2026-12-28.json"
+CONTROL_LOCK = "259d27aefd79cb9e13917f7a8f15fefeab3969e07d1997d2c5759e5c23ccc3e6"
 CASES = {
     "first": 168,
     "dense": 168,
@@ -35,6 +38,8 @@ CASES = {
 
 @lru_cache(maxsize=8)
 def targets(panel):
+    if panel in CONTROLS:
+        return insets.manifest(*CONTROLS[panel])["targets"]
     if panel in GROUPS:
         return insets.manifest(*GROUPS[panel])["targets"]
     spec = study.references(panel)["targets"]
@@ -45,11 +50,11 @@ def targets(panel):
     return spec
 
 
-def standard(record):
+def standard(record, groups=GROUPS):
     """Retain every stop, ungraded field and missed target, including duplicates by value."""
     versions = {"before": study.reserve.BASELINE, "microfilm": study.u.MICROFILM_READER}
     output = {}
-    for panel, flags in GROUPS.items():
+    for panel, flags in groups.items():
         path, lock = insets.source(*flags)
         refs = targets(panel)
         output[panel] = {}
@@ -165,16 +170,71 @@ def compare(record):
     return report
 
 
-def load(path=RECORD):
+def compare_records(record):
+    """Keep the second copy and annotated exposures apart from different drawings."""
+    sheet = record["standard"]["records"]
+    standard(record["standard"], CONTROLS)
+    run = record["archive"]
+    require(run["transport"] == "stdio" and list(run["sets"]) == ["records"], "Wrong run")
+    require(run["reader"]["reader_sha256"] == study.u.MICROFILM_READER, "Wrong reader")
+    group = run["sets"]["records"]
+    panel_score("records", group)
+    refs = targets("records")
+    output = {}
+    for name in sorted({v["group"] for v in refs.values()}):
+        selected = {k: {**v, "ungraded": []} for k, v in refs.items() if v["group"] == name}
+        result = {}
+        for side in ("before", "microfilm"):
+            rows = {k: sheet[side]["rows"][k] for k in selected}
+            result[side] = insets.grade(rows, {"targets": selected})
+            result[side]["stamp_targets"] = sum(v["as_built"] is True for v in selected.values())
+            result[side]["located_stamps"] = sum(
+                "stamp" in v["mark_matches"] for v in rows.values()
+            )
+        rows = {k: group["rows"][k] for k in selected}
+        result["archive"] = {
+            "grades": marks.summary(rows),
+            "issues": dict(Counter(i for row in rows.values() for i in row.get("issues", []))),
+            "returned": sum(
+                len(row.get(f, [])) for row in rows.values() for f in ("widths", "figures")
+            ),
+        }
+        output[name] = result
+    return output
+
+
+def load(path=RECORD, lock=LOCK):
     raw = path.read_bytes().replace(b"\r\n", b"\n")
-    require(hashlib.sha256(raw).hexdigest() == LOCK, "Archive receipt changed")
+    require(hashlib.sha256(raw).hexdigest() == lock, "Archive receipt changed")
     return json.loads(raw)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--records", action="store_true", help="Separate UK and NZ controls")
     args = parser.parse_args()
+    if args.records:
+        report = compare_records(load(CONTROL_FILE, CONTROL_LOCK))
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+            return
+        print(
+            "Selection       pages  exact before / after   located stamps before / after   archive responses"
+        )
+        for name, group in report.items():
+            a, b, extra = (group[k] for k in ("before", "microfilm", "archive"))
+
+            def show(n, d):
+                return f"{n}/{d}" if d else "-"
+
+            dim = [show(x["matched"], x["positions"]) for x in (a, b)]
+            stamps = [show(x["located_stamps"], x["stamp_targets"]) for x in (a, b)]
+            print(
+                f"{name:15} {a['pages']:>5}    {dim[0]:>5} / {dim[1]:<5}"
+                f"             {stamps[0]:>5} / {stamps[1]:<5}         {extra['grades']}"
+            )
+        return
     report = compare(load())
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
