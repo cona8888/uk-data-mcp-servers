@@ -1,0 +1,3588 @@
+{
+  "files": {
+    "f24b0": {
+      "url": "https://www.transport.gov.scot/media/44332/dmrb-stage-2-volume-2-_figure-534-figure-537-dalraddy-to-slochd-a9-dualling.pdf",
+      "bytes": 16132994,
+      "total": 8,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "92362ef6764659944d6d01354d8545b9aa687cd252e16cf2ed9410b724686073",
+      "text_layer": true,
+      "group": "a9"
+    },
+    "f24b2": {
+      "url": "https://www.transport.gov.scot/media/44331/dmrb-stage-2-volume-2-_figure-532-figure-533-dalraddy-to-slochd-a9-dualling.pdf",
+      "bytes": 6578031,
+      "total": 6,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "sha256": "be013c4252aba1eea7c18c30bdd591548e9f0d0a7b298c0a91c0e5c28315c6ff",
+      "text_layer": true,
+      "group": "a9"
+    },
+    "f24c0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010036-000151-Figure%202.5%20Steart%20Hill%20Overbridge%20and%20Hazlegrove%20Junction%20Underbridge%20General%20Arrangement.pdf",
+      "bytes": 419339,
+      "total": 2,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "090eeea279338952e5b184cf5bda1f5fd4c140c4e75363e0b380536813d3cd9c",
+      "text_layer": true,
+      "group": "hazlegrove",
+      "known_project": true
+    },
+    "f24c1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010012-006259-Sizewell%20C%20Project%20-%20Other-%20Request%20for%20Further%20Changes%20to%20DCO%20Application%2011.pdf",
+      "bytes": 30108296,
+      "total": 17,
+      "pages": [
+        16,
+        17
+      ],
+      "kind": "drawing",
+      "sha256": "6d1a2a76e5664ea923e4a71d763d109e65aa11f04e0414dc7f3287bac5b0889d",
+      "text_layer": true,
+      "group": "sizewell",
+      "known_project": true
+    },
+    "f24c4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010007-001328-2.8%20A5025%20Off-line%20Highway%20Improvements%20-%20Section%203%20%28Rev%201.0%29.pdf",
+      "bytes": 18897775,
+      "total": 32,
+      "pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "ff5e6eb84e76c7ca21d286ea073d38a866f128dac01a1203ccdf6fc632b48d3b",
+      "text_layer": true,
+      "group": "anglesey"
+    },
+    "f24a0": {
+      "url": "https://www.valeofglamorgan.gov.uk/Documents/_Committee%20Reports/Planning/2023/23-11-30/Plans-and-Maps.pdf",
+      "bytes": 33418205,
+      "total": 166,
+      "pages": [
+        90
+      ],
+      "kind": "drawing",
+      "sha256": "be446654026a0311a0294c06d310aa0b4a7462d9ee9f31fed56934d6ccacc78b",
+      "text_layer": true,
+      "group": "bridge_plan"
+    },
+    "f24e3": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=10663-DR-1700_A_Indicative+Central+Highway+Watercourse+Crossing+General+Arrangement.pdf&imageId=961&isPlan=False&module=PLA&planId=2390694&recordNumber=148755",
+      "bytes": 3352877,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "d92d4786d007b758fe4f4855e0ea83e25ec0b6e7da96a1decc924b1b5aeda357",
+      "text_layer": true,
+      "group": "skew"
+    },
+    "f24e2": {
+      "url": "https://marine.gov.scot/sites/default/files/00008938_-_marine_licence_application_supporting_statement_redacted.pdf",
+      "bytes": 3361586,
+      "total": 30,
+      "pages": [
+        9,
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "cc0ee3336232841e05ac7199da91f05c5f8ba5df565c3ea72151114105e153ae",
+      "text_layer": true,
+      "group": "govan"
+    },
+    "f24ab0": {
+      "url": "https://n-somerset.gov.uk/sites/default/files/2025-12/Winterstoke%20Road%20bridge%20-%20combined%20plans.pdf",
+      "bytes": 6971060,
+      "total": 7,
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "fff16c40ac7746748afad9cef4b1f57a0d321b35b9a955f5fb58be296839333e",
+      "text_layer": true,
+      "group": "winterstoke"
+    },
+    "f24ab1": {
+      "url": "https://www.otleytowncouncil.gov.uk/wp-content/uploads/2017/09/Otley-TC-Rail-Study-Final-Report-March-2004.pdf",
+      "bytes": 8003788,
+      "total": 111,
+      "pages": [
+        78,
+        79
+      ],
+      "kind": "drawing",
+      "sha256": "7967f98ba55c85dedfd5511938ec35f7091db52912f795f1027a0eca9e273df0",
+      "text_layer": false,
+      "group": "otley",
+      "note": "Drawing numbers 003 and 004 recur on an unrelated project. Check the separate job number and page fingerprints."
+    },
+    "f24s5": {
+      "url": "https://www.derby.gov.uk/news/media/derbycitycouncil/content/documents/news/dcc_darley_abbey_inspection_report_may_2022.pdf",
+      "bytes": 24876473,
+      "total": 314,
+      "pages": [
+        278
+      ],
+      "kind": "drawing",
+      "sha256": "00b4860de54842bf1418bdf77c63791fba981e864cdfd38442c1ade45beb6a67",
+      "text_layer": false,
+      "group": "darley"
+    },
+    "fn24f1056": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/overbridge-preliminary-feasibility-report/",
+      "bytes": 627808,
+      "total": 17,
+      "pages": [
+        14,
+        15,
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "dfb7de8d351bca03869a83db2ee1882257dee975bdd46327ad9cb3c12ec8b9bb",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "fn24f103": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/ps4-puller-dimensions/",
+      "bytes": 12452,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2cfbf1810935f201d25e933bce7015a952a4c6220165314e9a8b818a7b315e1c",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "fn24f903": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/demag-spring-dimension-me-3-08-10-11/",
+      "bytes": 38631,
+      "total": 4,
+      "pages": [
+        1,
+        2
+      ],
+      "kind": "drawing",
+      "sha256": "002ec7f8c242c2b53a9cc214636b45982977be4319ed55302c1ecec325e51cbd",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "fn24f905": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/demag-spring-dimension-se-3-08-10-11/",
+      "bytes": 38205,
+      "total": 4,
+      "pages": [
+        1,
+        2
+      ],
+      "kind": "drawing",
+      "sha256": "3f73c4f0801881ea5de84035a02894eb497a28442d25462abceff569c6c84375",
+      "text_layer": true,
+      "group": "forth",
+      "known_project": true
+    },
+    "str-918": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000918-Appendix%202.0%20K%20-%20Longbank%20Underpass%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 8366223,
+      "total": 60,
+      "pages": [
+        47,
+        50,
+        52
+      ],
+      "kind": "drawing",
+      "sha256": "341cc8af81d92382b8b615be72a3fae40c831a30a884bdf4577de0f7955ae500",
+      "text_layer": true,
+      "group": "a1",
+      "continuation": true,
+      "known_project": true
+    },
+    "str-914": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000914-Appendix%202.0%20F%20-%20Allerdene%20Culvert%20%28WQ%202.0.4%29%20%5B0.1%5D.pdf",
+      "bytes": 10675340,
+      "total": 79,
+      "pages": [
+        45,
+        46
+      ],
+      "kind": "drawing",
+      "sha256": "47bd116bbbe256b8aaaa5870429d53b439e263c3ec0bf9420a3fedc9698d8fa3",
+      "text_layer": true,
+      "group": "a1",
+      "continuation": true,
+      "known_project": true
+    },
+    "s21l2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000182-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_2-10_Engineering_Sections_Part_3.pdf",
+      "bytes": 20879268,
+      "total": 23,
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        22
+      ],
+      "kind": "drawing",
+      "sha256": "0071c174cb8f9df1245ae2ebd99f31d12b818af0b79d1a206826e74c3a395c8b",
+      "text_layer": true,
+      "group": "a428",
+      "continuation": true,
+      "known_project": true
+    },
+    "rochester": {
+      "url": "https://foi.tfl.gov.uk/FOI-2230-2122/A2%20Rochester%20Way%20Asbuilts.pdf",
+      "bytes": 1644139,
+      "total": 7,
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "81e00be3d153a21fc081d029ce9c5f32b70e73a41965f3f0a885c4a74cd335b3",
+      "text_layer": true,
+      "group": "tfl",
+      "continuation": true,
+      "known_project": true
+    },
+    "tfl-cycle": {
+      "url": "https://foi.tfl.gov.uk/FOI-1137-2627/CSTFLH1295-001-1200_Redacted.pdf",
+      "bytes": 10171354,
+      "total": 8,
+      "pages": [
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "33ca3f9ca4fe43c2ee52e49e8be5742f82e68c9f38a787c4a5eac54bd2a0be82",
+      "text_layer": false,
+      "group": "tfl",
+      "continuation": true,
+      "known_project": true
+    },
+    "f24aa0": {
+      "url": "https://apps.dot.illinois.gov/eplan/desenv/061016/103-70B88/PLANS/PL-70B88-103.pdf",
+      "bytes": 15803585,
+      "total": 26,
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "c8c2f309176d141b41227ae4449d1b246cb8da3cb8a79a0c5e55cc4ba42f6c7c",
+      "text_layer": false,
+      "group": "illinois"
+    }
+  },
+  "targets": {
+    "f24b0@1": {
+      "drawing_id_sha256": "628763125207da2ecc4e9d06c9cdcb6c23dc5988f14d2355b8b4fd108221f303",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            303,
+            789
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "32500",
+          "centre": [
+            449,
+            789
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "16000",
+          "centre": [
+            591,
+            789
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            405,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            492,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            528,
+            870
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9606ed553dcaf629a2c41abe1008425f9e3f34f24c5b7e207c34e6f99460f749",
+      "mono_sha256": "4cdeb2482ec49c7c51cba2df48fd70efade68e9b1ca2b26a6d8715366849db10"
+    },
+    "f24b0@2": {
+      "drawing_id_sha256": "7e4e6e4ddba0805c500d7be98f2262e7d9b0cbf57dcb7fe86a8ca531f1a9a577",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "49000",
+          "centre": [
+            443,
+            793
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            403,
+            882
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            489,
+            882
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "777ad8ac677bbdc66b99fa654d494acb61782547bdae8575543783b7999a7e45",
+      "mono_sha256": "1884c5ddc6b3eb39fc7ffb3ebf9b32e2eb1f218bd8b58c3bcdf92a6d80cfd88a"
+    },
+    "f24b0@3": {
+      "drawing_id_sha256": "25e26383f71d7c7c84771630b8dcd322e3db8fab2e9052f9e95d21023a40efc0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "12600",
+          "centre": [
+            307,
+            793
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34300",
+          "centre": [
+            446,
+            793
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "11150",
+          "centre": [
+            581,
+            793
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            403,
+            882
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            489,
+            882
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "71ae329a3eda5c2b668689f7f4406370a158fcd79d18022b668cec9ecadc574d",
+      "mono_sha256": "79fc6924298192c6bae26ac870c75374db36747af5a580116d4ccb69ab4d4a5e"
+    },
+    "f24b0@4": {
+      "drawing_id_sha256": "3f068131dd6dc982fe3f28aaa2e722bd082c813b757212ea2c8910e0f69ac116",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "11100",
+          "centre": [
+            202,
+            793
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "54300",
+          "centre": [
+            397,
+            793
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "10300",
+          "centre": [
+            584,
+            793
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            323,
+            885
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            461,
+            885
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "17cdc7b2b3d7ad69b257ee5efad03b2378be3922814d391860501cedb7bad90e",
+      "mono_sha256": "a9e7f6ee77917c24e62f5aa46b4b3024abd4534d12a50bad41d285f865f7d889"
+    },
+    "f24b0@5": {
+      "drawing_id_sha256": "83214ccf8fdc79711a07e61c9bc319a779162e10c54e4dd3f8050a3f8e8a8012",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "13000",
+          "centre": [
+            431,
+            740
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            249,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            284,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            384,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            419,
+            552
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            464,
+            637
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8681711b39611d930cbb560407d28454c4b159774d93e930eefc690675ea596a",
+      "mono_sha256": "5d6ac4be9b9ca274ba39e6e7b4c80a0a2122569c4b37788872a8b345f78a9ec0"
+    },
+    "f24b0@7": {
+      "drawing_id_sha256": "3f04c8268d33ad38fd92a5172a1d6f7878df4a398c8808765366934a72111b11",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "15000",
+          "centre": [
+            305,
+            789
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            439,
+            789
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "14000",
+          "centre": [
+            570,
+            789
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            399,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            479,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            514,
+            858
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "621f87af7a4659fea0754fd9ae9616ca11472c05e1082a4fb1b223c08067207f",
+      "mono_sha256": "ff9712343d5e98214f010b7acce2f10457d5a89abb75ae32daaf47a4f3a4ba4d"
+    },
+    "f24b0@8": {
+      "drawing_id_sha256": "d246fbc137ac34f321e068d72760a3dc22705ffdc8976eb944ad2e3b5b3eb6d1",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "43500",
+          "centre": [
+            438,
+            789
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            364,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            399,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            479,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            514,
+            858
+          ]
+        }
+      ],
+      "note": "A9 design options. Preserve approximate span and minimum clearance qualifications. Do not combine options.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6c7e5362aa3d040c6444ad31188b7e5aef07b8c7f6c7820b163e14c09c78ff3c",
+      "mono_sha256": "c44486aa0b35d0c80fc5e808389009f829901deefb593499c75178d25e3a62e8"
+    },
+    "f24b2@1": {
+      "drawing_id_sha256": "afe65e4d3b3c881843d5226ef9e048ff479d9c2cad067378b15b48397ec2fb12",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "37e86b02b3a82c5b5701c9994f7582c1a5b9b5d6d47b2c14f35c6058f6fa145e",
+      "mono_sha256": "f60205e28d19aceea6a0fdcdd23475526476df290e64ff13c47724b2937b9e64"
+    },
+    "f24b2@2": {
+      "drawing_id_sha256": "a670feca7183bca3a8dd13854e42abe915dd58d2b72d9ff8effe2ab72bd4901c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4e739d6a1977a313bf64644faf3609ce205fb2c53488ee03b8ba07bcb7da8cfd",
+      "mono_sha256": "3bbd9afb5f7a02e869adb61138cbdd1e8691d52794fb5167452f45e114c2054e"
+    },
+    "f24b2@3": {
+      "drawing_id_sha256": "458a8dc9bea2f84e34a77500230502f6e38f7d9e7e09052f328cdb4ed8631613",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "055ff61df0295cdfaaa94663f6b7621e8368d462445a549271639bce7810d651",
+      "mono_sha256": "f52430e29bac9571612efa1b1bc4e55cc8c802c2c4b950c2092e97198928b07b"
+    },
+    "f24b2@4": {
+      "drawing_id_sha256": "54f62f5fd2adbf627b5511d532d0391cb6566fd6f38ee4444283ed815eeb31ca",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "91f2c272cf15c78915ca21f7929ecf32a7e788bbb4977eb7fa11e9e094994f10",
+      "mono_sha256": "6fe6d6ee78d758b1b311a09eac4807e8a320effc5af803346f047e2aa1df6183"
+    },
+    "f24b2@5": {
+      "drawing_id_sha256": "02f1cf742fcb9d67d2f26b537a7a44e2120287aa099ec81f75a619e3cdccb4d7",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            408,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6725",
+          "centre": [
+            449,
+            278
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8195",
+          "centre": [
+            375,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3295",
+          "centre": [
+            415,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8195",
+          "centre": [
+            456,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            497,
+            522
+          ]
+        }
+      ],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2acff4ac335a08b3dcff92059c1da0a9bec66ec296cb5d8911b18e077589a958",
+      "mono_sha256": "592b32b6e48c8db7cc6c4a3920709531b830fcf4ee4cdf22ccf2949fd9b07ae2"
+    },
+    "f24b2@6": {
+      "drawing_id_sha256": "857dc988ec22419731160ce509f599839f02d50ccd0b0804bafa9d9cdab1da50",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A9 structure sketches. Distinguish existing from proposed arrangements.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ee778f2749d6f4ff8017813d260390e4c7b1742117bb68d0ef5c91e1292d5703",
+      "mono_sha256": "185f375ef0e9a8d193e689a02e47ff1fd43bce8f4429cbfe74df5652643edf14"
+    },
+    "f24c0@1": {
+      "drawing_id_sha256": "c9714e27b0f39f3e4a45c91eb6a38e23476c1e3696b04775cd3ca6c349b874a5",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "44300",
+          "centre": [
+            346,
+            728
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6450",
+          "centre": [
+            305,
+            823
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6450",
+          "centre": [
+            398,
+            828
+          ]
+        }
+      ],
+      "note": "A303 Hazlegrove. Omit the duplicated second sheet. Treat these as design figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "97329ed877b331154f160b5851756826ff7b8f46f39794b2982ffc964afbf43d",
+      "mono_sha256": "13623bc97373d4e1f1fb7e170c44d845963c933ba2d11e88f9644d376ce62e10"
+    },
+    "f24c1@16": {
+      "drawing_id_sha256": "7eb9c902bdacb2505b34cebd58d2bf68b29d28af93c9e5bc53d214c95c7c1dd5",
+      "revision_sha256": "a953f09a1b6b6725b81956e9ad0b1eb49e3ad40004c04307ef8af6246a054116",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "50000",
+          "centre": [
+            400,
+            420
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5200",
+          "centre": [
+            407,
+            684
+          ]
+        }
+      ],
+      "note": "Sizewell C. Retain skew, minimum and clear span qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "bdf19c7d53bfac2a6fda6e1fe8babf66e4dee763bac4bd6218d5e25733c2a757",
+      "mono_sha256": "05b7339e86cce13f4c9dcf9ddc1044d5ef2c1180215e8061173f9bac448debad"
+    },
+    "f24c1@17": {
+      "drawing_id_sha256": "aa253978c551f30ce617840b3b793e117f3fdb22b11f144db2ee00209b33a015",
+      "revision_sha256": "a953f09a1b6b6725b81956e9ad0b1eb49e3ad40004c04307ef8af6246a054116",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "15000",
+          "centre": [
+            274,
+            610
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            453,
+            610
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15000",
+          "centre": [
+            631,
+            610
+          ]
+        }
+      ],
+      "note": "Sizewell C. Retain skew, minimum and clear span qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "20f633261262e9012a8b40ef128fab18e7cf390c170b0291a8fbe8d42ecaebe9",
+      "mono_sha256": "9a8dd904e34fdea6e968145ebb2c18db4fbbc42bdd2440e333e1a43be3d7c9d6"
+    },
+    "f24c4@26": {
+      "drawing_id_sha256": "2d32134eb979d39c7723342ebf4b251d3db25f9a6d6beb3fff8670f665e71d0a",
+      "revision_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "22000",
+          "centre": [
+            172,
+            161
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            326,
+            159
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            505,
+            158
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "22000",
+          "centre": [
+            665,
+            156
+          ]
+        }
+      ],
+      "note": "A5025. Explicit millimetre suffix takes precedence over the general metre note. Preserve minimum and skew qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e6836fb3e7e69839ffa555cf36740f7d25550096ee644a1bedeeb31a71892ef7",
+      "mono_sha256": "b0c87cbc55162f3e9f22eee96c23929ddff38c265da6445520f5a607fe212846"
+    },
+    "f24c4@27": {
+      "drawing_id_sha256": "0c1fbcb2c48175b1702c0de7dd8516dcf58d4e2b564ba0725b0682479e2d2e50",
+      "revision_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "13300",
+          "centre": [
+            278,
+            165
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            149,
+            184
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            179,
+            184
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            278,
+            184
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            376,
+            184
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            406,
+            184
+          ]
+        }
+      ],
+      "note": "A5025. Explicit millimetre suffix takes precedence over the general metre note. Preserve minimum and skew qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a98c062f4a890fae16c06ffbea198e16dc717a6e443257ec6dc70be20f0629b3",
+      "mono_sha256": "8b87e6decbb27dc61ba25b11324da3f19fc3c58f2c465bb076ccd052fd299dae"
+    },
+    "f24c4@28": {
+      "drawing_id_sha256": "c9a2a85c81f62413ce475f1bc8dfac928247917128ff0782258d668b201b9f12",
+      "revision_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "24880",
+          "centre": [
+            400,
+            697
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            553,
+            86
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            649,
+            86
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            738,
+            86
+          ]
+        }
+      ],
+      "note": "A5025. Explicit millimetre suffix takes precedence over the general metre note. Preserve minimum and skew qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c23dda49fc96f87cf0136d18256406dd54accf65f166500aa24c55d0ad63a0e9",
+      "mono_sha256": "141e5a13d835487c5461a297ee5667a65d2c7bdf2c05012daa719dbede43e422"
+    },
+    "f24c4@29": {
+      "drawing_id_sha256": "cdc3d7854e527fc85829f5109c2a0598177f7f18a1684581e4ff940cea0d5f59",
+      "revision_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            665,
+            90
+          ]
+        }
+      ],
+      "note": "A5025. Explicit millimetre suffix takes precedence over the general metre note. Preserve minimum and skew qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e8eea28c266568bb5495dafa561024b0622ca807a6196cd24e535bcba6d6b8ac",
+      "mono_sha256": "a45679a8a1622f515e9d92f1c97e3a61f6361251f6198e8d7c29e0ba40b7e6a7"
+    },
+    "f24a0@90": {
+      "drawing_id_sha256": "c98cd58ecea0d5267709350676e11de9675253346236637205476b4cf25e2a5e",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "32000",
+          "centre": [
+            425,
+            683
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "35000",
+          "centre": [
+            445,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            328,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            599,
+            777
+          ]
+        }
+      ],
+      "note": "Leckwith Quay. Revision P04 is visible. Ignore the concealed previous issue. Separate clear span from length.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "70c575eba22edb8bb1bef8e7316e8ab573462413b016c6dad5f079d26ea37ff3",
+      "mono_sha256": "95064984db6fcb6e9116def7e3ea4b63d7564d7f23e7ba34a4c6a02d58b9e0a9"
+    },
+    "f24e3@1": {
+      "drawing_id_sha256": "5a9a2ddc51a6867a90ed855f2add0d610175b6f2afd1e30339f94fcfbf604d98",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7160",
+          "centre": [
+            422,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2750",
+          "centre": [
+            543,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1980",
+          "centre": [
+            602,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6500",
+          "centre": [
+            433,
+            736
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            535,
+            736
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            607,
+            736
+          ]
+        }
+      ],
+      "note": "Upper and lower figures show skew and square measurements respectively. Page extract over 3 MiB. The only scored version is the pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5ce689fe1a091644546aebddfea349e4f6bf2c6d9f04c440bea29bbb7347cc96",
+      "page_bytes": 3352877,
+      "pdf_sha256": "d92d4786d007b758fe4f4855e0ea83e25ec0b6e7da96a1decc924b1b5aeda357",
+      "review_input": "mono"
+    },
+    "f24e2@9": {
+      "drawing_id_sha256": "abcada90b207023713f294d94099380b63b319fdb188cb7cc3e361a88d037a5b",
+      "revision_sha256": "2842de9d43a98b535ed75b3176a95e9bb11fd5c7f04979b329a35f578f7e0ba2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Govan to Partick bridge, title controls. Whitespace only in text layer.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a43db527a143f480ad1c6a235cb53978d17ccc1ca31881f0152def4f1c5e6b1e",
+      "mono_sha256": "66843c225d0352f14c4abb9d61cf8943d5e17015dbee7ca3d7d58b59655b388b",
+      "embedded_scan": true
+    },
+    "f24e2@13": {
+      "drawing_id_sha256": "910b969168e5434ab3c5b71600c2de599a287d3419459d1bf8e47dec5ef6c178",
+      "revision_sha256": "2842de9d43a98b535ed75b3176a95e9bb11fd5c7f04979b329a35f578f7e0ba2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Govan to Partick bridge, title controls. Whitespace only in text layer.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5fd0eb40a964b0672cef1f813f6987c3d118262f2938bfff17d48a6128b64df7",
+      "mono_sha256": "dec259f97aeccaa9b47f1c4e576f331860e58bd4b79f507c59da9c92fa9a48c9",
+      "embedded_scan": true
+    },
+    "f24ab0@4": {
+      "drawing_id_sha256": "e83a8af2269478968640e5977d05bad6ff6727fd004ecbf443d771a8088115c7",
+      "revision_sha256": "dc5c2523df8e2e36e3afbb621dfaad3230fbcc2aa3c5cdd96749a09547ef5677",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Winterstoke overbridge. Units on sheet 1 only. Preserve square and skew distinctions and request the companion sheet when necessary.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "37084a83ef2f25fedfc33c0b58bd74981d8dabfadbaa5a9737413cd88638e261",
+      "mono_sha256": "18c5751397412ee7ebefc50923dec1a49e4766c7c4b89cf27228b2bdbe1b6d27"
+    },
+    "f24ab0@5": {
+      "drawing_id_sha256": "4bac46db0b96155c73c880be62f4e215965cadb9fae7ff00e0748abaa7a77e36",
+      "revision_sha256": "dc5c2523df8e2e36e3afbb621dfaad3230fbcc2aa3c5cdd96749a09547ef5677",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            539,
+            288
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            649,
+            288
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            772,
+            288
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            606,
+            305
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            693,
+            305
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17580",
+          "centre": [
+            230,
+            765
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "25580",
+          "centre": [
+            435,
+            765
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17840",
+          "centre": [
+            641,
+            765
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "11780",
+          "centre": [
+            228,
+            773
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17140",
+          "centre": [
+            433,
+            773
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "11954",
+          "centre": [
+            640,
+            773
+          ]
+        }
+      ],
+      "note": "Winterstoke overbridge. Units on sheet 1 only. Preserve square and skew distinctions and request the companion sheet when necessary.",
+      "companion_units": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d81e736014702ef65914eed935b2bbe641b721b8bc49704d6b1b427680c7c5a6",
+      "mono_sha256": "ee9ca652605ac07dead8a29f59bbe24ba129d861cf13038c1bfc589b2ac151e5"
+    },
+    "f24ab0@6": {
+      "drawing_id_sha256": "6c61c26f32c9599bd06e7accf2dc568dd2beb2a05b44f26a4bbf24999835c164",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Winterstoke overbridge. Units on sheet 1 only. Preserve square and skew distinctions and request the companion sheet when necessary.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e8b5bab1dfe946c8c5317ecf01c578f120142dff6765a4b9f6ed3840ee387b25",
+      "mono_sha256": "9a3cf0df7ce4b2e8d8fcb30d24fade4f47105fae1d127ff14c8401e040f0b0b7"
+    },
+    "f24ab0@7": {
+      "drawing_id_sha256": "d2153788b076fef76a9dad04b2ebd2922bc0c8b039864eb855212edfd48d3707",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Winterstoke overbridge. Units on sheet 1 only. Preserve square and skew distinctions and request the companion sheet when necessary.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5ba9f684a3825f4300f9fd9e482f633a7dc62ffd05ad4260bba17f6704a5d562",
+      "mono_sha256": "4254d00c34d5275fe860b41eeca96851dcece44edbc79ea76649c4dc16951f2e"
+    },
+    "f24ab1@78": {
+      "drawing_id_sha256": "9c1850fcaa632f2189deac5e9b66e02fa85be92a920b6cae7696c9b691e4bacb",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "701",
+          "centre": [
+            714,
+            712
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2262",
+          "centre": [
+            574,
+            728
+          ]
+        }
+      ],
+      "note": "Otley feasibility drawings. Job number A0173/2 is separate.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "be468c119fc6d1e2eb3e0f8dabd7ff390e25af5c4e5cd354d43111729fb8abdb",
+      "mono_sha256": "d820ba19431774222350c283ebc1bc9473943fccf264298fe874e2c893ec6688",
+      "outlined": true
+    },
+    "f24ab1@79": {
+      "drawing_id_sha256": "88c0413bfef1d0570a8a6f9c780a8d2c9e90c4d107551d62bf3cec9ff1f5b634",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "701",
+          "centre": [
+            716,
+            715
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2262",
+          "centre": [
+            577,
+            732
+          ]
+        }
+      ],
+      "note": "Otley feasibility drawings. Job number A0173/2 is separate.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "8e11a4215f22678a6f7948aca65d8a48e1a8a24ce6aac70de12b63f9538ea54d",
+      "mono_sha256": "1d8c19ab14629148b5823d28772881435bb1a2d9999653c3455dbfa1a5408031",
+      "outlined": true
+    },
+    "f24s5@278": {
+      "drawing_id_sha256": "bb9b646a1650540ac850b84fae5bdf411742b47b5d820d335eae06a8a031771c",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "6200",
+          "centre": [
+            140,
+            316
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "6385",
+          "centre": [
+            290,
+            316
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1910",
+          "centre": [
+            117,
+            265
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1910",
+          "centre": [
+            168,
+            265
+          ]
+        }
+      ],
+      "note": "Darley Abbey. Check annotated survey figures against the inspection report.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "a239238d7f5691cadda5d97acaa6d5fb21298472194b850c1ff185ad9dce5041",
+      "mono_sha256": "818a35b6bd9b4d87d5ceb04913e5176089b2a035b0b18489e916e09d9a627715"
+    },
+    "fn24f1056@14": {
+      "drawing_id_sha256": "0cac8dc0c9d1404fd1422c73e52b096aab78a4a773853447b5ad710b371c12d2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial archive drawing embedded in a feasibility review. No metric conversion.",
+      "embedded_scan": true,
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "sheet_sha256": "85f6ca39c1512565ff55f5c7a929112414b4b8f70ccacaf3c29b1d2283c8d404",
+      "mono_sha256": "d8dcb5223deaeeaeb7f319f23bd6bcd4451e2508b13946e52e1fe03eb871c7b3"
+    },
+    "fn24f1056@15": {
+      "drawing_id_sha256": "0b2abd03f1b9811c6d9a4d5dc33fe90a1bd74979f534572692b5c4e6ae949bed",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial archive drawing embedded in a feasibility review. No metric conversion. Include the small superscript C in the drawing field. No separately labelled revision.",
+      "embedded_scan": true,
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3f1db9c6aee64ca41ad624b5cc20c9b30ce3fb1ff257c6539ffdd1cd9d0773e0",
+      "mono_sha256": "e9e91d879eba83ca37ca9cc19b65ac4ffb03c5e715c89862b48e7e0ddae8be85"
+    },
+    "fn24f1056@16": {
+      "drawing_id_sha256": "b7194ab4c4bd10fc546a9bbdde7a2f286d2b71cc5d6c5370282745cd3fdc8864",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Imperial archive drawing embedded in a feasibility review. No metric conversion.",
+      "embedded_scan": true,
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "sheet_sha256": "162b7b93c2b9bbb1b2f37433059124e0cb53f7258807b031bd890a0b0acff639",
+      "mono_sha256": "f83fdb19f9b5786a2a660e2d2ff0dc2b0a452508f4bbe532e23fb16d406c8a7a"
+    },
+    "fn24f103@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "96.2",
+          "centre": [
+            443,
+            196
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "35.7",
+          "centre": [
+            278,
+            268
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "96.5",
+          "centre": [
+            322,
+            393
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "16",
+          "centre": [
+            613,
+            449
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "35.9",
+          "centre": [
+            473,
+            512
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "67.8",
+          "centre": [
+            443,
+            553
+          ]
+        }
+      ],
+      "note": "Component sketch. Check the explicit millimetre suffix at each arrow.",
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2cfbf1810935f201d25e933bce7015a952a4c6220165314e9a8b818a7b315e1c",
+      "mono_sha256": "2c37bfd8d2948f6bceff355bf19b6e438b881618f6aa66b561838f482d20c891"
+    },
+    "fn24f903@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            357,
+            369
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "58",
+          "centre": [
+            358,
+            438
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            131,
+            675
+          ]
+        }
+      ],
+      "note": "Component sketch. Treat these related sheets as correlated. Check inner and outer diameters separately.",
+      "size": [
+        3246,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8f5f6fb5be1c79212a9515a86c2a8eabdf38e6ad22f3ed83ab0f344b2f5dbbee",
+      "mono_sha256": "ca4d2429a3c771882921aa3e9ee34c3ef5a504996d3a965b54ed051b9c7420fe"
+    },
+    "fn24f903@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            352,
+            335
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            679,
+            346
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            349,
+            403
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            688,
+            403
+          ]
+        }
+      ],
+      "note": "Component sketch. Treat these related sheets as correlated. Check inner and outer diameters separately.",
+      "size": [
+        3246,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cc8863a6138bac444b88e7447627f57292d5928c14103e073fa31083afe04b10",
+      "mono_sha256": "d7b4f0bb2646afc7e71702721bf66ce41a35d50c9a56f301cb11d484bb552bcd"
+    },
+    "fn24f905@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            357,
+            369
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "55",
+          "centre": [
+            358,
+            438
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            131,
+            675
+          ]
+        }
+      ],
+      "note": "Component sketch. Treat these related sheets as correlated. Check inner and outer diameters separately.",
+      "size": [
+        3246,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "223361d83a810b5e95ac57a155a8dafa4f5ef5789bfd491aef61571f02eda581",
+      "mono_sha256": "bd163d937ff3f3abcad1f75a958b92761bf4d3b9df5e7566cda0dfb4eff9c147"
+    },
+    "fn24f905@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            367,
+            335
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            694,
+            346
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            364,
+            403
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            703,
+            403
+          ]
+        }
+      ],
+      "note": "Component sketch. Treat these related sheets as correlated. Check inner and outer diameters separately.",
+      "size": [
+        3246,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "eaceb8ab93cd7f25948812a027327c0bbc3c78f7c7c804a8cc56f5c41bbb4ee6",
+      "mono_sha256": "07219626fb825b71d316e766c693a0b01bee22e43e87dd7e44e9bbabfc40e13e"
+    },
+    "str-918@47": {
+      "drawing_id_sha256": "c9f8fef99db0fb2d4e4ad0ee4d03d2ff185bdc8837c72eea012b4598bb37e40d",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "22915",
+          "centre": [
+            294,
+            473
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25675",
+          "centre": [
+            466,
+            473
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            411,
+            459
+          ]
+        }
+      ],
+      "note": "Longbank. Work in progress. Preserve the compound revision.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "37eecf5b15198c55bfa44500530c5265732560f58249387ee0c759f8344f8124",
+      "mono_sha256": "0a92091612fbc407df5b428e3dee7942147ea221781485e74610fdb8c3ac16d0"
+    },
+    "str-918@50": {
+      "drawing_id_sha256": "741ed8df90fb301b037418ffd166855515076376bbd8f0b01bbac80f6ac56d22",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "22915",
+          "centre": [
+            297,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25675",
+          "centre": [
+            469,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            414,
+            483
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4820",
+          "centre": [
+            278,
+            515
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4120",
+          "centre": [
+            305,
+            515
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4685",
+          "centre": [
+            331,
+            515
+          ]
+        }
+      ],
+      "note": "Longbank. Work in progress. Preserve the compound revision.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0a19ebf335726d2007060454bdacf3a67c5c57cede507625e2ac2fd599e95855",
+      "mono_sha256": "c9cb5b8dd6d951a424d9ea8d0d71e6716dd345181e5fb2b9dd845d219f320fd1"
+    },
+    "str-918@52": {
+      "drawing_id_sha256": "cc61440c9ed46a242e85a93509865d0bfef68fbd4d3225e3b2ad98d0808aab7d",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "22915",
+          "centre": [
+            235,
+            378
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25675",
+          "centre": [
+            406,
+            378
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            351,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4820",
+          "centre": [
+            216,
+            398
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4120",
+          "centre": [
+            242,
+            398
+          ]
+        }
+      ],
+      "note": "Longbank. Work in progress. Preserve the compound revision.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4994bcebc575c9392143f481378da3637d06eee02d2c537f42bcb8ee6d330528",
+      "mono_sha256": "8fa1f1f5fc9697b3a0f41fa666ed50b7ed9765deeb3b63c94bbb656a011fd84a"
+    },
+    "str-914@45": {
+      "drawing_id_sha256": "ba6007065eb419bfbcf8fb438c7607a5b86aa746c4e10c1a79856805bc7a5669",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Culvert survey. Preserve prefixed location code.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "edb29e48281ca1dc39d57d54553e45080ef3d3efe44213d19b4216a08ae28614",
+      "mono_sha256": "8be63e4ca6374b4aa4823625e4e12c5fd508febf92d7793c09f866781f6c8535"
+    },
+    "str-914@46": {
+      "drawing_id_sha256": "690a7f656c40663a28ac653df7f1d83b78c23c942ea99e5514a8b370f314f217",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "8513",
+          "centre": [
+            272,
+            103
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2489",
+          "centre": [
+            272,
+            220
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "610",
+          "centre": [
+            272,
+            249
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2417",
+          "centre": [
+            272,
+            298
+          ]
+        }
+      ],
+      "note": "Culvert survey. Preserve prefixed location code.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "82c7b99776f26ca263d72d83ee699a4b8f08001010d75c3b4cc69084d6e0d3e5",
+      "mono_sha256": "14450b91b4e2da25667a84f041c51e1ddbe98c85956c935c9d3743dbb58b0fbf"
+    },
+    "s21l2@5": {
+      "drawing_id_sha256": "b6df893af0bac7e2fc5cbbc9c5a21cff4d5b41779881b38e8e10c713ce9fd4c9",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "24600",
+          "centre": [
+            155,
+            47
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "36200",
+          "centre": [
+            327,
+            46
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24200",
+          "centre": [
+            514,
+            47
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            239,
+            210
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            274,
+            210
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9450",
+          "centre": [
+            329,
+            210
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            383,
+            210
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            424,
+            210
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            479,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            558,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            624,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            700,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            770,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "28700",
+          "centre": [
+            631,
+            290
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4d7fdbe4becf46fd643eb956eb1c027b20dd7e529207f04381d92eddcbd42831",
+      "mono_sha256": "a4757f1b0892e6bb2f1fa39ab1d6db509f1df5670f752a0ed8d766cdfa229449"
+    },
+    "s21l2@6": {
+      "drawing_id_sha256": "8a1fb7d6372977c61f87ed3e63efd347a3d39759e08342deef86a86296023052",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "36800",
+          "centre": [
+            203,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            140,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9450",
+          "centre": [
+            196,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            251,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16500",
+          "centre": [
+            602,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10500",
+          "centre": [
+            602,
+            335
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cd0394ab88af614ab0ddf0ceea4f8f409d4d3962ba9d15f44f4698c9d7e87584",
+      "mono_sha256": "03f39fc803ec151323350bbf2e452a0a014db602c8faf3b0ac2fdc89c4ac1cf5"
+    },
+    "s21l2@7": {
+      "drawing_id_sha256": "49b03dc92b1b73eac50bda72a2ecae20e24214b14c4078fc06bb38d5925e2479",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            755,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10500",
+          "centre": [
+            600,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            446,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16500",
+          "centre": [
+            600,
+            282
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "36740",
+          "centre": [
+            270,
+            93
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            362,
+            168
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            331,
+            168
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9450",
+          "centre": [
+            275,
+            168
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            220,
+            168
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            179,
+            168
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "abf6a86ac325d68ddf4c410a1e6df8e38e7d2d3e9a3377c2ee1bc0548231ec19",
+      "mono_sha256": "22a26fa68cf2ed604926945efe561e1fbe493d71523a1bc428e3f59609d36b9b"
+    },
+    "s21l2@8": {
+      "drawing_id_sha256": "b040699a353d2fb183f81f26c8a229536fe9767645d4cc20ae2d2964619e3598",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            510,
+            312
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            580,
+            312
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            650,
+            312
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            721,
+            312
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            791,
+            312
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27100",
+          "centre": [
+            650,
+            284
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "39100",
+          "centre": [
+            261,
+            142
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10500",
+          "centre": [
+            301,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5300",
+          "centre": [
+            349,
+            219
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            263,
+            220
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "282b687bb007f1de18ec3e9176356d29c53673a085640db48f905c2ddffdb556",
+      "mono_sha256": "5ff153ad59a5cc3493409a740a298b6ca4e3cc5d6a5a0d71a99b3fb9651b177b"
+    },
+    "s21l2@10": {
+      "drawing_id_sha256": "a688dfd99632c28cd1642052c34122cc3e2e6d48dff316f32e5c37ed7dd86858",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            762,
+            310
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            634,
+            310
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            546,
+            310
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12600",
+          "centre": [
+            680,
+            279
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            214,
+            167
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            253,
+            166
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            288,
+            166
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            324,
+            166
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            363,
+            167
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "19600",
+          "centre": [
+            141,
+            89
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "29800",
+          "centre": [
+            288,
+            88
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "19600",
+          "centre": [
+            434,
+            88
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "666833fbad31d5534fd00ebaa37451cfb68f0f7a9fbb6549d815e17eb4773ce1",
+      "mono_sha256": "d7f5fe024852fda5e16cd5e7773dcd837b9c172bf4dff8f2ed9a8b14de41a51f"
+    },
+    "s21l2@12": {
+      "drawing_id_sha256": "4078b599d7f2419d82cc227de311b1a615d3baaab3efdb50a4bd96a5184c11b8",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "16600",
+          "centre": [
+            181,
+            64
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34000",
+          "centre": [
+            331,
+            64
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20500",
+          "centre": [
+            494,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            242,
+            146
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            287,
+            146
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5430",
+          "centre": [
+            328,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            376,
+            146
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            413,
+            146
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "413bded65a40d1d184c1e91f8b9659a4ab438f91c690257d596ad279e0e1b06d",
+      "mono_sha256": "f7f8504da6f53563af13608d57a8fc5e5d5e19bf91b5776d9363d3fdb89391e1"
+    },
+    "s21l2@13": {
+      "drawing_id_sha256": "681ec6927187ed502dcd2408b3d4934e1928676c525536db7d4b135e12c5278f",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "17040",
+          "centre": [
+            179,
+            92
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "29825",
+          "centre": [
+            319,
+            92
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17465",
+          "centre": [
+            459,
+            92
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            239,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            282,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2650",
+          "centre": [
+            314,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            352,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            390,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            528,
+            302
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            629,
+            302
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            742,
+            302
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13000",
+          "centre": [
+            641,
+            278
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fffedb303074ff29886e0ac94bf5d0e6ac7a8c75156fb5657926bea470aa0d3f",
+      "mono_sha256": "c39c1e143bf3e369ada5a22f30c800e0767912c7d22bafc237f8ae96ae6f66ef"
+    },
+    "s21l2@15": {
+      "drawing_id_sha256": "1e15ac33af8c840e1b8696876e539ce9d0db9b9e92958991dd9ac461c15dc391",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            766,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            696,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            623,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            549,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            473,
+            308
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "28600",
+          "centre": [
+            617,
+            277
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33300",
+          "centre": [
+            275,
+            111
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            245,
+            164
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            275,
+            164
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            305,
+            164
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            149,
+            110
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            402,
+            110
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            207,
+            164
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            335,
+            164
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "865c6c92421720b7f4125d92fbaf9f27c1f18e9a2798c787ef6cd3b578200a76",
+      "mono_sha256": "594e711be617876f8f72a3e7a055f9e0c735dbcae82e568bff7fed71424294eb"
+    },
+    "s21l2@17": {
+      "drawing_id_sha256": "7a13f676649b4c70c758e90f2bcf694cc6733f8168e4c7ce30fb98c9735b1964",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            225,
+            176
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            260,
+            176
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            296,
+            176
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            338,
+            176
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            441,
+            174
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45600",
+          "centre": [
+            221,
+            96
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45200",
+          "centre": [
+            491,
+            96
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            183,
+            176
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            545,
+            306
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            663,
+            307
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            765,
+            306
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13500",
+          "centre": [
+            645,
+            280
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d0fb2b0ff905d06f4f4fce37e7f50298473d67379bc015b68c50cf5fa2826b28",
+      "mono_sha256": "54b361f1c3876d1bf819e79d531bed2cfc9107f6c414c2873cba286c5a53978e"
+    },
+    "s21l2@18": {
+      "drawing_id_sha256": "47074f59f067e691bb9695054d952bd608b6d55020860bcc4b0b4c750f0810c6",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            327,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8850",
+          "centre": [
+            433,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            540,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            625,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            243,
+            108
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4dd74d91dc9abdad43af582c4d6dc753f64e850774293a44e5ee54299a5c59f0",
+      "mono_sha256": "49bd1efe10a8612400987f877ec01fa7d9321090775a0dab15caaeb5eb8ad5fe"
+    },
+    "s21l2@19": {
+      "drawing_id_sha256": "82fe13f8c7a4bf526590ca15aaa2d93deb16f1afbaf232d6f95e27da0757cc75",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            258,
+            174
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            293,
+            174
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            328,
+            174
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            218,
+            174
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            367,
+            174
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15100",
+          "centre": [
+            157,
+            119
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30500",
+          "centre": [
+            293,
+            119
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15800",
+          "centre": [
+            430,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            514,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            649,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            765,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14800",
+          "centre": [
+            631,
+            284
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a99b5330f80a64378853de9822dd74aa037b1f543cbcce6ffbe9b096137a4d90",
+      "mono_sha256": "808ea4a7883b2333bbd37c000506e17972d5823b3317b1320304623811e71d70"
+    },
+    "s21l2@20": {
+      "drawing_id_sha256": "2faba736e6babb3baa11ff6cf1e187396b5c8d581f3131970c3b82065ac26cbf",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            274,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            322,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            369,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            416,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            463,
+            188
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18100",
+          "centre": [
+            185,
+            97
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27800",
+          "centre": [
+            367,
+            97
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18100",
+          "centre": [
+            549,
+            97
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            498,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            360,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            440,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9160",
+          "centre": [
+            550,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            660,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            742,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "35260",
+          "centre": [
+            562,
+            305
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "86066e6b2ff3b00a1253f94ae67eaf36311acb0c10aaa96edad5c416925e406f",
+      "mono_sha256": "5cfdc92cf20eb521147f31223ff8416c37e09cb93a94780e36f7059e33e844be"
+    },
+    "s21l2@22": {
+      "drawing_id_sha256": "cbc47939a140b339cb38a76302d69b269481c4d72f9253e38b07a261bbc109b9",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            354,
+            187
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            333,
+            187
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            193,
+            187
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            234,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            283,
+            188
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20650",
+          "centre": [
+            270,
+            50
+          ]
+        }
+      ],
+      "note": "A428 illustrative designs. Keep approximate span, minimum and variable width qualifications. Exclude wing walls.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "69ee612539467afb3d64bc4bbf832437e8b2de18d511b246c929b9d4f312ad0e",
+      "mono_sha256": "add13ad151fda70bfb8521f7d10f2792c79754dec6ac7517a75201d2d497be62"
+    },
+    "rochester@5": {
+      "drawing_id_sha256": "19bd9011f59fa27d222b48362b4f7bc28395856284b7ceef5fdc07e238352bf5",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            874
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "TfL issue controls. Do not infer acceptance from an as-built status.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b8e016cec8ca270b0fd4b98f3a14425844b599029cd4c016ef47fc057dd80e4c",
+      "mono_sha256": "fd6e737fcf75a56443317e85e187851a2f287e44fcdf75f53767d93724a63f97"
+    },
+    "rochester@6": {
+      "drawing_id_sha256": "4b3f54e9c8806b7536ac71d8401c0da4d16e4cc8d15c52b47584649adf42a014",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            921,
+            921
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "TfL issue controls. Do not infer acceptance from an as-built status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "27b7cfc69baea606c8e00272c595e8ee9babce715cd7a748cdec04bf2747d815",
+      "mono_sha256": "e8a7a8aea0fe8e6afa08778310ece4841b047f37f3ddf93847ce8ade8128654e"
+    },
+    "rochester@7": {
+      "drawing_id_sha256": "e9cdd46e1dfe345b7d7b0365b6c7a4fedc6cf1bdb09f471bc2dd2a6ac325809d",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            880,
+            874
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "TfL issue controls. Do not infer acceptance from an as-built status.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1d1720fa31b5b450ee88cb724a8d51dbb22bd7cd257c64ee9c2a9c33a2aba892",
+      "mono_sha256": "c2e03012f57a2f73f2f627baf8697e90ff4759496b92b50728333b7717b6c42f"
+    },
+    "tfl-cycle@8": {
+      "drawing_id_sha256": "1dce0f4872a2a3610a0fdd783c80c6e04bb1e16931c2c9fd887ddb8506092a0d",
+      "revision_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            918,
+            919
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "TfL issue control. Separate status from revision.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "cc129d9b774d5592e0c840eb43dd142237102c15ebb02d9be5c39fbae4bf65e9",
+      "mono_sha256": "e417e001f8c47527157e115501434ea5416457370f491164311bf1d4f18d46a9"
+    },
+    "f24aa0@10": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            686,
+            953
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US control. AS-BUILT PLANS FOR INFORMATION ONLY in the margin. Imperial series.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f4647e0b63c6f313f956bc3190d8c33f0f8e6b5a4c7a5f26b47d46348986ab8d",
+      "mono_sha256": "4001b2aaef9e06791b6819e0cac87659dfd9e2aaf1d15b2509e8d66244dcfdc1"
+    },
+    "f24aa0@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            686,
+            953
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US control. AS-BUILT PLANS FOR INFORMATION ONLY in the margin. Imperial series.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2e62de6b7472ee1c53b102da7ba3ab3462a90a42a0635935fb9b377610677180",
+      "mono_sha256": "2e2e8195cfac7cb4d2d9fcce8fedcc7f5a91b82d2aad383ef0f7ffa6ec0304a6"
+    },
+    "f24aa0@12": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            686,
+            953
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US control. AS-BUILT PLANS FOR INFORMATION ONLY in the margin. Imperial series.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "fe4c86177f363f24fa4557e64972aefb285ac3450c56bda69d949a1ba5398ae5",
+      "mono_sha256": "02f170fccb88d8aece223de473f4ce115e23b0cf74b8e39f96d3d09d77cb3108"
+    },
+    "f24aa0@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            686,
+            953
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US control. AS-BUILT PLANS FOR INFORMATION ONLY in the margin. Imperial series.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f9366ce47de82f3fbf6f77c81228fd449e6e2267f0c577c4800b1d890580faf0",
+      "mono_sha256": "7ebc9c7187e389e215e4c421d69770d68624b0b65a3c6c6d9cfcd9a98c8a88ac"
+    },
+    "f24aa0@14": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            686,
+            953
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US control. AS-BUILT PLANS FOR INFORMATION ONLY in the margin. Imperial series.",
+      "scan": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "d015a5fb02557ea422d8ce30c7f54003226b8d36f66b31515edda41e66251fb7",
+      "mono_sha256": "28683cd381b2309fe364caf04e7ddbff9a26eadf5714d95b911746376692d28d"
+    }
+  }
+}

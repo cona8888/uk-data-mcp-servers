@@ -31,6 +31,7 @@ SUITES = (
     "archive",
     "reserve",
     "holdout",
+    "proof",
     "lines",
     "extension",
     "copies",
@@ -50,6 +51,9 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
+    if digest == reserve.update.CURRENT_READER:
+        reserve.update.identity(current=True)
+        return "current"
     if digest == reserve.update.RELEASE_READER:
         reserve.update.identity(release=True)
         return "release"
@@ -61,25 +65,30 @@ def installed():
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
-    require(side in {*compare.READERS, "automatic", "release"}, "Unknown reader")
+    require(side in {*compare.READERS, "automatic", "release", "current"}, "Unknown reader")
     require(set(suites) <= {*SUITES, "all"} and suites, "Unknown suite")
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
-    if "holdout" in suites:
-        require(side in ("before", "release"), "Holdout requires the baseline or final reader")
-    if "holdout" in chosen and side in ("before", "release"):
-        for case in reserve.FINAL:
+    for suite, cases, eligible in (
+        ("holdout", reserve.FINAL, ("before", "release", "current")),
+        ("proof", reserve.PROOF, ("before", "current")),
+    ):
+        if suite in suites:
+            require(side in eligible, f"{suite} requires one of {eligible}")
+        if suite not in chosen or side not in eligible:
+            continue
+        for case in cases:
             stem = "before/" + case if side == "before" else case
             yield stem, "check_bridge_reserve", [case], "root"
     if "owner" in chosen and side != "trial":
-        suffix = "after" if side in ("automatic", "release") else side
+        suffix = "after" if side in ("automatic", "release", "current") else side
         yield f"national-{suffix}", "check_public_highways", [], "owner"
         yield f"width-{suffix}", "check_public_width", [], "owner"
-        if side in ("after", "automatic", "release"):
+        if side in ("after", "automatic", "release", "current"):
             yield "large", "check_large_drawings", [], "owner"
-    if side in ("automatic", "release"):
-        mode = ["--release"] if side == "release" else []
+    if side in ("automatic", "release", "current"):
+        mode = [] if side == "automatic" else [f"--{side}"]
         for case in reserve.update.CASES:
             name, _, suffix = case.partition("_")
             if name == "stops":
@@ -174,7 +183,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.RELEASE
+            reserve.update.CURRENT
+            if side == "current"
+            else reserve.update.RELEASE
             if side == "release"
             else reserve.update.REVISION
             if side == "automatic"
@@ -195,8 +206,8 @@ def main():
                 continue
             print("Running", filename, flush=True)
             subprocess.run(command, check=True)
-            if side in ("automatic", "release"):
-                reserve.update.identity(release=side == "release")
+            if side in ("automatic", "release", "current"):
+                reserve.update.identity(release=side == "release", current=side == "current")
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
     except (OSError, ImportError, ValueError, subprocess.CalledProcessError) as exc:

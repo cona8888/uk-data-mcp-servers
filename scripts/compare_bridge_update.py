@@ -46,7 +46,8 @@ def check_reserve(case="reserve"):
     """Distinct sheets, including different sheets from one previously sampled source."""
     spec = reserve.manifest(case)
     final = case in reserve.FINAL
-    hosts = reserve.FINAL_HOSTS if final else reserve.HOSTS
+    proof = case in reserve.PROOF
+    hosts = reserve.hosts_for(case)
     previous = set()
     past_numbers = set()
     for path in {
@@ -55,7 +56,8 @@ def check_reserve(case="reserve"):
         *u.bridge.REFERENCES.values(),
         lines.SAMPLE,
         lines.EXTENSION,
-        *([reserve.RESERVE] if final else []),
+        *([reserve.RESERVE] if final or proof else []),
+        *([reserve.HOLDOUT] if proof else []),
     }:
         prior = read(path)
         previous.update(
@@ -86,11 +88,17 @@ def check_reserve(case="reserve"):
             sheets.add(name)
             if f["group"] not in US:
                 code = spec["targets"][name]["drawing_id_sha256"]
-                if final and name in {"s21m0@28", "sc21f670@1"}:
+                if (final and name in {"s21m0@28", "sc21f670@1"}) or (
+                    proof and k in {"fn24f103", "fn24f903", "fn24f905"}
+                ):
                     require(code is None, "Unexpected survey or archive identifier")
                     continue
                 require(
-                    code and code not in past_numbers and code not in ids,
+                    # The two Otley sheets have local numbers 003 and 004.
+                    # A different contract has those numbers on unrelated sheets.
+                    code
+                    and (code not in past_numbers or (proof and k == "f24ab1"))
+                    and code not in ids,
                     f"Repeated UK number on {name}",
                 )
                 ids.add(code)
@@ -188,10 +196,14 @@ def groupings(spec, case):
                 tags.append("image_only" if not ref["text_layer"] else "some_text")
                 if name not in {"kishorn", "tfl"}:
                     tags.append("uk_bridges")
-                    if case in reserve.FINAL:
+                    if case in (*reserve.FINAL, *reserve.PROOF):
                         tags.append("bridge_text" if ref["text_layer"] else "bridge_image")
-                        if ref.get("embedded_scan") or not ref["text_layer"]:
+                        if ref.get("embedded_scan") or (
+                            not ref["text_layer"] and not ref.get("outlined")
+                        ):
                             tags.append("bridge_scans")
+                        if ref.get("companion_units"):
+                            tags.append("companion_units")
                         if not file.get("known_project"):
                             tags.append("new_bridges")
                 elif name == "tfl":

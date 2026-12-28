@@ -24,22 +24,29 @@ READER = "7e1ba3568b759e32979c91ecb50ad5f8bd71550adff641f6575ba30e43348b90"
 SUPPORT = "0da38be67252e1ea437c412696b94df74ce9d8d899976f28b950814444043a14"
 RELEASE = "0fc12985891d2e7094955e575056b43c7696ecdc"
 RELEASE_READER = "c28e5f5fffaf55ddece4557ce1bedaf222bee808ecd0c81be6399db46a28f0d0"
+CURRENT = "ad161d8fb6ce3ce57cd9a5cd4de6ba0754f0eb1a"
+CURRENT_READER = "ef89b955b9680e4bee34e070ca494ad57e38eea3c061ec4b6078ff10333f9289"
+CURRENT_SUPPORT = "20a51223c2993c11017d3bd74e29173cf936b33b01a429306c906078f2f62333"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
 CASES = (*HISTORY, *bridge.CASES, *STANDARD, "stops")
 
 
-def identity(*, release=False):
+def identity(*, release=False, current=False):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
+    require(not (current and release), "Choose one reader")
+    if current:
+        expected, revision = CURRENT_READER, CURRENT
+    support = CURRENT_SUPPORT if current else SUPPORT
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
-    require(lines.crosscheck_hash() == SUPPORT, "Changed supporting OCR modules")
-    return {"reader_commit": revision, "reader_sha256": expected, "support_sha256": SUPPORT}
+    require(lines.crosscheck_hash() == support, "Changed supporting OCR modules")
+    return {"reader_commit": revision, "reader_sha256": expected, "support_sha256": support}
 
 
-async def run(case, cache, fetch=False, *, release=False):
+async def run(case, cache, fetch=False, *, release=False, current=False):
     require(case in CASES, "Unknown reader check")
-    version = identity(release=release)
+    version = identity(release=release, current=current)
     if case in STANDARD:
         result = await lines.run(case, cache, fetch, standard=True)
         require(result.pop("crosscheck_sha256") is None, "Unexpected supplementary pass")
@@ -48,7 +55,7 @@ async def run(case, cache, fetch=False, *, release=False):
         result = await scan.run(SimpleNamespace(sets=[case], cache=cache, fetch=fetch))
     else:
         result = await bridge.run(case, cache, fetch)
-    require(identity(release=release) == version, "Reader changed during replay")
+    require(identity(release=release, current=current) == version, "Reader changed during replay")
     signature = version["reader_sha256"]
     require(
         result.get("reader_sha256", signature) == signature and result["transport"] == "stdio",
@@ -62,7 +69,9 @@ def main():
     p.add_argument("case", choices=CASES, nargs="+")
     p.add_argument("--cache", type=Path, default=lines.nh.ROOT / "data/raw")
     p.add_argument("--fetch", action="store_true", help="Retrieve missing public PDFs")
-    p.add_argument("--release", action="store_true", help="Require the final bridge reader")
+    stage = p.add_mutually_exclusive_group()
+    stage.add_argument("--release", action="store_true", help="Require the full replay reader")
+    stage.add_argument("--current", action="store_true", help="Require the archive reader")
     p.add_argument(
         "--out", required=True, type=Path, help="Local directory for new diagnostic receipts"
     )
@@ -76,7 +85,11 @@ def main():
     options.out.mkdir(exist_ok=True, parents=True)
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     for case in options.case:
-        report = asyncio.run(run(case, options.cache, options.fetch, release=options.release))
+        report = asyncio.run(
+            run(
+                case, options.cache, options.fetch, release=options.release, current=options.current
+            )
+        )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:
             json.dump(report, out, indent=2, sort_keys=True)
             out.write("\n")

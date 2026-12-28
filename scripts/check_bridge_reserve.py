@@ -1,9 +1,10 @@
-"""Replay two previously unseen bridge sets, including a pinned over-limit conversion.
+"""Replay three separately locked bridge sets, including pinned over-limit conversions.
 
 Check a new sheet locally with each installed reader. Each test exercises both
 ordinary tools through stdio. The reserve includes 20 UK sheets and 10 US
 controls. The monochrome stress test omits the one sheet already converted.
-The final holdout has 36 UK bridge sheets plus eight status controls.
+The holdout has 36 UK bridge sheets plus eight status controls. The archive
+reader has 57 further UK bridge sheets and nine controls.
 """
 
 from __future__ import annotations
@@ -40,12 +41,28 @@ HOLDOUT = bridge.compare.PUBLIC / "bridge-holdout-2026-12-27.json"
 HOLDOUT_LOCK = "801a0dbb7ac4aedc930d274288cc41a5f32641fbc18714d791d20bd681d05a91"
 FINAL = ("holdout21", "holdout21_mono")
 BASELINE = "45b0d93501cc2feee3660ff45d8c238df1624b045a026f7904c46cdccbfd7e7d"
-ALL = (*CASES, *FINAL)
+PROOF_PATH = bridge.compare.PUBLIC / "bridge-proof-2026-12-28.json"
+PROOF_LOCK = "5bea07382d17d788e2fdcc4e0716b8a40eddc618de2fde7f9889722c1f62c654"
+PROOF = ("proof", "proof_mono")
+ALL = (*CASES, *FINAL, *PROOF)
 FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
+PROOF_HOSTS = FINAL_HOSTS | {
+    "www.otleytowncouncil.gov.uk",
+    "www.valeofglamorgan.gov.uk",
+    "n-somerset.gov.uk",
+}
+
+
+def hosts_for(case):
+    if case in PROOF:
+        return PROOF_HOSTS
+    return FINAL_HOSTS if case in FINAL else HOSTS
 
 
 def reference(case):
     require(case in ALL, "Unknown reserve case")
+    if case in PROOF:
+        return PROOF_PATH, PROOF_LOCK
     return (HOLDOUT, HOLDOUT_LOCK) if case in FINAL else (RESERVE, LOCK)
 
 
@@ -67,7 +84,7 @@ def targets(case):
 def samples(case, cache, fetch=False):
     spec = manifest(case)
     refs = targets(case)
-    hosts = FINAL_HOSTS if case in FINAL else HOSTS
+    hosts = hosts_for(case)
     for key, original in nh.iter_inputs(
         spec, cache / bridge.CACHE, fetch, hosts=hosts, max_bytes=48 * 1024**2
     ):
@@ -102,6 +119,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.CURRENT_READER:
+        return update.identity(current=True)
     if signature == update.RELEASE_READER:
         return update.identity(release=True)
     if signature == update.READER:
@@ -116,8 +135,13 @@ async def run(case, cache, fetch=False):
     path, lock = reference(case)
     if case in FINAL:
         require(
-            version["reader_sha256"] in {update.RELEASE_READER, BASELINE},
-            "Use the pre-study or final reader for the holdout",
+            version["reader_sha256"] in {update.RELEASE_READER, update.CURRENT_READER, BASELINE},
+            "Use the pre-study, full replay or archive reader for the holdout",
+        )
+    if case in PROOF:
+        require(
+            version["reader_sha256"] in {update.CURRENT_READER, BASELINE},
+            "Use the pre-study or archive reader for the last sample",
         )
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
