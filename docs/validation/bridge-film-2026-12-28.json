@@ -1,0 +1,4013 @@
+{
+  "files": {
+    "z27j0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000672-Environmental%20Statement%20Appendix%2011.2%20-%20Ground%20Investigation%20Report%20Part%20A.pdf",
+      "bytes": 49798880,
+      "total": 318,
+      "pages": [
+        222,
+        232,
+        234
+      ],
+      "kind": "drawing",
+      "sha256": "da0419ae19c61b33d8c29ca23b7f4bf7c144d3ad173e6e17e7320a0ba0dfbec7",
+      "text_layer": true,
+      "group": "coquet_new",
+      "continuation": true,
+      "known_project": true
+    },
+    "z27h1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-001380-2.13%20Structures%20Plans%20Volume%20B%20%28sheets%2012%20to%2079%29.pdf",
+      "bytes": 34371063,
+      "total": 81,
+      "pages": [
+        21,
+        22,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        56,
+        57,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "kind": "drawing",
+      "sha256": "2f5a4772ea0863d00a7f6cb16d6f0501039e4396ee285bcc4ca00c30a1c4287b",
+      "text_layer": true,
+      "group": "lower_thames_new",
+      "continuation": true,
+      "known_project": true
+    },
+    "m3-structure": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000258-M3J9_2-7_Structures_Plan.pdf",
+      "bytes": 19269570,
+      "total": 24,
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        18,
+        19
+      ],
+      "kind": "drawing",
+      "sha256": "a1fa17714e35e11e5fef8207b068954b4515cecf716fbfca7e1f4a33d1727834",
+      "text_layer": true,
+      "group": "m3_junction",
+      "continuation": true,
+      "known_project": true
+    },
+    "TR010063-000448": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-000448-TR010063_2.10_engineering_drawings_and_sections2.pdf",
+      "bytes": 8347970,
+      "total": 21,
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "6e2bbb4848814d31749e39d2785c09f1d6d27be27446ff7253a348cb7382b8d1",
+      "text_layer": true,
+      "group": "m5_j10",
+      "known_project": true
+    },
+    "TR010040-000594": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010040-000594-2-5_Engineering_Drawings.pdf",
+      "bytes": 3979733,
+      "total": 17,
+      "pages": [
+        16,
+        17
+      ],
+      "kind": "drawing",
+      "sha256": "71d3ad553e223af84d839ddc0a646e34cb3ec09a128bfdfda631dd43fb3105d9",
+      "text_layer": true,
+      "group": "blofield"
+    },
+    "TR010054-000759": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-000759-AS-071%202.10%20P02%20Engineering%20Section%20Drawings%20Small%20Size%202%20of%202.pdf",
+      "bytes": 6103700,
+      "total": 4,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "5b679d5f27d74e7c1d73f94b5e0f34f87079e15878b6cbdda3017cf941758043",
+      "text_layer": true,
+      "group": "m54_link",
+      "known_project": true
+    },
+    "f24d2": {
+      "url": "https://www.essexhighways.org/uploads/march%2016%20reports%20cobined.pdf",
+      "bytes": 9868973,
+      "total": 67,
+      "pages": [
+        33,
+        34
+      ],
+      "kind": "drawing",
+      "sha256": "868b08d51670a9df0d0b2473942bb0d61c3f4fe62115aa051bfcec7c23a1e68e",
+      "text_layer": true,
+      "group": "buttsbury"
+    },
+    "pdf20e2": {
+      "url": "https://dotd.la.gov/media/nqddzlwc/la-37_009130.pdf",
+      "bytes": 12898880,
+      "total": 61,
+      "pages": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "kind": "drawing",
+      "sha256": "aa18db222aafb694f30f23f1a7621d13c9a363113de92324cc594da7a339d7f6",
+      "text_layer": true,
+      "group": "louisiana_history"
+    },
+    "pdf20e4": {
+      "url": "https://dotd.la.gov/media/ijqephum/la-29_005800.pdf",
+      "bytes": 14462587,
+      "total": 68,
+      "pages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "kind": "drawing",
+      "sha256": "327dc388f31fc9d64f540cb95384ce7df9df8e5fb5b3174c48e0e9d89bd3aec9",
+      "text_layer": true,
+      "group": "louisiana_history"
+    },
+    "pdf20e5": {
+      "url": "https://dotd.la.gov/media/ydxfcbvq/vermilion-river-bridge-abbeville-160927a_009460.pdf",
+      "bytes": 12108332,
+      "total": 56,
+      "pages": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "kind": "drawing",
+      "sha256": "98157d9f157fc70c963cee501370f37f87eac31ec09c1d27fd8f6f045da85871",
+      "text_layer": false,
+      "group": "louisiana_history"
+    }
+  },
+  "targets": {
+    "z27j0@222": {
+      "drawing_id_sha256": "125c672f4bd8da9b2c2fcce5dad482350b22643b48ab7f045cce61750ecabfee",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            880,
+            802
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "River Coquet Bridge south pier boreholes. Faint terminal Z in number. Page 216 is a repeat and excluded. Do not turn borehole depths, levels or test results into bridge dimensions. Original embedded image with a noisy OCR layer.",
+      "scan": true,
+      "size": [
+        4200,
+        3657
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7eca39a809831c4c68eb95afb58d9fb559aedcaa92d6a156644adaec131cacf2",
+      "embedded_scan": true
+    },
+    "z27j0@232": {
+      "drawing_id_sha256": "cbeabf3f12801fed8006b085cc821d87ad9c1e1f7126c4ab57a2e652485e58f6",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            850,
+            821
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "River Coquet Bridge soffit access cover. Preserve the Z. No separately labelled revision. Do not assume units from another drawing for the small dimension chains. Original embedded image with a noisy OCR layer.",
+      "scan": true,
+      "size": [
+        4200,
+        3437
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fcc09eef332618e73e79d25c0a3eb37653f47e6922f3af1d6086755246cd0f1b",
+      "embedded_scan": true
+    },
+    "z27j0@234": {
+      "drawing_id_sha256": "86c9b27b55314cbef56b1043de9084b929d88632f6519c79e5854ec81bd9f430",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            767,
+            753
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            343,
+            694
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "6000",
+          "centre": [
+            272,
+            740
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            331,
+            740
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1000",
+          "centre": [
+            296,
+            626
+          ]
+        }
+      ],
+      "note": "River Coquet Bridge river training works. Separate the raised Z on the drawing number from a current issue. Faint boxed AS CONSTRUCTED. Section A-A dimensions only. Exclude stone size, levels, scales and a dimension intersected by a line.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "3749710671969b643c9be9e9ab47c21ff5a7183d2aaeda237a4e71660b99d98f"
+    },
+    "z27h1@21": {
+      "drawing_id_sha256": "2d3e4b77aca82202b2f93556a17d50940baf0f25add7389511c9ff738f31fe1b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            359,
+            577
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            437,
+            577
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            590,
+            587
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            695,
+            591
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ab1aca37031dca730a4d250d06962f0e1aff157c57fc2033c0873410f16300a2"
+    },
+    "z27h1@22": {
+      "drawing_id_sha256": "09da4b0abf0696809c2b797454ef574c5e541d9d410ff2e4e470c636037a853f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            304,
+            684
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            417,
+            679
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            661,
+            677
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ecbce9ee7864dffb340b11bbd34f66e333adca69ddf4e24d6d2a8534bfab7c81"
+    },
+    "z27h1@31": {
+      "drawing_id_sha256": "18281e8f6248a00fbd0950e09f3eb2acf72a7d85d874c59800e44991aa7410b6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "3400",
+          "centre": [
+            234,
+            614
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6800",
+          "centre": [
+            463,
+            614
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            798,
+            614
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7c519ff785be754f82c4abd4d2c3d40d2ef2b23c1820f0878a7d63bb7921b886"
+    },
+    "z27h1@32": {
+      "drawing_id_sha256": "66fcc310785882070d9a7221e7c63d4a00399bac6fba7d6b897e72978d5773d0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            477,
+            521
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            531,
+            520
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "acdb0a2407bf7af42b9b57c02f185b79eb8fb916f738553d00d4772b5d3adfba"
+    },
+    "z27h1@33": {
+      "drawing_id_sha256": "a35458a97c70af90d8804f8587389f80f43716f6655a10312e5ac35d0615f8ba",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            443,
+            607
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            540,
+            605
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "71e41309c720d88f831bf1bf74a680f6de3fdfecb3cf9c3343c3796a9673b24c"
+    },
+    "z27h1@34": {
+      "drawing_id_sha256": "c3eec20d84690215d6047bc7c4cff75bcad98a1181f623b8f1d29f98c82b41a0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            449,
+            601
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            553,
+            601
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2a9d0044eddc79f8e134379fdbb8117316a499c87dcc5d06beef6ea799c97592"
+    },
+    "z27h1@35": {
+      "drawing_id_sha256": "fc02a0ac504e0aed81b991b8ec85a4b71d6a1f18fae661147694847004575130",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            423,
+            636
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            583,
+            636
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "099f05f57e450e01bad346504f29b2303a35b8d25ab86c8dda9ecb7c5e512ec8"
+    },
+    "z27h1@36": {
+      "drawing_id_sha256": "0029cdb7da98bc477e9ccd31d985b9a0fc79dd5924168186dfdc05d5cc92b273",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            424,
+            506
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            491,
+            504
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            567,
+            503
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "65b99bba41b307bc93d6f45e792563e114b125fc6d828109f38fdd806f3695b8"
+    },
+    "z27h1@38": {
+      "drawing_id_sha256": "e7a2329ea36e0b2e48a5e362bec924deedd5b343a01e58fcf51c8d4025afddcd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            467,
+            616
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6723e8af6b6120dce1505ed8abae5b5ba1aa36dc56de72777b60b6e899500fa0"
+    },
+    "z27h1@39": {
+      "drawing_id_sha256": "afb6907f985555858fb817953dc4173ebde43366acd83172bc15f5b547e4a910",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            344,
+            518
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            685,
+            517
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            403,
+            518
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "040a277b714a365bea8effd9e2261dfbc1e2f746abaac4b8f4d8c33e36544d51"
+    },
+    "z27h1@40": {
+      "drawing_id_sha256": "ae5bb47989b4df76cdde0263d418285a234c738a81cd60fd1c6835d34cdbf3c9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            352,
+            502
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            694,
+            501
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            535,
+            502
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5a6f839cf157eead88081fd847ac4b5c0743f8ac2006612ce73a69f94d1ae93c"
+    },
+    "z27h1@41": {
+      "drawing_id_sha256": "f3ba24b686eaa7629de48ce6f34fb3d97ada9afd1a45c3b898c3f8299971ff05",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            412,
+            644
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "af1a7c5f612710bdb322d56538bc207ca49547e54f68c403c4a4b4789503bc51"
+    },
+    "z27h1@42": {
+      "drawing_id_sha256": "9699bf7d6b2f528634c41437be24ae5ade3906e756dc51391753f1a4cf559d4d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            461,
+            754
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            545,
+            754
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "baf13ee8b7be024d446a3bd0fb6a33bd7d9b1bde91f4a2829434d59f3cbfc514"
+    },
+    "z27h1@43": {
+      "drawing_id_sha256": "3ce77cd8339def35ec5e76c110a5a9b3128a63733f00b18af1558dadce593354",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            442,
+            519
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            430,
+            687
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            587,
+            682
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ec4be699afcf470808fce4fa61bf9f5c9932129a12f4f0d41bd08b156552c0ed"
+    },
+    "z27h1@45": {
+      "drawing_id_sha256": "e0a2acd2555d74ae7a46c458b2a3117e2d1d5aa37b1296a8682884b9779dd87b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            442,
+            467
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7c245324a7d82ec60f55cde49a5b123921a73e19c7f626ee2d6b314b8398ab75"
+    },
+    "z27h1@46": {
+      "drawing_id_sha256": "a55dc6622ff1dc50aefbc1852a714b6d0ff5ddcb7a65dc6dfcf06f277457aa6f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            493,
+            720
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d54777d74878e25ef3605210e661ba95ab833b3cabf8da97f99d81d23e83e90b"
+    },
+    "z27h1@47": {
+      "drawing_id_sha256": "766c6cfde0031de63ff3472cda8c80cb31ce867eb2839c78952291b802e38367",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            287,
+            512
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            585,
+            511
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            187,
+            513
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "75c407fc707978b38d8c59d29b2e7b483abc8e9887b87adc9405ffc312509db6"
+    },
+    "z27h1@48": {
+      "drawing_id_sha256": "4c9115e43fc6a2e4309330945e0391bf103b36a9618cf27d2161bf808a996bd0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            478,
+            494
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            734,
+            500
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "42b7fa013d6dee5e49e22955e65f081dc2647a0f9982e350074ff63862d13970"
+    },
+    "z27h1@49": {
+      "drawing_id_sha256": "348117533a5e2574d2d5ad4b4c01e977ac7c28380a53b1f23936ec7c374a5139",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            375,
+            539
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            589,
+            540
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5609121446dadb957b7c889c51d8d084d406ecbb4c09b4c0fb1a7aa9b6dbfd28"
+    },
+    "z27h1@50": {
+      "drawing_id_sha256": "2d66205a2c64faa7ebea54cfc86af93d7928f02ff4550a4e68b7c6ef7cec035d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            320,
+            517
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            500,
+            511
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4d338849ccf4c7077cb4db58adda78af5a350e26a1301a4dcb5bd2d112bd8a04"
+    },
+    "z27h1@51": {
+      "drawing_id_sha256": "c7388e6b1a80ae6a99637897ca98be370f6a61b5efe0daeb30ebba9143417bc3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            463,
+            498
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            521,
+            499
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "93fe643b493a3b7412791df5d59b52b097884f6b4c47a5246c2e0095c4e618f3"
+    },
+    "z27h1@52": {
+      "drawing_id_sha256": "a3038f6d1c1d31cc780ec08a84d4cb17927472510fba0e1f8525a07a7cf1fb93",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            357,
+            488
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            727,
+            491
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5c6ff009fe951658a2377e4d97f1e0f21b99bb129ddbd4416439ae92bbaed4ab"
+    },
+    "z27h1@53": {
+      "drawing_id_sha256": "a2a5ce295c73ef22e714ca0d303e6dc900066cd10ba4659dbeb1ec1ae805562d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            371,
+            508
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            504,
+            510
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            622,
+            513
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1027dc06e946388228c5a1df99ed3936dd772587140f07d0d9b511ceef03dad2"
+    },
+    "z27h1@56": {
+      "drawing_id_sha256": "8d0692163c2854a4ad6ebf2575b27728c5d8c911a198c4191a6bb96369710de3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            484,
+            482
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            564,
+            483
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d0413eafc64f57360ab73e90253ba310dcbb18aaa1dbb828a1162e6a3585574a"
+    },
+    "z27h1@57": {
+      "drawing_id_sha256": "bdb46526b91862e1ac96bb9912c1eb61c51a8f118f194cbed8082421b715a5da",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            487,
+            522
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            522,
+            522
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d3cc35423883eaeecae8ac7eb0865f68911acff3d86eda627044f68b37207382"
+    },
+    "z27h1@59": {
+      "drawing_id_sha256": "41d2d6ced57dc84330f6160e9602eca8b2592a63810d0c0710dfe83146b755f3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            427,
+            651
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7b5723b9e0267ae59a6d612e7ddd6bd49bedf0e416dd72885014368f0e5996ec"
+    },
+    "z27h1@60": {
+      "drawing_id_sha256": "1e61b5a5d33a955c7cd19cbe96872906ba5a99684036871070eac168f496a982",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7500",
+          "centre": [
+            485,
+            461
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1b3411dc5ab8d57f8eaa2a8fed518e477ef6d98559e0878b8acf8a9bb5506bce"
+    },
+    "z27h1@62": {
+      "drawing_id_sha256": "4fef26097a8039e9114355f2f320879d80938f813b9fdf2d155c5f4aa5846996",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            560,
+            790
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4d7e200efa731369e82d8797b5ec4ee878ba1cf0eb99394384518afad5fa83c9"
+    },
+    "z27h1@63": {
+      "drawing_id_sha256": "735b98217fc246ac21c841ad86fc1b2c75bfacde0eb29c92d217f76c715f1277",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "1950",
+          "centre": [
+            535,
+            575
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "12f76f60d1c277ddc716802b5e8073476bde01ef83cb0de39f0b2b31b935d5a4"
+    },
+    "z27h1@64": {
+      "drawing_id_sha256": "cfc80e5f9cb5d3af201f49a53be29327649b7aaebeee4ed50d59665ebea16236",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            543,
+            444
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "cbc7f784917dcff96ba61649233dea672cb306e9bf4b7e5373afdc3d53687437"
+    },
+    "z27h1@65": {
+      "drawing_id_sha256": "8d1fda1711e726c41b4d4cbc7d76d3d8fad735002abcbb5717fa0b2cde221253",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7800",
+          "centre": [
+            514,
+            486
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5a98edc1f082c32f55376f6ad07a88b10a85ad0d54424a68f56f1aeab6054e35"
+    },
+    "z27h1@66": {
+      "drawing_id_sha256": "f306405cc585e927b33f53bafa04d677cc52f4df56b9040d647a4c034f7a9567",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            207,
+            428
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            328,
+            428
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            551,
+            428
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            701,
+            428
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "65353a48262d2f39b968fc23827ce4028a000f9aad5f659d77ecbeaa6b3995b3"
+    },
+    "z27h1@67": {
+      "drawing_id_sha256": "c172a6939e5d77bdfb9a5087003f559d38661b88f3bd8e2f22e0947604bb9702",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            292,
+            786
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4faf74d15d893086908de0752a52570bbe9aa0efc45d9496dbe7101e02a7b948"
+    },
+    "z27h1@69": {
+      "drawing_id_sha256": "d7c6ec9983a8d70688ff39d61e727f2f2fa1f04ca9db603c2953fc8c1be364e4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            476,
+            500
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "82f92e2fd4a460e6e65330f23b0089befb3932c08f755846a2b33a4cf19a5a91"
+    },
+    "z27h1@70": {
+      "drawing_id_sha256": "d3823addbd07b3deb2776e6e7d440f371852375d3b630723ac064f7f490ba736",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "1950",
+          "centre": [
+            526,
+            492
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "defee98112dc1a88b9323d0a3251aeadb666be0e675b0a77d81831107adf36da"
+    },
+    "z27h1@71": {
+      "drawing_id_sha256": "fcbb2a201ce3fc30b7e60f012748041c5d827406bcc4c4a16d2be46ec7ce5561",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            267,
+            522
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            475,
+            517
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            749,
+            514
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "131969bf28e946c2bb4500d39a596ff49654db86ce5c89e00924c74b48e2bdc4"
+    },
+    "z27h1@72": {
+      "drawing_id_sha256": "ba9cae4442b18f12bfabe98e71b6348a7ab20c9d33f52a902e30a7a081d29b21",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            532,
+            511
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "493e5523986f53d15abc6df2313b811a86347af388b6650e5d1738828a0609f2"
+    },
+    "z27h1@74": {
+      "drawing_id_sha256": "2e574caff59987e15a5acde0c9b1467b4f6b10eb7a6bf210e85dc24c145d7a4e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            458,
+            670
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a3df1a0c8cb7a7932f51aee381da808890b12cb8364dd86dce061821fc432273"
+    },
+    "z27h1@75": {
+      "drawing_id_sha256": "1bf3b28ee81704a958be8a1992a29d10107b75a90e1e222d77d1c609dd5530f2",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            699,
+            612
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "57e83179f244ecd8838c4ff523710eb6003fb4e5587d3e83be49316589f7ef4f"
+    },
+    "z27h1@76": {
+      "drawing_id_sha256": "e222c1b5314052a4843f7606e4cb172cef3cb971ce4ce3694b640f73a2d5f21e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            762,
+            700
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "81aa2e3a48e72bfe57dfb3be9d43c594c56aef73f08c9ade36c2d77eade3e2fb"
+    },
+    "z27h1@77": {
+      "drawing_id_sha256": "eefea1c01aa8518552c951f1f92f6484a94c340f00e9ab3029c50c646469afdc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            407,
+            757
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            252,
+            740
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3bb1ba83a7022859ec940b72b34e861e13cadba8c6a84c393c705f848d13c658"
+    },
+    "z27h1@78": {
+      "drawing_id_sha256": "4fa6a38029fd0b41d5dcb7239c9b1405edaeab6894079b2df29e8046c63e6f0c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            473,
+            631
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e1e2389939fae77b7c38e5da3e2a087c6d931cdc01238a42d6ea25a8e9dc791e"
+    },
+    "z27h1@79": {
+      "drawing_id_sha256": "4ec85116ce52bfec799056e3ff8558f4ab12f37bef8ecadd6d9d6c7de74e8cf6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            515,
+            631
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Other sheets in the previously used indicative structures package. Each printed headroom is a separate clearance target. The score checks the dimension and its role, not clearance in service.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "23612341866e2b782791186465271faaf0ec5c60540836fd851d23e5d1ec1b44"
+    },
+    "m3-structure@5": {
+      "drawing_id_sha256": "9f466ee7eef1a116bb795bc97a50a3430bcc4598f639a4702daa4726e388a850",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            255,
+            603
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "22170",
+          "centre": [
+            322,
+            644
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            768,
+            657
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            728,
+            662
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            804,
+            743
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a1e72cc370dfb88e5fe50b12601753d19a3da062b5b15db13197acdbbd84b6c0"
+    },
+    "m3-structure@6": {
+      "drawing_id_sha256": "794f2dfc092371fdb82603301559e3efa0b58d1966ede6694b238d7c73c0da0c",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            346,
+            693
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "22170",
+          "centre": [
+            364,
+            738
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            768,
+            652
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            727,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            804,
+            738
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5134d2ba329b81e941bc915bb0d096d55b348d5aa6535a016bb2d8391a2eef85"
+    },
+    "m3-structure@7": {
+      "drawing_id_sha256": "32fef435901e9e6b2dadea76cd4a4555236a9ac1e5d767f5421e96d19d63a945",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            334,
+            719
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "28170",
+          "centre": [
+            337,
+            760
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            781,
+            688
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            730,
+            693
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            807,
+            773
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "95ea1c3967bb3e2f801fee09cb63a61c3b6a9dfc6abab32874df835e466e4245"
+    },
+    "m3-structure@8": {
+      "drawing_id_sha256": "c7965f39583743dff7aaa3193bcf35cad096a496c94c6fc4e779b3ae84db3328",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            478,
+            397
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5410",
+          "centre": [
+            579,
+            499
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5410",
+          "centre": [
+            400,
+            505
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9500",
+          "centre": [
+            492,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            586,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            599,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            385,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            398,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            492,
+            642
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ab0653a4683cec2ae7a31e7d80d237e1ceb53e0720f599a6d6b686263eb5b458"
+    },
+    "m3-structure@9": {
+      "drawing_id_sha256": "0bc5d3579874756571c25662ea41a6763ef5c3aa8d3981e36e14d468bff09813",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            484,
+            378
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5410",
+          "centre": [
+            581,
+            486
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5410",
+          "centre": [
+            402,
+            492
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13800",
+          "centre": [
+            454,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            497,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "800",
+          "centre": [
+            513,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            559,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            600,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            612,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            296,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            309,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            403,
+            630
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c3f78b803bcfc8623dac62fb727ef11c01fcb4adf1e53adce89dc05fbac23fc0"
+    },
+    "m3-structure@14": {
+      "drawing_id_sha256": "5bd34fed932433799ed7461d1e599624a5630faf350cab1571b1f1deaa3ac9f3",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "5700",
+          "centre": [
+            420,
+            600
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5700",
+          "centre": [
+            807,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10950",
+          "centre": [
+            839,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            843,
+            660
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "acc23db81d4e5588d8499338d9f8cf7d622f60813377514ce66b9f29d12bdc2f"
+    },
+    "m3-structure@18": {
+      "drawing_id_sha256": "4be7ecb45f93a360e6f9c11cebdd38ded3760eedaf43d826c47cb811001b511c",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            232,
+            721
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "24170",
+          "centre": [
+            314,
+            761
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2700",
+          "centre": [
+            772,
+            704
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            721,
+            709
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            798,
+            790
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3c4fdb6fbc1aff4ed83e1e65dbcd57f018fb500191d55d27ae5b559a5ec6027b"
+    },
+    "m3-structure@19": {
+      "drawing_id_sha256": "6c9d5655df47efd9f14db6ecf6b02dc13ee081b75fbb6492a496756c27a61868",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "35000",
+          "centre": [
+            389,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            393,
+            696
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            358,
+            750
+          ]
+        }
+      ],
+      "note": "M3 Junction 9. Application submission, status REV 0. Grids, scale references and survey levels excluded. Distinguish total height from clear height. Only the marked section and elevation dimensions are assessed.",
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e89884186e64699dfd138dd09f2481ce6b7cba85d993836742080a0c2c3c1f38"
+    },
+    "TR010063-000448@9": {
+      "drawing_id_sha256": "e273682a5f14685f41860f853664e29219cee5007c885e2e87cfbb22372cdd22",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "38500",
+          "centre": [
+            423,
+            558
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "24000",
+          "centre": [
+            236,
+            673
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            208,
+            515
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "bridge",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ec4b949ff1ec2228bd0234eabadb82d2c6ddb2b2c3a1d808904b3ff1874f2acd"
+    },
+    "TR010063-000448@10": {
+      "drawing_id_sha256": "81c7892cf3926961284e40339dd5e883fcbbfb9646cfac2d83a2d61103f5841e",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "41500",
+          "centre": [
+            424,
+            61
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5400",
+          "centre": [
+            451,
+            170
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "24000",
+          "centre": [
+            242,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            305,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10645",
+          "centre": [
+            360,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5190",
+          "centre": [
+            423,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10760",
+          "centre": [
+            486,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            542,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8500",
+          "centre": [
+            156,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            278,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            364,
+            543
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "bridge",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fbed3fc2316e83032a48bb12866ecad741a0428d30507b2a068443779cb1bf0f"
+    },
+    "TR010063-000448@11": {
+      "drawing_id_sha256": "ecada881db919e33a986ac7f696c33a0c3d2922ae192b95f7e2a4899752fcc87",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "38500",
+          "centre": [
+            380,
+            230
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "41500",
+          "centre": [
+            230,
+            663
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5400",
+          "centre": [
+            195,
+            740
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "37870",
+          "centre": [
+            231,
+            808
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18000",
+          "centre": [
+            644,
+            622
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1150",
+          "centre": [
+            535,
+            673
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1150",
+          "centre": [
+            719,
+            673
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            601,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            644,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            687,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            160,
+            785
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10650",
+          "centre": [
+            193,
+            785
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10775",
+          "centre": [
+            267,
+            785
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            301,
+            785
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "bridge",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3f6e941feb2b54263094367ab8a567437b543f886bfb22be2281032495808bad"
+    },
+    "TR010063-000448@12": {
+      "drawing_id_sha256": "d52b06ed7bf14b18074594b4bb16c71eb0e58db5b4a1613af6334fbd7d77a833",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "20800",
+          "centre": [
+            643,
+            665
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24000",
+          "centre": [
+            220,
+            679
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2800",
+          "centre": [
+            241,
+            758
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            299,
+            754
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            249,
+            696
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            487,
+            670
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            646,
+            700
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9000",
+          "centre": [
+            600,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            668,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            711,
+            682
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "bridge",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "10ddcc7c08f96e3604c418ed3748d0521519f56d2bea74a745a6df80f1a7b152"
+    },
+    "TR010063-000448@13": {
+      "drawing_id_sha256": "778c95679c38f4ce0c4360a5bf38181e9e83e501f819d534c86e3be537c4e432",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "70845",
+          "centre": [
+            395,
+            602
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            534,
+            629
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            558,
+            686
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            395,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7000",
+          "centre": [
+            395,
+            706
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "31850",
+          "centre": [
+            401,
+            781
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            267,
+            795
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            337,
+            795
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            401,
+            795
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            440,
+            795
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            481,
+            795
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            511,
+            795
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "culvert",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8654f30450ba7e493445c1f6f1aa061a9956e864a3526d1126f2695117452d1c"
+    },
+    "TR010063-000448@14": {
+      "drawing_id_sha256": "130c86895785724ddf0644240aa8b24a97a1f65895a3af73f7a53078bcf6e691",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "63900",
+          "centre": [
+            370,
+            574
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            281,
+            600
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            579,
+            668
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "37390",
+          "centre": [
+            376,
+            730
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            258,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            328,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            392,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            431,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            473,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            505,
+            747
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "culvert",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d837f3a7f7af77d59dd1bc49e3a7c1d6a32d32155216d2fbd30370c8e361e216"
+    },
+    "TR010063-000448@15": {
+      "drawing_id_sha256": "dc75e8525a3ef94f2248492397933a14b49d17d74243c1e8fb552e58888a2559",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "5020",
+          "centre": [
+            203,
+            685
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2100",
+          "centre": [
+            143,
+            668
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2100",
+          "centre": [
+            263,
+            668
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "16600",
+          "centre": [
+            609,
+            661
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "18640",
+          "centre": [
+            609,
+            680
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "culvert",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "66cd912cc7ba2233265378eacc45aebd7f3bba3af8774975e3a636e5502d295e"
+    },
+    "TR010063-000448@16": {
+      "drawing_id_sha256": "8a9601280d8ea9adadb98ced74656f41bfcbc909bde1d16c918806a6f0a07874",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "55500",
+          "centre": [
+            325,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            720,
+            610
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "4000",
+          "centre": [
+            824,
+            514
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10950",
+          "centre": [
+            244,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            382,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            407,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            424,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            445,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1600",
+          "centre": [
+            472,
+            557
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "underpass",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0aac52b219993f620017d9ea91ae7996e2a0c5fec4752f0f2666b439aa1e274c"
+    },
+    "TR010063-000448@17": {
+      "drawing_id_sha256": "1f292044b32b244976851696a0e6e6dba0956a114bf86e0e2439b08dfb410162",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "1200",
+          "centre": [
+            217,
+            672
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1200",
+          "centre": [
+            666,
+            668
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "53145",
+          "centre": [
+            208,
+            720
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "47540",
+          "centre": [
+            448,
+            720
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "47240",
+          "centre": [
+            673,
+            720
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "147925",
+          "centre": [
+            434,
+            741
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "culvert",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c6bc26e2bee809b3f9803db6cef78903274770ca53f922c980abc8d085697898"
+    },
+    "TR010063-000448@18": {
+      "drawing_id_sha256": "f9acb2f9e142af01b9096ac7b9d756aa5c33733ee238be252c6883700eaac795",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "1200",
+          "centre": [
+            191,
+            662
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1200",
+          "centre": [
+            494,
+            664
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "7900",
+          "centre": [
+            183,
+            679
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "53525",
+          "centre": [
+            366,
+            679
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "8450",
+          "centre": [
+            550,
+            679
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "culvert",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "aacb934b7f6fa39ec871af6ff9b8db14e5f6323adffa6c02555ff14117b81e2e"
+    },
+    "TR010063-000448@19": {
+      "drawing_id_sha256": "ebdec5a8bb86ae79adc5d1f19c8cea171d54a3cce74686a7ec8670ce879e5540",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "8000",
+          "centre": [
+            410,
+            81
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5470",
+          "centre": [
+            372,
+            102
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3600",
+          "centre": [
+            508,
+            191
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "4500",
+          "centre": [
+            338,
+            330
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details.",
+      "asset_family": "gantry",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9f2316837711a1ed06883d7752fe67ab1aef69458699f2a49831551fffe6c39a"
+    },
+    "TR010063-000448@20": {
+      "drawing_id_sha256": "fdf04fbdcf6932f7219918d76e41e4f65963101495b20b1b10d09b51a8d9fa09",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "11750",
+          "centre": [
+            329,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            618,
+            450
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "11750",
+          "centre": [
+            331,
+            633
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Score the individual ProjectWise drawing number printed under the frame. The title cell TR010063/APP/2.10 identifies the whole 12-sheet submission. Use issue C01. The bridges on sheets 1 to 4 are followed by culverts, an underpass and gantry details. Exclude 5800 plus sag from exact clearances.",
+      "asset_family": "gantry",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "13493b52222338723baa4d6e42e1c2e6cb75ef5cb332db0ec5979222c15588fb"
+    },
+    "TR010040-000594@16": {
+      "drawing_id_sha256": "e90bcd431b5d9bf94a6ff2d77bbd5c5915b17c3b0df99a34e53193f03e92a02e",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            148,
+            554
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5430",
+          "centre": [
+            319,
+            614
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "120",
+          "centre": [
+            284,
+            811
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            32,
+            791
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            493,
+            791
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            406,
+            551
+          ]
+        }
+      ],
+      "note": "A47 Blofield to North Burlingham. Score the headroom envelope separately from the higher minimum headroom, surfacing thickness and parapet heights.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a4976385fd5964244f7dc61153a50de4170ec9d64d9fe1dbe1a628be15f27fd0"
+    },
+    "TR010040-000594@17": {
+      "drawing_id_sha256": "df3b9e0f86b822643bd4cc881d442f07acab43962eb81ad7790f08576ca56ec2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            101,
+            622
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            313,
+            682
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "120",
+          "centre": [
+            575,
+            822
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            770,
+            834
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            359,
+            820
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            375,
+            617
+          ]
+        }
+      ],
+      "note": "A47 Blofield to North Burlingham. Score the headroom envelope separately from the higher minimum headroom, surfacing thickness and parapet heights.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "de9dfe7493dd893e49e031df80d2a91dfcb458e92859d1f6bc66749cb6436a9d"
+    },
+    "TR010054-000759@1": {
+      "drawing_id_sha256": "28cf948f93150347c10deb997a918a7539143000d03074cf7439677ee6ac440c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "31000",
+          "centre": [
+            441,
+            423
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            431,
+            546
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2290",
+          "centre": [
+            353,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            530,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            344,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "750",
+          "centre": [
+            282,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "750",
+          "centre": [
+            406,
+            738
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Use both lines of the drawing number in labelled order. The number on the first line is incomplete. Dimensioned support spacings on elevations are span targets. Omit the surfacing allowance from headroom.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7c8605065488a5aa241406cc7a51cde2d5299f57113cc0d2b1bd7cabf282267d"
+    },
+    "TR010054-000759@2": {
+      "drawing_id_sha256": "014893376555d0820d5647b2a56382fd17443ca22c7320e1f5f9ab72ac4070eb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "10000",
+          "centre": [
+            295,
+            501
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            136,
+            820
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            206,
+            820
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            445,
+            820
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Use both lines of the drawing number in labelled order. The number on the first line is incomplete. Dimensioned support spacings on elevations are span targets. Omit the surfacing allowance from headroom.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4c09d15b4ea134699125e7a33fbde6e3eea5284aad0239d39c3b972996f9b937"
+    },
+    "TR010054-000759@3": {
+      "drawing_id_sha256": "d15921117351bacc5cebe787a7959f3191d8c22c16b0bc01565364e492864ab4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "42000",
+          "centre": [
+            452,
+            420
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            450,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            93,
+            730
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "17600",
+          "centre": [
+            326,
+            730
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            571,
+            730
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Use both lines of the drawing number in labelled order. The number on the first line is incomplete. Dimensioned support spacings on elevations are span targets. Omit the surfacing allowance from headroom.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "aebe5ce9e868702b18c94a8a7423cdea80a2d9a4f689c4b0b3e1f1939413d4c0"
+    },
+    "TR010054-000759@4": {
+      "drawing_id_sha256": "b9da2a6929ea3f6f7935b6a60bb03b2a445e10722d262d89c3fd68eb7d897808",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "42000",
+          "centre": [
+            446,
+            407
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            460,
+            529
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            307,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "17600",
+          "centre": [
+            460,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            606,
+            780
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Use both lines of the drawing number in labelled order. The number on the first line is incomplete. Dimensioned support spacings on elevations are span targets. Omit the surfacing allowance from headroom.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "146ebb140de36f6e1635f0f972fddbb137f0c0c04f40dffa448b3b46e5f6d26b"
+    },
+    "f24d2@33": {
+      "drawing_id_sha256": "c4154c6e7c8a06b09f5a3288b30183a9669f857798a0fc088e4033888c9fad4e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "450",
+          "centre": [
+            279,
+            721
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "450",
+          "centre": [
+            525,
+            724
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            426,
+            818
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "450",
+          "centre": [
+            331,
+            824
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "450",
+          "centre": [
+            507,
+            837
+          ]
+        }
+      ],
+      "note": "Essex 2016. Buttsbury Bridge traffic management. Exclude sign diagrams and the width restriction marker. Score the drawn traffic width and offsets only on the arrangement. Use as a traffic layout only.",
+      "scan": true,
+      "asset_family": "traffic",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b4cd404993e97e7885f136d8c7d34c407e6c166726a24d49633963d07689abcb",
+      "embedded_scan": true
+    },
+    "f24d2@34": {
+      "drawing_id_sha256": "db1442ef730c0b428c30976e9848053274ad7ad5850e53d3a60a6dd4ecc30ba9",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Essex 2016. Buttsbury Bridge traffic management. Exclude sign diagrams and the width restriction marker. Score the drawn traffic width and offsets only on the arrangement. Use as a traffic layout only.",
+      "scan": true,
+      "asset_family": "traffic",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "46445b475dd99e69abf6acfc4bec22635e140e438036ce0896df50c530ca4e8a",
+      "embedded_scan": true
+    },
+    "pdf20e2@43": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "511231bb51e7f051a30862a1e217e26852a1fb4e9cb75c269e85d97c6a942d05",
+      "embedded_scan": true
+    },
+    "pdf20e2@44": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8154bdaba7ffcd2cc1608cdca7a1e04a22a60e1c2c9fdf1e1e2528ec59586a69",
+      "embedded_scan": true
+    },
+    "pdf20e2@45": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "987fdba8eefaa38af21260186a7961d5ea176b766cf773d547a1d55a329636da",
+      "embedded_scan": true
+    },
+    "pdf20e2@46": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a51aacd60495596da73623005cc40ae71603324a93ed83fa3bf106a2de8348ff",
+      "embedded_scan": true
+    },
+    "pdf20e2@47": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "46e88f4d8481a72c47cef27d78be50c1287086b7f117cbef1f6d5578b31b87f2",
+      "embedded_scan": true
+    },
+    "pdf20e2@48": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "61519eaabaa36f0bd5b3dc1804c7fef7c7bf2d0a911be91fe10209dfb279b550",
+      "embedded_scan": true
+    },
+    "pdf20e2@49": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2944
+      ],
+      "text_layer": true,
+      "sheet_sha256": "21b4208cab20e96a400c0438a1b9cb64fd70a64740c1a6bcdde715032fe83441",
+      "embedded_scan": true
+    },
+    "pdf20e2@50": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2719
+      ],
+      "text_layer": true,
+      "sheet_sha256": "702b0235b8bf3f5bd451f2bd53d9bf65900041c52230e299875f0bfe94ddbc19",
+      "embedded_scan": true
+    },
+    "pdf20e2@51": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Charenton bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "07b9bc72e1598874f0c657922a23578341d21d85a64bcca71e5147333ffa12a7",
+      "embedded_scan": true
+    },
+    "pdf20e4@41": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a20d87d5bec86dd660a5b0d5602fee5010c784980e1622b7b143239a94aff4d3",
+      "embedded_scan": true
+    },
+    "pdf20e4@42": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "29ffefbf8037b8e25b53693a8bd8dc92dd12e17534cb5311a1656fff8bab9dd4",
+      "embedded_scan": true
+    },
+    "pdf20e4@43": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ae98388e023983ce62ca9e471bdebc2fd427b2871c6d6d402b14d0077469bcee",
+      "embedded_scan": true
+    },
+    "pdf20e4@44": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "258629f932dcad2bf59b44c1a387e7574000270793ee9dd9c7c7ee52667666b7",
+      "embedded_scan": true
+    },
+    "pdf20e4@45": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2b9467aa0cffbdfa1191679d7648eb3e75b48718aa4f0308db18ad2ec7b3f5f9",
+      "embedded_scan": true
+    },
+    "pdf20e4@46": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "364ba936024d17fe2e9a3f539fd942c3a30047cd4084dda8dc210c0d0392d656",
+      "embedded_scan": true
+    },
+    "pdf20e4@47": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f4fd53b96b85239b06fd21bd1a577d7e057ac1cdd02a5cea4e37ff7cf367c620",
+      "embedded_scan": true
+    },
+    "pdf20e4@48": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "582871e8fa582b85d256367cc1ca769276bcff58c7867af9e5f6dba72108351f",
+      "embedded_scan": true
+    },
+    "pdf20e4@49": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "84f9c912c8c51d611d4d60ca6617ffeb6f1dcd991324801c506934233d9856c9",
+      "embedded_scan": true
+    },
+    "pdf20e4@50": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "72c4b035f7d4f029f597f9ae01f51d7ff52dfa033a403c620bee45a841c9d613",
+      "embedded_scan": true
+    },
+    "pdf20e4@51": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8762c77d5a1c90c30a11018b404ee044d36827492d2b797ff629d7a17692d199",
+      "embedded_scan": true
+    },
+    "pdf20e4@52": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Bayou Teche bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "sheet_sha256": "16c1da86b596fe65554b5b8a3e7b0728f11b50f39574cf62716513b6d4d1cfe9",
+      "embedded_scan": true
+    },
+    "pdf20e5@45": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9240c5f682901c2c3bea58ad26dcf0a7036947d2b921ab22430b5df931b900cb"
+    },
+    "pdf20e5@46": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "579273d0cd73b03ff8fccfec8e17699cf2ceddbffd2a51bcc25884ab1934fe73"
+    },
+    "pdf20e5@47": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b104b68bf292da8df57cc25dc52c7e36a02c95a36d7821097b8812aaf21e284a"
+    },
+    "pdf20e5@48": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "bba797e59b21fa1c58c7ca2dfd83e8b47aa0f1a12681fda30735791691bad470"
+    },
+    "pdf20e5@49": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "60755e2fc9447c7df823bb5699bb7a3db5381091a163817c9fe7354e2c30e0e5"
+    },
+    "pdf20e5@50": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "16283ab60189d8b89a2efbb0e799cddf586364d14a6cb71ad092738408b1b672"
+    },
+    "pdf20e5@51": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "88856d414f633938545874eb66e14782e41f1b7d21c09b11971fd5a895a7c5bb"
+    },
+    "pdf20e5@52": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "80590fab44a11da35b7a419f3ec2ab8852b1fdd6810b48cfeeeb9b52b77ea470"
+    },
+    "pdf20e5@53": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "ccb639fad0b938666f8e4a8f4fae77c60af59a1e07a809b6b304ebd908c52ca4"
+    },
+    "pdf20e5@54": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "7748b224331805514d16f225e88f393d7ce961afe6800598071ee34ac00c84f1"
+    },
+    "pdf20e5@55": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Abbeville bridge archive. Scanned imperial plans. Controls for metric false positives and record marks only. Do not score drawing numbers, standard detail sheet numbers, revisions or added archive numbers.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9994b02cd64136acadce1ee2588b120bbd99405c15ab38ed2fc03aa048fac38c"
+    }
+  }
+}
