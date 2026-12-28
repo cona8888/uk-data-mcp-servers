@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import base64
 import hashlib
+import re
 import sys
 from importlib.resources import files
 from pathlib import Path
@@ -55,6 +56,19 @@ async def extract(data, selection=None, *, bridge=False):
         return doc
 
 
+def check_page_number(value):
+    """Flag a possible multi-sheet application code without changing the underlying reading."""
+    if isinstance(value, str) and re.fullmatch(
+        r"[A-Z]{2}\d{6}\s*/\s*APP\s*/\s*\d+(?:\.\d+)*(?:/[A-Z0-9.-]+)?",
+        value.strip(),
+        re.I | re.ASCII,
+    ):
+        print(
+            "Possible shared planning application reference. Check the individual drawing number "
+            "below the frame and in the owner's register."
+        )
+
+
 def show(doc):
     print("Check every suggestion against the original. No approval or register change.")
     print(f"Read status  {doc['status']}    SHA-256  {doc['sha256']}")
@@ -62,6 +76,7 @@ def show(doc):
         print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
         if cells := doc["title"]:
             issue = cells["revision"] or "unresolved"
+            check_page_number(cells["drawing_id"])
             print(f"Drawing  {cells['drawing_id']}  Revision  {issue}  {cells['bbox']}")
         for n, d in enumerate(doc["dimensions"], 1):
             print(
@@ -84,6 +99,8 @@ def show(doc):
         return
     for key in ("drawing_id", "revision", "document_type"):
         field = doc["fields"].get(key, {})
+        if key == "drawing_id" and field.get("state") == "candidate":
+            check_page_number(field.get("value"))
         value = ascii(field["value"]) if field.get("state") == "candidate" else "check manually"
         print(f"{key:16} {value}")
     for hint in doc["stamp_hints"]:

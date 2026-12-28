@@ -241,6 +241,10 @@
     target.focus?.({preventScroll:true});
     target.scrollIntoView?.({block:"center"});
   });
+  const applicationNote = "This may be a planning application reference shared by several sheets. Check the individual drawing number below the frame and in the owner’s register.";
+  function possibleApplication(value) {
+    return typeof value === "string" && /^[A-Z]{2}\d{6}\s*\/\s*APP\s*\/\s*\d+(?:\.\d+)*(?:\/[A-Z0-9.-]+)?$/i.test(value.trim());
+  }
   function readingSummary(doc) {
     const list = make("dl", undefined, "reading-summary");
     const add = (caption, value, target, attention = false) => {
@@ -256,9 +260,10 @@
     };
     for (const [name, key] of [["Drawing number", "drawing_id"], ["Revision", "revision"]]) {
       const field = doc.fields[key];
-      const single = field?.state === "candidate" && field.value;
+      const shared = key === "drawing_id" && possibleApplication(field?.value);
+      const single = field?.state === "candidate" && (shared ? "Check sheet number" : field.value);
       add(name, single || (field?.state === "ambiguous" ? "Conflicting values" : "Check original"),
-        field?.occurrences?.length && "reading-" + key, !single);
+        field?.occurrences?.length && "reading-" + key, shared || !single);
     }
     const type = doc.fields.document_type;
     const hints = doc.stamp_hints?.length;
@@ -290,6 +295,11 @@
       }
       source.append(readingSummary(doc), make("p",
         "These are suggestions. Check the original for missed fields and confirm the issue with the owner.", "quiet"));
+    }
+    const id = doc.fields.drawing_id;
+    if (possibleApplication(id?.value) ||
+        id?.occurrences?.some(hit => possibleApplication(hit.normalised) || possibleApplication(hit.raw))) {
+      source.append(make("p",applicationNote,"exception"));
     }
     const warnings = new Map();
     for (const {problem, page} of doc.problems) {
@@ -786,6 +796,7 @@
       const title = doc.title.drawing_id + " · Revision " + (doc.title.revision || "unresolved");
       const card = row(make("strong", title),locate("Number",title,doc.title.bbox,doc.title.rotate_ccw),
         locate("Revision",title,doc.title.revision_bbox,doc.title.rotate_ccw));
+      if (possibleApplication(doc.title.drawing_id)) card.append(make("p",applicationNote,"exception"));
       if (doc.title.format === "components") card.append(make("small",
         "Joined from two printed rows. Check separators and all components."));
       readings.append(card);

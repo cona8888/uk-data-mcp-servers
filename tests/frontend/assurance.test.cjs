@@ -294,6 +294,19 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
   assert.match(n.sources.textContent,/across 75.1%/);
 });
 
+test("A shared application reference stays visible without presenting it as the sheet number",async()=>{
+  for (const [value,shared] of [["AA100002/APP/2.10",true],["tr123456 / app / 3.1/A-01",true],
+    ["TR123456/APPROVED/31",false],["X-TR123456/APP/3",false]]) {
+    const {n,mode}=await harness({...drawing,fields:{
+      drawing_id:{state:"candidate",value,occurrences:[{page:1,raw:value}]}
+    }});
+    await mode("extract");
+    await n["try-faded"].click();
+    assert.equal(n.sources.textContent.includes("Check sheet number"),shared);
+    assert.equal(n.sources.textContent.includes("below the frame"),shared);
+    assert.ok(n.sources.textContent.includes(value));
+  }
+});
 test("Inspection links to readings, groups repeated warnings and shows gaps without choosing a revision",async()=>{
   const hit = (value,page=1)=>({page,raw:value});
   const {n,mode}=await harness({...drawing,fields:{

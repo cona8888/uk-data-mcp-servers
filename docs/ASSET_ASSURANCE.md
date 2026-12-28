@@ -71,6 +71,10 @@ register proposals on hold. Inspecting a sheet never accepts work.
    when the drawing sheet or printed page number is different.
 2. Choose **Read drawing**. Check the source page, drawing number and issue.
    A mention of as-built work in a revision row may refer to an earlier issue.
+   A planning application number can repeat across many sheets. Look below
+   the frame for the individual drawing number and compare it with the
+   controlled register. The browser and command-line example flag common
+   application formats. Raw MCP clients should check for these separately.
 3. Choose **Locate on sheet** beside a figure or possible mark. Compare it
    with the original, including its units, witness lines and adjacent notes.
    If the label or units are unclear, keep the reading open.

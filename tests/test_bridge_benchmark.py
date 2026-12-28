@@ -78,11 +78,14 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
                 + runner.reserve.FIGURES
                 + runner.reserve.LATE
                 + runner.reserve.TRIAL
+                + runner.reserve.FILM
             )
         ),
         "large",
     }
     assert {"national-before", "width-before", "confirmation-before"} <= planned["before"]
+    assert set(runner.reserve.FILM) <= planned["before"]
+    assert not set(runner.reserve.FILM) & (planned["trial"] | planned["after"])
     assert next(reversed(list(runner.jobs("before", ["all"]))))[0] == "stops-before"
     with pytest.raises(ValueError):
         list(runner.jobs("trial", ["confirmation"]))

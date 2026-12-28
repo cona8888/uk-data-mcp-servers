@@ -15,6 +15,22 @@ from examples import read_drawing
 SCRIPT = Path(read_drawing.__file__)
 
 
+@pytest.mark.parametrize(
+    "reading,warning",
+    [
+        ("AA100002/APP/2.10", True),
+        ("tr123456 / app / 3.1/A-01", True),
+        ("001/R/APP/01", False),
+        ("TR123456/APPROVED/31", False),
+        ("X-TR123456/APP/3", False),
+        (None, False),
+    ],
+)
+def test_warn_when_an_application_number_could_cover_more_than_one_sheet(reading, warning, capsys):
+    read_drawing.check_page_number(reading)
+    assert ("below the frame" in capsys.readouterr().out) is warning
+
+
 def test_print_conflict_without_returning_a_dimension(capsys):
     read_drawing.show(
         {
