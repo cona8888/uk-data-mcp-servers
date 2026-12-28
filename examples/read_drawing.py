@@ -91,6 +91,11 @@ def show_archive(doc):
                 print(f"Repeated at  {mark['repeat_bbox']}")
             if "note_bbox" in mark:
                 print(f"Read the whole note  {mark['note_bbox']}")
+    if rev := doc.get("revision_lead"):
+        print(f"Possible revision  {ascii(rev['source_text'])}  {rev['bbox']}")
+        print("Check the revision cell on the original and the issue register.")
+    if "plot_titles_only" in doc["issues"]:
+        print("Only the two title areas were eligible for OCR. Check the original plot.")
     if "check_record_basis" in doc["issues"]:
         print("Read the qualification. Check who supplied the information and any site survey.")
     if "check_render_limit" in doc["issues"]:

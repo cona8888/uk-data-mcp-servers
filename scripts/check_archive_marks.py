@@ -51,6 +51,20 @@ def score(result, target, digest):
             row.update(repeated=actual == expect, repeat_bbox=hit["repeat_bbox"])
         else:
             row["footer"] = actual == expect
+    if hit := result.get("revision_lead"):
+        require(
+            "repeated" in row
+            and hit["method"] == "cell_ocr"
+            and hit["source_text"].isascii()
+            and hit["source_text"].isdecimal()
+            and 1 <= len(hit["source_text"]) <= 2,
+            "Unexpected revision label",
+        )
+        row.update(
+            cell_revision=target.get("revision") == hit["source_text"],
+            revision_bbox=hit["bbox"],
+            revision_sha256=hashlib.sha256(hit["source_text"].encode("ascii")).hexdigest(),
+        )
     if "inset" in result:
         row["inset"] = result["inset"]
     if hit := result.get("caption"):

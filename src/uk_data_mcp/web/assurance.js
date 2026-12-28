@@ -915,10 +915,18 @@
         }
       } else if (result.number) {
         const other = {...result.number,bbox:result.number.repeat_bbox};
-        panel.append(make("strong","Possible drawing number"),make("p",result.number.source_text),
-          row(make("span","Heading"),locator(result.number,"Number under heading")),
-          row(make("span","Repeated below"),locator(other,"Repeated number")),
-          make("p","Check both copies and the issued register. Stamp search skipped."));
+        panel.append(make("strong","Possible drawing number"),make("p",result.number.source_text));
+        if (result.issues.includes("plot_titles_only")) {
+          panel.append(make("p","Check the top left and bottom right of the original. The full sheet exceeds the preview limits."));
+          if (result.revision_lead) {
+            panel.append(make("p","Possible revision " + result.revision_lead.source_text +
+              " · check the Rev cell beside the lower number and confirm the issue history."));
+          }
+        } else {
+          panel.append(row(make("span","Heading"),locator(result.number,"Number under heading")),
+            row(make("span","Repeated below"),locator(other,"Repeated number")));
+        }
+        panel.append(make("p","Check both copies and the issued register. Stamp search skipped."));
       } else if (result.inset) {
         const [w,h] = result.inset.source_pixels;
         panel.append(make("strong","Embedded drawing · " + w + " × " + h + " pixels"));
@@ -963,6 +971,9 @@
       }
       if (result.issues.includes("check_render_limit")) {
         panel.append(make("p","Text only. The sheet exceeds rendering limits here. Image check incomplete. Open the original PDF.","exception"));
+      }
+      if (result.issues.includes("plot_titles_only")) {
+        panel.append(make("p","Only the two title areas were eligible for OCR. Check status and dimensions on the original plot.","exception"));
       }
       if (result.issues.includes("stamp_search_limit")) {
         panel.append(make("p","Too much linework to finish checking stamp frames. Check the original.","exception"));

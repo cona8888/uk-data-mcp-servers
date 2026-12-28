@@ -7,6 +7,7 @@ uses scale, assumes units for a dimension chain, or changes assurance fields.
 
 from __future__ import annotations
 
+import io
 import math
 import re
 from contextlib import closing
@@ -21,6 +22,174 @@ from .bridge_check.linework import punctuation
 _REFERENCE = re.compile(r"(?<![\w./-])\d{1,5}/[A-Z]{2,6}(?:/\d{2,7}){2,5}(?![\w./-])", re.ASCII)
 _BRIDGES = {"BRIDGE", "OVERBRIDGE", "UNDERBRIDGE", "FOOTBRIDGE", "VIADUCT"}
 _DECIMAL = re.compile(r"(?:0|[1-9][0-9]?)\.[0-9]{1,2}m")
+_PLOTTED_CODE = re.compile(r"[A-Z]{2,6}/[A-Z]{1,4}/[0-9]{2,6}/[A-Z]{2,6}/[0-9]{3,6}")
+
+
+def _colour_strips(data, page):
+    """Some textless CAD plots encode a logo as hundreds of tiny RGB rows.
+
+    Require a flat plot with no fonts, forms, annotations, shading or external
+    images. Check every inline row before allowing just the title crops.
+    Never relax the render limits for the main reader or a full-sheet search.
+    """
+    import pypdf
+    import pypdfium2 as pdf
+
+    w, h = page.get_size()
+    if not (1.2 <= w / h <= 1.65 and 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 30_000):
+        return False
+    with pypdf.PdfReader(io.BytesIO(data), strict=True) as parsed:
+        if len(parsed.pages) != 1:
+            return False
+        sheet = parsed.pages[0]
+        if (
+            set(sheet)
+            - {"/Type", "/Contents", "/Resources", "/MediaBox", "/CropBox", "/Rotate", "/Parent"}
+            or "/Resources" not in sheet
+            or set(sheet["/Resources"]) - {"/ExtGState", "/ProcSet"}
+        ):
+            return False
+        resources = sheet["/Resources"]
+        states = resources["/ExtGState"] if "/ExtGState" in resources else {}
+        if len(states) > 4 or any(set(v.get_object()) - {"/Type", "/OPM"} for v in states.values()):
+            return False
+        stream = sheet.get_contents()
+        if stream is None or len(stream.get_data()) > 4 * 1024**2:
+            return False
+        expected = stream.get_data().count(b"BI\n")
+        if not 91 <= expected <= 512:
+            return False
+    total = count = 0
+    for obj in page.get_objects():
+        if obj.type == pdf.raw.FPDF_PAGEOBJ_PATH:
+            continue
+        if obj.type != pdf.raw.FPDF_PAGEOBJ_IMAGE or obj.container is not None:
+            return False
+        count += 1
+        w, h = obj.get_px_size()
+        total += w * 3
+        if count > expected or h != 1 or not 1 <= w <= 128 or total > 64 * 1024:
+            return False
+        info = obj.get_metadata()
+        if (
+            info.colorspace != pdf.raw.FPDF_COLORSPACE_DEVICERGB
+            or info.bits_per_pixel != 24
+            or obj.get_filters()
+            or len(obj.get_data()) != w * 3
+        ):
+            return False
+    return count == expected
+
+
+def _plot_cell(words):
+    codes = [w for w in words if _PLOTTED_CODE.fullmatch(w.text)]
+    if len(codes) != 1 or codes[0].confidence < 80:
+        return None
+    value = codes[0]
+    if any(
+        w is not value
+        and abs(w.cy - value.cy) < value.height * 0.45
+        and max(w.left - value.right, value.left - w.right) < value.height
+        for w in words
+    ):
+        return None
+    headings = [
+        (a, b)
+        for a, b in zip(words, words[1:], strict=False)
+        if a.text.lower() == "drawing"
+        and b.text.lower() == "number"
+        and min(a.confidence, b.confidence) >= 75
+        and abs(a.cy - b.cy) < 2
+        and 0 <= b.left - a.right < 6
+        and 0 < value.top - max(a.bottom, b.bottom) < 12
+        and -1 < value.left - a.left < 15
+    ]
+    return value if len(headings) == 1 else None
+
+
+def _plot_revision(words, code):
+    headings = [w for w in words if w.text.lower() == "rev" and w.left > code.right]
+    if len(headings) != 1 or headings[0].confidence < 88:
+        return
+    label = headings[0]
+    values = [w for w in words if abs(w.cx - label.cx) < 8 and abs(w.cy - code.cy) < 5]
+    if len(values) == 1:
+        v = values[0]
+        if (
+            re.fullmatch(r"[0-9]{1,2}", v.text)
+            and v.confidence >= 85
+            and abs(v.cx - label.cx) < 3
+            and 0 < v.top - label.bottom < 10
+            and abs(v.cy - code.cy) < 2
+        ):
+            return v
+
+
+def _plot_pair(page, api):
+    """Require the literal code under both headings at two raster scales."""
+    cells = []
+    revisions = []
+    for rect in ((12, 12, 200, 75), (815, 899, 997, 961)):
+        for edge in (4800, 6000):
+            with ocr.region(page, rect, edge) as tile:
+                words = ocr.tess_words(api, tile, rect)
+            code = _plot_cell(words)
+            if not code or (cells and code.text != cells[0].text):
+                return
+            x, y, r, b = rect
+            if not (
+                x + 2 < code.left < code.right < r - 2 and y + 2 < code.top < code.bottom < b - 2
+            ):
+                return
+            if edge == 6000 and max(abs(code.cx - cells[-1].cx), abs(code.cy - cells[-1].cy)) > 2:
+                return
+            cells.append(code)
+            if x > 500:
+                revisions.append(_plot_revision(words, code))
+    result = {
+        "number": {
+            "method": "repeated_number",
+            "page": 1,
+            "source_text": cells[0].text,
+            "bbox": bbox(cells[0]),
+            "repeat_bbox": bbox(cells[2]),
+        }
+    }
+    a, b = revisions
+    if a and b and a.text == b.text and max(abs(a.cx - b.cx), abs(a.cy - b.cy)) < 2:
+        result["revision_lead"] = {
+            "method": "cell_ocr",
+            "page": 1,
+            "source_text": a.text,
+            "bbox": bbox(a),
+        }
+    return result
+
+
+def inspect_plotted_title(data, page, reader, result):
+    """Only handle colour plots that the ordinary image budget declined."""
+    import pypdfium2 as pdf
+
+    from .assurance import _pdf_worker as limits
+
+    if not reader or not 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 30_000:
+        return False
+    try:
+        limits._large_image(page)
+        return False
+    except limits.RasterLimit:
+        if not _colour_strips(data, page):
+            return False
+    result["issues"].extend(("check_cad_strips", "plot_titles_only", "no_full_scan"))
+    try:
+        result.update(_plot_pair(page, reader.engine()) or {})
+    except (ImportError, OSError, RuntimeError):
+        result["issues"].append("ocr_unavailable")
+    except ocr._TimeLimit:
+        result["issues"].append("ocr_time_limit")
+    except ocr._DenseArea:
+        result["issues"].append("inset_search_limit")
+    return True
 
 
 def _codes(text):

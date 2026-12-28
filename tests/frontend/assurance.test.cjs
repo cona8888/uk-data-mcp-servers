@@ -783,6 +783,25 @@ test("Printed leads, captions and repeated references stay in archive review",as
   }
 });
 
+test("Plotted title leads keep a printed zero and do not offer an unavailable full preview",async()=>{
+  const check={kind:"archive_marks",sha256:"abc",issues:["check_cad_strips","plot_titles_only","no_full_scan","stamp_not_checked"],
+    number:{page:1,source_text:raw,bbox:[36,39,109,48],repeat_bbox:[845,935,921,944]},
+    revision_lead:{page:1,source_text:"0",bbox:[966,934,974,944]}};
+  const {n,mode}=await harness(drawing,reviewDigest,check);
+  await mode("extract");
+  n.pdf.files=[file("test")];
+  await n.single.emit("submit");
+  const prior=n.sources.textContent;
+  await n["archive-read"].click();
+  const panel=n["archive-results"];
+  assert.ok(panel.textContent.includes(raw));
+  assert.match(panel.textContent,/Possible revision 0/);
+  assert.match(panel.textContent,/issue history/);
+  assert.match(panel.textContent,/Stamp search skipped/);
+  assert.doesNotMatch(panel.textContent,/Locate on sheet/);
+  assert.equal(n.sources.textContent,prior);
+});
+
 test("Show the full qualification with an archive label and keep skipped images explicit",async()=>{
   const wording={page:1,source_text:"AS BUILT",bbox:[120,110,185,130]};
   for (const skipped of [false,true]) {

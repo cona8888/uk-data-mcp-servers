@@ -162,6 +162,11 @@ def _pdf(data, issues, *, reader=None, result=None):
                 hit = _footer(page, layer)
                 if hit or kind not in {"text", "ordinary"}:
                     return hit
+                if kind == "ordinary" and result is not None and not layer.count_chars():
+                    from . import _report_insets
+
+                    if _report_insets.inspect_plotted_title(data, page, reader, result):
+                        return
                 _text_checks(page, layer, issues, reader, result)
 
 
