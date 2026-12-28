@@ -71,7 +71,8 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
     assert planned["after"] == {
         *(
             s.replace("-before", "-after")
-            for s in planned["before"] - set(runner.reserve.FINAL) - set(runner.reserve.PROOF)
+            for s in planned["before"]
+            - set(runner.reserve.FINAL + runner.reserve.PROOF + runner.reserve.FIGURES)
         ),
         "large",
     }

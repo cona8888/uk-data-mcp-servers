@@ -32,6 +32,18 @@ def test_pinned_cases_are_distinct_and_do_not_inflate_the_uk_sample():
     assert len({r["sheet_sha256"] for r in rows.values()}) == len(rows)
 
 
+def test_technical_illustrations_are_separate_from_drawing_scores():
+    spec = u.check_reserve("figures")
+    groups = u.groupings(spec, "figures")
+    assert len(groups["all"]) == 21 and len(groups["negative_control"]) == 7
+    assert not {"uk_bridges", "new_bridges"} & groups.keys()
+    assert len(groups["archive_scans"]) == 14
+    assert len(groups["inspection"]) == 5 and len(groups["digital"]) == 2
+    for name, n in [("archive_scans", 45), ("inspection", 24), ("digital", 9)]:
+        assert sum(len(spec["targets"][k]["dimensions"]) for k in groups[name]) == n
+    assert all(not r["drawing_id_sha256"] for r in spec["targets"].values())
+
+
 def test_proof_rejects_repeated_or_replaced_sheets(monkeypatch):
     original = reserve.manifest("proof")
     for mutation in ("hash", "number", "source", "host", "source tag"):
@@ -68,7 +80,7 @@ def test_current_replay_pairs_every_group_and_keeps_later_inputs_separate(tmp_pa
     assert set(current.PLAN.details).isdisjoint(full.OLD)
     assert current.PLAN.previous == full.OUTPUT
     assert current.PLAN.reader != full.RELEASE
-    assert current.PLAN.lock == reserve.PROOF_LOCK
+    assert current.PLAN.lock == full.c.fingerprint([reserve.PROOF_LOCK, reserve.FIGURE_LOCK])
     assert set(full.DIRECT).isdisjoint(reserve.PROOF)
     assert entries[-1][0].stem == "stops"
     for path, args in entries:
@@ -82,6 +94,8 @@ def test_current_replay_pairs_every_group_and_keeps_later_inputs_separate(tmp_pa
     for side in ("current", "before"):
         runs = list(runner.commands(side, ["proof"], tmp_path, tmp_path))
         assert tuple(path.stem for path, _ in runs) == reserve.PROOF
+        illustrations = list(runner.commands(side, ["figures"], tmp_path, tmp_path))
+        assert tuple(path.stem for path, _ in illustrations) == reserve.FIGURES
 
 
 def test_archive_reader_requires_the_corresponding_ocr_support(monkeypatch):

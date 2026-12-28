@@ -346,7 +346,12 @@ def main(comparison=compute, plan=FULL, description=__doc__):
     u.display(result)
     print("Historical first passes, all input types", result["historical"]["all"])
     for case in plan.fresh:
-        for group in ("uk_bridges", "new_bridges", "bridge_image", "bridge_scans"):
+        groups = (
+            ("archive_scans", "inspection", "digital", "negative_control")
+            if case in u.reserve.FIGURES
+            else ("uk_bridges", "new_bridges", "bridge_image", "bridge_scans")
+        )
+        for group in groups:
             item = result["panels"][case]["groups"][group]
             found = [m["dimensions"].get("correct", 0) for m in item["observations"]]
             print(case, group, "strict dimensions", *found, "of", item["targets"])

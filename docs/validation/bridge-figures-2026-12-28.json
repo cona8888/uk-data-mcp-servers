@@ -1,0 +1,1078 @@
+{
+  "files": {
+    "w25D1": {
+      "url": "https://www.trl.co.uk/uploads/trl/documents/LR783.pdf",
+      "bytes": 2566998,
+      "total": 35,
+      "pages": [
+        14
+      ],
+      "kind": "figure",
+      "sha256": "884c1ecd76128cd955a3d7752a2ab306399827943cf0cf505d7d034144c6f384",
+      "text_layer": true,
+      "group": "adur"
+    },
+    "w25H304": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20Portrack%20Viaduct%202004%20Hackney%20et%20al.pdf",
+      "bytes": 10169076,
+      "total": 10,
+      "pages": [
+        3,
+        6,
+        7
+      ],
+      "kind": "figure",
+      "sha256": "1846ed07c5e7d4d408909070db36593c14b2c433a19a9f29b9e7bcd44f24219f",
+      "text_layer": false,
+      "group": "portrack"
+    },
+    "w25H38": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20Float%20Viaduct%202002%20Hackney%20M%20et%20al.pdf",
+      "bytes": 951522,
+      "total": 5,
+      "pages": [
+        3
+      ],
+      "kind": "figure",
+      "sha256": "96c5107a5b4b248e1bb13c2ffcb305e43722bf662b74893d7c617c97ab3d15aa",
+      "text_layer": false,
+      "group": "float"
+    },
+    "w25B0": {
+      "url": "https://www.trl.co.uk/uploads/trl/documents/TRL204.pdf",
+      "bytes": 8371437,
+      "total": 39,
+      "pages": [
+        36
+      ],
+      "kind": "figure",
+      "sha256": "ad215f7b1915bbbe4cd0af3a807280f2cec2062fd1ab519cda46bf4d4aa17bc2",
+      "text_layer": false,
+      "group": "arch"
+    },
+    "w25H35": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20Edinburgh%20City%20Bypass%20Union%20Canal%20Hermiston%20Aqueduct%20Paper%20McCaffertyJP%20OsborneF%201986.pdf.pdf",
+      "bytes": 1238026,
+      "total": 7,
+      "pages": [
+        2,
+        5
+      ],
+      "kind": "figure",
+      "sha256": "9f463d9de558755a6aa347be1e43fded21b1f559b2d83211214e2e2e8da1c6c2",
+      "text_layer": false,
+      "group": "unit_controls"
+    },
+    "w25G2": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20Glasgow%20Bridges%20Ford%20CR%202009.pdf",
+      "bytes": 14571944,
+      "total": 50,
+      "pages": [
+        29,
+        30,
+        34,
+        35
+      ],
+      "kind": "figure",
+      "sha256": "9c1f835a27f1ec077a461de1956786410c34dc3ad5163a3dfc21d3539a72d54c",
+      "text_layer": true,
+      "group": "imperial"
+    },
+    "w25y3": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20Kingston%20Bridge%20Paper%201971.pdf",
+      "bytes": 15499679,
+      "total": 34,
+      "pages": [
+        7,
+        13
+      ],
+      "kind": "figure",
+      "sha256": "a69dd51817d05c07bdad868f6859a1c0c5ce4d901a1c97f568cf69cd868367af",
+      "text_layer": true,
+      "group": "kingston"
+    },
+    "w25H339": {
+      "url": "https://scottwilsonscotlandhistory.co.uk/Appendix%201%20Mainly%20Projects/SW%20History%20Doc%2013%20Appx%201%20WCRM%20R%20Tame%20Viaduct%20Baker%20A%20et%20al.pdf",
+      "bytes": 498278,
+      "total": 10,
+      "pages": [
+        3,
+        4
+      ],
+      "kind": "figure",
+      "sha256": "e5c954879a632fec920988f835db70250b5357a167b17cc5382c006cf39807ef",
+      "text_layer": true,
+      "group": "tame"
+    },
+    "sc21f1054": {
+      "url": "https://foi.theforthbridges.org/freedom-of-information-requests/inspection-records/nw-expansion-joint-special-inspection-oct-2015/",
+      "bytes": 6880635,
+      "total": 36,
+      "pages": [
+        27,
+        28,
+        29,
+        32,
+        33
+      ],
+      "kind": "figure",
+      "sha256": "533d507ae369fbd5bbf211d13b562ed6fcc9a9687972f1d07f48b661a13dbba8",
+      "text_layer": false,
+      "group": "forth",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "w25D1@14": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "10000",
+          "centre": [
+            500,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "28400",
+          "centre": [
+            494,
+            388
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11990",
+          "centre": [
+            506,
+            581
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1070",
+          "centre": [
+            525,
+            248
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2540",
+          "centre": [
+            805,
+            442
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "220",
+          "centre": [
+            631,
+            434
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "230",
+          "centre": [
+            459,
+            633
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            463,
+            736
+          ]
+        }
+      ],
+      "note": "Adur and Marlow–Bisham deck sections. Read printed metre decimals only. Dimensions from figures in a report. No scale inference.",
+      "embedded_scan": true,
+      "size": [
+        2859,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a49efb32119705536d5e45a92cc4a8abdcbd794bc5e42a306a51bbe497f83bfc"
+    },
+    "w25H304@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "1850",
+          "centre": [
+            359,
+            648
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1850",
+          "centre": [
+            451,
+            648
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2600",
+          "centre": [
+            127,
+            776
+          ]
+        }
+      ],
+      "note": "Portrack Viaduct. Units from the captions on the individual figures. Locate each span or deck component separately.",
+      "scan": true,
+      "size": [
+        2973,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "aa1a1805a1c54f7dfd9d00e6ff8364a16c4cbf37d88329c36afc0dd771186ce5"
+    },
+    "w25H304@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            283,
+            799
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30000",
+          "centre": [
+            358,
+            799
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "31250",
+          "centre": [
+            432,
+            799
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "89330",
+          "centre": [
+            591,
+            799
+          ]
+        }
+      ],
+      "note": "Portrack Viaduct. Units from the captions on the individual figures. Locate each span or deck component separately.",
+      "scan": true,
+      "size": [
+        2973,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "047c09307784e685f915a2cd7abd71b1efcd0497b90d2f48b986f9244738daab"
+    },
+    "w25H304@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "795",
+          "centre": [
+            193,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1435",
+          "centre": [
+            249,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1970",
+          "centre": [
+            284,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1435",
+          "centre": [
+            326,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "795",
+          "centre": [
+            378,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10450",
+          "centre": [
+            280,
+            299
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2055",
+          "centre": [
+            197,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1435",
+          "centre": [
+            237,
+            316
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1970",
+          "centre": [
+            280,
+            319
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1435",
+          "centre": [
+            326,
+            316
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2055",
+          "centre": [
+            361,
+            319
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2500",
+          "centre": [
+            122,
+            366
+          ]
+        }
+      ],
+      "note": "Portrack Viaduct. Units from the captions on the individual figures. Locate each span or deck component separately.",
+      "scan": true,
+      "size": [
+        2973,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "06fd7abcc04439f250b6158fa3c189b65d3501cafa526c8b490356296ac74724"
+    },
+    "w25H38@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "17990",
+          "centre": [
+            120,
+            199
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "21260",
+          "centre": [
+            202,
+            199
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "21260",
+          "centre": [
+            292,
+            199
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17990",
+          "centre": [
+            372,
+            199
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4105",
+          "centre": [
+            125,
+            758
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4135",
+          "centre": [
+            204,
+            758
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            197,
+            873
+          ]
+        }
+      ],
+      "note": "Float Viaduct. First and last spans match. The two girder spacings differ by 30 mm. Identify the printed ballast dimension separately.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "sheet_sha256": "232d9550389d4d282693b8d85431629b574e4366250a003f2cfb942698ad1a56"
+    },
+    "w25B0@36": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "35000",
+          "centre": [
+            634,
+            623
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            652,
+            708
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "25",
+          "centre": [
+            635,
+            754
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "16",
+          "centre": [
+            332,
+            846
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1500",
+          "centre": [
+            355,
+            865
+          ]
+        }
+      ],
+      "note": "Arch reinforcement. Extent of grouting is approximate. Distinguish bar diameters from the bar count and centre spacing.",
+      "scan": true,
+      "size": [
+        2711,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5089337d9758f7f02b36df67dd5f7ec06ad90533a20f8470b2b21ec24a8b253e"
+    },
+    "w25H35@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Hermiston Aqueduct. No unit assigned to the bare dimensions in these engineering figures. No positive target.",
+      "scan": true,
+      "size": [
+        2878,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b4b6c525f12aad838940542dad706ce2535d3b9026ed4f2da4bbc5b753756839"
+    },
+    "w25H35@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Hermiston Aqueduct. No unit assigned to the bare dimensions in these engineering figures. No positive target.",
+      "scan": true,
+      "size": [
+        2875,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "611bf9ad21a87eefc4dcec5a798804810519d5a706435d518827d71e747f322f"
+    },
+    "w25G2@29": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Glasgow archive sections. Imperial labels, including feet. No metric target or implicit conversion.",
+      "embedded_scan": true,
+      "size": [
+        3294,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f901ef22a983a01f90066635df1d8e656b84e554df6f4068a8319682fe322891"
+    },
+    "w25G2@30": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Glasgow archive sections. Imperial labels, including feet. No metric target or implicit conversion.",
+      "embedded_scan": true,
+      "size": [
+        4200,
+        3294
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ebaf79290e89e45fcd5b6422e0177e240f88240302ba87aa91c690deb53c6a73"
+    },
+    "w25G2@34": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Glasgow archive sections. Imperial labels, including feet. No metric target or implicit conversion.",
+      "embedded_scan": true,
+      "size": [
+        4200,
+        3294
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7e8353d090090e96ac5bb4c4baf32df1546514af72ebf4db8c9feaf68106158e"
+    },
+    "w25G2@35": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Glasgow archive sections. Imperial labels, including feet. No metric target or implicit conversion.",
+      "embedded_scan": true,
+      "size": [
+        3294,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7bf5d8cf37830487a0919ac4ad9a7cec2788c10a898522f1ad5496e421a080e5"
+    },
+    "w25y3@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Kingston Bridge. Imperial controls and a mixed-unit section. Read only the clearly printed metric labels, preserving decimal points. No conversions from imperial.",
+      "embedded_scan": true,
+      "size": [
+        2867,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9f5dcedecc703e88ea8cbacc038ed49f6b26e78243d9e38afb0b4e384e89e9cd"
+    },
+    "w25y3@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "11580",
+          "centre": [
+            319,
+            355
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2285",
+          "centre": [
+            526,
+            511
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3050",
+          "centre": [
+            525,
+            439
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2740",
+          "centre": [
+            522,
+            352
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3050",
+          "centre": [
+            518,
+            264
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2285",
+          "centre": [
+            517,
+            195
+          ]
+        }
+      ],
+      "note": "Kingston Bridge. Imperial controls and a mixed-unit section. Read only the clearly printed metric labels, preserving decimal points. No conversions from imperial.",
+      "embedded_scan": true,
+      "size": [
+        3055,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f9fac8b1e02a79160676505a6bc4f499bc1abf92d983e5fd53445d3ce828edfc"
+    },
+    "w25H339@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            288,
+            226
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "37800",
+          "centre": [
+            475,
+            226
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            642,
+            226
+          ]
+        }
+      ],
+      "note": "River Tame railway bridge. Digital technical illustration comparison. Explicit metres in plan. Millimetres in deck section. No title or issue scoring.",
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "aa64532ce907d22c5cd5aba22e79ba92ad7a1b8c11b6dc0a4ceb01ad14e2bc32"
+    },
+    "w25H339@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "11685",
+          "centre": [
+            497,
+            62
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "975",
+          "centre": [
+            282,
+            88
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "975",
+          "centre": [
+            711,
+            88
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3600",
+          "centre": [
+            197,
+            161
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "300",
+          "centre": [
+            638,
+            152
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            784,
+            422
+          ]
+        }
+      ],
+      "note": "River Tame railway bridge. Digital technical illustration comparison. Explicit metres in plan. Millimetres in deck section. No title or issue scoring.",
+      "size": [
+        2968,
+        4200
+      ],
+      "text_layer": true,
+      "sheet_sha256": "153c48d0c8cfda47edbe28bfea3c62474ada6ad528f0ae309822acfe959d4f23"
+    },
+    "sc21f1054@27": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            350,
+            394
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "55",
+          "centre": [
+            343,
+            454
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            665,
+            403
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "56",
+          "centre": [
+            670,
+            454
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            138,
+            664
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            839,
+            664
+          ]
+        }
+      ],
+      "note": "Forth Road Bridge inspection record, SW3. Same inspection series as earlier tests. Treat separately. Distinguish ID and OD from mean diameter and spring length.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "844ec2aa2adc2b158e12285452f1b41b9299d3cee78732e7cd12274284df4879"
+    },
+    "sc21f1054@28": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            343,
+            382
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            335,
+            441
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            653,
+            392
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            658,
+            441
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "82",
+          "centre": [
+            128,
+            649
+          ]
+        }
+      ],
+      "note": "Forth Road Bridge inspection record, SW3. Same inspection series as earlier tests. Treat separately. Distinguish ID and OD from mean diameter and spring length.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "20c3516f0a3e82830cb480be052cdd94ff58b01be24885f7ba377d44f4c7de45"
+    },
+    "sc21f1054@29": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            347,
+            346
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            342,
+            408
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "32",
+          "centre": [
+            662,
+            357
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "57.5",
+          "centre": [
+            667,
+            408
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "82",
+          "centre": [
+            138,
+            613
+          ]
+        }
+      ],
+      "note": "Forth Road Bridge inspection record, SW3. Same inspection series as earlier tests. Treat separately. Distinguish ID and OD from mean diameter and spring length.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "4bb5149ca027671c8bca804239f88a74b4af34c387eef5b2fc34a77929507f63"
+    },
+    "sc21f1054@32": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "21",
+          "centre": [
+            362,
+            417
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            423,
+            417
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "42",
+          "centre": [
+            342,
+            587
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "37",
+          "centre": [
+            458,
+            587
+          ]
+        }
+      ],
+      "note": "Forth Road Bridge inspection record, SW3. Same inspection series as earlier tests. Treat separately. Distinguish ID and OD from mean diameter and spring length.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "fc60288d98d7d3e9eb1d07237ae70555291612ec03ff13601263c122c0f7a14f"
+    },
+    "sc21f1054@33": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "21",
+          "centre": [
+            336,
+            433
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "25",
+          "centre": [
+            406,
+            433
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "42",
+          "centre": [
+            303,
+            597
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "37",
+          "centre": [
+            435,
+            597
+          ]
+        }
+      ],
+      "note": "Forth Road Bridge inspection record, SW3. Same inspection series as earlier tests. Treat separately. Distinguish ID and OD from mean diameter and spring length.",
+      "scan": true,
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9fc8526de96247efc29ba2b3a6cacee7bdc2b8e1fcbabe2295fbccfc5eaa3fe3"
+    }
+  }
+}

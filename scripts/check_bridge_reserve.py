@@ -1,10 +1,11 @@
-"""Replay three separately locked bridge sets, including pinned over-limit conversions.
+"""Replay locked bridge sets, including pinned over-limit conversions.
 
 Check a new sheet locally with each installed reader. Each test exercises both
 ordinary tools through stdio. The reserve includes 20 UK sheets and 10 US
 controls. The monochrome stress test omits the one sheet already converted.
 The holdout has 36 UK bridge sheets plus eight status controls. The archive
-reader has 57 further UK bridge sheets and nine controls.
+reader has 57 further UK bridge sheets and nine controls. The illustrations
+form an additional dimension-only test on 21 pages.
 """
 
 from __future__ import annotations
@@ -44,7 +45,10 @@ BASELINE = "45b0d93501cc2feee3660ff45d8c238df1624b045a026f7904c46cdccbfd7e7d"
 PROOF_PATH = bridge.compare.PUBLIC / "bridge-proof-2026-12-28.json"
 PROOF_LOCK = "5bea07382d17d788e2fdcc4e0716b8a40eddc618de2fde7f9889722c1f62c654"
 PROOF = ("proof", "proof_mono")
-ALL = (*CASES, *FINAL, *PROOF)
+FIGURE_PATH = bridge.compare.PUBLIC / "bridge-figures-2026-12-28.json"
+FIGURE_LOCK = "1a4d0e37bd50a37c120c983d88eb2d68e85ef22fca4186ea8a2bbb83428c0084"
+FIGURES = ("figures",)
+ALL = (*CASES, *FINAL, *PROOF, *FIGURES)
 FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
 PROOF_HOSTS = FINAL_HOSTS | {
     "www.otleytowncouncil.gov.uk",
@@ -54,6 +58,8 @@ PROOF_HOSTS = FINAL_HOSTS | {
 
 
 def hosts_for(case):
+    if case in FIGURES:
+        return {"scottwilsonscotlandhistory.co.uk", "www.trl.co.uk", "foi.theforthbridges.org"}
     if case in PROOF:
         return PROOF_HOSTS
     return FINAL_HOSTS if case in FINAL else HOSTS
@@ -61,6 +67,8 @@ def hosts_for(case):
 
 def reference(case):
     require(case in ALL, "Unknown reserve case")
+    if case in FIGURES:
+        return FIGURE_PATH, FIGURE_LOCK
     if case in PROOF:
         return PROOF_PATH, PROOF_LOCK
     return (HOLDOUT, HOLDOUT_LOCK) if case in FINAL else (RESERVE, LOCK)
@@ -138,7 +146,7 @@ async def run(case, cache, fetch=False):
             version["reader_sha256"] in {update.RELEASE_READER, update.CURRENT_READER, BASELINE},
             "Use the pre-study, full replay or archive reader for the holdout",
         )
-    if case in PROOF:
+    if case in (*PROOF, *FIGURES):
         require(
             version["reader_sha256"] in {update.CURRENT_READER, BASELINE},
             "Use the pre-study or archive reader for the last sample",

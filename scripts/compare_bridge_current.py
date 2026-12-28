@@ -1,7 +1,8 @@
 """Compare the archive reader with the pre-study version on identical inputs.
 
 Read, verify and rescore all earlier replays first. The last sample includes
-57 new UK bridge sheets and nine controls. The optional cross-check and the
+57 new UK bridge sheets and nine controls. A separate panel checks 21 pages
+of technical illustrations and sketches. The optional cross-check and the
 serial diagnostics never contribute to automatic first-pass scores.
 """
 
@@ -19,7 +20,7 @@ CURRENT = {
     "support_sha256": u.u.CURRENT_SUPPORT,
     "transport": "stdio",
 }
-PROOF = u.reserve.PROOF
+PROOF = (*u.reserve.PROOF, *u.reserve.FIGURES)
 DIRECT = (*full.DIRECT, *PROOF)
 AUDITED = (*DIRECT, *u.REVIEW_HISTORY)
 PLAN = full.Replay(
@@ -32,7 +33,7 @@ PLAN = full.Replay(
     repeats="bridge-current-repeat-2026-12-28.json",
     review="bridge-current-review-2026-12-28.json",
     previous=full.OUTPUT,
-    lock=u.reserve.PROOF_LOCK,
+    lock=full.c.fingerprint([u.reserve.PROOF_LOCK, u.reserve.FIGURE_LOCK]),
 )
 
 
@@ -46,8 +47,9 @@ def compute(
     output=None,
     include_rows=False,
 ):
-    """Only the new proof set is a test of first exposure for this reader."""
+    """Only the new sheets and separate technical figures are first exposures."""
     u.check_reserve("proof")
+    u.check_reserve("figures")
     _, pairs, _ = full.compute(source=source, include_rows=True)
     return full.evaluate(PLAN, source, pairs, runs, old, solo, audit, output, include_rows)
 

@@ -32,6 +32,7 @@ SUITES = (
     "reserve",
     "holdout",
     "proof",
+    "figures",
     "lines",
     "extension",
     "copies",
@@ -73,6 +74,7 @@ def jobs(side, suites):
     for suite, cases, eligible in (
         ("holdout", reserve.FINAL, ("before", "release", "current")),
         ("proof", reserve.PROOF, ("before", "current")),
+        ("figures", reserve.FIGURES, ("before", "current")),
     ):
         if suite in suites:
             require(side in eligible, f"{suite} requires one of {eligible}")

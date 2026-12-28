@@ -47,6 +47,7 @@ def check_reserve(case="reserve"):
     spec = reserve.manifest(case)
     final = case in reserve.FINAL
     proof = case in reserve.PROOF
+    figure = case in reserve.FIGURES
     hosts = reserve.hosts_for(case)
     previous = set()
     past_numbers = set()
@@ -56,8 +57,9 @@ def check_reserve(case="reserve"):
         *u.bridge.REFERENCES.values(),
         lines.SAMPLE,
         lines.EXTENSION,
-        *([reserve.RESERVE] if final or proof else []),
-        *([reserve.HOLDOUT] if proof else []),
+        *([reserve.RESERVE] if final or proof or figure else []),
+        *([reserve.HOLDOUT] if proof or figure else []),
+        *([reserve.PROOF_PATH] if figure else []),
     }:
         prior = read(path)
         previous.update(
@@ -86,6 +88,16 @@ def check_reserve(case="reserve"):
             require(1 <= n <= f["total"] and token not in previous, "Previously used reserve sheet")
             previous.add(token)
             sheets.add(name)
+            if figure:
+                target = spec["targets"][name]
+                require(
+                    f["kind"] == "figure"
+                    and not target["drawing_id_sha256"]
+                    and not target["revision_sha256"]
+                    and not target["marks"],
+                    "Figure outside the dimension-only test",
+                )
+                continue
             if f["group"] not in US:
                 code = spec["targets"][name]["drawing_id_sha256"]
                 if (final and name in {"s21m0@28", "sc21f670@1"}) or (
@@ -188,7 +200,17 @@ def groupings(spec, case):
         tags = ["all"]
         if name:
             tags.append(name)
-        if case in reserve.ALL:
+        if case in reserve.FIGURES:
+            # Engineering illustrations and inspection sketches have no drawing title panel.
+            tags.append("inspection" if file.get("known_project") else "paper")
+            if name == "tame":
+                tags.append("digital")
+            elif not file.get("known_project"):
+                tags.append("archive_scans")
+            tags.append("image_only" if not ref["text_layer"] else "some_text")
+            if not ref["dimensions"]:
+                tags.append("negative_control")
+        elif case in reserve.ALL:
             if name in US:
                 tags.append("us")
             else:
