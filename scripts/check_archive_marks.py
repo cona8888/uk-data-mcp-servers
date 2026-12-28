@@ -65,6 +65,37 @@ def score(result, target, digest):
             revision_bbox=hit["bbox"],
             revision_sha256=hashlib.sha256(hit["source_text"].encode("ascii")).hexdigest(),
         )
+    if hit := result.get("main_span_lead"):
+        printed = hit["printed_value"]
+        require(
+            "repeated" in row
+            and hit["method"] == "span_ocr"
+            and hit["context"] in ("title", "note")
+            and hit["page"] == 1
+            and printed.endswith("m")
+            and printed[:-1].isascii()
+            and printed[:-1].isdecimal()
+            and 10 <= int(printed[:-1]) <= 9999
+            and hit["source_text"].split()[-3] == printed,
+            "Unsupported main span",
+        )
+        value = str(int(printed[:-1]) * 1000)
+        matches = [
+            i
+            for i, point in enumerate(target.get("dimensions", []))
+            if point["kind"] == "span"
+            and point["value_mm"] == value
+            and reserve.scan.contains(hit["bbox"], point["centre"])
+        ]
+        row["spans"] = [
+            {
+                "bbox": hit["bbox"],
+                "line_bbox": hit["line_bbox"],
+                "value_mm": value,
+                "context": hit["context"],
+                "matched_index": matches[0] if len(matches) == 1 else None,
+            }
+        ]
     if "inset" in result:
         row["inset"] = result["inset"]
     if hit := result.get("caption"):

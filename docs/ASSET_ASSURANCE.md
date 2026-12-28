@@ -153,6 +153,20 @@ On a reduced landscape drawing, the check can also locate a boxed
 heading only. Inspect the full stamp, any strike-through, the current
 issue and the register before relying on the record.
 
+For a proposed bridge, try [Transport Scotland’s Forth option 001](https://www.transport.gov.scot/media/24906/j10568c-b001.pdf)
+with the archive check. Compare the top left and bottom right numbers
+and the revision cell. The title describes **650m MAIN SPANS**. The
+reader can locate this in a general arrangement title or in a tower
+arrangement note when two readings of the whole line agree. The
+figure refers to the design option. It gives no evidence that the
+span was built. No conversion from scale is made.
+
+Some plots use hundreds of one-row colour images. The ordinary reader
+can stop at its image limit. On eligible plots, the archive check
+validates each row and reads small title and note areas only. Open the
+original to check the rest of the page. A missed label, skipped stamp
+search or unavailable preview leaves the question open.
+
 * A ProjectWise footer can identify one sheet of a multi-sheet submission.
   Check the number after “Drawing No.” below the frame against the
   title and the register. The PDF may contain covered or outdated text.

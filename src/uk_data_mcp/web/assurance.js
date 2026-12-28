@@ -913,21 +913,33 @@
           "check_void","check_cancelled","check_withdrawn","check_obsolete"].includes(k))) {
           panel.append(make("p","Other status wording or choices appear on this sheet. Verify the issued version and look for cancellations.","exception"));
         }
-      } else if (result.number) {
+      }
+      if (result.number) {
         const other = {...result.number,bbox:result.number.repeat_bbox};
+        const crops = result.issues.some(k=>["plot_titles_only","plot_crops_only"].includes(k));
         panel.append(make("strong","Possible drawing number"),make("p",result.number.source_text));
-        if (result.issues.includes("plot_titles_only")) {
+        if (crops) {
           panel.append(make("p","Check the top left and bottom right of the original. The full sheet exceeds the preview limits."));
-          if (result.revision_lead) {
-            panel.append(make("p","Possible revision " + result.revision_lead.source_text +
-              " · check the Rev cell beside the lower number and confirm the issue history."));
-          }
         } else {
           panel.append(row(make("span","Heading"),locator(result.number,"Number under heading")),
             row(make("span","Repeated below"),locator(other,"Repeated number")));
         }
-        panel.append(make("p","Check both copies and the issued register. Stamp search skipped."));
-      } else if (result.inset) {
+        if (result.revision_lead) {
+          panel.append(make("p","Possible revision " + result.revision_lead.source_text +
+            " · check the Rev cell beside the lower number and confirm the issue history."));
+          if (!crops) panel.append(locator(result.revision_lead,"Revision cell"));
+        }
+        const span = result.main_span_lead;
+        if (span) {
+          panel.append(make("strong","Possible main span · " + span.printed_value),
+            make("p",span.source_text),
+            make("p",span.context === "note" ? "Check the note at the top right." : "Check the title at the bottom right."),
+            make("p","This may describe a proposed option. Confirm the span definition and issued drawing before use.","exception"));
+          if (!crops) panel.append(locator({...span,bbox:span.line_bbox},"Full span wording"));
+        }
+        panel.append(make("p","Check both copies and the issued register." +
+          (result.issues.includes("stamp_not_checked") ? " Stamp search skipped." : "")));
+      } else if (!hit && result.inset) {
         const [w,h] = result.inset.source_pixels;
         panel.append(make("strong","Embedded drawing · " + w + " × " + h + " pixels"));
         if (result.caption) panel.append(row(make("p",result.caption.source_text),
@@ -960,20 +972,26 @@
           panel.append(make("p","No clear width. Check the original or request a larger copy."));
         }
         panel.append(make("p","Stamp search skipped on this small drawing."));
-      } else if (result.issues.includes("stamp_not_checked") && !result.issues.includes("ocr_unavailable")) {
-        panel.append(make("p","No clear reference. Check the standard result for status text. Framed stamp search skipped. Inspect the original."));
-      } else if (result.issues.includes("ocr_unavailable")) {
-        panel.append(make("p","No matching footer."));
-      } else if (result.issues.includes("ocr_time_limit")) {
-        panel.append(make("p","The archive check ran out of time. Check the original or retry on its own."));
-      } else {
-        panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
+      } else if (!hit) {
+        if (result.issues.includes("stamp_not_checked") && !result.issues.includes("ocr_unavailable")) {
+          panel.append(make("p","No clear reference. Check the standard result for status text. Framed stamp search skipped. Inspect the original."));
+        } else if (result.issues.includes("ocr_unavailable")) {
+          panel.append(make("p","No matching footer."));
+        } else if (!result.issues.includes("ocr_time_limit")) {
+          panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
+        }
+      }
+      if (result.issues.includes("ocr_time_limit")) {
+        panel.append(make("p","The archive check ran out of time. Check the original or retry on its own.","exception"));
       }
       if (result.issues.includes("check_render_limit")) {
         panel.append(make("p","Text only. The sheet exceeds rendering limits here. Image check incomplete. Open the original PDF.","exception"));
       }
       if (result.issues.includes("plot_titles_only")) {
         panel.append(make("p","Only the two title areas were eligible for OCR. Check status and dimensions on the original plot.","exception"));
+      }
+      if (result.issues.includes("plot_crops_only")) {
+        panel.append(make("p","Only small title and note areas were eligible for OCR. Check the full plot for status and dimensions.","exception"));
       }
       if (result.issues.includes("stamp_search_limit")) {
         panel.append(make("p","Too much linework to finish checking stamp frames. Check the original.","exception"));

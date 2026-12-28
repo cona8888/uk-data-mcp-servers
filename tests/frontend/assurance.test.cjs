@@ -784,8 +784,9 @@ test("Printed leads, captions and repeated references stay in archive review",as
 });
 
 test("Plotted title leads keep a printed zero and do not offer an unavailable full preview",async()=>{
-  const check={kind:"archive_marks",sha256:"abc",issues:["check_cad_strips","plot_titles_only","no_full_scan","stamp_not_checked"],
+  const check={kind:"archive_marks",sha256:"abc",issues:["check_cad_strips","plot_crops_only","no_full_scan","stamp_not_checked"],
     number:{page:1,source_text:raw,bbox:[36,39,109,48],repeat_bbox:[845,935,921,944]},
+    main_span_lead:{page:1,source_text:"380m MAIN SPAN",printed_value:"380m",context:"title",line_bbox:[849,870,932,878]},
     revision_lead:{page:1,source_text:"0",bbox:[966,934,974,944]}};
   const {n,mode}=await harness(drawing,reviewDigest,check);
   await mode("extract");
@@ -796,6 +797,10 @@ test("Plotted title leads keep a printed zero and do not offer an unavailable fu
   const panel=n["archive-results"];
   assert.ok(panel.textContent.includes(raw));
   assert.match(panel.textContent,/Possible revision 0/);
+  assert.match(panel.textContent,/Possible main span · 380m/);
+  assert.match(panel.textContent,/proposed option/);
+  assert.match(panel.textContent,/title at the bottom right/);
+  assert.match(panel.textContent,/Only small title and note/);
   assert.match(panel.textContent,/issue history/);
   assert.match(panel.textContent,/Stamp search skipped/);
   assert.doesNotMatch(panel.textContent,/Locate on sheet/);

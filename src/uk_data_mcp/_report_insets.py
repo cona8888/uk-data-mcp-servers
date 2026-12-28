@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import math
 import re
+import zlib
 from contextlib import closing
 
 from PIL import Image, ImageFilter, ImageOps
@@ -22,21 +23,56 @@ from .bridge_check.linework import punctuation
 _REFERENCE = re.compile(r"(?<![\w./-])\d{1,5}/[A-Z]{2,6}(?:/\d{2,7}){2,5}(?![\w./-])", re.ASCII)
 _BRIDGES = {"BRIDGE", "OVERBRIDGE", "UNDERBRIDGE", "FOOTBRIDGE", "VIADUCT"}
 _DECIMAL = re.compile(r"(?:0|[1-9][0-9]?)\.[0-9]{1,2}m")
-_PLOTTED_CODE = re.compile(r"[A-Z]{2,6}/[A-Z]{1,4}/[0-9]{2,6}/[A-Z]{2,6}/[0-9]{3,6}")
+_PLOTTED_CODE = re.compile(r"[A-Z]{2,6}/[A-Z]{1,4}/[0-9]{2,6}/[A-Z]{1,6}/[0-9]{3,6}")
+
+
+def _rgb_row(stream, offset, width, raw, filters):
+    """Validate both the display object's bytes and its inline predictor parameters."""
+    if not 1 <= width <= 128 or not 0 < len(raw) <= 512:
+        return False
+    w = str(width).encode("ascii")
+    start = b"BI\n/CS/RGB\n/W " + w + b"\n/H 1\n/BPC 8\n"
+    if not filters:
+        if len(raw) != 3 * width:
+            return False
+        return any(
+            stream.startswith(header + raw + b"\nEI", offset)
+            for header in (
+                start + b"ID ",
+                b"BI\n/W " + w + b"\n/H 1\n/BPC 8\n/CS /RGB\nID\n",
+            )
+        )
+    params = b"/F/Fl\n/DP<</Predictor 15\n/Columns " + w + b"\n/Colors 3>>\nID "
+    if filters != ["FlateDecode"] or not stream.startswith(start + params + raw + b"\nEI", offset):
+        return False
+    try:
+        decoder = zlib.decompressobj()
+        decoded = decoder.decompress(raw, 3 * width + 2)
+    except zlib.error:
+        return False
+    # One PNG predictor byte followed by exactly one RGB row. Never inflate
+    # data past this bound or accept an additional member or hidden columns.
+    return (
+        decoder.eof
+        and not decoder.unconsumed_tail
+        and not decoder.unused_data
+        and len(decoded) == 3 * width + 1
+        and decoded[0] <= 4
+    )
 
 
 def _colour_strips(data, page):
     """Some textless CAD plots encode a logo as hundreds of tiny RGB rows.
 
     Require a flat plot with no fonts, forms, annotations, shading or external
-    images. Check every inline row before allowing just the title crops.
+    images. Check every inline row before allowing small title and note crops.
     Never relax the render limits for the main reader or a full-sheet search.
     """
     import pypdf
     import pypdfium2 as pdf
 
     w, h = page.get_size()
-    if not (1.2 <= w / h <= 1.65 and 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 30_000):
+    if not (1.2 <= w / h <= 1.65 and 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 65_000):
         return False
     with pypdf.PdfReader(io.BytesIO(data), strict=True) as parsed:
         if len(parsed.pages) != 1:
@@ -54,11 +90,13 @@ def _colour_strips(data, page):
         if len(states) > 4 or any(set(v.get_object()) - {"/Type", "/OPM"} for v in states.values()):
             return False
         stream = sheet.get_contents()
-        if stream is None or len(stream.get_data()) > 4 * 1024**2:
+        if stream is None or len(stream.get_data()) > 8 * 1024**2:
             return False
-        expected = stream.get_data().count(b"BI\n")
-        if not 91 <= expected <= 512:
+        content = stream.get_data()
+        expected = content.count(b"BI\n")
+        if not 91 <= expected <= 768:
             return False
+    offsets = [m.start() for m in re.finditer(b"BI\n", content)]
     total = count = 0
     for obj in page.get_objects():
         if obj.type == pdf.raw.FPDF_PAGEOBJ_PATH:
@@ -74,8 +112,9 @@ def _colour_strips(data, page):
         if (
             info.colorspace != pdf.raw.FPDF_COLORSPACE_DEVICERGB
             or info.bits_per_pixel != 24
-            or obj.get_filters()
-            or len(obj.get_data()) != w * 3
+            or not _rgb_row(
+                content, offsets[count - 1], w, bytes(obj.get_data()), obj.get_filters()
+            )
         ):
             return False
     return count == expected
@@ -126,26 +165,36 @@ def _plot_revision(words, code):
 
 
 def _plot_pair(page, api):
-    """Require the literal code under both headings at two raster scales."""
+    """Require two full literal readings at each heading. Never join a broken suffix."""
     cells = []
     revisions = []
     for rect in ((12, 12, 200, 75), (815, 899, 997, 961)):
-        for edge in (4800, 6000):
+        x, y, r, b = rect
+        found = []
+        for edge in (6000, 5800, 7400, 9200):
             with ocr.region(page, rect, edge) as tile:
                 words = ocr.tess_words(api, tile, rect)
             code = _plot_cell(words)
-            if not code or (cells and code.text != cells[0].text):
+            if not code:
+                if any(_PLOTTED_CODE.fullmatch(w.text) and w.confidence >= 80 for w in words):
+                    return
+                continue
+            if cells and code.text != cells[0].text:
                 return
-            x, y, r, b = rect
             if not (
                 x + 2 < code.left < code.right < r - 2 and y + 2 < code.top < code.bottom < b - 2
             ):
                 return
-            if edge == 6000 and max(abs(code.cx - cells[-1].cx), abs(code.cy - cells[-1].cy)) > 2:
+            if found and max(abs(code.cx - found[0].cx), abs(code.cy - found[0].cy)) > 2:
                 return
+            found.append(code)
             cells.append(code)
             if x > 500:
                 revisions.append(_plot_revision(words, code))
+            if len(found) == 2:
+                break
+        if len(found) != 2:
+            return
     result = {
         "number": {
             "method": "repeated_number",
@@ -166,23 +215,114 @@ def _plot_pair(page, api):
     return result
 
 
+def _span_line(words, context):
+    """A quoted main span in a title or note is an option, never an as-built measurement."""
+    rows = lines(words)
+    matches = [row for row in rows if any(w.token in {"SPAN", "SPANS"} for w in row)]
+    if len(matches) != 1:
+        return
+    row = matches[0]
+    if context == "note":
+        if len(row) == 8 and re.fullmatch(r"[0-9]{1,2}\.?", row[0].text):
+            row = row[1:]
+        if len(row) != 7 or [w.text.lower() for w in row[:4]] != [
+            "tower",
+            "arrangement",
+            "shown",
+            "for",
+        ]:
+            return
+    elif len(row) != 3 or not any(
+        len(line) == 2
+        and [w.token for w in line] == ["GENERAL", "ARRANGEMENT"]
+        and 0 < row[0].top - line[0].bottom < 16
+        for line in rows
+    ):
+        return
+    value, main, span = row[-3:]
+    if (
+        not re.fullmatch(r"[1-9][0-9]{1,3}m", value.text)
+        or main.text.upper() != "MAIN"
+        or span.text.upper() not in {"SPAN", "SPANS", "SPAN.", "SPANS."}
+        or min(w.confidence for w in row) < 85
+        or any(abs(w.cy - value.cy) > value.height * 0.44 for w in row)
+        or any(not 0 < b.left - a.right < value.height for a, b in zip(row, row[1:], strict=False))
+    ):
+        return
+    return value, join(row)
+
+
+def _plot_span(page, api):
+    candidates = []
+    for context, rect in (("title", (830, 803, 993, 900)), ("note", (833, 30, 992, 154))):
+        hits = []
+        for edge in (6000, 7400):
+            with ocr.region(page, rect, edge) as image:
+                row = _span_line(ocr.tess_words(api, image, rect), context)
+            if row is None:
+                break
+            hits.append(row)
+        if len(hits) != 2:
+            continue
+        (a, line), (b, other) = hits
+        if (
+            a.text != b.text
+            or line.text != other.text
+            or max(abs(a.cx - b.cx), abs(a.cy - b.cy)) > 2
+        ):
+            return
+        candidates.append(
+            {
+                "method": "span_ocr",
+                "page": 1,
+                "context": context,
+                "source_text": line.text,
+                "printed_value": a.text,
+                "bbox": bbox(a),
+                "line_bbox": bbox(line),
+            }
+        )
+    if len(candidates) == 1:
+        return candidates[0]
+
+
 def inspect_plotted_title(data, page, reader, result):
-    """Only handle colour plots that the ordinary image budget declined."""
+    """Only inspect small crops of a path-based plot with a repeated number."""
     import pypdfium2 as pdf
 
     from .assurance import _pdf_worker as limits
 
-    if not reader or not 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 30_000:
+    if not reader or not 91 <= pdf.raw.FPDFPage_CountObjects(page) <= 65_000:
         return False
+    special = False
     try:
         limits._large_image(page)
-        return False
     except limits.RasterLimit:
         if not _colour_strips(data, page):
             return False
-    result["issues"].extend(("check_cad_strips", "plot_titles_only", "no_full_scan"))
+        special = True
+        result["issues"].extend(("check_cad_strips", "plot_crops_only", "no_full_scan"))
+    if not special:
+        # Other plots can contain small embedded logos. These pages already
+        # passed the ordinary image limits. Preserve the full stamp search.
+        w, h = page.get_size()
+        if (
+            page.get_rotation() not in (90, 270)
+            or not 1.3 < w / h < 1.5
+            or not 3000 <= pdf.raw.FPDFPage_CountObjects(page) <= 65_000
+        ):
+            return False
+        for i, obj in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_IMAGE])):
+            if i >= 16 or obj.container is not None or max(obj.get_px_size()) > 128:
+                return False
     try:
-        result.update(_plot_pair(page, reader.engine()) or {})
+        api = reader.engine()
+        pair = _plot_pair(page, api)
+        if not pair:
+            return special
+        result.update(pair)
+        if span := _plot_span(page, api):
+            result["main_span_lead"] = span
     except (ImportError, OSError, RuntimeError):
         result["issues"].append("ocr_unavailable")
     except ocr._TimeLimit:

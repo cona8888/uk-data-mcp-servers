@@ -96,6 +96,11 @@ def show_archive(doc):
         print("Check the revision cell on the original and the issue register.")
     if "plot_titles_only" in doc["issues"]:
         print("Only the two title areas were eligible for OCR. Check the original plot.")
+    if "plot_crops_only" in doc["issues"]:
+        print("Only small title and note areas were eligible for OCR. Check the full plot.")
+    if span := doc.get("main_span_lead"):
+        print(f"Possible main span  {ascii(span['source_text'])}  {span['line_bbox']}")
+        print("This may describe a proposed option. Check the definition and issued drawing.")
     if "check_record_basis" in doc["issues"]:
         print("Read the qualification. Check who supplied the information and any site survey.")
     if "check_render_limit" in doc["issues"]:

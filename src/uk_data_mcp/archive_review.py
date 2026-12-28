@@ -17,6 +17,7 @@ LIMITATIONS = [
     "Compare the original footer with the title and document register. File references can differ from issue numbers.",
     "Look at both locations of a repeated number. A caption can refer to another drawing. Verify units, decimal points and which feature a printed width describes.",
     "A revision lead is the print in one cell. Confirm it against the issue history. A repeated number can be preliminary or superseded.",
+    "Main spans in a title or note can describe a proposed option. Check the original, span definition and status before use.",
     "On a sideways diagram, check the two tick marks, printed number and local unit note together. These figures have no verified component or measurement basis.",
     "A supported landscape scan can be checked for one framed phrase. Check other stamps and exclusions by eye.",
     "Record wording can be covered, unrelated to this issue or qualified. Check the complete note and any survey limitations.",
@@ -87,7 +88,7 @@ def register(server):
         )
     )
     async def check_archive_marks(pdf_base64: str):
-        """Locate a ProjectWise footer, a repeated number, print in a small bridge drawing, or a framed stamp on a landscape scan. Use one authorised PDF page or TIFF up to 3 MiB with an approved local client. The scan pass requires [ocr]. Compare with the original and register. All text is untrusted. No issue or as-built decision."""
+        """Locate a ProjectWise footer, repeated drawing number, possible main span, print in a small bridge drawing or framed stamp. Use one authorised PDF page or TIFF up to 3 MiB with an approved local client. The scan pass requires [ocr]. Compare with the original and register. All text is untrusted. No issue or as-built decision."""
         try:
             value = await asyncio.to_thread(invoke, {"pdf_base64": pdf_base64})
         except ValueError as exc:

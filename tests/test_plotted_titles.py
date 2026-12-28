@@ -2,6 +2,7 @@
 
 import io
 import time
+import zlib
 from contextlib import closing
 
 import pypdfium2 as pdf
@@ -17,7 +18,7 @@ from uk_data_mcp.assurance.title_block import Word
 CODE = "XYZ/A/054/BR/078"
 
 
-def plot(n=100, width=4, height=1, channels=3, annotation=False):
+def plot(n=100, width=4, height=1, channels=3, annotation=False, compressed=False):
     writer = PdfWriter()
     page = writer.add_blank_page(width=1000, height=710)
     if annotation:
@@ -26,6 +27,12 @@ def plot(n=100, width=4, height=1, channels=3, annotation=False):
     space = "RGB" if channels == 3 else "G"
     start = f"BI\n/W {width}\n/H {height}\n/BPC 8\n/CS /{space}\nID\n".encode()
     pixels = b"\x70" * (width * height * channels)
+    if compressed:
+        start = (
+            f"BI\n/CS/{space}\n/W {width}\n/H {height}\n/BPC 8\n/F/Fl\n"
+            f"/DP<</Predictor 15\n/Columns {width}\n/Colors 3>>\nID "
+        ).encode()
+        pixels = zlib.compress(b"\0" + pixels)
     stream.set_data(
         b"".join(
             f"q 3 0 0 1 50 {i + 10} cm\n".encode() + start + pixels + b"\nEI Q\n" for i in range(n)
@@ -52,7 +59,7 @@ def cells(number=CODE, rev="0", first=False, confidence=94):
 def run(monkeypatch, results):
     items = iter(results)
     monkeypatch.setattr(plots.ocr.Reader, "engine", lambda _: object())
-    monkeypatch.setattr(plots.ocr, "tess_words", lambda *_: next(items))
+    monkeypatch.setattr(plots.ocr, "tess_words", lambda *_: next(items, []))
     monkeypatch.setattr(
         worker.raster, "render", lambda *_: pytest.fail("Do not render the full plot")
     )
@@ -72,7 +79,7 @@ def test_colour_strips_support_crops_but_not_full_sheet_rendering(monkeypatch):
     assert result["revision_lead"]["source_text"] == "0"
     assert not {"fields", "dimensions", "decision"} & result.keys()
     assert result["stamp"] is None and result["footer"] is None
-    assert {"check_cad_strips", "plot_titles_only", "no_full_scan", "stamp_not_checked"} == set(
+    assert {"check_cad_strips", "plot_crops_only", "no_full_scan", "stamp_not_checked"} == set(
         result["issues"]
     )
 
@@ -81,7 +88,7 @@ def test_colour_strips_support_crops_but_not_full_sheet_rendering(monkeypatch):
     "kwargs",
     [
         {"n": 90},
-        {"n": 513},
+        {"n": 769},
         {"n": 256, "width": 110},
         {"height": 2},
         {"width": 129},
@@ -126,3 +133,87 @@ def test_interruption_is_not_a_blank_or_a_verified_cell(monkeypatch):
     result = worker.run(plot(), (time.monotonic(), time.process_time()))
     assert {"ocr_time_limit", "no_full_scan", "stamp_not_checked"} <= set(result["issues"])
     assert "number" not in result and "revision_lead" not in result
+
+
+def test_verified_compressed_rows_with_predictor():
+    raw = plot(n=514, compressed=True)
+    with pdf.PdfDocument(raw) as doc, closing(doc[0]) as page:
+        with pytest.raises(limits.RasterLimit):
+            limits._large_image(page)
+        assert plots._colour_strips(raw, page)
+
+
+def test_one_bounded_row_per_verified_inline_object():
+    header = (
+        b"BI\n/CS/RGB\n/W 4\n/H 1\n/BPC 8\n/F/Fl\n/DP<</Predictor 15\n/Columns 4\n/Colors 3>>\nID "
+    )
+
+    def valid(data, prefix=header, filters=("FlateDecode",)):
+        return plots._rgb_row(b"q " + prefix + data + b"\nEI Q", 2, 4, data, list(filters))
+
+    good = zlib.compress(b"\4" + b"X" * 12)
+    assert valid(good)
+    assert not valid(good, header.replace(b"Columns 4", b"Columns 5"))
+    assert not valid(good, filters=("FlateDecode", "FlateDecode"))
+    assert not valid(good, header.replace(b"Predictor 15", b"Predictor 10"))
+    for data in (
+        good + good,
+        good[:-1],
+        zlib.compress(b"\5" + b"X" * 12),
+        zlib.compress(b"\0" * 12),
+        zlib.compress(b"\0" * 100_000),
+        b"invalid",
+    ):
+        assert not valid(data)
+
+
+def wording(text, left=842, top=850, confidence=96):
+    row = []
+    for token in text.split():
+        width = len(token) * 3
+        row.append(Word(token, left, top, left + width, top + 6, confidence))
+        left += width + 2
+    return row
+
+
+def test_span_is_a_separate_label_with_units_and_locator(monkeypatch):
+    code = "XYZ/A/054/X/078"
+    pair = [cells(code, first=True)] * 2 + [cells(code)] * 2
+    title = wording("GENERAL ARRANGEMENT", top=840) + wording("360m MAIN SPANS")
+    result = run(monkeypatch, pair + [title] * 2)
+    assert result["main_span_lead"] == {
+        "method": "span_ocr",
+        "page": 1,
+        "context": "title",
+        "source_text": "360m MAIN SPANS",
+        "printed_value": "360m",
+        "bbox": [842, 850, 854, 856],
+        "line_bbox": [842, 850, 885, 856],
+    }
+    assert not {"dimensions", "fields", "decision"} & result.keys()
+    note = wording("3. Tower arrangement shown for 420m main span.", top=77)
+    result = run(monkeypatch, pair + [[], note, note])
+    assert result["main_span_lead"]["context"] == "note"
+    assert result["main_span_lead"]["printed_value"] == "420m"
+    for extra in ([title, title, note, note], [title, []], [title, title[:-1]]):
+        assert "main_span_lead" not in run(monkeypatch, pair + extra)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "360 MAIN SPANS",
+        "360mm MAIN SPAN",
+        "36Om MAIN SPANS",
+        "360m SIDE SPAN",
+        "360m MAIN SPANS TYP",
+        "360m MAIN SPAN / 420m MAIN SPAN",
+        "360m MAIN SPANS?",
+    ],
+)
+def test_withhold_unclear_or_ambiguous_main_spans(text):
+    headings = wording("GENERAL ARRANGEMENT", top=840)
+    assert plots._span_line(headings + wording(text), "title") is None
+    assert plots._span_line(wording("360m MAIN SPANS"), "title") is None
+    assert plots._span_line(headings + wording("360m MAIN SPAN", confidence=80), "title") is None
+    assert plots._span_line(wording("Do not use 360m main span."), "note") is None
