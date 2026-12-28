@@ -12,9 +12,9 @@ from typing import Literal
 
 import httpx
 
+from . import archive_review, public_server
 from . import civil_housing as housing
 from . import civil_tables as tables
-from . import public_server
 from .assurance import tools as assurance
 from .assurance.drawing import MAX_REQUEST
 from .bridge_check import service as bridge_check
@@ -27,7 +27,7 @@ from .utility_handoff import utility_handoff as handoff
 
 GROUND = ('list_sources', 'source_details', *TOOLS, 'site_context', 'desk_study')
 CIVIL = ('civil_coverage', 'area_census', 'road_collisions', 'civil_area_context', 'corridor_screen', 'utility_handoff')
-DOCUMENT_TOOLS = (*assurance.TOOLS, bridge_check.TOOL)
+DOCUMENT_TOOLS = (*assurance.TOOLS, bridge_check.TOOL, archive_review.TOOL)
 NAMES = (*GROUND, *public_server.TOOL_NAMES, *CIVIL, *DOCUMENT_TOOLS)
 HPI_AREAS = {'E08000025': 'birmingham', 'E08000035': 'leeds', 'W06000015': 'cardiff'}
 
@@ -76,6 +76,8 @@ async def invoke(http, name, args):
     try:
         if name == bridge_check.TOOL:
             return await asyncio.to_thread(bridge_check.invoke, args)
+        if name == archive_review.TOOL:
+            return await asyncio.to_thread(archive_review.invoke, args)
         if name in assurance.TOOLS:
             return await asyncio.to_thread(assurance.run, name, args)
         if name in public_server.TOOL_NAMES:
@@ -109,6 +111,7 @@ def create_server(http=None):
     public_server.register_tools(server, lambda: client)
     assurance.register(server)
     bridge_check.register(server)
+    archive_review.register(server)
 
     @server.tool(name='civil_coverage', annotations=READ_ONLY)
     def coverage(query: str = '', nation: Literal['England','Scotland','Wales','Northern Ireland'] | None = None):

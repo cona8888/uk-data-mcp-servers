@@ -101,6 +101,25 @@ Single-page inspection accepts PDFs up to 48 MiB and 500 pages if the
 isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the
 full file open to check other sheets, issue history and qualifications.
 
+### Archive marks
+
+After **Read drawing**, expand **Check the footer or a faded stamp** and
+choose **Check archive marks**. The separate MCP tool `check_archive_marks`
+accepts one PDF sheet or TIFF in `pdf_base64` up to 3 MiB. Use the same
+working sheet as the main check. Compare its SHA-256 and original page.
+
+* A ProjectWise footer can identify one sheet of a multi-sheet submission.
+  Check the number after “Drawing No.” below the frame against the
+  title and the register. The PDF may contain covered or outdated text.
+* If there is no clear footer, local OCR searches for one sloping or
+  horizontal framed stamp on a large landscape scan. It must read the
+  complete phrase more than once. Check the context and any qualifications.
+  It can miss faint lettering, amendment rows, round stamps and small scans.
+* Choose **Locate on sheet** if a preview is available. On dense pages
+  check the footer in the original PDF. An incomplete check or an empty
+  result leaves the question open. Archive leads cannot change the
+  standard drawing fields, CSV, handback decision or register.
+
 ### Bridge scan cross-check
 
 Select **Include the bridge cross-check** before **Read drawing** to run

@@ -1,6 +1,6 @@
 # UK civil engineering data gateway
 
-`uk-civil-data serve` exposes 32 read-only tools over one stdio MCP connection. It combines Groundwork and public data with civil coverage, local-authority statistics, corridor screening and asset assurance. Install from the repository using `python -m pip install .` with Python 3.11 or newer.
+`uk-civil-data serve` exposes 33 read-only tools over one stdio MCP connection. It combines Groundwork and public data with civil coverage, local-authority statistics, corridor screening and asset assurance. Install from the repository using `python -m pip install .` with Python 3.11 or newer.
 
 ```json
 {"mcpServers":{"uk-civil":{"command":"/absolute/path/.venv/bin/python","args":["-m","uk_data_mcp.civil_server","serve"]}}}
@@ -18,6 +18,12 @@ On a scan, try [the bridge cross-check](ASSET_ASSURANCE.md#bridge-scan-cross-che
 with `check_bridge_scan` and the OCR extra. This separate pass shares some
 code and the English OCR model with the standard reader. Confirm the printed
 value, its location and units on the original even if the readings agree.
+
+If the title block shows a shared application reference or a stamp is hard to
+read, try [the archive check](ASSET_ASSURANCE.md#archive-marks) with
+`check_archive_marks`. It checks a ProjectWise footer first. If that does
+not resolve the number, it looks for a framed phrase on a landscape scan.
+Verify either result on the original. This check never sets record status.
 
 ## Screen a proposed route
 

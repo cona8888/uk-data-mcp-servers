@@ -37,6 +37,8 @@
     lastRequest = null;
     zoomSource = null;
     get("zoom-area").hidden = true;
+    get("archive-panel").open = false;
+    get("archive-results").replaceChildren();
     closeSelection();
     for (const key of ["review", "trace", "exports", "dimension-export", "message"]) get(key).hidden = true;
     for (const key of ["stamp", "ref", "headline", "action", "scope", "sources", "summary",
@@ -48,7 +50,7 @@
   function busy(value) {
     active = value;
     for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions", "bridge-read",
-      "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
+      "archive-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
@@ -860,6 +862,45 @@
     }
   }
   get("bridge-read").addEventListener("click",()=>crossCheck());
+  get("archive-read").addEventListener("click",async () => {
+    const source = zoomSource, panel = get("archive-results");
+    if (active || !source?.body || get("mode").value !== "extract") return;
+    const body = source.body, id = generation;
+    busy(true);
+    panel.replaceChildren(make("p","Looking for archive marks…"));
+    try {
+      const result = await (await post("archive", body)).json();
+      if (id !== generation || source !== zoomSource) return;
+      if (result.kind !== "archive_marks" || !result.sha256 ||
+          (source.sha && result.sha256 !== source.sha) ||
+          (body.file && (result.source_document?.page !== body.page ||
+            !result.source_document.sha256 || (body.digest && body.digest !== result.source_document.sha256)))) {
+        throw new Error("Could not verify this working sheet. Choose the original file again.");
+      }
+      if (body.file) body.digest = result.source_document.sha256;
+      source.sha = result.sha256;
+      const hit = result.footer || result.stamp;
+      panel.replaceChildren();
+      if (hit) {
+        const title = result.footer ? "ProjectWise footer" : "Possible stamp wording";
+        panel.append(row(make("strong",title),locator(hit,title)),make("p",hit.source_text),
+          make("p",result.footer ?
+            "Compare this file reference with the register and title. Stamp search skipped." :
+            "Read the full stamp and surrounding notes. Wording alone cannot confirm as-built status."));
+      } else if (result.issues.includes("ocr_unavailable")) {
+        panel.append(make("p","No matching footer. Install the OCR extra to check scanned stamps."));
+      } else if (result.issues.includes("ocr_time_limit")) {
+        panel.append(make("p","The stamp search ran out of time. Check the original or retry on its own."));
+      } else {
+        panel.append(make("p","No clear reading. A file number or stamp may still be present. Check the original."));
+      }
+      panel.append(make("p","For visual review only. The standard result, CSV and assurance checks stay unchanged.","quiet"));
+    } catch (e) {
+      if (id === generation && source === zoomSource) panel.replaceChildren(make("p",e.message,"exception"));
+    } finally {
+      busy(false);
+    }
+  });
   async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;

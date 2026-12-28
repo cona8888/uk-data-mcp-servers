@@ -77,16 +77,18 @@ async function harness(inspect=drawing, digest=reviewDigest) {
       dimensions:[{printed:"2.4m",value_mm:"2400",bbox:[164,190,180,203],line_bbox:[25,210,250,213],unit_basis:"printed_suffix"},
         {printed:"234",value_mm:"234",bbox:[45,98,56,119],line_bbox:[27,121,78,124],line_type:"leader",
          unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
-    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge)$/);
+    const archive = {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
+      footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive)$/);
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
-      return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:fields),limitations:["Check"], source_document:{
+      return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:isolated[2]==="archive"?archive:fields),limitations:["Check"], source_document:{
         page:Number(isolated[1]),pages:64,sha256:"source-fingerprint"}}),blob:async()=>file("export")};
     }
-    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge)$/);
+    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge|archive)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     if (url.endsWith("/dimensions")) assert.equal(options.headers["X-Dimensions-SHA256"],reviewDigest);
@@ -94,6 +96,7 @@ async function harness(inspect=drawing, digest=reviewDigest) {
     requests.push({url,body});
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
     if (url.endsWith("bridge")) return {ok:true,json:async()=>cross};
+    if (url.endsWith("archive")) return {ok:true,json:async()=>archive};
     if (url.endsWith("selection")) {
       return {ok:true,json:async()=>({...body.selection,page_count:2,sha256:"abc",preview_png:"png",enhanced_png:"high",
         readings:[{text:raw,passes:["Contrast"]},{text:"1.80",passes:["Basic contrast"]}],
@@ -724,6 +727,47 @@ test("The optional two-pass review uses the original file and page sequentially"
   assert.equal(n.bridge.hidden,true);
   assert.equal(n.trace.hidden,true);
   assert.equal(n["dimension-conflict"].hidden,true);
+});
+
+test("An archive lead stays on one verified sheet and outside the main review",async()=>{
+  for (const page of ["","53"]) {
+    const {n,requests,mode,faults}=await harness();
+    await mode("extract");
+    n.pdf.files=[file("test")];
+    n["source-page"].value=page;
+    await n.single.emit("submit");
+    const text=n.sources.textContent;
+    const panel=n["archive-results"];
+    assert.equal(panel.textContent,"");
+    await n["archive-read"].click();
+    const last=requests.at(-1);
+    assert.equal(last.url,page?"/api/assurance/page/53/archive":"/api/assurance/archive");
+    if (page) assert.equal(last.headers["X-Document-SHA256"],"source-fingerprint");
+    assert.match(panel.textContent,/ProjectWise footer/);
+    assert.ok(panel.textContent.includes(raw));
+    assert.match(panel.textContent,/Locate on sheet/);
+    assert.equal(n.sources.textContent,text);
+    if (!page) {
+      faults.push("Stopped");
+      await n["archive-read"].click();
+      assert.equal(panel.textContent,"Stopped");
+      assert.equal(n.sources.textContent,text);
+    }
+    n["source-page"].value="9";
+    await n["source-page"].emit("input");
+    assert.equal(panel.textContent,"");
+    assert.equal(n["zoom-area"].hidden,true);
+  }
+});
+
+test("An archive lead with a different drawing hash is withheld",async()=>{
+  const {n,mode}=await harness({...drawing,sha256:"other"});
+  await mode("extract");
+  n.pdf.files=[file("test")];
+  await n.single.emit("submit");
+  await n["archive-read"].click();
+  assert.match(n["archive-results"].textContent,/Could not verify/);
+  assert.ok(!n["archive-results"].textContent.includes(raw));
 });
 
 test("A bridge-only result after a failed read never conceals the failed call",async()=>{
