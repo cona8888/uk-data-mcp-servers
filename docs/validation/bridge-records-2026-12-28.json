@@ -1,0 +1,1474 @@
+{
+  "files": {
+    "park43": {
+      "url": "https://aberdeenshire.moderngov.co.uk/Data/Kincardine%20and%20Mearns%20Area%20Committee/20201027/Agenda/2020-10-27%20Item%20No%2005%20Future%20Use%20of%20C35K%20Park%20Bridge.pdf",
+      "caption": "Aberdeenshire Council, C35K Park Bridge review, 2020. Kemnay drawings, assessment sketches and two standard details.",
+      "kind": "drawing",
+      "pages": [
+        18,
+        19,
+        20,
+        215,
+        235,
+        256,
+        257,
+        288
+      ],
+      "total": 631,
+      "bytes": 33162874,
+      "sha256": "d620e55982ef5ee0e77d66c5e72de31c10588e757c830a1e9457f5d36c8b2c30"
+    },
+    "grimsby43": {
+      "url": "https://www.nelincs.gov.uk/assets/uploads/2016/02/2012-Corporation-Bridge-Heritage-Impact-Assessment.pdf",
+      "caption": "North East Lincolnshire Council, Corporation Bridge heritage assessment, 2012. Historic general arrangement, details and lamps.",
+      "kind": "drawing",
+      "pages": [
+        20,
+        21
+      ],
+      "total": 31,
+      "bytes": 4360851,
+      "sha256": "705d7f8a9e8f6281427ea7bb6fa8fc28befb42e503eb5e5833422fe1107485ca"
+    },
+    "york43": {
+      "url": "https://her.york.gov.uk/api/LibraryLink5WebServiceProxy/FetchResourceFromStub/6-8-2-8-0_6beb1752e9b800b-68280_e03d08e3e008f5e.pdf",
+      "caption": "City of York Historic Environment Record, Scarborough Bridge. Four historical illustrations.",
+      "kind": "drawing",
+      "pages": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "total": 30,
+      "bytes": 4347466,
+      "sha256": "8a3b317f27bec324f9b1402aeb99cf252176898c742dd9b5444b94a2a4482c3d"
+    },
+    "nz43a": {
+      "url": "https://nzta.govt.nz/assets/resources/research/reports/602/602-evaluation-of-shear-connectors-in-composite-bridges.pdf",
+      "caption": "New Zealand Transport Agency, Research Report 602, Appendix D. Composite bridge drawings.",
+      "kind": "drawing",
+      "pages": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "total": 188,
+      "bytes": 12775380,
+      "sha256": "d2c54930e6c27bdad53dfe8ad4cca3fad0f60df8d9bb769c86318142d7d393b0"
+    },
+    "nz43b": {
+      "url": "https://www.nzta.govt.nz/assets/About-us/docs/oia-2026/oia-21468-attachment-2.pdf",
+      "caption": "New Zealand Transport Agency, OIA-21468 attachment 2. Different annotations on one Pekatahi Road / Rail bridge drawing.",
+      "kind": "drawing",
+      "pages": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "total": 84,
+      "bytes": 35736566,
+      "sha256": "8862eee22665ee2e920318adca8e1dad68eb781814a18ecfb7317dca938ed82d"
+    }
+  },
+  "targets": {
+    "park43@18": {
+      "sheet_sha256": "5c9af8beeeca2ac09598cc4cf070f39a294539d88df5a5fe9526b0d4b2a78eea",
+      "render_sha256": "c02d602579f93d6b01804d3bd913e1cb47d892623f699aa656e55a2c041f0bad",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "No status mark. Leave unlabelled dimensions and ambiguous scales open. Figures on pages 18 to 20 include Kemnay Bridge as a comparison."
+    },
+    "park43@19": {
+      "sheet_sha256": "1f250bc49dcace03f3420768ebbb084ed92ac7f2ef76c3992be5accac8f191f2",
+      "render_sha256": "57795b7ac063e722c9a0a3a7d742caed3d4b424bd58d5368bb25c432308bac8e",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "No status mark. Leave unlabelled dimensions and ambiguous scales open. Figures on pages 18 to 20 include Kemnay Bridge as a comparison."
+    },
+    "park43@20": {
+      "sheet_sha256": "fd086bfe24fd6531dc4b6406af136c9746275a162b2dd127d6703e1e5af01151",
+      "render_sha256": "19144f15f24693bf8279fcbefbf220b3ab247f36446e8cd8ab71709915123ada",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "No status mark. Leave unlabelled dimensions and ambiguous scales open. Figures on pages 18 to 20 include Kemnay Bridge as a comparison."
+    },
+    "park43@215": {
+      "sheet_sha256": "17992cfe2f0ddcfb72da40e8cfe629979661a87d12e7a6cfeb1545921cb65cdb",
+      "render_sha256": "50b3b7e493300d604b6b87c67949bd69f3f71067486b69225c107b1fdbde55da",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "No status mark. Leave unlabelled dimensions and ambiguous scales open. Figures on pages 18 to 20 include Kemnay Bridge as a comparison."
+    },
+    "park43@235": {
+      "sheet_sha256": "ffeb1cd001723f41a6343dd92a5132d14bf5fc0353d8b363eaf022e8ed4d17bd",
+      "render_sha256": "0f0bb39fa90153debfec0b9f88b27e9bc2fd20da21113707fb3cb7f3e411dc79",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            202,
+            187
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Handwritten plate thickness in mm. Exclude weld and bolt specifications and distances without units."
+    },
+    "park43@256": {
+      "sheet_sha256": "12460c2371b066f921f89f366926cf096a3bedd23a4cc8258df73329ab00952e",
+      "render_sha256": "beb480842a2010c570c3887f78f25991a6f7ed51680c6be98e0a91ea9469732d",
+      "dimensions": [],
+      "drawing_id": "HBP5",
+      "revision": "B",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "uk",
+      "review": "1984 issue of standard details. Score number and revision as printed. No general millimetre convention evident for bare figures."
+    },
+    "park43@257": {
+      "sheet_sha256": "0f30592f1a0a4e49b0defa502b1c7e3a0f5f1a23104c3632bda5ecb9cc80dd41",
+      "render_sha256": "96156f7f6ae942f848a163d573aacb59b2634bc5159f82733bce97cc431ea4b8",
+      "dimensions": [],
+      "drawing_id": "HBP/EJ/4",
+      "revision": "B",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "uk",
+      "review": "1984 issue of standard details. Score number and revision as printed. No general millimetre convention evident for bare figures."
+    },
+    "park43@288": {
+      "sheet_sha256": "b66508e5b6b646e352f70aa30eaf88e021805d5d174316509103d5f823f69069",
+      "render_sha256": "517a6816eb68520366eac313df32cc87b2fe8e97363c16cf768e55762a2ed214",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "35",
+          "centre": [
+            197,
+            334
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Turn clockwise. The handwritten flange note gives both imperial and metric values. Score only the explicit 35 mm thickness."
+    },
+    "grimsby43@20": {
+      "sheet_sha256": "f69b0e64407d85b764a3c2814190da55d06dbea05d6d44811f9c28985a141877",
+      "render_sha256": "b3f5edb46b6f8bac616b14777fd239a305e3e7552419787ae54de397a7f30fc7",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "grimsby43@21": {
+      "sheet_sha256": "59dbbc063d009e54bb0793a24ae09be53c9bcf279fa11eee18c5201a73d7e9d3",
+      "render_sha256": "f1f9d234cd398fd8efbe5ff5d856c4ec59b41855f0d02f59147050cd58fe8db7",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "york43@24": {
+      "sheet_sha256": "0399b87fc02ad8274d630e2691f8ac21c96cf9e92d8d146fc79752e5c8a3a161",
+      "render_sha256": "b0af23d52d0bd9c77bae1a1d9cf7fc608f13b783b6285684e289306bbdc5222a",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "york43@25": {
+      "sheet_sha256": "f273b8356d314d2e844c7012bd0b0caf988cf9daf703cccb4442b2fffeb6fd81",
+      "render_sha256": "298328c5fa01ae206d9c6cced15ac4e63bb9aba2b23482048e2f25e1094a7db2",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "york43@26": {
+      "sheet_sha256": "36ddf950efb789aef0e00b6575e8c486bc6a46e53cda5bd8bee9385cc1f986f8",
+      "render_sha256": "b40176573713865d4e3d8600d58c4e726c0284c4ced57d9d8811b9b70cf6eaed",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "york43@27": {
+      "sheet_sha256": "f32d25542b130942488ea860c2e4dd82fdfa52e92f3d9a3acbec01f21ebae430",
+      "render_sha256": "6b6624fbac9d544c1d966e64f85eac46cd230603e164bb18de7f3ee0512f9baf",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "uk",
+      "review": "Historic illustration. No visible record wording or selected metric figure. Do not infer measurements from the sketch or caption."
+    },
+    "nz43a@88": {
+      "sheet_sha256": "02311b89240af47b23b09993f30b71738e5ba0b861242e4e3441e02e7e7711ab",
+      "render_sha256": "cc2b091563298778645e1ffac306232cebf97f1836b23685ebc4d4c56dfa5ccd",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            554,
+            634
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@89": {
+      "sheet_sha256": "0fc541e5a767d32a19d238e785bafcf31a57e5ad62768cf340fae2085ec84da7",
+      "render_sha256": "8236cb7e7d03202b307a93e3a06b4dd13cc771b7ab834f63bd68537fffa16dfb",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@90": {
+      "sheet_sha256": "9efa88c39f04fbeb80d5f8cddac513de394a9ddcd221e3e47b9afed7d3dda933",
+      "render_sha256": "721a773df48e22f4cdf5f7b343e14b756d93d2b72801b0eb4a69a468c496d81b",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@91": {
+      "sheet_sha256": "2364046a7556c10f05472fb4c36bdd76639fcbd12b77125ff89d4993a1376ee7",
+      "render_sha256": "bbbc75968b40e3d572b672c7bd6c4aa09739d2258cf6f2092e2fdd2188b12e3e",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            644,
+            769
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@92": {
+      "sheet_sha256": "2d640ea2ca06ecf1cb739c7c3825fed4b85fb187b98110ab0e9c94b4e5d0c895",
+      "render_sha256": "6157d815a43a9f23242b3775a1892d06a882a0060c9d5955b592dbf33b310506",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@93": {
+      "sheet_sha256": "12d9fd5d07570dadd9fce8e454bd709a5e6cba8cb8eb3c2bd24143a443ffc9cf",
+      "render_sha256": "f841104c39254a81a2689dc004154936a5937e64d963082be2820988ef9f5eca",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            650,
+            776
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_duplicate",
+      "review": "Another reproduction of page 91. Score the stamp separately and exclude from the seven imperial controls.",
+      "duplicate_of": "nz43a@91"
+    },
+    "nz43a@94": {
+      "sheet_sha256": "367a1538a3cbbe4f4e7e082cdb29e12efaf4227f2ce76fe4402c70f55c6c3f7b",
+      "render_sha256": "5e068d1b114015f6630436dc9c2fe599158d4da58225049437374a27964853ed",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            578,
+            764
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@95": {
+      "sheet_sha256": "1ce51239929566cad3da7827b238ebe8484998e58e5a458ef7a27b49a7cd96db",
+      "render_sha256": "d4d6796607e3b6a424bbbb1cde62d726ce56995f8da8863e31a28092bdc131f3",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_imperial",
+      "review": "Imperial sheet. No metric dimensions, even with a metric scale bar. Omit multiple or unclear identifier systems."
+    },
+    "nz43a@96": {
+      "sheet_sha256": "bc3f9ea906b219c86833cfef64802fd91619174300531ff18db5bd462ec35856",
+      "render_sha256": "3432a39776c0f0970fba28cbc4a39b655156058feadc6dcd60faf8c9e8936119",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "20",
+          "centre": [
+            730,
+            710
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_metric",
+      "review": "Standard sloping-end truss. Score only the explicitly labelled washer figure. Do not infer a diameter or thickness. The sheet warns against contract use."
+    },
+    "nz43a@97": {
+      "sheet_sha256": "18755a7c488982d927c10d868f5431b8e3d7d85196f6769ea5af3f4beae00f13",
+      "render_sha256": "fc1e51889dfb1319ba565cc669c3a173b5a394d712b8d5687893bc497f3a737a",
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            706,
+            276
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            162,
+            721
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            355,
+            724
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "2",
+          "centre": [
+            723,
+            704
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_metric",
+      "review": "Four clearly printed millimetre plate thicknesses. Exclude an unclear digit pair, masses, hole dimensions and member numbers."
+    },
+    "nz43b@72": {
+      "sheet_sha256": "9f113a143f55d4c08dff5639722cb66ff777257c7d17dacba67578945525a6fd",
+      "render_sha256": "556345625a8fccd15095b1cdd0a79e2bf13e4666e31baf2ab039ef6f6b8e8487",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            89,
+            456
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            122,
+            456
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            97,
+            519
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            104,
+            531
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            111,
+            542
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            404
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            557
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            925,
+            913
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_plan",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension."
+    },
+    "nz43b@73": {
+      "sheet_sha256": "772977a819993219f7c4781a9128a4bfeecaced9f99c29c99e6e4613ab59337a",
+      "render_sha256": "98aa67dc06b23e442d063d14e3d06982bf415604a88fae28a770a95b90b4df9c",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            91,
+            454
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            124,
+            454
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            99,
+            518
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            106,
+            530
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            113,
+            541
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            402
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            563
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            925,
+            922
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@74": {
+      "sheet_sha256": "e260d0e9d6d50af01e0d7e973e66b96153b7999fb7bdbda143ed4117aaea9561",
+      "render_sha256": "f98f31f2289f97d05209abb05149bcdb56627a6943ce9273b8d5842a1f0590e6",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            90,
+            456
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            123,
+            456
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            98,
+            520
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            105,
+            532
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            112,
+            543
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            404
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            562
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            925,
+            920
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@75": {
+      "sheet_sha256": "30cec71718d40291a388c55dc77d45ea5baa948a45f4a1aea808087b5524fb21",
+      "render_sha256": "3884ea3eb53f0176f1735305b216f0a8bc1a5711fd46d857342eb418f876bcb2",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            89,
+            461
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            122,
+            461
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            97,
+            524
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            104,
+            536
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            111,
+            547
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            409
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            560
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            927,
+            912
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@76": {
+      "sheet_sha256": "d3ffa08fb8bc62afbe8f1a38bc9d3f515c53ead1e830e39410c7fa358c1b598b",
+      "render_sha256": "7aa6c5b5ad817406a2f724d550d76b13e6ec3b345a7608948bb0a6ea227a5267",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            89,
+            462
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            122,
+            462
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            97,
+            525
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            104,
+            537
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            111,
+            548
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            410
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            561
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            927,
+            912
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@77": {
+      "sheet_sha256": "17f7393736646cb595e341cd7f297d929a8b35c80ec940c55ad5d74ed5ecf4a9",
+      "render_sha256": "c92c345a1a7cdd3e39bcabac3c486f290f958e18f5a2e645869d1863657c25fa",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            90,
+            460
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            123,
+            460
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            98,
+            523
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            105,
+            535
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            112,
+            546
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            408
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            560
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            928,
+            912
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@78": {
+      "sheet_sha256": "9aa8402901e0202979ad0a0b256d9510758a677d46222aa04c583151b1c86f33",
+      "render_sha256": "ec43c844fe6cf321e1cf8dac50bf3035b4e29254f98d7b0b3d715b5aac8bdeca",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            90,
+            457
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            123,
+            457
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            98,
+            520
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            105,
+            532
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            112,
+            543
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            405
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            555
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            928,
+            902
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@79": {
+      "sheet_sha256": "389e31de8d0ec8058fb6c31c9d90a34e74bbe9d76c8336a674276a115a071da5",
+      "render_sha256": "cd950300dac2afae733957076d2d627c00651bc072d22676c215d3539f24d068",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            90,
+            456
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            123,
+            456
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            98,
+            519
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            105,
+            531
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            112,
+            542
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            404
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            553
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            929,
+            902
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@80": {
+      "sheet_sha256": "35df1ebd2b0eb76028fe0e24654a1951cb55f034ce9a0102531ef6264ca58c89",
+      "render_sha256": "646090bf130e57c2c6cfc99949acbbbc30f31746bef5457ccd349bf3bcfc9912",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            90,
+            457
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            123,
+            457
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            98,
+            520
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            105,
+            532
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            112,
+            543
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            405
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            554
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            928,
+            902
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@81": {
+      "sheet_sha256": "5234cb29a8c199792f60fa7132f9bc4763450de56e7be213ce76376241946ebd",
+      "render_sha256": "e41dd9d49ced34d752dc1bfc67191f671a6d0383c770fa23049661ffa7b22afb",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            91,
+            458
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            124,
+            458
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            99,
+            521
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            106,
+            533
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            113,
+            544
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            406
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            555
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            929,
+            903
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@82": {
+      "sheet_sha256": "974fdfbfe9b9bb8788d89945312d1d27dddf7b2a0dd9148e26abf180def8e3ce",
+      "render_sha256": "3e7464d7c7e8db492068a68dc1d6d99481d6ba11c74b22da85414e43ff043564",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            91,
+            460
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            124,
+            460
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            99,
+            523
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            106,
+            535
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            113,
+            546
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            199,
+            408
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            556
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            930,
+            903
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    },
+    "nz43b@83": {
+      "sheet_sha256": "6ce7eed76c9d7a042be4d606aef89f84211c9770e3b709964124bbd6c7657d96",
+      "render_sha256": "f54a9c1d63b39ae33c07ac86f2a22336a3560a79f648c5521c75c8e7326814e2",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9144",
+          "centre": [
+            74,
+            462
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18288",
+          "centre": [
+            107,
+            462
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "15680",
+          "centre": [
+            82,
+            524
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "21440",
+          "centre": [
+            89,
+            536
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "27200",
+          "centre": [
+            96,
+            547
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2880",
+          "centre": [
+            187,
+            410
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "365760",
+          "centre": [
+            547,
+            560
+          ]
+        }
+      ],
+      "drawing_id": "5640199-SE-010",
+      "revision": "AB",
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            939,
+            919
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [],
+      "group": "nz_annotations",
+      "review": "One marked-up plan. Check the rounded AS BUILT frame, not the issue history or disclosure watermark. Two spans, three unassigned distances, module length and approximate overall bridge length. The latter is qualified, not a surveyed dimension.",
+      "duplicate_of": "nz43b@72"
+    }
+  }
+}
