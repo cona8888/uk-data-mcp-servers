@@ -1,0 +1,254 @@
+{
+  "files": {
+    "inspect30x0": {
+      "url": "https://assets.publishing.service.gov.uk/media/5d14c41be5274a0662da52bf/General_Inspection_2018_-_River_Great_Stour__Old__-_05.09.2018.pdf",
+      "caption": "Highways Agency, Great Stour inspection",
+      "kind": "drawing",
+      "pages": [
+        30
+      ],
+      "total": 32,
+      "bytes": 1560584,
+      "sha256": "d701911477667258a2a8815ee0346eaaca670327e1dc7f7bd910e74d6fbece6c"
+    },
+    "inspect30x1": {
+      "url": "https://assets.publishing.service.gov.uk/media/5ee07f63d3bf7f1eb2043f0a/Claydon_IC_North_-_General_Inspection_Report_-_Dec_2018.pdf",
+      "caption": "Highways Agency, Claydon inspection",
+      "kind": "drawing",
+      "pages": [
+        36
+      ],
+      "total": 38,
+      "bytes": 1281739,
+      "sha256": "07300d3125cf2c20c9f018009c4dfd4706a44522d0a82f05893c6741bb341b9e"
+    },
+    "westley30": {
+      "url": "https://planning.warwickshire.gov.uk/swiftlg/MediaTemp/7892-19241.pdf",
+      "caption": "Warwickshire, existing bridge drawings",
+      "kind": "drawing",
+      "pages": [
+        55,
+        56
+      ],
+      "total": 61,
+      "bytes": 4571937,
+      "sha256": "3d4cfb0b6c4ce65f7fa50f0f84643ba99ca15ac976f87921ca24cc6cee652e55"
+    },
+    "lyin30": {
+      "url": "https://www.gloucestershire.gov.uk/media/4gydm132/b976-lydbrook-rail-bridge-principal-inspection-2016.pdf",
+      "caption": "Gloucestershire, Lydbrook rail bridge inspection",
+      "kind": "drawing",
+      "pages": [
+        15
+      ],
+      "total": 110,
+      "bytes": 6130000,
+      "sha256": "861f73c13a09b7a6367130605d63b001ef5f38a62aaa0c7e32e179c566c6dd9e"
+    },
+    "ely30": {
+      "url": "https://eastcambs.gov.uk/sites/default/files/2024-11/Ely-Littleport%20Feasibility%20Study%202024%20reduced.pdf",
+      "caption": "East Cambridgeshire, Ely to Littleport feasibility study",
+      "kind": "drawing",
+      "pages": [
+        84
+      ],
+      "total": 84,
+      "bytes": 9823844,
+      "sha256": "2b7fa60b2cdd69f7086275e076f04e09146fe1640b58b0aee5a3cd1c02324ab4"
+    },
+    "conn30": {
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2026/03-a/foi-202500499779/documents/eir-202500499779---information-released---binder-2---part-1/eir-202500499779---information-released---binder-2---part-1/govscot%3Adocument/EIR%2B202500499779%2B-%2BInformation%2Breleased%2B-%2BBinder%2B2%2B-%2BPart%2B1.pdf",
+      "caption": "Scottish Government, Connel Bridge",
+      "kind": "drawing",
+      "pages": [
+        74,
+        75
+      ],
+      "total": 83,
+      "bytes": 12458404,
+      "sha256": "837413c31719d2e369a8b5f5aff8ade3d73f7ce77f871c5d807008b872223be7"
+    }
+  },
+  "targets": {
+    "inspect30x0@30": {
+      "sheet_sha256": "aee0dc231e529e19b35e9cb66425c7039ecf31e7d76fedcc27637508f7507d76",
+      "render_sha256": "5fc25c5e512e85e182f37043203db2e05377a8297f6a38d219d44ee4810d44f8",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision",
+        "as_built"
+      ],
+      "review": "Sideways reduction. Leave blurred fields unscored. Check all returned figures, identifiers and marks against the image."
+    },
+    "inspect30x1@36": {
+      "sheet_sha256": "9a72b7ff959f1545ea4e2ace35de8f3961aefa59a24763d060b68a12f40e9660",
+      "render_sha256": "103fd137e3a50917c7884ca36642c0ad51630855e06c694ea912d2148a376f1b",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision",
+        "as_built"
+      ],
+      "review": "Sideways reduction. Leave blurred fields unscored. Check all returned figures, identifiers and marks against the image."
+    },
+    "westley30@55": {
+      "sheet_sha256": "f2cde650091f62d3375e2b0de252afd11ef7603193eff44a43c83bdb3382450f",
+      "render_sha256": "e382741aaca01bc092ec0961227100aa8108ef985049ea5386ad174fd9dd29c5",
+      "dimensions": [],
+      "drawing_id": "CM 244/1/10-12/1b",
+      "revision": null,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            256,
+            846
+          ]
+        }
+      ],
+      "as_built": false,
+      "ungraded": [
+        "revision",
+        "as_built"
+      ],
+      "review": "Stoneleigh Interchange. Score the printed number exactly. Check the as-constructed amendment separately. Do not infer the current issue from the suffix."
+    },
+    "westley30@56": {
+      "sheet_sha256": "3a8bf7860ee4c1a973f369e3266ffe26dd2eab536b6135e96e02686b02e174c8",
+      "render_sha256": "3125d9f65d6d459833b448ff00527d96d1b27e2288054a6b50c3f1b35114c18c",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision",
+        "as_built"
+      ],
+      "review": "Westley Bridge. Faint number and imperial detail. Check for unsupported metric readings."
+    },
+    "lyin30@15": {
+      "sheet_sha256": "95ac737b23f829aa3dcc8cacbf63a79c74256d5dfa82e1ca6e8bfd35352a9e18",
+      "render_sha256": "71d99ebdfb36b6363792282f9f2561928640c9c7c42cb0ca0b1c551180c95a6f",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "No unit reference on the eight span figures. Withhold millimetres. Previously sampled bridge."
+    },
+    "ely30@84": {
+      "sheet_sha256": "8c6ca1de0a35b149149b7d8c45fd8b86049435d53c98fa81d7b5b5d2e718b84a",
+      "render_sha256": "d66c3333dc3a4629728edbfde50ea32ab13edfa9c5f9c34c4cc3cd2d1cc6e070",
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            344,
+            212
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            52,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            678,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            581,
+            361
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            139,
+            531
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            159,
+            571
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            284,
+            777
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            373,
+            797
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            358,
+            845
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Concept only. The channel width is indicative. Parapet heights show minimums and the path narrows at both ends. Count occurrences separately."
+    },
+    "conn30@74": {
+      "sheet_sha256": "bb8587e9226b5c245aa663c390ffbb7df59915327fa19451294b892bbb0ba6df",
+      "render_sha256": "7a00f430d938d2b155f47195bd04386ebba707cc034f2517bce4ebc3ac721862",
+      "dimensions": [],
+      "drawing_id": "22/NW/1203/082/002",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "review": "Check chainages, bay numbers and revision. No located measurements selected."
+    },
+    "conn30@75": {
+      "sheet_sha256": "057a3a5f3f7f7db52f75908bfee66c82c498c60a28255784f8dc5824164e202a",
+      "render_sha256": "6eeae1f29c4d2af767623c0749e8a80439f069aa949d52e448222b7fe4d4948e",
+      "dimensions": [],
+      "drawing_id": "22/NW/1203/082/003",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "review": "Check chainages, bay numbers and revision. No located measurements selected."
+    }
+  }
+}
