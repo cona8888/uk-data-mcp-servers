@@ -81,17 +81,42 @@ def test_archive_comparison_binds_the_code_and_preserves_first_exposures():
     files = data["archive"]["retest"]["archive_modules"]
     assert files == data["archive"]["further"]["archive_modules"]
     assert files == data["archive"]["rail_retest"]["archive_modules"]
-    for module, sha in files.items():
+    replay = archive.load(archive.REPEAT_FILE, archive.REPEAT_LOCK)
+    current = replay["default"]["archive_modules"]
+    assert files.keys() == current.keys()
+    assert {k.split(".")[-1] for k in files if files[k] != current[k]} == {
+        "_archive_worker", "_report_insets", "_short_stamp", "_survey_figures"
+    }
+    for module, sha in current.items():
         path = Path(__file__).resolve().parents[1] / "src" / (module.replace(".", "/") + ".py")
         assert sha == hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     for text in ("source_text", "preview_png", "pdf_base64"):
-        assert text not in json.dumps(data)
+        assert text not in json.dumps([data, replay])
     refs = [archive.targets(k) for k in archive.GROUPS]
     assert len({v["render_sha256"] for group in refs for v in group.values()}) == 49
     assert not any("cairn30@244" in group for group in refs)
     assert len({v["sheet_sha256"] for group in refs for v in group.values()}) == 49
     with pytest.raises(ValueError):
         archive.insets.manifest(True, True)
+
+
+def test_archive_replay_keeps_both_gains_and_losses():
+    replay = archive.load(archive.REPEAT_FILE, archive.REPEAT_LOCK)
+    report = archive.compare_repeat(replay)
+    assert sum(v["after"]["sheets"] for v in report.values()) == 327
+    assert not any(v["after"]["grades"].get("stopped") for v in report.values())
+    assert {k for k, v in report.items() if v["changed_sheets"]} == {"diagrams", "records"}
+    assert report["records"]["changed_sheets"] == ["nz43a@88", "nz43a@91", "nz43a@93"]
+    assert report["records"]["after"]["grades"]["stamp_hit"] == 3
+    retest = report["diagrams"]
+    assert retest["before"]["matched"] == 19
+    assert retest["after"]["matched"] == 65 and retest["after"]["returned"] == 70
+    assert retest["after"]["notes"] == retest["after"]["sheets_with_figures"] == 19
+    assert len(retest["gains"]) == 47 and retest["losses"] == [("cairn30@269", 13)]
+    assert archive.targets("diagrams")["cairn30@269"]["dimensions"][13]["value_mm"] == "200"
+    replay["rail"]["archive_modules"]["unknown"] = "other"
+    with pytest.raises(ValueError, match="Mixed archive readers"):
+        archive.compare_repeat(replay)
 
 
 @pytest.mark.parametrize(

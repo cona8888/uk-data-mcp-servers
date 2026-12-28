@@ -19,9 +19,11 @@ require, insets = marks.require, marks.insets
 RECORD = study.c.EVIDENCE / "bridge-small-drawings-2026-12-28.json"
 LOCK = "d71bc75c3de7bf72ffe5914761606cb250b6092192c8fee283bb093c875a41af"
 GROUPS = {"insets": (False, False), "rail": (True, False), "diagrams": (False, True)}
-CONTROLS = {"records": (False, False, True)}
+CONTROLS = {"records": (False, False, True), "addendum": (False, False, False, True)}
 CONTROL_FILE = study.c.EVIDENCE / "bridge-record-check-2026-12-28.json"
 CONTROL_LOCK = "259d27aefd79cb9e13917f7a8f15fefeab3969e07d1997d2c5759e5c23ccc3e6"
+REPEAT_FILE = study.c.EVIDENCE / "bridge-archive-repeat-2026-12-28.json"
+REPEAT_LOCK = "8b1c45baf24410465152f2937fbde88ca42e30d02b114e04aeadfd60272b97a5"
 CASES = {
     "first": 168,
     "dense": 168,
@@ -36,7 +38,7 @@ CASES = {
 }
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=12)
 def targets(panel):
     if panel in CONTROLS:
         return insets.manifest(*CONTROLS[panel])["targets"]
@@ -170,16 +172,17 @@ def compare(record):
     return report
 
 
-def compare_records(record):
+def compare_records(record, panel="records"):
     """Keep the second copy and annotated exposures apart from different drawings."""
-    sheet = record["standard"]["records"]
-    standard(record["standard"], CONTROLS)
+    require(panel in CONTROLS and list(record["standard"]) == [panel], "Wrong control")
+    sheet = record["standard"][panel]
+    standard(record["standard"], {panel: CONTROLS[panel]})
     run = record["archive"]
-    require(run["transport"] == "stdio" and list(run["sets"]) == ["records"], "Wrong run")
+    require(run["transport"] == "stdio" and list(run["sets"]) == [panel], "Wrong run")
     require(run["reader"]["reader_sha256"] == study.u.MICROFILM_READER, "Wrong reader")
-    group = run["sets"]["records"]
-    panel_score("records", group)
-    refs = targets("records")
+    group = run["sets"][panel]
+    panel_score(panel, group)
+    refs = targets(panel)
     output = {}
     for name in sorted({v["group"] for v in refs.values()}):
         selected = {k: {**v, "ungraded": []} for k, v in refs.items() if v["group"] == name}
@@ -187,7 +190,9 @@ def compare_records(record):
         for side in ("before", "microfilm"):
             rows = {k: sheet[side]["rows"][k] for k in selected}
             result[side] = insets.grade(rows, {"targets": selected})
-            result[side]["stamp_targets"] = sum(v["as_built"] is True for v in selected.values())
+            result[side]["stamp_targets"] = sum(
+                any(m["kind"] == "stamp" for m in v["marks"]) for v in selected.values()
+            )
             result[side]["located_stamps"] = sum(
                 "stamp" in v["mark_matches"] for v in rows.values()
             )
@@ -203,6 +208,52 @@ def compare_records(record):
     return output
 
 
+def matched_points(rows):
+    return {
+        (sheet, point["matched_index"])
+        for sheet, row in rows.items()
+        for field in ("figures", "widths")
+        for point in row.get(field, [])
+        if point["matched_index"] is not None
+    }
+
+
+def compare_repeat(replay):
+    """Compare like for like on sheets seen before the closer scan pass."""
+    runs = load()["archive"]
+    prior = {
+        "default": runs["retest"],
+        "rail": runs["rail_retest"],
+        "diagrams": runs["further"],
+        "records": load(CONTROL_FILE, CONTROL_LOCK)["archive"],
+    }
+    require(replay.keys() == prior.keys(), "Missing repeat")
+    modules = replay["default"]["archive_modules"]
+    require(len(modules) == 6, "Incomplete archive reader")
+    results = {}
+    for key, previous in prior.items():
+        now = replay[key]
+        require(now["archive_modules"] == modules, "Mixed archive readers")
+        require(now["reader"] == previous["reader"] and now["transport"] == "stdio", "Wrong run")
+        require(now["sets"].keys() == previous["sets"].keys(), "Different sets")
+        for name, group in now["sets"].items():
+            before = previous["sets"][name]
+            old = panel_score(name, before)
+            new = panel_score(name, group)
+            a = matched_points(before["rows"])
+            b = matched_points(group["rows"])
+            results[name] = {
+                "before": old,
+                "after": new,
+                "gains": sorted(b - a),
+                "losses": sorted(a - b),
+                "changed_sheets": sorted(
+                    k for k, row in group["rows"].items() if row != before["rows"][k]
+                ),
+            }
+    return results
+
+
 def load(path=RECORD, lock=LOCK):
     raw = path.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(raw).hexdigest() == lock, "Archive receipt changed")
@@ -212,8 +263,25 @@ def load(path=RECORD, lock=LOCK):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--records", action="store_true", help="Separate UK and NZ controls")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--records", action="store_true", help="Separate UK and NZ controls")
+    choice.add_argument("--repeat", action="store_true", help="Compare archive reader versions")
     args = parser.parse_args()
+    if args.repeat:
+        report = compare_repeat(load(REPEAT_FILE, REPEAT_LOCK))
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+            return
+        print("Archive replay   sheets  changed  exact before / after   gained   lost   stamp hits before / after")
+        for name, diff in report.items():
+            a, b = diff["before"], diff["after"]
+            print(
+                f"{name:15} {b['sheets']:>6}  {len(diff['changed_sheets']):>7}"
+                f"  {a['matched']:>5} / {b['matched']:<5} of {b['positions']:<4}"
+                f" {len(diff['gains']):>5} {len(diff['losses']):>6}"
+                f"   {a['grades'].get('stamp_hit', 0):>7} / {b['grades'].get('stamp_hit', 0)}"
+            )
+        return
     if args.records:
         report = compare_records(load(CONTROL_FILE, CONTROL_LOCK))
         if args.json:
