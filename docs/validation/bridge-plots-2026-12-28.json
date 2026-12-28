@@ -1,0 +1,744 @@
+{
+  "files": {
+    "b57_001": {
+      "url": "https://www.transport.gov.scot/media/24906/j10568c-b001.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 001.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 1143142,
+      "sha256": "189991b248adbaf660672c9ecc4dcf6756babb7f8300219585c74e16c46c5f8d"
+    },
+    "b57_002": {
+      "url": "https://www.transport.gov.scot/media/24907/j10568c-b002.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 002.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 1142258,
+      "sha256": "8e5e54ff6362b23f6913a720d0d80644b925df39bbab8c6bc658b47c3dfd6a34"
+    },
+    "b57_011": {
+      "url": "https://www.transport.gov.scot/media/24908/j10568c-b011.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 011.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 1031441,
+      "sha256": "e6127cbcd47fa8292dac5136622de0e930ebeaf3ac4f595cb6985f16c4845bfd"
+    },
+    "b57_012": {
+      "url": "https://www.transport.gov.scot/media/24909/j10568c-b012.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 012.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 1111204,
+      "sha256": "229877a98af03c379d64a2405bf10deeb4d1e0b0400134b831987af2c73266d9"
+    },
+    "b57_013": {
+      "url": "https://www.transport.gov.scot/media/24910/j10568c-b013.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 013.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 1022889,
+      "sha256": "fb24aee282ce833469dbff032b01e5dcee57da58250f7e44cba768eb3f02a58e"
+    },
+    "b57_021": {
+      "url": "https://www.transport.gov.scot/media/24911/j10568c-b021.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 021.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 465022,
+      "sha256": "9b75f975bc5eeedbd1cb78e58629beca59a19b1ea713e5b27a69b8b8fbbc7e0f"
+    },
+    "b57_031": {
+      "url": "https://www.transport.gov.scot/media/24912/j10568c-b031.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 031.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 465276,
+      "sha256": "d448af3490775742cb7bd6549b40e6f5a8bcef142373eaaa1cf07ff98fa33844"
+    },
+    "b57_101": {
+      "url": "https://www.transport.gov.scot/media/24913/j10568c-b101.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 101.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 699048,
+      "sha256": "56d969f6ae376bc8fd13ad03bc64101e15a49077565fec733147076a5a60e096"
+    },
+    "b57_111": {
+      "url": "https://www.transport.gov.scot/media/24914/j10568c-b111.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 111.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 458987,
+      "sha256": "b3a3b8d2d27840ce8cd27463e8178ecc6f7cd79994d5f4c49c262d16b7f968db"
+    },
+    "b57_112": {
+      "url": "https://www.transport.gov.scot/media/24915/j10568c-b112.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 112.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 242600,
+      "sha256": "dac13baf67fa6df4e3d60d6121217f10e4e293e5d6054c89c5670b52044556ac"
+    },
+    "b57_113": {
+      "url": "https://www.transport.gov.scot/media/24916/j10568c-b113.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 113.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 237740,
+      "sha256": "ac9f549ddf7b73861e761f9345bb9b05516b57c22a3610b6b1027550066a9da1"
+    },
+    "b57_201": {
+      "url": "https://www.transport.gov.scot/media/24917/j10568c-b201.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 201.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 282452,
+      "sha256": "f8147ff0f04e2cb291ff8106b8bc194e3cdb6d5988bc60ed9f5c0c6a5fd72a0d"
+    },
+    "b57_202": {
+      "url": "https://www.transport.gov.scot/media/24918/j10568c-b202.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 202.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 276678,
+      "sha256": "d4e1bb73d0905a8615cb800b5cf2abb35acbf66a5ba1766f1668901946f0dc7e"
+    },
+    "b57_221": {
+      "url": "https://www.transport.gov.scot/media/24919/j10568c-b221.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 221.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 288482,
+      "sha256": "a670b76b1cb529fef78cd79b9ca61a9341c65f2d2c7b221b9b47c4ffe3774e32"
+    },
+    "b57_222": {
+      "url": "https://www.transport.gov.scot/media/24920/j10568c-b222.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 222.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 285533,
+      "sha256": "e536e151abd5f06690df06163b51559ed22a33d1ef1005f62bc869eec3de50b5"
+    },
+    "b57_241": {
+      "url": "https://www.transport.gov.scot/media/24921/j10568c-b241.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 241.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 275493,
+      "sha256": "ba5e4f7a924586966c9a04e17f674faf16e419107413a8931d4100273f3d26ce"
+    },
+    "b57_301": {
+      "url": "https://www.transport.gov.scot/media/24922/j10568c-b301.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 301.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 532830,
+      "sha256": "419155bdfb70983e1ddd6f67f0f341247cd79e6c6643aea354cc21d51aa1e69a"
+    },
+    "b57_321": {
+      "url": "https://www.transport.gov.scot/media/24923/j10568c-b321.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 321.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 465981,
+      "sha256": "4b70638aa29c7231de8cd41ab97cba1418f1c4829bf05464af51c3a92851e033"
+    },
+    "b57_341": {
+      "url": "https://www.transport.gov.scot/media/24924/j10568c-b341.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 341.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 473843,
+      "sha256": "c482d7e6571d6efe972f360c6255a229111157e5cb1a7cf8685b83b039fdc2d2"
+    },
+    "b57_342": {
+      "url": "https://www.transport.gov.scot/media/24925/j10568c-b342.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 342.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 538423,
+      "sha256": "8c37c2e85f2f9635865d851d9b604fd9db237fc882fe507a02726a045770faa7"
+    },
+    "b57_401": {
+      "url": "https://www.transport.gov.scot/media/24926/j10568c-b401.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 401.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 357492,
+      "sha256": "ceb01ada840dce65e83c2857d638594d0a722f4f7878ed307511f9aa840ea6fe"
+    },
+    "b57_421": {
+      "url": "https://www.transport.gov.scot/media/24927/j10568c-b421.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 421.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 370529,
+      "sha256": "23c901a47ebd12acd151f3116f65849707182f7336eaf4fa8587e62fd876af64"
+    },
+    "b57_441": {
+      "url": "https://www.transport.gov.scot/media/24928/j10568c-b441.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 441.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 394776,
+      "sha256": "896e065d2661ff369a8fcd347ad2ccc8fbf074e827aca0888bfba30d46ffa217"
+    },
+    "b57_461": {
+      "url": "https://www.transport.gov.scot/media/24929/j10568c-b461.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 461.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 683428,
+      "sha256": "9a40041067bd15188d5dead96719342454b83f6aceec094ad38e273361fe3c67"
+    },
+    "b57_481": {
+      "url": "https://www.transport.gov.scot/media/24930/j10568c-b481.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 481.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 673091,
+      "sha256": "bd5336ce3acbcbdc2240f9c9b467c0175b06cdeeea74370dcfa3b185ad9c7610"
+    },
+    "b57_501": {
+      "url": "https://www.transport.gov.scot/media/24931/j10568c-b501.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 501.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 451790,
+      "sha256": "c1ce9e2d570a8c522ac89839df295ce0e3939ed69cc4f74d23e787690d9aaf2c"
+    },
+    "b57_511": {
+      "url": "https://www.transport.gov.scot/media/24932/j10568c-b511.pdf",
+      "release": "https://www.transport.gov.scot/publication/forth-replacement-crossing-main-crossing-bridge-scheme-assessment-report-development-of-options/j10568c-15/",
+      "caption": "Transport Scotland. Forth Replacement Crossing main crossing scheme assessment. Appendix B. Sheet 511.",
+      "kind": "drawing",
+      "pages": [
+        1
+      ],
+      "total": 1,
+      "bytes": 391736,
+      "sha256": "f389551152d577ee17da73e7654e8f67d65a01b502203532df9d1cf7aa7dad26"
+    }
+  },
+  "targets": {
+    "b57_001@1": {
+      "sheet_sha256": "0bfae768a0b31a2e9a2cea031afc23e6695fe997b8d725b9c13066cbbbc39c7e",
+      "render_sha256": "66b6a1be5594ac38839d2756113d90311b1d09386964c30b7bd9a21eb08ebbe2",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "650000",
+          "centre": [
+            881,
+            879
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/001",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "arrangements",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in the title. Ignore option-dependent cable spacing."
+    },
+    "b57_002@1": {
+      "sheet_sha256": "7e534c64a8f1d282d65a4c0228442eaf1679becdefd289bbd92c8a55597e940a",
+      "render_sha256": "a6866794cab277440b5c84383533349c7fba03c96af756e05b841f49aa5d157c",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "720000",
+          "centre": [
+            881,
+            879
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/002",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "arrangements",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in the title. Ignore option-dependent cable spacing."
+    },
+    "b57_011@1": {
+      "sheet_sha256": "8165275ce407aa19343b6cc1fea21164f8b2855f591db467105d495395cbdc6a",
+      "render_sha256": "18b0679df21b263bbaec2d64591017c0c0e7c43d4d98d0a372b69ae59fb3f0e1",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "660000",
+          "centre": [
+            881,
+            879
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/D/011",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "arrangements",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in the title. Ignore option-dependent cable spacing."
+    },
+    "b57_012@1": {
+      "sheet_sha256": "e2eb0c4b428130a97c094ea938889210b60e5ad5333b8a39308d05ef49cb3fb9",
+      "render_sha256": "9933ad62b3e86b01bb86e5fba8e911f957e543ae479a50e1970d3248f1cfd6ea",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "652000",
+          "centre": [
+            881,
+            879
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/D/012",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "arrangements",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in the title. Ignore option-dependent cable spacing."
+    },
+    "b57_013@1": {
+      "sheet_sha256": "87e5d135d3f7842861585b95d05a6a2ebe4d7734e7b3709f542c1082526598d8",
+      "render_sha256": "fe380e497ddaf61420fc844f44a7b38747261b3d7a5b1b75ec701442469ce1f6",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "720000",
+          "centre": [
+            881,
+            879
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/D/013",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "arrangements",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in the title. Ignore option-dependent cable spacing."
+    },
+    "b57_021@1": {
+      "sheet_sha256": "71e3670ead64a3f51d6bde6bc74f7d862206f4d87bc2d49f8348de2f704d5892",
+      "render_sha256": "a4d3d15b722a2506b0dbcce47f3f353c59bfcbbc7c0dc1e158a286b50d8af4a0",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/021",
+      "revision": "2",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_031@1": {
+      "sheet_sha256": "254635d4b165d732b4d452e2dd88a0b0b5f1b0b36ef5287250769bdea18f1940",
+      "render_sha256": "1c14d60fdab34522e343c5b6953b3b40aad477c771c87a2878ffc8c894d536db",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/031",
+      "revision": "2",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_101@1": {
+      "sheet_sha256": "35e0c5e72555d3d7d1c2b48ecf89659d646c8b29b0f42a8b30b9878761766a67",
+      "render_sha256": "0954b7b9bd033610b26e40788b8a0a0a8b116c853424bdb6039b991b791e2444",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/101",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_111@1": {
+      "sheet_sha256": "646aaea96c0c9378d8d0c4a698cbe1f300ab5c7c3883e8494aaa2ee0fbc148a1",
+      "render_sha256": "f57d622e320758efef269e731d476f2f31b9785632d79d4f45f60b50f0333974",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/111",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_112@1": {
+      "sheet_sha256": "99963dda87088ee0abea0be6a221d699bc04a8997652fb8e3103b6add50ef064",
+      "render_sha256": "a71148ffdf1eac2b6e08553b4190010effe6769f1d7ce89b2d26d140cb474e8d",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/112",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_113@1": {
+      "sheet_sha256": "2531967dbe6b266b5a22ae981795c97e18519d30dfede68ee1c4c1ddccc7ecec",
+      "render_sha256": "77afd5546cfbd615c8cb952ff502e2c94a76af52b643621bf1fe9485ca766335",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/113",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "deck",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_201@1": {
+      "sheet_sha256": "576b0efc76f8e89c0e94ab4f0f6edcb8b7e7be92f60e3601cf8b999dba4e1aeb",
+      "render_sha256": "bfe69b4ca308dfd4a3c02ad59bdcc3a37a444a8da5af2608e9ada1918c414ac9",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "650000",
+          "centre": [
+            911,
+            57
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/201",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "towers",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in note 1. Note 2 refers to another drawing."
+    },
+    "b57_202@1": {
+      "sheet_sha256": "5329b873fd3c21a035807a512ead3cab8dbdf5f5432317c38050ac1e74021ad9",
+      "render_sha256": "e9e9c75f4db4d3b2de4f4549d608f59891d6464d4eb5ee3dd821ff1621349e47",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "650000",
+          "centre": [
+            911,
+            57
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/202",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "towers",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in note 1. Note 2 refers to another drawing."
+    },
+    "b57_221@1": {
+      "sheet_sha256": "de2286727f8c6a1e9ef93e4a29e21e8cd05678740bb509d5a83d346699cbcb7b",
+      "render_sha256": "2d4307c3026cc5954d756a4c69e63d03da726bed0ecd0791e9eda46efd334469",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "650000",
+          "centre": [
+            911,
+            57
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/221",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "towers",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in note 1. Note 2 refers to another drawing."
+    },
+    "b57_222@1": {
+      "sheet_sha256": "71ef04bf03f5882872c5ea785a309a537f5c5fd6e535b730946b4f05cdd7cd41",
+      "render_sha256": "37759c0b147147c922a153b9309ec7cbb0b857f346563dcb4a2e6c5c1732fc70",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "650000",
+          "centre": [
+            911,
+            57
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/S/222",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "towers",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in note 1. Note 2 refers to another drawing."
+    },
+    "b57_241@1": {
+      "sheet_sha256": "8f5c88b481692c635d7670b0b4087843f0fab870c24935ed1b867010736e5e50",
+      "render_sha256": "121a755b03396958a10bb749732b382079fa1018b807930bd35578639971004f",
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "660000",
+          "centre": [
+            907,
+            57
+          ]
+        }
+      ],
+      "drawing_id": "FRC/C/076/D/241",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "towers",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. One explicit main span in note 1. Note 2 refers to another drawing."
+    },
+    "b57_301@1": {
+      "sheet_sha256": "15965d2688f837bf9da42dde3753119e493e3b22eeb457de2cae4d7cd4a5fc72",
+      "render_sha256": "700018029ef3c7e43571b23e1f255fe7b8e7261e0d94b1e1829408afe7e9ec1d",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/301",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "approach",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_321@1": {
+      "sheet_sha256": "70721c69b0fac87e33996fa53384cf7a40a95b143bc7fdeb4f6d10436d9680d7",
+      "render_sha256": "d436110ef93ccb58df5aefc7c4fba5261577508fedee15c2a2da132fc180d601",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/321",
+      "revision": "1",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "approach",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_341@1": {
+      "sheet_sha256": "d4b5866ef4fb331125512ffb08cbcc9d57ca2e98a31778bb790ec0e9e64a7c07",
+      "render_sha256": "abb982b25ee360d99e35cf253d69ca76711fc2b1cd30ef0e67509d2b1182e4bf",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/341",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "approach",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_342@1": {
+      "sheet_sha256": "5c97ff4009b5e77c9280fae77a89fd0dd84ce83276c156c5c83bc552c618b21a",
+      "render_sha256": "789d122c846c12b2a068b4a4d508eb00d283ae993c46bacf936e0baf937b57cb",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/342",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "approach",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_401@1": {
+      "sheet_sha256": "4b479841cc6e77b29d6a7dc753c62da81054b352bc5f5c80374b4e3e3079143c",
+      "render_sha256": "862cd6cb424402a40c3d84de95c150c1a388f2d786007499780c344e2439ba95",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/401",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "foundations",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. Indicative strata and conditional pile counts are not measured lengths."
+    },
+    "b57_421@1": {
+      "sheet_sha256": "04f7a99a84e5833e6ae8b3275214786c1cad1e725fdf99257c1c70d7b08f462b",
+      "render_sha256": "9457d68c36ba3252bb9b34d9a9bdffd35672578bb87b4fad419e9de0a2bc3493",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/421",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "foundations",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. Indicative strata and conditional pile counts are not measured lengths."
+    },
+    "b57_441@1": {
+      "sheet_sha256": "c7e4c661556df7aed49ecd1d1075a43473d12807cec9fd22fc02d8409460850c",
+      "render_sha256": "7b30493961489ef9210f139f38ea4a97098fec61d17b57263c87f6d8277c9280",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/441",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "foundations",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code. Indicative strata and conditional pile counts are not measured lengths."
+    },
+    "b57_461@1": {
+      "sheet_sha256": "49af8572f23789888dd6f1bee3f8aa70b1097f12764af28c0f8da05e390420fb",
+      "render_sha256": "ea576823706cb67a71bc7754a615330420df31fc1c39fcc299797d5527df7684",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/461",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "foundations",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_481@1": {
+      "sheet_sha256": "cf9539179b144fb06c85a7f26a599d0e37932e7ea70db8bd2332b2b776e6db9b",
+      "render_sha256": "cd80a669d633d49d5f7fcd36aff0f40056949c7b135b5bd282715a9ef6aa6fd9",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/481",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "foundations",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_501@1": {
+      "sheet_sha256": "d081aa20351826a431a3b17d61cb2c4b94aba18ca9025909114759fa075c4675",
+      "render_sha256": "c5730c57774dfa0435a7ae14d34f14227a6d13dc88102a7fe4ec9b5b89b316da",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/S/501",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "access",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    },
+    "b57_511@1": {
+      "sheet_sha256": "b70f782618411ebdf8d96b918b789138ec07a67eacaaa7b95135d1798bc9f578",
+      "render_sha256": "af0679d803945da2239b045c9b502f9c2a860f49ce070ccdf707568cd0b63a0a",
+      "dimensions": [],
+      "drawing_id": "FRC/C/076/D/511",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "access",
+      "review": "Preliminary option. Confirm the full code in the top left and lower right, including S or D. Use only the lower Rev cell. Exclude bare numbers, scales, ranges, coordinates, levels and the client code."
+    }
+  }
+}
