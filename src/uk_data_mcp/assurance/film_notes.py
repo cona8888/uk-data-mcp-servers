@@ -231,6 +231,49 @@ def _caption(api, image, box, n, scales, *, narrow=False):
         return "height", "Height", before
 
 
+def _bounded_rule(image, box):
+    """Return the ink between two extension lines, without assigning a feature.
+
+    A label can be off centre on a narrow detail. Require a thin connected
+    stroke below the entire annotation, arrow strokes near both ends and a
+    transverse rule through each end. No distances are derived from the ink.
+    """
+    from .ruled_scans import bands, profile
+    from .scan_callouts import _rule
+
+    a, t, b, z = box
+    h = z - t
+    if a < 2 * h or b + 2 * h > image.width or z + 2 * h > image.height:
+        return
+    rule = _rule(image, box)
+    if not rule or rule[1] < 184:
+        return
+    y, _ = rule
+    left = max(0, a - 24 * h)
+    strip = image.crop((left, y - 3, min(image.width, b + 24 * h), y + 4))
+    ink = strip.point(lambda v: 255 if v < 150 else 0)
+    trace = profile(ink, True)
+    for lo, hi in bands(trace, 25, 4):
+        if lo < 10 or hi > strip.width - 10 or hi - lo < 6 * h:
+            continue
+        x, r = lo + left, hi + left
+        if not x + 0.40 * h <= a < b <= r - 0.40 * h:
+            continue
+        if sum(v >= 25 for v in trace[lo:hi]) < 0.95 * (hi - lo):
+            continue
+        arrows = [(u, v) for u, v in bands(trace[lo:hi], 120, 1) if 0.38 * h <= v - u < 2.9 * h]
+        if len(arrows) != 2 or arrows[0][0] > 0.65 * h or hi - lo - arrows[1][1] > 0.65 * h:
+            continue
+        for end in (x, r):
+            bar = image.crop((end - 9, y - h, end + 9, y + h + 1)).point(
+                lambda v: 255 if v < 150 else 0
+            )
+            if max(profile(bar, True)) < 158:
+                break
+        else:
+            return (x, y - 2, r, y + 2)
+
+
 def _extract(image, api, entry):
     from .dimensions import _candidate
 
@@ -274,7 +317,10 @@ def _extract(image, api, entry):
         return
     if narrow and not desc:
         return
-    kind, label, ref = desc or ("unassigned", "Printed dimension", None)
+    rule = None if desc else _bounded_rule(image, rect)
+    if not (desc or rule):
+        return
+    kind, label, ref = desc or ("unassigned", "Dimension between arrows", None)
     figure = _word(n + "mm", image, rect, conf)
     result = _candidate(
         kind,
@@ -287,6 +333,10 @@ def _extract(image, api, entry):
         ref=_word(label, image, ref, conf) if ref else None,
     )
     if result:
+        if rule:
+            from .title_block import bbox
+
+            result["line_bbox"] = bbox(_word("", image, rule, conf))
         result["context"] = (
             "Microfilm note. Verify the entire leader, qualifiers and feature on the original."
         )
@@ -327,7 +377,7 @@ def read(image, api):
                 if not reading:
                     continue
                 if vertical:
-                    for key in ("bbox", "label_bbox"):
+                    for key in ("bbox", "label_bbox", "line_bbox"):
                         if key in reading:
                             reading[key] = _turned_box(reading[key], 270)
                     reading["rotate_ccw"] = 270

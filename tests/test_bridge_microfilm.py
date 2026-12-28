@@ -254,3 +254,35 @@ def test_qualifications_and_unit_basis_are_retained():
     assert item["label"].lower() == "approx. skew span" and "Approximate" in item["context"]
     assert item["unit_basis"] == "sheet_note"
     assert not probe([*rows, row("OR", 168, 200)], metric())
+
+
+def test_unassigned_requires_arrows_and_both_extension_lines(monkeypatch):
+    # Number offset to one side, with its two arrows below the explicit mm.
+    im = Image.new("L", (580, 210), 255)
+    box = (251, 78, 330, 98)
+    draw = ImageDraw.Draw(im)
+    draw.line((112, 103, 432, 103), fill=0, width=2)
+    assert not film_notes._bounded_rule(im, box)
+    for a, b in ((112, 135), (432, 409)):
+        draw.polygon([(a, 103), (b, 99), (b, 107)], fill=0)
+    assert not film_notes._bounded_rule(im, box)
+    draw.line((112, 30, 112, 185), fill=0, width=2)
+    assert not film_notes._bounded_rule(im, box)
+    draw.line((432, 30, 432, 185), fill=0, width=2)
+    left, top, right, bottom = film_notes._bounded_rule(im, box)
+    assert left <= 112 and right >= 432 and top <= 103 <= bottom
+    entry = (
+        box,
+        (290, 84, 310, 98),
+        (310, 84, 330, 98),
+        [(251, 78, 265, 98), (266, 78, 278, 98), (278, 78, 290, 98)],
+    )
+    monkeypatch.setattr(film_notes, "_caption", lambda *a, **kw: None)
+    monkeypatch.setattr(film_notes, "_read", lambda *args: row("315 mm"))
+    result = film_notes._extract(im, None, entry)
+    assert result["kind"] == "unassigned" and result["line_bbox"]
+    from scripts.check_scan_review import check_trace
+
+    assert check_trace({"page": 1, **result})["value_mm"] == "315"
+    draw.rectangle((174, 90, 221, 115), fill=255)
+    assert film_notes._extract(im, None, entry) is None
