@@ -178,7 +178,7 @@ def summary(rows):
     )
 
 
-async def run(cache, fetch, rail=False, figures=False, records=False, addendum=False):
+async def run(cache, fetch, rail=False, figures=False, records=False, addendum=False, plots=False):
     reserve.bridge.check_ocr()
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
@@ -186,7 +186,9 @@ async def run(cache, fetch, rail=False, figures=False, records=False, addendum=F
     sets = {}
     async with Client(server, read_timeout_seconds=50) as client:
         panels = (
-            {"addendum": 28}
+            {"plots": 27}
+            if plots
+            else {"addendum": 28}
             if addendum
             else {"records": 36}
             if records
@@ -198,8 +200,8 @@ async def run(cache, fetch, rail=False, figures=False, records=False, addendum=F
         )
         for panel, count in panels.items():
             rows = {}
-            if panel in ("insets", "rail", "diagrams", "records", "addendum"):
-                spec = insets.manifest(rail, figures, records, addendum)
+            if panel in ("insets", "rail", "diagrams", "records", "addendum", "plots"):
+                spec = insets.manifest(rail, figures, records, addendum, plots)
                 sheets = insets.samples(spec, cache, fetch)
             else:
                 sample = reserve.samples if panel in reserve.ALL else reserve.scan.samples
@@ -223,7 +225,9 @@ async def run(cache, fetch, rail=False, figures=False, records=False, addendum=F
     )
 
     return {
-        "scope": "further UK and NZ drawings"
+        "scope": "scheme assessment drawings"
+        if plots
+        else "further UK and NZ drawings"
         if addendum
         else "UK and NZ archive controls"
         if records
@@ -256,7 +260,10 @@ def main():
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--rail", action="store_true", help="Use the railway sample")
     choice.add_argument("--records", action="store_true", help="Use UK and NZ archive controls")
-    choice.add_argument("--addendum", action="store_true", help="Use the last 28 drawing pages")
+    choice.add_argument("--addendum", action="store_true", help="Use the 28 further drawing pages")
+    choice.add_argument(
+        "--plots", action="store_true", help="Use all 27 scheme assessment drawings"
+    )
     choice.add_argument(
         "--diagrams", action="store_true", help="Use the 22 further survey drawings"
     )
@@ -266,7 +273,15 @@ def main():
         parser.error("Choose an unused output path")
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     out = asyncio.run(
-        run(args.cache, args.fetch, args.rail, args.diagrams, args.records, args.addendum)
+        run(
+            args.cache,
+            args.fetch,
+            args.rail,
+            args.diagrams,
+            args.records,
+            args.addendum,
+            args.plots,
+        )
     )
     with args.out.open("x", encoding="utf8", newline="\n") as stream:
         json.dump(out, stream, sort_keys=True, indent=2, allow_nan=False)

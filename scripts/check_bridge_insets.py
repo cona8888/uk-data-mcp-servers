@@ -29,6 +29,8 @@ RECORDS = reserve.bridge.compare.PUBLIC / "bridge-records-2026-12-28.json"
 RECORDS_LOCK = "1b7802cdc2c5de32335b325dabdd4990995626cc1d616cb09f03c8cee9e9b67a"
 ADDENDUM = reserve.bridge.compare.PUBLIC / "bridge-addendum-2026-12-28.json"
 ADDENDUM_LOCK = "cdbf461511961426740336a36cfd0361c1838f88510c14a391a86dc781188932"
+PLOTS = reserve.bridge.compare.PUBLIC / "bridge-plots-2026-12-28.json"
+PLOTS_LOCK = "4b2986b4433679a615a4ccbdc410ce314e5afccb236f596e5814cf51b8ca9b05"
 HOSTS = {
     "www.transport.gov.scot",
     "www.valeofglamorgan.gov.uk",
@@ -47,8 +49,10 @@ HOSTS = {
 }
 
 
-def source(rail=False, figures=False, records=False, addendum=False):
-    nh.require(sum((rail, figures, records, addendum)) <= 1, "Select one sample")
+def source(rail=False, figures=False, records=False, addendum=False, plots=False):
+    nh.require(sum((rail, figures, records, addendum, plots)) <= 1, "Select one sample")
+    if plots:
+        return PLOTS, PLOTS_LOCK
     if addendum:
         return ADDENDUM, ADDENDUM_LOCK
     if records:
@@ -58,8 +62,8 @@ def source(rail=False, figures=False, records=False, addendum=False):
     return (RAIL, RAIL_LOCK) if rail else (REFERENCE, LOCK)
 
 
-def manifest(rail=False, figures=False, records=False, addendum=False):
-    path, lock = source(rail, figures, records, addendum)
+def manifest(rail=False, figures=False, records=False, addendum=False, plots=False):
+    path, lock = source(rail, figures, records, addendum, plots)
     data = path.read_bytes().replace(b"\r\n", b"\n")
     nh.require(nh.digest(data) == lock, "Different reference drawings")
     return json.loads(data)
@@ -111,17 +115,21 @@ def grade(rows, spec):
     }
 
 
-async def run(root, fetch=False, rail=False, figures=False, records=False, addendum=False):
+async def run(
+    root, fetch=False, rail=False, figures=False, records=False, addendum=False, plots=False
+):
     reserve.bridge.check_ocr()
     version = reserve.identity()
     nh.require(
         version["reader_sha256"] in (reserve.BASELINE, reserve.update.MICROFILM_READER),
         "Use the pre-study or microfilm reader",
     )
-    path, lock = source(rail, figures, records, addendum)
-    spec = manifest(rail, figures, records, addendum)
+    path, lock = source(rail, figures, records, addendum, plots)
+    spec = manifest(rail, figures, records, addendum, plots)
     name = (
-        "addendum"
+        "plots"
+        if plots
+        else "addendum"
         if addendum
         else "records"
         if records
@@ -157,7 +165,10 @@ def main():
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--rail", action="store_true", help="Use the second, railway sample")
     choice.add_argument("--records", action="store_true", help="Use UK and NZ archive controls")
-    choice.add_argument("--addendum", action="store_true", help="Use the last 28 drawing pages")
+    choice.add_argument("--addendum", action="store_true", help="Use the 28 further drawing pages")
+    choice.add_argument(
+        "--plots", action="store_true", help="Use all 27 scheme assessment drawings"
+    )
     choice.add_argument(
         "--diagrams", action="store_true", help="Use the 22 further survey drawings"
     )
@@ -167,7 +178,15 @@ def main():
         parser.error("Supply an unused output path.")
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     results = asyncio.run(
-        run(args.cache, args.fetch, args.rail, args.diagrams, args.records, args.addendum)
+        run(
+            args.cache,
+            args.fetch,
+            args.rail,
+            args.diagrams,
+            args.records,
+            args.addendum,
+            args.plots,
+        )
     )
     print("After excluding ungraded fields", results["summary"])
     args.out.parent.mkdir(parents=True, exist_ok=True)

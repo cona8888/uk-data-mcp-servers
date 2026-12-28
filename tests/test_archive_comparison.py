@@ -14,7 +14,7 @@ def test_final_pages_distinguish_a_returned_query_from_a_successful_read():
     repeat = archive.load(archive.REPEAT_FILE, archive.REPEAT_LOCK)
     assert data["archive"]["archive_modules"] == repeat["default"]["archive_modules"]
     results = archive.compare_records(data, "addendum")
-    refs = [archive.targets(k) for k in (*archive.GROUPS, *archive.CONTROLS)]
+    refs = [archive.targets(k) for k in (*archive.GROUPS, "records", "addendum")]
     assert len({v["render_sha256"] for r in refs for v in r.values()}) == 49 + 36 + 28
     assert len({v["sheet_sha256"] for r in refs for v in r.values()}) == 49 + 36 + 28
     for side in ("before", "microfilm"):
@@ -119,7 +119,8 @@ def test_archive_comparison_binds_the_code_and_preserves_first_exposures():
         "_short_stamp",
         "_survey_figures",
     }
-    for module, sha in current.items():
+    recovery = archive.load(archive.RECOVERY_FILE, archive.RECOVERY_LOCK)
+    for module, sha in recovery["default"]["archive_modules"].items():
         path = Path(__file__).resolve().parents[1] / "src" / (module.replace(".", "/") + ".py")
         assert sha == hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     for text in ("source_text", "preview_png", "pdf_base64"):
@@ -149,6 +150,23 @@ def test_archive_replay_keeps_both_gains_and_losses():
     replay["rail"]["archive_modules"]["unknown"] = "other"
     with pytest.raises(ValueError, match="Mixed archive readers"):
         archive.compare_repeat(replay)
+
+
+def test_plot_recovery_keeps_skipped_scans_and_revision_zeros():
+    data = archive.load(archive.RECOVERY_FILE, archive.RECOVERY_LOCK)
+    stats = archive.compare_recovery(data)
+    assert sum(v["after"]["sheets"] for v in stats.values()) == 355
+    assert not any(v["after"]["grades"].get("stopped") for v in stats.values())
+    assert {k for k, v in stats.items() if v["changed_sheets"]} == {"addendum"}
+    outcome = stats["addendum"]
+    assert outcome["before"]["grades"]["stopped"] == 8
+    assert len(outcome["changed_sheets"]) == 8
+    assert outcome["after"]["correct_pairs"] == 6
+    assert outcome["after"]["issues"]["plot_titles_only"] == 8
+    rows = data["addendum"]["sets"]["addendum"]["rows"]
+    rows["z27f0@35"]["revision_sha256"] = hashlib.sha256(b"1").hexdigest()
+    with pytest.raises(ValueError, match="Wrong revision grade"):
+        archive.compare_recovery(data)
 
 
 @pytest.mark.parametrize(

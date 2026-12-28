@@ -19,13 +19,19 @@ require, insets = marks.require, marks.insets
 RECORD = study.c.EVIDENCE / "bridge-small-drawings-2026-12-28.json"
 LOCK = "d71bc75c3de7bf72ffe5914761606cb250b6092192c8fee283bb093c875a41af"
 GROUPS = {"insets": (False, False), "rail": (True, False), "diagrams": (False, True)}
-CONTROLS = {"records": (False, False, True), "addendum": (False, False, False, True)}
+CONTROLS = {
+    "records": (False, False, True),
+    "addendum": (False, False, False, True),
+    "plots": (False, False, False, False, True),
+}
 CONTROL_FILE = study.c.EVIDENCE / "bridge-record-check-2026-12-28.json"
 CONTROL_LOCK = "259d27aefd79cb9e13917f7a8f15fefeab3969e07d1997d2c5759e5c23ccc3e6"
 REPEAT_FILE = study.c.EVIDENCE / "bridge-archive-repeat-2026-12-28.json"
 REPEAT_LOCK = "8b1c45baf24410465152f2937fbde88ca42e30d02b114e04aeadfd60272b97a5"
 ADDENDUM_FILE = study.c.EVIDENCE / "bridge-addendum-check-2026-12-28.json"
 ADDENDUM_LOCK = "4cd8d939170182f5a93ab4e91c79377028107c62811e74c52fc4eed8724c1387"
+RECOVERY_FILE = study.c.EVIDENCE / "bridge-plot-recovery-2026-12-28.json"
+RECOVERY_LOCK = "d3b3e0083a56a76ef64c25f3de7ca511b1f51bd0e28d3e162d23837d2bb13e73"
 CASES = {
     "first": 168,
     "dense": 168,
@@ -145,6 +151,28 @@ def panel_score(panel, group):
                 row.get("footer", row.get("repeated")) == (expected == row["number_sha256"]),
                 "Wrong identifier grade",
             )
+        if "cell_revision" in row:
+            x, y, right, low = row["revision_bbox"]
+            a, top, b, end = row["repeat_bbox"]
+            left, t, r, z = row["bbox"]
+            require(
+                "repeated" in row
+                and "plot_titles_only" in row["issues"]
+                and 0 <= left < r <= 200
+                and 0 <= t < z <= 75
+                and 815 <= a < b < x < right <= 1000
+                and 899 <= top < end <= 961
+                and 899 <= y < low <= 961
+                and abs(y + low - top - end) <= 6,
+                "Unexpected plot cells",
+            )
+            correct = (
+                bool(ref.get("revision"))
+                and hashlib.sha256(ref["revision"].encode("ascii")).hexdigest()
+                == row["revision_sha256"]
+            )
+            require(row["cell_revision"] == correct, "Wrong revision grade")
+            totals["correct_pairs" if correct and row["repeated"] else "other_pairs"] += 1
         if "stamp" in row:
             require(
                 row["stamp"] == (bool(located(row, ref, "stamp")) and ref["as_built"] is True),
@@ -239,6 +267,17 @@ def compare_repeat(replay):
         "diagrams": runs["further"],
         "records": load(CONTROL_FILE, CONTROL_LOCK)["archive"],
     }
+    return compare_passes(prior, replay)
+
+
+def compare_recovery(replay):
+    """Keep new designs separate from the 355-page archive retest."""
+    prior = load(REPEAT_FILE, REPEAT_LOCK)
+    prior["addendum"] = load(ADDENDUM_FILE, ADDENDUM_LOCK)["archive"]
+    return compare_passes(prior, replay)
+
+
+def compare_passes(prior, replay):
     require(replay.keys() == prior.keys(), "Missing repeat")
     modules = replay["default"]["archive_modules"]
     require(len(modules) == 6, "Incomplete archive reader")
@@ -278,8 +317,23 @@ def main():
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--records", action="store_true", help="Separate UK and NZ controls")
     choice.add_argument("--repeat", action="store_true", help="Compare archive reader versions")
-    choice.add_argument("--addendum", action="store_true", help="Final 28 additional pages")
+    choice.add_argument("--addendum", action="store_true", help="28 additional pages")
+    choice.add_argument("--recovery", action="store_true", help="Check the 355-page replay")
     args = parser.parse_args()
+    if args.recovery:
+        report = compare_recovery(load(RECOVERY_FILE, RECOVERY_LOCK))
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+        else:
+            print("Archive retest     sheets   changes   stops before / after    title pairs")
+            for k, v in report.items():
+                a, b = v["before"], v["after"]
+                print(
+                    f"{k:16} {b['sheets']:>7} {len(v['changed_sheets']):>9}"
+                    f"       {a['grades'].get('stopped', 0):>5} / {b['grades'].get('stopped', 0):<5}"
+                    f"          {b.get('correct_pairs', 0)}"
+                )
+        return
     if args.repeat:
         report = compare_repeat(load(REPEAT_FILE, REPEAT_LOCK))
         if args.json:
