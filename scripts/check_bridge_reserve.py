@@ -5,7 +5,8 @@ ordinary tools through stdio. The reserve includes 20 UK sheets and 10 US
 controls. The monochrome stress test omits the one sheet already converted.
 The holdout has 36 UK bridge sheets plus eight status controls. The archive
 reader has 57 further UK bridge sheets and nine controls. The illustrations
-form an additional dimension-only test on 21 pages.
+form an additional dimension-only test on 21 pages. The final independent
+batch includes culverts, bridge options and historic repair sheets.
 """
 
 from __future__ import annotations
@@ -48,7 +49,10 @@ PROOF = ("proof", "proof_mono")
 FIGURE_PATH = bridge.compare.PUBLIC / "bridge-figures-2026-12-28.json"
 FIGURE_LOCK = "1a4d0e37bd50a37c120c983d88eb2d68e85ef22fca4186ea8a2bbb83428c0084"
 FIGURES = ("figures",)
-ALL = (*CASES, *FINAL, *PROOF, *FIGURES)
+LATE_PATH = bridge.compare.PUBLIC / "bridge-late-2026-12-28.json"
+LATE_LOCK = "a44a1185ab0815e8713959d22e414dc5d3498c555e9322b99803565be8fd9de7"
+LATE = ("late",)
+ALL = (*CASES, *FINAL, *PROOF, *FIGURES, *LATE)
 FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
 PROOF_HOSTS = FINAL_HOSTS | {
     "www.otleytowncouncil.gov.uk",
@@ -58,6 +62,17 @@ PROOF_HOSTS = FINAL_HOSTS | {
 
 
 def hosts_for(case):
+    if case in LATE:
+        return {
+            "www.essexhighways.org",
+            "www.bridgend.gov.uk",
+            "www.lincolnshire.gov.uk",
+            "planningexplorer.barnsley.gov.uk",
+            "www.calderdale.gov.uk",
+            "assets.publishing.service.gov.uk",
+            "www.transport.gov.scot",
+            "nsip-documents.planninginspectorate.gov.uk",
+        }
     if case in FIGURES:
         return {"scottwilsonscotlandhistory.co.uk", "www.trl.co.uk", "foi.theforthbridges.org"}
     if case in PROOF:
@@ -67,6 +82,8 @@ def hosts_for(case):
 
 def reference(case):
     require(case in ALL, "Unknown reserve case")
+    if case in LATE:
+        return LATE_PATH, LATE_LOCK
     if case in FIGURES:
         return FIGURE_PATH, FIGURE_LOCK
     if case in PROOF:
@@ -127,6 +144,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.FALLBACK_READER:
+        return update.identity(fallback=True)
     if signature == update.CURRENT_READER:
         return update.identity(current=True)
     if signature == update.RELEASE_READER:
@@ -143,12 +162,18 @@ async def run(case, cache, fetch=False):
     path, lock = reference(case)
     if case in FINAL:
         require(
-            version["reader_sha256"] in {update.RELEASE_READER, update.CURRENT_READER, BASELINE},
+            version["reader_sha256"]
+            in {update.RELEASE_READER, update.CURRENT_READER, update.FALLBACK_READER, BASELINE},
             "Use the pre-study, full replay or archive reader for the holdout",
+        )
+    if case in LATE:
+        require(
+            version["reader_sha256"] in {update.FALLBACK_READER, BASELINE},
+            "Use the pre-study or faint scan reader for these sheets",
         )
     if case in (*PROOF, *FIGURES):
         require(
-            version["reader_sha256"] in {update.CURRENT_READER, BASELINE},
+            version["reader_sha256"] in {update.CURRENT_READER, update.FALLBACK_READER, BASELINE},
             "Use the pre-study or archive reader for the last sample",
         )
     server = StdioServerParameters(

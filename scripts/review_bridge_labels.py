@@ -84,7 +84,11 @@ async def replay(cache, fetch=False, *, copies=False):
         else:
             import check_bridge_update as update
 
-        variant = {"release": sha == update.RELEASE_READER, "current": sha == update.CURRENT_READER}
+        variant = {
+            "release": sha == update.RELEASE_READER,
+            "current": sha == update.CURRENT_READER,
+            "fallback": sha == update.FALLBACK_READER,
+        }
         version = update.identity(**variant)
         sources = SOURCES
         stage = "automatic"

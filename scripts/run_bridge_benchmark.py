@@ -33,6 +33,7 @@ SUITES = (
     "holdout",
     "proof",
     "figures",
+    "late",
     "lines",
     "extension",
     "copies",
@@ -52,6 +53,9 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
+    if digest == reserve.update.FALLBACK_READER:
+        reserve.update.identity(fallback=True)
+        return "fallback"
     if digest == reserve.update.CURRENT_READER:
         reserve.update.identity(current=True)
         return "current"
@@ -66,15 +70,18 @@ def installed():
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
-    require(side in {*compare.READERS, "automatic", "release", "current"}, "Unknown reader")
+    require(
+        side in {*compare.READERS, "automatic", "release", "current", "fallback"}, "Unknown reader"
+    )
     require(set(suites) <= {*SUITES, "all"} and suites, "Unknown suite")
     if side == "trial":
         require(set(suites) <= {"all", "challenge", "copies"}, "Trial covers challenge only")
     chosen = set(SUITES if "all" in suites else suites)
     for suite, cases, eligible in (
-        ("holdout", reserve.FINAL, ("before", "release", "current")),
-        ("proof", reserve.PROOF, ("before", "current")),
-        ("figures", reserve.FIGURES, ("before", "current")),
+        ("holdout", reserve.FINAL, ("before", "release", "current", "fallback")),
+        ("proof", reserve.PROOF, ("before", "current", "fallback")),
+        ("figures", reserve.FIGURES, ("before", "current", "fallback")),
+        ("late", reserve.LATE, ("before", "fallback")),
     ):
         if suite in suites:
             require(side in eligible, f"{suite} requires one of {eligible}")
@@ -84,12 +91,12 @@ def jobs(side, suites):
             stem = "before/" + case if side == "before" else case
             yield stem, "check_bridge_reserve", [case], "root"
     if "owner" in chosen and side != "trial":
-        suffix = "after" if side in ("automatic", "release", "current") else side
+        suffix = "after" if side in ("automatic", "release", "current", "fallback") else side
         yield f"national-{suffix}", "check_public_highways", [], "owner"
         yield f"width-{suffix}", "check_public_width", [], "owner"
-        if side in ("after", "automatic", "release", "current"):
+        if side in ("after", "automatic", "release", "current", "fallback"):
             yield "large", "check_large_drawings", [], "owner"
-    if side in ("automatic", "release", "current"):
+    if side in ("automatic", "release", "current", "fallback"):
         mode = [] if side == "automatic" else [f"--{side}"]
         for case in reserve.update.CASES:
             name, _, suffix = case.partition("_")
@@ -106,7 +113,7 @@ def jobs(side, suites):
         if "reserve" in chosen:
             for case in reserve.CASES:
                 yield case, "check_bridge_reserve", [case], "root"
-        if side in ("release", "current"):
+        if side in ("release", "current", "fallback"):
             for _, _, copies, cases in compare.old_groups():
                 suite = "repeat-copies" if copies else "repeat"
                 if suite not in chosen or cases[0] in reserve.update.HISTORY:
@@ -185,7 +192,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.CURRENT
+            reserve.update.FALLBACK
+            if side == "fallback"
+            else reserve.update.CURRENT
             if side == "current"
             else reserve.update.RELEASE
             if side == "release"
@@ -208,8 +217,12 @@ def main():
                 continue
             print("Running", filename, flush=True)
             subprocess.run(command, check=True)
-            if side in ("automatic", "release", "current"):
-                reserve.update.identity(release=side == "release", current=side == "current")
+            if side in ("automatic", "release", "current", "fallback"):
+                reserve.update.identity(
+                    release=side == "release",
+                    current=side == "current",
+                    fallback=side == "fallback",
+                )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
     except (OSError, ImportError, ValueError, subprocess.CalledProcessError) as exc:

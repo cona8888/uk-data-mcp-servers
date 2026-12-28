@@ -48,6 +48,7 @@ def check_reserve(case="reserve"):
     final = case in reserve.FINAL
     proof = case in reserve.PROOF
     figure = case in reserve.FIGURES
+    late = case in reserve.LATE
     hosts = reserve.hosts_for(case)
     previous = set()
     past_numbers = set()
@@ -57,9 +58,10 @@ def check_reserve(case="reserve"):
         *u.bridge.REFERENCES.values(),
         lines.SAMPLE,
         lines.EXTENSION,
-        *([reserve.RESERVE] if final or proof or figure else []),
-        *([reserve.HOLDOUT] if proof or figure else []),
-        *([reserve.PROOF_PATH] if figure else []),
+        *([reserve.RESERVE] if final or proof or figure or late else []),
+        *([reserve.HOLDOUT] if proof or figure or late else []),
+        *([reserve.PROOF_PATH] if figure or late else []),
+        *([reserve.FIGURE_PATH] if late else []),
     }:
         prior = read(path)
         previous.update(
@@ -216,9 +218,21 @@ def groupings(spec, case):
             else:
                 tags.extend(["uk", "known_project" if file.get("known_project") else "new_project"])
                 tags.append("image_only" if not ref["text_layer"] else "some_text")
-                if name not in {"kishorn", "tfl"}:
+                if case in reserve.LATE:
+                    tags.append("drainage" if name == "omr_culvert" else "bridge")
+                    if ref.get("imperial"):
+                        tags.append("imperial")
+                    if ref.get("revision_history"):
+                        tags.append("repairs")
+                    if ref.get("broken_encoding"):
+                        tags.append("broken_encoding")
+                    if not ref.get("dimensions"):
+                        tags.append("no_selected_dimensions")
+                    if ref.get("review_input"):
+                        tags.append("converted")
+                if name not in {"kishorn", "tfl", "omr_culvert"}:
                     tags.append("uk_bridges")
-                    if case in (*reserve.FINAL, *reserve.PROOF):
+                    if case in (*reserve.FINAL, *reserve.PROOF, *reserve.LATE):
                         tags.append("bridge_text" if ref["text_layer"] else "bridge_image")
                         if ref.get("embedded_scan") or (
                             not ref["text_layer"] and not ref.get("outlined")

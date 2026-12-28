@@ -72,7 +72,12 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         *(
             s.replace("-before", "-after")
             for s in planned["before"]
-            - set(runner.reserve.FINAL + runner.reserve.PROOF + runner.reserve.FIGURES)
+            - set(
+                runner.reserve.FINAL
+                + runner.reserve.PROOF
+                + runner.reserve.FIGURES
+                + runner.reserve.LATE
+            )
         ),
         "large",
     }

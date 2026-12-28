@@ -1,0 +1,2285 @@
+{
+  "files": {
+    "r26h0": {
+      "url": "https://www.essexhighways.org/uploads/downloads/Station%20Way%20Bridge%20Assessment%20report%20May%202025%20-%20Redacted.pdf",
+      "bytes": 7648137,
+      "total": 210,
+      "pages": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210
+      ],
+      "kind": "drawing",
+      "sha256": "870e8cf52465ee27383d377b7977ccb4442a585d9e624349c65028ea74882942",
+      "text_layer": false,
+      "group": "station_way"
+    },
+    "r26h1": {
+      "url": "https://www.essexhighways.org/uploads/docs/ecc9976824-11-20-wick-footbridge---basildon---principal-inspection.pdf",
+      "bytes": 38177601,
+      "total": 123,
+      "pages": [
+        39,
+        80,
+        81,
+        113,
+        114
+      ],
+      "kind": "drawing",
+      "sha256": "5cc93fd82085a8cbb3d2b5634922dbf5d2565b04507e8b85382f49ab4350371e",
+      "text_layer": true,
+      "group": "wick"
+    },
+    "q26o1": {
+      "url": "https://www.bridgend.gov.uk/media/515cafz4/sd182-position-statement-pedestrian-and-cycle-bridge.pdf",
+      "bytes": 13942716,
+      "total": 35,
+      "pages": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "9e40601f9462c6d075f825e443eba3f5d69dfdee6b80338f89aa7074fcaaabdb",
+      "text_layer": true,
+      "group": "pyle"
+    },
+    "q26o4": {
+      "url": "https://www.lincolnshire.gov.uk/downloads/file/9298/options-for-a607-overbridge---dual-carriageway-option",
+      "bytes": 1964667,
+      "total": 12,
+      "pages": [
+        11,
+        12
+      ],
+      "kind": "drawing",
+      "sha256": "d7e33b698c9fe7a99b9f1de4610981b8d119394c57c2f54cc34a3891c9d8f02a",
+      "text_layer": false,
+      "group": "grantham"
+    },
+    "r26b3": {
+      "url": "https://planningexplorer.barnsley.gov.uk/Home/FileDownload/01GEE4NB34KHZYITLNWZDIBTQ3O7HNUPY2?ApplicationNumber=2023%2F0021",
+      "bytes": 396065,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "d29a0181e41386dee29082c6875c5d95448fd8508faeee8ed93ca82e8752762a",
+      "text_layer": true,
+      "group": "old_mill"
+    },
+    "r26b5": {
+      "url": "https://www.calderdale.gov.uk/docs/elland-cpo/access-package/bridge-making-plan.pdf",
+      "bytes": 780827,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5085bc68d40caf5875324929f1e40f8b809c066df8d331c1194c781ad963a948",
+      "text_layer": true,
+      "group": "elland"
+    },
+    "r26f5": {
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/675129/colne_valley_viaduct_specimen_design_web.pdf",
+      "bytes": 48524283,
+      "total": 95,
+      "pages": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "kind": "drawing",
+      "sha256": "190ed06d8b504f3e90c3799f488353ddadce56b19e3b5f2f1646d646c1203ca0",
+      "text_layer": true,
+      "group": "colne_valley"
+    },
+    "q26k1": {
+      "url": "https://www.transport.gov.scot/media/47095/figure-427-a720-bridge-01-general-arrangement-sheet-2-of-2.pdf",
+      "bytes": 318544,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5af2f91cde377f709107cd0f3dd2dcd35056ffd93fe1087f5e7874b9cde67cbc",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "q26k4": {
+      "url": "https://www.transport.gov.scot/media/47096/figure-428-a720-bridge-02-general-arrangement-sheet-1-of-2.pdf",
+      "bytes": 407756,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "84a9d3d25ba723eb65aad6066a04980411978d5f074eb5f30472ac12ca23c00b",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "q26p1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-000349-2.22%20Avon%20Road%20Underbridge.pdf",
+      "bytes": 2095929,
+      "total": 5,
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "8a0ebb55c34ff66a1267ca4fd3a3da4c92b7812bd1c4a043e1cbcb068f34dd29",
+      "text_layer": true,
+      "group": "avon",
+      "known_project": true
+    },
+    "q26n0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010012-002030-SZC_Bk6_ES_V5_Ch2_Description_of_Development_Appx2A_Proposed_Development_Drawings.pdf",
+      "bytes": 31880141,
+      "total": 22,
+      "pages": [
+        14,
+        15,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "4c798edcc7c0063578b86c3bba19523f26a04d57f447a1ef0cfd15a837e4a8ce",
+      "text_layer": true,
+      "group": "sizewell",
+      "known_project": true
+    },
+    "r26a1": {
+      "url": "https://www.transport.gov.scot/media/ylxm2dtc/a83aab-awj-gen-mts_gen-rp-zz-000005_c01.pdf",
+      "bytes": 40235802,
+      "total": 70,
+      "pages": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "kind": "drawing",
+      "sha256": "136e6f0dc5993d6c745cc8b0e5fce11a04bd5cd235525344ddc430f017b17c98",
+      "text_layer": true,
+      "group": "omr_culvert",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "r26h0@201": {
+      "drawing_id_sha256": "ae6c3803c1b18ff89d95a435d745d7acebd1c8c65d9f30044f708104185e91d9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9754120530e0e4d78fe4f2284ab82a770e9246008a2b50a63d77e3b9e097d693"
+    },
+    "r26h0@202": {
+      "drawing_id_sha256": "9da12c8606e71468e6005e17820f798394b1e570a15515445d87d18ce172f6ff",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "80e1d7ee2add3847ab1d58bade603dae3e26217cd13fb61144ac5c2599892bf8"
+    },
+    "r26h0@203": {
+      "drawing_id_sha256": "696b0e9e38f043ff6bac4add380a4a47cc6631807e0c3e4067a50d985e16a904",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "26bdbe837cb0e83a87d57cfc303e17ab1e0095452310787452e439cd6b824929"
+    },
+    "r26h0@204": {
+      "drawing_id_sha256": "25a921bc02133d93363d8bb7f7222a34afe2edd0e320b9477bd87d447c606123",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "bf8bf025e7181cf936f058e0d87dbaad514ba664823f8f49c1a75465e09f209a"
+    },
+    "r26h0@205": {
+      "drawing_id_sha256": "8ebd9519a62454cf8857274d5c3734a65ff847dc232bfb96a802d38e57c5a86b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "e364183020cb65b7c333a915eca1153ba33ae6dcf7eadabb92688c946ac471dc"
+    },
+    "r26h0@206": {
+      "drawing_id_sha256": "60cb68053f3655cf19daca3f21eb577a1f9966e4541df3d2d1058d1cacd76a3a",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "6a5f1681862d294bf89ef6f9b1852d9b1af07fc13aad994326156ae435e41647"
+    },
+    "r26h0@207": {
+      "drawing_id_sha256": "1f1be3320d6498d07eab8e32bdfc3ac46cfa984d9944d300e7cf428ecbf65d92",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "a0c95ab8e08fce3b76ee4207e64d7aab5a67445c52e06b472db31d00f04cb1f0"
+    },
+    "r26h0@208": {
+      "drawing_id_sha256": "9cd54657d6e0d5acb88d20376d66199b08fa356aadaa6e999a3d1ada86ee5f8f",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Station Way at Roding Valley Halt. Use the printed LC drawing number, ignoring typographic spacing and stops. Do not use the overlapping handwritten archive reference. Imperial dimensions. No conversion.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "0da250abbcd22365e646a3e1180498b564ef915392b7fc0a65f203aab19f3d37"
+    },
+    "r26h0@209": {
+      "drawing_id_sha256": "b79786bba5f06bde497cabc78ebe4a20a58a82cf20e5c7dfe827dfc91ccc0844",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            419,
+            916
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Station Way repairs. Use a clear printed figure only and treat other faint callouts as unresolved. Both the complete printed identifier and the separately stated revision include the letter. The as-built entry is in the revision history only. No approval inferred. The title has a space before A. Compare the compact identifier, with A.",
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "3efadea69a991e519c9a79884cc3e09cd30072ff20081068bdc889fcca3679d4"
+    },
+    "r26h0@210": {
+      "drawing_id_sha256": "3b172e2251989ec386a3d1f1633f1d80b55774755eddf37a53294f09b4d59946",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "revision",
+          "centre": [
+            416,
+            923
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "500",
+          "centre": [
+            893,
+            162
+          ]
+        }
+      ],
+      "note": "Station Way repairs. Use a clear printed figure only and treat other faint callouts as unresolved. Both the complete printed identifier and the separately stated revision include the letter. The as-built entry is in the revision history only. No approval inferred. The source reference includes B2100/1B. The amendment column gives B.",
+      "scan": true,
+      "revision_history": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "7c449792ea38f781376df36fbd56fc49db8e6c04b40e995153473b0954620e72"
+    },
+    "r26h1@39": {
+      "drawing_id_sha256": "197c15e0e60cb6842cc1a21c4d88d6a35610c26eed657d93c51770ed0123a7f8",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Wick footbridge. Drawing revision zero. Inspection sheets only. Photo references and defect numbers are not dimensions.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f2052e58f62678970805cdcddc999ce92b373000bdf9c8b7fd9ee2bc726a2094"
+    },
+    "r26h1@80": {
+      "drawing_id_sha256": "cf3b3396af5511f61162cfe99426ddbd5f08cc53b84a87a93eb8e06018c51ed2",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Wick footbridge. Drawing revision zero. Inspection sheets only. Photo references and defect numbers are not dimensions.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d7ccfdec2e052e35ceb9e06cf2bfc42efdc77b70f0a8bbc69690868d95d871e5"
+    },
+    "r26h1@81": {
+      "drawing_id_sha256": "862660b323d81135789c3966432397adf6aa808dcceeefd86cd77617c3dbae88",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Wick footbridge. Drawing revision zero. Inspection sheets only. Photo references and defect numbers are not dimensions.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c42af326b497d85bc786386741f9b5cf356a0fbbcef08404cd0fb4dedee193de"
+    },
+    "r26h1@113": {
+      "drawing_id_sha256": "a1d306740c2c0db68859cfcbc86c626dbd9d6a652c4a877d30064ed18d3b82c4",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Wick test location plan. Revision field contains a dash. No dimensions assigned to test grid numbers.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "55fbf9f18d552c608698d737c08e170d3f5a1368f5235f486c463566ba583132"
+    },
+    "r26h1@114": {
+      "drawing_id_sha256": "ea9950e1103b313f092648286841ee56e9017be63adf174f88a92a81603e1799",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Wick test location plan. Revision field contains a dash. No dimensions assigned to test grid numbers.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "80a5898b4a8c2ee49c538ffc8e335bd891af436f82ad23dad32b02721e7e2972"
+    },
+    "q26o1@20": {
+      "drawing_id_sha256": "1c8362eda97e6698bf247ebeb16f2f950b75b0dfbb0ac9684f28f8e5fc04ec93",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred. Page extract over 3 MiB. The only scored version is the pinned monochrome TIFF.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d82f4a12cc3b2a4b5a3a576bced033c146f047afd617d71de5001d474b546620",
+      "page_bytes": 3180731,
+      "pdf_sha256": "ffa95429dd54cd4b197691ffdde1ca81237c0c2f0f031a7268b211321c762f58",
+      "review_input": "mono"
+    },
+    "q26o1@21": {
+      "drawing_id_sha256": "203e476fc363863ed6fb19fedc7e5e73c572d6a7a203d24667f2f47c6037edbb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            264,
+            159
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            300,
+            159
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            336,
+            159
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            371,
+            159
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            134,
+            282
+          ]
+        }
+      ],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "3af62d8a5020df8306882ec63e2e68d8e213a0efaef393a1517dc73cc1a853cf"
+    },
+    "q26o1@22": {
+      "drawing_id_sha256": "80f3f4bb91ed6253f68624750fa8b65ea8bd8163f93b839ddd5acda2c8b27e39",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "846676f2e4f36fb2af110e0066cc0e27a5b7401deb5744a6a06c565d30755dd6"
+    },
+    "q26o1@23": {
+      "drawing_id_sha256": "4af78dcce7eb235b362da3db18e170ffc1f6654944e20f380285754be6705e91",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7115adbc10122a0c5549d13bf4a69685a9997108db4226ab46b72d0de23f8531"
+    },
+    "q26o1@24": {
+      "drawing_id_sha256": "b97a6e33608f062bde611de0eb12914eab369568573b59eed1670242b286d1dc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred. Page extract over 3 MiB. The only scored version is the pinned monochrome TIFF.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7407ddc441e80da794986bcae929c36f32b61f0603d7dbd32f93c7d14c0ffb80",
+      "page_bytes": 3233549,
+      "pdf_sha256": "f30debc548c9e292304404df1eed89de2592674f969c93f75f98a48d9d2bfdd1",
+      "review_input": "mono"
+    },
+    "q26o1@25": {
+      "drawing_id_sha256": "259844e0eec2981c41916baf01354b133a66a1d7affd6b27a8b5eb40fe69189b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "spacing",
+          "value_mm": "3100",
+          "centre": [
+            117,
+            346
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            166,
+            346
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            214,
+            346
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1750",
+          "centre": [
+            796,
+            392
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1750",
+          "centre": [
+            796,
+            432
+          ]
+        }
+      ],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred. The mismatch between drawing title and number requires clarification by the issuer.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "14ae43206d99752aa115666736a5fdb25ebe6f06a43ae77c1dd0195d642e795b"
+    },
+    "q26o1@26": {
+      "drawing_id_sha256": "91d3e62576973fd82acd12d5942df4faec8723f4fa7ceefdc3d892072426ad0e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            444,
+            126
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            492,
+            126
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            539,
+            126
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "3000",
+          "centre": [
+            587,
+            126
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "5000",
+          "centre": [
+            342,
+            364
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "5000",
+          "centre": [
+            493,
+            364
+          ]
+        }
+      ],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ef818b3c63ffa07726982e2a1ef415cbe41cb3f1163b4a990289910ee359392f"
+    },
+    "q26o1@27": {
+      "drawing_id_sha256": "6c6796b7ac93fc20a21a3378a3b3cf1fe6ca18f4a2ee0955108a9c972672d48a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ee009ddd957ceea7be19dcfe84c4f8624ebe1a86f3f824fafbf00420efe39dd3"
+    },
+    "q26o1@28": {
+      "drawing_id_sha256": "5810e3c1a1bd12494d389e7d040d4ebe255aed67e24a024040098e2cea6b1d68",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "fbe87ebcc056e49e20540611a6e75cc9c5655de3c57537ced5658f2d77d4149e"
+    },
+    "q26o1@29": {
+      "drawing_id_sha256": "d81f6f501c2f830af12bf2dcbb3b81e4de848629ef28c5ba9c169af4b18dc343",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Pyle railway footbridge, costing issue. Preserve the printed B1 in the number on page 25 even though the title refers to bridge 2. No correction or construction clearance inferred.",
+      "broken_encoding": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "246cddcf0335150cea528078edf33414d2b7fbe75852a740c3e3e53193e13ea3"
+    },
+    "q26o4@11": {
+      "drawing_id_sha256": "cb1905da069722ac957cd42b6bd762b116e3045f1d788f01f18dae9d64cfdf87",
+      "revision_sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "40650",
+          "centre": [
+            407,
+            624
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "47670",
+          "centre": [
+            409,
+            638
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5725",
+          "centre": [
+            349,
+            539
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2300",
+          "centre": [
+            383,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            301,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            505,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8250",
+          "centre": [
+            397,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            219,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            250,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5800",
+          "centre": [
+            614,
+            554
+          ]
+        }
+      ],
+      "note": "Grantham Road bridge. Use the complete printed reference across the four adjacent boxes including the differing punctuation in the last component. Separate square and skew spans, minimum clearance and alternative beam depths. Concept only.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2cf6217176b95c2f47dba98db80d161f967cee1332d5956f0cd23ea9460535e8"
+    },
+    "q26o4@12": {
+      "drawing_id_sha256": "273248be318432fea06a5f71fa9dc5ba7b4909938ca8ae9190ead7f8ec844f15",
+      "revision_sha256": "aa508c2187fca56f397ff75adc52b94e02f38122cdd48bd42105106e5e0f8e14",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "40650",
+          "centre": [
+            405,
+            566
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "47670",
+          "centre": [
+            407,
+            578
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5725",
+          "centre": [
+            355,
+            503
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2050",
+          "centre": [
+            384,
+            480
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            300,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            502,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8250",
+          "centre": [
+            396,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            219,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            252,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5800",
+          "centre": [
+            610,
+            516
+          ]
+        }
+      ],
+      "note": "Grantham Road bridge. Use the complete printed reference across the four adjacent boxes including the differing punctuation in the last component. Separate square and skew spans, minimum clearance and alternative beam depths. Concept only.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "sheet_sha256": "8d52e2a66d838a08cd0b7849ca5076997f4620df32274301922872fd3703994f"
+    },
+    "r26b3@1": {
+      "drawing_id_sha256": "71d0698db1f3b0a79bed20e8cc2abef3bdd369b85f3feefb49d7f9b3248af875",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A61 Old Mill Lane. Proposed works. The general notes are on a separate sheet. No unit supplied here for the bare widths. Do not assign a unit from context alone.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d29a0181e41386dee29082c6875c5d95448fd8508faeee8ed93ca82e8752762a"
+    },
+    "r26b5@1": {
+      "drawing_id_sha256": "5476af7fbbfcecef1d9b678c1376ae8d54cffcba559f57a1bf1a91574fa9242d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2700",
+          "centre": [
+            201,
+            165
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4150",
+          "centre": [
+            314,
+            166
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4000",
+          "centre": [
+            458,
+            164
+          ]
+        }
+      ],
+      "note": "Elland footbridge. The eastern 4 m clearance is approximate. Exclude unqualified five-digit span figures that conflict with the general metre note. No automatic correction. Select only directly unit-labelled vertical clearances.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5085bc68d40caf5875324929f1e40f8b809c066df8d331c1194c781ad963a948"
+    },
+    "r26f5@86": {
+      "drawing_id_sha256": "8954506060937676a506191bb1f01557dc681393496b88bbecafe9c7a604e110",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2c7f923b5d5e1d5dd6196f0399b8d35427db3279b95925bada20937bde730618"
+    },
+    "r26f5@87": {
+      "drawing_id_sha256": "b4cbdde041311cebd7eeed90ffb1cf79da55d9e2589dab97b0f2cb3c1a67912a",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b6b3c2915812804542644098390be718e78b008b8b51417f0bae173413f93465"
+    },
+    "r26f5@88": {
+      "drawing_id_sha256": "e9d9a783f49dfae9d8ba294f35a8a2738651650bda93d62d1afc83c2eaf732eb",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "08f57f1f9b38c05a0a4f91dc88780d9e9b451c30c7b35022eddfdb26e350029d"
+    },
+    "r26f5@89": {
+      "drawing_id_sha256": "b8d00c4c04652ab9ab5e22f624b8b48664b70e448625a8ba0223a6e67a750799",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a2a4902ea1c960916060ae125197ade9578161134ad25b73bbd95e04f31002a0"
+    },
+    "r26f5@90": {
+      "drawing_id_sha256": "a6ec8df4b99200ecd7464a530e8654cd693d5e905ee0a9fdf3b5a08cc713ea5a",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "83331adeb82c17d1d2a3ef32461f13f7e79e0b7db9e614933ee293606a244dfc"
+    },
+    "r26f5@91": {
+      "drawing_id_sha256": "e72b350305c3c6e9694c60998425c2c9acb0e5c429e15e0dbfa1f92a56f6be61",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "9c13722390187dc536b7d7bbca84b61639adb52393aca63d296d45db04989dfb"
+    },
+    "r26f5@92": {
+      "drawing_id_sha256": "203d4eb7d42161586b32daf2cc6d1f2b3d72f40b6aa475d96c98ede4dfccac13",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8a05d2d519acbc8e5a444bbb054d2053aa634946e032401f6191b018292e8960"
+    },
+    "r26f5@93": {
+      "drawing_id_sha256": "ebdc9a2c65a853ab40539ba208fbee0a6ff24cca9a391a30437f28e00a43a995",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a9ed11a32f18ddf998f0c7fcfd6f398672e0eb0636bee46c643792262986e0d9"
+    },
+    "r26f5@94": {
+      "drawing_id_sha256": "ea2f42938c24543b0b0567913250157ff9db3ecfb91526c75ad42461419bf011",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1c766509825cd6fb9180559d0a31d6e115e1537d210ed33319bd4d4e1f14beae"
+    },
+    "r26f5@95": {
+      "drawing_id_sha256": "1e8eaa6211fbb540fa8e351f48f963a9ef1c20b5d9bfe3b7fa206e104779a9da",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Colne Valley Viaduct specimen design. No explicit general unit on these sheets. The 105 m span in the report is supporting context only. Do not assign units or assume a record of construction.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "45f9bc3868131ec7df75d3788d0af19b7927bc784855c1694e6bc1297ae9d22a"
+    },
+    "q26k1@1": {
+      "drawing_id_sha256": "46128a86daa6e76496882e377eb28dcb292b16b51e0e7535c0d9134aa7eaabc2",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            307,
+            163
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            440,
+            163
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            574,
+            163
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            407,
+            191
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            425,
+            202
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "37000",
+          "centre": [
+            440,
+            468
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2300",
+          "centre": [
+            295,
+            496
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            364,
+            496
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6800",
+          "centre": [
+            459,
+            496
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            555,
+            496
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "37000",
+          "centre": [
+            440,
+            694
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2300",
+          "centre": [
+            295,
+            722
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            364,
+            722
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6800",
+          "centre": [
+            459,
+            722
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            555,
+            722
+          ]
+        }
+      ],
+      "note": "Sheriffhall. The companion sheet was used earlier. Spans between support axes, preserve MIN on surfacing and deck slab. Repeated widths are separate points.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5af2f91cde377f709107cd0f3dd2dcd35056ffd93fe1087f5e7874b9cde67cbc"
+    },
+    "q26k4@1": {
+      "drawing_id_sha256": "3dee46deaecd3957509dc51d893b7a60451fe0153aeb23f9b70c8d527bdf834b",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "23000",
+          "centre": [
+            302,
+            78
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "28000",
+          "centre": [
+            453,
+            78
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "17000",
+          "centre": [
+            586,
+            78
+          ]
+        }
+      ],
+      "note": "Sheriffhall. The companion sheet was used earlier. Compare the three separate support-axis spans.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "84a9d3d25ba723eb65aad6066a04980411978d5f074eb5f30472ac12ca23c00b"
+    },
+    "q26p1@3": {
+      "drawing_id_sha256": "4045b6850b5af7acac65832ec769fd05bc320126f044d5f2a1a2034c52518aa3",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "400",
+          "centre": [
+            646,
+            261
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "350",
+          "centre": [
+            566,
+            301
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4600",
+          "centre": [
+            640,
+            301
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "350",
+          "centre": [
+            713,
+            301
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            574,
+            426
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            705,
+            426
+          ]
+        }
+      ],
+      "note": "Avon Road underbridge. Proposed works only. Sheet 2 refers to the general notes on sheet 1, not supplied to the reader with sheet 2.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "686289762ea61caa912dd3ad460da4950a14d43c447331526c1cc6d6868a61f4"
+    },
+    "q26p1@4": {
+      "drawing_id_sha256": "b6d3c3f8756480e907e40d1ce957eb60df54bc0a34cab2c087f228a82e947da4",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "10000",
+          "centre": [
+            245,
+            303
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4600",
+          "centre": [
+            434,
+            303
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "10000",
+          "centre": [
+            622,
+            303
+          ]
+        }
+      ],
+      "note": "Avon Road underbridge. Proposed works only. Sheet 2 refers to the general notes on sheet 1, not supplied to the reader with sheet 2.",
+      "companion_units": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c74eb21cae9b56c4ae3a5140ed4ae62a552e28f30d0f6609187525be9b0989c7"
+    },
+    "q26p1@5": {
+      "drawing_id_sha256": "416b359fa602321b74094f32b0ed1910068f5ee1e14863ffe59de5f52516e7b2",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Avon Road underbridge. Regrading drawing. Ignore the scale bar and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "86e36678ef907dd4ea45ffbd130382ee874a073fa8506bf96570c6b43ea150d8"
+    },
+    "q26n0@14": {
+      "drawing_id_sha256": "860512683bf1ec7b015562a98fbfa1872ca635931a10afcaec803ff959e302d2",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "62000",
+          "centre": [
+            340,
+            636
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "60000",
+          "centre": [
+            343,
+            651
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6000",
+          "centre": [
+            446,
+            749
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "926127eca06e3789a1fbcc8f39cfd320b7a3c738f765a56e262058b18f902310"
+    },
+    "q26n0@15": {
+      "drawing_id_sha256": "acd7e174113dbeebc72cbe115abacf615acab046ef7011cec9589e390475042a",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "43000",
+          "centre": [
+            390,
+            312
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            407,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            330,
+            856
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            471,
+            856
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            351,
+            857
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            368,
+            857
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            401,
+            857
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            434,
+            857
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            451,
+            857
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a71a65671d3915d12ac456fe1f803bfc1aa42c66aea5f079e77c93105e008f92"
+    },
+    "q26n0@17": {
+      "drawing_id_sha256": "f8673a891ff2e94ee121f8b08b4ac16bbb904860b8721df7419e27d4ec0fef6f",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "43000",
+          "centre": [
+            404,
+            444
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f496051bf3e400ddde39324d46fc90040d80913d36532f5332152ee083d8b655"
+    },
+    "q26n0@18": {
+      "drawing_id_sha256": "9e8741e57f17984a892c6d5a75323a3771ab622dc61e9080689fd68edfc0647b",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            646,
+            139
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4900",
+          "centre": [
+            644,
+            320
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            244,
+            421
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            244,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4350",
+          "centre": [
+            580,
+            422
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3900",
+          "centre": [
+            588,
+            435
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8d0d50409835166b4e3d70e39d6c226a5a21526b2103fac706dadf39b395118d"
+    },
+    "q26n0@19": {
+      "drawing_id_sha256": "0f87142b996966ffc22aa4458bb0be3b92ff4d564247860899dbedc86c69bd40",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "20000",
+          "centre": [
+            322,
+            372
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "10000",
+          "centre": [
+            411,
+            372
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "10000",
+          "centre": [
+            470,
+            372
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "20000",
+          "centre": [
+            559,
+            372
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "b9f0c65850dcae1f7c2cfbc929fe1ba206f2d0cc447a0cff2398f0ebaa62c00c"
+    },
+    "q26n0@20": {
+      "drawing_id_sha256": "855c8802f83c1488197897296ded7bac73be8948ead5f189504bd23484a81722",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            104,
+            227
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            391,
+            227
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            149,
+            235
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            346,
+            235
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            247,
+            241
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            241,
+            303
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            241,
+            337
+          ]
+        }
+      ],
+      "note": "Sizewell C. Preserve overall and clear spans, the minimum clearance and layer qualifications. Companion schemes from this project were tested earlier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0824dd4a9328e549517109064559b4db550d09e4af43ed887bd1e0e6dd1c113a"
+    },
+    "r26a1@50": {
+      "drawing_id_sha256": "96f2de5ba3ee6664dc9a26762ab711d7608309c85220560687f15de841057afd",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "11470",
+          "centre": [
+            317,
+            551
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            489,
+            517
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6ad4581eaadfab69d5082aa1757a5883f2b4ad77b5139519cc438b0c1f41a81f"
+    },
+    "r26a1@51": {
+      "drawing_id_sha256": "de7b5fc703bf31732402a76548f81830466432970982f39443415cb731e8a5f5",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "15300",
+          "centre": [
+            313,
+            535
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            337,
+            515
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e12c7256f8ea2ebc284eaf0e2ee3b5bedfd474b63e240abd72d710a9dd589542"
+    },
+    "r26a1@52": {
+      "drawing_id_sha256": "ae305571554a5ed2344f14d86c024b6b2c6a9247ceddfe795c29444d57d79540",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "16400",
+          "centre": [
+            343,
+            592
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            472,
+            559
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "6eeaa65a4ca8ef5489742f4b1cb92a619a8a5c84168921eb9f7f3a9a9baa0221"
+    },
+    "r26a1@53": {
+      "drawing_id_sha256": "1eabc47d22b16e9efb497829a9097ed23ab61e09e93ec06b256400ee47f85d56",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "13500",
+          "centre": [
+            318,
+            571
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            334,
+            550
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d9f151aa0d2b178283987c342d513bd6521b27fbb98ee9c20aca6f9143ceb128"
+    },
+    "r26a1@54": {
+      "drawing_id_sha256": "e0445ca935ade320f205e972d3af77336564f37d693cda95ed8e17280d0fc18a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "15050",
+          "centre": [
+            328,
+            576
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            342,
+            558
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "8bf89c1ea0636f2163f066319ace1c8ee1786f6ef3b8f2cc9f5ae0b2cc3444fc"
+    },
+    "r26a1@55": {
+      "drawing_id_sha256": "bf657db5a605ed1a124304c7b276594314017fbc6fe3b10a02e90578189c96ae",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "21100",
+          "centre": [
+            361,
+            598
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            490,
+            579
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "99561dd68110ff499bbe72ce2a806115e1ce30ba8261431fca8f1f20ac6b3956"
+    },
+    "r26a1@56": {
+      "drawing_id_sha256": "a4d623ca981b6ab8f420d00ddd6cf45cb3d1fa7c14ddcfa3e7c946e9edab93f6",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "22000",
+          "centre": [
+            343,
+            550
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            514,
+            514
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series. The selected 600 mm label refers to the existing pipe retained.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d33dfbd9fd8ee4fa33cc4ded7c489f55e482898560abe0c8d51262db63192736"
+    },
+    "r26a1@57": {
+      "drawing_id_sha256": "28ee119b31dd945ef0b8d48e53ad1da1acfcbbe58be39dea64bc019510b348c2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "16300",
+          "centre": [
+            304,
+            565
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "800",
+          "centre": [
+            369,
+            535
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "70f928be3e257a582c5bc7ce1cbfaf1679a23dadce1eb508e6cf47aff147e109"
+    },
+    "r26a1@58": {
+      "drawing_id_sha256": "7f2a6a7bbc9151cff01654af650c599a1dca3843d4ee5416576c3a901b61f2d7",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "34000",
+          "centre": [
+            363,
+            596
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "700",
+          "centre": [
+            267,
+            581
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "afecf4cfa157ba2dc868fab5f3f05a84f0bc8a54e983b2a9ba92966b0c4342a6"
+    },
+    "r26a1@59": {
+      "drawing_id_sha256": "ed3300b0766a9f024f2a51526685f1732355ab68d2db1e62f350aef8f4bbb15a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "35000",
+          "centre": [
+            351,
+            561
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "800",
+          "centre": [
+            455,
+            530
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7525bec88c20a462db16404cf87a8bb80c96b5823607f33bcb95287e25b9d8f3"
+    },
+    "r26a1@60": {
+      "drawing_id_sha256": "458dd8ee8da20a4e230a3185705c7da40129a788d37315883911a094fa35ac40",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "24000",
+          "centre": [
+            334,
+            585
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "700",
+          "centre": [
+            377,
+            574
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d56fe189348429af5119db5155eb08361895c2155119d829de593c2574c2f38d"
+    },
+    "r26a1@61": {
+      "drawing_id_sha256": "23f5448da89e171164805ac7a8e14fd51e5556a639e7191856d1b8e52f077600",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "7910",
+          "centre": [
+            363,
+            578
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            488,
+            554
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "7fd63cf6bc423cfc108204bb1a335fdc6c73228aa29ac57d3054d7f400f1a44b"
+    },
+    "r26a1@62": {
+      "drawing_id_sha256": "44578d12406771adc5b5e2b2a1a39c741e86d6f66b1508e6dcc497a180034ca6",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "6210",
+          "centre": [
+            327,
+            523
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            432,
+            501
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2e298a224468c795fde4b596a6ccc3875e126898f78a7b2342aae8451b5f45d4"
+    },
+    "r26a1@63": {
+      "drawing_id_sha256": "63590a73c36c74c237b3bce3365dbc2841d558bae0362860fba3eb3a733df0df",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "9920",
+          "centre": [
+            328,
+            551
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "500",
+          "centre": [
+            406,
+            513
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4e11c1c4cf9434fb087af45724da69316c217ae7295f78c2197276d5106cea9a"
+    },
+    "r26a1@64": {
+      "drawing_id_sha256": "4582493134696ee01bdcdbe8aeea032638cdc0fad15c1ddb15d703ac6dc89b3a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "6260",
+          "centre": [
+            323,
+            528
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            428,
+            504
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5401b077f94638cf80b6bb2483abcc40e6af52dafce9025d6b2880a73b703b0a"
+    },
+    "r26a1@65": {
+      "drawing_id_sha256": "1bf9d0f50054c0469f2196c1d0c7e05cdcb89cf22e6481a2f7300c0990938c02",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "10590",
+          "centre": [
+            330,
+            575
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            404,
+            542
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "12effcd2a2bffbdb04911446bd549bb737ad9a57336894c9868bd94a9632159d"
+    },
+    "r26a1@66": {
+      "drawing_id_sha256": "65f295489a5be7911e25e02822b808410beb9941e6a134bddca32d849ba6b620",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "8900",
+          "centre": [
+            325,
+            585
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            371,
+            561
+          ]
+        }
+      ],
+      "note": "A83 Old Military Road. Preliminary culvert drawings only. Diameter and end-to-end length in section, not plan. Distinguish total from extension length. Same scheme as the earlier bridge series.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d0b056090cc1d6edd51165d8cee801ec0f21ee31109d98cfb8443ad682a9c46c"
+    }
+  }
+}
