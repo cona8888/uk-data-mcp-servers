@@ -36,7 +36,7 @@ def source(path, sample):
     return data
 
 
-async def extract(data, selection=None, *, bridge=False):
+async def extract(data, selection=None, *, bridge=False, archive=False):
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
@@ -45,12 +45,18 @@ async def extract(data, selection=None, *, bridge=False):
         if selection is not None:
             arguments["selection"] = selection
         tool = "check_bridge_scan" if bridge else "extract_asset_drawing"
+        if archive:
+            tool = "check_archive_marks"
         reply = await client.call_tool(tool, arguments)
         doc = reply.structured_content
-        if bridge and doc and doc.get("status") == "error":
+        if (bridge or archive) and doc and doc.get("status") == "error":
             raise ValueError(doc["error"]["message"])
         if reply.is_error or not doc or doc.get("status") not in {"ok", "partial"}:
             raise ValueError("Extraction failed. Check file type, size and readability.")
+        if archive and (
+            doc.get("kind") != "archive_marks" or doc.get("review_required") is not True
+        ):
+            raise ValueError("Cannot verify the archive check.")
         if doc["sha256"] != hashlib.sha256(data).hexdigest():
             raise ValueError("The file fingerprint changed. Check the source.")
         return doc
@@ -69,9 +75,39 @@ def check_page_number(value):
         )
 
 
+def show_archive(doc):
+    print("Archive check only. Positions in thousandths from the top left of sheet 1.")
+    print("Check every mark on the issued drawing. A blank result leaves the question open.")
+    for field, label in (
+        ("footer", "Possible footer number"),
+        ("number", "Repeated drawing number"),
+        ("caption", "Possible bridge caption"),
+        ("stamp", "Possible stamp"),
+    ):
+        if mark := doc.get(field):
+            print(f"{label}  {ascii(mark['source_text'])}  {mark['bbox']}")
+            if "repeat_bbox" in mark:
+                print(f"Repeated at  {mark['repeat_bbox']}")
+    if image := doc.get("inset"):
+        print(f"Small drawing  {image['bbox']}   Source pixels  {image['source_pixels']}")
+        for area in image.get("corners", []):
+            print(f"Inspect corner  {area['bbox']}  {-area['rotate_ccw'] % 360} deg CW")
+    for lead in doc.get("printed_leads", []):
+        print(
+            f"Local label  {ascii(lead['source_text'])}  {lead['label_bbox']}  "
+            f"{-lead['rotate_ccw'] % 360} deg CW. Verify the decimal point and feature."
+        )
+    if doc["issues"]:
+        print("Review flags   " + ", ".join(doc["issues"]))
+    print("No change to the standard readings or CSV.")
+
+
 def show(doc):
     print("Check every suggestion against the original. No approval or register change.")
     print(f"Read status  {doc['status']}    SHA-256  {doc['sha256']}")
+    if doc.get("kind") == "archive_marks":
+        show_archive(doc)
+        return
     if doc.get("kind") == "bridge_scan_review":
         print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
         if cells := doc["title"]:
@@ -169,6 +205,11 @@ def main():
         "--bridge", action="store_true", help="Separate OCR of dimension lines and title cells"
     )
     checks.add_argument(
+        "--archive",
+        action="store_true",
+        help="Check footers, faded stamps and small report drawings",
+    )
+    checks.add_argument(
         "--compare",
         action="store_true",
         help="Read a single sheet both ways and flag differing values at the same position",
@@ -190,8 +231,8 @@ def main():
     )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
-    if (args.bridge or args.compare) and (args.box or args.csv):
-        parser.error("Use --bridge or --compare separately from manual crops and the standard CSV.")
+    if (args.bridge or args.compare or args.archive) and (args.box or args.csv):
+        parser.error("Run extra checks separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
     if args.box and args.csv:
@@ -227,7 +268,9 @@ def main():
         if args.compare:
             asyncio.run(compare_sheet(data))
             return
-        if args.bridge:
+        if args.archive:
+            task = extract(data, archive=True)
+        elif args.bridge:
             task = extract(data, bridge=True)
         else:
             task = extract(data) if selection is None else extract(data, selection=selection)

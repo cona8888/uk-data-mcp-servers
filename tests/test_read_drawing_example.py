@@ -183,6 +183,10 @@ def test_export_created_during_check_is_also_protected(tmp_path, monkeypatch, ca
         ["--page", "2"],
         ["--source-page", "1"],
         ["--compare", "--bridge"],
+        ["--archive", "--bridge"],
+        ["--archive", "--compare"],
+        ["--archive", "--csv", "out.csv"],
+        ["--archive", "--box", "94", "360", "212", "398"],
         ["--compare", "--csv", "out.csv"],
         ["--compare", "--box", "94", "360", "212", "398"],
         ["--bridge", "--csv", "out.csv"],
@@ -225,3 +229,55 @@ def test_cli_request_is_separate_from_whole_sheet_extraction(monkeypatch, capsys
     text = capsys.readouterr().out
     assert "Manual check only" in text and "\x1b" not in text
     assert "different_readings" in text and "90 deg CW" in text
+
+
+def test_archive_cli_keeps_source_context_and_escapes_page_text(tmp_path, monkeypatch, capsys):
+    pdf = tmp_path / "report.pdf"
+    pdf.write_bytes(read_drawing.source(None, "layout"))
+    sheet, source = read_drawing.isolate_page(pdf.read_bytes(), 1)
+    box = [194, 850, 516, 901]
+
+    async def inspect(data, *, archive):
+        assert data == sheet and archive
+        return {
+            "kind": "archive_marks",
+            "status": "partial",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "inset": {
+                "bbox": [45, 80, 970, 940],
+                "source_pixels": [700, 980],
+                "corners": [{"bbox": box, "rotate_ccw": 270}],
+            },
+            "caption": {"source_text": "TEST\x1b[30m BRIDGE", "bbox": box},
+            "printed_leads": [{"source_text": "2.1m WIDE", "label_bbox": box, "rotate_ccw": 90}],
+            "issues": ["stamp_not_checked"],
+        }
+
+    monkeypatch.setattr(sys, "argv", ["example", str(pdf), "--archive", "--source-page", "1"])
+    monkeypatch.setattr(read_drawing, "extract", inspect)
+    read_drawing.main()
+    out = capsys.readouterr().out
+    assert "source page 1 of 1" in out and source["sha256"] in out
+    assert "Archive check only" in out and "stamp_not_checked" in out
+    assert "2.1m WIDE" in out and "BRIDGE" in out and "\x1b" not in out
+    assert "90 deg CW" in out and "270 deg CW" in out
+    assert "No change" in out and "Saved dimension" not in out
+
+
+def test_archive_cli_distinguishes_repeats_and_missing_marks(capsys):
+    read_drawing.show_archive(
+        {
+            "number": {
+                "source_text": "2/EX/31/14",
+                "bbox": [900, 33, 930, 38],
+                "repeat_bbox": [909, 916, 934, 925],
+            },
+            "issues": [],
+        }
+    )
+    text = capsys.readouterr().out
+    assert "2/EX/31/14" in text and "Repeated at  [909, 916, 934, 925]" in text
+    assert "blank result" in text and "Possible stamp" not in text
+    read_drawing.show_archive({"issues": ["check_render_limit"]})
+    text = capsys.readouterr().out
+    assert "blank result" in text and "check_render_limit" in text and "Repeated at" not in text

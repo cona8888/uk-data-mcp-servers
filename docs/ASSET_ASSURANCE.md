@@ -108,6 +108,20 @@ choose **Check archive marks**. The separate MCP tool `check_archive_marks`
 accepts one PDF sheet or TIFF in `pdf_base64` up to 3 MiB. Use the same
 working sheet as the main check. Compare its SHA-256 and original page.
 
+To try the command line, save the [Ely to Littleport feasibility
+study](<https://eastcambs.gov.uk/sites/default/files/2024-11/Ely-Littleport%20Feasibility%20Study%202024%20reduced.pdf#page=84>)
+as `ely.pdf`. In a checkout with OCR installed, run
+
+```sh
+python examples/read_drawing.py ely.pdf --source-page 84 --archive
+```
+
+On the tested copy, the check found “3.0m wide” beside a path. Turn
+the detail 90° clockwise to read it. Inspect the surrounding notes and
+the original issue. Other dimensions, including a nearby decimal,
+were missed. For the standard dimension review, run the same command
+without `--archive`. Only the standard review can export a CSV.
+
 * A ProjectWise footer can identify one sheet of a multi-sheet submission.
   Check the number after “Drawing No.” below the frame against the
   title and the register. The PDF may contain covered or outdated text.
