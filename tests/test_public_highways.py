@@ -5,9 +5,49 @@ from __future__ import annotations
 import json
 from urllib.parse import urlsplit
 
+import httpx
 import pytest
 
-from scripts.check_public_highways import HOSTS, SAMPLE, digest, inputs, roles, score, summarize
+from scripts.check_public_highways import (
+    HOSTS,
+    SAMPLE,
+    _pinned_download,
+    digest,
+    inputs,
+    roles,
+    score,
+    summarize,
+)
+
+
+@pytest.mark.parametrize("action", ["same", "repeat", "new_path", "other_site", "size"])
+def test_archive_cookie_retry_never_changes_location_or_size_limit(action):
+    url = "https://example.org/release/sheet.pdf"
+    info = {"bytes": 3, "url": url}
+    requests = []
+
+    def serve(request):
+        requests.append(str(request.url))
+        if len(requests) == 1 or action == "repeat":
+            location = {"new_path": url + "?q=1", "other_site": "https://example.net/"}.get(
+                action, url
+            )
+            return httpx.Response(
+                302, headers={"location": location, "set-cookie": "sid=ok; Path=/"}
+            )
+        assert request.headers.get("cookie") == "sid=ok"
+        return httpx.Response(200, content=b"four" if action == "size" else b"pdf")
+
+    with httpx.Client(transport=httpx.MockTransport(serve)) as client:
+        if action == "same":
+            assert _pinned_download(client, info, "sheet") == b"pdf"
+        elif action == "size":
+            with pytest.raises(ValueError, match="Size changed"):
+                _pinned_download(client, info, "sheet")
+        else:
+            with pytest.raises(httpx.HTTPStatusError):
+                _pinned_download(client, info, "sheet")
+    assert requests == [url] * (1 if action in ("new_path", "other_site") else 2)
 
 
 def test_score_requires_a_unique_exact_candidate():

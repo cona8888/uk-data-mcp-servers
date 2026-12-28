@@ -182,3 +182,34 @@ def test_railway_sample_keeps_surveys_and_individual_figures_separate():
         for r in source["targets"].values()
     }
     assert len(renders) == 27
+
+
+def test_archive_records_keep_repeat_plans_apart_from_different_drawings():
+    refs = bench.manifest(records=True)["targets"]
+    assert len(refs) == len({row["sheet_sha256"] for row in refs.values()}) == 36
+    assert len({row["render_sha256"] for row in refs.values()}) == 36
+    assert {row["duplicate_of"] for row in refs.values() if row.get("duplicate_of")} == {
+        "nz43a@91",
+        "nz43b@72",
+    }
+    for group, counts in {
+        "uk": (14, 2, 0),
+        "nz_imperial": (7, 0, 3),
+        "nz_duplicate": (1, 0, 1),
+        "nz_metric": (2, 5, 0),
+        "nz_plan": (1, 7, 1),
+        "nz_annotations": (11, 77, 11),
+    }.items():
+        rows = [r for r in refs.values() if r["group"] == group]
+        assert (
+            len(rows),
+            sum(len(r["dimensions"]) for r in rows),
+            sum(len(r["marks"]) for r in rows),
+        ) == counts
+        assert all(r["as_built"] is bool(r["marks"]) for r in rows)
+        assert all(
+            bool(r.get("duplicate_of")) == (group in {"nz_duplicate", "nz_annotations"})
+            for r in rows
+        )
+    with pytest.raises(ValueError, match="Select one sample"):
+        bench.manifest(records=True, figures=True)

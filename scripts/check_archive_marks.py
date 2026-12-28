@@ -164,18 +164,26 @@ def summary(rows):
     )
 
 
-async def run(cache, fetch, rail=False, figures=False):
+async def run(cache, fetch, rail=False, figures=False, records=False):
     reserve.bridge.check_ocr()
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     sets = {}
     async with Client(server, read_timeout_seconds=50) as client:
-        panels = {"diagrams": 22} if figures else {"rail": 19} if rail else PANELS
+        panels = (
+            {"records": 36}
+            if records
+            else {"diagrams": 22}
+            if figures
+            else {"rail": 19}
+            if rail
+            else PANELS
+        )
         for panel, count in panels.items():
             rows = {}
-            if panel in ("insets", "rail", "diagrams"):
-                sheets = insets.samples(insets.manifest(rail, figures), cache, fetch)
+            if panel in ("insets", "rail", "diagrams", "records"):
+                sheets = insets.samples(insets.manifest(rail, figures, records), cache, fetch)
             else:
                 sample = reserve.samples if panel in reserve.ALL else reserve.scan.samples
                 sheets = sample(panel, cache, fetch)
@@ -198,7 +206,9 @@ async def run(cache, fetch, rail=False, figures=False):
     )
 
     return {
-        "scope": "further survey drawings"
+        "scope": "UK and NZ archive controls"
+        if records
+        else "further survey drawings"
         if figures
         else "railway sample"
         if rail
@@ -226,6 +236,7 @@ def main():
     parser.add_argument("--fetch", action="store_true", help="Retrieve missing public PDFs")
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--rail", action="store_true", help="Use the railway sample")
+    choice.add_argument("--records", action="store_true", help="Use UK and NZ archive controls")
     choice.add_argument(
         "--diagrams", action="store_true", help="Use the 22 further survey drawings"
     )
@@ -234,7 +245,7 @@ def main():
     if args.out.exists():
         parser.error("Choose an unused output path")
     logging.getLogger("pypdf").setLevel(logging.ERROR)
-    out = asyncio.run(run(args.cache, args.fetch, args.rail, args.diagrams))
+    out = asyncio.run(run(args.cache, args.fetch, args.rail, args.diagrams, args.records))
     with args.out.open("x", encoding="utf8", newline="\n") as stream:
         json.dump(out, stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")

@@ -51,6 +51,27 @@ def inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
     return dict(iter_inputs(spec, cache, fetch, hosts=hosts, max_bytes=max_bytes))
 
 
+def _pinned_download(client, info, key):
+    # Some public archives set a session cookie and redirect to exactly
+    # the same document. Allow a single retry without following a new URL.
+    url = info["url"]
+    for attempt in range(2):
+        with client.stream("GET", url) as response:
+            if (
+                attempt == 0
+                and response.status_code == 302
+                and response.headers.get("location") == url
+            ):
+                continue
+            response.raise_for_status()
+            buf = bytearray()
+            for chunk in response.iter_bytes(65536):
+                buf.extend(chunk)
+                require(len(buf) <= info["bytes"], f"Size changed for {key}")
+            return bytes(buf)
+    raise ValueError(f"Could not retrieve {key}")
+
+
 def iter_inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
     """Check each original before use. Large panels need only one source in memory."""
     if fetch:
@@ -67,14 +88,7 @@ def iter_inputs(spec, cache, fetch, *, hosts=HOSTS, max_bytes=12 * 1024**2):
                 require(fetch, f"Missing {path}. See --fetch.")
                 url = urlsplit(info["url"])
                 require(url.scheme == "https" and url.netloc in hosts, "Unexpected source")
-                buf = bytearray()
-                with client.stream("GET", info["url"]) as response:
-                    response.raise_for_status()
-                    for chunk in response.iter_bytes(65536):
-                        buf.extend(chunk)
-                        require(len(buf) <= info["bytes"], f"Size changed for {key}")
-                data = bytes(buf)
-                del buf
+                data = _pinned_download(client, info, key)
             require(
                 len(data) == info["bytes"] and digest(data) == info["sha256"],
                 f"Source changed for {key}. Inspect the release before reusing the labels.",
