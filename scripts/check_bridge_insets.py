@@ -21,18 +21,23 @@ else:
 nh, scan = reserve.nh, reserve.scan
 REFERENCE = reserve.bridge.compare.PUBLIC / "bridge-insets-2026-12-28.json"
 LOCK = "93514a8c1c5deecab89accb42d4852684f82f398ec8b50846ded2dc7b505c589"
+RAIL = reserve.bridge.compare.PUBLIC / "bridge-rail-2026-12-28.json"
+RAIL_LOCK = "1916f348c57f12ccc2a1aaa33dfb4a0415be587989f8d7bf4eb96ee8df6f5df2"
 HOSTS = {
     "assets.publishing.service.gov.uk",
     "planning.warwickshire.gov.uk",
     "www.gloucestershire.gov.uk",
     "eastcambs.gov.uk",
     "www.gov.scot",
+    "www.hie.co.uk",
+    "nationalhighways.disclosurelog.co.uk",
 }
 
 
-def manifest():
-    data = REFERENCE.read_bytes().replace(b"\r\n", b"\n")
-    nh.require(nh.digest(data) == LOCK, "Different reference drawings")
+def manifest(rail=False):
+    path, lock = (RAIL, RAIL_LOCK) if rail else (REFERENCE, LOCK)
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    nh.require(nh.digest(data) == lock, "Different reference drawings")
     return json.loads(data)
 
 
@@ -82,21 +87,21 @@ def grade(rows, spec):
     }
 
 
-async def run(root, fetch=False):
+async def run(root, fetch=False, rail=False):
     reserve.bridge.check_ocr()
     version = reserve.identity()
     nh.require(
         version["reader_sha256"] in (reserve.BASELINE, reserve.update.MICROFILM_READER),
         "Use the pre-study or microfilm reader",
     )
-    spec = manifest()
+    spec = manifest(rail)
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     async with Client(server, read_timeout_seconds=95) as client:
         panel = await scan.check.measure(
             client,
-            "insets",
+            "rail" if rail else "insets",
             root,
             fetch,
             sample=samples(spec, root, fetch),
@@ -106,7 +111,7 @@ async def run(root, fetch=False):
     rows = panel["rows"]
     return {
         **version,
-        "sources_sha256": {REFERENCE.name: LOCK},
+        "sources_sha256": {RAIL.name: RAIL_LOCK} if rail else {REFERENCE.name: LOCK},
         "transport": "stdio",
         "summary": grade(rows, spec),
         "rows": rows,
@@ -117,12 +122,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--rail", action="store_true", help="Use the second, railway sample")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Supply an unused output path.")
     logging.getLogger("pypdf").setLevel(logging.ERROR)
-    results = asyncio.run(run(args.cache, args.fetch))
+    results = asyncio.run(run(args.cache, args.fetch, args.rail))
     print("After excluding ungraded fields", results["summary"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf8", newline="\n") as stream:

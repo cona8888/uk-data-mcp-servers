@@ -136,17 +136,17 @@ def summary(rows):
     )
 
 
-async def run(cache, fetch):
+async def run(cache, fetch, rail=False):
     reserve.bridge.check_ocr()
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     sets = {}
     async with Client(server, read_timeout_seconds=50) as client:
-        for panel, count in PANELS.items():
+        for panel, count in ({"rail": 19} if rail else PANELS).items():
             rows = {}
-            if panel == "insets":
-                sheets = insets.samples(insets.manifest(), cache, fetch)
+            if panel in ("insets", "rail"):
+                sheets = insets.samples(insets.manifest(rail), cache, fetch)
             else:
                 sample = reserve.samples if panel in reserve.ALL else reserve.scan.samples
                 sheets = sample(panel, cache, fetch)
@@ -168,7 +168,7 @@ async def run(cache, fetch):
     )
 
     return {
-        "scope": "post-review retest",
+        "scope": "railway sample" if rail else "post-review retest",
         "transport": "stdio",
         "reader": reserve.identity(),
         "archive_modules": {
@@ -189,12 +189,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=reserve.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true", help="Retrieve missing public PDFs")
+    parser.add_argument("--rail", action="store_true", help="Use the railway sample")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Choose an unused output path")
     logging.getLogger("pypdf").setLevel(logging.ERROR)
-    out = asyncio.run(run(args.cache, args.fetch))
+    out = asyncio.run(run(args.cache, args.fetch, args.rail))
     with args.out.open("x", encoding="utf8", newline="\n") as stream:
         json.dump(out, stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")

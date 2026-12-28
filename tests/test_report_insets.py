@@ -162,3 +162,23 @@ def test_fixed_pages_and_ungraded_fields():
         bench.grade({}, expected)
     with pytest.raises(ValueError):
         bench.grade({"demo": {**row, "sha256": "b"}}, expected)
+
+
+def test_railway_sample_keeps_surveys_and_individual_figures_separate():
+    spec = bench.manifest(rail=True)
+    assert len(spec["files"]) == 5
+    drawings = [r for r in spec["targets"].values() if r["dimensions"]]
+    assert len(drawings) == 7
+    assert len(spec["targets"]) == 19
+    assert sum(len(r["dimensions"]) for r in drawings) == 44
+    assert all(
+        d["kind"] == "unassigned" and d["value_mm"].isdecimal()
+        for r in drawings
+        for d in r["dimensions"]
+    )
+    renders = {
+        r["render_sha256"]
+        for source in (spec, bench.manifest())
+        for r in source["targets"].values()
+    }
+    assert len(renders) == 27
