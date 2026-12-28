@@ -85,9 +85,12 @@
               <label class="combined-read"><input id="also-bridge" type="checkbox">
                 Include the bridge cross-check
               </label>
+                <label class="combined-read"><input id="also-archive" type="checkbox">
+                  Look for archive marks and small drawings
+                </label>
               <button type="submit" class="primary">Read drawing</button>
               <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
-              <p class="quiet" id="bridge-help">On one sheet, use the extra OCR pass to locate dimension lines. Run both checks to flag different readings at the same position. Allow up to a minute.</p>
+                <p class="quiet" id="bridge-help">Use one sheet. The bridge check compares printed figures. The archive check looks for stamps, footers and diagrams inside reports. Allow up to 90 seconds for all three readings.</p>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
           </section>

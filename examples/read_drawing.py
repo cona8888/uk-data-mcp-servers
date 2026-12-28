@@ -99,6 +99,15 @@ def show_archive(doc):
         print(f"Small drawing  {image['bbox']}   Source pixels  {image['source_pixels']}")
         for area in image.get("corners", []):
             print(f"Inspect corner  {area['bbox']}  {-area['rotate_ccw'] % 360} deg CW")
+    if note := doc.get("figure_note"):
+        print(
+            f"Read {-note['rotate_ccw'] % 360} deg CW. Local units  {ascii(note['source_text'])}  {note['bbox']}"
+        )
+        print("Unassigned figures. Check the tick marks and unit note on this detail.")
+        for fig in doc["figure_leads"]:
+            print(
+                f"Possible figure  {ascii(fig['source_text'])} mm  {fig['bbox']}  Line  {fig['line_bbox']}"
+            )
     for lead in doc.get("printed_leads", []):
         print(
             f"Local label  {ascii(lead['source_text'])}  {lead['label_bbox']}  "

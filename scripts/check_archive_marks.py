@@ -85,6 +85,34 @@ def score(result, target, digest):
                     "matched_index": index,
                 }
             )
+    if note := result.get("figure_note"):
+        require(note["unit"] == "mm" and note["rotate_ccw"] in (90, 270), "Invalid note")
+        row["note"] = {"bbox": note["bbox"], "rotate_ccw": note["rotate_ccw"]}
+        row["figures"] = []
+        remaining = set(range(len(target.get("dimensions", []))))
+        for fig in result["figure_leads"]:
+            require(
+                fig["source_text"].isdecimal() and fig["rotate_ccw"] == note["rotate_ccw"],
+                "Invalid local figure",
+            )
+            matches = [
+                i
+                for i in remaining
+                if target["dimensions"][i]["kind"] == "unassigned"
+                and target["dimensions"][i]["value_mm"] == fig["source_text"]
+                and reserve.scan.contains(fig["bbox"], target["dimensions"][i]["centre"])
+            ]
+            index = matches[0] if len(matches) == 1 else None
+            if index is not None:
+                remaining.remove(index)
+            row["figures"].append(
+                {
+                    "bbox": fig["bbox"],
+                    "line_bbox": fig["line_bbox"],
+                    "value_mm": fig["source_text"],
+                    "matched_index": index,
+                }
+            )
     if hit := result.get("stamp"):
         a, b, r, z = hit["bbox"]
         match = any(
@@ -164,6 +192,7 @@ async def run(cache, fetch, rail=False):
         _archive_worker,
         _report_insets,
         _short_stamp,
+        _survey_figures,
         archive_review,
     )
 
@@ -178,6 +207,7 @@ async def run(cache, fetch, rail=False):
                 _archive_wording,
                 _report_insets,
                 _short_stamp,
+                _survey_figures,
                 archive_review,
             )
         },

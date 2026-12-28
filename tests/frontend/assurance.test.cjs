@@ -808,6 +808,31 @@ test("Show the full qualification with an archive label and keep skipped images 
   }
 });
 
+test("Include archive diagrams on request with the correct source page and units",async()=>{
+  const note={page:1,source_text:"Dimensions in (mm)",rotate_ccw:270,bbox:[810,70,860,130]};
+  const entry={kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
+    inset:{source_pixels:[1500,900]},figure_note:note,
+    figure_leads:[{page:1,source_text:"710",line_bbox:[455,312,491,525],rotate_ccw:270}]};
+  for (const alsoBridge of [false,true]) {
+    const {n,mode,requests}=await harness(drawing,reviewDigest,entry);
+    await mode("extract");
+    n.pdf.files=[file("test")];
+    n["source-page"].value="53";
+    n["also-archive"].checked=true;
+    n["also-bridge"].checked=alsoBridge;
+    await n.single.emit("submit");
+    assert.equal(requests.at(-1).url,"/api/assurance/page/53/archive");
+    assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+    assert.equal(n["archive-panel"].open,true);
+    const text=n["archive-results"].textContent;
+    assert.match(text,/710 mm · unassigned/);
+    assert.match(text,/90° clockwise/);
+    assert.match(text,/Dimensions in \(mm\)/);
+    assert.equal(text.match(/Locate on sheet/g).length,2);
+    assert.doesNotMatch(n.sources.textContent,/710 mm/);
+  }
+});
+
 test("Crowded stamps require manual review",async()=>{
   const check={kind:"archive_marks",sha256:"abc",issues:["stamp_search_limit"]};
   const {n,mode}=await harness(drawing,reviewDigest,check);

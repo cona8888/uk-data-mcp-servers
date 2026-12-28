@@ -325,9 +325,12 @@ def inspect(page, layer, reader, result):
     if not 1 <= layer.count_chars() <= 6000:
         return
     text = layer.get_text_bounded()
-    if not re.search(r"\b(?:bridge|structure|drawing)s?\b", text, re.I):
-        return
     try:
+        from . import _survey_figures
+
+        _survey_figures.inspect(page, reader, result, _render)
+        if "inset" in result or not re.search(r"\b(?:bridge|structure|drawing)s?\b", text, re.I):
+            return
         if code := _codes(text):
             if reading := _reference(page, reader.engine(), code):
                 result["number"] = reading

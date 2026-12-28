@@ -862,7 +862,8 @@
     }
   }
   get("bridge-read").addEventListener("click",()=>crossCheck());
-  get("archive-read").addEventListener("click",async () => {
+  get("archive-read").addEventListener("click",()=>archiveCheck());
+  async function archiveCheck() {
     const source = zoomSource, panel = get("archive-results");
     if (active || !source?.body || get("mode").value !== "extract") return;
     const body = source.body, id = generation;
@@ -913,7 +914,19 @@
           panel.append(row(make("p",lead.source_text),
             locator({...lead,bbox:lead.label_bbox},"Printed width and unit")));
         }
-        if (result.issues.includes("check_orientation")) {
+        if (result.figure_note) {
+          const note = result.figure_note;
+          panel.append(make("p","Turn " + (360 - note.rotate_ccw) + "° clockwise. Verify the unit note and both tick marks for each figure. Check the component and survey date."),
+            row(make("strong",note.source_text),locator(note,"Local unit note")));
+          for (const fig of result.figure_leads) {
+            panel.append(row(make("p",fig.source_text + " mm · unassigned"),
+              locator({...fig,bbox:fig.line_bbox},"Dimension line")));
+          }
+          if (!result.figure_leads.length) panel.append(make("p","No clear figure. Read the original."));
+          if (result.issues.includes("inset_conflict")) {
+            panel.append(make("p","Conflicting figures withheld. Inspect the original.","exception"));
+          }
+        } else if (result.issues.includes("check_orientation")) {
           panel.append(make("p","The embedded image may be sideways. Choose a possible title corner, then read the selected area. Neither orientation has been verified."));
           for (const corner of result.inset.corners || []) {
             const note = "Try " + (360 - corner.rotate_ccw) + "° clockwise";
@@ -952,11 +965,12 @@
     } finally {
       busy(false);
     }
-  });
+  }
   async function run(sample = null) {
     if (active) return;
     const requestId = resetView(), mode = get("mode").value;
     const both = !sample && mode === "extract" && get("also-bridge").checked;
+    const archive = !sample && mode === "extract" && get("also-archive").checked;
     let incomplete = "", retryBridge = false;
     busy(true);
     message("Checking the documents…", "Reading the source on this computer. Scans can take a few seconds.");
@@ -1033,7 +1047,12 @@
     } finally {
       busy(false);
     }
+    const saved = zoomSource;
     if (retryBridge && (requestId === generation || incomplete)) await crossCheck(incomplete);
+    if (archive && requestId === generation && saved?.sha && saved === zoomSource) {
+      get("archive-panel").open = true;
+      await archiveCheck();
+    }
   }
   async function download(kind) {
     if (!lastRequest || active) return;
@@ -1091,7 +1110,7 @@
   for (const id of ["single","package"]) {
     get(id).addEventListener("submit",e => {e.preventDefault(); return run();});
     get(id).addEventListener("change",e => {
-      if (e.target === get("also-bridge")) return;
+      if (e.target === get("also-bridge") || e.target === get("also-archive")) return;
       resetView();
       message("Inputs changed", "Run a new check to review these files.");
     });

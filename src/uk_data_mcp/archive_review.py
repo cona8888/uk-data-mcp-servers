@@ -16,6 +16,7 @@ TOOL = "check_archive_marks"
 LIMITATIONS = [
     "Compare the original footer with the title and document register. File references can differ from issue numbers.",
     "Look at both locations of a repeated number. A caption can refer to another drawing. Verify units, decimal points and which feature a printed width describes.",
+    "On a sideways diagram, check the two tick marks, printed number and local unit note together. These figures have no verified component or measurement basis.",
     "A supported landscape scan can be checked for one framed phrase. Check other stamps and exclusions by eye.",
     "Record wording can be covered, unrelated to this issue or qualified. Check the complete note and any survey limitations.",
     "A phrase alone cannot confirm record status. A blank result leaves the question open. No changes to assurance or exports.",

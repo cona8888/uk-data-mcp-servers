@@ -103,7 +103,8 @@ full file open to check other sheets, issue history and qualifications.
 
 ### Archive marks
 
-After **Read drawing**, expand **Check archive marks and small drawings** and
+Select **Look for archive marks and small drawings** before **Read drawing**.
+You can also expand **Check archive marks and small drawings** afterwards and
 choose **Check archive marks**. The separate MCP tool `check_archive_marks`
 accepts one PDF sheet or TIFF in `pdf_base64` up to 3 MiB. Use the same
 working sheet as the main check. Compare its SHA-256 and original page.
@@ -121,6 +122,20 @@ the detail 90° clockwise to read it. Inspect the surrounding notes and
 the original issue. Other dimensions, including a nearby decimal,
 were missed. For the standard dimension review, run the same command
 without `--archive`. Only the standard review can export a CSV.
+
+For a sideways example, save the [Cairngorm viaduct appraisal](https://www.hie.co.uk/media/10155/cowi-uk-ltd_-cairngorm-funicular-railway-viaduct-appraisal-report-december-2018.pdf#page=251)
+as `viaduct.pdf`. Choose page **251** and the archive check, or run
+
+```sh
+python examples/read_drawing.py viaduct.pdf --source-page 251 --archive
+```
+
+Check the note beside the title first. Turn the detail 90° clockwise.
+The tested reader highlighted **900**, **395** and **565** in millimetres.
+It missed **100** and **170**. Use **Locate on sheet** to compare the
+tick marks with the original. The figures describe local details of two
+elevations. Do not add them, assign them to the whole bridge or treat
+them as current surveyed dimensions.
 
 * A ProjectWise footer can identify one sheet of a multi-sheet submission.
   Check the number after “Drawing No.” below the frame against the
