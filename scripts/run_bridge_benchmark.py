@@ -104,15 +104,15 @@ def jobs(side, suites):
         if "reserve" in chosen:
             for case in reserve.CASES:
                 yield case, "check_bridge_reserve", [case], "root"
-        if side == "release":
+        if side in ("release", "current"):
             for _, _, copies, cases in compare.old_groups():
                 suite = "repeat-copies" if copies else "repeat"
                 if suite not in chosen or cases[0] in reserve.update.HISTORY:
                     continue
                 for batch in ([k] for k in cases) if copies else [cases]:
-                    yield f"{batch[0]}-release", "check_scan_review", ["--sets", *batch], "root"
+                    yield f"{batch[0]}-{side}", "check_scan_review", ["--sets", *batch], "root"
             if "repeat" in chosen:
-                yield "legacy-release", "check_drawing_recognition", [], "root"
+                yield f"legacy-{side}", "check_drawing_recognition", [], "root"
         if "stops" in chosen:
             yield "stops", "check_bridge_update", ["stops", *mode], "root"
         return

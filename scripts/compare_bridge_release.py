@@ -1,4 +1,4 @@
-"""Verify the paired bridge study and compare the deployed reader with the pre-study one.
+"""Verify the first full paired bridge replay against the pre-study reader.
 
 Rebuild from local receipts by default. Fresh runs, visual reviews and low-load
 diagnostics must be provided together. Each panel uses identical bytes on each
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 if __package__:
@@ -33,6 +34,36 @@ OUTPUT = c.label_file("release")
 DETAILS = {case: c.label_file("final-" + case.replace("_", "-")) for case in DIRECT}
 REPEATS = c.label_file("final-repeat")
 REVIEW = c.label_file("final-review")
+
+
+@dataclass(frozen=True)
+class Replay:
+    """Each replay has a distinct reader, evidence chain and first-use sample."""
+
+    side: str
+    reader: dict
+    fresh: tuple
+    direct: tuple
+    output: str
+    details: dict
+    repeats: str
+    review: str
+    previous: str
+    lock: str
+
+
+FULL = Replay(
+    "release",
+    RELEASE,
+    HOLDOUT,
+    DIRECT,
+    OUTPUT,
+    DETAILS,
+    REPEATS,
+    REVIEW,
+    u.OUTPUT,
+    u.reserve.HOLDOUT_LOCK,
+)
 
 
 def changes(a, b):
@@ -105,10 +136,10 @@ def inspected(rows, keys, review):
     )
 
 
-def compare_direct(case, pairs, record, audit):
+def compare_direct(case, pairs, record, audit, plan=FULL):
     expected = {"delta"}
     checks = {}
-    if case in HOLDOUT:
+    if case in plan.fresh:
         expected.add("baseline")
         first = previous = record["baseline"]
         u.verify_rows(case, first)
@@ -121,7 +152,7 @@ def compare_direct(case, pairs, record, audit):
     checks[case] = u.audit_rows(latest, audit[case])
     report = u.stats(case, first, latest)
     report["targets"] = breakdown(first, latest)
-    if case in HOLDOUT:
+    if case in plan.fresh:
         # A control must never inflate the reported UK bridge accuracy.
         for name, keys in u.groupings(u.references(case), case).items():
             report["groups"][name]["visual"] = [
@@ -143,30 +174,30 @@ def compare_direct(case, pairs, record, audit):
     return report, (first, latest), checks
 
 
-def new_record(case, pairs, runs, before, solo):
+def new_record(case, pairs, runs, before, solo, plan=FULL):
     record = {}
-    if case in HOLDOUT:
+    if case in plan.fresh:
         previous = u.load_panel(before, case, "before")
         record["baseline"] = previous
     else:
         previous = pairs[case][1]
-    latest = u.load_panel(runs, case, version=RELEASE)
+    latest = u.load_panel(runs, case, version=plan.reader)
     record["delta"] = c.edits(previous, latest)
     if case in u.SERIAL:
-        record["serial"] = c.edits(latest, u.load_panel(solo, case, version=RELEASE))
+        record["serial"] = c.edits(latest, u.load_panel(solo, case, version=plan.reader))
     return record
 
 
-def additional(pairs, runs, history, panels, audit):
+def additional(pairs, runs, history, panels, audit, plan=FULL):
     """Revalidate all earlier screens, including the complete groups of transformed inputs."""
     records = {}
     checks = {}
     result = {}
     for group, manifest, copies, keys in c.old_groups():
-        if keys[0] in DIRECT:
+        if keys[0] in plan.direct:
             continue
         if runs:
-            current = c.read_group(runs, "release", keys)
+            current = c.read_group(runs, plan.side, keys)
             c.check_group(current, manifest, copies)
         restored = {}
         for case in keys:
@@ -202,13 +233,18 @@ def compute(
     """Check the entire study before presenting any comparison as a release result."""
     u.check_reserve("holdout21")
     _, pairs, _ = u.compute(source=source, include_rows=True, include_repeats=True)
-    earlier = read(source / u.OUTPUT)["sha256"]
+    return evaluate(FULL, source, pairs, runs, old, solo, audit, output, include_rows)
+
+
+def evaluate(plan, source, pairs, runs, old, solo, audit, output, include_rows):
+    """Keep identical denominators, pair checks and stop rules across releases."""
+    earlier = read(source / plan.previous)["sha256"]
     if runs:
         require(all((old, solo, audit)), "Provide baseline, serial and visual checks")
         review = read(audit)
         control = {
-            "reader": RELEASE,
-            "holdout": u.reserve.HOLDOUT_LOCK,
+            "reader": plan.reader,
+            "holdout": plan.lock,
             "previous": earlier,
             "owners": {"first": u.load_owner(runs), "serial": u.load_owner(solo)},
             "stops": read(runs / "stops.json"),
@@ -217,22 +253,22 @@ def compute(
                 "copies": read(runs / "labels_copies.json"),
             },
         }
-        records = {case: new_record(case, pairs, runs, old, solo) for case in DIRECT}
+        records = {case: new_record(case, pairs, runs, old, solo, plan) for case in plan.direct}
         history = None
     else:
-        stored = read(source / OUTPUT)
+        stored = read(source / plan.output)
         control = stored["control"]
-        review = read(source / REVIEW)
-        records = {k: read(source / path) for k, path in DETAILS.items()}
-        history = read(source / REPEATS)
+        review = read(source / plan.review)
+        records = {k: read(source / path) for k, path in plan.details.items()}
+        history = read(source / plan.repeats)
         require(
             history.keys() == set(OLD) | {"legacy"}
             and c.fingerprint([control, records, history, review]) == stored["sha256"],
             "Changed release receipts",
         )
     require(
-        control["reader"] == RELEASE
-        and control["holdout"] == u.reserve.HOLDOUT_LOCK
+        control["reader"] == plan.reader
+        and control["holdout"] == plan.lock
         and control["previous"] == earlier
         and control["owners"].keys() == {"first", "serial"},
         "Unexpected release or missing owner checks",
@@ -241,16 +277,16 @@ def compute(
     panels = {}
     checks = {}
     for case, data in records.items():
-        results[case], panels[case], verified = compare_direct(case, pairs, data, review)
+        results[case], panels[case], verified = compare_direct(case, pairs, data, review, plan)
         checks.update(verified)
-    repeats, other, verified = additional(pairs, runs, history, panels, review)
+    repeats, other, verified = additional(pairs, runs, history, panels, review, plan)
     checks.update(verified)
     require(checks.keys() == review.keys(), "Changed review scope")
     legacy = {"before": read(source / c.label_file("legacy"))["before"]}
     if not runs:
-        legacy["release"] = history["legacy"]
-    original, delta = c.legacy(runs, legacy, sides=("before", "release"))
-    repeats["legacy"] = delta["release"]
+        legacy[plan.side] = history["legacy"]
+    original, delta = c.legacy(runs, legacy, sides=("before", plan.side))
+    repeats["legacy"] = delta[plan.side]
     totals = [Counter(), Counter()]
     for group in results.values():
         for accumulator, counts in zip(totals, group["calls"], strict=True):
@@ -261,18 +297,18 @@ def compute(
         "historical": history_stats(panels),
         "legacy": original,
         "owners": {k: u.owner(v) for k, v in control["owners"].items()},
-        "stops": u.repeat_diagnostic(control["stops"], RELEASE),
+        "stops": u.repeat_diagnostic(control["stops"], plan.reader),
         "visual": checks,
-        "title_review": u.sensitivity(control["replays"], panels, RELEASE),
+        "title_review": u.sensitivity(control["replays"], panels, plan.reader),
         "calls": [dict(t) for t in totals],
     }
     if output:
         for case, entry in records.items():
-            c.save(output / DETAILS[case], entry)
-        c.save(output / REVIEW, review)
-        c.save(output / REPEATS, repeats)
+            c.save(output / plan.details[case], entry)
+        c.save(output / plan.review, review)
+        c.save(output / plan.repeats, repeats)
         c.save(
-            output / OUTPUT,
+            output / plan.output,
             {
                 "control": control,
                 "summary": c.fingerprint(report),
@@ -284,8 +320,8 @@ def compute(
     return (report, panels, review) if include_rows else report
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(comparison=compute, plan=FULL, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--source", type=Path, default=c.EVIDENCE)
     parser.add_argument("--runs", type=Path, help="Final release replay directory")
     parser.add_argument("--old", type=Path, help="Pre-study runs on the new holdout")
@@ -296,7 +332,7 @@ def main():
     args = parser.parse_args()
     if not args.runs and any((args.old, args.solo, args.audit, args.save)):
         parser.error("Use --runs with fresh results")
-    result = compute(
+    result = comparison(
         source=args.source,
         runs=args.runs,
         old=args.old,
@@ -309,7 +345,7 @@ def main():
         return
     u.display(result)
     print("Historical first passes, all input types", result["historical"]["all"])
-    for case in HOLDOUT:
+    for case in plan.fresh:
         for group in ("uk_bridges", "new_bridges", "bridge_image", "bridge_scans"):
             item = result["panels"][case]["groups"][group]
             found = [m["dimensions"].get("correct", 0) for m in item["observations"]]

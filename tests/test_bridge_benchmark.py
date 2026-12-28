@@ -69,7 +69,10 @@ def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
         f"{k}-trial" for k in bench.bridge.CASES if k.startswith("challenge")
     }
     assert planned["after"] == {
-        *(s.replace("-before", "-after") for s in planned["before"] - set(runner.reserve.FINAL)),
+        *(
+            s.replace("-before", "-after")
+            for s in planned["before"] - set(runner.reserve.FINAL) - set(runner.reserve.PROOF)
+        ),
         "large",
     }
     assert {"national-before", "width-before", "confirmation-before"} <= planned["before"]
