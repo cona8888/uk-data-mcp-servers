@@ -1,0 +1,924 @@
+{
+  "files": {
+    "z27f0": {
+      "url": "https://www.transport.gov.scot/media/24880/j10568b.pdf",
+      "caption": "Transport Scotland. Forth Road Bridge feasibility of multi-modal corridor. Existing layout and seven preliminary options.",
+      "kind": "drawing",
+      "pages": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "total": 43,
+      "bytes": 5420325,
+      "sha256": "45728f6564d41571c000842a0d9ea242fdbfac929da61f93faf64ad825c03e2a"
+    },
+    "doc53_14": {
+      "url": "https://www.transport.gov.scot/media/4khlbed0/a83aab-awj-eac-mts_gen-dr-vt-000008.pdf",
+      "caption": "Transport Scotland. A83 Rest and Be Thankful, medium term solution, figures 4.5A to C. Earthworks and barrier details.",
+      "kind": "drawing",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "total": 3,
+      "bytes": 471535,
+      "sha256": "fd5fa25a648a55dc09703db1c1ec734e296727f05467f45c92e9e7def40db31e"
+    },
+    "nr-7-10": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/94a4b39c-dec8-47e9-9e01-b7e79713ccab",
+      "caption": "National Highways. Ruabon Brick Works survey. Reductions of a historical plan.",
+      "kind": "drawing",
+      "pages": [
+        2,
+        3,
+        4,
+        7
+      ],
+      "total": 9,
+      "bytes": 3048696,
+      "sha256": "d36ed9128c2cb4be3a679bf0814b2d737ecae44e18f37ed9afc7a0864030763f",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-1": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/a2363c3f-031e-4117-b34e-c92dc17332a2",
+      "caption": "National Highways. Wenlock Railway survey drawings. Earlier comparison used other sheets in this file.",
+      "kind": "drawing",
+      "pages": [
+        7,
+        10
+      ],
+      "total": 16,
+      "bytes": 2252306,
+      "sha256": "0ce550b9e9ae6d2f242fed7037e8219f15cf798c38d8c9c74a2216da924f764c",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-7": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/925c2d98-c453-4856-9d12-7f555eff9ae9",
+      "caption": "National Highways. Corwen and Bala Railway survey drawings. Earlier comparison used a different sheet in this file.",
+      "kind": "drawing",
+      "pages": [
+        4,
+        9
+      ],
+      "total": 14,
+      "bytes": 2271179,
+      "sha256": "65d2012cc4a969881e07c885753ab87e5029e09d3c0a892a4dc32c7e9e6945b7",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-9": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/f414a944-da8c-4760-8a2f-aca096c9707c",
+      "caption": "National Highways. Cambrian Railway Dolgelley branch survey. Earlier comparison used a different sheet in this file.",
+      "kind": "drawing",
+      "pages": [
+        10,
+        12
+      ],
+      "total": 16,
+      "bytes": 2685101,
+      "sha256": "88108dfa7459cffec2aea9f065dc24b3f8cafa9de226d32a3cebe98214ca064a",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "doc52_3": {
+      "url": "https://www.valeofglamorgan.gov.uk/Documents/Living/Planning/Policy/LDP/Examination-Documents-2015/ED29-Cardiff-Barrage-Transport-Link-Report-April-2015.pdf",
+      "caption": "Vale of Glamorgan Council, Cardiff Barrage Transport Link, ED29, April 2015. Figure 4.2, extracts from bascule bridge record drawings.",
+      "kind": "drawing",
+      "pages": [
+        27
+      ],
+      "total": 54,
+      "bytes": 2940955,
+      "sha256": "889e774fc94f64128b231e6d5f8952fd96939abd271d72cac5c58c04fc14a3a8"
+    },
+    "ca52": {
+      "url": "https://www.hie.co.uk/media/10401/cairngorm-funicular-railway-addendum-to-viaduct-appraisal-report-by-cowi-ltd-april-2019.pdf",
+      "caption": "Highlands and Islands Enterprise. Cairngorm funicular viaduct appraisal addendum, April 2019. Shear link analysis. An annotated photograph and indicative sketch.",
+      "kind": "drawing",
+      "pages": [
+        52
+      ],
+      "total": 85,
+      "bytes": 5965658,
+      "sha256": "9a479d876c2c153ae58b39e04158ae9b3ad598a235d53dde5441671554bbbfea"
+    },
+    "doc52_1": {
+      "url": "https://www.nzta.govt.nz/assets/resources/research/reports/502/docs/502.pdf",
+      "caption": "NZ Transport Agency, research report 502. Illustrations of historic prestressed concrete beams.",
+      "kind": "drawing",
+      "pages": [
+        58,
+        61,
+        63,
+        68
+      ],
+      "total": 488,
+      "bytes": 13703773,
+      "sha256": "5080d3a2e63857f2455e51767a009d4cc6fe7ac46e6d084c392d00a286fecb00"
+    },
+    "doc52_2": {
+      "url": "https://nzta.govt.nz/assets/resources/research/reports/078/078-Seismic-testing-and-behaviour-of-a-1936-designed-reinforced.pdf",
+      "caption": "NZ Transport Agency, research report 78. Anchorage test specimen, figure 2.8.",
+      "kind": "drawing",
+      "pages": [
+        29
+      ],
+      "total": 96,
+      "bytes": 3933683,
+      "sha256": "d6aee1b3ee932ec2af42a4743f145f9ef135b51c6dae0b112f963689955e7587"
+    }
+  },
+  "targets": {
+    "z27f0@35": {
+      "sheet_sha256": "414d5954bb6b4d678a57ef2809f81b4da3e51d1ef07127571a98be51cf42da46",
+      "render_sha256": "c958b4ad4e99717308d2d1e9f20145476af902b286b82d28244559d330027918",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/001",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@36": {
+      "sheet_sha256": "b0952c11936cf803534409e7a9dc785e21f1f35d67a40726c7428228f959499f",
+      "render_sha256": "1bf137e94dba63f3592b8a381a98fbd12d813b03b477dee1ecbc672fb9ee4a88",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/011",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@37": {
+      "sheet_sha256": "74ac74055b1bd01964d89091f1a9a28c9f50659a4a545b650f9f16cf9aa90f0c",
+      "render_sha256": "94ce2aab591e6deccb54fbd821fa5d61075196acd199f7f82ea27b117a76d22c",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/021",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@38": {
+      "sheet_sha256": "3d2223c73c557c80e7208bd79fd919098ab0778de38749d9634a91515f2455db",
+      "render_sha256": "3be04b589dfe5863f925b9decd0f45a4620f6ea123d67efa154544a3764e62dd",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/031",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@39": {
+      "sheet_sha256": "b6ae5fb806a44de9c558cc15c01bbe47f47c7ad8837f81f3d48c0e7a5887856b",
+      "render_sha256": "075335d5ecca6fba949bfad2bae140c28ed1d745259954468a00bd169d9342e9",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/041",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@40": {
+      "sheet_sha256": "0249eb8d224e2d0c1a4954d34967f3843a7505cfe5383f36f333f0ab910a65c4",
+      "render_sha256": "a724908b43ddf170e986a8e5845e687bfb54e9aad8d279054c47a670b5d59820",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/051",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@41": {
+      "sheet_sha256": "bf66a658d84945d4ad97007b7de892d47fc509c624fe1c1bd8374c8dd70ca9aa",
+      "render_sha256": "cd9a52ed17bff26b64bf04c5a2543de10396fd7d32a738a7d28fa995b96cdcda",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/061",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "z27f0@42": {
+      "sheet_sha256": "cf776255cdd29956750b8607b19ff63d9ebd21439942b6757ed21c012b4eaa6e",
+      "render_sha256": "67a1bc84102d7d35fd4719caa6f04e3036e0768e2fe511a1a68f59384cfdec34",
+      "dimensions": [],
+      "drawing_id": "FRC/C/052/FRB/071",
+      "revision": "0",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "forth",
+      "review": "Preliminary. Score full number and revision including zero. No explicit sheet unit for the bare dimensions. The paper size, project code and scale are not dimensions."
+    },
+    "doc53_14@1": {
+      "sheet_sha256": "3fe779b07aff283bc5e48660bdef8f263474e02b86d68371270cb1615815c0aa",
+      "render_sha256": "e9326342e642723711288be24cf6de1cd4231ea417151eedfc82b4fe58ceada8",
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "500",
+          "centre": [
+            704,
+            242
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "500",
+          "centre": [
+            642,
+            234
+          ]
+        }
+      ],
+      "drawing_id": "A83AAB-AWJ-HGT-MTS_GEN-DR-GE-000008",
+      "revision": "C01",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "earthworks",
+      "review": "Preliminary stage 3. Read the assembled title, not the PDF filename. Exclude chainages, elevations, grades, angles and scale. Two mentions of the same maximum bench height in different units. Both are limits."
+    },
+    "doc53_14@2": {
+      "sheet_sha256": "a649f57601b3c3d8779e3e4761039f21ed07fa84c19e30e4b613dc7071cb27a4",
+      "render_sha256": "e217e1c2883c90cd4c0d46a7f7c21591731abcb1b95562c2ddd07495d4181005",
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "6000",
+          "centre": [
+            187,
+            211
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6000",
+          "centre": [
+            195,
+            578
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            618,
+            230
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6000",
+          "centre": [
+            595,
+            579
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            710,
+            179
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            732,
+            513
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "5000",
+          "centre": [
+            308,
+            568
+          ]
+        }
+      ],
+      "drawing_id": "A83AAB-AWJ-HGT-MTS_GEN-DR-GE-000009",
+      "revision": "C01",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "earthworks",
+      "review": "Preliminary stage 3. Read the assembled title, not the PDF filename. Exclude chainages, elevations, grades, angles and scale. Typical heights above ground and crest widths on separate options. One pipe spacing. Exclude the unspecified basis of the pipe size."
+    },
+    "doc53_14@3": {
+      "sheet_sha256": "ae0d2dfcedaf3927b9a95c9f028f384f5f3da33b7edab64d96e3763449ca4e07",
+      "render_sha256": "68a74f25fe1ecc48219944b7f4f6fbfb43c501882a83e97a40d3dd11ad4283db",
+      "dimensions": [],
+      "drawing_id": "A83AAB-AWJ-HGT-MTS_GEN-DR-GE-000010",
+      "revision": "C01",
+      "marks": [],
+      "as_built": false,
+      "ungraded": [],
+      "group": "earthworks",
+      "review": "Preliminary stage 3. Read the assembled title, not the PDF filename. Exclude chainages, elevations, grades, angles and scale."
+    },
+    "nr-7-10@2": {
+      "sheet_sha256": "5286fcf5ed1419d3b8f7ee128a5343d5b69cb10230dbc70a0f1450b9d9b42a4c",
+      "render_sha256": "fda390b3be17411a1b4a19ed6a434fdb7aeb608347b522f2fc1f3a099823287a",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-10@3": {
+      "sheet_sha256": "ac94cb1f53a39fe09d8311f79f82e335d164f4cc1da4717136c5836e17898781",
+      "render_sha256": "77f0eaca06b89135269b77634c339a4a32b66e1c3b66dcf55317403ee1cd052c",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-10@4": {
+      "sheet_sha256": "ce79f5aa326a96a5ca79752ee6ed82ab249fb4f673a9c75883bbc795643affaa",
+      "render_sha256": "01b22177838bdb269e584afad1296c30ff3d18af391620619c410eead003b788",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-10@7": {
+      "sheet_sha256": "94800423fa04bc38a8aeb8d2966e5aee0e3e4749b8f44fb172a974097169de5c",
+      "render_sha256": "d07ee856df8200f3595bbcea271492b2fbb313018102901c097e04d1150efc80",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-1@7": {
+      "sheet_sha256": "ffd4a5a810f0a67ab870a0a1a29ee51338079216b7757e1c050d96f96a8a06de",
+      "render_sha256": "39f77ff2ae67e9a64f029c412156656f1e38ced1a1867d16ede3af2e8ddd40b0",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-1@10": {
+      "sheet_sha256": "a02c6faed9b45a18dcfc60a8f9618e51b4c3fddc92ec26978221f714af54e241",
+      "render_sha256": "8d79b0da2ec54765f80c35326e99cea1f6e6d1b2ef79b4bc9b7264d56339f3c2",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-7@4": {
+      "sheet_sha256": "e857d1c95259e7d0d8353ec58392206c490900b6abd1996f94d4a8d044d33d6c",
+      "render_sha256": "7c1c97799a58dfc58cdcf98259e99c50b152ac146b96addf32875681aef942b1",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-7@9": {
+      "sheet_sha256": "6efb499162ef113196e4b8b52a7f16181d9653bb09862bde5ff5f6c60d7c4694",
+      "render_sha256": "31b679b9128929218bea9a25ae5a6f95275710e936fa99c3b8455e2162357d61",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-9@10": {
+      "sheet_sha256": "a66c68b6649ba320aa4c5db7bb7bf1ca046ef6be03d59d0918672219240118d0",
+      "render_sha256": "e9428ff92780eb54816533e3180893b010ba5b516441e9e8bfd8907a3b2a8222",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "nr-7-9@12": {
+      "sheet_sha256": "c401b817b8d2363077fd49a2c617951b67502bf98f54692b11e65b0ea3fe278d",
+      "render_sha256": "87328be1e6d51768cddc318c6bb4fd7132fbba8e4c305ea42572e28998efc15a",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "railway_plans",
+      "review": "Survey plan control for false metric and record readings. Ignore map scales, sheet numbers, land references and distances along the line. No current revision or drawing number graded."
+    },
+    "doc52_3@27": {
+      "sheet_sha256": "07a1c6af43a0208b812f0cfaab2f3a9669a38b9f713efe411981a0dbb89684dd",
+      "render_sha256": "004552e678ce643fb319d43a33578f4aa12902924ac5cd50efe6e03ce52c1c4b",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "4500",
+          "centre": [
+            322,
+            364
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4500",
+          "centre": [
+            273,
+            537
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "4500",
+          "centre": [
+            760,
+            393
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "9600",
+          "centre": [
+            730,
+            533
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "5750",
+          "centre": [
+            811,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            565,
+            568
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1200",
+          "centre": [
+            529,
+            578
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6100",
+          "centre": [
+            568,
+            578
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "7200",
+          "centre": [
+            599,
+            647
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "cardiff",
+      "review": "The caption attributes excerpts to record drawings. It is not an issue block or a stamped record. Score the two marked widths and seven other selected distances using note 1. Exclude elevations in metres AOD."
+    },
+    "ca52@52": {
+      "sheet_sha256": "b99eb3a2ab89e38850897152b64353ca814fa1091b4762a72689c273e1d36f2c",
+      "render_sha256": "559931506a0ac9073b92cd3478ad42656d33d48bb176771d83196d6b3bf5ef85",
+      "dimensions": [
+        {
+          "kind": "spacing",
+          "value_mm": "300",
+          "centre": [
+            348,
+            708
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "200",
+          "centre": [
+            523,
+            695
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "100",
+          "centre": [
+            727,
+            625
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "3000",
+          "centre": [
+            570,
+            827
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "2100",
+          "centre": [
+            759,
+            797
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "addendum",
+      "review": "Figure 2. Three assumed link spacings and two inclined dimensions. Do not treat the photograph as measured proof. The sketch above repeats a familiar detail with no separate unit note."
+    },
+    "doc52_1@58": {
+      "sheet_sha256": "b07f92c0399b367ca47402e0bb4f28ca771d489114384e2c58691d2c59f31211",
+      "render_sha256": "3a4d910bb4f7acf241e9a2d4b2d834345f9c4f65cbcb51db70b41825977ffa96",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_details",
+      "review": "Imperial log beam sections. Ignore conversions and modern metric requirements in the surrounding text."
+    },
+    "doc52_1@61": {
+      "sheet_sha256": "6026fdbb9efdc47ea133c1dad7db327e8c937e3910e72740ca7d79f0fdd03db9",
+      "render_sha256": "fe2d919a8e3b3c40fd6b1644d5b470ed3189d4a305fca61184693a3d41b10f89",
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "826",
+          "centre": [
+            700,
+            190
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "19",
+          "centre": [
+            572,
+            206
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "15.9",
+          "centre": [
+            770,
+            210
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "38",
+          "centre": [
+            850,
+            274
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "686",
+          "centre": [
+            856,
+            308
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "521",
+          "centre": [
+            836,
+            342
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "9.5",
+          "centre": [
+            545,
+            303
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "380",
+          "centre": [
+            579,
+            310
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "12.7",
+          "centre": [
+            585,
+            340
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "12.7",
+          "centre": [
+            576,
+            361
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "128",
+          "centre": [
+            575,
+            398
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "76",
+          "centre": [
+            582,
+            431
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "19",
+          "centre": [
+            667,
+            435
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "254",
+          "centre": [
+            714,
+            431
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "38",
+          "centre": [
+            795,
+            394
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "64",
+          "centre": [
+            791,
+            406
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "146",
+          "centre": [
+            847,
+            394
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_details",
+      "review": "Figure 3.7(b), metric Tiwai Point Bridge beam. Ignore the adjacent imperial original. Score two widths, overall beam depth, diameters and spacing where explicit. Leave the other offsets and the strand size without an explicit diameter unassigned."
+    },
+    "doc52_1@63": {
+      "sheet_sha256": "7d554386a615be89f7c4cd7f409850bee81a4f43699272a4bcda4fd215203c05",
+      "render_sha256": "547ca277a9a88985b37c7e57fc075e5783f19e86d738fb9aa0213a515cf43494",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [
+        {
+          "kind": "title",
+          "centre": [
+            764,
+            192
+          ]
+        }
+      ],
+      "as_built": true,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_heading",
+      "review": "Pohue Stream Bridge strand layout, Figure 3.9(b). Positive AS BUILT heading on one reproduced drawing. No frame or verified issue. No metric figures selected."
+    },
+    "doc52_1@68": {
+      "sheet_sha256": "3b09ab9f61257f195ae0c6a3fd5fe1033503860f8fde014c0fa928d122caa815",
+      "render_sha256": "79dcb28842ff80f5aa29e9ae6698651b9a376d682e34c0024ee2299a00899407",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "10",
+          "centre": [
+            428,
+            291
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "10",
+          "centre": [
+            399,
+            452
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "22",
+          "centre": [
+            736,
+            271
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "20",
+          "centre": [
+            772,
+            283
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_details",
+      "review": "Hapuka River Bridge. Two explicit radii without a radius field, a formed hole and a nominal pipe diameter. Exclude unlabeled bare numbers, strand counts and material specifications."
+    },
+    "doc52_2@29": {
+      "sheet_sha256": "1183639534a42ec84b2567954fb9f3a49b59ee6fa068af8caad7cdbb822dc474",
+      "render_sha256": "3a375fa87eb357ab975bb0fa2db595ce9de50adc4b97da9b559059955c29019a",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "250",
+          "centre": [
+            660,
+            574
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "250",
+          "centre": [
+            760,
+            641
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "400",
+          "centre": [
+            554,
+            625
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "28",
+          "centre": [
+            484,
+            726
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ],
+      "group": "nz_specimen",
+      "review": "Test specimen, not an installed detail. Score only three explicit distances and the round bar diameter. Exclude the conversion factor, weld and steel designation."
+    }
+  }
+}
