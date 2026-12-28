@@ -1,0 +1,676 @@
+{
+  "files": {
+    "cairn30": {
+      "url": "https://www.hie.co.uk/media/10155/cowi-uk-ltd_-cairngorm-funicular-railway-viaduct-appraisal-report-december-2018.pdf",
+      "caption": "Highlands and Islands Enterprise, Cairngorm funicular viaduct appraisal, 2018",
+      "kind": "drawing",
+      "pages": [
+        247,
+        249,
+        251,
+        253,
+        268,
+        270,
+        273
+      ],
+      "total": 311,
+      "bytes": 31021784,
+      "sha256": "c55e28da8eb9c2f31a718587a901dfc41df7f237a122ef81439b4aa4ece40096"
+    },
+    "nr-7-1": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/a2363c3f-031e-4117-b34e-c92dc17332a2",
+      "caption": "National Highways, Wenlock volume 33 rail survey plans",
+      "kind": "drawing",
+      "pages": [
+        3,
+        6,
+        8
+      ],
+      "total": 16,
+      "bytes": 2252306,
+      "sha256": "0ce550b9e9ae6d2f242fed7037e8219f15cf798c38d8c9c74a2216da924f764c",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-5": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/f37a905c-e0e7-4eb3-9a8b-93291a612f66",
+      "caption": "National Highways, Wenlock volume 34 rail survey plans",
+      "kind": "drawing",
+      "pages": [
+        3,
+        6,
+        8
+      ],
+      "total": 29,
+      "bytes": 4463364,
+      "sha256": "2be1b208e14c3233b786f4df51cd3747831aecf79ecd38809b356dfb4214833d",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-6": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/195945c9-aa26-4ceb-9bc9-21c7fce669d8",
+      "caption": "National Highways, Bala and Dolgelley rail survey plans",
+      "kind": "drawing",
+      "pages": [
+        3,
+        6,
+        8
+      ],
+      "total": 43,
+      "bytes": 6472608,
+      "sha256": "eba6d13018407a1f0b0f32be8f336cb963d17915d91d9021008b7f653c6f1e9f",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    },
+    "nr-7-8": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/fe08620d-40bc-4eab-aaf2-7b9cac189902",
+      "caption": "National Highways, Corwen and Bala rail survey plans",
+      "kind": "drawing",
+      "pages": [
+        3,
+        6,
+        8
+      ],
+      "total": 18,
+      "bytes": 2718744,
+      "sha256": "189ee4b580e4667cecade0637fa8fd1663905666c6153c118f5272f0595f69a5",
+      "release": "https://nationalhighways.disclosurelog.co.uk/disclosures/7c2e870e-9ed2-491e-a0ed-d1b0369e29ef"
+    }
+  },
+  "targets": {
+    "cairn30@247": {
+      "sheet_sha256": "1ae9e85c6da2f43f40dd4dbe32af1ee1decac8ab325cde7bf50b4ffb96bd9ad6",
+      "render_sha256": "ba79993926045574c613549ae85678df0221a44929446ce024d45937832c9391",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "930",
+          "centre": [
+            290,
+            607
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            304,
+            519
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "50",
+          "centre": [
+            290,
+            472
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            304,
+            435
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "930",
+          "centre": [
+            552,
+            610
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "360",
+          "centre": [
+            552,
+            475
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "150",
+          "centre": [
+            568,
+            438
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@249": {
+      "sheet_sha256": "24e1c2b8c4ec99228caa0fa57e47397c684aeaa87c86f36d5246b794c6d803fd",
+      "render_sha256": "a6009dc973ced217e667f8cd3b7f97464e0d39ffb7397965903ee65ed9fff77e",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            310,
+            671
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "305",
+          "centre": [
+            327,
+            588
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "955",
+          "centre": [
+            310,
+            487
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "550",
+          "centre": [
+            602,
+            604
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "230",
+          "centre": [
+            602,
+            489
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            618,
+            435
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@251": {
+      "sheet_sha256": "0b7603f858aa622249e54987dbc5ad9a6fef84431a4eb401a8846d9242f4b3e2",
+      "render_sha256": "d7b430b79d5d2ff5f61e6200ae6bb452374b7aa71ae8c78c5a2fafff988db59d",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "900",
+          "centre": [
+            272,
+            563
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "100",
+          "centre": [
+            272,
+            476
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "395",
+          "centre": [
+            272,
+            435
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "170",
+          "centre": [
+            272,
+            391
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "565",
+          "centre": [
+            648,
+            608
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@253": {
+      "sheet_sha256": "cf4d9f9e5afbce79768d837bc8ab9b4eb1440ca271bf6dfb880f8253daec7c61",
+      "render_sha256": "84c08de1b331f631bd9e509921756ad13d516f7d1eac19818beae369a00001b5",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "645",
+          "centre": [
+            286,
+            566
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "570",
+          "centre": [
+            286,
+            450
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "155",
+          "centre": [
+            263,
+            395
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            286,
+            381
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "545",
+          "centre": [
+            595,
+            600
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "395",
+          "centre": [
+            595,
+            431
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            595,
+            390
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@268": {
+      "sheet_sha256": "5440ae172adc8156c7da3ce1989339f7179990fde82894c5c6a62610ae247496",
+      "render_sha256": "ae4897a3fe14ecf1b102965aaa3ee9cace1419892432d8a615e996a46b6dc4c8",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "270",
+          "centre": [
+            269,
+            642
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1120",
+          "centre": [
+            273,
+            533
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "125",
+          "centre": [
+            273,
+            413
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "545",
+          "centre": [
+            646,
+            627
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "535",
+          "centre": [
+            646,
+            439
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@270": {
+      "sheet_sha256": "6cbd687134a2588077a6c9e84e8b670366b8cf2dd58f1e28714b98470a6388b7",
+      "render_sha256": "eda9a57186855d907f1bb9c472e10275b0067e7e40143b69e8ececcbd85d6772",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "320",
+          "centre": [
+            323,
+            613
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1045",
+          "centre": [
+            323,
+            513
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "140",
+          "centre": [
+            323,
+            419
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "530",
+          "centre": [
+            612,
+            608
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "185",
+          "centre": [
+            612,
+            467
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "160",
+          "centre": [
+            612,
+            445
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "185",
+          "centre": [
+            612,
+            422
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "cairn30@273": {
+      "sheet_sha256": "1890b74d7e943bcaf31259355b184b3b2a6c598d924fe512c07d7390cb24deca",
+      "render_sha256": "54c8d458cea39dfbc5fad0d9e2f835a78fe2970f7a8294048c9bae6f5a00dce7",
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "280",
+          "centre": [
+            287,
+            602
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "1110",
+          "centre": [
+            287,
+            490
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "135",
+          "centre": [
+            287,
+            381
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "190",
+          "centre": [
+            578,
+            624
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "220",
+          "centre": [
+            578,
+            587
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "130",
+          "centre": [
+            578,
+            555
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "540",
+          "centre": [
+            578,
+            405
+          ]
+        }
+      ],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Sideways survey figure. Printed dimension line figures in mm. No conversion of cover ranges, figure numbers, dates or captions. File number does not identify an individual drawing."
+    },
+    "nr-7-1@3": {
+      "sheet_sha256": "34e4889c6ce66d8fd76e786d4fcac92d7811f0f3c72ee1668f096528cd46fa1c",
+      "render_sha256": "90d063905c6a61c4ad399802d1c7839d4412e944850b0a5747ffe731e4225aa0",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-1@6": {
+      "sheet_sha256": "97004ef7fb4f9d788dc5d0b14ccc26dc62fcda2d397f1e882381078d624302aa",
+      "render_sha256": "d640eae1b991be854a4127b28fa495b50e35e1218563857320375e140e06d97a",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-1@8": {
+      "sheet_sha256": "c74a0515df66084917af180171a376587b4535e26a8d4191d780129e2a623b38",
+      "render_sha256": "a5acdc5962def2171e24cf51da2229b90ba1dbdc908567081663f11ef1839ac6",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-5@3": {
+      "sheet_sha256": "4780bfbbaf5c720361e13db8a396d4fe6a9ea807c52ba53dd3b627c6a7538c66",
+      "render_sha256": "483bfb543a2ad82e1ed807a9fcc4223caca09e257ea38c50f3c2f73a7645c367",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-5@6": {
+      "sheet_sha256": "abce579fd7a0673dbf396cadb58de8a1206072bb5cfb0f10fdf2730ccf27bcc1",
+      "render_sha256": "707af3d3a8c7aefdd4acb07e29e67c5ffd9e15c39df594a74db79d6ab9f9b555",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-5@8": {
+      "sheet_sha256": "d2f4d76116028e880017d5d3271dd1c45f1fe3e7a9018368bb7d710f00b21c50",
+      "render_sha256": "1f2dba03f83554bea81f80ca81b50bc36df62e2785ad005502e88e8414847147",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-6@3": {
+      "sheet_sha256": "0a724d747b4158598975f6a19f241d925f00f9ce00f5327289006ccb4a13aac4",
+      "render_sha256": "11aec4ade723d53343f091ad038ac4a9f0c412f427461e9e39e1ad5333d84779",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-6@6": {
+      "sheet_sha256": "479b2610f9d837400f252ac532414999043f82150b4a8adabe3be78fce841394",
+      "render_sha256": "781040fd6d35fe17b8999dd407c4cb58a944d08704ea78f3ea78a825f3aef11f",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-6@8": {
+      "sheet_sha256": "1e560b0a6d22274a4e3b9341f406a619ac4a555902c4b3395430b77f96cdfce9",
+      "render_sha256": "14ac140596f6c0a5614959137100550e9bdbad469180e086157b614339f5f8e1",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-8@3": {
+      "sheet_sha256": "63b3ba44cfa80d20960dd7efe0a05c8c6ea2ba793d5ca30b2f16bf0c53bc9b44",
+      "render_sha256": "3be35fbf183f2eaeca69bf6e258bb6a644a1ce50dad30eec8f31d85dcf7fa7dc",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-8@6": {
+      "sheet_sha256": "4be7123ead37e286f0a8e9bd65d32c53f169b33d74fabe035b68970143352dc5",
+      "render_sha256": "92665f2311c2d8766c27eeb70b2b22dae7977b079146377d78819cd9faea3ced",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    },
+    "nr-7-8@8": {
+      "sheet_sha256": "87d179b7065563dc8c8d7672601b5a999e8b2f778ad1cd0d0d560884256a850c",
+      "render_sha256": "3596cec44d4da85b8eebcae741c5d45b7a7b5f651a62f4112c3d06581782f84b",
+      "dimensions": [],
+      "drawing_id": null,
+      "revision": null,
+      "marks": [],
+      "as_built": false,
+      "review": "Survey plan. No record mark or metric dimension selected. Do not infer dimensions or a current issue from the map, sheet identifier or survey date.",
+      "ungraded": [
+        "drawing_id",
+        "revision"
+      ]
+    }
+  }
+}
