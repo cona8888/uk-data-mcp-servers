@@ -9,6 +9,35 @@ import pytest
 from scripts import compare_archive_marks as archive
 
 
+def test_final_pages_distinguish_a_returned_query_from_a_successful_read():
+    data = archive.load(archive.ADDENDUM_FILE, archive.ADDENDUM_LOCK)
+    repeat = archive.load(archive.REPEAT_FILE, archive.REPEAT_LOCK)
+    assert data["archive"]["archive_modules"] == repeat["default"]["archive_modules"]
+    results = archive.compare_records(data, "addendum")
+    refs = [archive.targets(k) for k in (*archive.GROUPS, *archive.CONTROLS)]
+    assert len({v["render_sha256"] for r in refs for v in r.values()}) == 49 + 36 + 28
+    assert len({v["sheet_sha256"] for r in refs for v in r.values()}) == 49 + 36 + 28
+    for side in ("before", "microfilm"):
+        assert sum(v[side]["pages"] for v in results.values()) == 28
+        assert sum(v[side]["queries_returned"] for v in results.values()) == 28
+        assert sum(v[side]["positions"] for v in results.values()) == 48
+        assert sum(v[side]["readings"] for v in results.values()) == 0
+        assert results["forth"][side]["limits"]["pdf_raster_limit"] == 8
+        assert results["forth"][side]["titles"]["pair"] == {"unresolved": 8}
+        assert results["earthworks"][side]["titles"]["pair"] == {"correct": 3}
+        assert results["nz_heading"][side]["stamp_targets"] == 0
+        assert results["nz_heading"][side]["title_marks"] == 1
+        assert results["nz_heading"][side]["located_title_marks"] == 0
+    assert results["forth"]["archive"]["grades"] == {"stopped": 8}
+    with pytest.raises(ValueError, match="Wrong control"):
+        archive.compare_records(data)
+    data["standard"]["addendum"]["before"]["rows"]["doc52_1@61"]["targets"][0]["located"] = (
+        "correct"
+    )
+    with pytest.raises(ValueError, match="Wrong dimension location"):
+        archive.compare_records(data, "addendum")
+
+
 def test_record_checks_do_not_pool_different_countries_or_annotated_copies():
     data = archive.load(archive.CONTROL_FILE, archive.CONTROL_LOCK)
     report = archive.compare_records(data)
@@ -85,7 +114,10 @@ def test_archive_comparison_binds_the_code_and_preserves_first_exposures():
     current = replay["default"]["archive_modules"]
     assert files.keys() == current.keys()
     assert {k.split(".")[-1] for k in files if files[k] != current[k]} == {
-        "_archive_worker", "_report_insets", "_short_stamp", "_survey_figures"
+        "_archive_worker",
+        "_report_insets",
+        "_short_stamp",
+        "_survey_figures",
     }
     for module, sha in current.items():
         path = Path(__file__).resolve().parents[1] / "src" / (module.replace(".", "/") + ".py")

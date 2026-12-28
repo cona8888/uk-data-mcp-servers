@@ -24,6 +24,8 @@ CONTROL_FILE = study.c.EVIDENCE / "bridge-record-check-2026-12-28.json"
 CONTROL_LOCK = "259d27aefd79cb9e13917f7a8f15fefeab3969e07d1997d2c5759e5c23ccc3e6"
 REPEAT_FILE = study.c.EVIDENCE / "bridge-archive-repeat-2026-12-28.json"
 REPEAT_LOCK = "8b1c45baf24410465152f2937fbde88ca42e30d02b114e04aeadfd60272b97a5"
+ADDENDUM_FILE = study.c.EVIDENCE / "bridge-addendum-check-2026-12-28.json"
+ADDENDUM_LOCK = "4cd8d939170182f5a93ab4e91c79377028107c62811e74c52fc4eed8724c1387"
 CASES = {
     "first": 168,
     "dense": 168,
@@ -73,6 +75,9 @@ def standard(record, groups=GROUPS):
                 require(row["sha256"] == ref["sheet_sha256"], "Sheet mismatch")
                 require(len(row["targets"]) == len(ref["dimensions"]), "Missing positions")
                 require(not (set(ref.get("ungraded", ())) & row["score"].keys()), "Ungraded field")
+                study.p.verify_locations(row, ref)
+                if not ref.get("ungraded"):
+                    study.p.verify_title(key, row, ref)
             # These rows have already had ungradable fields removed.
             graded = {"targets": {k: {**v, "ungraded": []} for k, v in refs.items()}}
             outcome = insets.grade(rows, graded)
@@ -190,11 +195,18 @@ def compare_records(record, panel="records"):
         for side in ("before", "microfilm"):
             rows = {k: sheet[side]["rows"][k] for k in selected}
             result[side] = insets.grade(rows, {"targets": selected})
+            result[side]["limits"] = dict(Counter(i for r in rows.values() for i in r["issues"]))
             result[side]["stamp_targets"] = sum(
                 any(m["kind"] == "stamp" for m in v["marks"]) for v in selected.values()
             )
             result[side]["located_stamps"] = sum(
                 "stamp" in v["mark_matches"] for v in rows.values()
+            )
+            result[side]["title_marks"] = sum(
+                any(m["kind"] == "title" for m in v["marks"]) for v in selected.values()
+            )
+            result[side]["located_title_marks"] = sum(
+                "title" in v["mark_matches"] for v in rows.values()
             )
         rows = {k: group["rows"][k] for k in selected}
         result["archive"] = {
@@ -266,13 +278,16 @@ def main():
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--records", action="store_true", help="Separate UK and NZ controls")
     choice.add_argument("--repeat", action="store_true", help="Compare archive reader versions")
+    choice.add_argument("--addendum", action="store_true", help="Final 28 additional pages")
     args = parser.parse_args()
     if args.repeat:
         report = compare_repeat(load(REPEAT_FILE, REPEAT_LOCK))
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True))
             return
-        print("Archive replay   sheets  changed  exact before / after   gained   lost   stamp hits before / after")
+        print(
+            "Archive replay   sheets  changed  exact before / after   gained   lost   stamp hits before / after"
+        )
         for name, diff in report.items():
             a, b = diff["before"], diff["after"]
             print(
@@ -282,13 +297,16 @@ def main():
                 f"   {a['grades'].get('stamp_hit', 0):>7} / {b['grades'].get('stamp_hit', 0)}"
             )
         return
-    if args.records:
-        report = compare_records(load(CONTROL_FILE, CONTROL_LOCK))
+    if args.records or args.addendum:
+        if args.addendum:
+            report = compare_records(load(ADDENDUM_FILE, ADDENDUM_LOCK), "addendum")
+        else:
+            report = compare_records(load(CONTROL_FILE, CONTROL_LOCK))
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True))
             return
         print(
-            "Selection       pages  exact before / after   located stamps before / after   archive responses"
+            "Selection       pages  exact before / after    title pairs     located stamps    archive responses"
         )
         for name, group in report.items():
             a, b, extra = (group[k] for k in ("before", "microfilm", "archive"))
@@ -298,9 +316,12 @@ def main():
 
             dim = [show(x["matched"], x["positions"]) for x in (a, b)]
             stamps = [show(x["located_stamps"], x["stamp_targets"]) for x in (a, b)]
+            pairs = [x["titles"].get("pair", {}) for x in (a, b)]
+            labels = [show(p.get("correct", 0), sum(p.values())) for p in pairs]
             print(
                 f"{name:15} {a['pages']:>5}    {dim[0]:>5} / {dim[1]:<5}"
-                f"             {stamps[0]:>5} / {stamps[1]:<5}         {extra['grades']}"
+                f"     {labels[0]:>5} / {labels[1]:<5}"
+                f"    {stamps[0]:>5} / {stamps[1]:<5}     {extra['grades']}"
             )
         return
     report = compare(load())

@@ -120,13 +120,20 @@ async def run(root, fetch=False, rail=False, figures=False, records=False, adden
     )
     path, lock = source(rail, figures, records, addendum)
     spec = manifest(rail, figures, records, addendum)
+    name = (
+        "addendum"
+        if addendum
+        else "records"
+        if records
+        else ("diagrams" if figures else "rail" if rail else "insets")
+    )
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
     async with Client(server, read_timeout_seconds=95) as client:
         panel = await scan.check.measure(
             client,
-            "records" if records else "diagrams" if figures else "rail" if rail else "insets",
+            name,
             root,
             fetch,
             sample=samples(spec, root, fetch),
