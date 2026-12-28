@@ -52,7 +52,10 @@ FIGURES = ("figures",)
 LATE_PATH = bridge.compare.PUBLIC / "bridge-late-2026-12-28.json"
 LATE_LOCK = "a44a1185ab0815e8713959d22e414dc5d3498c555e9322b99803565be8fd9de7"
 LATE = ("late",)
-ALL = (*CASES, *FINAL, *PROOF, *FIGURES, *LATE)
+TRIAL_PATH = bridge.compare.PUBLIC / "bridge-trial-2026-12-28.json"
+TRIAL_LOCK = "bc1d1f19f7fb21bd5f4d8149860e4ab1d38c9195e33c2378074d860bc489392a"
+TRIAL = ("trial27",)
+ALL = (*CASES, *FINAL, *PROOF, *FIGURES, *LATE, *TRIAL)
 FINAL_HOSTS = HOSTS | {"democracy.sholland.gov.uk", "www.northumberland.gov.uk"}
 PROOF_HOSTS = FINAL_HOSTS | {
     "www.otleytowncouncil.gov.uk",
@@ -62,6 +65,8 @@ PROOF_HOSTS = FINAL_HOSTS | {
 
 
 def hosts_for(case):
+    if case in TRIAL:
+        return {"nsip-documents.planninginspectorate.gov.uk", "www.transport.gov.scot"}
     if case in LATE:
         return {
             "www.essexhighways.org",
@@ -82,6 +87,8 @@ def hosts_for(case):
 
 def reference(case):
     require(case in ALL, "Unknown reserve case")
+    if case in TRIAL:
+        return TRIAL_PATH, TRIAL_LOCK
     if case in LATE:
         return LATE_PATH, LATE_LOCK
     if case in FIGURES:
@@ -144,6 +151,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.HISTORICAL_READER:
+        return update.identity(historical=True)
     if signature == update.FALLBACK_READER:
         return update.identity(fallback=True)
     if signature == update.CURRENT_READER:
@@ -163,17 +172,30 @@ async def run(case, cache, fetch=False):
     if case in FINAL:
         require(
             version["reader_sha256"]
-            in {update.RELEASE_READER, update.CURRENT_READER, update.FALLBACK_READER, BASELINE},
+            in {
+                update.RELEASE_READER,
+                update.CURRENT_READER,
+                update.FALLBACK_READER,
+                update.HISTORICAL_READER,
+                BASELINE,
+            },
             "Use the pre-study, full replay or archive reader for the holdout",
+        )
+    if case in TRIAL:
+        require(
+            version["reader_sha256"] in {update.HISTORICAL_READER, BASELINE},
+            "The historical sample requires the previous public or historical reader",
         )
     if case in LATE:
         require(
-            version["reader_sha256"] in {update.FALLBACK_READER, BASELINE},
-            "Use the pre-study or faint scan reader for these sheets",
+            version["reader_sha256"]
+            in {update.FALLBACK_READER, update.HISTORICAL_READER, BASELINE},
+            "Use the pre-study, faint scan or historic drawings reader for these sheets",
         )
     if case in (*PROOF, *FIGURES):
         require(
-            version["reader_sha256"] in {update.CURRENT_READER, update.FALLBACK_READER, BASELINE},
+            version["reader_sha256"]
+            in {update.CURRENT_READER, update.FALLBACK_READER, update.HISTORICAL_READER, BASELINE},
             "Use the pre-study or archive reader for the last sample",
         )
     server = StdioServerParameters(

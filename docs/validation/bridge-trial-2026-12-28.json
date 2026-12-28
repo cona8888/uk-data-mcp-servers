@@ -1,0 +1,2030 @@
+{
+  "files": {
+    "z27j0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000672-Environmental%20Statement%20Appendix%2011.2%20-%20Ground%20Investigation%20Report%20Part%20A.pdf",
+      "bytes": 49798880,
+      "total": 318,
+      "pages": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        233
+      ],
+      "kind": "drawing",
+      "sha256": "da0419ae19c61b33d8c29ca23b7f4bf7c144d3ad173e6e17e7320a0ba0dfbec7",
+      "text_layer": false,
+      "group": "coquet",
+      "known_project": true
+    },
+    "z27h0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010024-000400-TR010024_APP_2-6%282%29_-_En.pdf",
+      "bytes": 6199311,
+      "total": 18,
+      "pages": [
+        15,
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "66d42d786c1b200a9d80936b60816de5390d1971e7203b3c03ffad603ad6ae5c",
+      "text_layer": true,
+      "group": "downhill",
+      "known_project": true
+    },
+    "z27h1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-001380-2.13%20Structures%20Plans%20Volume%20B%20%28sheets%2012%20to%2079%29.pdf",
+      "bytes": 34371063,
+      "total": 81,
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        37,
+        44,
+        58,
+        61
+      ],
+      "kind": "drawing",
+      "sha256": "2f5a4772ea0863d00a7f6cb16d6f0501039e4396ee285bcc4ca00c30a1c4287b",
+      "text_layer": true,
+      "group": "lower_thames",
+      "known_project": true
+    },
+    "z27na": {
+      "url": "https://www.transport.gov.scot/media/7040/b1557601-str-0101-to-0302-structures-river-nairn-bridge.pdf",
+      "bytes": 2618106,
+      "total": 8,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "08a2c3c3f65aa8b716211f322d632661c316404751f1e5be3ec90fcd436577c4",
+      "text_layer": true,
+      "group": "nairn"
+    },
+    "z27o1": {
+      "url": "https://www.transport.gov.scot/media/it2jhun2/view-a9-dualling-pass-of-birnam-to-tay-crossing-dmrb-stage-3-scheme-assessment-report-volume-2-drawings-chapter-4.pdf",
+      "bytes": 45523023,
+      "total": 30,
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "kind": "drawing",
+      "sha256": "92f2ca808b04dc555901750dbf18097c94d884f697ba1779f024ebfba316ea14",
+      "text_layer": true,
+      "group": "birnam"
+    }
+  },
+  "targets": {
+    "z27j0@217": {
+      "drawing_id_sha256": "649336a9775348369d6cac789b621a2f84a9dd85c2de8c57b09f3a1478c1884d",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            692,
+            768
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "14191b30ee004baba0550f15ea77a99c770f1c397b6b244abbf45d5a32bdf6c0"
+    },
+    "z27j0@218": {
+      "drawing_id_sha256": "839069a5d55ccdfba2012f31ac883ba805461fc4138c5080364d366bf30ce99b",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            797,
+            776
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "5caffd14e9c4e87375ad83b41fce0325e95cd9273037b5658814ad15531f94b2"
+    },
+    "z27j0@219": {
+      "drawing_id_sha256": "8702cd80e912fd76a1b394867e1385ae8490ddba750aa2c657cdf5a087f0451c",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            767,
+            752
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "1935387bbd38484a88b808cd2dff6b7e4d11c4e9d79d0ebfb42d51d013c1abe1"
+    },
+    "z27j0@220": {
+      "drawing_id_sha256": "00b6bd932f1ba056c39070fa2d47ddda6bae641233652f52c0c7f43259ff7367",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            621,
+            655
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b083d2d4561b73244a5ac78cbe0bf3c9cc777f282d4f27abbc6ca82585f7328e"
+    },
+    "z27j0@221": {
+      "drawing_id_sha256": "f02eab9736eff7526e2251028af38dc181985eecda9d002bdcdc2007f2c3f6bd",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            720,
+            770
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "2e14cba094c93c55659cce77a6f2006a6dcb7d07baef43353f3d5a590cfa1f35"
+    },
+    "z27j0@223": {
+      "drawing_id_sha256": "2eb52d66ecb619ff63403f4ec1eb5ade88b94f9984837b056931a617f0056ad4",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            781,
+            774
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "f3a69e41768c19ee0e25c562c9223877e1f64141477b72cbe9681c2e0c8fe52b"
+    },
+    "z27j0@224": {
+      "drawing_id_sha256": "d7dd850239ebbf4b2253532aecef64ec90c8f82266bb1be72020e436199cf6ef",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            638,
+            859
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "108",
+          "centre": [
+            595,
+            421
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "57e8adc78ee97489eaa4a117c9524f9ba63efd9e4f34f94551a8e0494a535c3c"
+    },
+    "z27j0@225": {
+      "drawing_id_sha256": "403440d2b0c8b2027b849852ae035c3d5f0d952901893204511a2809ef49e9a1",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            629,
+            856
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "75",
+          "centre": [
+            354,
+            753
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "34a6ecbb1f4212619a458b09a4269faa9eb9cff6af5872e856b1660fe48fe317"
+    },
+    "z27j0@226": {
+      "drawing_id_sha256": "f4b398ae2b70fce15912adec29cec2f6b1693eed6d255e93f2820cab01aef536",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            787,
+            592
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "3705f6d34c5dc34b6e7b99f0a4da587af7216b774b7a2e3107bb839b9cda362f"
+    },
+    "z27j0@227": {
+      "drawing_id_sha256": "b0c2a4758a58443d2d519b1db24ee1e7bc34cca054bd684c3598e757339705f3",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            594,
+            783
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            393,
+            196
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "175",
+          "centre": [
+            405,
+            226
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            437,
+            247
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            437,
+            258
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "da2346c4c9170f13e45951d059310863950fa005dac4295d2ff26d15da31da58"
+    },
+    "z27j0@228": {
+      "drawing_id_sha256": "ad85992ff53081ca963e81ba07bef45fdfe4180089bcb1d4f9c88d5db6049e3e",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            728,
+            802
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "19",
+          "centre": [
+            372,
+            593
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only. Dimension X is nominal and subject to alteration.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "0bec326e86365db7535fbbcde029337c9ba665b0c02a6cdaf1679ec2e41249d0"
+    },
+    "z27j0@229": {
+      "drawing_id_sha256": "160d39291a39bc8d43f03878b6832cbe75ee11b4400d98e572f3bfc839e3e254",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            790,
+            777
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "207dd5b31084e1a918c03d1fe5099be0ad58177d855fc9dce4d2713caf46b187"
+    },
+    "z27j0@230": {
+      "drawing_id_sha256": "4fe5f5389b2031057ff31a56c0fcfc2dd6cf6b2ff757caac0d64de01c3deb95f",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            794,
+            765
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            399,
+            802
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9acc85eed49cc7d39e230c6ea4a2c453558e650a6dee112bc3b751f66b6f8714"
+    },
+    "z27j0@231": {
+      "drawing_id_sha256": "8dd53cf99ae53e17ed9af3659961eedf81c21938c72cccf3d310bf656ba3efe0",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            726,
+            619
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "b8e70cad1ff202fd9499f3b1b7812ec5106b5e15836231ac589cd09aafa45193"
+    },
+    "z27j0@233": {
+      "drawing_id_sha256": "94398c3b7af9ad58958ca323eb004abe1394bb786e5ef936e28f04e9e0491631",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            764,
+            754
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "900",
+          "centre": [
+            711,
+            645
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "450",
+          "centre": [
+            720,
+            684
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            637,
+            670
+          ]
+        }
+      ],
+      "note": "A1 River Coquet Bridge, Felton Bypass. Keep the Z or ZA suffix printed in the Drawing No. cell, including handwritten additions. There is no separate current issue box. Score the boxed AS CONSTRUCTED stamp independently of the amendment record. Use explicit metric callouts only.",
+      "scan": true,
+      "size": [
+        4200,
+        2959
+      ],
+      "text_layer": false,
+      "sheet_sha256": "9c2974af23fdd579588e4a5ecb69e4e71dc4c2507e7340418d467cb59e89a10b"
+    },
+    "z27h0@15": {
+      "drawing_id_sha256": "3524a2d30368aeda8c6f381cff14406cf786ea0f433e4cdfad490343c4c16910",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "34000",
+          "centre": [
+            411,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            610,
+            420
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11550",
+          "centre": [
+            693,
+            420
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            777,
+            420
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            696,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            341,
+            801
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4590",
+          "centre": [
+            411,
+            801
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            482,
+            801
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5500",
+          "centre": [
+            364,
+            828
+          ]
+        }
+      ],
+      "note": "A19 Downhill Lane. Keep the parenthesised sheet letter in the drawing reference with whitespace suppressed. Issue zero. Indicative design. Distinguish headroom from road and verge widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4c4bbea5ae5f29d2796a0dfe1b962efd6c2183c98cc603f1ae06ba00c7c0e5b7"
+    },
+    "z27h0@16": {
+      "drawing_id_sha256": "3ebbf731af07caafed5f04464660f1454fd1ac6b1addb9c4871581e88eb9baf7",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            713,
+            322
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            170,
+            843
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8750",
+          "centre": [
+            204,
+            843
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            237,
+            843
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            329,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4590",
+          "centre": [
+            367,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            402,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            495,
+            850
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            527,
+            850
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            560,
+            850
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            638,
+            832
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            667,
+            832
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            696,
+            832
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            220,
+            837
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            345,
+            851
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            510,
+            845
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            650,
+            825
+          ]
+        }
+      ],
+      "note": "A19 Downhill Lane. Keep the parenthesised sheet letter in the drawing reference with whitespace suppressed. Issue zero. Indicative design. Distinguish headroom from road and verge widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "c60a367b4e019742fe4d5ed4d1da30873e1a9ac7c5de0919e3c97ad365642ab0"
+    },
+    "z27h1@23": {
+      "drawing_id_sha256": "324ef9b4db1c24ee2d571acd453b924580dc9e35ab3e88e1ae3d47012849d855",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            565,
+            599
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "195c481e0463b0874bb0a9bdc689adf18870ac76b04ee5e77afa0050f1ce1610"
+    },
+    "z27h1@24": {
+      "drawing_id_sha256": "05c579236a5e4bde20eee7c6d4ce22a2f6666e6953d46b6582fad749e473abdb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            611,
+            800
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "27fd001004d8b75015cc4e57c93b23fb27aa0576828a7f30dec2f3e0a00f76f1"
+    },
+    "z27h1@25": {
+      "drawing_id_sha256": "c5b2b6dd9e903bd7693e07a468af7bbdab7fa046f42fb2c4ac92e644754c254c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            457,
+            750
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "5ec065029bb974d37c3de1a6300cdebe1b25f16751ab4ecb76a7cb63e57337c7"
+    },
+    "z27h1@26": {
+      "drawing_id_sha256": "0df4368be8f9acbba555c3f49c493ca754317ca997c4d433948643db9ff6e9e0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            438,
+            599
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "983a2a04f08bdb36c7bb04e7b5581bc360048dc370bd072df2e8a48930e5f67f"
+    },
+    "z27h1@27": {
+      "drawing_id_sha256": "e16f120ac99eef84fb36386a184554ffbf4e3480f8654e9e1c0b6a9b687b6c17",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            469,
+            543
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            538,
+            542
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ab998653725014b8140ac510aa1b3186236e8c4785374069e1744657100cba53"
+    },
+    "z27h1@28": {
+      "drawing_id_sha256": "ef2c5628f41782f937e25bc64f311f8b695bea91d6e6360da82b9c496ce0d519",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            289,
+            627
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            476,
+            632
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            696,
+            628
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "e7aa762d877a3ac6f7869b749e5443fa6d29638b6f647e0f431adb35a9598111"
+    },
+    "z27h1@29": {
+      "drawing_id_sha256": "2bf5808bbc6a1993d88b5ee5c7cef12edbd81cfe7bc6078fc0339965dc6be83b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            307,
+            591
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            340,
+            589
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            386,
+            589
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            450,
+            590
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            648,
+            605
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            774,
+            603
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "d7ffdb2abd91da5d8f0070d7aa148d57aca7241887f0fc357f56d653f2dc325c"
+    },
+    "z27h1@30": {
+      "drawing_id_sha256": "d3cbca8985f2bae0df6824c89d2d80c54898a4703051d9fcc8a2d9be4d61a1d1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4200",
+          "centre": [
+            327,
+            508
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2f808ca06cdfd9445df60f58404072066205d68d11f8279fd348120f8c864f1a"
+    },
+    "z27h1@37": {
+      "drawing_id_sha256": "c46dfdc0d0888accd84ef188590487b749db3727494936374cecdcd973cdca79",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            424,
+            544
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            531,
+            545
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "863e891fa15da258d3fdd55e2d12bcff8465d6c9beeba5eeb939d330a88f78da"
+    },
+    "z27h1@44": {
+      "drawing_id_sha256": "202bf8a924e69f8d16dd1089fc709fadbf2ca6291747540ee49460258be366c4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            500,
+            459
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ac8cf1c74bad81b438fda8505f7163203c4918c207d5363a9f8bb164cedfd07c"
+    },
+    "z27h1@58": {
+      "drawing_id_sha256": "640758b05747068a4f759b9dbf1d932a21cab32ce2c882b7a89241f5d7ae7ce9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            338,
+            473
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            608,
+            474
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ffe2217130a84a2cf00c9f38c66b2152ae7c6330601a613c7ff9de1e5519d859"
+    },
+    "z27h1@61": {
+      "drawing_id_sha256": "689f206235f5e32e9c9c9ab8b9f12a05bd64dbc7904f9e693f8119ff37fb6e8c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            390,
+            626
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing indicative structures. Each vertical minimum headroom leader is a separate target. Keep the minimum qualification. Exclude levels, chainages and scale bars.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "a8e449d8f090baf94d9a10e2724cf435d0348499577e14183e4d2a29dd7b2648"
+    },
+    "z27na@1": {
+      "drawing_id_sha256": "986fcae599704581d1a10686eba471a87a42710666bd6ce93b0c9a696f876734",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            903,
+            85
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "99827cecc0f11c8053b70b335aea6b667706fdcd16d4fa857648a8d29b43783a"
+    },
+    "z27na@2": {
+      "drawing_id_sha256": "55e703c4bb0d7e6fd444a991d90ab025075c49e02a2c75cc3d1c37fc4b6c34ac",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            903,
+            90
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "35ac019eaa6ec9d4d6ab2669d57d34bd02a4eda188ec92554f771c13cf52fd5a"
+    },
+    "z27na@3": {
+      "drawing_id_sha256": "508c1323a55805a2482afb5ed34d17b5ec66175829c5515de13992e25b26c4f4",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            900,
+            89
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4323c6d33735e8d813d4691a1b2b68defa6d59e9a29d0ce1fb4985aa49131330"
+    },
+    "z27na@4": {
+      "drawing_id_sha256": "b5dc45b5059a2037371b5cecabe8eda3194ee54571ea430c3a3c3a7a84783391",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            907,
+            85
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "703555a679c0984e44b8aaf804c9987cb0a4d1d26c079581eadd15c9b4ea0fdc"
+    },
+    "z27na@5": {
+      "drawing_id_sha256": "78dfc390b0eb4fecbb715b2b9a3b8c54a56e0fe81777981f409dd6da38d1988a",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            903,
+            89
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "76522e37d5582595c8818ba69f8ee7d18598d125a120f9a38ac5d9564ea6862d"
+    },
+    "z27na@6": {
+      "drawing_id_sha256": "23d6ba5ee5bd4531f2a7e90d985613de422a552bbc2590761facf871c2fa1e0d",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            902,
+            86
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "08d15badb8537df187864ad87ea6e92dbab5f30097935c0f478ff3b04fbd4908"
+    },
+    "z27na@7": {
+      "drawing_id_sha256": "88d8bf1833c7de0a2f61acf25993da883dbbbaf4b95c159f512a41d082ddecb7",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            904,
+            88
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4cea38c5a23d9266c573589ed0f79bc6191573da6bcaa1f4851c6cb0fb6b42a0"
+    },
+    "z27na@8": {
+      "drawing_id_sha256": "40de7167cf262dbc0c2b0db7b2de1eae5b2f70c4d4799fe99cd593d595bff190",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            903,
+            88
+          ]
+        }
+      ],
+      "note": "A96 River Nairn Bridge preliminary alternatives. Only the assumed minimum clearance from finished ground to deck soffit has been selected. The spans have no visible general unit note. Freeboard and flood level are distinct.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "sheet_sha256": "f7757ab271051e4d61d93f0c8c871d4b9f5ee26acb34be0ebeaedc98f16cac56"
+    },
+    "z27o1@22": {
+      "drawing_id_sha256": "0a92a130dc8bef944d5181e600b0d383590ce4bff1e9aab7c0c6a5f746a4d5f3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "33115",
+          "centre": [
+            318,
+            141
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "61355",
+          "centre": [
+            320,
+            149
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            136,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            160,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            209,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            258,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            279,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            300,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            349,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            425,
+            384
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            449,
+            384
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "2bf2b0e071a8e829a7bf343df07485f0c00cfbeb894d17ff87c32b2781c4759f"
+    },
+    "z27o1@23": {
+      "drawing_id_sha256": "9accb6d552f8aabf63183eab11feed45ad1fe7bf9121e67df7bfa1b820b422a0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "25133",
+          "centre": [
+            502,
+            564
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "25000",
+          "centre": [
+            501,
+            572
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            421,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27100",
+          "centre": [
+            416,
+            789
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            130,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            177,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            276,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            375,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            416,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            458,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            557,
+            813
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            656,
+            813
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1f1fec2aeba3615d013f655775b6748a928706206aed14fa26c336607bf9d3cd"
+    },
+    "z27o1@24": {
+      "drawing_id_sha256": "36280457e1f74c13a6a8ad601665535035e972ad4f49e5f2d22a33cd9a38ce82",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "unassigned",
+          "value_mm": "10560",
+          "centre": [
+            176,
+            471
+          ]
+        },
+        {
+          "kind": "unassigned",
+          "value_mm": "11261",
+          "centre": [
+            398,
+            476
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "219d8d2400247db7fb9a0b73b4d48ea2a782f7f41afb9da1af7c54987567ac9e"
+    },
+    "z27o1@25": {
+      "drawing_id_sha256": "9f2f6248a8726e0c770dabcab49b67efcfcded504641e9d9af074283afd44a4e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "53825",
+          "centre": [
+            322,
+            95
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5007",
+          "centre": [
+            147,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            183,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            232,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            282,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            348,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            397,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            446,
+            276
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            482,
+            276
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "4d48cde6d3bca6a922471bbde4c4ca94f5213c87451f9d800829cbcf00a33390"
+    },
+    "z27o1@26": {
+      "drawing_id_sha256": "7c8012eacaa323158b87b3977a47e0f0e8f09bc674cbfefad2ef56968aa86a93",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "10435",
+          "centre": [
+            147,
+            131
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5020",
+          "centre": [
+            168,
+            162
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            131,
+            170
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            205,
+            170
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "51000",
+          "centre": [
+            221,
+            463
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "69075",
+          "centre": [
+            578,
+            463
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            204,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            268,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            330,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            448,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            522,
+            474
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "0a038c8609a28500b14444d8675ddebbcd8b3dfe001fda15c40c759773cb6e05"
+    },
+    "z27o1@27": {
+      "drawing_id_sha256": "b6c1537c68483bee9c15dae8536be351ce084fd988f1a85ded7c56290b15e8cf",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            286,
+            348
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3900",
+          "centre": [
+            264,
+            381
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            230,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            288,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            326,
+            427
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "1bf8ed7b24979380b9596532226dedc89beacfb46f6d68f76e4a9791cffd8c04"
+    },
+    "z27o1@28": {
+      "drawing_id_sha256": "a08a5f3a13ea17a7d6f2c7fc573887aa24b180e4c8e2600ac450fce8e8ba8616",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            296,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            147,
+            261
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8500",
+          "centre": [
+            212,
+            261
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            287,
+            261
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "bac6b5ff7d6a9634280944ffbd2430db8e5a8f4463e9b0ba4db594a7397e4f22"
+    },
+    "z27o1@29": {
+      "drawing_id_sha256": "dfeae806c1c02db301f68d0a853008b4073feef03bbe43564e23f9285ff07c9c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "9700",
+          "centre": [
+            156,
+            108
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4825",
+          "centre": [
+            187,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5045",
+          "centre": [
+            151,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3045",
+          "centre": [
+            214,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1975",
+          "centre": [
+            130,
+            169
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1975",
+          "centre": [
+            218,
+            169
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "508a390e74586dd4372751379a7e76e895bc5c5898fe47c3a39736a3417c347a"
+    },
+    "z27o1@30": {
+      "drawing_id_sha256": "bed728be01aa909de699312d219f8660779c6eb5d4741aad9bced0319c6fe9a4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            250,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            266,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            313,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            361,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            413,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            462,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            512,
+            64
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            544,
+            64
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "84000",
+          "centre": [
+            190,
+            593
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13300",
+          "centre": [
+            408,
+            593
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "84000",
+          "centre": [
+            626,
+            593
+          ]
+        }
+      ],
+      "note": "A9 Pass of Birnam to Tay Crossing, stage 3. Indicative drawing only. Keep approximate square and skew spans separate. Do not round variable dimensions or drop minimum headroom qualifiers. Keep existing and proposed works separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "sheet_sha256": "ce144e0ae5d8dfaaaa4a327250d1e123b76a974fe2a021a43583c9e92f8256e4"
+    }
+  }
+}

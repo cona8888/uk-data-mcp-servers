@@ -48,7 +48,8 @@ def check_reserve(case="reserve"):
     final = case in reserve.FINAL
     proof = case in reserve.PROOF
     figure = case in reserve.FIGURES
-    late = case in reserve.LATE
+    trial = case in reserve.TRIAL
+    late = case in reserve.LATE or trial
     hosts = reserve.hosts_for(case)
     previous = set()
     past_numbers = set()
@@ -62,6 +63,7 @@ def check_reserve(case="reserve"):
         *([reserve.HOLDOUT] if proof or figure or late else []),
         *([reserve.PROOF_PATH] if figure or late else []),
         *([reserve.FIGURE_PATH] if late else []),
+        *([reserve.LATE_PATH] if trial else []),
     }:
         prior = read(path)
         previous.update(
@@ -192,6 +194,13 @@ def verify_rows(case, rows):
         c.verify_new(spec, case, c.panel(rows))
 
 
+def is_bridge_scan(group, ref):
+    return bool(
+        ref.get("embedded_scan")
+        or (not ref["text_layer"] and not ref.get("outlined") and group != "grantham")
+    )
+
+
 def groupings(spec, case):
     groups = {}
     for k, ref in spec["targets"].items():
@@ -218,7 +227,7 @@ def groupings(spec, case):
             else:
                 tags.extend(["uk", "known_project" if file.get("known_project") else "new_project"])
                 tags.append("image_only" if not ref["text_layer"] else "some_text")
-                if case in reserve.LATE:
+                if case in (*reserve.LATE, *reserve.TRIAL):
                     tags.append("drainage" if name == "omr_culvert" else "bridge")
                     if ref.get("imperial"):
                         tags.append("imperial")
@@ -232,12 +241,14 @@ def groupings(spec, case):
                         tags.append("converted")
                 if name not in {"kishorn", "tfl", "omr_culvert"}:
                     tags.append("uk_bridges")
-                    if case in (*reserve.FINAL, *reserve.PROOF, *reserve.LATE):
+                    if case in (*reserve.FINAL, *reserve.PROOF, *reserve.LATE, *reserve.TRIAL):
                         tags.append("bridge_text" if ref["text_layer"] else "bridge_image")
-                        if ref.get("embedded_scan") or (
-                            not ref["text_layer"] and not ref.get("outlined")
-                        ):
+                        # Some CAD exports draw the text as paths. Keep the original
+                        # labels unchanged and separate those pages from paper scans.
+                        if is_bridge_scan(name, ref):
                             tags.append("bridge_scans")
+                        elif not ref["text_layer"]:
+                            tags.append("no_text_cad")
                         if ref.get("companion_units"):
                             tags.append("companion_units")
                         if not file.get("known_project"):

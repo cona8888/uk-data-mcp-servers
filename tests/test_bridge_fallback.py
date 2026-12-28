@@ -21,7 +21,9 @@ def test_extra_sample_is_disjoint_and_preserves_separate_denominators():
         ("uk_bridges", 50, 40, 97, 90),
         ("drainage", 17, 17, 34, 34),
         ("new_bridges", 39, 29, 40, 37),
-        ("bridge_scans", 12, 4, 21, 20),
+        ("bridge_image", 12, 4, 21, 20),
+        ("bridge_scans", 10, 2, 1, 0),
+        ("no_text_cad", 2, 2, 20, 20),
         ("imperial", 8, 0, 0, 0),
         ("broken_encoding", 10, 10, 16, 14),
     ]:
