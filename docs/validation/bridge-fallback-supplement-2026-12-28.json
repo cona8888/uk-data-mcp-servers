@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"2cc29a82e84fc1d0e4e26a23f68331f37e9d5819436aa87e75023dfc80691b83","changes":{"s-14-0@87":{"set":{"issues":["no_supported_labels","no_text","ocr_time_limit"]}},"s-15-0@104":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}},"s-15-3@37":{"set":{"issues":["no_supported_labels","no_text","ocr_time_limit"]}},"study-l-4@25":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}}},"result":"1044d50653452cd02e6bd884b145ebd565654725953fae95732847f4f9045971"}
+}

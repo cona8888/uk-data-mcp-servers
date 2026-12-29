@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"52b2c4feb76ea94dac6fd16349dd81226a951c3781fb0ab249edc94ce6b9499e","changes":{"tfl-roundabout@47":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}},"tfl-roundabout@50":{"set":{"issues":["check_stamp_text","no_supported_labels","no_text","ocr_detail_limit","ocr_no_title_block","ocr_time_limit"]}},"tfl-roundabout@53":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}}},"result":"ab32bf8bda053b03e428dc96f582022b81fa157f86004882ad81acf07197d881"}
+}
