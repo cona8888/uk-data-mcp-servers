@@ -1,0 +1,72 @@
+"""The offline comparison must fail closed on stale or incomplete results."""
+
+import gzip
+import json
+
+import pytest
+
+from scripts import compare_bridge_sheets as report
+
+
+def test_rebuild_first_pass():
+    data = report.trials()
+    assert data["first_77"]["targets"] == 592
+    assert data["development_77"]["drawing_id"]["after"] == 77
+    assert data["next_100"]["drawing_id"]["lost"] == 7
+    assert data["next_100"]["dimension_changes"]["lost"] == 7
+    assert data["next_100"]["dimension_changes"]["gained"] == 12
+    assert data["controls"]["shared"]["targets"] == 315
+    assert data["controls"]["ferry"]["as_built"]["eligible"] == 26
+    assert data["controls"]["railway"]["as_built"]["spurious"] == [0, 0]
+    for mode in report.sheets.COQUET:
+        assert [o["stamp_hits"] for o in data["controls"][mode]["observations"]] == [1, 18]
+
+
+def test_reject_extra_members(tmp_path, monkeypatch):
+    path = tmp_path / "one.json.gz"
+    value = {"group": {"size": 3}}
+    digest = report.pack(path, value)
+    assert report.unpack(path, digest, {"group"}) == value
+    for pin, members in [(digest, {"../group"}), ("0" * 64, {"group"})]:
+        with pytest.raises(ValueError):
+            report.unpack(path, pin, members)
+    path.write_bytes(path.read_bytes() + gzip.compress(b""))
+    with pytest.raises(ValueError):
+        report.unpack(path, report.digest(path.read_bytes()), {"group"})
+    path.write_bytes(gzip.compress(report.c.compact(value)))
+    monkeypatch.setattr(report, "MAX_JSON", 3)
+    with pytest.raises(ValueError):
+        report.unpack(path, report.digest(path.read_bytes()), {"group"})
+
+
+def test_different_reader_or_missing_sheet():
+    report.sheets.check_selection()
+    case = "field"
+    side = "sections"
+    path = report.STUDY / f"trials-{side}.json.gz"
+    data = json.loads(gzip.decompress(path.read_bytes()))[case]
+    with pytest.raises(ValueError):
+        report.panel(data, case, "microfilm")
+    rows = report.panel(data, case, side)
+    del rows[next(iter(rows))]
+    with pytest.raises(ValueError):
+        report.panel(data, case, side)
+
+
+def test_flag_changed_summary_and_missing_visual_check():
+    case = "approach"
+    side = "sections"
+    path = report.STUDY / f"trials-{side}.json.gz"
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    rows = report.panel(data[case], case, side)
+    review = data["review"][case]
+    with pytest.raises(ValueError):
+        report.reviewed({case: rows}, {})
+    assert report.reviewed({case: rows}, {case: review})[case]["exceptions"] == {"unit": 1}
+    key = next(iter(review["pages"]))
+    rows[key]["readings"][0]["value_mm"] = "1"
+    with pytest.raises(ValueError):
+        report.reviewed({case: rows}, {case: review})
+    data[case]["sets"][case]["summary"]["returned"] = 0
+    with pytest.raises(ValueError):
+        report.panel(data[case], case, side)
