@@ -18,6 +18,29 @@ from uk_data_mcp.assurance import structure_sizes as structures
 from uk_data_mcp.assurance.title_block import join
 
 
+def test_labelled_opening_is_not_an_overall_road_width():
+    full = centred("12500", 310, 212)
+    rule = chains.Rule(220, 400, 216)
+    widths = [
+        (chains.Rule(a, b, 248), None, None, "", centred(label, (a + b) / 2, 253))
+        for a, b, label in (
+            (220, 260, "VERGE"),
+            (260, 365, "CARRIAGEWAY"),
+            (365, 400, "FOOTWAY"),
+        )
+    ]
+
+    def overall(caption):
+        return list(chains._overall([(rule, full, full, "")], [], widths, [caption], MM, set()))
+
+    assert not overall(centred("SPAN", 317, 220))
+    assert not overall(centred("Opening", 310, 204))
+    assert not overall(centred("Clearance", 310, 220))
+    for label in (centred("SPAN", 398, 220), centred("SPAN", 311, 176)):
+        [item] = overall(label)
+        assert item["kind"] == "width" and item["value_mm"] == "12500"
+
+
 def test_stacked_units_need_exception_and_alignment():
     a = line("ALL DIMENSIONS ARE IN")
     b = line("MILLIMETRES UNLESS STATED", y=227)

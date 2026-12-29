@@ -449,6 +449,15 @@ def _overall(pairs, spans, widths, words, note, tokens):
             and abs(min(p[0].left for p in related) - rule.left) < fig.height * 2
             and abs(max(p[0].right for p in related) - rule.right) < fig.height * 2
         ):
+            # A labelled opening can enclose the entire road. The lane
+            # dimensions below it cannot relabel the span as a road width.
+            if any(
+                w.token in {"SPAN", "OPENING", "HEADROOM", "CLEARANCE"}
+                and w.left - 2 * fig.height <= fig.cx <= w.right + 2 * fig.height
+                and abs(w.cy - fig.cy) < 2.5 * fig.height
+                for w in words
+            ):
+                continue
             kind, label, ref = (
                 "width",
                 "Overall section width",
