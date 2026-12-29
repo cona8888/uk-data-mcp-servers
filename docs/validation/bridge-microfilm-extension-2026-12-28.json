@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"0517efb3cbb9738cde14968865d576195fd03a3aae28f17eaee4bb56713358e8","changes":{"bish18@29":{"set":{"issues":["no_supported_labels","ocr_detail_limit","ocr_no_title_block","ocr_time_limit","verify_image_text"]}},"us39@33":{"set":{"issues":["no_supported_labels","ocr_detail_limit","ocr_no_title_block","verify_image_text"]}},"us39@36":{"set":{"issues":["no_supported_labels","ocr_no_title_block","verify_image_text"]}}},"result":"e6d4a9668f51ef82bf0915d1443d3d32ba944081fb5b782931ff0595614be283"}
+}

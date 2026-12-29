@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"4c1577d3f28702ac97a934b589cf88540ca682ca7f4f736d7706d06169dc2908","changes":{"w25H35@5":{"set":{"issues":["no_supported_labels","no_text","ocr_detail_limit","ocr_no_title_block","ocr_time_limit"]}},"w25y3@7":{"set":{"queries":["document_mismatch","measurement_unresolved"]}}},"result":"dd835c596af96b7b2316291fbceff3349590110829bac60356334b47c7b0d4c3"}
+}
