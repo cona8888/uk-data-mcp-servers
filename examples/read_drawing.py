@@ -1,4 +1,4 @@
-"""Read one drawing with the local civil MCP. Defaults to a fictional, faded scan.
+"""Read a drawing or selected PDF pages with the local civil MCP. Defaults to a faded sample.
 
 Install with python -m pip install --only-binary=tesserocr ".[ocr]" first.
 Use only files you are authorised to process. Keep the CSV with its source drawing.
@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import base64
 import hashlib
+import json
 import re
 import sys
 from importlib.resources import files
@@ -62,13 +63,21 @@ async def extract(data, selection=None, *, bridge=False, archive=False):
         return doc
 
 
+def shared_reference(value):
+    return (
+        isinstance(value, str)
+        and re.fullmatch(
+            r"[A-Z]{2}\d{6}\s*/\s*APP\s*/\s*\d+(?:\.\d+)*(?:/[A-Z0-9.-]+)?",
+            value.strip(),
+            re.I | re.ASCII,
+        )
+        is not None
+    )
+
+
 def check_page_number(value):
     """Flag a possible multi-sheet application code without changing the underlying reading."""
-    if isinstance(value, str) and re.fullmatch(
-        r"[A-Z]{2}\d{6}\s*/\s*APP\s*/\s*\d+(?:\.\d+)*(?:/[A-Z0-9.-]+)?",
-        value.strip(),
-        re.I | re.ASCII,
-    ):
+    if shared_reference(value):
         print(
             "Possible shared planning application reference. Check the individual drawing number "
             "below the frame and in the owner's register."
@@ -220,6 +229,96 @@ async def compare_sheet(data):
         )
 
 
+async def review_page(pdf, page, digest):
+    """Use a fresh local MCP per page. Never pass through previews or worker error text."""
+    record = {"source_page": page, "source_document_sha256": digest, "review_required": True}
+    try:
+        sheet, origin = isolate_page(pdf, page, checkpoint=digest)
+    except ValueError as error:
+        # isolate_page supplies a fixed, local explanation for each rejected page.
+        return dict(record, status="stopped", stage="isolation", reason=str(error)), None
+    record.update(source_pages=origin["pages"], sheet_sha256=hashlib.sha256(sheet).hexdigest())
+    try:
+        doc = await extract(sheet)
+    except Exception:
+        # A broken transport may surface as an ExceptionGroup. Do not stop later
+        # requests or log the underlying content of a private document.
+        return dict(record, status="stopped", stage="extraction"), None
+    if (
+        doc.get("kind") != "asset_drawing_extraction"
+        or doc.get("status") not in {"partial", "ok"}
+        or doc.get("sha256") != record["sheet_sha256"]
+    ):
+        return dict(record, status="stopped", stage="verification"), None
+    flags = {item["problem"] for item in doc["problems"]}
+    if doc.get("page_count") != 1:
+        return dict(record, status="stopped", stage="reading", warnings=sorted(flags)), None
+    candidates = {
+        name: field["value"]
+        for name, field in doc["fields"].items()
+        if name in {"drawing_id", "revision", "document_type"} and field["state"] == "candidate"
+    }
+    if shared_reference(candidates.get("drawing_id")):
+        flags.add("check_individual_number_below_frame")
+    record.update(
+        status=doc["status"],
+        parser=doc["parser"],
+        candidates=candidates,
+        warnings=sorted(flags),
+        figures=len(doc["dimensions"]),
+        disputed_figures=doc.get("disputed_figures", []),
+        stamp_hints=doc["stamp_hints"],
+    )
+    return record, page_dimensions_csv(doc, origin) if doc["dimensions"] else None
+
+
+def save_record(path, data):
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(data, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+async def review_pages(path, pages, folder):
+    """Keep the original plan and every completed attempt, including blank and failed reads."""
+    if not path.is_file():
+        raise ValueError("Choose one local PDF.")
+    with path.open("rb") as stream:
+        pdf = stream.read(MAX_SOURCE + 1)
+    if not pdf.startswith(b"%PDF-") or len(pdf) > MAX_SOURCE:
+        raise ValueError(f"Choose a PDF up to {MAX_SOURCE // 1024**2} MiB.")
+    digest = hashlib.sha256(pdf).hexdigest()
+    folder.mkdir(parents=True, exist_ok=False)
+    save_record(
+        folder / "plan.json",
+        {
+            "source_document_sha256": digest,
+            "requested_pages": pages,
+            "review_required": True,
+            "instructions": "Check the original and issue register. Missing page records are unfinished.",
+        },
+    )
+    stopped = 0
+    for page in pages:
+        record, csv = await review_page(pdf, page, digest)
+        name = f"page-{page:03d}"
+        if csv is not None:
+            record["csv"] = name + ".csv"
+            record["csv_sha256"] = hashlib.sha256(csv).hexdigest()
+            with (folder / record["csv"]).open("xb") as file:
+                file.write(csv)
+        save_record(folder / (name + ".json"), record)
+        if record["status"] == "stopped":
+            stopped += 1
+            print(f"Page {page} stopped during {record['stage']}. Inspect the source.", flush=True)
+        else:
+            print(f"Page {page}  {record['status']}  {record['figures']} figures", flush=True)
+            check_page_number(record["candidates"].get("drawing_id"))
+        if record.get("warnings"):
+            print("Review flags   " + ", ".join(record["warnings"]), flush=True)
+    print(f"{len(pages)} requested, {stopped} stopped. Verify all results on the original.")
+    return stopped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
@@ -250,6 +349,10 @@ def main():
     pages = parser.add_mutually_exclusive_group()
     pages.add_argument("--page", type=int, help="One-based page for --box (default 1)")
     pages.add_argument(
+        "--pages", type=int, nargs="+", help="Read these PDF pages one at a time, counting covers"
+    )
+    parser.add_argument("--out", type=Path, help="New folder for --pages records and CSVs")
+    pages.add_argument(
         "--source-page",
         type=int,
         help=f"Isolate a page from a local PDF (up to {MAX_SOURCE // 1024**2} MiB, "
@@ -257,6 +360,31 @@ def main():
     )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
+    if args.pages or args.out:
+        if not (args.file and args.pages and args.out):
+            parser.error("Use a local PDF with --pages and --out together.")
+        if (
+            args.box
+            or args.rotate is not None
+            or args.csv
+            or args.bridge
+            or args.compare
+            or args.archive
+        ):
+            parser.error("Run extra checks separately. Each page with dimensions gets its own CSV.")
+        if len(set(args.pages)) != len(args.pages) or not all(
+            1 <= n <= MAX_PAGES for n in args.pages
+        ):
+            parser.error(f"Choose distinct PDF pages from 1 to {MAX_PAGES}.")
+        try:
+            stopped = asyncio.run(review_pages(args.file, args.pages, args.out))
+        except FileExistsError:
+            parser.error("Choose a new output folder. Existing work is preserved.")
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if stopped:
+            raise SystemExit(1)
+        return
     if (args.bridge or args.compare or args.archive) and (args.box or args.csv):
         parser.error("Run extra checks separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):

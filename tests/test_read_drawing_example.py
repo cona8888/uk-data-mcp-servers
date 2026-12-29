@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +14,103 @@ from pypdf import PdfReader, PdfWriter
 from examples import read_drawing
 
 SCRIPT = Path(read_drawing.__file__)
+
+
+def test_page_list_saves_failure_and_keeps_processing(tmp_path):
+    pdf, folder = tmp_path / "source.pdf", tmp_path / "checks"
+    pdf.write_bytes(read_drawing.source(None, "layout"))
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    cmd = [sys.executable, str(SCRIPT), str(pdf), "--pages", "2", "1", "--out", str(folder)]
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    assert result.returncode == 1 and "2 requested, 1 stopped" in result.stdout
+    assert json.loads((folder / "plan.json").read_bytes())["requested_pages"] == [2, 1]
+    bad = json.loads((folder / "page-002.json").read_bytes())
+    assert bad["source_document_sha256"] == digest
+    assert bad["status"] == "stopped" and bad["stage"] == "isolation"
+    assert "outside" in bad["reason"] and not (folder / "page-002.csv").exists()
+    ok = json.loads((folder / "page-001.json").read_bytes())
+    assert ok["figures"] == 2 and ok["candidates"]["drawing_id"] == "BX-7216"
+    assert ok["review_required"] and ok["source_document_sha256"] == digest
+    assert ok["csv"] == "page-001.csv" and "previews" not in ok
+    saved = folder / ok["csv"]
+    assert ok["csv_sha256"] == hashlib.sha256(saved.read_bytes()).hexdigest()
+    with saved.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 2
+    for row in rows:
+        assert row["source_sha256"] == ok["sheet_sha256"]
+        assert row["source_page"] == "1" and row["source_document_sha256"] == digest
+    saved.write_text("keep", encoding="utf-8")
+    second = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+    assert second.returncode == 2 and "new output folder" in second.stderr
+    assert saved.read_text(encoding="utf-8") == "keep"
+
+
+@pytest.mark.asyncio
+async def test_serial_reads_keep_skips_disputes_and_partial_warnings(monkeypatch, tmp_path):
+    pdf, folder = tmp_path / "source.pdf", tmp_path / "checks"
+    pdf.write_bytes(b"%PDF-TEST")
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    seen = []
+
+    def isolate(data, page, checkpoint):
+        assert checkpoint == digest and data == pdf.read_bytes()
+        return bytes([page]), {"pages": 4, "page": page, "sha256": digest}
+
+    async def call(sheet):
+        seen.append(sheet[0])
+        if sheet[0] == 1:
+            raise ExceptionGroup("private", [OSError("private")])
+        return {
+            "status": "partial",
+            "kind": "asset_drawing_extraction",
+            "sha256": "0" * 64 if sheet[0] == 2 else hashlib.sha256(sheet).hexdigest(),
+            "page_count": None if sheet[0] == 3 else 1,
+            "parser": "reader",
+            "fields": {
+                "drawing_id": {"state": "candidate", "value": "TR123456/APP/2.10"},
+                "revision": {"state": "conflict", "value": "P01"},
+            },
+            "dimensions": [],
+            "stamp_hints": [],
+            "previews": ["private"],
+            "disputed_figures": [{"bbox": [10, 20, 25, 35]}],
+            "problems": [{"problem": "ocr_time_limit", "page": 1}],
+        }
+
+    monkeypatch.setattr(read_drawing, "isolate_page", isolate)
+    monkeypatch.setattr(read_drawing, "extract", call)
+    assert await read_drawing.review_pages(pdf, [1, 2, 3, 4], folder) == 3
+    assert seen == [1, 2, 3, 4] and not list(folder.glob("*.csv"))
+    rows = [json.loads(p.read_bytes()) for p in sorted(folder.glob("page-*.json"))]
+    assert "private" not in str(rows)
+    assert [r["stage"] for r in rows[:3]] == ["extraction", "verification", "reading"]
+    assert rows[2]["warnings"] == ["ocr_time_limit"]
+    ok = rows[3]
+    assert ok["status"] == "partial" and ok["figures"] == 0 and ok["disputed_figures"]
+    assert ok["warnings"] == ["check_individual_number_below_frame", "ocr_time_limit"]
+    assert ok["candidates"] == {"drawing_id": "TR123456/APP/2.10"}
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        ["--out", "results"],
+        ["--pages", "1"],
+        ["--pages", "0", "--out", "results"],
+        ["--pages", "501", "--out", "results"],
+        ["--pages", "2", "2", "--out", "results"],
+        ["--pages", "1", "--out", "results", "--compare"],
+        ["--pages", "1", "--out", "results", "--csv", "export.csv"],
+        ["--pages", "1", "--out", "results", "--rotate", "0"],
+    ],
+)
+def test_reject_invalid_page_list_options(monkeypatch, options):
+    monkeypatch.setattr(sys, "argv", ["example", "input.pdf", *options])
+    monkeypatch.setattr(read_drawing, "review_pages", lambda *a: pytest.fail("unexpected read"))
+    with pytest.raises(SystemExit) as status:
+        read_drawing.main()
+    assert status.value.code == 2
 
 
 @pytest.mark.parametrize(

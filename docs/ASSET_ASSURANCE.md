@@ -101,6 +101,28 @@ Single-page inspection accepts PDFs up to 48 MiB and 500 pages if the
 isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the
 full file open to check other sheets, issue history and qualifications.
 
+### Check several pages in sequence
+
+From the repository root, run the following example with a local copy of
+the Eighton Lodge report and a new output folder.
+
+```sh
+python examples/read_drawing.py eighton.pdf --pages 42 53 --out eighton-review
+```
+
+This starts a fresh local civil MCP for each selected page. It creates
+`plan.json` before reading and a JSON record per attempted page. Compare
+the requested list with the saved records after any interruption. A page
+with printed dimensions also gets a CSV. A missing CSV can mean no figures
+were found or the page failed. Check the status and warnings in its JSON.
+The command continues after a page failure and exits with code 1 if a
+page stopped. Partial results still need review, even with exit code 0.
+
+Keep the original and the folder together. The records can contain project
+information. Retry selected pages in a new folder on an idle machine.
+Compare the warnings, source fingerprints and readings from both attempts.
+Use the single-page checks below to investigate a missing mark.
+
 ### Archive marks
 
 Select **Look for archive marks and small drawings** before **Read drawing**.
