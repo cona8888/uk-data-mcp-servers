@@ -71,7 +71,19 @@ _NUMBER = re.compile(
     r"(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,6})?)\s*(?P<unit>mm|cm|m|km)", re.I | re.ASCII
 )
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,79}")
-PLACEHOLDERS = {"na", "n/a", "none", "unknown", "unspecified", "tbc", "tbd", "null", "missing"}
+PLACEHOLDERS = {
+    "na",
+    "n/a",
+    "none",
+    "unknown",
+    "unspecified",
+    "tbc",
+    "tbd",
+    "t.b.c.",
+    "t.b.d.",
+    "null",
+    "missing",
+}
 FACTORS = {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}
 REVIEW_NOTE = (
     "Check all candidates against the original. Verify title blocks, stamps and dimensions manually. "
@@ -101,6 +113,7 @@ def drawing_identifier(value):
             " " not in value
             or value.count("-") >= 3
             or re.fullmatch(r"[A-Z]{2,4} [0-9]{3,6}(?:-\d{2,4}){0,3}", value) is not None
+            or re.fullmatch(r"[0-9]{4,6}-[0-9]{2} [0-9]{3,5}", value) is not None
         )
     )
 
@@ -209,6 +222,7 @@ def _lines(content, spatial=False):
                     and NAMES[label] in {"drawing_id", "revision"}
                     and (
                         heading(other)
+                        or re.fullmatch(r"design[- ]drawn\s*:", other, re.I)
                         or re.fullmatch(
                             r"(?:job number\s*:\s*)?scale\s*(?:@|at)\s*A\d\s*:?"
                             r"(?:\s*rev\.?\s*status\s*:?)?|rev\s*date\s*drawn\s*/\s*chk\s*revision info",
@@ -246,6 +260,17 @@ def _lines(content, spatial=False):
                 continue
             key = NAMES[match[1].lower()]
             value = match[3].strip()
+            if (
+                spatial
+                and key == "drawing_id"
+                and i > 1
+                and re.search(r"\bREFER\s+TO\s*$", lines[i - 2], re.I)
+                and re.fullmatch(r"T\.?B\.?[CD]\.?", value, re.I)
+            ):
+                # A cross-reference to an unassigned detail is not a second
+                # title number. Keep the warning about the missing reference.
+                yield i, "problem", "check_drawing_references", None
+                continue
             if (
                 key == "drawing_id"
                 and re.fullmatch(r"(?:dwg|drawing) no", match[1], re.I)
@@ -371,6 +396,14 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             )
             continue
         for number, key, label, value in _lines(content, spatial=bool(hits)):
+            if (
+                key == "drawing_id"
+                and "check_application_reference" in info.get("issues", [])
+                and (not value or re.fullmatch(r"[A-Z]{2}\d{3,8}/APP/\d+(?:\.\d+)+", value, re.I))
+            ):
+                # Omit the shared set number. A different explicit sheet
+                # number must still conflict with a printed footer.
+                continue
             if key in {"drawing_id", "revision"} and "check_drawing_references" in info.get(
                 "issues", []
             ):

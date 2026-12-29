@@ -231,7 +231,7 @@ def _caption(api, image, box, n, scales, *, narrow=False):
         return "height", "Height", before
 
 
-def _bounded_rule(image, box):
+def _bounded_rule(image, box, *, compact=False):
     """Return the ink between two extension lines, without assigning a feature.
 
     A label can be off centre on a narrow detail. Require a thin connected
@@ -246,7 +246,7 @@ def _bounded_rule(image, box):
     if a < 2 * h or b + 2 * h > image.width or z + 2 * h > image.height:
         return
     rule = _rule(image, box)
-    if not rule or rule[1] < 184:
+    if not rule or rule[1] < (175 if compact else 184):
         return
     y, _ = rule
     left = max(0, a - 24 * h)
@@ -254,14 +254,18 @@ def _bounded_rule(image, box):
     ink = strip.point(lambda v: 255 if v < 150 else 0)
     trace = profile(ink, True)
     for lo, hi in bands(trace, 25, 4):
-        if lo < 10 or hi > strip.width - 10 or hi - lo < 6 * h:
+        if lo < 10 or hi > strip.width - 10 or hi - lo < (4 if compact else 6) * h:
             continue
         x, r = lo + left, hi + left
         if not x + 0.40 * h <= a < b <= r - 0.40 * h:
             continue
         if sum(v >= 25 for v in trace[lo:hi]) < 0.95 * (hi - lo):
             continue
-        arrows = [(u, v) for u, v in bands(trace[lo:hi], 120, 1) if 0.38 * h <= v - u < 2.9 * h]
+        arrows = [
+            (u, v)
+            for u, v in bands(trace[lo:hi], 120, 4 if compact else 1)
+            if 0.38 * h <= v - u < 2.9 * h
+        ]
         if len(arrows) != 2 or arrows[0][0] > 0.65 * h or hi - lo - arrows[1][1] > 0.65 * h:
             continue
         for end in (x, r):
@@ -354,6 +358,7 @@ def _glyphs(image):
 
 def read(image, api):
     """Read selected notes on an already checked, bounded greyscale sheet."""
+    from . import film_decimals
     from .recognition import _time_left, _TimeLimit, _turned_box
 
     if _time_left(api.started) < 4.5:
@@ -361,6 +366,7 @@ def read(image, api):
     glyphs = _glyphs(image)
     if len(glyphs) > 14000:
         raise ValueError("Too many microfilm components")
+    yield from film_decimals.read(image, api, glyphs)
     for vertical, limit in ((False, 17), (True, 3)):
         if vertical:
             glyphs = [(image.height - b, x, image.height - t, r) for x, t, r, b in glyphs]

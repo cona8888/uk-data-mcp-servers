@@ -17,6 +17,7 @@ class Frame:
     top: float
     sx: float
     sy: float
+    zone: str | None = None
 
     def box(self, x, y, r, b):
         return (
@@ -67,7 +68,25 @@ def find(words):
         for w in tail
     ):
         return
-    frame = Frame(a.cx, a.cy, dx, dy)
+    # A Zone value elsewhere in the panel can independently confirm a
+    # difficult prefix. Never infer a missing character from the zone.
+    zones = [
+        w
+        for w in tail
+        if w.token == "ZONE" and a.cx < w.left < rev.left and 20 * dy < a.cy - w.cy < 56 * dy
+    ]
+    zone = None
+    if len(zones) == 1:
+        matches = [
+            w.text
+            for w in tail
+            if abs(w.left - zones[0].left) < 2 * dx
+            and 3 * dy < w.cy - zones[0].cy < 12 * dy
+            and re.fullmatch(r"[A-Z]{1,4}[0-9]{1,3}", w.text)
+        ]
+        if len(matches) == 1:
+            zone = matches[0]
+    frame = Frame(a.cx, a.cy, dx, dy, zone)
     if frame.box(0, 0, 111, 34)[2] <= 1000 and loc.cy <= 997:
         return frame
 
@@ -143,6 +162,22 @@ def _read_cell(im, rect, idx, pattern, ocr):
     return result
 
 
+def _confirmed_location(candidates, zone):
+    """Repeated readings of a long, divided code, independently anchored by Zone."""
+    if not zone:
+        return
+    reads = [v for v in candidates if v.confidence >= 63]
+    if len(reads) < 3 or len({v.text for v in reads}) != 1:
+        return
+    best = max(reads, key=lambda w: w.confidence)
+    if (
+        best.confidence >= 75
+        and sum(v.confidence >= 70 for v in reads) >= 2
+        and re.fullmatch(re.escape(zone) + r"(?:_[A-Z]{1,4}){2,3}", best.text)
+    ):
+        return min(reads, key=lambda w: w.confidence)
+
+
 def read(frame, crop, ocr):
     outer = frame.box(-10, 7, 111, 34)
     panels = [crop(outer, size) for size in (5400, 6600, 7800, 5100, 7100)]
@@ -168,6 +203,9 @@ def read(frame, crop, ocr):
             or len({w.text for w in candidates}) != 1
             or median(v.confidence for v in accepted) < 79
         ):
+            if idx == 3 and (confirmed := _confirmed_location(candidates, frame.zone)):
+                answers.append(confirmed)
+                continue
             return []
         answers.append(max(accepted, key=lambda v: v.confidence))
     if not revision(answers[-1].text):

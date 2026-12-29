@@ -272,6 +272,11 @@ def apply_captions(words, items):
     from .section_notes import totals
 
     totals(figures, items)
+    if figures and {"SECTION", "BRIDGE", "SUBWAY", "UNDERPASS", "CULVERT", "CULVERTS"} & tokens:
+        from .section_openings import assign
+
+        assign(words, tokens, items, figures)
+        figures = [v for v in figures if v["kind"] == "unassigned"]
     if (
         "BRIDGE" in tokens
         and "PLAN" in tokens

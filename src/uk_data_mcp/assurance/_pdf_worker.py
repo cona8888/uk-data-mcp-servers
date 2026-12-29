@@ -170,6 +170,7 @@ def _strict(data):
     dense = []
     no_render = []
     fax = {}
+    searchable = {}
     size = 0
     for page in reader.pages:
         try:
@@ -196,7 +197,26 @@ def _strict(data):
                     except Exception:
                         # Failure to qualify leaves all the original limits in place.
                         pass
+                elif (
+                    len(reader.pages) == 1
+                    and b"/JBIG2Decode" in data
+                    and b"BI" in stream
+                    and steps < 4000
+                ):
+                    from . import searchable_scan
+
+                    try:
+                        if scan := searchable_scan.profile(page, content):
+                            searchable[len(pages)] = scan
+                    except Exception:
+                        # Unsupported overlays stay on the normal limited path.
+                        pass
                 del stream, content
+                if len(pages) in searchable:
+                    # Never read the invisible layer as form text, even if
+                    # rendering or the second geometry check subsequently fails.
+                    pages.append("")
+                    continue
                 if steps > MAX_PATH_STEPS:
                     dense.append(len(pages))
                     pages.append(None)
@@ -216,7 +236,13 @@ def _strict(data):
         if size > MAX_CHARS:
             return {"problem": "text_limit"}
         pages.append(text)
-    return {"pages": pages, "dense": dense, "no_render": no_render, "fax": fax}
+    return {
+        "pages": pages,
+        "dense": dense,
+        "no_render": no_render,
+        "fax": fax,
+        **({"searchable": searchable} if searchable else {}),
+    }
 
 
 class RasterLimit(ValueError):
@@ -437,6 +463,7 @@ def read_one(encoded, reader, show, selection=None):
             return {"problem": "pdf_page_count_mismatch"}
         no_render = result.pop("no_render", [])
         fax = result.pop("fax", {})
+        searchable = result.pop("searchable", {})
         if selection is not None:
             from .focus import inspect_page
 
@@ -455,6 +482,15 @@ def read_one(encoded, reader, show, selection=None):
                     with _fax_preview(page, fax[index]) as im:
                         info = inspect_page(im, reader, selection, show, len(pages))
                         info.setdefault("issues", []).append("check_reduced_scan")
+                        return info
+                if index in searchable:
+                    from . import searchable_scan
+
+                    with searchable_scan.preview(page, searchable[index]) as im:
+                        info = inspect_page(im, reader, selection, show, len(pages))
+                        info.setdefault("issues", []).extend(
+                            ["check_reduced_scan", "verify_image_text"]
+                        )
                         return info
                 try:
                     _large_image(page)
@@ -494,8 +530,21 @@ def read_one(encoded, reader, show, selection=None):
                                 regions.append(info)
                                 pages[i] = ""
                             continue
+                        if i in searchable:
+                            from . import searchable_scan
+
+                            with searchable_scan.preview(page, searchable[i]) as im:
+                                info = reader.examine(
+                                    im, allow_ocr=True, show=show, searchable=True
+                                )
+                                info["issues"].extend(["check_reduced_scan", "verify_image_text"])
+                                regions.append(info)
+                            continue
                         image, full_scan, inset = _large_image(page)
                     except RasterLimit:
+                        if i in searchable:
+                            regions.append({"issues": ["pdf_raster_limit", "verify_image_text"]})
+                            continue
                         if len(pages) == 1 and possible_scan and not (content or "").strip():
                             if copy := _bounded_copy(data, reader, show):
                                 if i in limited:
@@ -536,7 +585,7 @@ def read_one(encoded, reader, show, selection=None):
                         inset=inset,
                         show=show,
                     )
-                    if full_scan and not empty:
+                    if full_scan and not empty and "verify_image_text" not in info["issues"]:
                         # Selectable text over a raster can be an unverified or
                         # misaligned OCR layer. Keep it out of register proposals.
                         info["issues"].append("verify_image_text")

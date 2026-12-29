@@ -311,7 +311,30 @@ def _rules(page, transform, ticks=False):
                 break
 
 
-def interrupted(page, words, note, existing, candidate, transform, oblique=()):
+def framed_sections(page, words, note, transform, vertical_text, *, arrows=None):
+    """Locate printed dimensions using only direct paths and positioned glyphs."""
+    if len(words) > 2600 or note["unit"] != "mm" or note["method"] != "layout":
+        return
+    tokens = {w.token for w in words}
+    if not (
+        {"FOOTBRIDGE", "TRUSS", "SECTION", "PLAN"} <= tokens
+        or {"GANTRY", "LEG", "ELEVATION"} <= tokens
+        or {"CLEARANCE", "ENVELOPE", "ELEVATION", "SPAN"} <= tokens
+        or {"HEADROOM", "ENVELOPE", "ELEVATION", "SPAN"} <= tokens
+    ):
+        return
+    from .frame_dimensions import read
+
+    yield from read(
+        words,
+        vertical_text or {},
+        note,
+        tokens,
+        list(_rules(page, transform)) if arrows is None else arrows,
+    )
+
+
+def interrupted(page, words, note, existing, candidate, transform, oblique=(), vertical_text=None):
     if not note or note["unit"] != "mm" or note["method"] != "layout" or len(words) > 4000:
         return
     tokens = {w.token for w in words}
@@ -326,6 +349,7 @@ def interrupted(page, words, note, existing, candidate, transform, oblique=()):
             "FOOTBRIDGE",
             "OVERBRIDGE",
             "UNDERBRIDGE",
+            "GANTRY",
         }
         and tokens & {"ELEVATION", "SECTION", "PLAN", "SPAN"}
     ):
@@ -350,6 +374,18 @@ def interrupted(page, words, note, existing, candidate, transform, oblique=()):
             and bool(tokens & {"BRIDGE", "FOOTBRIDGE", "OVERBRIDGE", "UNDERBRIDGE"}),
         )
     )
+    yield from framed_sections(page, words, note, transform, vertical_text, arrows=arrows)
+    if "GANTRY" in tokens and not tokens & {
+        "BRIDGE",
+        "OVERBRIDGE",
+        "UNDERBRIDGE",
+        "FOOTBRIDGE",
+        "VIADUCT",
+        "SLUICE",
+        "UNDERPASS",
+        "CULVERT",
+    }:
+        return
     if elevation:
         from .bridge_elevations import metric
 

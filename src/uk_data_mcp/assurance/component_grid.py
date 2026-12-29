@@ -182,6 +182,111 @@ def grid(words):
     return g
 
 
+def issue_by_size(words, hits):
+    """Find a raised revision cell beside 'Original Size', above the title."""
+    if any(h["key"] == "revision" for h in hits):
+        return
+    ids = [h for h in hits if h["key"] == "drawing_id" and h["method"] == "layout"]
+    if len(ids) != 1:
+        return
+    x, y, right, _ = ids[0]["bbox"]
+    if x < 625 or y < 840:
+        return
+    labels = [
+        w
+        for w in words
+        if w.token == "REVISION" and right - 28 < w.left < right + 26 and y - 145 < w.cy < y - 35
+    ]
+    if len(labels) != 1:
+        return
+    label = labels[0]
+    h = label.height
+    adjacent = [
+        w
+        for w in words
+        if label.left - 6 * h < w.left < label.left and abs(w.cy - label.cy) < 0.45 * h
+    ]
+    if "".join(w.token for w in sorted(adjacent, key=lambda w: w.left)) != "ORIGINALSIZE":
+        return
+    below = [
+        w
+        for w in words
+        if label.left - 3 < w.left < label.right + 2 and label.cy < w.cy < label.cy + 1.95 * h
+    ]
+    if len(below) != 1:
+        return
+    value = below[0]
+    if not (
+        re.fullmatch(r"[A-Z]\d{2}", value.text)
+        and label.cy + h * 0.65 < value.cy
+        and label.left - 2 <= value.left <= label.left + h
+        and value.right < label.right + 2
+        and 0.85 * h <= value.height <= 1.7 * h
+        and any(
+            re.fullmatch(r"A[0-5]", w.text)
+            and label.left - 4 * h < w.left < label.left
+            and abs(w.cy - value.cy) < h * 0.55
+            for w in words
+        )
+        and any(
+            w.token == "SCALE"
+            and label.left - 5 * h < w.left < label.left
+            and h < w.cy - value.cy < 2.7 * h
+            for w in words
+        )
+    ):
+        return
+    return hit("revision", value, "Revision (beside original size)", "layout")
+
+
+def title_serial(words):
+    """Title, Number and Rev cells at the foot of a specimen design."""
+    tail = [w for w in words if w.left > 700 and w.cy > 870 and w.token]
+    if len(tail) > 150:
+        return []
+    headings = [
+        [w for w in tail if w.text.upper() == name] for name in ("TITLE:", "NUMBER:", "REV:")
+    ]
+    if any(len(group) != 1 for group in headings):
+        return []
+    title, number, rev = (g[0] for g in headings)
+    if not (
+        abs(title.left - number.left) < 3
+        and 16 < number.cy - title.cy < 55
+        and number.cy > 940
+        and abs(number.cy - rev.cy) < 2
+        and 55 < rev.left - number.left < 180
+        and any(
+            w.height > title.height
+            and title.cy < w.cy < number.cy - 5
+            and title.right < w.left < rev.left
+            for w in tail
+        )
+    ):
+        return []
+    row = sorted(
+        (w for w in tail if w.left > number.left - 3 and w.cy > number.cy + 2), key=lambda w: w.left
+    )
+    if len(row) != 2:
+        return []
+    code, issue = row
+    if (
+        number.right < code.left < code.right < rev.left
+        and rev.right < issue.left < rev.right + 32
+        and abs(code.cy - issue.cy) < 2
+        and 4 < code.cy - number.cy < 20
+        and code.height > number.height
+        and 0.7 < issue.height / code.height < 1.35
+        and re.fullmatch(r"[A-Z]{2,5}[0-9]{2,6}/[0-9]{3,6}", code.text)
+        and revision(issue.text)
+    ):
+        return [
+            hit("drawing_id", code, "Drawing number (title row)", "layout"),
+            hit("revision", issue, "Revision", "layout"),
+        ]
+    return []
+
+
 def original_issue(words, hits):
     """Accept literal 'Orig.' only in an explicit Rev / Date title grid."""
     if any(v["key"] == "revision" for v in hits):

@@ -187,7 +187,16 @@ def _vertical_headers(text, raw, bounds, rotation):
                 yield m[1].lower(), join(glyphs, "")
 
 
-def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=None, oblique=None):
+def _glyphs(
+    page,
+    watermarks=None,
+    columns=None,
+    title_spaces=None,
+    horizontal=None,
+    oblique=None,
+    upright=None,
+    issues=None,
+):
     import pypdfium2 as pdf
 
     bounds = page.get_bbox()
@@ -197,6 +206,26 @@ def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=N
         if text.count_chars() > MAX_GLYPHS:
             raise ValueError("Too many glyphs")
         raw = "".join(chr(pdf.raw.FPDFText_GetUnicode(text, i)) for i in range(text.count_chars()))
+        if issues is not None:
+            # Keep the original character indices for PDFium. An invisible or
+            # clip-only text object is not a painted caption, number or mark.
+            # The independent, flattened form reader still needs a warning.
+            hidden = [
+                i
+                for i, char in enumerate(raw)
+                if not char.isspace()
+                and (obj := pdf.raw.FPDFText_GetTextObject(text, i))
+                and pdf.raw.FPDFTextObj_GetTextRenderMode(obj) in (3, 7)
+            ]
+            if hidden:
+                issues.append("verify_image_text")
+                # In a mixed run, removing only a digit or a negative prefix
+                # could create a different number or status. Suppress that row.
+                remove = set(hidden)
+                for line in re.finditer(r"[^\n\r]+", raw):
+                    if any(i in remove for i in range(line.start(), line.end())):
+                        remove.update(range(line.start(), line.end()))
+                raw = "".join(" " if i in remove else s for i, s in enumerate(raw))
         if watermarks is not None:
             watermarks.extend(_diagonal_marks(text, raw, bounds, rotation))
         if columns is not None:
@@ -240,6 +269,14 @@ def _glyphs(page, watermarks=None, columns=None, title_spaces=None, horizontal=N
                         and abs(math.remainder(math.degrees(a) + rotation, 360)) <= 2
                     ):
                         horizontal.append(chars[-1])
+                    elif upright is not None and math.isfinite(a):
+                        # Assemble vertical words in their reading direction.
+                        # Labels can be separate runs in arbitrary PDF order.
+                        direction = math.remainder(math.degrees(a) + rotation, 360)
+                        if abs(direction + 90) <= 2:
+                            upright[270].append(Word(char, 1000 - b, x, 1000 - y, r))
+                        elif abs(direction - 90) <= 2:
+                            upright[90].append(Word(char, y, 1000 - r, b, 1000 - x))
     w, h = page.get_size()
     return chars, h / w
 
@@ -2838,6 +2875,13 @@ def scan(source, api, hints=None, notes=None):
                         x = max(0, round(name.left) - 8)
                         y = max(0, round(name.cy) - 8)
                         inspect((x, y, min(1000, x + 170), min(1000, y + 49)), 8400)
+        if not has("drawing_id") and 5 <= len(words) <= 165 and not incomplete:
+            from . import title_ink
+
+            if code := title_ink.read(source, api, words, hits):
+                hits.append(code)
+                if not has("revision"):
+                    warnings.append("check_missing_issue")
     if not has("drawing_id") and not has("revision"):
         rotated, flagged = _sideways(source, api)
         if rotated:
@@ -3458,6 +3502,8 @@ def _dimensions(
     inset_api=None,
     vector_only=None,
     disputes=None,
+    vertical_text=None,
+    direct_paths=None,
 ):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -3564,6 +3610,10 @@ def _dimensions(
         note = None
         issues.append("check_dimension_units")
     results = list(dim.labelled(words, "layout", note))
+    if not turn and words and len(words) <= 2600:
+        from . import section_callouts
+
+        results.extend(section_callouts.read(words, vertical_text, note, results, _turned_box))
     if columns and not turn:
         results.extend(dim.schedule_row(words, columns))
     results.extend(details)
@@ -3692,7 +3742,16 @@ def _dimensions(
 
             try:
                 results.extend(
-                    interrupted(source, words, note, results, dim._candidate, transform, oblique)
+                    interrupted(
+                        source,
+                        words,
+                        note,
+                        results,
+                        dim._candidate,
+                        transform,
+                        oblique,
+                        vertical_text,
+                    )
                 )
                 if len(results) < dim.MAX_PER_PAGE:
                     results.extend(
@@ -3703,6 +3762,19 @@ def _dimensions(
             except (ArithmeticError, ValueError, RuntimeError, OSError):
                 # An unsupported path must not erase checked labels on the same sheet.
                 issues.append("check_dimension_unreadable")
+    if (
+        direct_paths is not None
+        and note
+        and not turn
+        and vertical_text
+        and "FOOTBRIDGE" in {w.token for w in words}
+    ):
+        from .dimension_lines import framed_sections
+
+        try:
+            results.extend(framed_sections(direct_paths, words, note, transform, vertical_text))
+        except (ArithmeticError, ValueError, RuntimeError, OSError):
+            issues.append("check_dimension_unreadable")
     if source is None and vector_only is not None and note and not turn:
         from .dimension_lines import dense_callouts
 
@@ -3965,9 +4037,12 @@ def _unlabelled_serial(words):
         if w.left > 730
         and w.top > 880
         and w.right < 985
-        and 6 <= w.height <= 24
+        and 3.5 <= w.height <= 24
         and 8 <= len(w.text) <= 62
-        and re.fullmatch(r"[A-Z0-9_]{1,16}(?:[-/][A-Z0-9_]{1,16}){2,9}[-/]\d{2,8}", w.text)
+        and (
+            re.fullmatch(r"[A-Z0-9_]{1,16}(?:[-/][A-Z0-9_]{1,16}){2,9}[-/]\d{2,8}", w.text)
+            or re.fullmatch(r"\d{6,9}/\d{3,5}/[A-Z]{2,4}", w.text)
+        )
         and re.search("[A-Z]", w.text)
         and drawing_number(w.text)
     ]
@@ -3999,7 +4074,8 @@ def _confirm_serial(source, api, pair):
     if box[2] - box[0] > 345:
         return []
     headers = []
-    for edge in (6200, 7400):
+    fine = code.height < 6
+    for edge in (6200, 7400, 8000) if fine else (6200, 7400):
         ws = tess_words(api, region(source, box, edge), box)
         numbers, revisions, _ = anchors(ws)
         found = []
@@ -4014,19 +4090,43 @@ def _confirm_serial(source, api, pair):
             ]
             if len(matches) != 1:
                 return []
+            if item.text != "-":
+                reads = [w for w in ws if abs(w.cx - item.cx) < 3 and abs(w.cy - item.cy) < 3]
+                if any(w.text != item.text and reliable(w, 75) for w in reads):
+                    return []
+                if fine and item == code and not reads:
+                    # A long serial can be split once by OCR. Both pieces
+                    # must be on the baseline, within the native box.
+                    parts = sorted(
+                        (
+                            w
+                            for w in ws
+                            if item.left - 2 < w.cx < item.right + 2 and abs(w.cy - item.cy) < 3
+                        ),
+                        key=lambda w: w.left,
+                    )
+                    if (
+                        len(parts) == 2
+                        and -1 < parts[1].left - parts[0].right < item.height / 2
+                        and abs(item.left - parts[0].left) < 2
+                        and abs(item.right - parts[1].right) < 2
+                    ):
+                        reads = [join(parts, "")]
+                if not any(w.text == item.text and reliable(w, 72 if fine else 80) for w in reads):
+                    if fine:
+                        break
+                    return []
             found.append(matches[0])
-            if item.text != "-" and not any(
-                w.text == item.text
-                and abs(w.cx - item.cx) < 3
-                and abs(w.cy - item.cy) < 3
-                and reliable(w, 80)
-                for w in ws
-            ):
-                return []
+        if len(found) != 2:
+            continue
         if abs(found[0].cy - found[1].cy) > 5 or found[1].left <= code.right:
             return []
         headers.append(found)
-    if any(abs(a.cy - b.cy) > 3 or abs(a.left - b.left) > 3 for a, b in zip(*headers)):
+    if len(headers) < 2 or any(
+        abs(a.cy - b.cy) > 3 or abs(a.left - b.left) > 3
+        for row in headers[1:]
+        for a, b in zip(headers[0], row, strict=True)
+    ):
         return []
     return [
         {**title_hit(key, v, label, "layout"), "pass": "ocr_heading"}
@@ -4105,11 +4205,14 @@ class Reader:
         text_only=False,
         dense_lines=False,
         checked_scan=False,
+        searchable=False,
     ):
         hits = []
         watermarks = []
         columns = []
         oblique = []
+        upright = {90: [], 270: []}
+        vertical_text = {}
         scan_units = []
         disputes = []
         frame_figures = []
@@ -4137,7 +4240,7 @@ class Reader:
             title_spaces = []
             horizontal = []
             glyphs_all, aspect = _glyphs(
-                source, watermarks, columns, title_spaces, horizontal, oblique
+                source, watermarks, columns, title_spaces, horizontal, oblique, upright, issues
             )
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
@@ -4208,6 +4311,13 @@ class Reader:
                 separate_rows = words_from_glyphs(horizontal, aspect, tolerance=0.35)
             else:
                 separate_rows = dimension_words
+            if len(separate_rows) <= 2600 and not garbled:
+                from . import section_callouts
+
+                separate_rows = section_callouts.overprinted_units(separate_rows, horizontal)
+                for direction, chars in upright.items():
+                    if 8 <= len(chars) <= 5000:
+                        vertical_text[direction] = words_from_glyphs(chars, 1 / aspect)
             outlined = (
                 not hits
                 and len(sheet_words) >= 350
@@ -4229,6 +4339,15 @@ class Reader:
                 hits.extend(v for v in missing if v["key"] not in known)
             if not quote and (issue := component_grid.original_issue(words, hits)):
                 hits.append(issue)
+            if not quote and not overprint and not allow_ocr:
+                if not any(h["key"] in {"drawing_id", "revision"} for h in hits):
+                    hits.extend(component_grid.title_serial(words))
+                if issue := component_grid.issue_by_size(words, hits):
+                    hits.append(issue)
+                if any("/APP/" in v["value"] for v in hits if v["key"] == "drawing_id"):
+                    from . import sheet_reference
+
+                    sheet_reference.reconcile(source, words, hits, issues)
             if not quote and not any(h["key"] == "drawing_id" for h in hits):
                 component = component_grid.grid(words)
                 suffix = component_grid.suffix(words, hits)
@@ -4349,7 +4468,11 @@ class Reader:
                 else:
                     extra, warnings = [], []
                     try:
-                        if not hits and (garbled or (raster and allow_ocr)):
+                        if searchable:
+                            from . import microfilm
+
+                            film = microfilm.inspect_searchable(source, api, extra, warnings)
+                        if not film and not hits and (garbled or (raster and allow_ocr)):
                             from . import issue_panel
 
                             if garbled:
@@ -4647,6 +4770,12 @@ class Reader:
         if overprint:
             hits = [v for v in hits if v["key"] not in {"drawing_id", "revision"}]
             issues.append("check_drawing_references")
+        if "check_application_reference" in issues:
+            hits = [
+                v
+                for v in hits
+                if v["key"] != "drawing_id" or v["label"] == "Drawing number (ProjectWise footer)"
+            ]
         if any(v.text.endswith("_") for v in sheet_words):
             headings = [v for v in anchors(sheet_words)[0] if v.top >= 550 and v.left >= 460]
             if len(headings) > 1 and any(
@@ -4687,8 +4816,8 @@ class Reader:
             if film or frame_figures or frame_checked and checked_scan:
                 dimensions = frame_figures
             elif text_only:
-                # Embedded image budgets still prohibit any rendering. Search the
-                # bounded PDF text geometry for printed labels and units only.
+                # Rendering is prohibited. Only inspect positioned text and
+                # bounded, direct vector paths. Never decode an embedded image.
                 dimensions = _dimensions(
                     None,
                     separate_rows,
@@ -4697,6 +4826,8 @@ class Reader:
                     columns=columns,
                     oblique=oblique,
                     vector_only=source if dense_lines and not garbled else None,
+                    vertical_text=vertical_text,
+                    direct_paths=source if not garbled else None,
                 )
             else:
                 dimensions = _dimensions(
@@ -4712,6 +4843,7 @@ class Reader:
                     inset if embedded else None,
                     api if embedded else None,
                     disputes=disputes,
+                    vertical_text=vertical_text,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")

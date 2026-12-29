@@ -240,14 +240,17 @@ def stamp(image, api):
         if line is None:
             continue
         votes = []
+        excluded = {"NOT", "NO", "CANCELLED", "SUPERSEDED", "VOID", "DRAFT", "PROPOSED"}
+        conflict = False
         for height, mode in ((70, 7), (98, 6), (61, 11), (85, 7)):
             attempt = line.resize(
                 (round(line.width * height / line.height), height), Image.Resampling.LANCZOS
             )
             got = tess_words(api, ImageOps.expand(attempt, 16, fill=255), PAGE, mode)
+            conflict |= any(w.token in excluded for w in got)
             if phrase := _stamp_phrase(got):
                 votes.append(phrase)
-        if not votes:
+        if not votes and not conflict:
             # Dots and fine gaps can divide a pale leading letter into
             # disconnected strokes. Require the whole phrase on two
             # different completions of those gaps, including both words.
@@ -264,10 +267,12 @@ def stamp(image, api):
                     (round(line.width * sx), round(line.height * sy)), Image.Resampling.LANCZOS
                 )
                 got = tess_words(api, ImageOps.expand(patch, 16, fill=255), PAGE, 7)
+                conflict |= any(w.token in excluded for w in got)
                 if phrase := _stamp_phrase(got, restored=True):
                     votes.append(phrase)
         if (
-            len(votes) < 2
+            conflict
+            or len(votes) < 2
             or len({word.text.upper().rstrip(".-") for word in votes}) != 1
             or max(word.confidence for word in votes) < 75
         ):
@@ -306,18 +311,26 @@ def _row_pairs(area, rows):
             yield (a, t), tail[0]
 
 
-def _cells(im):
-    x0, y0 = round(0.71 * im.width), round(0.753 * im.height)
-    crop = im.crop((x0, y0, round(0.933 * im.width), round(0.945 * im.height)))
+def _cells(im, *, border=False):
+    # Some scans include the complete sheet edge and no microfilm surround.
+    if border:
+        x0, y0 = round(0.72 * im.width), round(0.78 * im.height)
+        crop = im.crop((x0, y0, im.width, im.height))
+    else:
+        x0, y0 = round(0.71 * im.width), round(0.753 * im.height)
+        crop = im.crop((x0, y0, round(0.933 * im.width), round(0.945 * im.height)))
     ink = crop.point(lambda v: 255 if v < 175 else 0)
     # Last long, upright rule cutting the lower edge of a reduced sheet.
-    rails = rules.bands(rules.profile(ink.filter(ImageFilter.MaxFilter(5)), True), 53, 3)
+    if border:
+        rails = rules.bands(rules.profile(ink, True), 83, 5)
+    else:
+        rails = rules.bands(rules.profile(ink.filter(ImageFilter.MaxFilter(5)), True), 53, 3)
     for p, rgt in rails[::-1][:6]:
-        if not 0.51 * crop.width < p < 0.90 * crop.width or rgt - p > 26:
+        if not 0.51 * crop.width < p < (0.99 if border else 0.90) * crop.width or rgt - p > 26:
             continue
         x = (p + rgt) // 2
         sub = ink.crop((x - 415, 0, x - 14, crop.height))
-        rows = rules.bands(rules.profile(sub), 94, 4)
+        rows = rules.bands(rules.profile(sub), 122 if border else 94, 4)
         for (t0, t), (b, b1) in _row_pairs(sub, rows):
             if not 116 <= b - t <= 198:
                 continue
@@ -327,11 +340,18 @@ def _cells(im):
                 continue
             x1 = cols[-2][1]
             x2 = cols[-1][0]
-            if abs(x2 - x) > 15 or not 315 < x2 - x1 < 533:
+            if abs(x2 - x) > 15 or not 315 < x2 - x1 < (570 if border else 533):
                 continue
             cell = crop.crop((x1 + 8, t + 7, x2 - 8, b - 7))
             black = cell.point(lambda v: 255 if v < 168 else 0)
             lines = rules.bands(rules.profile(black), 8, 3)
+            if border and len(lines) == 2:
+                # A circular seal can overlap the end of the caption. Only
+                # trim its row. Always read the entire number underneath.
+                part = black.crop((0, 0, round(0.62 * black.width), lines[1][0]))
+                left = rules.bands(rules.profile(part), 8, 3)
+                if len(left) == 1:
+                    lines = left + lines[1:]
             yield x0 + x1 + 8, y0 + t + 7, cell, lines
 
 
@@ -353,7 +373,7 @@ def _slash(ink, span):
     return centres[0] > centres[1] > centres[2] and centres[0] - centres[2] >= 0.29 * (z - x)
 
 
-def _reading(api, im, scales, valid):
+def _reading(api, im, scales, valid, *, readings=None):
     from .recognition import PAGE, tess_words
 
     votes = defaultdict(list)
@@ -367,6 +387,8 @@ def _reading(api, im, scales, valid):
             len(token.text) == 1 and token.text.islower() and token.confidence < 65
         ) and re.fullmatch(valid, token.text.upper()):
             votes[token.text.upper()].append(token.confidence)
+            if readings is not None and token.confidence >= 65:
+                readings.add(token.text.upper())
     if valid.startswith("DRAWING") and sum(map(len, votes.values())) >= 2:
         return "DRAWING", 0
     if len(votes) != 1:
@@ -396,6 +418,37 @@ def _segments(patch):
     suffix = next(
         (i for i, (a, b) in enumerate(glyphs) if i > v + 1 and b - a > ordinary * 1.25), None
     )
+    if suffix is None:
+        # Preserve hand-written superscripts. Compare with a full-size
+        # digit on the same baseline, excluding dust and low punctuation.
+        p, q = glyphs[-1]
+        a, b = glyphs[-2]
+        prev = ink.crop((a, 0, b, ink.height)).getbbox()
+        last = ink.crop((p, 0, q, ink.height)).getbbox()
+        if prev and last:
+            height = prev[3] - prev[1]
+            if (
+                p - b >= 0.35 * ordinary
+                and 0.4 * height < last[3] - last[1] < 0.73 * height
+                and last[1] < prev[1]
+                and last[3] < prev[3] - 0.34 * height
+            ):
+                suffix = len(glyphs) - 1
+        # A faint addition may survive the normal column threshold at
+        # just one end. Require a single wider stroke group in the gap.
+        faint = [
+            (x, r)
+            for x, r in rules.bands(rules.profile(ink, True), 4, 1)
+            if x > b + 3 and r - x >= 4
+        ]
+        if (
+            suffix is None
+            and len(faint) == 1
+            and faint[0][0] <= p < q <= faint[0][1]
+            and ordinary * 1.3 < faint[0][1] - faint[0][0] < ordinary * 2
+        ):
+            glyphs[-1] = faint[0]
+            suffix = len(glyphs) - 1
     if suffix is None or len(glyphs) - suffix > 2:
         return
     return glyphs, (
@@ -406,12 +459,89 @@ def _segments(patch):
     )
 
 
-def number(image, api):
+def _tight_read(api, segment, expr):
+    """Recheck a poorly spaced group with its own top and bottom margins."""
+    from .recognition import PAGE, tess_words
+
+    box = segment.point(lambda v: 255 if v < 180 else 0).getbbox()
+    if not box or box[3] - box[1] < 15:
+        return
+    core = segment.crop(box)
+    for stroke in (1, 3, 5) if expr == "[A-Z]{1}" else (1,):
+        im = core if stroke == 1 else core.filter(ImageFilter.MinFilter(stroke))
+        votes = defaultdict(list)
+        scales = (
+            (1, 1, 10),
+            (1.4, 1.45, 10),
+            (1.5, 1.6, 7),
+            (1.85, 2.2, 7),
+            (2, 2, 10),
+            (1.6, 1.2, 7),
+            (1.86, 1.3, 7),
+        )
+        if expr.startswith("[0-9]"):
+            # Condensed stencil numerals lose their crossbars when shrunk.
+            # Compare the unscaled core with widened, height-normalised reads.
+            scales = ((1, 1, 10), (1.6, 1.2, 7), (1.7, 1.25, 7), (1.8, 1.25, 7), (1.86, 1.3, 7))
+        for sx, sy, mode in scales:
+            scaled = im.resize(
+                (round(im.width * sx), round(im.height * sy)), Image.Resampling.LANCZOS
+            )
+            got = tess_words(api, ImageOps.expand(scaled, 14, fill=255), PAGE, mode)
+            if got:
+                token = join(got, "")
+                if token.confidence >= 58 and re.fullmatch(expr, token.text.upper()):
+                    votes[token.text.upper()].append(token.confidence)
+        if len(votes) > 1:
+            return
+        if votes:
+            text, scores = next(iter(votes.items()))
+            if len(scores) >= 3 and max(scores) >= 74:
+                return text, max(scores)
+
+
+def _confirm_digit(api, patch, glyphs, value, readings):
+    """Resolve a single ambiguous numeral with a third, isolated crop.
+
+    Only consider a number seen in the original group AND agreed on by the
+    tight group. Refuse competing isolated digits or any change of letter.
+    """
+    from .recognition import PAGE, tess_words
+
+    if value not in readings or not value.isdecimal():
+        return False
+    diff = [i for i, char in enumerate(value) if any(s[i] != char for s in readings)]
+    if len(diff) != 1:
+        return False
+    i = diff[0]
+    a, b = glyphs[i]
+    digit = patch.crop((a, 0, b, patch.height))
+    ink = digit.point(lambda v: 255 if v < 180 else 0).getbbox()
+    if not ink or ink[3] - ink[1] < 15:
+        return False
+    core = digit.crop(ink)
+    scores = []
+    for sx, sy, mode in ((1, 1, 10), (1.5, 1.5, 10), (2, 2, 10), (3.1, 3.4, 13), (1.3, 1.7, 13)):
+        trial = core.resize(
+            (round(sx * core.width), round(sy * core.height)), Image.Resampling.LANCZOS
+        )
+        words = tess_words(api, ImageOps.expand(trial, 14, fill=255), PAGE, mode)
+        if not words:
+            continue
+        token = join(words, "")
+        if token.confidence >= 65 and token.text.isdecimal():
+            if token.text != value[i]:
+                return False
+            scores.append(token.confidence)
+    return len(scores) >= 3 and max(scores) >= 85
+
+
+def number(image, api, *, border=False):
     """Read a slash-delimited identifier from a single labelled number cell."""
     from .drawing import drawing_identifier
 
     cells = []
-    for x, y, cell, lines in _cells(image):
+    for x, y, cell, lines in _cells(image, border=border):
         lines = [(a, b) for a, b in lines if b - a > 6 and (a < cell.height - 15 or b - a > 15)]
         if not 2 <= len(lines) <= 3:
             continue
@@ -423,7 +553,7 @@ def number(image, api):
             or any(p < cell.height - 20 for p, _ in lines[2:])
         ):
             continue
-        head = cell.crop((0, 0, cell.width, b + 10))
+        head = cell.crop((0, 0, round(0.62 * cell.width) if border else cell.width, b + 10))
         caption = _reading(api, head, [(v, 2, 7) for v in (1.4, 1.7, 2)], r"DRAWING[A-Z]{1,3}\.?")
         if not caption:
             wider = _reading(
@@ -452,8 +582,16 @@ def number(image, api):
                 (0.93, 1.5, 7),
                 (0.78, 1.14, 7),
             ]
-        found = _reading(api, segment, scales, expr + "{" + str(last - first) + "}")
+        pattern = expr + "{" + str(last - first) + "}"
+        readings = set()
+        found = _reading(api, segment, scales, pattern, readings=readings)
+        if not found:
+            found = _tight_read(api, segment, pattern)
         if not found or found[1] < 57:
+            return
+        if readings - {found[0]} and not _confirm_digit(
+            api, patch, glyphs[first:last], found[0], readings
+        ):
             return
         tokens.append(found)
     value = "/".join(v for v, c in tokens[:3]) + tokens[-1][0]
@@ -474,10 +612,22 @@ def _header(words):
     tokens = {w.token for w in words}
     return (
         bool(tokens & {"MICROFILM", "MICROFILMING"})
-        and {"SCALE", "DATE"} <= tokens
-        and bool(tokens & {"CENTIMETRES", "INCHES"})
+        and "SCALE" in tokens
+        and (len(tokens & {"DATE", "CENTIMETRES", "INCHES"}) >= 2)
         and bool(tokens & {"ROLL", "REEL"})
     )
+
+
+def inspect_searchable(sheet, api, extra, warnings):
+    """Read only a framed mark and a labelled cell on a checked search-layer scan."""
+    warnings.extend(("check_frame_ocr", "check_missing_issue"))
+    if ref := number(sheet, api, border=True):
+        extra.append(ref)
+    else:
+        warnings.append("check_archive_number")
+    if mark := stamp(sheet, api):
+        extra.append(mark)
+    return True
 
 
 def inspect(page, api, extra, figures, warnings):
@@ -487,7 +637,7 @@ def inspect(page, api, extra, figures, warnings):
     from ..bridge_check.raster import render_checked_page
     from . import film_notes
     from .dimensions import MAX_PER_PAGE
-    from .recognition import _TimeLimit, region, tess_words
+    from .recognition import _time_left, _TimeLimit, region, tess_words
 
     w, h = page.get_size()
     if not 1.38 <= w / h <= 1.55 or pdf.raw.FPDFPage_CountObjects(page) != 1:
@@ -507,7 +657,15 @@ def inspect(page, api, extra, figures, warnings):
             extra.append(ref)
         else:
             warnings.append("check_archive_number")
-        if mark := stamp(sheet, api):
+        mark = stamp(sheet, api)
+        if not mark and sheet.width > 5000 and _time_left(api.started) >= 3:
+            # A second pixel grid can restore thin frame edges. Retain the
+            # same geometry, phrase and agreement requirements at both sizes.
+            with sheet.resize(
+                (5000, round(5000 * sheet.height / sheet.width)), Image.Resampling.LANCZOS
+            ) as reduced:
+                mark = stamp(reduced, api)
+        if mark:
             extra.append(mark)
         try:
             for figure in film_notes.read(sheet, api):

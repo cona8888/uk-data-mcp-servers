@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 from . import ruled_scans as rules
 from .drawing import drawing_identifier
@@ -85,6 +85,111 @@ def _serial(readings, tail):
     return value
 
 
+def _bridge_caption(source, api, number):
+    """The bridge caption must independently identify the same asset number."""
+    from .recognition import region, tess_words
+    from .title_block import lines
+
+    bounds = (280, 777, 838, 890)
+    words = tess_words(api, region(source, bounds, 4050), bounds)
+    ids = [
+        c.text
+        for line in lines(words)
+        for a, b, c in zip(line, line[1:], line[2:])
+        if a.token == "BRIDGE"
+        and b.token in {"NO", "NUMBER"}
+        and c.text.isdigit()
+        and min(a.confidence, b.confidence, c.confidence) >= 75
+    ]
+    return ids == [number]
+
+
+def _duplicate_header(source, api, code):
+    """Check the full folio number above the border on a separately labelled row."""
+    from .recognition import PAGE, region, tess_words
+    from .title_block import join
+
+    bounds = (555, 10, 739, 95)
+    confirmed = 0
+    labelled = False
+    for edge in (5180, 4920, 3980):
+        sheet = region(source, bounds, edge)
+        heading = tess_words(api, sheet, bounds)
+        labelled |= any(
+            w.token in {"DRG", "DWG", "DRAWING"}
+            and w.cy < 47
+            and any(
+                n.token in {"NO", "NUMBER", "NZ", "NE"}
+                and n.confidence >= 50
+                and abs(w.cy - n.cy) < 5
+                and 0 < n.left - w.right < 37
+                for n in heading
+            )
+            for w in heading
+        )
+        ink = sheet.point(lambda v: 255 if v < 160 else 0)
+        rows = [(a, b) for a, b in rules.bands(rules.profile(ink), 4, 6) if b - a > edge * 0.004]
+        if len(rows) != 2:
+            continue
+        t, b = rows[1]
+        strip = ink.crop((0, t, sheet.width, b))
+        runs = rules.bands(rules.profile(strip, True), 10, round(edge * 0.005))
+        spans = [(x, z) for x, z in runs if z - x > 0.025 * edge]
+        if len(spans) != 1:
+            continue
+        x, z = spans[0]
+        if min(x, sheet.width - z, sheet.height - b) < 10:
+            continue
+        patch = sheet.crop((x - 8, t - 5, z + 5, b + 5))
+        matches = False
+        for scale in (1, 1.25, 0.9):
+            line = patch.resize((patch.width, round(scale * patch.height)))
+            ws = tess_words(api, ImageOps.expand(line, 14, 255), PAGE, 7)
+            if not ws:
+                continue
+            result = join(ws, "")
+            value = result.text.upper().rstrip(".,")
+            if value == code:
+                matches |= result.confidence >= 52
+            elif _SERIAL.fullmatch(value) and result.confidence >= 50:
+                return False
+        confirmed += int(matches)
+        if labelled and confirmed >= 2:
+            return True
+    return False
+
+
+def _bridge_duplicate(source, api, cell, rows, glyphs):
+    """Check the code twice and the bridge number a third time for a filled-in prefix.
+
+    A degraded B can look like 8. Never translate either glyph or infer
+    letters from the caption. The complete printed and handwritten codes
+    must match and the caption must independently confirm the numeric part.
+    """
+    from .recognition import PAGE, tess_words
+    from .title_block import join
+
+    u, v = rows[1]
+    first, last = glyphs[0][0], glyphs[-1][1]
+    body = cell.crop((first - 1, u - 1, last + 1, v + 1))
+    patch = body.resize((body.width * 3, body.height * 3), Image.Resampling.LANCZOS)
+    patch = patch.filter(ImageFilter.MaxFilter(3))
+    ws = tess_words(api, ImageOps.expand(patch, 16, 255), PAGE, 7)
+    if not ws or join(ws, "").confidence < 60:
+        return
+    value = join(ws, "").text.upper()
+    code = re.fullmatch(r"[A-Z]{2,4}/B([0-9]{2,5})/([0-9])", value)
+    if not code or len(value) != len(glyphs):
+        return
+    tail = _reads(
+        cell, (glyphs[-1][0] - 1, u, last + 1, v), api, ((1.9, 2.4, 12), (2.5, 3.2, 12)), 10
+    )
+    if [s for s, q in tail if q >= 72] != [code[2], code[2]]:
+        return
+    if _bridge_caption(source, api, code[1]) and _duplicate_header(source, api, value):
+        return value
+
+
 def read(source, api, issues):
     from .recognition import region
 
@@ -97,14 +202,19 @@ def read(source, api, issues):
         return
     x, y, cell, rows, glyphs = cells[0]
     (a, r), (u, v) = rows
-    heading = _reads(
-        cell,
-        (0, a, cell.width, r),
-        api,
-        ((1, 1, 20), (1.05, 1.33, 20), (1.35, 2.4, 20), (1.75, 2.6, 20), (1.05, 1.05, 12)),
+    heading = list(
+        _reads(
+            cell,
+            (0, a, cell.width, r),
+            api,
+            ((1, 1, 20), (1.05, 1.33, 20), (1.35, 2.4, 20), (1.75, 2.6, 20), (1.05, 1.05, 12)),
+        )
     )
     good = [q for s, q in heading if s == "DRAWINGNUMBER"]
-    if len(good) < 2 or max(good) < 65:
+    clear = len(good) >= 2 and max(good) >= 65
+    if not clear and not any(
+        re.fullmatch(r"[A-Z]{2}AWI[A-Z]{2,3}[A-Z]UM[A-Z]ER", s) for s, _ in heading
+    ):
         return
     first = glyphs[0][0]
     last, end = glyphs[-1]
@@ -112,7 +222,13 @@ def read(source, api, issues):
     body = list(_reads(cell, (first - 1, u, end + 1, v), api, sizes))
     body.extend(_reads(cell, (0, u, cell.width, v), api, ((1.05, 1.05, 12), (1.45, 1.45, 12))))
     tail = list(_reads(cell, (last - 1, u, end + 1, v), api, sizes, 10))
-    code = _serial(body, tail)
+    code = _serial(body, tail) if clear else None
+    if not code and not clear:
+        code = _bridge_duplicate(source, api, cell, rows, glyphs)
+        if code:
+            issues.append("check_archive_number")
+        else:
+            return
     if not code:
         issues.append("check_archive_number")
         return
