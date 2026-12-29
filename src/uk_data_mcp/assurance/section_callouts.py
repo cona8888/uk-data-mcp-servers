@@ -114,6 +114,18 @@ def _after(row, rows, *, limit=6):
 
 
 def _headings(row, rows):
+    if len(row) == 2 and row[1].token == "HEADROOM":
+        # A left-aligned continuation can name the envelope on a second row.
+        for other in rows:
+            if (
+                len(other) == 1
+                and other[0].token == "ENVELOPE"
+                and abs(other[0].left - row[0].left) < row[0].height * 0.55
+                and 0.75 < other[0].height / row[0].height < 1.35
+                and 0.9 < (other[0].cy - row[0].cy) / row[0].height < 1.85
+            ):
+                yield "clearance", row + other, "Headroom envelope"
+        return
     if len(row) == 2 and row[1].token in {"NOM", "NOMINAL", "MIN", "MINIMUM"}:
         adjective = "Nominal " if row[1].token.startswith("NOM") else "Minimum "
         for other in _after(row, rows, limit=1):

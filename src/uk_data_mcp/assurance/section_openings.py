@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .title_block import bbox
+from .title_block import bbox, join
 
 
 def _select(item, title, kind, label, context):
@@ -18,11 +18,34 @@ def _centre(item):
 
 
 def _section(words, centre, y, reach):
-    nearby = [
-        w
-        for w in words
-        if w.token == "SECTION" and 10 < w.cy - y < 68 and abs(w.cx - centre) < reach
-    ]
+    vicinity = [w for w in words if 10 < w.cy - y < 68 and abs(w.cx - centre) < reach + 20]
+    if len(vicinity) > 100:
+        return
+    nearby = [w for w in vicinity if w.token == "SECTION" and abs(w.cx - centre) < reach]
+    # Exported CAD text can split a heading into touching glyphs in
+    # arbitrary stream order. Rejoin only the complete, level caption.
+    for start in vicinity:
+        if start.token != "S":
+            continue
+        line = sorted(
+            (
+                w
+                for w in vicinity
+                if 0 <= w.left - start.left < 4 * start.height
+                and abs(w.cy - start.cy) < 0.1 * start.height
+                and abs(w.height - start.height) < 0.1 * start.height
+            ),
+            key=lambda w: w.left,
+        )
+        group = [start]
+        for word in line[1:]:
+            if abs(word.left - group[-1].right) > 0.1 * start.height:
+                break
+            group.append(word)
+        if "".join(w.text for w in group).upper() == "SECTION":
+            heading = join(group, "")
+            if abs(heading.cx - centre) < reach:
+                nearby.append(heading)
     return nearby[0] if len(nearby) == 1 else None
 
 

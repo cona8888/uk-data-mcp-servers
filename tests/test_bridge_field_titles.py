@@ -198,6 +198,19 @@ def test_raised_issue_needs_adjacent_size_and_scale():
     assert not component_grid.issue_by_size(words[:-1], [hit])
     assert not component_grid.issue_by_size(words, [hit, {"key": "revision", "value": "P01"}])
     assert not component_grid.issue_by_size(words + [replace(words[4], text="P06")], [hit])
+    # A different font engine can shrink the height of the heading,
+    # leaving intact horizontal alignment in the neighbouring size cell.
+    narrow = [
+        Word("ORIGINAL", 897, 821, 908, 825),
+        Word("SIZE", 910, 821, 916, 825),
+        Word("REVISION", 920, 821, 938, 825),
+        Word("A1", 899, 826, 912, 832),
+        Word("P03", 921, 826, 934, 831),
+        Word("SCALE", 897, 836, 909, 840),
+    ]
+    assert component_grid.issue_by_size(narrow, [hit])["value"] == "P03"
+    narrow[-1] = replace(narrow[-1], left=862, right=881)
+    assert not component_grid.issue_by_size(narrow, [hit])
 
 
 def test_set_number_requires_sheet_count_and_explicit_competition_survives():

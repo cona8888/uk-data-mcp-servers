@@ -208,6 +208,7 @@ def issue_by_size(words, hits):
     ]
     if "".join(w.token for w in sorted(adjacent, key=lambda w: w.left)) != "ORIGINALSIZE":
         return
+    size_left = min(t.left for t in adjacent)
     below = [
         w
         for w in words
@@ -224,14 +225,12 @@ def issue_by_size(words, hits):
         and 0.85 * h <= value.height <= 1.7 * h
         and any(
             re.fullmatch(r"A[0-5]", w.text)
-            and label.left - 4 * h < w.left < label.left
+            and size_left <= w.cx < label.left
             and abs(w.cy - value.cy) < h * 0.55
             for w in words
         )
         and any(
-            w.token == "SCALE"
-            and label.left - 5 * h < w.left < label.left
-            and h < w.cy - value.cy < 2.7 * h
+            w.token == "SCALE" and size_left <= w.cx < label.left and h < w.cy - value.cy < 2.7 * h
             for w in words
         )
     ):

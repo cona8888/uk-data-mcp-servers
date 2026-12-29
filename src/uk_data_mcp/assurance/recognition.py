@@ -196,6 +196,7 @@ def _glyphs(
     oblique=None,
     upright=None,
     issues=None,
+    search_spots=None,
 ):
     import pypdfium2 as pdf
 
@@ -219,6 +220,10 @@ def _glyphs(
             ]
             if hidden:
                 issues.append("verify_image_text")
+                if search_spots is not None and len(hidden) == sum(not s.isspace() for s in raw):
+                    from .outlined_notes import locations
+
+                    search_spots.extend(locations(text, raw, bounds, rotation, transform))
                 # In a mixed run, removing only a digit or a negative prefix
                 # could create a different number or status. Suppress that row.
                 remove = set(hidden)
@@ -3465,7 +3470,7 @@ def _figure_visible(overview, item):
 
 
 def _same_figure(a, b):
-    """Coalesce the same occurrence, not identical measurements in different rows."""
+    """Coalesce one printed occurrence and preserve separate measurements."""
     if a["kind"] != b["kind"]:
         if "unassigned" not in {a["kind"], b["kind"]}:
             return False
@@ -3473,6 +3478,11 @@ def _same_figure(a, b):
             min(z, d) - max(x, lft) >= 0.8 * max(z - x, d - lft)
             for x, z, lft, d in ((*a["bbox"][axis::2], *b["bbox"][axis::2]) for axis in (0, 1))
         )
+    # A vertical row and an oriented PDF text run can locate the exact
+    # same figure. Their explanatory notes may differ. Compare the values
+    # downstream so conflicting digits still suppress both readings.
+    if a["bbox"] == b["bbox"]:
+        return True
     if a["method"] != b["method"]:
         for axis in (0, 1):
             x, r = a["bbox"][axis::2]
@@ -3504,6 +3514,7 @@ def _dimensions(
     disputes=None,
     vertical_text=None,
     direct_paths=None,
+    search_spots=(),
 ):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -3610,6 +3621,21 @@ def _dimensions(
         note = None
         issues.append("check_dimension_units")
     results = list(dim.labelled(words, "layout", note))
+    if (
+        search_spots
+        and api is not None
+        and not turn
+        and not words
+        and source is not None
+        and "check_dimension_units" not in issues
+        and not getattr(api, "stopped", False)
+    ):
+        from . import outlined_notes
+
+        try:
+            results.extend(outlined_notes.read(source, api, search_spots, note, issues))
+        except ValueError:
+            issues.append("ocr_detail_limit")
     if not turn and words and len(words) <= 2600:
         from . import section_callouts
 
@@ -4216,6 +4242,7 @@ class Reader:
         scan_units = []
         disputes = []
         frame_figures = []
+        search_spots = []
         film = False
         frame_checked = False
         illustration = False
@@ -4240,8 +4267,20 @@ class Reader:
             title_spaces = []
             horizontal = []
             glyphs_all, aspect = _glyphs(
-                source, watermarks, columns, title_spaces, horizontal, oblique, upright, issues
+                source,
+                watermarks,
+                columns,
+                title_spaces,
+                horizontal,
+                oblique,
+                upright,
+                issues,
+                None if text_only else search_spots,
             )
+            if "verify_image_text" in issues and not glyphs_all and not text_only:
+                # An outlined drawing can have a wholly invisible search
+                # layer. Treat it as a scan for the OCR page and time caps.
+                allow_ocr = True
             glyphs = [c for c in glyphs_all if c.left >= 430 and c.top >= 530]
             if len(glyphs) > 12000:
                 # Narrow the title search on dense maps. Keep the full page
@@ -4844,6 +4883,7 @@ class Reader:
                     api if embedded else None,
                     disputes=disputes,
                     vertical_text=vertical_text,
+                    search_spots=search_spots,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")

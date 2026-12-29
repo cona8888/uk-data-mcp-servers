@@ -8,6 +8,7 @@ from test_dimensions import line
 from uk_data_mcp.assurance import dimensions as dim
 from uk_data_mcp.assurance import (
     frame_dimensions,
+    outlined_notes,
     recognition,
     section_openings,
     section_widths,
@@ -71,6 +72,63 @@ def test_vertical_text_retains_qualifier_and_both_boxes():
         assert item["label_bbox"] == recognition._turned_box([99, 215, row[-1].right, 224], turn)
         assert "minimum" in item["label"].lower()
         assert not figures([], note=None, vertical={turn: row})
+
+
+def test_same_ink_and_different_explanations_do_not_create_two_clearances(monkeypatch):
+    (original,) = figures([], vertical={270: line("5200 MINIMUM HEADROOM")})
+    separate = dict(original, bbox=[400, 500, 407, 524])
+    other = dict(original, raw="5200", context="Reviewed vertical run")
+    monkeypatch.setattr(dim, "labelled", lambda *_: [original, other, separate])
+    issues = []
+    assert recognition._dimensions(None, [], None, issues) == [original, separate]
+    assert not issues
+    other["value_mm"] = "5260"
+    assert recognition._dimensions(None, [], None, issues) == [separate]
+    assert issues == ["check_dimension_conflict"]
+
+
+def test_split_heading_must_be_complete_and_in_a_single_row():
+    cells = [Word(w, 491 + 4 * i, 750, 495 + 4 * i, 760) for i, w in enumerate("SECTION")]
+    check = section_openings._section
+    assert check(cells[::-1], 502, 710, 37).text == "SECTION"
+    assert check(cells[:-1], 502, 710, 37) is None
+    assert check(cells + [Word("S", 519, 750, 523, 760)], 502, 710, 37) is None
+    cells[2] = replace(cells[2], top=752, bottom=762)
+    assert check(cells, 502, 710, 37) is None
+
+
+def test_ocr_needs_the_ink_at_both_sizes_including_unit_and_qualifier():
+    label = line("5200 HEADROOM", score=96) + line("ENVELOPE", y=228, score=94)
+    note = line("ALL DIMENSIONS IN MILLIMETRES", score=95)
+    units = outlined_notes._unit(note, note)
+    assert units and units["method"] == "ocr"
+    (result,) = outlined_notes._pair(label, label, units)
+    assert result["label"] == "Headroom envelope"
+    assert result["method"] == "ocr" and result["value_mm"] == "5200"
+    assert not list(outlined_notes._pair(label, label, None))
+    different = note[:-1] + [replace(note[-1], text="METRES")]
+    assert not outlined_notes._unit(note, different)
+    for mismatch in (
+        label[:-1],
+        [replace(label[0], text="5250"), *label[1:]],
+        [replace(label[0], confidence=40), *label[1:]],
+        [replace(w, left=w.left + 4, right=w.right + 4) for w in label],
+        [*label, centred("NOT", 72, 219)],
+    ):
+        assert not list(outlined_notes._pair(label, mismatch, units))
+
+
+def test_caption_locations_alone_never_supply_dimensions(monkeypatch):
+    monkeypatch.setattr(recognition, "region", lambda *_: None)
+    monkeypatch.setattr(recognition, "tess_words", lambda *_: [])
+    spots = [(True, 15, 31), (False, 760, 822)]
+    assert not list(outlined_notes.read(None, None, spots, None, []))
+    monkeypatch.setattr(
+        recognition, "tess_words", lambda *_: line("ALL DIMENSIONS IN METRES", score=95)
+    )
+    issues = []
+    assert not list(outlined_notes.read(None, None, spots, MM, issues))
+    assert issues == ["check_dimension_units"]
 
 
 def test_unresolved_allowances_only_return_a_review_of_the_printed_base_term():
