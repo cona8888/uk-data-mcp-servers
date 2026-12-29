@@ -1,0 +1,1264 @@
+{
+  "files": {
+    "TR010016-000175": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000175-A63%202.6%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 7508993,
+      "total": 27,
+      "pages": [
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27
+      ],
+      "kind": "drawing",
+      "sha256": "cb2e8307c493e79203016dfcbc6a1e98d9ec1e18631ec52d392dbac5bc418e71",
+      "text_layer": true,
+      "group": "castle_street",
+      "known_project": false
+    },
+    "TR020005-003576": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR020005-003576-4.8.2%20Surface%20Access%20Highways%20Plans%20%E2%80%93%20Engineering%20Section%20Drawings%20-%20For%20Approval%20-%20Version%203.pdf",
+      "bytes": 31774481,
+      "total": 11,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "30668a1e83de3da236b21e6e5472af75637cb59c930121ee1a7aa01974ef0e86",
+      "text_layer": true,
+      "group": "gatwick",
+      "known_project": false
+    },
+    "TR030007-001006": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR030007-001006-2.6%20Engineering%20Sections%20Drawings%20and%20Plans.pdf",
+      "bytes": 11128868,
+      "total": 14,
+      "pages": [
+        4,
+        12
+      ],
+      "kind": "drawing",
+      "sha256": "367897d598d7f2089810d580337b336fd5095c73a7eed2732cf370a577dbcdb2",
+      "text_layer": true,
+      "group": "immingham",
+      "known_project": false
+    },
+    "bf25": {
+      "url": "https://www.westofengland-ca.gov.uk/wp-content/uploads/2020/11/Chew-Valley-Lake-Recreational-FBC.pdf",
+      "bytes": 10401479,
+      "total": 101,
+      "pages": [
+        62,
+        65
+      ],
+      "kind": "drawing",
+      "sha256": "fa99421dc431671a9bb3c8e3a67c6f65c368da1a976629b0cd1a418c1c564892",
+      "text_layer": true,
+      "group": "chew_valley",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "TR010016-000175@16": {
+      "drawing_id_sha256": "caba45b23ec6949efe8e25011b35bb3c5581e2c6d3838e040b8a59d753d7fb0e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            152,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            124,
+            785
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "36950",
+          "centre": [
+            577,
+            781
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            527,
+            893
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            586,
+            893
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Porter Street. Select the overall span, overall and clear deck widths and both minimum headrooms. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6775909ade6756db484c0022879f2bcff9966cba10f32606906d7ce66f03b813",
+      "sheet_sha256": "60543bf8b754f1e92fc893d2ed059475b61caed8cfafa95da04179129a12f300"
+    },
+    "TR010016-000175@17": {
+      "drawing_id_sha256": "e20784e16f74a7051b6e8a1741c1dc0cccf6d41648693790b5cf981054b84720",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "7325",
+          "centre": [
+            218,
+            62
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            318,
+            62
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            449,
+            62
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            580,
+            62
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            712,
+            62
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "7325",
+          "centre": [
+            212,
+            296
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            312,
+            296
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            443,
+            296
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            574,
+            296
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13783",
+          "centre": [
+            706,
+            296
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            308,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            308,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            247,
+            694
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            247,
+            711
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Porter Street. Select the distances between supports in two elevations and inner and outer section widths. Exclude grades, levels and local fixings. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "39fefafb117f58f10a08cba9666b862aa8746ebe9190e9e7bb3245ef603de3d9",
+      "sheet_sha256": "e86f6801abddd447356af4818b3f7a3e5e1fd12e6737745859d3635ccf518346"
+    },
+    "TR010016-000175@20": {
+      "drawing_id_sha256": "8eee8866d93a73cf6190c0496a8a4414e9233f5d870389e258614cf120168990",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "22132",
+          "centre": [
+            193,
+            93
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "22132",
+          "centre": [
+            606,
+            104
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "21810",
+          "centre": [
+            219,
+            382
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5345",
+          "centre": [
+            509,
+            260
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5345",
+          "centre": [
+            627,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            44,
+            175
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            49,
+            244
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            50,
+            323
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            51,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            44,
+            472
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26100",
+          "centre": [
+            395,
+            748
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            152,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            258,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            415,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            577,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            678,
+            776
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Underpass. Approximate skew spans in plan and elevation and square span in plan. Headroom, carriageways, central reserve, cycle routes and overall transverse width. Exclude bearings, wall thicknesses and service notes. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c939e1c8f2a2ad35e2db00b16eb3d156bf80d9e155d9e6d3a79188f782d2dbe6",
+      "sheet_sha256": "c5d512156ac7f181e71cd60a715c717f88d5ff07a86855700c048fb1372c2384"
+    },
+    "TR010016-000175@21": {
+      "drawing_id_sha256": "a77bdb2669c0ffe61bf5a7f72436dcda0513e7525b454c3042d22ff61a0e093f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "21060",
+          "centre": [
+            429,
+            75
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19960",
+          "centre": [
+            429,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1230",
+          "centre": [
+            220,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            322,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            430,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            538,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1230",
+          "centre": [
+            639,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1230",
+          "centre": [
+            219,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            321,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            429,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            537,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1230",
+          "centre": [
+            638,
+            660
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Underpass. Two transverse sections. Overall and named widths including repeated carriageways. Exclude level markers. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "56f95738886f2ce33ebad4fea5c6619eed583aa227f4f4d66e545492526b83e6",
+      "sheet_sha256": "318bfedd9c85f5926f112fc9925b6d2b71c195bb560ddc4984b680d69ae7edbe"
+    },
+    "TR010016-000175@22": {
+      "drawing_id_sha256": "306e8f04064e5ec48182e16a3b3669ce60ab03f6e34228652ddfa646a3acf5dd",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            229,
+            53
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            206,
+            149
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Pumping station. Grasscrete access and stated construction clearance only. Exclude water levels, unsized notes and equipment. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "612c8e748aa07cac2547bc3c8ca9a27f4e84b01872a73237b505e04c02251e11",
+      "sheet_sha256": "e93482329a1d19738b6727147242c9bde153f46cce8b73c434565b5a4839caa0"
+    },
+    "TR010016-000175@25": {
+      "drawing_id_sha256": "b7dfce43ed60f684906102e59042f80a66ac94f924a106460e637997e5676ab9",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            424,
+            54
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            182,
+            127
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            657,
+            127
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            256,
+            269
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            562,
+            270
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1800",
+          "centre": [
+            266,
+            340
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1800",
+          "centre": [
+            615,
+            353
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1500",
+          "centre": [
+            236,
+            395
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "1500",
+          "centre": [
+            563,
+            389
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Pedestrian bridge. Span, horizontal clearance across the footways, vertical headrooms, column and bored pile diameters. Exclude cap schedule, levels, details and repeated bay offsets. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3e19f5614fbb530495ea52bb9096a74303816d5f0629ecde93b7b9d89dca55f1",
+      "sheet_sha256": "496a876d86fdd53161e3a0666960b0e88b1dd1b9221ed86c8919dd7a346d8342"
+    },
+    "TR010016-000175@26": {
+      "drawing_id_sha256": "3c0dba0adb5aa832f4a24a8980dc54cbaa033ff5d8427851fd9bbe71f531255e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            618,
+            50
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            390,
+            193
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            429,
+            579
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            620,
+            579
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Route cross sections. Widths for footpaths and the separate elevated route. Keep parenthesised widths separate from levels. Exclude VARIES and construction details. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e1c030e0d230a48e7a0ee25b99b69315d76f076e717aaa4bcc62b3355190b98d",
+      "sheet_sha256": "0d1f0d3187dad146ee1a1ac501e57d803ab5fc9ee373a4dbdc9eaf287c4d6839"
+    },
+    "TR010016-000175@27": {
+      "drawing_id_sha256": "6f0cb765825ad9e6992f624f4b49438c611a4808add3d05d77dccf8e95cb258b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            366,
+            54
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            380,
+            578
+          ]
+        }
+      ],
+      "note": "A63 Castle Street. Route cross sections. Principal 4 m deck widths, one in each drawing. Exclude local construction details and levels. Sheet note in metres unless otherwise stated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e4c0a125014ce8c009679db82588b03b93d1a3d31fb6758ffdcb6f6f0bbe58a5",
+      "sheet_sha256": "8e880ba862e65e608e9624327195ca01324bcbaf40c634109394c8123ede6b01"
+    },
+    "TR020005-003576@3": {
+      "drawing_id_sha256": "778634aa3b141155ced7a56a04b2203e3c05306539864c674b6eb63ab80b102c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba5f4c77184c03c04b66546599a79c3408c13bd0b648c7b92b3984448815f291",
+      "page_bytes": 6156029,
+      "pdf_sha256": "104e8551e7b1ce5b03944a6f21f9eea830e706143ceb6d1f1a296e3b668268cb",
+      "review_input": "mono",
+      "sheet_sha256": "9a006d3a0623724578605fb05eee2ce11a305f3e5e802f93591ef59569e44f5b"
+    },
+    "TR020005-003576@4": {
+      "drawing_id_sha256": "b735489507b95d4933379aca26d7f927c2cc8018d0c0046b43a6e5470ad304b3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d57294900dfa2949a0d71ef5a6b08103ef867af6e2b26753bf3b94addbc66cf9",
+      "page_bytes": 5298016,
+      "pdf_sha256": "b26b8e21488363304be6bb1caaf3388005ad064ab20f972f907597cc425183a2",
+      "review_input": "mono",
+      "sheet_sha256": "0b42e0ecb215d4543fc39fd7e36261079d5e319b17b21d06f3b8e7aed83e826c"
+    },
+    "TR020005-003576@5": {
+      "drawing_id_sha256": "cfa784b2d0f3e8904c764df96d1a2e6215e6be4a53f75c60b43b21a1ee7a3f05",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c14f43085422e7a6f0653bb1c4555274984fae477fb13fad6453516a8c3d29f7",
+      "sheet_sha256": "c017d173412a73c2840f9ff6212b0a165243e71a0b930eb2b251105d2ed268cb"
+    },
+    "TR020005-003576@6": {
+      "drawing_id_sha256": "3a260871077b923674443ad13d40cb480fcd973387df8919d603ca1395d2bb55",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "6700",
+          "centre": [
+            887,
+            87
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "7500",
+          "centre": [
+            709,
+            95
+          ]
+        }
+      ],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bfddab1c308b78352882b67c81bc4e5dbeddd91e8aab1ea8294cea56bca5cc05",
+      "sheet_sha256": "f41c9baba7e1ac2677f6b7e15137d15a4b108e1ac12263000b9e75cd05d94628"
+    },
+    "TR020005-003576@7": {
+      "drawing_id_sha256": "c9d755b2910ba171cb39fa17a83880c245e199294aabe16bdfe3310e6d1f5e2d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "7500",
+          "centre": [
+            337,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "7700",
+          "centre": [
+            896,
+            560
+          ]
+        }
+      ],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cce9c8acfffd7dc9558c237f6ba15a673023ffa9b6d81ead7ca2987bd1b14300",
+      "sheet_sha256": "faee264eda495db29395a359fa997f7a1e3a75a71c794189dc3606e947e524a9"
+    },
+    "TR020005-003576@8": {
+      "drawing_id_sha256": "c22a75a3c11e2d010dfd505e996994a7f179780c4b7bdee3cf29ce4ebf930be9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "8000",
+          "centre": [
+            868,
+            197
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "8000",
+          "centre": [
+            321,
+            82
+          ]
+        }
+      ],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c46b3cfb0a54fe0afc8df9ccbf05dae6c574a2d16426e81548e3438655543dab",
+      "sheet_sha256": "66055d5744f7acff08ce6a3cee7ba708a2cb33e26d807c3cf1739732c77b8192"
+    },
+    "TR020005-003576@9": {
+      "drawing_id_sha256": "70f3c21e985c4dcb5e1b99f145d9692a374c9112617f361323d53821e6951537",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "397928686abf89fc386d415ad224e2e316d1cda816ab4b6ad8fb4dd24bbd7244",
+      "page_bytes": 3667499,
+      "pdf_sha256": "22f2604f9b29c928abd2c32409a0ddc060317d40b6fc9188650e3ded55fe3a4f",
+      "review_input": "mono",
+      "sheet_sha256": "9682a16674236db1d958848ef87d4ee8c52bff21300ec6c5a60e8d4b6c2246cf"
+    },
+    "TR020005-003576@10": {
+      "drawing_id_sha256": "ac5983b3ad99022bcdb6240cac5f0474fd6bb35d89c4c525e9dd6cbf22c86532",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "8000",
+          "centre": [
+            462,
+            103
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            549,
+            183
+          ]
+        }
+      ],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ec27a1a2da5588f1d4d111d55732b707e14bfbebbd8d0cd0f8379fac3ffe407d",
+      "sheet_sha256": "734be051c0138a3b4e345c4845b6f0cd85db720e24413ccc3b8fd79ccbbc0670"
+    },
+    "TR020005-003576@11": {
+      "drawing_id_sha256": "3c1a0c0ac66c695dcd43ba7c5dee4f53fa40e9278d4c6695bfd07972e928b2ed",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "7500",
+          "centre": [
+            251,
+            110
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "7000",
+          "centre": [
+            670,
+            135
+          ]
+        }
+      ],
+      "note": "Gatwick surface access. Approximate structure height above ground or road where a number is given. Exclude levels, gradients, chainages, horizontal and vertical curve tables. A deck height above existing road is not a headroom.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "146df2c96de70e6fc8b6c9bb534fd921cd6784ef69294d8a138e7e85747c1f89",
+      "sheet_sha256": "0c3ea3494c9df5c7a07eb56637a3982c86f0decd627a09bcda932cad4fc33c33"
+    },
+    "TR030007-001006@4": {
+      "drawing_id_sha256": "e90f9b9e225f4c6905b9c1217ab49f9246bb009f6dc682735ed6215272dc81b7",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "23000",
+          "centre": [
+            102,
+            195
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "22000",
+          "centre": [
+            159,
+            195
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "252000",
+          "centre": [
+            477,
+            195
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2100",
+          "centre": [
+            61,
+            259
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "90000",
+          "centre": [
+            395,
+            557
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "90000",
+          "centre": [
+            634,
+            557
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "75000",
+          "centre": [
+            189,
+            605
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "15000",
+          "centre": [
+            567,
+            604
+          ]
+        }
+      ],
+      "note": "Immingham Eastern Ro-Ro Terminal. Bridge, ramp, jetty, pontoon and linkspan lengths, minimum headroom and maximum bridge height. Exclude lighting masts and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "34c814d3c0a5a4935b4537d96ce9b725b7b1ef20d678ade2a18e5d99913100ab",
+      "sheet_sha256": "ce5159183a33cd842897c7376cec4c3e40a731739a0601ba017aaa73ecad4c98"
+    },
+    "TR030007-001006@12": {
+      "drawing_id_sha256": "dd42d0b0a291fcbf9d67c430a0ef69ff74f0e4142fdd8a004b288063495b158c",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "11000",
+          "centre": [
+            550,
+            409
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "86000",
+          "centre": [
+            451,
+            453
+          ]
+        }
+      ],
+      "note": "Immingham Eastern Ro-Ro Terminal. Bridge, ramp, jetty, pontoon and linkspan lengths, minimum headroom and maximum bridge height. Exclude lighting masts and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bc526280d33d26ea3cfc59bf76da8dc59d5303dce949914f6b159255003f985c",
+      "sheet_sha256": "07497f6f34ba183892b0eb16e8a6aaba0d734965a27af4710de1487384b47919"
+    },
+    "bf25@62": {
+      "drawing_id_sha256": "99cfc50c5c138f788543c4e68ac710dbb9db7e301d68c716e0c4e0c9e60374a0",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            242,
+            175
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            699,
+            170
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            906,
+            261
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            449,
+            355
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            502,
+            429
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "19000",
+          "centre": [
+            543,
+            451
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            575,
+            509
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "16000",
+          "centre": [
+            606,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            244,
+            580
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            213,
+            729
+          ]
+        }
+      ],
+      "note": "Chew Valley recreational trail. Main path, cycle lane, boardwalk and proposed bridge widths. Include approximate new lengths and vegetation clearance. Exclude road marking relocation, paving details, variable widths and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "626c169bb0b5e93beda1869b4b6405b8447e08ee96b6c3c5c092017291b229e6",
+      "sheet_sha256": "d7410ed964b40d9f1f849346fe46dcef60cf46ddfe3a8eba8276066395b51b41"
+    },
+    "bf25@65": {
+      "drawing_id_sha256": "da0880ae813731a9011d6494424f97da2bb10719539821afe4ea2af0a80457a2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2400",
+          "centre": [
+            64,
+            200
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            287,
+            211
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            900,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            650,
+            330
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            491,
+            356
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            615,
+            482
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            163,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            952,
+            622
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            234,
+            753
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "19000",
+          "centre": [
+            275,
+            775
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            345,
+            826
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "16000",
+          "centre": [
+            376,
+            834
+          ]
+        }
+      ],
+      "note": "Chew Valley recreational trail. Main path, cycle lane, boardwalk and proposed bridge widths. Include approximate new lengths and vegetation clearance. Exclude road marking relocation, paving details, variable widths and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3525b75b57a3464506b8a6291816f03757460303b46294b120b64329428809c8",
+      "sheet_sha256": "35bb2d38dfc9a5a883e01e3f079ebae1470aa634b4fa4b7ef3455a94b25b18d1"
+    }
+  }
+}

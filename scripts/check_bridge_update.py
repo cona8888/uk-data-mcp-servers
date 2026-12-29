@@ -33,15 +33,22 @@ HISTORICAL = "32508150fb63035a4252fbdbe073e4c7c48bc1b7"
 HISTORICAL_READER = "0363a648fa5f624b4cd0af79bc2ce5684740fae3022185d5e4b38dce4893cffe"
 MICROFILM = "4ce27e6f24c7f517313db627ae854c059b5b951e"
 MICROFILM_READER = "9671590a30bb1ae365d2fe41caa2bef73080dd64a02c578ca03313261d0c08eb"
+SHEETS = "cfecfea6958a8cb2e70d83d397475804e8e448f0"
+SHEETS_READER = "4830a061df0bd30a3ccb41b6bfe64e2009f96cd0d7fe5154819d3fdd60d27134"
+FOOTER = "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
 CASES = (*HISTORY, *bridge.CASES, *STANDARD, "stops")
 
 
-def identity(*, release=False, current=False, fallback=False, historical=False, microfilm=False):
+def identity(
+    *, release=False, current=False, fallback=False, historical=False, microfilm=False, sheets=False
+):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
-    require(sum((current, release, fallback, historical, microfilm)) <= 1, "Choose one reader")
+    require(
+        sum((current, release, fallback, historical, microfilm, sheets)) <= 1, "Choose one reader"
+    )
     if current:
         expected, revision = CURRENT_READER, CURRENT
     if fallback:
@@ -50,7 +57,15 @@ def identity(*, release=False, current=False, fallback=False, historical=False, 
         expected, revision = HISTORICAL_READER, HISTORICAL
     if microfilm:
         expected, revision = MICROFILM_READER, MICROFILM
-    support = CURRENT_SUPPORT if current or fallback or historical or microfilm else SUPPORT
+    if sheets:
+        from uk_data_mcp import _archive_worker
+
+        expected, revision = SHEETS_READER, SHEETS
+        content = Path(_archive_worker.__file__).read_bytes().replace(b"\r\n", b"\n")
+        require(scan.nh.digest(content) == FOOTER, "Changed sheet footer reader")
+    support = (
+        CURRENT_SUPPORT if current or fallback or historical or microfilm or sheets else SUPPORT
+    )
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
     require(lines.crosscheck_hash() == support, "Changed supporting OCR modules")
     return {"reader_commit": revision, "reader_sha256": expected, "support_sha256": support}
@@ -66,6 +81,7 @@ async def run(
     fallback=False,
     historical=False,
     microfilm=False,
+    sheets=False,
 ):
     require(case in CASES, "Unknown reader check")
     selected = dict(
@@ -74,6 +90,7 @@ async def run(
         fallback=fallback,
         historical=historical,
         microfilm=microfilm,
+        sheets=sheets,
     )
     version = identity(**selected)
     if case in STANDARD:
@@ -102,6 +119,7 @@ def main():
     stage.add_argument("--release", action="store_true", help="Require the full replay reader")
     stage.add_argument("--current", action="store_true", help="Require the archive reader")
     stage.add_argument("--microfilm", action="store_true", help="Require the microfilm reader")
+    stage.add_argument("--sheets", action="store_true", help="Require the sheet and section reader")
     stage.add_argument(
         "--historical", action="store_true", help="Require the historic drawings reader"
     )
@@ -129,6 +147,7 @@ def main():
                 fallback=options.fallback,
                 historical=options.historical,
                 microfilm=options.microfilm,
+                sheets=options.sheets,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:

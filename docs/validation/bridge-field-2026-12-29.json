@@ -1,0 +1,2174 @@
+{
+  "files": {
+    "TR010027-000101": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010027-000101-TR010027_M42J6_2-8_Engineering_Drawings_and_Sections.pdf",
+      "bytes": 39424202,
+      "total": 29,
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "938c7c7dde250637999206e1a10d952a511e19b4957987062f3242a09470aae4",
+      "text_layer": false,
+      "group": "m42",
+      "known_project": false
+    },
+    "TR010064-000130": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010064-000130-2.8%20Engineering%20Section%20Drawings.pdf",
+      "bytes": 17471543,
+      "total": 29,
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "e4768f805df44f521f336739ddffad1c0f9c29b4738984cb2b2d2b3318d20ae7",
+      "text_layer": true,
+      "group": "simister",
+      "known_project": false
+    },
+    "TR010066-000225": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010066-000225-2.5B%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 9177515,
+      "total": 11,
+      "pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "d6b655e460e2aa6a60759525a7d4866f97ec2bcc157313b237af3145f1418e46",
+      "text_layer": true,
+      "group": "walsgrave",
+      "known_project": false
+    },
+    "TR010043-000380": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010043-000380-2.10%20Engineering%20Plans%2C%20Drawings%20and%20Sections.pdf",
+      "bytes": 1676740,
+      "total": 8,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "222340eb86f9ed1dc3064c21475162b2bdc9e33bc87492fda5451f56797fdaa8",
+      "text_layer": true,
+      "group": "great_yarmouth",
+      "known_project": false
+    },
+    "fine0": {
+      "url": "https://councildecisions.bury.gov.uk/documents/s27144/A1317_Proposed.pdf",
+      "bytes": 14926295,
+      "total": 65,
+      "pages": [
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "fc5f38333ec1b7de9be9a1f2a5515d6b98a9ec75e7c0137c6fab12863cf18a87",
+      "text_layer": true,
+      "group": "roch_valley",
+      "known_project": false
+    },
+    "uk3": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=5329-+01+-+GENERAL+ARRANGEMENT.pdf&imageId=169779&isPlan=True&module=PLA&planId=159779&recordNumber=165242",
+      "bytes": 442531,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "7e173a9c26c4b3519bcb4d00bd876c6e308b7647e66e822ae281064a6aa4141d",
+      "text_layer": true,
+      "group": "bicester",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "TR010027-000101@22": {
+      "drawing_id_sha256": "b78074dcd1ace16f4d9c73027b5e5440f1eb682fae38e73a1ff00e417d7bfbce",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            304,
+            544
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            493,
+            549
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            563,
+            544
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13300",
+          "centre": [
+            255,
+            646
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13300",
+          "centre": [
+            577,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            200,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            248,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            316,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            522,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            570,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            639,
+            651
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "b4485d58df27fda6709887c00d2f817a73d620912b2f1d4a08447063fcd415d5",
+      "sheet_sha256": "d0b730f6df177af0e4e822facd1fade0da9e91fa440d01fdf5e641ae86e959ce"
+    },
+    "TR010027-000101@23": {
+      "drawing_id_sha256": "ba863b2ef03a4ff9ff4fb04b18d978fbbdfd9167b87f3ea37512c85277ef7ae2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "20540",
+          "centre": [
+            384,
+            446
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "19730",
+          "centre": [
+            502,
+            446
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            394,
+            544
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            493,
+            544
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            456,
+            693
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            336,
+            710
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            443,
+            710
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            552,
+            710
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "6f95c501acab1ab311f59ab3c0c442df57f2a61e107eb640c5e09036a257bee3",
+      "sheet_sha256": "244c4b060b7f5bd4a92c0403566869badfcbf7cd57bd04a4c43abb1e52d24840"
+    },
+    "TR010027-000101@24": {
+      "drawing_id_sha256": "158d3e4aeba3fc45a13071f5842fe604888f760b493d62f463d8e54d845d6239",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "33500",
+          "centre": [
+            455,
+            553
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            421,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            456,
+            707
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            385,
+            721
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            421,
+            721
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            491,
+            721
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            525,
+            721
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "92d23f31314e8ff9c381e7409bc41e7b775c304a8110af88355799754cb5b02c",
+      "sheet_sha256": "ed04e8c1bdb7db85f9ca805f7cd6b3afc944c795f910d7bc77c5bd57130b7970"
+    },
+    "TR010027-000101@25": {
+      "drawing_id_sha256": "650006751f457cd251112e9a4bfe71771ba631c57d6b57c4c20e5c26f388a2ae",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7950",
+          "centre": [
+            506,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            478,
+            876
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "d283f6a797f85bf8e43bf33c5c995eaa90f2111641e1b0a83b7401f1598d8aaf",
+      "sheet_sha256": "6bd533f3b191ef22af6df3852f57c72431bec99cedea5e2448e0360cf014f99a"
+    },
+    "TR010027-000101@26": {
+      "drawing_id_sha256": "2d0d611393be99a58a96a89c01c06d1472b8046771a24548e1dbbc250cbdb96e",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "36400",
+          "centre": [
+            236,
+            458
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "52800",
+          "centre": [
+            448,
+            458
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            638,
+            458
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            201,
+            519
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            465,
+            549
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            658,
+            541
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12800",
+          "centre": [
+            636,
+            696
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            575,
+            712
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            628,
+            712
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            689,
+            712
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "0eda67615a119d8e428fe46d0399a588b6c522ba698feb9a6943338f925b3a7d",
+      "sheet_sha256": "887d0c32fea39d0839b915ec021bb969bda42cb0ce08340149fd13e762aedd5a"
+    },
+    "TR010027-000101@27": {
+      "drawing_id_sha256": "bf2d33dcd7abad24d3aa75aea01aabff535b954a3df9df59b90ad82943d88da4",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "49650",
+          "centre": [
+            489,
+            744
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            406,
+            760
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "3fd0753072a8002eb8ded25db91db775cc584bee12695181ae79e4a933afbc3c",
+      "sheet_sha256": "d179cc08e3fef56ffd5ef8471a9ea86b61a09da0c85574ed9d8afee215f56a3f"
+    },
+    "TR010027-000101@28": {
+      "drawing_id_sha256": "ae9ca5a6d1c5b8a429a87481ea465b0269cea5e8d622b84dc15918bad25438b2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "97400",
+          "centre": [
+            428,
+            445
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            396,
+            761
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "12300",
+          "centre": [
+            403,
+            781
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            356,
+            791
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            414,
+            798
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            472,
+            791
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            391,
+            811
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            419,
+            818
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            461,
+            818
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "dc04ed761206ef50a6fc26dda11e435c2e34629d50edd4716716d3aa05246e63",
+      "sheet_sha256": "c16869157eba852e7f91c06a11dc07bd8c2a247b65bb0c98468f96156b010557"
+    },
+    "TR010027-000101@29": {
+      "drawing_id_sha256": "bc24fdd06c2506c61c4a94d12c5851594630067a69cc4f0eb5d165c8a1c945df",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "30300",
+          "centre": [
+            303,
+            471
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "30300",
+          "centre": [
+            595,
+            471
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            261,
+            543
+          ]
+        }
+      ],
+      "note": "M42 Junction 6. Image only, drawing number wraps after GEN. Illustrative works. For minimum envelopes with S or an extra allowance, score only the printed base figure, never a clearance in service. Approximate spans remain approximate. Exclude slopes, parapet and utility notes.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "1bec2cc7b9e65504b9325f6a0a75fd2ab0898a914b5337cae67c413aa68d8101",
+      "sheet_sha256": "149daf93475f5046ed161cbc4bce65f6a548a66260f81949248ed0c6fc8f5ff3"
+    },
+    "TR010064-000130@22": {
+      "drawing_id_sha256": "b0b2b0d2ff59cd518413c755913f0587a45a388487544309a7c3e84fcfd54463",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            453,
+            76
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            467,
+            76
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            567,
+            77
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "720",
+          "centre": [
+            367,
+            88
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            559,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "720",
+          "centre": [
+            363,
+            546
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            471,
+            547
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            488,
+            547
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            579,
+            548
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            351,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2760",
+          "centre": [
+            479,
+            566
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            590,
+            567
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1161a32572d70e9edcf169584e25770947ede78d14d29f7260578a2e6b17b542",
+      "sheet_sha256": "509c202ca57a245bff3618be24f95f31ec7df87fcc07eb500345e73474d23435"
+    },
+    "TR010064-000130@23": {
+      "drawing_id_sha256": "73f9c03317b2ab337be11827c3e820fb84b0e4c0c9742af26f3cc31272992365",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            367,
+            58
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            481,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            498,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            603,
+            60
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            356,
+            77
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            490,
+            78
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            614,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            306,
+            534
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            472,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            642,
+            536
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            295,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            483,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            652,
+            555
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "20a9c57d1c2aad758932ceed2ec87bc267407c649e1352c7c7ca77bc37fd13d4",
+      "sheet_sha256": "2ffdd4d0317d510cd15b4f45b82809582a897fa5c961698eb4505ad0ffdb00d8"
+    },
+    "TR010064-000130@24": {
+      "drawing_id_sha256": "4109f115b0ca9032a1a45abd9e80cfd496e56630f9485ee365204ccaa9b1f190",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            380,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            672,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1300",
+          "centre": [
+            631,
+            60
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            436,
+            63
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            372,
+            84
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            391,
+            84
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            443,
+            85
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            643,
+            86
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            590,
+            539
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            359,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            412,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            443,
+            558
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            504,
+            558
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            525,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            583,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            605,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            368,
+            567
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            430,
+            570
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            438,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            449,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            500,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2280",
+          "centre": [
+            598,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            633,
+            586
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "953beec419deb89c61a6de397ca6c76e25af0618c90fcfc1d3cbf63ab53f0edb",
+      "sheet_sha256": "0467675d4c2960f834311a6ff0d454eaa7134fe812d67e59b1b8d4abfce894a7"
+    },
+    "TR010064-000130@25": {
+      "drawing_id_sha256": "60ad9b3991d99722f8d27fe31908421cf36151b97ffb1fe9d6cf99a723f3ff40",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            520,
+            62
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            472,
+            75
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            501,
+            78
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            448,
+            85
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            538,
+            85
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            499,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            554,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            440,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            466,
+            580
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8e58f8113c365574bc73eb54bd356f510cfb10eb89c930233ebf6021ea102a56",
+      "sheet_sha256": "269088b0b5d36257f17126e74d3990de0e3a7d40c2a5a2c8291579601675be61"
+    },
+    "TR010064-000130@26": {
+      "drawing_id_sha256": "67dae4a5245d5e5f7240ae54266e2d1a899fda8b59e23e37671f540d82120008",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            446,
+            87
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "400",
+          "centre": [
+            439,
+            110
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            501,
+            110
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            585,
+            111
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            494,
+            137
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            576,
+            137
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            589,
+            590
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            493,
+            604
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            569,
+            613
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3100",
+          "centre": [
+            483,
+            631
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "216ee72c0e2300fbccf35edefaefcd89c6674053d07ceb56e6f48ffa2a3da1ad",
+      "sheet_sha256": "24489f7cf2eef1e7c186721f355754793f3bb5e6149eec6aa4b49417f381a3a0"
+    },
+    "TR010064-000130@27": {
+      "drawing_id_sha256": "18cc0749268d9ddc664aa4cff651251371d4bc1ff63e25a99758a2225d585387",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            489,
+            82
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            406,
+            84
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            416,
+            107
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            503,
+            558
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6100",
+          "centre": [
+            452,
+            576
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary section. Read the multi-cell number in labelled order. Exclude levels, chainages, scale and the word VARIES. Use the printed widths in metres.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "89858e7028369dc40718eae084f4ee0658bb105e0f7d5cf24caf78646eeee4d8",
+      "sheet_sha256": "d360916ee1a1e26c745277f6c81c90a426ddb944a58995b1d6885f9aaed4e9da"
+    },
+    "TR010064-000130@28": {
+      "drawing_id_sha256": "ca7a48ea7a77895a020116be96feae2fa7bbd20c2a9e48660e1ba7ee69b2a5fc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "43000",
+          "centre": [
+            239,
+            364
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "56000",
+          "centre": [
+            449,
+            364
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "43000",
+          "centre": [
+            638,
+            364
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            253,
+            476
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            614,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14400",
+          "centre": [
+            320,
+            641
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            276,
+            692
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            346,
+            699
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2280",
+          "centre": [
+            316,
+            797
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            232,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            254,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            278,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            316,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            356,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            382,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            390,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            405,
+            682
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary bridge section. Distinguish minimum headroom from bearing levels. Treat the beam pitch as spacing. Keep minimum and nominal qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "da96f3d2776a082e5cd41f391ea640a389d9ad169cd0204519d489e06fcc4098",
+      "sheet_sha256": "365197b327644e2b69a6ae28432c2e1a4025b1587c1a2e044d2f9d40331aa6c1"
+    },
+    "TR010064-000130@29": {
+      "drawing_id_sha256": "5b469aebdbfd1b85f6602efe417aad51533806d29e317d1017413802139dcc2b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            537,
+            500
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            190,
+            678
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            462,
+            678
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2280",
+          "centre": [
+            324,
+            856
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            141,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            185,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            262,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            349,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            431,
+            698
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            510,
+            698
+          ]
+        }
+      ],
+      "note": "Simister Island Interchange. Preliminary bridge section. Distinguish minimum headroom from bearing levels. Treat the beam pitch as spacing. Keep minimum and nominal qualifications.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1464bc34d1021c096f0bfdcbb638fcf3db614543e307d6551e7dcd065130907f",
+      "sheet_sha256": "500f6500ea56628e3a538ef000a26ea901213cf03325f187c0ad1da204b7d7d4"
+    },
+    "TR010066-000225@8": {
+      "drawing_id_sha256": "a4e06227b4d91cf8f2efa41468baaff2198ab65843bd3bc27e1836d57fb7bc1e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            371,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3750",
+          "centre": [
+            516,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            396,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            417,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            442,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            466,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            488,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            382,
+            711
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            431,
+            712
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            452,
+            712
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            502,
+            712
+          ]
+        }
+      ],
+      "note": "A46 Walsgrave. Typical sections and overbridge. Exclude plan chainage, scale, slopes and road levels. All four hard strips count separately where present.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ff5116871899d5ee64782afcb9f4f0f8485a080aca2b38012a02bf640a6caf1b",
+      "sheet_sha256": "dfe67d5d3a781b318edf9663aa49d573387900a1c3382d3908f7e1153d7557ec"
+    },
+    "TR010066-000225@9": {
+      "drawing_id_sha256": "dadc9e4cd8b06addd9f94b254e97793da6d968834e8b5e1c9dd959ddcaeb4a66",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "10100",
+          "centre": [
+            233,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            280,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            301,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            331,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            315,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            266,
+            725
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            408,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            433,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            454,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            484,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            513,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            535,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            561,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            548,
+            750
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            420,
+            751
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            499,
+            751
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            468,
+            752
+          ]
+        }
+      ],
+      "note": "A46 Walsgrave. Typical sections and overbridge. Exclude plan chainage, scale, slopes and road levels. All four hard strips count separately where present.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "976c36895ebd9a0916520877c7fc96b2eb18876e90fe6670a3d3a490c3e0d688",
+      "sheet_sha256": "c6906d3eb4e85d63189f97c995c1569d0e7f1f8df7c7c879e8fb713727fb2f61"
+    },
+    "TR010066-000225@10": {
+      "drawing_id_sha256": "898d431f76cbf9ba21dd10548d7e2276e5879f96e2ff0eff3a76b7136e7f4c75",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            378,
+            693
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6800",
+          "centre": [
+            420,
+            693
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            451,
+            693
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7950",
+          "centre": [
+            493,
+            694
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            396,
+            714
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            465,
+            714
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            151,
+            768
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7500",
+          "centre": [
+            187,
+            768
+          ]
+        }
+      ],
+      "note": "A46 Walsgrave. Typical sections and overbridge. Exclude plan chainage, scale, slopes and road levels. All four hard strips count separately where present.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e01e40146cf12f61720de4527713899d679cb1a0ec111124d6626172f53f4d3f",
+      "sheet_sha256": "52852ceff2e06825d7986b615c59e5e8cdfeaed10a9332c383e7cbcfc7855b3c"
+    },
+    "TR010066-000225@11": {
+      "drawing_id_sha256": "36a511ece533f2518c39872fd3b80a64124d82719bb7b4a45a781f17caeb5f32",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            536,
+            456
+          ]
+        }
+      ],
+      "note": "A46 Walsgrave. Typical sections and overbridge. Exclude plan chainage, scale, slopes and road levels. All four hard strips count separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "d3d2b4fc91c0b9fcd0af3601379de75379929153bf3e6a4aaa6ebf9364d01fb1",
+      "sheet_sha256": "347d606e6f0cd9079c457b9bfbd2906f8222b2ff96adc2bf0c2338581591ddd3"
+    },
+    "TR010043-000380@3": {
+      "drawing_id_sha256": "3b5f1cc862979034b644c5c6ac3178de77880fd8aeb54d7acdfcca1836dfb813",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50000",
+          "centre": [
+            560,
+            589
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            505,
+            597
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            405,
+            613
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4900",
+          "centre": [
+            599,
+            618
+          ]
+        }
+      ],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d52a04fef2f0d3fb9283c71ecc3522a1514dac8de15d7213127cc19debeadbb4",
+      "sheet_sha256": "a27bd735fa6d9ee11a7a7edb4dfd2dd645d31657b4cda96e2df6837e97855795"
+    },
+    "TR010043-000380@4": {
+      "drawing_id_sha256": "55fbb852477f2149179063fb609b70047f01d29d95c40c27008c011075208c67",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "50000",
+          "centre": [
+            415,
+            784
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            376,
+            793
+          ]
+        }
+      ],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ea513260c0e264e5c4f1b27d14600e192be6d4bb0ab2aa03c84b0f23233f116",
+      "sheet_sha256": "9c1cf566a316b0fbaa0f91cce12b38d80a3ad1cadb7942ed28d108556be78e7d"
+    },
+    "TR010043-000380@5": {
+      "drawing_id_sha256": "e9186183ceee0a840b3e3fc32b6c11f7d6005879cc722ccf85bec3fd556795ee",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "addcaa0965078c63efd7eab9e2da9f2099f86945ad6ed6da7bf9b50fcfbeaeb2",
+      "sheet_sha256": "4ae450d4128583fa29aafe36c6b91372b1b8ac5739e20dc1d85c02aa9236d3e3"
+    },
+    "TR010043-000380@6": {
+      "drawing_id_sha256": "cca4858ea318ee48a8ed54641c58938b61eafe7630460cd9f0d9cb583cbeb544",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba205d3e3abada2e4478c7e93d3b2786b85376a9a973b00f9e53484c1391ae43",
+      "sheet_sha256": "a1f25ae316266e346d9ac82c368faebccfc1f2b6142e51db6daa86a19a28481e"
+    },
+    "TR010043-000380@7": {
+      "drawing_id_sha256": "818417b304d6eb62c1709da584298c0b635fbe766aac1d07c0d216ba2b46c3ff",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6eb65944896c209ecde5077f110c81c73d08efa494d6407bbace946cfb76ed89",
+      "sheet_sha256": "99fa4598d3a8fc0999fcc2f059c994cd09b2e43c9a27a3581f5f96f3fc5b1ec6"
+    },
+    "TR010043-000380@8": {
+      "drawing_id_sha256": "e995a91642396fb62d1a6183e55f6285b5a7a72b9d2186fbb7d03cc1bdb67ec8",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Great Yarmouth crossing. Minimum navigation dimensions only in the stated closed or lowered position. Headroom is vertical clearance. Exclude levels, route curve schedule, chainages and dimensions without figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c567046bfa7eb973e591bdae919c824005f2757cb74ccb1cd1a8f5c143b089d0",
+      "sheet_sha256": "0659d63fc67b11e3c691f9e5235fd7bf8c2f3cb9297df5a375b4c012fff9da81"
+    },
+    "fine0@20": {
+      "drawing_id_sha256": "6a16da48b6e0455636ad224c341324dcbbce510016985a9f4604779fe01bd9c4",
+      "revision_sha256": "9f9853b3f13444197bd1c8eedb085b4c030a02ed28b5f61f3a6a1ba27bd1ae73",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "41580",
+          "centre": [
+            281,
+            452
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            512,
+            511
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            701,
+            372
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3790",
+          "centre": [
+            720,
+            395
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            726,
+            481
+          ]
+        }
+      ],
+      "note": "Roch Valley Greenway crossing. Preliminary council arrangement, single span. Selected dimension across elevation, height of parapet and clear width. Exclude repeated bay spacing, levels and steel specification.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f278a5cd51a08406a234f72859fca275c51c37f10eb602913894b44ce09d14d2",
+      "sheet_sha256": "d57197cfe0eb21f49b33d122e978ff5288d324a1b870a3865026b8f0a885c776"
+    },
+    "uk3@1": {
+      "drawing_id_sha256": "0c17ce998cb57f2d0940498548580d22387154ccaed8f689e3d119ac32a38fe8",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "8100",
+          "centre": [
+            676,
+            303
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            206,
+            429
+          ]
+        }
+      ],
+      "note": "Bicester Village. Dash in revision cell. The title independently states 8.1 m by 3 m and the two specific callouts show 8100 overall bridge length and 3000 clear width. No blanket unit assumption for other figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6a3afdfa0a6c863e97e73eeb7ded0d254f8d1ccfe8377220ef4ffad3c2786aaf",
+      "sheet_sha256": "7e173a9c26c4b3519bcb4d00bd876c6e308b7647e66e822ae281064a6aa4141d"
+    }
+  }
+}

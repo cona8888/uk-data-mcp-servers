@@ -90,6 +90,7 @@ async def replay(cache, fetch=False, *, copies=False):
             "fallback": sha == update.FALLBACK_READER,
             "historical": sha == update.HISTORICAL_READER,
             "microfilm": sha == update.MICROFILM_READER,
+            "sheets": sha == update.SHEETS_READER,
         }
         version = update.identity(**variant)
         sources = SOURCES

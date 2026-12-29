@@ -129,9 +129,12 @@ def samples(case, cache, fetch=False):
     spec = manifest(case)
     refs = targets(case)
     hosts = hosts_for(case)
-    for key, original in nh.iter_inputs(
-        spec, cache / bridge.CACHE, fetch, hosts=hosts, max_bytes=48 * 1024**2
-    ):
+    yield from pinned_samples(case, cache / bridge.CACHE, fetch, spec, refs, hosts)
+
+
+def pinned_samples(case, cache, fetch, spec, refs, hosts):
+    """Verify the source, isolated page and any predeclared raster conversion."""
+    for key, original in nh.iter_inputs(spec, cache, fetch, hosts=hosts, max_bytes=48 * 1024**2):
         info = spec["files"][key]
         with pypdf.PdfReader(io.BytesIO(original)) as reader:
             require(len(reader.pages) == info["total"], f"Page count changed for {key}")
@@ -163,6 +166,8 @@ def samples(case, cache, fetch=False):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.SHEETS_READER:
+        return update.identity(sheets=True)
     if signature == update.MICROFILM_READER:
         return update.identity(microfilm=True)
     if signature == update.HISTORICAL_READER:
@@ -192,19 +197,20 @@ async def run(case, cache, fetch=False):
                 update.FALLBACK_READER,
                 update.HISTORICAL_READER,
                 update.MICROFILM_READER,
+                update.SHEETS_READER,
                 BASELINE,
             },
             "Use the pre-study, full replay or archive reader for the holdout",
         )
     if case in FILM:
         require(
-            version["reader_sha256"] in {update.MICROFILM_READER, BASELINE},
-            "Use the pre-study or microfilm reader for the film sample",
+            version["reader_sha256"] in {update.MICROFILM_READER, update.SHEETS_READER, BASELINE},
+            "Use the pre-study, microfilm or sheet reader for the film sample",
         )
     if case in TRIAL:
         require(
             version["reader_sha256"]
-            in {update.HISTORICAL_READER, update.MICROFILM_READER, BASELINE},
+            in {update.HISTORICAL_READER, update.MICROFILM_READER, update.SHEETS_READER, BASELINE},
             "Use the pre-study, historic drawings or microfilm reader for the trial",
         )
     if case in LATE:
@@ -214,6 +220,7 @@ async def run(case, cache, fetch=False):
                 update.FALLBACK_READER,
                 update.HISTORICAL_READER,
                 update.MICROFILM_READER,
+                update.SHEETS_READER,
                 BASELINE,
             },
             "Use the pre-study, faint scan, historic drawings or microfilm reader for these sheets",
@@ -226,6 +233,7 @@ async def run(case, cache, fetch=False):
                 update.FALLBACK_READER,
                 update.HISTORICAL_READER,
                 update.MICROFILM_READER,
+                update.SHEETS_READER,
                 BASELINE,
             },
             "Use the pre-study or archive reader for the last sample",

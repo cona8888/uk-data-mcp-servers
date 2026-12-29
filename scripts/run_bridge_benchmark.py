@@ -55,6 +55,9 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
+    if digest == reserve.update.SHEETS_READER:
+        reserve.update.identity(sheets=True)
+        return "sheets"
     if digest == reserve.update.MICROFILM_READER:
         reserve.update.identity(microfilm=True)
         return "microfilm"
@@ -78,6 +81,18 @@ def installed():
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
+    if side == "sheets":
+        # Exercise precisely the same historical panels and copies. Keep
+        # filenames and version flags distinct from the preceding release.
+        for stem, program, args, scope in jobs("microfilm", suites):
+            yield (
+                stem.removesuffix("-microfilm")
+                + ("-sheets" if stem.endswith("-microfilm") else ""),
+                program,
+                ["--sheets" if arg == "--microfilm" else arg for arg in args],
+                scope,
+            )
+        return
     require(
         side
         in {
@@ -270,7 +285,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.MICROFILM
+            reserve.update.SHEETS
+            if side == "sheets"
+            else reserve.update.MICROFILM
             if side == "microfilm"
             else reserve.update.HISTORICAL
             if side == "historical"
@@ -299,13 +316,22 @@ def main():
                 continue
             print("Running", filename, flush=True)
             subprocess.run(command, check=True)
-            if side in ("automatic", "release", "current", "fallback", "historical", "microfilm"):
+            if side in (
+                "automatic",
+                "release",
+                "current",
+                "fallback",
+                "historical",
+                "microfilm",
+                "sheets",
+            ):
                 reserve.update.identity(
                     release=side == "release",
                     current=side == "current",
                     fallback=side == "fallback",
                     historical=side == "historical",
                     microfilm=side == "microfilm",
+                    sheets=side == "sheets",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")

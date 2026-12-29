@@ -1,0 +1,209 @@
+{
+  "files": {
+    "bf4": {
+      "url": "https://www.transport.gov.scot/media/47099/figure-431-rail-bridge-general-arrangement-sheet-2-of-2.pdf",
+      "bytes": 319669,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5cf87463272b92f6012d9f4b9da0d7c28f553917218e2a6579aa1e29e5c3c639",
+      "text_layer": true,
+      "group": "rail",
+      "known_project": true
+    },
+    "route19": {
+      "url": "https://www.rctcbc.gov.uk/EN/GetInvolved/Consultations/CompletedConsultations/RhonddaFachActiveTravelRoutePhase4/Relateddocs/P187S47112Phase4BlaenllechauSouthFootbridgeReplacement.pdf",
+      "bytes": 406215,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c97ff214b87d3e6bdf48e86c431482bac8333dbda0a72a7820812cc4fd330fb9",
+      "text_layer": true,
+      "group": "rhondda",
+      "known_project": false
+    },
+    "route34": {
+      "url": "https://www.wolverhampton.gov.uk/sites/default/files/2019-06/Craddock%20Street%20%E2%80%93%20Pedestrian%20Crossing%20Facility.pdf",
+      "bytes": 1038124,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "d5d21f43c9af5f5c45c0452c25a08cc291e2f26f753f87d7897ca6f3c3cc640a",
+      "text_layer": true,
+      "group": "craddock",
+      "known_project": true
+    },
+    "route39": {
+      "url": "https://councillors.herefordshire.gov.uk/documents/s50038364/Appendix%20A-High%20Town%20Scheme%20Extents.pdf",
+      "bytes": 918654,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "eb6dd86a572e41b303898aaad15038d5cafa8ff4842f791f9116a854581eb79b",
+      "text_layer": true,
+      "group": "hereford",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "bf4@1": {
+      "drawing_id_sha256": "bcd6a5b5b93092ca8995b03bc5861f9ca3e7171802d0e037a3d6b774305f59d7",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "16738",
+          "centre": [
+            178,
+            124
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "16738",
+          "centre": [
+            509,
+            125
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5090",
+          "centre": [
+            141,
+            161
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5090",
+          "centre": [
+            472,
+            161
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            530,
+            344
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            466,
+            684
+          ]
+        }
+      ],
+      "note": "Rail bridge general arrangement. Known scheme. Clear spans between abutments, minimum clearances and fence heights. Omit dimension lines above the beams where the reference points differ.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c18937b10c2bc9a958c266dbf34e5b06eb5f415d6d58d587bbfb32c676e63ab",
+      "sheet_sha256": "5cf87463272b92f6012d9f4b9da0d7c28f553917218e2a6579aa1e29e5c3c639"
+    },
+    "route19@1": {
+      "drawing_id_sha256": "4bdab22df8eb893472ff8111496cbd68dc12d7e93fde727122b9368223c7a31b",
+      "revision_sha256": "f913c0633d5411d22b368a4fb59530c88c3e6b5c71089f9c7ff02e93bcaf6a5d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            208,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            629,
+            327
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "8000",
+          "centre": [
+            430,
+            704
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "8000",
+          "centre": [
+            425,
+            818
+          ]
+        }
+      ],
+      "note": "Blaenllechau South. An external utility drawing is mentioned in a note. Replacement bridge, overall plan lengths and minimum internal widths on two sections. Exclude the size pair without a direction label, levels and a surface specification.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9da606a7015d819a17b0fad1fd7eafc57a611724987f049101734841a4a89906",
+      "sheet_sha256": "c97ff214b87d3e6bdf48e86c431482bac8333dbda0a72a7820812cc4fd330fb9"
+    },
+    "route34@1": {
+      "drawing_id_sha256": "ee669c11be842300fcc4c137750e9c28b81c1bf1c1461fb0a4899fbfda985470",
+      "revision_sha256": "1f93603db53bfad5c92390f735d0cbb8617b4ab8214ae91c5664a3d1e9b009c8",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            961,
+            204
+          ]
+        }
+      ],
+      "note": "Wolverhampton. Tender box ticked. As constructed box empty. Score the pedestrian refuge minimum width and title number, not the separate cross reference.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7faf4ef9dc06f01d2e44a0b689bdb82513f775378c7096de71c0389648114266",
+      "sheet_sha256": "d5d21f43c9af5f5c45c0452c25a08cc291e2f26f753f87d7897ca6f3c3cc640a"
+    },
+    "route39@1": {
+      "drawing_id_sha256": "abb3dd7b278219bb9bccdac5f5dab9b834cd04e510f77846e66d0f0610b859a2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Hereford scheme extents. Status for comment. As constructed box empty. Residual risk text mentions an as-built drawing. Blank revision and no selected dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "81b1540cd1cba98835b1d76876d137cd28c002f7cf8d0af3a4072f843111cfd7",
+      "sheet_sha256": "eb6dd86a572e41b303898aaad15038d5cafa8ff4842f791f9116a854581eb79b"
+    }
+  }
+}

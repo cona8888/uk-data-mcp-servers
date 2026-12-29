@@ -1,0 +1,2663 @@
+{
+  "files": {
+    "TR010031-000892": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000892-2.7%20Structures%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 11302730,
+      "total": 23,
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "5b6e7b89cf0e921e95c9f1e0058a5d61736f1cc7e1fe99a8bad7770916769a65",
+      "text_layer": true,
+      "group": "birtley",
+      "known_project": true
+    },
+    "TR010038-000210": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010038-000210-2.7%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 21962364,
+      "total": 64,
+      "pages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "kind": "drawing",
+      "sha256": "45a8068324c71ccbfcd587b57645e38483bedcf22c4ce50dbd6215e3bf913494",
+      "text_layer": true,
+      "group": "north_tuddenham",
+      "known_project": true
+    },
+    "TR040011-001439": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001439-9.53%20ExA.FI.D6.V1%20-%20Typical%20Sections%20-%20Trinity%20Footbridge.PDF",
+      "bytes": 4476557,
+      "total": 5,
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "09852c9d465b6c4ae10178e09f0ceb6e864e046edfa3ba2a7dbf7cfe09a4ad7d",
+      "text_layer": true,
+      "group": "portishead",
+      "known_project": true
+    },
+    "TR010059-000539": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000539-Environmental%20Statement%20Figure%2010.2%20-%20River%20Coquet%20Bridge%20As-Built%20Drawing%20Part%20A.pdf",
+      "bytes": 1204782,
+      "total": 4,
+      "pages": [
+        3
+      ],
+      "kind": "drawing",
+      "sha256": "c1dc95a28f98464d21a30eda73f2e2d2c9fdad8223b9681f0e92d4202e5e4fc6",
+      "text_layer": true,
+      "group": "coquet_reissue",
+      "known_project": true,
+      "repeat": true
+    }
+  },
+  "targets": {
+    "TR010031-000892@8": {
+      "drawing_id_sha256": "43a1a51c1c72869443fd2305a2679da7f0299687655c06edc90a78b019d89165",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            128,
+            626
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            244,
+            626
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            359,
+            626
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            475,
+            626
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            591,
+            626
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "24330",
+          "centre": [
+            707,
+            626
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5560",
+          "centre": [
+            671,
+            682
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6050",
+          "centre": [
+            162,
+            701
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d547444e52aee4b1e9444e5c39f95812d07095f8f0bfe91e2e79d8284a8b1003",
+      "sheet_sha256": "953ae925598fe454bf32f38511a1518e214486ead2e8e74c06e007744512e309"
+    },
+    "TR010031-000892@9": {
+      "drawing_id_sha256": "74aed3290ab36157a451026f34be621b5be10b337c8c47d7f170652887c15565",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "23100",
+          "centre": [
+            520,
+            44
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "30050",
+          "centre": [
+            437,
+            515
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            275,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            397,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            520,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            642,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            741,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            765,
+            90
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            122,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            282,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            480,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            586,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            747,
+            556
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c9e01beb0ed5dd9dce8cdbeccaab47135ef18b8f5f026b6740500c0649c979f",
+      "sheet_sha256": "75aedcbcac6e2f0d6bd680baa24690dc369121899cdb0c699953f438749b9db1"
+    },
+    "TR010031-000892@10": {
+      "drawing_id_sha256": "61372e77ee329d1a1de7ab5b289014918cbd6c22a35e0fe7489ae2c53b98d0f4",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "40850",
+          "centre": [
+            265,
+            618
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            134,
+            628
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "21050",
+          "centre": [
+            382,
+            628
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "55980",
+          "centre": [
+            541,
+            778
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "60600",
+          "centre": [
+            543,
+            785
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2380",
+          "centre": [
+            528,
+            880
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6700",
+          "centre": [
+            637,
+            887
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            293,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            337,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            381,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2050",
+          "centre": [
+            415,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            449,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            485,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            44,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            80,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            124,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            168,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            212,
+            647
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b4ba4ca0f74564c1bba6693884a5144e6abbe649dd815f66f0ce6de5379a09ee",
+      "sheet_sha256": "2e7d83eae550fa3a81de209758621d680a6c6966ba3d2de6e546f1b252e91d08"
+    },
+    "TR010031-000892@11": {
+      "drawing_id_sha256": "546572f062f405ecf3adec256e6a174b52d3cc71e717a9c18e2dd4c994f04faf",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            99,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            142,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            186,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            230,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            311,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            355,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            399,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            443,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            98,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            142,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            185,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            229,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            273,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            382,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            426,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            470,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            558,
+            637
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            140,
+            855
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            247,
+            855
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            354,
+            855
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            466,
+            855
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "63390",
+          "centre": [
+            594,
+            855
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            723,
+            855
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6700",
+          "centre": [
+            618,
+            872
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6fa6366317a515cbac3c5ea71d3d01f268cb9fede0603feec13fec970cbdf2b9",
+      "sheet_sha256": "c3dac309bb2aef84d0df6dca4b8486aaeb08364f324abad1cd2548236ae3a6e3"
+    },
+    "TR010031-000892@12": {
+      "drawing_id_sha256": "b8a80e12bce4b0137429ff5e99b414649f3d71d65ce3fa5cb56b2111e58c0d74",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "38800",
+          "centre": [
+            197,
+            328
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            119,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            275,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            58,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            82,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            112,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            141,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            170,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            224,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            254,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            283,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            312,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            336,
+            348
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "38800",
+          "centre": [
+            197,
+            508
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            119,
+            519
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            275,
+            519
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            58,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            82,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            112,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            141,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            170,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            224,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            254,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            283,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            312,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            336,
+            535
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "54915",
+          "centre": [
+            624,
+            554
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "60600",
+          "centre": [
+            626,
+            562
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2380",
+          "centre": [
+            611,
+            657
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6700",
+          "centre": [
+            721,
+            664
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "48540",
+          "centre": [
+            227,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22650",
+          "centre": [
+            133,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3100",
+          "centre": [
+            235,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22790",
+          "centre": [
+            338,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            58,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            82,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            111,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            141,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            170,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            199,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            272,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            301,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            330,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            389,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            414,
+            680
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            98,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            193,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            288,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            383,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            478,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "62797",
+          "centre": [
+            601,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "45000",
+          "centre": [
+            729,
+            823
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "086a2f426ed00c4ab0227ac0103f3f1060935a432442328558780aca7ce31539",
+      "sheet_sha256": "04cfd07c1b90b9bb43c2e45892e93dfdb25ce48ffbfbc8719847b4b2094cf703"
+    },
+    "TR010031-000892@13": {
+      "drawing_id_sha256": "529a9235b4dd005ddf667159e7d245e0a657a7e751a5df03ac4d831b65e07efc",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "36200",
+          "centre": [
+            441,
+            825
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            424,
+            855
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            182,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            289,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            396,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14700",
+          "centre": [
+            548,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            673,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            701,
+            838
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a4d99b15792f634c6ee3a73a8d4f21acd4eba7317c9aad73f7bfedf6b8c04ff9",
+      "sheet_sha256": "8b145963b8600a71c99b3083ec3a2c3ea11e54e286b78a930cd3393fbcc856c2"
+    },
+    "TR010031-000892@14": {
+      "drawing_id_sha256": "1cf8c78d128d78f5a2ab21f42dc1561f4ea78b2530afae61d000234be4d941b5",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "36200",
+          "centre": [
+            428,
+            832
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            410,
+            861
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            168,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            275,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            382,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14700",
+          "centre": [
+            534,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            659,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            687,
+            846
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ae09a913660047b2ba62c90f0aef2a00f37e89b30e839664bdb3e5a02a4bfdc1",
+      "page_bytes": 3326984,
+      "pdf_sha256": "a84c86333dbf9a9bd48ad32eb3225b4846ab01f6fa2d703d166540ecfdb9e7f3",
+      "review_input": "mono",
+      "sheet_sha256": "682c78d459d9f97e540481b420d491a544cc024cebcf798d2c7a7a27c41c5611"
+    },
+    "TR010031-000892@15": {
+      "drawing_id_sha256": "17431258c34076e1d52066a49d528ed16c409e13898f725455597590446d5e3f",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "36200",
+          "centre": [
+            437,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            407,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            166,
+            863
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            273,
+            863
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            380,
+            863
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14700",
+          "centre": [
+            532,
+            863
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            656,
+            863
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2440",
+          "centre": [
+            684,
+            863
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Additional works sheets. Select elevation spans, headrooms, structural depth and the principal deck, carriageway and lane widths. Keep proposed and existing sections, square and skew separate. Exclude beam pitches, local service details, rail levels, slopes and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a13a79e6ca214eaa2d6f22adefd0713b57330e31820dde263d7315c41f3a0be7",
+      "sheet_sha256": "b3170377dad8ec7adae23942317d1fd31047fe68ea9da09f4b9544b1a3a1a3a4"
+    },
+    "TR010031-000892@17": {
+      "drawing_id_sha256": "6869db899168969fb4936492a62368a50ef74222fde6dd08a8713b9febaefd66",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley. North Dene plan. No principal section figure selected.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2d8887eea7b45a966600a9a0a932e96ea058f2867ef5bcb571c5bec52017d72b",
+      "sheet_sha256": "230271998450ed6dc5c312fc62775d7b9a85c5c23b32b5023b91828435996cc5"
+    },
+    "TR010031-000892@18": {
+      "drawing_id_sha256": "6c3d878b9dd8fffd94a605674bb8fb81559e3ceeeb50f367fb878320a4a26b2b",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "6300",
+          "centre": [
+            351,
+            199
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27956",
+          "centre": [
+            325,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "39636",
+          "centre": [
+            413,
+            320
+          ]
+        }
+      ],
+      "note": "A1 Birtley. North Dene section. Existing and proposed extents and minimum headroom are separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b844145f2b321b64d51900db8b84d97cde0bf4ffc9aa4244c9e70ccb79ec91e6",
+      "sheet_sha256": "a6597dfa4d59ce764588f487362bc266d5eb901a4a42d977206e0adb14bfa5fe"
+    },
+    "TR010031-000892@19": {
+      "drawing_id_sha256": "209dd134698a8f0d5a3ce03d3c8ec8b885007ce6d784c159851e4aebd0e27e63",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "13394",
+          "centre": [
+            372,
+            56
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "17550",
+          "centre": [
+            580,
+            417
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5900",
+          "centre": [
+            470,
+            574
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Elevation sign width, horizontal cantilever length or distance between gantry legs and vertical clearance above carriageway. Outlined figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3234b71be6747af6863a3b7e5422a7e9f9425683abc8f7072bb604f60c32735d",
+      "sheet_sha256": "a3d7227ebee7248393818d3c1a56a779906a14ef27fa4102f6ebc5e134baf4e1"
+    },
+    "TR010031-000892@20": {
+      "drawing_id_sha256": "d4ec78cf13cdfa1bfed5c5d2243d7eb08aa0130b98132b6b3e8e177516b0924c",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "18818",
+          "centre": [
+            256,
+            123
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "49600",
+          "centre": [
+            454,
+            406
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5900",
+          "centre": [
+            481,
+            540
+          ]
+        }
+      ],
+      "note": "A1 Birtley. Elevation sign width, horizontal cantilever length or distance between gantry legs and vertical clearance above carriageway. Outlined figures.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f34b891d97d9c3130cc2f4817bc6373d6af0424062fc50eddb8fedcdbe4b481c",
+      "sheet_sha256": "a7fbc01707ad4c7e7d9f3c1bdc272697923c5164bb92936c9ac059c56598e7ce"
+    },
+    "TR010038-000210@57": {
+      "drawing_id_sha256": "dcb3427afe43d41231f19a1752032138644f838b2274a724823ea2fff5678373",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            240,
+            409
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            306,
+            409
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            380,
+            409
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            447,
+            409
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            203,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            273,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            343,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            414,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            484,
+            431
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "42000",
+          "centre": [
+            372,
+            609
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "1750",
+          "centre": [
+            224,
+            828
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "1750",
+          "centre": [
+            236,
+            857
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e90887ecb701d06fd6fd09127429554b1ee29e1b0bee842a21c435d8ea1a56de",
+      "sheet_sha256": "9c51faf4398192eb35c88e0051c6e2972c7e31a136576187ff23a53a95af0297"
+    },
+    "TR010038-000210@58": {
+      "drawing_id_sha256": "4706a8a61acf8f283fa70a7010c075f58fc72b84fb8c42190b6da986015e78c2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "16300",
+          "centre": [
+            412,
+            546
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15300",
+          "centre": [
+            404,
+            556
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            383,
+            608
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6200",
+          "centre": [
+            455,
+            624
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            381,
+            667
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            418,
+            667
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            454,
+            667
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            409,
+            686
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            426,
+            686
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            133,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            179,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            278,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            376,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            418,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            459,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            558,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            657,
+            777
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            694,
+            777
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "13fde8b641f0283d585e8db5a87293b539a02f74219c313ef1b8c984c9972994",
+      "sheet_sha256": "19865a3ad6f52d2479bf50832973e1d1146c5a21c7b2212947a0e8329a700b94"
+    },
+    "TR010038-000210@59": {
+      "drawing_id_sha256": "b3fa401a8011aa36b4275a64fb77514cc032f6e064093594a181a4275fa1979d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "9025",
+          "centre": [
+            350,
+            611
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            389,
+            630
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            674,
+            807
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4600",
+          "centre": [
+            614,
+            823
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "9025",
+          "centre": [
+            645,
+            825
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "31500",
+          "centre": [
+            293,
+            913
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            568,
+            840
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            629,
+            840
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1025",
+          "centre": [
+            653,
+            840
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            683,
+            840
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            727,
+            840
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "157e0ec61efe65f6acf820d018a8434915df2b4e3ad35dede11bd1f2e9b53e29",
+      "sheet_sha256": "0ac43222c5cfa12a07cafa99e5ff6e61ea940f05077cf577ccf1a02d485b62c8"
+    },
+    "TR010038-000210@60": {
+      "drawing_id_sha256": "46c4ba25d32534c7954a45eb2dff18e2728532361a787b3d55d0d77d87b77590",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            104,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            148,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            181,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            214,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            296,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            329,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            362,
+            553
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            398,
+            553
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34023",
+          "centre": [
+            449,
+            774
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "36000",
+          "centre": [
+            452,
+            782
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "32323",
+          "centre": [
+            442,
+            842
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34200",
+          "centre": [
+            445,
+            850
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3181d0b476694c38d30df410d827833bcf014ee3b411ae671191249f916cdb49",
+      "sheet_sha256": "a7a897d99fa3d33c6769c5fd52823f17eb09c3401c9aedfa80a1133f00f3de78"
+    },
+    "TR010038-000210@61": {
+      "drawing_id_sha256": "2c4660265bae59d76174ba1ee3c81fc0a9fad15c3d2d793cabc4c123348966cf",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "16600",
+          "centre": [
+            411,
+            525
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "14550",
+          "centre": [
+            403,
+            534
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            381,
+            582
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5550",
+          "centre": [
+            450,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            417,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2625",
+          "centre": [
+            363,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            408,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            426,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2625",
+          "centre": [
+            472,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            253,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            294,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            328,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            361,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            528,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            561,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            594,
+            702
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "08826ea5734144290f6d705871ba6383dfdb70e98731fa434872c9764ed4a849",
+      "sheet_sha256": "0b73aa13f8f60f6b8373669bc308e50c155abe064b0d40f3fc86ca6e7f2b0e80"
+    },
+    "TR010038-000210@62": {
+      "drawing_id_sha256": "1aab95e11d0622a2bb53ce08170307e592fcdf64dc919875a5ee775773ea5ff6",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "36300",
+          "centre": [
+            230,
+            735
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            587,
+            756
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5590",
+          "centre": [
+            679,
+            779
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "10500",
+          "centre": [
+            617,
+            785
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            557,
+            803
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            613,
+            803
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            669,
+            803
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "10500",
+          "centre": [
+            231,
+            891
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            261,
+            895
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eebcaa2d297bc2f3e03a614de0eae2df78b41acf888206942c70e11d407d523c",
+      "sheet_sha256": "7a6222de3713a1d36739c54371c855dac38d406b149979b8f8ab0c1034482782"
+    },
+    "TR010038-000210@63": {
+      "drawing_id_sha256": "eccf3968855a2e39f71f53fc144992b93109d0574cceb22d8a2a69b30b071acd",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            670,
+            333
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "36300",
+          "centre": [
+            245,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            471,
+            741
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            505,
+            782
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            178,
+            794
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d0b854354d26f54399b981f3e607201569bebbb8e3538f329252d59aee7199c1",
+      "sheet_sha256": "90d0710963c2e6850dabc826b856400b30da029347b331f0936206530abf3560"
+    },
+    "TR010038-000210@64": {
+      "drawing_id_sha256": "f3bb8811220b5e5fc41350bf5e3da936bb5e2704bb4bc8cf1f891a1d97796786",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "4000",
+          "centre": [
+            236,
+            460
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2700",
+          "centre": [
+            223,
+            475
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2700",
+          "centre": [
+            331,
+            599
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2700",
+          "centre": [
+            376,
+            637
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "4000",
+          "centre": [
+            323,
+            650
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "40300",
+          "centre": [
+            367,
+            921
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            144,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            186,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            219,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            252,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8550",
+          "centre": [
+            325,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            398,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            432,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            465,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9250",
+          "centre": [
+            540,
+            766
+          ]
+        }
+      ],
+      "note": "A47 North Tuddenham. Principal widths, clear spans, headrooms and segment lengths. Include distinct envelope and minimum, hard strips, skew and square spans where labelled. Exclude road levels, protection, earthworks, bearings offsets, slopes and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "962ccb1844e8a2eeebc150a990e7153a26b26395a76b8816c269095c5709ed08",
+      "sheet_sha256": "2a76633e781dd0328194c42f38e3a9b90e2876d4b419ea0a65919a8b20e53cc8"
+    },
+    "TR040011-001439@2": {
+      "drawing_id_sha256": "126b9d5c284009b59636d58f43fd16ff4f1307024a10207a2836a5304c90edec",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "5650",
+          "centre": [
+            381,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3490",
+          "centre": [
+            435,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3020",
+          "centre": [
+            571,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1880",
+          "centre": [
+            600,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            734,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9180",
+          "centre": [
+            800,
+            336
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3070",
+          "centre": [
+            420,
+            803
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            479,
+            803
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            523,
+            803
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            694,
+            796
+          ]
+        }
+      ],
+      "note": "Portishead. Trinity footbridge illustrative sections. Selected labelled transverse route widths in metres. Exclude property limits, track clearances, unlabelled gaps, levels and scale.",
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "b5ef25917ff02ac40d0d40720888f67c84ee4755419645ebd0b00c968c00b479",
+      "sheet_sha256": "098bb24a5c9098a0a4c0793381211145e66f7eefb5da21c6b9912c07ac18fd9d"
+    },
+    "TR040011-001439@3": {
+      "drawing_id_sha256": "3badea491c7740f9832d289576c02233eaefe1ef4e3007fc78fa572e6bafe223",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3070",
+          "centre": [
+            399,
+            328
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            458,
+            328
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            502,
+            328
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2100",
+          "centre": [
+            692,
+            321
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3070",
+          "centre": [
+            426,
+            807
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            485,
+            807
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            529,
+            807
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            777,
+            800
+          ]
+        }
+      ],
+      "note": "Portishead. Trinity footbridge illustrative sections. Selected labelled transverse route widths in metres. Exclude property limits, track clearances, unlabelled gaps, levels and scale.",
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "4c36f3f1d3600878ce08d6fb5e5e1d436ce4c921629b42d385ba35e1b2b70aa1",
+      "sheet_sha256": "b699b6357fb39a56d9ee30e4629cb53716aa80584d425bee69f77aff49852972"
+    },
+    "TR040011-001439@4": {
+      "drawing_id_sha256": "85ad4356a7f27e77f04366c58c069bfc3c511622ab01c0944180842b80b46be6",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            238,
+            382
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            463,
+            382
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            536,
+            382
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            701,
+            382
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5490",
+          "centre": [
+            95,
+            801
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2120",
+          "centre": [
+            141,
+            801
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            495,
+            801
+          ]
+        }
+      ],
+      "note": "Portishead. Trinity footbridge illustrative sections. Selected labelled transverse route widths in metres. Exclude property limits, track clearances, unlabelled gaps, levels and scale.",
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "4224e09dfa1e609a21ad7bbf7f817c17b1d16c22c6e741f19af1717519c509b9",
+      "sheet_sha256": "20019ddb7742025290938e3bb4f3fd30c4bf53190240e5f0edf668328763468d"
+    },
+    "TR010059-000539@3": {
+      "drawing_id_sha256": "cb77af1de072cea9ec6828c22ac010c74c0a94a965ee592d5a4a27510393f8f3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            703,
+            816
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            898,
+            796
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Reissue of artwork already seen in the Coquet material. Repeated-image diagnostic only. An as-built mark in the historic inset does not certify the outer application sheet.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "726caf9b881d7654e95d66468acec7a12ca847ef36394a8b5798c31c0142bed0",
+      "sheet_sha256": "bd0cd2bed51ba02bc2509b086c71b6a84bb7b3bd2aec07be608792d96fff4ddf"
+    }
+  }
+}
