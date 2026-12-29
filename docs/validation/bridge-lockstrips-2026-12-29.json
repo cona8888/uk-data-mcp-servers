@@ -1,0 +1,4204 @@
+{
+  "files": {
+    "wm94": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000454-Environmental%20Statement%20Appendix%202.2%20-%20Technical%20Drawings.pdf",
+      "bytes": 25047465,
+      "total": 68,
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "kind": "drawing",
+      "sha256": "0dcfbfdda92f49bd450e19b6197f5dee7cf816fc1478e09f51014e83f2549639",
+      "text_layer": true,
+      "group": "northumberland",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "wm94@4": {
+      "drawing_id_sha256": "52fa577d980a847e48add7996276acaa5f616b614352cb34e721876f28002e84",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "af40705ea608a9afec2e809a62dd96b9263fb4fa2cd8d305d473363cbd1ec111",
+      "sheet_sha256": "e28f1257a390d11921d9fadcfa961fb2fc94e9daa19b750bfc72288bf7020eb1"
+    },
+    "wm94@5": {
+      "drawing_id_sha256": "033fdcf010450119dae86f7f366f0a5904163954d8707e8ba597339e4ec801be",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fbbbae06d5c8d2273bfb3a474594c392ef5680dc488f1911c331b745e2097872",
+      "sheet_sha256": "70f300a9c249fdfc22991aba4894d4cf1f091c7931468c0d8fc0bdf2f3fa713c"
+    },
+    "wm94@6": {
+      "drawing_id_sha256": "909cb4dccf4734ff70faaaffe0001f17df301453f78e29aa0096b350eae0dc5b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a5512deb11459bedfe778c4f5f23233828deec04c824111e94844263e8da1625",
+      "sheet_sha256": "92722c1e97819df48376e9d8fa41d6e083d293a95fd3efefa4bf9e7c1c6b0190"
+    },
+    "wm94@7": {
+      "drawing_id_sha256": "995b6eebed08411bbc2f8191b0466d762de6f4ce361cc596362760856826f464",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            346,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            406,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            465,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            515,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            574,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            633,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            490,
+            605
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "89a9e9fd60a3670219c2dd6a6e222a71bb1a34c491a4bedd2a86394ee365a388",
+      "sheet_sha256": "eaf6e921f38eb2cc0d174618efb922705194f347b8b68d6da3f33b89567e8296"
+    },
+    "wm94@8": {
+      "drawing_id_sha256": "688dd2c54d9b690f0f38ce88da34a51307aed0a1f14f8d7b82bf52c5ee8f93ff",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            523,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            570,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            621,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            712,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            759,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            811,
+            379
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "69414c6c21899acd33b7e7cbebef43843c1f2c7cd059ab790f4da9ba1b14a8cf",
+      "sheet_sha256": "05a473be53caa715958ed93715ca7e65bd34bb1fc02a7f3ab6bc3e864368d90a"
+    },
+    "wm94@9": {
+      "drawing_id_sha256": "23f6a3bc784dd46563b29f83ca4c3d2c1b376b76dd3a53a101dda97d88fda157",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            517,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            559,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            606,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            702,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            744,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            791,
+            433
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d4652514f3d13a196e39914e5ecd988bd393e389b3aa2e309db7dc8cd0a3bb45",
+      "sheet_sha256": "1c2caeb2402ff362d3c38e6d5749364b6782c6ba09194a577742e5b8d95a82ef"
+    },
+    "wm94@10": {
+      "drawing_id_sha256": "143659b187fb55b543e68cccb0c975a37525790131f13e76d4693ba158adece5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            474,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            521,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            572,
+            466
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            681,
+            449
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            727,
+            449
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            779,
+            449
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5fb093aa0af1879d33c763eab9632c86f75defec43ace59e18af1de21eb0764d",
+      "sheet_sha256": "45638f48605e322780c4802f85e120a735323fb6993a7b4b0a7cc7b0ed4c4c41"
+    },
+    "wm94@11": {
+      "drawing_id_sha256": "936d6f3331d34b6af78c6dd241942dab507ce766908c4605ddd968c3105aa165",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            519,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            566,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            617,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            677,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            724,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            776,
+            616
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7189ee6e04167cf1229f04b861edc12d579296061a32b2d99244dda2d1ea5b0",
+      "sheet_sha256": "55ff5855692396a798892fb666ecc229ca30ad39ab5ed0be50c0425f5c77ae3c"
+    },
+    "wm94@12": {
+      "drawing_id_sha256": "970832da327b7496a622e115f2992af9d8f5f9c9356505a74533a71ffae13db4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            525,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            572,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            623,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            665,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            712,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            764,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            645,
+            357
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ebf7d5d913ab90be0d9aec37eaaef43e522d65b62d4c5a2fa4a790a7cded8aaf",
+      "sheet_sha256": "9af70ddb6fb145490da501c04c7bca19e358e33c4fee926c60152d2c41e18063"
+    },
+    "wm94@13": {
+      "drawing_id_sha256": "1e65bf17edcb07dcdbb9312a86d81c6399072f56126a37c3e6426ff56acc0e81",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            494,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            541,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            593,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            634,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            681,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            733,
+            360
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            614,
+            360
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8c5a14f24526fae37bd7a538750653dcf5457792d810f95f8b899efd3310d6a2",
+      "sheet_sha256": "7c4d113b7ce19a9e1e8fbd50f648a714533dbd803ef3ca3fa9964db1ee7f2d67"
+    },
+    "wm94@14": {
+      "drawing_id_sha256": "5739b1a568e823cbfdf3138cbf413d90d119c487121340e501a836ff4270232f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            546,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            593,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            645,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            686,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            733,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            785,
+            364
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            666,
+            364
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5659cb3ae48c00f866c16c39b311c8509dea26a163c31d9428278b54a9b9488e",
+      "sheet_sha256": "e410545f4adf9cf29d9ecb0cf92d409c8199f05b62e9e7dcba31719385096024"
+    },
+    "wm94@15": {
+      "drawing_id_sha256": "933f0e211294c5e3e3eb41efff65bfe9c3d2df1ab678839be7e2e871d9983e0d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            551,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            598,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            650,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            692,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            738,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            790,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            671,
+            647
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8211ce5ed85f6ddbbca185b253251aa82bc7a59e3ac70bbef6d8bbfa18f135d2",
+      "sheet_sha256": "028bf226126571bf2ad1f5a71d5aba863ae049deabd01482761baedf008d863d"
+    },
+    "wm94@16": {
+      "drawing_id_sha256": "d50123db77e0cbf42118f1ee6ac694664202303c9d9799aef111bc4b037b44e6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            436,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            473,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            515,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            548,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            586,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            627,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            532,
+            669
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a24e15a762433c3e0bfe82da336e1f42a29073aa742f12d2e1b224ac02b61259",
+      "sheet_sha256": "fab6871e573aa608a4d07d1dc532b8e38396ba926d5f77e40e3695c6b85c971c"
+    },
+    "wm94@17": {
+      "drawing_id_sha256": "ecf65efcbd6c04e5c36706703d20a1c3af80b67db1c374a6b47e9fa95f13d6b4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            407,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            449,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            533,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            575,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            622,
+            683
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            515,
+            683
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "272f405cdf49204cf12fdd43a5609637f26db790e1c6fd3b54587a275cf276e1",
+      "sheet_sha256": "815212ad2dc21254d18da948d6373b8e2e21013e145fe7595a707b925d3a4c28"
+    },
+    "wm94@18": {
+      "drawing_id_sha256": "8c048f508cd2d64b9d6632e79a9f5d569e70288257700837740a09a963a4f552",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            391,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            438,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            490,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            531,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            578,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            630,
+            476
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            511,
+            476
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "266365bc239312f909d593aa3b1c0d2c9a48dfd0e360721e57249ed201081321",
+      "sheet_sha256": "267bbd91363deba87363aaaf6d3347fda6072f214b52da166956d6e41dce491d"
+    },
+    "wm94@19": {
+      "drawing_id_sha256": "0e69fdb8016824b83c868272349ba017a8dc9b8492b76d0c7db4eb3a9d50b105",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            500,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            535,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            574,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            605,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            641,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            679,
+            347
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            590,
+            347
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "763bee1d48cd748766a39d304e006af84cc976a4e16a46c7d5c8aba36c9b5f28",
+      "sheet_sha256": "bffd79c6e49aecb38a74875931579a590acd12fa02b2f6a73c514fac8c1afafb"
+    },
+    "wm94@20": {
+      "drawing_id_sha256": "50bc34db8ff21b28446e5b02a75260bf8b5f113f884486bf10655419d0b21bc4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            394,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            441,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            493,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            535,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            581,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            633,
+            415
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            514,
+            415
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f2dadb1773129956d01a42cde6edb9048ef3212e0f54af5ec68f48c95386758b",
+      "sheet_sha256": "1715f93a52916c012e07a0cdc588202118878e5d16d88ddd19b10e51ee3e2a33"
+    },
+    "wm94@21": {
+      "drawing_id_sha256": "3ddc8cf3f1002471be249e9cdedd27fe1f8dad44cb15d6fe7533ca6333e6a591",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            358,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            405,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            457,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            499,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            545,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            597,
+            401
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            478,
+            401
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "62aa449f375bee7ea204ce51c7fc906b1ea864bd20da17271b466535b82c42b2",
+      "sheet_sha256": "2ad214e8ab07f755f9e6813b1b2e0d72ccc467c314ff40aeaa9a1f139768257e"
+    },
+    "wm94@22": {
+      "drawing_id_sha256": "4c71a4034bf2bc66ebdda4f2a98d0f0b69afd9c9fce15c478dd3e181ae5a44a8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            389,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            436,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            488,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            529,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            576,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            628,
+            400
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            509,
+            400
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "37f290c7e67fa63cb90518c38adcc4285ea968d2c13f2f1770409595bcb62153",
+      "sheet_sha256": "d47d4f39cca3440dd0d9fc43805521eeccee62ffccb1bc0a4a9e4543910451c5"
+    },
+    "wm94@23": {
+      "drawing_id_sha256": "24652df63a6085605ae33635d22f93bb0ea943dde044b30404a075e136a35f38",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            426,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            469,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            515,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            553,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            595,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            641,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            534,
+            543
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7d8447eb37651e3a046f736e5e201d87e096b033e3970be437aa576c3a0593b1",
+      "sheet_sha256": "e6e091106adc1e7aff4469a5d97dde337865277da5dfbc63f92bb5df06c22c33"
+    },
+    "wm94@24": {
+      "drawing_id_sha256": "ec16a8b595a86c5eda66ec219311740ec6a87fdf3501fba0a9288aa4606ef629",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            439,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            481,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            528,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            565,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            607,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            654,
+            537
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            547,
+            537
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "62ed700c41cd8d9c9b1ddedb554636d2954aa6a75d865146e42b94e1cade4b5f",
+      "sheet_sha256": "4e92cf2b05ffa2d51d11d6ddb8a3fa606f08691fd1d06b4a6387f8d5284be094"
+    },
+    "wm94@25": {
+      "drawing_id_sha256": "6b427173ae5e2e8a9c60ca1bdc17e3996365f4e07f61ef15f98c5c6d5071575a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            426,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            468,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            515,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            552,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            594,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            641,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            534,
+            522
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "36095651e1277311bb9a9e759ceb697c0be9a511da07dcf6fb8cca4d65f1fb14",
+      "sheet_sha256": "94d492afe5122e97023f37b6eaf6d23f38dc628cea0f2b867985fcde59d81bf1"
+    },
+    "wm94@26": {
+      "drawing_id_sha256": "986f88a00a9359728f901365b91acffdd832d3bbd340a43ff29aeced9b8008b3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            429,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            481,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            528,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            569,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            622,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            668,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            549,
+            555
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1442fde20974c9d36645b3c44a6088e667e98eb84858d13658ee9483769cd610",
+      "sheet_sha256": "663fc1823ee0bb9d840abdd5c65072f1cbf89593df62ddd531664f051082861a"
+    },
+    "wm94@27": {
+      "drawing_id_sha256": "4f65cba0cfafed36cf8248d17a1dd2e88fc68c7bca84b8c5fb487a5e72ea94dc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            384,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            419,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            453,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            482,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            519,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            551,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            468,
+            661
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3173b534e9160bfc23cd7fe8f1be4155bbf003b8fa60d55ccea6bc54a921e8ce",
+      "sheet_sha256": "354baec01b2ae1d76525497f7317d07394cac91f582e6b3df61befed21e66fc2"
+    },
+    "wm94@28": {
+      "drawing_id_sha256": "0da728255b9fecd542f979907c1713d906ada10f07f502d2fba9c775ceacb311",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            376,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            411,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            445,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            514,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            551,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            583,
+            690
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4fba3c815b79e262590d16f4edcc7acd88c1f5d90f50ed34789364b3e73c9026",
+      "sheet_sha256": "e39e93d1d71f8e924c7119c2efbbf00f05f46d07aff4b420314dfabc8ea75802"
+    },
+    "wm94@29": {
+      "drawing_id_sha256": "fd8648c2c73860b012a433ed557297f678fa2707576e1433f5e45a98bd7778db",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            377,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            413,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            446,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            475,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            512,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            544,
+            653
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            461,
+            653
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a0b85a64ac487aa08a589ae7c1bfce272d2f27e45d0bf875512dea5faf01a22d",
+      "sheet_sha256": "bad1c2543d3dc8d1ee501b8c972d9adfad66be497df6721ab4fe73ef85cce9d2"
+    },
+    "wm94@30": {
+      "drawing_id_sha256": "bd3d9e72332e7db5994a6d39778f841e98707d2c090ca08f397ba5549f62f46c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            397,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            433,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            466,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            532,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            564,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            481,
+            531
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "95b4e05999de383903a0ddc433bcecf2f2c8c85cb669b28a05351b1aba1c6e00",
+      "sheet_sha256": "93240a575c9ac3b5ac0c3d51bee93507bb16b2cc7acb505cd168c5ea524866ea"
+    },
+    "wm94@31": {
+      "drawing_id_sha256": "238a74e63ccb65e044aae2a7e2354eabdd735fdc677eb5a52ee08e9e12376a0c",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "929818b16fe72012de4f05028936732fad8954d3f18ca153e001d3a4afc74f05",
+      "sheet_sha256": "b5fe72f819bf662c1e66575304dff359b21aef7a54485ef46d43af80438afcad"
+    },
+    "wm94@32": {
+      "drawing_id_sha256": "190c3d8bd152adabfe3661ccb45f2ea295a7729968a167563af6032a39f05c31",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "206bd7bcbe0a1c8fcaf2d4f2782ee2f22a1a7c710c210aa134266b5683c22d95",
+      "sheet_sha256": "3cdf4c8c9a19ab6ec6688f90a1447995eef35f55eee0d6518853d5e29cb2515c"
+    },
+    "wm94@33": {
+      "drawing_id_sha256": "8c29c1095ea617a5a9abf368453752c933978cb014441e268c69859f18ca43f4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "41e332dfc48d10fb17e84f51b24877aa52a9771b8a4df66fe3f22c748167280d",
+      "sheet_sha256": "adbc1c4e1267ba7e6c6f5798225e289e3f2524b618d13ac1965ddd4921cefc63"
+    },
+    "wm94@34": {
+      "drawing_id_sha256": "d53b3ed87631d8e621ed7844f9efcc576758850b7fc33c1e6bccb6573d24bfd2",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            554,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            604,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            653,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            695,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            744,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            793,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            674,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            605,
+            334
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            678,
+            334
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            745,
+            334
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "edc399a380fc903b63a8525b87b650ba8a6998db763a5841103f1c81402b7a85",
+      "sheet_sha256": "e6228743aae633d6b7d3716f492a1d1ce6db8741e25861e14c91d9c38f0d0a1f"
+    },
+    "wm94@35": {
+      "drawing_id_sha256": "6439dc24979ef2f39fd7e8ce046b615dccaec2963d027eab1325ebce4420bf5a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            468,
+            635
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            577,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            636,
+            635
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            685,
+            635
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            745,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            848,
+            635
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            661,
+            635
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            655,
+            217
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            656,
+            287
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4333571755d3dbfe84814bb9b190a9420094804a11470e2f4d65925bb365ddbc",
+      "sheet_sha256": "8714f097368836fc5ddd8be48d9e26548206f9358a945b7560cd693633752573"
+    },
+    "wm94@36": {
+      "drawing_id_sha256": "aea00abdef40a998e40a312fe39b53292799213a697155b3fd2b87173df6bbe8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            466,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            576,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            635,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            685,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            744,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            856,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            660,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            670,
+            175
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            670,
+            251
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "371d03f0de241f1393e1ae35bce729f36bfeccf922c72f61c212b7628868144c",
+      "sheet_sha256": "1deeb7fd9100c2f1690f5bee2fca53cef18e8d6b7bcdf209e89d97d1cf647bb2"
+    },
+    "wm94@37": {
+      "drawing_id_sha256": "b172543e742dcc1475a77160947368f6f78cb3533b93d55c8fb1c3e8dfaa3d77",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            485,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            560,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            633,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            696,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            770,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            844,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            665,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            666,
+            168
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d93c6515b57e590b338d305e461bee233007418e240b37283d3d908fbfb94ee0",
+      "sheet_sha256": "247ade18ca88be32d4c88187990af5ee74fdca6d96f80ef47b37f3d79ddd0d6a"
+    },
+    "wm94@38": {
+      "drawing_id_sha256": "616bfb5931a3148beb52accb4676178169647cf53a0c78ba55b1f3ad22b07983",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            534,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            587,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            639,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            683,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            736,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            788,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            662,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            651,
+            188
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8260ed1faa82cfba4703e46fc2bdf0f9d4134e5325748bd877a0c9a051dba9c2",
+      "sheet_sha256": "d96c18903a32ed66a004f47f8a59799967bc21b47a232fb346beeae108ae4dba"
+    },
+    "wm94@39": {
+      "drawing_id_sha256": "3d607b63a075e502d7244e440a37095cd73b32b354120a609915417be506723f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            462,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            571,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            630,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            680,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            739,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            848,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            655,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            658,
+            191
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            658,
+            261
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "805f95bd582494dc50d463f3dfd564baa60733cbf6ce092dbf048daa910fc08b",
+      "sheet_sha256": "ff8e46ba0b636bfa91ab3ee8657736ecf11df5403ac3244a66cfe9aa254dc8c5"
+    },
+    "wm94@41": {
+      "drawing_id_sha256": "50aaa127e5d3133c79a3017e5a131a0d64f913918dc836f2796dabd8db23bedf",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Northumberland. Plan, location key or utility. Score the printed drawing number, revision and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7527a1a84ae77fad95bc67d521bedcf95f7f6bf7847d7564c4499dd10a6cd85",
+      "sheet_sha256": "e7a9f98c970ec1cb43712af31cb14dd8e9d4785792a504232dee36adaa13fe67"
+    },
+    "wm94@42": {
+      "drawing_id_sha256": "82ede7d3c46247933b80aff0af95525187444b5fe9197aaa142f708f49a46c77",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            360,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            400,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            439,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            472,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            512,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            551,
+            491
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            456,
+            491
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d83d81cd5f0884af220bf288e90ce729d9832091a65d810db1de73972bf6e5aa",
+      "sheet_sha256": "672cdca31b33f47c06e089cddbc984dd370dff750a8c38ded82736a6d8bdd741"
+    },
+    "wm94@43": {
+      "drawing_id_sha256": "3bf51825625c51bacb72ab8898d42c45564643bfeb66ceb42066d102e7260b8f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            435,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            474,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            514,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            547,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            587,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            626,
+            684
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            531,
+            684
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "48fe0c78df750bbfbf4c794431004592ed5dd4273b0a4bded8f17a4a16fc514e",
+      "sheet_sha256": "0a0cdc126a5bfef92a5d65e2564992403c4a07afc05e3f4d52f5904df24ae710"
+    },
+    "wm94@44": {
+      "drawing_id_sha256": "33e4df4457bbd7e3a279f2b03897f569f43007863e4d8481057b64a272646efa",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            419,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            459,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            498,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            531,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            571,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            610,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            515,
+            638
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "41c473ffba96242bafb955da43692c37dccd6d89a5937913a14a5decb655a663",
+      "sheet_sha256": "72123b22a30163e809a9face077aac730e99f4ea615ed38b3f4c175d3fcc7b8a"
+    },
+    "wm94@45": {
+      "drawing_id_sha256": "3557f7a6d7736aa04b56dcc684450c0301dd330aa3b8e96e110b274826d55f4e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            330,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            370,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            409,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            442,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            482,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            521,
+            411
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            426,
+            411
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3c983073d9e9fa8d5c5277e49453dd1c4cb4b4a02478c947fc7e37352cb4d4f7",
+      "sheet_sha256": "24f05d40dce5d41e9d4a66a5fb77540fdcc66c78a909cf7078680db4a8bfb633"
+    },
+    "wm94@46": {
+      "drawing_id_sha256": "c21db6673f6495a017374692d7f2d2d7065065e6d8b80734e0c9f38fb99ede98",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            411,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            450,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            490,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            523,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            563,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            602,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            507,
+            641
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0bb030102a9c891313f9156a9ce9512fbf3c36a1b2c7fe0b371a3be0cb1838d8",
+      "sheet_sha256": "8500f25f547f67edc62cdfc2f17c56feae2844b7a5f5224de5edb9e791705752"
+    },
+    "wm94@47": {
+      "drawing_id_sha256": "26bc2f8b6a62752ab1f2962fcc9d93b522e33ef3306c166483a1d017b2d9e2f8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            397,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            436,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            476,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            509,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            548,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            588,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            492,
+            572
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fda04089158392670de259c6a78f6d8846f400b8fd848fe407cdd1961eff6118",
+      "sheet_sha256": "9de484fa4276bab6707d93ec7aea0e9087592d21cc19e0d2c8ee776c25e8693e"
+    },
+    "wm94@48": {
+      "drawing_id_sha256": "58dd6ee7978e0c8f52b821f667a4364ec138f08d2da7193490805882ad4801a9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            361,
+            375
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            399,
+            375
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            440,
+            375
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            473,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            511,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            552,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            457,
+            375
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "986abbb381aa2e44bce9f6b52325a7e666ad8b80654f2f63e3a59711f35a7ce7",
+      "sheet_sha256": "b2845284b57f024824151c68504124f485d409296f9ab6a9c32799a1d627208b"
+    },
+    "wm94@49": {
+      "drawing_id_sha256": "2431d652c3159e8e24be0f869175beccf9b090cd449b9c73fcf56f0768f4d405",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            364,
+            595
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            404,
+            595
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            443,
+            595
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            476,
+            594
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            516,
+            594
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            555,
+            594
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            460,
+            595
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3f5fd711cc9e3c8fec05d4f14e7fdf261e4844b3731c87b32baf5443423ceb96",
+      "sheet_sha256": "0e50fae5f07662ef5e2ca48330e8cc77bb43aed69a62da37399b78cfd646d72d"
+    },
+    "wm94@50": {
+      "drawing_id_sha256": "e4f6c2bc911d0166923aa8943f6039e84ddeb207380ac32fd05b5e021c6350c0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            331,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            368,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            410,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            452,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            490,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            531,
+            585
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "034d851689ad4b4fe01f3a6c8373710bcfcd981f2ad9cb2e942ce6b56cefcf53",
+      "sheet_sha256": "4c5ee01b8740f822db1c26ed03fdf2dc6dad5ad5e791be903ae5b3ada984dd1d"
+    },
+    "wm94@51": {
+      "drawing_id_sha256": "f5ce2d566d789ea19ae5940c44236488c6eab50484ba2cbf2af34dee5e1f9de5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            358,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            396,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            437,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            471,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            508,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            549,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            454,
+            631
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "618d92aea40c38dbf7e0407913f15122387d7cc6c1d8aedad1249425dfb53d38",
+      "sheet_sha256": "dca73485902322d0478d66aab783b69e19be37486d4c4c43e78def9b3e9815af"
+    },
+    "wm94@52": {
+      "drawing_id_sha256": "27c2ce799313b964629ddb2f6761bcface42d6c4bcbf3144689cced901e70a16",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            281,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            318,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            360,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            393,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            430,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            472,
+            345
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            377,
+            345
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dbe86ae2be087a3b5e036add21cc05bab9419622641a982aed017279300b7515",
+      "sheet_sha256": "017c3000f2c461c170869cdd7d00d551f116bed07c37723e05b08f1db87cdced"
+    },
+    "wm94@53": {
+      "drawing_id_sha256": "5133ccc3ae57a923220af9886d35c7d84e5f740caacee2b980c81aad7023174a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            413,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            448,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            482,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            511,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            546,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            580,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            497,
+            533
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "906cf6f307b3635b23e3d21d9c1b0a0096fa1aab44d78996c860e98de88a52ee",
+      "sheet_sha256": "b25fbe1ef489e873f446b30e2a3beca4edf364d2e387360c41ba4094485890ec"
+    },
+    "wm94@54": {
+      "drawing_id_sha256": "5d2b5022cd966283a4ef824f8f52a4bbe0c4f1e271b5cf41b750fa4ce0329af5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            376,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            414,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            455,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            488,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            526,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            567,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            472,
+            549
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "535c289e6b84f79f07713aa7ffeec02cc42993c14fa738894befac6466ce6191",
+      "sheet_sha256": "7a8125fbb338b6c8d430d6f974da86bdba2dc0139874cfc24845046242df54ef"
+    },
+    "wm94@55": {
+      "drawing_id_sha256": "80beb92746594f2c02c6a7ab4412d74781804df86d262367cae046a59849c120",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            394,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            431,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            473,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            516,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            553,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            595,
+            391
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d9c0fea307f810fc3f5e58bc0f04051932d734aad220dcd6716beb33356aa377",
+      "sheet_sha256": "2bb60150d42c6c32d5cbb89ec36136d5f6eb5b933d5c867b554382be1846d411"
+    },
+    "wm94@56": {
+      "drawing_id_sha256": "60bd10122002399481931a1966aa65ad4e91ebc42566296e040fd5a4e9265794",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            380,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            418,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            459,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            502,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            540,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            581,
+            691
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "76ede8f574721760f821a4324b8a6cdba95e0d150d6efddd0f2fe74ff82091b6",
+      "sheet_sha256": "2d3d63b90a977b52434fc67d09901ecbd0b5666083dfc1a212482c90edf02fe8"
+    },
+    "wm94@57": {
+      "drawing_id_sha256": "a870a40d21dc3b127e6b6231a8ff174f581df5ff361f7ef0c86e3f79b848872e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            408,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            445,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            487,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            529,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            567,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            608,
+            555
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "141ab9f8116c3ce798d5582d24903c7727bcd57a6622236a9b740b8713b093c0",
+      "sheet_sha256": "a09b63385406a14df13afebe1725d350ffcf602961929e67fff63bcf55800bff"
+    },
+    "wm94@58": {
+      "drawing_id_sha256": "4e5f8748b563cc3851b0e4f1342d5e395141c9c9f68f8ee90a9430ddaa8ff4b5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            416,
+            562
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            454,
+            562
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            562
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            538,
+            562
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            576,
+            562
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            617,
+            562
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1fba8afd4090a3a6e3fa0eadbd43b8e8385820401605bf76951448eb2b863f12",
+      "sheet_sha256": "b42be87f2402bcc02ae96592ace5a63d14f7c031e637a80e4666b8d340fb4eb3"
+    },
+    "wm94@59": {
+      "drawing_id_sha256": "0f22af243c1b2e0c093c211de3fa1dffc23a79ac86689cf952b84af2f81effa3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            420,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            458,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            499,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            532,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            570,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            611,
+            630
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            516,
+            631
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6c3fc130bccad2a92840993a59f259d5d0740f384e79cb0bc376cc1d81b5a14b",
+      "sheet_sha256": "89fcb69989838690f97a0f60aa6def1089a43bb100898710fbe795178c1970e4"
+    },
+    "wm94@60": {
+      "drawing_id_sha256": "229dd332299f8a2d5d1f691798da5de47dc04dace3c9381449f3e3b5dd3530e3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            536,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            585,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            635,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            676,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            726,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            775,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            656,
+            636
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a32fc00e71636c29d63dfa6dfa87096bbbccb21ab20bf8e218fcc366ce3cc000",
+      "sheet_sha256": "d37cc8d7ecf50c46b10bb0e2a87f2e774e1af7bd683de2c54a1120733fa4c3e5"
+    },
+    "wm94@61": {
+      "drawing_id_sha256": "0cf5da9364814a811c077b3baafbdedb6ba79cbd03607cdea64500e013608589",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            493,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10100",
+          "centre": [
+            559,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            625,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            650,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            675,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            746,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            817,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            663,
+            238
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            663,
+            295
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views. Also score the fixed carriageway, strip, reserve and hatching width in the upper existing or connector section. Exclude overall widths, utility strips and lane breakdowns.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "df8a7392c641587309e720bde282f2f9e96470a5d76fbae6653baee831e00827",
+      "sheet_sha256": "e8410b377a67269e0e6f8a9254411e6b954b9542a6b675c71a6df949c5c49384"
+    },
+    "wm94@62": {
+      "drawing_id_sha256": "25a21b362a6ed0151b002500f74c1e03e8dddd38c7184295173f7dd47cf86210",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            652,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            677,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            701,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            738,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            754,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            778,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            715,
+            434
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2b66394e63a0c58a774d2f7cacab2b88fc0bd392eb5381bbb599f48ea682d95b",
+      "sheet_sha256": "e62faf23688bcd316acd6570ce8c57fcd4332cf67235533906fabb7d1e526bdc"
+    },
+    "wm94@63": {
+      "drawing_id_sha256": "1d15e9513d6f26cf7b1cf9b674d00a4b7b4b9decdac070e1143d7628b93ea0fe",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            516,
+            435
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            566,
+            435
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            615,
+            435
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c8c6f57481dc2085b989041d6e84d5bfe852b795dc282ab811958205148fdef9",
+      "sheet_sha256": "e131c6a76bdb87780adfced0b909bbc7e087b5d198c38950ac206d133d42afa8"
+    },
+    "wm94@64": {
+      "drawing_id_sha256": "6ee10f549fb6a1e2f040956e8b8688aac873a526c7e5312e445f2ecd2cc178b4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            379,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            429,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            478,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            519,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            569,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            618,
+            633
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            499,
+            633
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "29e1166fcaab732a1615ba0ca9d38e886c0da648a7416be1484c8a664e8b57e2",
+      "sheet_sha256": "de450c83f175b76a1476603a6b2383e04f628facfaeb6914d7beed2364f40fc8"
+    },
+    "wm94@65": {
+      "drawing_id_sha256": "ce0e6ed0b49ae366af7baf957597c15b791481aec8da2f704223c8d7e1b4899b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            342,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            389,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            440,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            482,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            529,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            581,
+            389
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            462,
+            389
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c1e32d3ab0ab429318abfc2898f4bb2a563f8ad75dcf72de44f3e0465b1608ee",
+      "sheet_sha256": "5b7754db8512c6a1ba08e0e76dafbd6a89c7bc1e99ace9874f8d43c33c592a86"
+    },
+    "wm94@66": {
+      "drawing_id_sha256": "ab395be53ef5e61802e2c09a0bc3e661b65d42daa0f0db296e7b3a0ea3b220b4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            363,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            410,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            462,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            516,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            563,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            614,
+            406
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cf206516e5b12dab42ed26b4ebc8bb15847a9bc759f0f35b589f10c6ba984bad",
+      "sheet_sha256": "870d8a71db42832e0bb542531753c6d5980adc06fc16156cb888573300b5ee6c"
+    },
+    "wm94@67": {
+      "drawing_id_sha256": "db787b37bbe538edea2ad84efa9d471dab874c90834af5d7bbeead1a461f591d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            413,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            463,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            512,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            568,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            617,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            666,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            540,
+            397
+          ]
+        }
+      ],
+      "note": "A1 Northumberland. Last main A1 cross-section on the page. Fixed widths of main carriageways, adjoining hard strips and central reserve. Exclude tapers, variable widths, verges, dimensions above the row and other views.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ce66c1d69e42723d4e634a4707320aca734a072030fbb1f3396a6644e902f6bd",
+      "sheet_sha256": "ab4b3a14b581c5e8cec045d0d23f4cd0cb3ef2b1093c5ea1a0fa6cf7a5dda7af"
+    }
+  }
+}

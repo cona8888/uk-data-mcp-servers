@@ -47,6 +47,13 @@ HOSTS = {
     "shared": {SOURCE},
     "railway": {"nationalhighways.disclosurelog.co.uk"},
     "ferry": {"dot.alaska.gov"},
+    "lockstrips": {SOURCE},
+    "lockmark": {
+        "www.queenelizabetholympicpark.co.uk",
+        "www.north-herts.gov.uk",
+        "planningregister.cherwell.gov.uk",
+        "www.wandsworth.gov.uk",
+    },
     "lockcrossing": {SOURCE},
     "locktitle": {SOURCE, "assets.publishing.service.gov.uk"},
     "lockdetail": {
@@ -72,6 +79,8 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
+    "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
     "locktitle": "0d258ef68e4fcae28abd391202cd5ec515d509b35b895893ddb6183f9a5d2090",
     "lockdetail": "28b8433b802f3d468bf2bbf7f4f620ea16b7a9de13dc74ade1be0dd4c370f8a7",
@@ -100,7 +109,8 @@ CASES = (*DEVELOPMENT, *NEW, *CONTROLS)
 SCHEMES = ("locklong", "lockroad", "lockroute")
 FOLLOW_UP = (*SCHEMES, "lockcivil")
 TRANSFER = ("lockcrossing", "locktitle", "lockdetail")
-RESERVED = (*FOLLOW_UP, *TRANSFER)
+EXTRA = ("lockstrips", "lockmark")
+RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -237,7 +247,8 @@ def samples(case, cache, fetch=False):
 async def run(case, cache, fetch=False):
     check_selection()
     require(
-        runner.installed() in {"microfilm", "sheets", "sections", "profiles", "elevations"},
+        runner.installed()
+        in {"microfilm", "sheets", "sections", "profiles", "elevations", "spans"},
         "Use one of the paired readers",
     )
     version = reserve.identity()

@@ -1,0 +1,241 @@
+{
+  "files": {
+    "asbuilt38x2": {
+      "url": "https://www.queenelizabetholympicpark.co.uk/sites/default/files/attachments/16-121.%20H16%20contamination%20examination%20Annex%20D_0.pdf",
+      "bytes": 4020648,
+      "total": 5,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "b74292dccbf63679cbd014a5e18343b6f222fd7cf4fa3432b93d3fde22884362",
+      "text_layer": false,
+      "group": "park",
+      "known_project": true
+    },
+    "built35x14": {
+      "url": "https://www.north-herts.gov.uk/sites/default/files/2025-04/CD2.91%20Transport%20Note%20September%202021.pdf",
+      "bytes": 2188338,
+      "total": 14,
+      "pages": [
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "35355ffd0db6a7833311d59440b1f5becbd4db6ca2617fae56c8c99c17c30bb3",
+      "text_layer": true,
+      "group": "baldock",
+      "known_project": false
+    },
+    "locked142x7": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=19592-AMBR-5-SK009-C+Flood+Routing+Plan.pdf&imageId=176198&isPlan=True&module=PLA&planId=166198&recordNumber=164242",
+      "bytes": 1853512,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "9d79ac63e80ae87d81038f69f80d02ff50fe059c720162efabc8414f14209137",
+      "text_layer": true,
+      "group": "ambrosden",
+      "known_project": false
+    },
+    "british37x14": {
+      "url": "https://www.wandsworth.gov.uk/media/0fydhx0l/2020_2837_bradmead.pdf",
+      "bytes": 536661,
+      "total": 5,
+      "pages": [
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "3f6efffe2eb974598df8daed34ca265fbe6e2369352ebc4ec2f3df4636c19f54",
+      "text_layer": true,
+      "group": "palmerston",
+      "known_project": false
+    },
+    "public36x43": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=Z9A8409Y20-DID-XX-STG301GEO005-XX-DR-C-005011-DRAINAGE+LAYOUT-G00400-XX-XX.pdf&imageId=151726&isPlan=True&module=PLA&planId=141726&recordNumber=162151",
+      "bytes": 4253284,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "71a88ba5e0d8eadd5063231f124ba345308f4e3c9fa24a66ccb2674c053b0898",
+      "text_layer": true,
+      "group": "bicester",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "asbuilt38x2@1": {
+      "drawing_id_sha256": "b749f103917dc653ee6d77ba5212e59e8eec685f081f647cdf363912337b6321",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            978,
+            935
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Olympic Park remediation. Raster. Explicit AS BUILT in the Status cell and in the enabling works title. Score the status cell location. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "render_sha256": "872cb9a3009b7032e2e9d309e85b1456d0798bb55f515c964eb85aaa7e67af50",
+      "sheet_sha256": "a59b56a0d6c12a1c05e82a7ed9fe0a5554cb1f0b4277a714735022d0d378cfd6"
+    },
+    "asbuilt38x2@2": {
+      "drawing_id_sha256": "972afae73712755bae531bfdfd4841f58bb758e70566081224d8d39ef2112d45",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Olympic Park remediation. Different status from the preceding as-built sheet. The purpose is Final. Isolate the sheet and use its own number, status and revision.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "cd28aabd26d62fa5a6258a952abd4a2ef3ca3b7c7a4df2946efc875c8cda8280",
+      "sheet_sha256": "6fdde9118146ed59ba69f64ee98c6878b4bf6aded1cef7ce238d03edbdb9d01b"
+    },
+    "asbuilt38x2@3": {
+      "drawing_id_sha256": "f80357f4dfba60c3d1b7ed57443c6b2d9cfa9edd91db6b29c3f8f332026fffbc",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Olympic Park remediation. Different status from the preceding as-built sheet. The purpose is Final. Isolate the sheet and use its own number, status and revision.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "0bb99b0a07994425237f84fffeef525f9b8742be3949011677857005b117bc02",
+      "sheet_sha256": "53f706ef37a804e8f3d04f89f6578cb8757719596e3154a35bcba8e8c8d8f6b2"
+    },
+    "asbuilt38x2@4": {
+      "drawing_id_sha256": "f4fc25525a006ed76d95fb934bc171ab17cd9bf59faa90b1ce57f69bd033d065",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Olympic Park remediation. Different status from the preceding as-built sheet. The purpose is Final. Isolate the sheet and use its own number, status and revision.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "62a25e08cd03fdaf4cb951faa3f9d5dd2f414b78c582b16cdb5ce7c1d003ff2e",
+      "sheet_sha256": "9e5b51ae358a2f4691301a97a96fbf21d72935f6ee53c83c1c1c65aba24e0786"
+    },
+    "asbuilt38x2@5": {
+      "drawing_id_sha256": "78abb9a78f9bdf6808f9121399673d4ca5449d2aa145a84f4fc7269983088286",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Olympic Park remediation. Different status from the preceding as-built sheet. The purpose is Final. Isolate the sheet and use its own number, status and revision.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "ce7ebeea9181e7a54a39fa25cfaa9ba16e21001b012bf458851184298b49aa91",
+      "sheet_sha256": "cb76537f436e4ca11f80c6406ccba8744323069f9592ab48c64ba4a8c072cf20"
+    },
+    "built35x14@8": {
+      "drawing_id_sha256": "5167cdf44cec45dfd903d25d17d04461c67429074a8975c935c1b201eca4feb2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Royston Road. As Built box is empty. For Information is ticked. Treat a full stop under Rev as blank. Score the drawing number alone, excluding the scheme and sheet.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "88d5de3910a9ade699d912319a693778eded560bdde172ffe2c85dec07406aab",
+      "sheet_sha256": "86745d5f60db33ac089416449cb5f53c538ad057127af17c5de35102adf0141f"
+    },
+    "locked142x7@1": {
+      "drawing_id_sha256": "0275e67a7f19b564fd9ee92abb2f9bba95fd768b627348e535c58ee78496c468",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Flood routing plan. Preliminary is selected. As Built is an empty tick box. Title and status only.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "6112a58ad89a63a2c7bf05a94fb420335c45f0c1b9a5510ece0e842d314a67ca",
+      "sheet_sha256": "9d79ac63e80ae87d81038f69f80d02ff50fe059c720162efabc8414f14209137"
+    },
+    "british37x14@5": {
+      "drawing_id_sha256": "5a96acc64c72c5b2b890cf2855d036cacc054d61a360be4da12c1fa47dc0b480",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Stopping up plan. Information and approval boxes ticked, As Built empty. Keep the three dots in the Rev box unassigned. Exclude Scheme Ref.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "d3ab5ebf71735e8ce32a793c40da568a3c1050d35ba89900281c41c7f259fdf8",
+      "sheet_sha256": "d04a2f0bee032d6d5abe40f92a7125f64e03a69284f2ca273e4bbcac375150e1"
+    },
+    "public36x43@1": {
+      "drawing_id_sha256": "8ac3390acf2a384cc3f0cfec72841f11c9196c07351ea40f5f6edefb3b9e00f0",
+      "revision_sha256": "12754373b28abdbee8c79cc020264cdb3c756fc07e3d7a2d9aef6d8e8c53ff53",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            961,
+            931
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            897,
+            744
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Drainage layout. A6 As Built and matching current revision. Score full wrapped document reference with the printed space. The note distinguishes reported survey positions from design information. Status alone gives no confirmation of levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6d5ccd57c1e0398e59ae5a2046d578e381d7ad250dc98fa569caba5e93b40932",
+      "page_bytes": 4253284,
+      "pdf_sha256": "71a88ba5e0d8eadd5063231f124ba345308f4e3c9fa24a66ccb2674c053b0898",
+      "review_input": "mono",
+      "sheet_sha256": "febf93041219c4dc5aefa707c672b92f7ccb04ec42243ffa6c1105fb2817c817"
+    }
+  }
+}

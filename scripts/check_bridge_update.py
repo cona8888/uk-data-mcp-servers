@@ -41,6 +41,8 @@ PROFILES = "1edb3c62ab8bc2fa8a5433503962b319f465a183"
 PROFILES_READER = "9e127e53cb57f3aaf48590888c692a4992f953c50c6b94fff58d18d3b32494e4"
 ELEVATIONS = "f4998c59d272747a271e6f019d78c80d35740413"
 ELEVATIONS_READER = "9d63f6d41b911c81e97adc8fcbe4fa37cdfa250829ef85f5b5d49abc6a711dd9"
+SPANS = "78477258e685861323681978f509b98d37d528ed"
+SPANS_READER = "b43034aefd5a910541d0b6c3d83f4f9c859e832d557e00e794124e6e54063d84"
 FOOTER = "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
@@ -58,6 +60,7 @@ def identity(
     sections=False,
     profiles=False,
     elevations=False,
+    spans=False,
 ):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
@@ -73,6 +76,7 @@ def identity(
                 sections,
                 profiles,
                 elevations,
+                spans,
             )
         )
         <= 1,
@@ -86,7 +90,7 @@ def identity(
         expected, revision = HISTORICAL_READER, HISTORICAL
     if microfilm:
         expected, revision = MICROFILM_READER, MICROFILM
-    if sheets or sections or profiles or elevations:
+    if sheets or sections or profiles or elevations or spans:
         from uk_data_mcp import _archive_worker
 
         expected, revision = (SECTIONS_READER, SECTIONS) if sections else (SHEETS_READER, SHEETS)
@@ -94,6 +98,8 @@ def identity(
             expected, revision = PROFILES_READER, PROFILES
         if elevations:
             expected, revision = ELEVATIONS_READER, ELEVATIONS
+        if spans:
+            expected, revision = SPANS_READER, SPANS
         content = Path(_archive_worker.__file__).read_bytes().replace(b"\r\n", b"\n")
         require(scan.nh.digest(content) == FOOTER, "Changed sheet footer reader")
     support = (
@@ -106,6 +112,7 @@ def identity(
         or sections
         or profiles
         or elevations
+        or spans
         else SUPPORT
     )
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
@@ -127,6 +134,7 @@ async def run(
     sections=False,
     profiles=False,
     elevations=False,
+    spans=False,
 ):
     require(case in CASES, "Unknown reader check")
     selected = dict(
@@ -139,6 +147,7 @@ async def run(
         sections=sections,
         profiles=profiles,
         elevations=elevations,
+        spans=spans,
     )
     version = identity(**selected)
     if case in STANDARD:
@@ -168,6 +177,7 @@ def main():
     stage.add_argument("--current", action="store_true", help="Require the archive reader")
     stage.add_argument("--microfilm", action="store_true", help="Require the microfilm reader")
     stage.add_argument("--sheets", action="store_true", help="Require the sheet and section reader")
+    stage.add_argument("--spans", action="store_true", help="Require the span label reader")
     stage.add_argument("--elevations", action="store_true", help="Require the elevation reader")
     stage.add_argument("--profiles", action="store_true", help="Require the plotted profile reader")
     stage.add_argument(
@@ -204,6 +214,7 @@ def main():
                 sections=options.sections,
                 profiles=options.profiles,
                 elevations=options.elevations,
+                spans=options.spans,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:
