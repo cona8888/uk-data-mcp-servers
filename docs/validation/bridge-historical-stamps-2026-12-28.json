@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"876012a23babbc187aefed09aad4b8ceb0a840de98795bbd998053652a9b2205","changes":{"more-27-3@30":{"set":{"hint_only":false,"issues":["worker_stopped"],"status":"stopped"}},"r3-c0@42":{"set":{"issues":["verify_title_block"]}}},"result":"1c85ea2cdac1f2271dd10172be8e7e79a86a81e92df4bc1dc6e5d4ecda7577ed"}
+}
