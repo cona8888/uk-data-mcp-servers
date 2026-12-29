@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"f101b29154d846849465749061cc3a204243489f81c9a0b55b38f9efd75ffcc4","changes":{"more-27-3@30":{"set":{"issues":["check_stamp_text","no_supported_labels","no_text","ocr_detail_limit","ocr_no_title_block","ocr_time_limit"],"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}},"more-48-5@50":{"set":{"issues":["check_cad_text_limit","no_supported_labels"]}}},"result":"6d933600396185f02e8af059d6e415d47c2e3e2ccaa0503b3446ad93b957a581"}
+}
