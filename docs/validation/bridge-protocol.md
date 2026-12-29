@@ -507,6 +507,13 @@ interruption comparison with `--host` to check saved grades against the
 corresponding completed groups. This diagnostic depends on the saved
 log and original receipts. It is separate from the paired stop checks.
 
+A subsequent client update interrupted one **development** diagnostic
+after 42 of 88 inputs had printed grades. The other completed jobs were
+retained. All 42 [partial grades](bridge-diagnostic-interruption-2026-12-29.json)
+matched the [completed 88-input repeat](bridge-release-2026-12-27.json).
+The earlier and final reader runs were separate. The two interruptions
+are excluded from worker failure counts.
+
 Use the current environment from the short example and make eight more
 environments. These examples use POSIX executable paths. On Windows
 use `..\gw-before\Scripts\python.exe` and `..\gw-trial\Scripts\python.exe`.

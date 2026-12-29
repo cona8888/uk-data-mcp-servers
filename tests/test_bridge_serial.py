@@ -1,5 +1,6 @@
 """No automatic recovery claims based on substituted retries or different sheets."""
 
+import hashlib
 from copy import deepcopy
 
 import pytest
@@ -8,6 +9,22 @@ from scripts import compare_bridge_interruptions as interruptions
 from scripts import compare_bridge_serial as serial
 
 u, c = serial.u, serial.c
+
+
+def test_interrupted_development_diagnostic_logged_grades_match_the_full_repeat():
+    path = c.EVIDENCE / "bridge-diagnostic-interruption-2026-12-29.json"
+    assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == (
+        "89e7d130fee68a4355918a85e0b43138370ca36c287777989fb7618426a14ddf"
+    )
+    log = c.read(path)
+    run = c.read(c.EVIDENCE / serial.full.OUTPUT)["control"]["stops"]
+    assert log["reader_sha256"] == run["reader_sha256"]
+    assert not log["changed_grades"]
+    assert sum(map(len, run["sets"].values())) == 88
+    assert sum(map(len, log["interrupted"].values())) == 42
+    for case, scores in log["interrupted"].items():
+        for key, grade in scores.items():
+            assert grade == run["sets"][case][key]["score"]
 
 
 def test_host_log_scores_are_separate_from_stop_counts():
