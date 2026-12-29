@@ -74,7 +74,9 @@ register proposals on hold. Inspecting a sheet never accepts work.
    A planning application number can repeat across many sheets. Look below
    the frame for the individual drawing number and compare it with the
    controlled register. The browser and command-line example flag common
-   application formats. Raw MCP clients should check for these separately.
+   application formats and possible repetitions of a revision suffix
+   such as `-P01`. Keep the printed candidate until the issue and number
+   are confirmed. Raw MCP clients should check for these separately.
 3. Choose **Locate on sheet** beside a figure or possible mark. Compare it
    with the original, including its units, witness lines and adjacent notes.
    If the label or units are unclear, keep the reading open.
@@ -97,7 +99,7 @@ Look for the **AS CONSTRUCTED** mark and compare the suffix on
 (50, 40 and 60 mm) and a 175 mm kerb height. Follow the leaders to
 their details before using them. The revision remains open.
 
-Single-page inspection accepts PDFs up to 48 MiB and 500 pages if the
+Single-page inspection accepts unencrypted PDFs up to 48 MiB and 500 pages if the
 isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the
 full file open to check other sheets, issue history and qualifications.
 

@@ -75,12 +75,27 @@ def shared_reference(value):
     )
 
 
-def check_page_number(value):
+def repeated_revision(value, revision):
+    """Prompt a check of a possible joined issue without stripping a real suffix."""
+    if not isinstance(value, str) or not isinstance(revision, str):
+        return False
+    issue = revision.strip().upper()
+    if not re.fullmatch(r"[A-Z]{1,2}[0-9]{1,3}(?:\.[0-9]{1,2})?", issue, re.ASCII):
+        return False
+    return value.strip().upper().endswith(("-" + issue, "_" + issue, "/" + issue))
+
+
+def check_page_number(value, revision=None):
     """Flag a possible multi-sheet application code without changing the underlying reading."""
     if shared_reference(value):
         print(
             "Possible shared planning application reference. Check the individual drawing number "
             "below the frame and in the owner's register."
+        )
+    if repeated_revision(value, revision):
+        print(
+            "The number ends with the reported revision. Check both title cells and "
+            "the register before keeping or removing the suffix."
         )
 
 
@@ -147,7 +162,7 @@ def show(doc):
         print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
         if cells := doc["title"]:
             issue = cells["revision"] or "unresolved"
-            check_page_number(cells["drawing_id"])
+            check_page_number(cells["drawing_id"], cells["revision"])
             print(f"Drawing  {cells['drawing_id']}  Revision  {issue}  {cells['bbox']}")
         for n, d in enumerate(doc["dimensions"], 1):
             print(
@@ -171,7 +186,11 @@ def show(doc):
     for key in ("drawing_id", "revision", "document_type"):
         field = doc["fields"].get(key, {})
         if key == "drawing_id" and field.get("state") == "candidate":
-            check_page_number(field.get("value"))
+            issue = doc["fields"].get("revision", {})
+            check_page_number(
+                field.get("value"),
+                issue.get("value") if issue.get("state") == "candidate" else None,
+            )
         value = ascii(field["value"]) if field.get("state") == "candidate" else "check manually"
         print(f"{key:16} {value}")
     for hint in doc["stamp_hints"]:
@@ -260,6 +279,8 @@ async def review_page(pdf, page, digest):
     }
     if shared_reference(candidates.get("drawing_id")):
         flags.add("check_individual_number_below_frame")
+    if repeated_revision(candidates.get("drawing_id"), candidates.get("revision")):
+        flags.add("check_revision_suffix")
     record.update(
         status=doc["status"],
         parser=doc["parser"],
@@ -312,7 +333,9 @@ async def review_pages(path, pages, folder):
             print(f"Page {page} stopped during {record['stage']}. Inspect the source.", flush=True)
         else:
             print(f"Page {page}  {record['status']}  {record['figures']} figures", flush=True)
-            check_page_number(record["candidates"].get("drawing_id"))
+            check_page_number(
+                record["candidates"].get("drawing_id"), record["candidates"].get("revision")
+            )
         if record.get("warnings"):
             print("Review flags   " + ", ".join(record["warnings"]), flush=True)
     print(f"{len(pages)} requested, {stopped} stopped. Verify all results on the original.")

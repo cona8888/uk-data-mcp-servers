@@ -10,14 +10,20 @@ From a checkout of this repository with Python 3.11 or newer, run
 python -m pip install .
 python scripts/compare_bridge_microfilm.py
 python scripts/compare_bridge_serial.py
+python scripts/compare_bridge_interruptions.py --summary
 python scripts/compare_bridge_interruptions.py
 python scripts/compare_bridge_interruptions.py --host
 python scripts/compare_archive_marks.py --plot-retest
 python scripts/bridge_results.py --out output/bridge-results.html
 ```
 
-After installation these commands work offline without Tesseract. The
-[comparator](../../scripts/compare_bridge_microfilm.py) prints counts. For
+After installation these commands work offline without Tesseract.
+Use `--summary` on the interruptions script for a short table of
+the 5,693 paired inputs and the 251 selected repeats. It checks every
+saved panel, counting cases by set and sheet. A stop can affect both
+calls on a sheet. The totals count it once. The full JSON also includes
+`all_inputs` with separate extraction, assurance and warning counts.
+The [comparator](../../scripts/compare_bridge_microfilm.py) prints counts. For
 example, `1>25/26` means one match before and 25 after, on the same 26
 eligible pages. Add `--json` for individual fields, methods, gains,
 losses, warnings, unassigned figures and breakdowns.

@@ -37,6 +37,38 @@ def failed(row):
     return row["status"] == "stopped" or not row["queries"]
 
 
+def all_inputs(panels):
+    """Count every first attempt once per set, including copies and the four copier controls."""
+    sides = ({}, {})
+    for case, pair in panels.items():
+        p.paired(*pair)
+        for combined, rows in zip(sides, pair, strict=True):
+            combined.update({(case, key): row for key, row in rows.items()})
+    return {
+        "calls": [dict(c.totals(rows)) for rows in sides],
+        "paired": full.changes(*sides),
+    }
+
+
+def print_summary(report):
+    """Distinguish the full batches from the smaller, failure-selected repeats."""
+    print("Input group                      Inputs     Stops    Time limits")
+    print("                                          old / new   old / new")
+    subsets = report["interrupted"]["all"]
+    for label, stage in (
+        ("All paired inputs", report["all_inputs"]),
+        ("Affected inputs in the batch", subsets["first"]),
+        ("Same inputs, one at a time", subsets["serial"]),
+    ):
+        before, after = stage["calls"]
+        print(
+            f"{label:32} {before['inputs']:6,}  "
+            f"{before['affected_inputs']:4} / {after['affected_inputs']:<4} "
+            f"{before['time_limited']:4} / {after['time_limited']}"
+        )
+    print("A returned result can still be incomplete. Repeats never replace batch results.")
+
+
 def selection(panels, repeated):
     """Use the union of interruptions, never only a favourable direction of change."""
     chosen = {}
@@ -312,7 +344,13 @@ def compute(source=c.EVIDENCE, *, runs=None, output=None):
             c.save(output / OUTPUT, receipt)
     else:
         require(saved == receipt, "Changed diagnostic evidence")
-    return report
+    # This additional count comes from the full, verified first-run panels.
+    # Keep the original diagnostic receipt reproducible byte for byte.
+    totals = all_inputs(panels)
+    retries = report["interrupted"]["all"]["first"]
+    for batch, retried in zip(totals["calls"], retries["calls"], strict=True):
+        require(batch["affected_inputs"] == retried["affected_inputs"], "Incomplete retry set")
+    return {**report, "all_inputs": totals}
 
 
 def main():
@@ -322,6 +360,7 @@ def main():
     group.add_argument("--out", type=Path, help="Run with the installed reader and save a new file")
     group.add_argument("--runs", type=Path, help="Read fresh before.json and microfilm.json")
     group.add_argument("--host", action="store_true", help="Audit the separate host interruption")
+    group.add_argument("--summary", action="store_true", help="Show batch and individual stops")
     parser.add_argument("--cache", type=Path, default=scan.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--save", type=Path, help="Save verified paired differences")
@@ -330,6 +369,8 @@ def main():
         parser.error("Use --fetch with --out or --save with --runs")
     if args.host:
         print(json.dumps(host(args.source), indent=2))
+    elif args.summary:
+        print_summary(compute(args.source))
     elif args.out:
         if args.out.exists():
             parser.error("Use a new output path")

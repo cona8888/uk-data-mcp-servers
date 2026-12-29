@@ -298,6 +298,27 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
   assert.match(n.sources.textContent,/across 75.1%/);
 });
 
+test("A repeated revision prompts verification without silently shortening a drawing number",async()=>{
+  for (const [value,revision,state,flag] of [
+    ["PLAN-011-P01","P01","candidate",true],
+    ["PLAN-011_P01.02","p01.02","candidate",true],
+    ["PLAN-011/AB2","AB2","candidate",true],
+    ["PLAN-011-P01","P02","candidate",false],
+    ["PLAN-011-P01","P01","ambiguous",false],
+    ["PLAN-011P01","P01","candidate",false],
+    ["PLAN-011/AB","AB","candidate",false]
+  ]) {
+    const {n,mode}=await harness({...drawing,fields:{
+      drawing_id:{state:"candidate",value,occurrences:[{page:1,raw:value}]},
+      revision:{state,value:revision,occurrences:[{page:1,raw:revision}]}
+    }});
+    await mode("extract");
+    await n["try-faded"].click();
+    assert.equal(n.sources.textContent.includes("Check sheet number"),flag);
+    assert.equal(n.sources.textContent.includes("ends with the reported revision"),flag);
+    assert.ok(n.sources.textContent.includes(value));
+  }
+});
 test("A shared application reference stays visible without presenting it as the sheet number",async()=>{
   for (const [value,shared] of [["AA100002/APP/2.10",true],["tr123456 / app / 3.1/A-01",true],
     ["TR123456/APPROVED/31",false],["X-TR123456/APP/3",false]]) {

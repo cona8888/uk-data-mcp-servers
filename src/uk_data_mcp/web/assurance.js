@@ -247,6 +247,17 @@
   function possibleApplication(value) {
     return typeof value === "string" && /^[A-Z]{2}\d{6}\s*\/\s*APP\s*\/\s*\d+(?:\.\d+)*(?:\/[A-Z0-9.-]+)?$/i.test(value.trim());
   }
+  const suffixNote = "The number ends with the reported revision. Check both title cells and the register before keeping or removing the suffix.";
+  function repeatedRevision(value, revision) {
+    if (typeof value !== "string" || typeof revision !== "string") return false;
+    const issue = revision.trim().toUpperCase(), number = value.trim().toUpperCase();
+    return /^[A-Z]{1,2}[0-9]{1,3}(?:\.[0-9]{1,2})?$/.test(issue) &&
+      ["-", "_", "/"].some(sep => number.endsWith(sep + issue));
+  }
+  function checkNumber(fields) {
+    return fields.revision?.state === "candidate" && fields.drawing_id?.state === "candidate" &&
+      repeatedRevision(fields.drawing_id.value, fields.revision.value);
+  }
   function readingSummary(doc) {
     const list = make("dl", undefined, "reading-summary");
     const add = (caption, value, target, attention = false) => {
@@ -262,10 +273,10 @@
     };
     for (const [name, key] of [["Drawing number", "drawing_id"], ["Revision", "revision"]]) {
       const field = doc.fields[key];
-      const shared = key === "drawing_id" && possibleApplication(field?.value);
-      const single = field?.state === "candidate" && (shared ? "Check sheet number" : field.value);
+      const check = key === "drawing_id" && (possibleApplication(field?.value) || checkNumber(doc.fields));
+      const single = field?.state === "candidate" && (check ? "Check sheet number" : field.value);
       add(name, single || (field?.state === "ambiguous" ? "Conflicting values" : "Check original"),
-        field?.occurrences?.length && "reading-" + key, shared || !single);
+        field?.occurrences?.length && "reading-" + key, check || !single);
     }
     const type = doc.fields.document_type;
     const hints = doc.stamp_hints?.length;
@@ -303,6 +314,7 @@
         id?.occurrences?.some(hit => possibleApplication(hit.normalised) || possibleApplication(hit.raw))) {
       source.append(make("p",applicationNote,"exception"));
     }
+    if (checkNumber(doc.fields)) source.append(make("p",suffixNote,"exception"));
     const warnings = new Map();
     for (const {problem, page} of doc.problems) {
       if (!warnings.has(problem)) warnings.set(problem, new Set());
@@ -810,6 +822,7 @@
       const card = row(make("strong", title),locate("Number",title,doc.title.bbox,doc.title.rotate_ccw),
         locate("Revision",title,doc.title.revision_bbox,doc.title.rotate_ccw));
       if (possibleApplication(doc.title.drawing_id)) card.append(make("p",applicationNote,"exception"));
+      if (repeatedRevision(doc.title.drawing_id,doc.title.revision)) card.append(make("p",suffixNote,"exception"));
       if (doc.title.format === "components") card.append(make("small",
         "Joined from two printed rows. Check separators and all components."));
       readings.append(card);

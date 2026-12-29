@@ -284,9 +284,13 @@ eight from complete drawing sets and 201 further cases.
 | Time warning when read individually | 0 | 0 |
 
 The earlier reader still stopped on `release/rs-z2-3@32` and
-`stamps/aux-202@100`. The revised reader completed both. The revised
-stamp sheet that had stopped in the batch returned a review warning on
-repeat. Its stamp remained unverified. The large batch difference
+`stamps/aux-202@100`. The revised reader completed both using PDF
+text with rendering limits. It read the second title correctly. On the
+first, it included `P01` at the end of the number as well as in the
+revision field. This counts as a wrong pair. The interface now flags
+such suffixes without altering either field. The stamp sheet that had
+stopped in the revised batch returned a possible mark on repeat.
+Its status remained unverified. The large batch difference
 cannot be attributed to the software alone. Concurrency, image limits
 and timing affect the result. This repeat targets difficult cases and
 does not estimate failure rates for a new project.

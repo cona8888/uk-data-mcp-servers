@@ -129,6 +129,51 @@ def test_warn_when_an_application_number_could_cover_more_than_one_sheet(reading
     assert ("below the frame" in capsys.readouterr().out) is warning
 
 
+@pytest.mark.parametrize(
+    "identifier,issue,warning",
+    [
+        ("PLAN-011-P01", "P01", True),
+        ("PLAN-011_P01.02", "p01.02", True),
+        ("PLAN-011/AB2", " AB2 ", True),
+        ("PLAN-011-P01", "P02", False),
+        ("PLAN-011P01", "P01", False),
+        ("A34/AB", "AB", False),
+        ("PLAN-011-P01", None, False),
+    ],
+)
+def test_warn_about_repeated_revision_without_changing_either_field(
+    identifier, issue, warning, capsys
+):
+    read_drawing.check_page_number(identifier, issue)
+    assert ("ends with the reported revision" in capsys.readouterr().out) is warning
+
+
+@pytest.mark.asyncio
+async def test_serial_read_preserves_both_candidates_and_marks_repeated_issue(monkeypatch):
+    data = b"test"
+    sha = hashlib.sha256(data).hexdigest()
+    fields = {"drawing_id": "EXAMPLE-077-P01", "revision": "P01"}
+
+    async def extract(sheet):
+        return {
+            "status": "ok",
+            "kind": "asset_drawing_extraction",
+            "sha256": sha,
+            "page_count": 1,
+            "parser": "test",
+            "fields": {k: {"state": "candidate", "value": v} for k, v in fields.items()},
+            "problems": [],
+            "stamp_hints": [],
+            "dimensions": [],
+        }
+
+    monkeypatch.setattr(read_drawing, "isolate_page", lambda *a, **kw: (data, {"pages": 1}))
+    monkeypatch.setattr(read_drawing, "extract", extract)
+    saved, csv = await read_drawing.review_page(data, 1, sha)
+    assert saved["review_required"] and saved["warnings"] == ["check_revision_suffix"]
+    assert saved["candidates"] == fields and csv is None
+
+
 def test_print_conflict_without_returning_a_dimension(capsys):
     read_drawing.show(
         {

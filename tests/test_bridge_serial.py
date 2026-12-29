@@ -103,8 +103,24 @@ def test_diagnostic_excludes_extra_runs_and_incompatible_reviews():
         interruptions.matrix({}, {"before": {"trial27": {}}, "microfilm": {}})
 
 
-def test_replayed_interruptions_still_count_both_calls():
+def test_replayed_interruptions_still_count_both_calls(capsys):
     result = interruptions.compute()
+    totals = result["all_inputs"]
+    for key, expected in [
+        ("inputs", [5693, 5693]),
+        ("affected_inputs", [250, 1]),
+        ("time_limited", [0, 749]),
+        ("extraction_stops", [225, 1]),
+        ("assurance_stops", [237, 1]),
+    ]:
+        assert [x[key] for x in totals["calls"]] == expected
+    assert totals["paired"]["new_stop"] == 1 and totals["paired"]["recovered"] == 250
+    repeats = result["interrupted"]["all"]["serial"]["calls"]
+    assert [(v["inputs"], v["affected_inputs"]) for v in repeats] == [(251, 2), (251, 0)]
+    interruptions.print_summary(result)
+    rendered = " ".join(capsys.readouterr().out.split())
+    assert "5,693 250 / 1 0 / 749" in rendered
+    assert "one at a time 251 2 / 0 0 / 0" in rendered
     initial, serial_run = result["first"], result["serial"]
     for index in range(2):
         assert initial["calls"][index]["inputs"] == serial_run["calls"][index]["inputs"] > 0
