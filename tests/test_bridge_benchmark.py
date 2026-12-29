@@ -50,6 +50,18 @@ def test_changed_label_fails_even_if_valid_json(tmp_path, monkeypatch):
         bench.check_manifest()
 
 
+def test_legacy_replay_restores_baseline_and_still_checks_fresh_parser(tmp_path):
+    ref = bench.previous.receipt("drawing-scan", bench.previous.FINAL)
+    saved = {"before": {k: bench.edits(g["rows"], g["rows"]) for k, g in ref["sets"].items()}}
+    bench.save(tmp_path / "legacy-repeat.json", ref)
+    scores, record = bench.legacy(tmp_path, saved, sides=("before", "repeat"))
+    assert record["repeat"] == saved["before"]
+    assert bench.legacy(None, record, sides=("before", "repeat"))[0] == scores
+    bench.save(tmp_path / "legacy-wrong.json", {**ref, "parser": "different"})
+    with pytest.raises(ValueError, match="Changed legacy cases"):
+        bench.legacy(tmp_path, saved, sides=("before", "wrong"))
+
+
 def test_batches_plan_covers_all_and_only_expected_readers(tmp_path):
     planned = {}
     for side in bench.READERS:

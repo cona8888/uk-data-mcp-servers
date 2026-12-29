@@ -636,6 +636,9 @@ def owner(runs, summary):
 def legacy(runs, receipt, *, sides=SIDES):
     """Independent repeat of the previous 202 title cases, including its own National set."""
     reference = previous.receipt("drawing-scan", previous.FINAL)
+    # A restored baseline contains only the graded sets. Preserve the
+    # original parser identity when pairing it with a fresh run.
+    parser = reference["parser"]
     cases = reference["sets"].keys()
     diff = {}
     pairs = []
@@ -645,7 +648,7 @@ def legacy(runs, receipt, *, sides=SIDES):
             require(
                 current["sets"].keys() == cases
                 and current["transport"] == "stdio"
-                and current["parser"] == reference["parser"],
+                and current.get("parser") == parser,
                 "Changed legacy cases",
             )
             diff[side] = {
