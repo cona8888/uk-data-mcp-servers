@@ -69,6 +69,21 @@ def test_bridge_report_reconstructs_original_and_serial_results(tmp_path):
     data = json.loads(document.split('id="data">')[1].split("</script>")[0])
     assert set(data) == {"final", "previous", "earlier", "archive"}
     current = data["final"]["data"]
+    # New sheets and individual repeats must take reviewers to the *source*
+    # PDF page, including the cover, even though the working PDF has one page.
+    labels = json.loads(
+        (Path(__file__).parents[1] / "docs/validation/bridge-film-2026-12-28.json").read_bytes()
+    )
+    expected = {
+        f"{key}@{page}": f"{source['url']}#page={page}"
+        for key, source in labels["files"].items()
+        for page in source["pages"]
+    }
+    assert len(expected) == 106
+    for prefix in ("", "serial_"):
+        sheets = current[prefix + "film28"] + current[prefix + "film_us"]
+        assert {row["key"]: row["url"] for row in sheets} == expected
+        assert all(sheet["url"].endswith(f"#page={sheet['page']}") for sheet in sheets)
     for key, count in [
         ("structures", 32),
         ("highways", 16),

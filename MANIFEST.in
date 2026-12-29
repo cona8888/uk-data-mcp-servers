@@ -4,6 +4,8 @@ include docs/validation/sobi-2026-12-22/offsets.csv examples/review_pilot_templa
 include examples/assurance100-manual.zip
 include scripts/scan_results.html
 include docs/validation/groundwork-scan-and-dimension-reliability-2026-12-26.pdf
+include docs/validation/groundwork-bridge-reliability-2026-12-27.pdf
+include docs/images/bridge-dimensions.png
 recursive-include docs *.md *.json
 recursive-include examples *.py *.json
 recursive-include scripts *.py

@@ -44,8 +44,23 @@ if (nodes.reader) {
   check(32);
   assert.equal(nodes.reader.value,"final");
   change("sample","film28");
-  check(74);
-  assert.match(nodes.errors.textContent,/Named features \d+ \/ 258/);
+  check(74,"96 / 262");
+  assert.match(nodes.counts.textContent,/40 \/ 71.*39 \/ 71/);
+  assert.match(nodes.errors.textContent,/Named features 96 \/ 258/);
+  const fullScores = nodes.counts.textContent;
+  for (const [filter, size] of [["stop",3],["wrong",11],["stamp",3],["timeLimit",3]]) {
+    change("filter",filter);
+    check(size);
+    assert.equal(nodes.counts.textContent, fullScores);
+  }
+  change("filter","all");
+  change("sample","serial_film28");
+  check(74,"96 / 262");
+  assert.match(nodes.counts.textContent,/41 \/ 71.*40 \/ 71/);
+  change("filter","stop");
+  check(0);
+  change("filter","all");
+  change("sample","film28");
   assert.match(nodes.basis.textContent,/River Coquet/);
   change("scope","scanned");
   check(5);
@@ -61,6 +76,9 @@ if (nodes.reader) {
   change("sample","film_us");
   check(32);
   assert.match(nodes.basis.textContent,/imperial|Louisiana/);
+  change("filter","timeLimit");
+  check(4);
+  change("filter","all");
   for (const [sample,size] of [["serial_film_us",32],["serial_film28",74],["serial_trial27",46],
     ["serial_structures",32],["serial_highways",16],["serial_lines",24]]) {
     change("sample",sample);

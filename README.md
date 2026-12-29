@@ -31,11 +31,16 @@ The examples are fictional. The owner decides whether to accept work or change a
 
 To try local OCR, launch with `--assurance` and choose **Inspect a drawing**
 → **Read faded scan**. Check the highlighted number, revision, as-built mark
-and printed dimensions. Choose **Select an area** → **Select footway width**
-→ **Read selected area** to check faint text. Download the automatic figures
-as a CSV for review.
-Groundwork never measures from scale. See [what the reader found and
-missed on public drawings](docs/validation/scan-review.md).
+and printed dimensions. Choose **Locate on sheet** to check a figure in
+context, then download the automatic figures as a CSV for review.
+
+**Checking a bridge report?** Choose a local PDF and enter **One PDF page**
+to read a single sheet, counting covers. Select **Include the bridge cross-check**
+to compare printed values and highlight disagreements. See the
+[worked A1 example](docs/ASSET_ASSURANCE.md#check-a-bridge-report)
+or [check several pages in sequence](docs/ASSET_ASSURANCE.md#check-several-pages-in-sequence).
+Groundwork never measures from scale.
+See [what the reader found and missed on public drawings](docs/validation/bridge-review.md).
 
 ## What you can do
 

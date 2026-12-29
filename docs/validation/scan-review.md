@@ -1,5 +1,8 @@
 # Reading as-built drawings with Groundwork
 
+This is the 26 December comparison. For the later historical bridge checks,
+new drawings and processing results, see the [bridge reader review](bridge-review.md).
+
 **Use Groundwork to find evidence for a reviewer. Keep the original open.**
 On 122 new UK sheets the reader recovered five extra number and revision
 pairs. It still returned three incorrect pairs, missed 15 of 22 sheets
