@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"4e37acef8c2370ec1abf26367b866bb7780afdda708b54c3e12d153e414f1f37","changes":{"a34-616":{"set":{"issues":["image_only","no_text","ocr_detail_limit","ocr_time_limit","verify_title_block"]}},"a34-679":{"set":{"issues":["image_only","no_text","ocr_detail_limit","ocr_time_limit","verify_title_block"]}}},"result":"f31cee6781a28844069d992e1120ca8b1c54169e8681c8a1a594721a71a7868d"}
+}

@@ -1,0 +1,4 @@
+{
+  "delta": {"base":"6326ba0846eeb071b3e182a759ae0587cfe575fbba86566bf75e704e31f0f26d","changes":{"a34-679":{"set":{"queries":["document_mismatch","measurement_unresolved"]}},"dene@37":{"set":{"queries":["document_mismatch","measurement_unresolved"]}}},"result":"f21b6c4985ce48e828dd684cd084620434c451c05eda2e975cf3b018a426928b"},
+  "serial": {"base":"f21b6c4985ce48e828dd684cd084620434c451c05eda2e975cf3b018a426928b","changes":{"a34-616":{"set":{"issues":["image_only","no_text","verify_title_block"],"queries":["document_mismatch","measurement_unresolved"]}},"a34-679":{"set":{"issues":["image_only","no_text","verify_title_block"]}},"dene@36":{"set":{"issues":["check_cad_text_limit","check_dimension","verify_title_block"],"queries":["document_mismatch","measurement_unresolved"]}},"dene@37":{"set":{"issues":["check_cad_text_limit","check_dimension","verify_title_block"]}}},"result":"b38e729c907bd6840d5d6cee8bd14f1e6d38ef88e970db8c5aa6de451dcae16e"}
+}

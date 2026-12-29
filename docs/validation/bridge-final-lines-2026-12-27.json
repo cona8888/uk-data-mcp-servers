@@ -1,0 +1,4 @@
+{
+  "delta": {"base":"3aacc89eecffd1cf9bb1d80f20c05d688091eaebdd46c39dedf4a13a44aad449","changes":{"opt59@47":{"set":{"queries":["document_mismatch","evidence_mismatch","measurement_unresolved"]}},"opt59@49":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}}},"result":"2dfde679b1a630a28ee8d2d94091451f5d9530ec4922d4926e184003e1d42c36"},
+  "serial": {"base":"2dfde679b1a630a28ee8d2d94091451f5d9530ec4922d4926e184003e1d42c36","changes":{"opt59@47":{"set":{"queries":["document_mismatch","measurement_unresolved"]}},"opt59@49":{"set":{"queries":["document_mismatch","measurement_unresolved"]}}},"result":"3aacc89eecffd1cf9bb1d80f20c05d688091eaebdd46c39dedf4a13a44aad449"}
+}
