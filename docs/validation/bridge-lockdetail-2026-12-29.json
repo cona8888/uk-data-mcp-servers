@@ -1,0 +1,1228 @@
+{
+  "files": {
+    "civil0": {
+      "url": "https://www.gov.wales/sites/default/files/publications/2024-08/a483-llandeilo-to-ffairfach-transport-study-weltag-stage-2-outline-business-case-appendix-a.pdf",
+      "bytes": 9584603,
+      "total": 12,
+      "pages": [
+        1,
+        3,
+        5,
+        7,
+        12
+      ],
+      "kind": "drawing",
+      "sha256": "a84768aacc4182d74bf1ea224ade5f169e9f0adb95e2898b799efd4e948d0edd",
+      "text_layer": true,
+      "group": "llandeilo",
+      "known_project": true
+    },
+    "locked17x1": {
+      "url": "https://www.bridgend.gov.uk/media/5wdhifbe/sd247-typical-road-cross-sections.pdf",
+      "bytes": 127266,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "02027c952fe8264c735dd2beb78f50c92b40dedcb85977914134df1690c6f617",
+      "text_layer": true,
+      "group": "bridgend",
+      "known_project": false
+    },
+    "locked18x2": {
+      "url": "https://www.nottinghamshire.gov.uk/media/3764481/sd74-single-carrigeway.pdf",
+      "bytes": 323773,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2d2269433a54f8aac6c2091d3d32c45b9a80d2109862ad17ad8051202dc1bde3",
+      "text_layer": true,
+      "group": "nottinghamshire",
+      "known_project": false
+    },
+    "locked18x5": {
+      "url": "https://www.southderbyshire.gov.uk/assets/attach/1745/Swarkestone-Feasibility-Study-Report.pdf",
+      "bytes": 4724798,
+      "total": 49,
+      "pages": [
+        47
+      ],
+      "kind": "drawing",
+      "sha256": "5d19dc236b8b55d5a4c4458f6eb16bea80ebca78ae07fe5aff8efb46bf7f2642",
+      "text_layer": false,
+      "group": "swarkestone",
+      "known_project": false
+    },
+    "locked22x3": {
+      "url": "https://www.stalbans.gov.uk/sites/default/files/attachments/EHUK-VEC-ZZZ-XXX-SK-CR-00082.17%20Redbourn%20Road%20Typical%20Cross%20Sections%20Plan%20P02.pdf",
+      "bytes": 1351806,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ba5238ee21576a7b3bd7ac5fcb13b8489ddecfaaaf3d5d3cef08aa2ac13ba94a",
+      "text_layer": true,
+      "group": "redbourn",
+      "known_project": false
+    },
+    "locked22x4": {
+      "url": "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=23D33-SYS-HSD-TD-DR-CH-01+-+Construction+Details+Sheet+1+of+4+Rev+B.pdf&imageId=26&isPlan=False&module=PLA&planId=734622&recordNumber=86184",
+      "bytes": 414169,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "42328790ae034f3612b8b959ed3fc530af6fdfe0c2036c008b8977d3f948f4d3",
+      "text_layer": true,
+      "group": "tees",
+      "known_project": false
+    },
+    "unseen33x6": {
+      "url": "https://www.transport.gov.scot/media/48453/figure-35-proposed-piled-viaduct-general-arrangement.pdf",
+      "bytes": 3104676,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "901ed47ab54ad4d75982442016505027cca0f15ba012779e9cf69d98dec2b58e",
+      "text_layer": true,
+      "group": "piled",
+      "known_project": false
+    },
+    "civil3": {
+      "url": "https://www.transport.gov.scot/media/48455/figure-37-temporary-diversion-structure-indicative-general-arrangement.pdf",
+      "bytes": 828672,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ac74a7e9bf3b05b4dd95e2017567a9aeaa64121499c0a4dd4796c2b795b9196a",
+      "text_layer": true,
+      "group": "piled",
+      "known_project": false
+    },
+    "civil2": {
+      "url": "https://www.transport.gov.scot/media/48396/hra-figure-4c-temporary-diversion-structure-indicative-general-arrangement.pdf",
+      "bytes": 1166758,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "9067ba8660bca7d21a44c1ba235c847f8882628842b67f0ac776d5b462b09538",
+      "text_layer": true,
+      "group": "piled",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "civil0@1": {
+      "drawing_id_sha256": "e781eca6098df50367256858dcb400aa0b916939aa1268b09e1c26856cc12f16",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            625,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            643,
+            879
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            665,
+            879
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            604,
+            884
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            629,
+            884
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            679,
+            884
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            690,
+            884
+          ]
+        }
+      ],
+      "note": "Welsh Government, A483 Llandeilo. Seven explicit widths in the boxed typical section. The same section is reused across options. Exclude the plan, levels and slopes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0cbca51c8d52c999b76bfdb0139fa961b2ac5514877b24c84f25177c0493a3ea",
+      "sheet_sha256": "177517652c9ba5731660ae1a2e59f6d681b50e9e94c2995369cafb6963db0147"
+    },
+    "civil0@3": {
+      "drawing_id_sha256": "8d101f83ce122c686b28016704dd87f5ef00f1c21ad6d7c3aaf2e750e875cedb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            626,
+            850
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            644,
+            874
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            666,
+            874
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            605,
+            878
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            690,
+            878
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            630,
+            879
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            679,
+            879
+          ]
+        }
+      ],
+      "note": "Welsh Government, A483 Llandeilo. Seven explicit widths in the boxed typical section. The same section is reused across options. Exclude the plan, levels and slopes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ada2e3250965cd666f31745b06d1cc2a3373915eb7c4d2d3a90b526685b82205",
+      "sheet_sha256": "62e30960cb8ccc952dedaf8d5812985f41128cc153752c684f896ce0da0b9be6"
+    },
+    "civil0@5": {
+      "drawing_id_sha256": "72567a88a46a0edc20e1fac4110bcd0f8c8571ed76788904529db78386bab5de",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            626,
+            858
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            644,
+            878
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            665,
+            878
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            605,
+            882
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            690,
+            882
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            630,
+            883
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            679,
+            883
+          ]
+        }
+      ],
+      "note": "Welsh Government, A483 Llandeilo. Seven explicit widths in the boxed typical section. The same section is reused across options. Exclude the plan, levels and slopes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9774072fae68f4ec64adc3525eb260bad411453e6a5ca102184073d5d6f9b915",
+      "sheet_sha256": "f6a15f90c9bd4e65f42dbd45d8dd345c7097968776a3a56115d641c2723551dc"
+    },
+    "civil0@7": {
+      "drawing_id_sha256": "c355e8367b5901a933376d309d5766730355645c71359d81426e6b0346a796d1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            628,
+            759
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            567,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            681,
+            774
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            75,
+            830
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            236,
+            830
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            287,
+            831
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            156,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            340,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            398,
+            838
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            220,
+            858
+          ]
+        }
+      ],
+      "note": "Welsh Government, A483 Llandeilo. Score explicit widths in the boxed typical sections. Exclude the plan, levels, wall height and widths defined only as a minimum to standards.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "62c5f8a027ab1991b9156d3adfed211d7b2685ca7a819693a770347e1615ec8a",
+      "sheet_sha256": "dc42aeb60a849661f2379dc537ec6cc1c9de4298a2859e15d60012b697493ff6"
+    },
+    "civil0@12": {
+      "drawing_id_sha256": "f29cef2330b7dea034dde6e0dd8bf5751553deaa1188ab70a4f5b05a65a8b8d4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            676,
+            889
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            690,
+            904
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            706,
+            904
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            660,
+            907
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            724,
+            907
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            679,
+            908
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            716,
+            908
+          ]
+        }
+      ],
+      "note": "Welsh Government, A483 Llandeilo. Seven explicit widths in the boxed typical section. The same section is reused across options. Exclude the plan, levels and slopes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "10e4182ecd428e4983a3f2fb8d2715df694c87895b21307bd60cf79758c48b60",
+      "sheet_sha256": "8923f2aa6afc2d4cb09de530be87254ae9421981d1c8871d8395c6c45fbaa62b"
+    },
+    "locked17x1@1": {
+      "drawing_id_sha256": "445f20a1a07adc70e0a98906e9ae18772c2e8754c9e8ed2595efff455dd26fb3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            246,
+            115
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            210,
+            126
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            208,
+            318
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            172,
+            329
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            308,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            424,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            688,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            564,
+            518
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            246,
+            751
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6500",
+          "centre": [
+            520,
+            755
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            210,
+            763
+          ]
+        }
+      ],
+      "note": "Road cross sections. Score single explicit widths with a metre suffix. Exclude the road width range, bare lane numbers and construction materials.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f991ea2e788133962a9a57c907dca69c0e786f25dbd410e300187b6f1729c14f",
+      "sheet_sha256": "02027c952fe8264c735dd2beb78f50c92b40dedcb85977914134df1690c6f617"
+    },
+    "locked18x2@1": {
+      "drawing_id_sha256": "e5361fd16aee7112dc3a72e1052f99704a53fe93b86bb072fb4814b04fb5cc16",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "County council standard detail. Check printed number and revision only. No explicit unit on width strings. Do not guess a scale.",
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "d0d05f0e4323a5b27e01333bc7c95da37b674b3d463c154c5bd69e93e776facd",
+      "sheet_sha256": "2d2269433a54f8aac6c2091d3d32c45b9a80d2109862ad17ad8051202dc1bde3"
+    },
+    "locked18x5@47": {
+      "drawing_id_sha256": "6d5125a031d068d4097ea6cd1e081cad06779dc563f6ddc5f3f9dbee81738d4b",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            283,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            322,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            436,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            543,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            704,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            222,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            315,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            428,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            536,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            608,
+            390
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            300,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            302,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            397,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2400",
+          "centre": [
+            509,
+            697
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            550,
+            689
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            675,
+            616
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "120",
+          "centre": [
+            676,
+            671
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "180",
+          "centre": [
+            682,
+            719
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            683,
+            773
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "240",
+          "centre": [
+            692,
+            817
+          ]
+        }
+      ],
+      "note": "Swarkestone feasibility study. Raster. Score the three lines of horizontal dimensions, the offset with a leader in section B and five specified layer depths in C. The blank revision must remain blank.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "render_sha256": "84d3363fc840e1912a28a7133b77e25fc3c8ab41dc36f8bad19f41649fdccc3d",
+      "sheet_sha256": "989c72005a6a6e782cec0e730a05bb0c41e000e39941b6948f26381969c99abb"
+    },
+    "locked22x3@1": {
+      "drawing_id_sha256": "a265f6f579eac945342073499acb0b7986ee2a02389f92d6223d817e00ea06ed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            197,
+            46
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            133,
+            53
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            271,
+            53
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            478,
+            53
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16160",
+          "centre": [
+            737,
+            53
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            494,
+            66
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            381,
+            73
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            560,
+            73
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            631,
+            73
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            571,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16160",
+          "centre": [
+            338,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            503,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            623,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            118,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3850",
+          "centre": [
+            431,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            71,
+            696
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            181,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6750",
+          "centre": [
+            289,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9200",
+          "centre": [
+            570,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2750",
+          "centre": [
+            721,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            773,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            813,
+            702
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3450",
+          "centre": [
+            261,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            341,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            509,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            583,
+            723
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            654,
+            723
+          ]
+        }
+      ],
+      "note": "Redbourn Road. Explicit metre widths in RR02 and RR03 including the repeated verge on the second part. Exclude layer specifications and slopes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eb54fc3296e55e3d623e17515b5b58c3ff53897ee01a62787cdb7fbc5b39344b",
+      "sheet_sha256": "ba5238ee21576a7b3bd7ac5fcb13b8489ddecfaaaf3d5d3cef08aa2ac13ba94a"
+    },
+    "locked22x4@1": {
+      "drawing_id_sha256": "cfc41ebd6d15be1a5e20d8ae3cdf33dcef04b4f31d73c3afb34e9d4b034324ec",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            151,
+            227
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            151,
+            234
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "45",
+          "centre": [
+            151,
+            60
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            151,
+            67
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            152,
+            153
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "260",
+          "centre": [
+            152,
+            84
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "130",
+          "centre": [
+            174,
+            92
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            152,
+            123
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "20",
+          "centre": [
+            371,
+            58
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            371,
+            65
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            372,
+            157
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "225",
+          "centre": [
+            372,
+            82
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            371,
+            235
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "30",
+          "centre": [
+            371,
+            241
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "70",
+          "centre": [
+            371,
+            248
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            372,
+            263
+          ]
+        }
+      ],
+      "note": "Tees Dock Road roundabout. Tender detail. Score stated layer thicknesses in the upper-left five build-ups, including the specified base lift thickness. Exclude kerbs, gully and other details. Two depths depend on an assumed subgrade CBR. This is a third-party drawing, even though the text refers to National Highways roads.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e5dc05edbe2fd732fa86a071d850324b1065e9c70c6b6ae91ec9a3d66393d102",
+      "sheet_sha256": "42328790ae034f3612b8b959ed3fc530af6fdfe0c2036c008b8977d3f948f4d3"
+    },
+    "unseen33x6@1": {
+      "drawing_id_sha256": "473ebddf0eebcaef4bf4178c56c38db885d4c6df2fbdf503ea1667653107d72d",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Transport Scotland viaduct replacement. The Drawing number field is a figure reference and the Rev field is separate. Count each primary sheet once. The project job number is excluded. No metric targets.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "4a29ac99c9e8330b827522c37ad1fb6cdde5cedd99972efc1fc64fe63bc57f00",
+      "sheet_sha256": "901ed47ab54ad4d75982442016505027cca0f15ba012779e9cf69d98dec2b58e"
+    },
+    "civil3@1": {
+      "drawing_id_sha256": "d35d2cec1f86b2666bf353979bab58308fade5b6b36deaa7483a89daf1cce5bd",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Transport Scotland viaduct replacement. The Drawing number field is a figure reference and the Rev field is separate. Count each primary sheet once. The project job number is excluded. No metric targets.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "37b5be7e76b654c5a533cad0e9daa5a3a5dd0ddbc87c45b815b0d69165aeb6d3",
+      "sheet_sha256": "ac74a7e9bf3b05b4dd95e2017567a9aeaa64121499c0a4dd4796c2b795b9196a"
+    },
+    "civil2@1": {
+      "drawing_id_sha256": "dd30a68a624b6e518ec50b51c4b5597af2723359ac5c6a95dd5c71ee22b9b40b",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Transport Scotland viaduct replacement. The Drawing number field is a figure reference and the Rev field is separate. Count each primary sheet once. The project job number is excluded. No metric targets.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "80ae3729d735688a65f374a54dff1f31847b9105cb0d0b569517f9b31a24ac48",
+      "sheet_sha256": "9067ba8660bca7d21a44c1ba235c847f8882628842b67f0ac776d5b462b09538"
+    }
+  }
+}

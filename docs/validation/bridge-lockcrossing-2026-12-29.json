@@ -1,0 +1,683 @@
+{
+  "files": {
+    "locked20x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002665-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%203.pdf",
+      "bytes": 1152092,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "f9209b3e1c4a5f916621deb7f147dc7bc9bd6eb2a0a4630910bb5ea7f77c53e4",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked20x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002671-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%2010.pdf",
+      "bytes": 1056429,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2f2ac6869ea31ae49333bae71aa289fb6677dbd19a4120ca8e4308639f99ddc4",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked20x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002668-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%207.pdf",
+      "bytes": 974287,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2e16edce3ec1ccc4d1437be86c764325fb0516d9cad13da9708a6f1d3de7ab0e",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked20x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002664-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%202.pdf",
+      "bytes": 968677,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "365173d17598f00da8b560be69d179008c4ce15377bb5efa973c1624bdcc6b94",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked22x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002666-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%204.pdf",
+      "bytes": 1141340,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "e19c9d7530c41a2c5af2d80f7d5cfe1976bbfba0921b03da1715d922ddfa4b8d",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked22x9": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002667-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%205.pdf",
+      "bytes": 1057342,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "a4e5c9977134e63a97717bd0de400ac8ff3ad68d6b0db0fcd0febb604472bf0e",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked22x10": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002669-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%208.pdf",
+      "bytes": 1151971,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "22fa27af368cccb459f975e1632aa3739aff833bf9c86455159a230275e40f7e",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked22x11": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002670-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%209.pdf",
+      "bytes": 1150545,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ef80aac30d1cf2fff7f03f1647e81d506ab895880b353e51e7ec5e77d4494871",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked22x12": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002672-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev%202%29%20Sheet%2011.pdf",
+      "bytes": 1154087,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "7467e177669738bdbb0ee66e20979b7d168b58f29d934b16ef6010ec181d565f",
+      "text_layer": true,
+      "group": "carkin",
+      "known_project": true
+    },
+    "locked20x7": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005651-National%20Highways%20-%20Other-%202.13%20Structures%20Plans%20Volume%20B%20%28sheets%2012%20to%2079%29_v3.0_tracked%20changes.pdf",
+      "bytes": 32100682,
+      "total": 81,
+      "pages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        54,
+        55,
+        68,
+        73,
+        80
+      ],
+      "kind": "drawing",
+      "sha256": "f6544292ef5874a60d09edc2d5e6c4daa4d334bacb66eb5d484e10c6bae9b59d",
+      "text_layer": true,
+      "group": "tunnel",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked20x2@1": {
+      "drawing_id_sha256": "a7a1ead655b868da7bee80a060795f3d022aa5af9cc92ccd2b2acb83ae3de577",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            703,
+            619
+          ]
+        }
+      ],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1df551439ee0d24cd2d4f8d68f3f910c65bc431c94e95b47e3769d48aee27e1e",
+      "sheet_sha256": "f9209b3e1c4a5f916621deb7f147dc7bc9bd6eb2a0a4630910bb5ea7f77c53e4"
+    },
+    "locked20x3@1": {
+      "drawing_id_sha256": "1b6d8d59b959622975a06060ceb5bc462aed43d92016f002aac7e8a150dbb351",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7000",
+          "centre": [
+            575,
+            644
+          ]
+        }
+      ],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "502e365fc3174b2976df25e6f0645df55226704a50163b8d0c155fe64813068a",
+      "sheet_sha256": "2f2ac6869ea31ae49333bae71aa289fb6677dbd19a4120ca8e4308639f99ddc4"
+    },
+    "locked20x4@1": {
+      "drawing_id_sha256": "e44d5d44bc92265393d42e8a83cdf5c8a0935685dea2d72b6b99be732d2c1500",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b9f14ffbca1bad4f10aa6125868b679842cdb2f903b0cbba6ac111d501780462",
+      "sheet_sha256": "2e16edce3ec1ccc4d1437be86c764325fb0516d9cad13da9708a6f1d3de7ab0e"
+    },
+    "locked20x8@1": {
+      "drawing_id_sha256": "91009fa4348218c8f5255c0693124495f5409ab459bb0a572290625edd21a2b9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            666,
+            606
+          ]
+        }
+      ],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fbe4eb283137ab2a4a0f45a441fb9fa7905d695173a83d19501dfcf6e6c6eb2e",
+      "sheet_sha256": "365173d17598f00da8b560be69d179008c4ce15377bb5efa973c1624bdcc6b94"
+    },
+    "locked22x8@1": {
+      "drawing_id_sha256": "9e4d6d4369ff8fbcb5f3477b3ee9bc7d65ef766c716bd4b6f89f8b1e5c6ea501",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dbcecc9fe128731dfec4033da15aeb2f679d11928980d4da298923a7a4bbab8a",
+      "sheet_sha256": "e19c9d7530c41a2c5af2d80f7d5cfe1976bbfba0921b03da1715d922ddfa4b8d"
+    },
+    "locked22x9@1": {
+      "drawing_id_sha256": "cadfc7c05769d6e4ace58fa31d93a9fa0c4c4742f9dd11db5d5a6bd40c9ced1d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "3700",
+          "centre": [
+            325,
+            617
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3700",
+          "centre": [
+            676,
+            616
+          ]
+        }
+      ],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d2706f27767490dbe91a07f9ec5aa18081980829a97de6dda7a7e2248a81c355",
+      "sheet_sha256": "a4e5c9977134e63a97717bd0de400ac8ff3ad68d6b0db0fcd0febb604472bf0e"
+    },
+    "locked22x10@1": {
+      "drawing_id_sha256": "ab4b4b851db153b77ed23a1d8b6247c9dda787e04640d3eac09e110a35b6b42a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fd53c14b309611bf45571c6476824d075fe400690b2fff7302197e106ec23871",
+      "sheet_sha256": "22fa27af368cccb459f975e1632aa3739aff833bf9c86455159a230275e40f7e"
+    },
+    "locked22x11@1": {
+      "drawing_id_sha256": "bc29f8acfc38e69d307bee4503c6370d61e92e77649a0dab8248bd18293be547",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7acf9df53537307b2c6b2506b0b6e8e4504358a5ea8bc0e0963b53d633653228",
+      "sheet_sha256": "ef80aac30d1cf2fff7f03f1647e81d506ab895880b353e51e7ec5e77d4494871"
+    },
+    "locked22x12@1": {
+      "drawing_id_sha256": "09c75148234e0be86037aa39d8598a639c6008ab66e2628fb78cdf840f2abbf8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7000",
+          "centre": [
+            249,
+            599
+          ]
+        }
+      ],
+      "note": "A66, Stephen Bank to Carkin Moor. Score the title grid and any explicit minimum headroom in the long section. Exclude levels, curve radii and chainages. Check each minimum separately.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "932a398830d679f9d4eca9b2d7487aa2f243f06cb95612578d1cf47bbb14d5e2",
+      "sheet_sha256": "7467e177669738bdbb0ee66e20979b7d168b58f29d934b16ef6010ec181d565f"
+    },
+    "locked20x7@13": {
+      "drawing_id_sha256": "e2871ed59aeaa5b44b9d772fb3e52f99260bf7b37d2cbafa47a1003933212c05",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "5568",
+          "centre": [
+            746,
+            683
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6185",
+          "centre": [
+            753,
+            677
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Section height and separate maximum. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5f7cf425d8f9ab3e37b2c73e6d9ce5684bf9ffbc8c166f766927d412a5c13940",
+      "sheet_sha256": "b3c4f94d99c6595217109fdf2960dc77bad7a5315f5d9c6b9b7a0f4e42d3c7ad"
+    },
+    "locked20x7@14": {
+      "drawing_id_sha256": "712aabf95c8d9112516c647bc43da52aed8cf8b6fe553d8fe68f866031469740",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, selected new identifiers only. Exclude levels. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7d6c346e90a598a0bbdf7423342fd48d16964747930c0688590d7b928db12e7",
+      "sheet_sha256": "ca788f3b50c967473f02d40f697c3da9f69fe0fd1c5572ebab1318b4a3a6934b"
+    },
+    "locked20x7@15": {
+      "drawing_id_sha256": "103401cee3611a4e0b0f3808fd9b05d892d7d02ad4b8ee4dd7053d731904647c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "5568",
+          "centre": [
+            744,
+            322
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6185",
+          "centre": [
+            751,
+            316
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "31330",
+          "centre": [
+            676,
+            461
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Section height, separate maximum and depth below ground. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "97d3a5d3fc75d7c28aeeabef6915bee1bb8f947038c9a0e3fea669924640085c",
+      "sheet_sha256": "2fe795e47aa5cabc0ba96fe8800b2f968dc55596b96254133d8df0f714c25250"
+    },
+    "locked20x7@16": {
+      "drawing_id_sha256": "8b058586f5ffa44a5b9f61437d4163b7f35bc06f25e9caeb2b6d338fd18cd3b3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "6150",
+          "centre": [
+            640,
+            678
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Height at the section. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f11f1edd0a13258fa6f4f5b9fa9ee4f8c6cc468fa917597404dcc7d3710e6c49",
+      "sheet_sha256": "609cf25ce33d4b3e164455f1e93fdff7dc2460dc34a026ed41e44d6d89a365d3"
+    },
+    "locked20x7@17": {
+      "drawing_id_sha256": "038594927cb6550cf0bcd9c646eede8da13a2c721498cc3ff3f8c061c57c5016",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, selected new identifiers only. Exclude levels. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2800dc4199c29a168383a22a83bd2a387c0c73c7e23ae9df1e9ca8a31108d476",
+      "sheet_sha256": "6f91321d8c2f64582cf0d5b4ba4afc939da03aa34770fb1d3444420cbffb317f"
+    },
+    "locked20x7@18": {
+      "drawing_id_sha256": "877248741eb538e5daee05f74ca644a2b958e883a72fd06edd5c444d13089bd7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "19125",
+          "centre": [
+            504,
+            404
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Overall section height between the upper and lower slab faces. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0f927a918710a87c8706187f9a0868c4913379ebc82aabaac1bfce76fa6d093a",
+      "sheet_sha256": "e73ace6a233d987159301939a25ff5644d28a69b14798d6bcac7272da7fca022"
+    },
+    "locked20x7@19": {
+      "drawing_id_sha256": "817150d159af34b5c91d01d3520d34d7c0cab2749486d2d55d32b806b866a3ba",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            306,
+            202
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            705,
+            207
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2100",
+          "centre": [
+            452,
+            225
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Three minimum clearances in the bores and cross passage. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bf2b70cd3f1ab880b74caaf5785fa44b05a4d34993945a70d910bbb4665a6c92",
+      "sheet_sha256": "885d1b2a99232401a4d7344e65d778c78d4d2250cdb59fd6433e62835fa79d2a"
+    },
+    "locked20x7@20": {
+      "drawing_id_sha256": "81f760ae32d19b0cc72242119a45048650888a08c13c4e7b128ebb17379d0ef7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "9890",
+          "centre": [
+            440,
+            263
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "22820",
+          "centre": [
+            418,
+            372
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Depth to the two centrelines. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a177c1c178cdd669619f79c30a294a66be81d4d63750bf1de1f0f22e2148ade2",
+      "sheet_sha256": "e1759371e316de4c28ea0194e43d0553bc24898f67984f32a649126bcaab83f8"
+    },
+    "locked20x7@54": {
+      "drawing_id_sha256": "67ee40084a81920d391f5d2451f205aa62e3555f10eb6ab8d66d2aa52d77fad5",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, selected new identifiers only. No targets from FRL or flood levels. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cba4f6263355989c81f6cf83838e745b37a3e14854b377b5ffbed2e7ad398bea",
+      "sheet_sha256": "6fe36ee1ef8fbe37b4699f736cd265c94a83a29beeb9a57a0c92ac952895b723"
+    },
+    "locked20x7@55": {
+      "drawing_id_sha256": "383d4c6597bfd01be43090e71d88acccf2ab80509b06fb3fa8ae13ee3e0f6a0c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, selected new identifiers only. No targets from FRL or flood levels. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "34b96008039a7c24958eaddd27e87a7ba68a44d72cc0674261f82be0ca4163c6",
+      "sheet_sha256": "02cafec52d3d076017f7b8880d5ad88103f12ba6b32211afb9a881decdad3544"
+    },
+    "locked20x7@68": {
+      "drawing_id_sha256": "428cbc6e35cd7c7e520e6c2f0516227cee5f8477449855c845363faf9f207aa1",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, selected new identifiers only. Headroom references a note. No numeric target. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a1d6d0066b4becb306a28b8188088b616c350513dee57bac14042bba8f09ab51",
+      "sheet_sha256": "70b48bfd13a64397fb313d899590c89fcdd61ee8685f5b15d641984cb6c8d4b3"
+    },
+    "locked20x7@73": {
+      "drawing_id_sha256": "c6e11c31c50350989702a77c1f1e3c9e2e9286ae186fda0a998f92a6531142f9",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            448,
+            425
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "1000",
+          "centre": [
+            363,
+            558
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "1000",
+          "centre": [
+            598,
+            558
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Minimum freeboard and two minimum horizontal clearances. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "08e8c24e9b5da85ed58676c3d89f869338ee2bedc34453e59e25f975dee653e1",
+      "sheet_sha256": "4f0e5069808ca59800f7bf92e69bb94eb7033bf50e4e70f3c412878f0104b2c9"
+    },
+    "locked20x7@80": {
+      "drawing_id_sha256": "2e8aeb20498e1e2251faed721b04b7c42fff8c73da7ae52c30a6fc7b828d4483",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "10000",
+          "centre": [
+            504,
+            268
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            566,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "4000",
+          "centre": [
+            552,
+            755
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing, selected new identifiers only. Plan length and width, elevation height. Metric suffixes. Indicative design. No scaling or inference of built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "22f7dd63194648e12ede87e15be9fc736948ca6e687c579d0c59302f94c8e70f",
+      "sheet_sha256": "3d954641d6c44d6528c82deda7f7c8f8ad88b105971457d02c3db7df08f444b5"
+    }
+  }
+}

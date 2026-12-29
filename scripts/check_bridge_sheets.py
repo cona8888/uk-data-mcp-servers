@@ -47,6 +47,17 @@ HOSTS = {
     "shared": {SOURCE},
     "railway": {"nationalhighways.disclosurelog.co.uk"},
     "ferry": {"dot.alaska.gov"},
+    "lockcrossing": {SOURCE},
+    "locktitle": {SOURCE, "assets.publishing.service.gov.uk"},
+    "lockdetail": {
+        "www.gov.wales",
+        "www.bridgend.gov.uk",
+        "www.nottinghamshire.gov.uk",
+        "www.southderbyshire.gov.uk",
+        "www.stalbans.gov.uk",
+        "planning.redcar-cleveland.gov.uk",
+        "www.transport.gov.scot",
+    },
     "locklong": {SOURCE},
     "lockroad": {SOURCE},
     "lockroute": {SOURCE},
@@ -61,6 +72,9 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
+    "locktitle": "0d258ef68e4fcae28abd391202cd5ec515d509b35b895893ddb6183f9a5d2090",
+    "lockdetail": "28b8433b802f3d468bf2bbf7f4f620ea16b7a9de13dc74ade1be0dd4c370f8a7",
     "lockroute": "d899ad4aea973bf271a65a46570ce0a577b31cd4a64e35c8899465cb880c0b66",
     "lockcivil": "54e329cd5cf00feb8bf40aa838d954b89472130b7ac2a8d4088245c77004118d",
     "locklong": "5b23dbc03219cac7a55ec2f9b64a84202b11d134a51bcb0ae4ca6e69961a4cfa",
@@ -84,7 +98,9 @@ NEW = ("firstlook", "approach", "viaduct", "tender", "record", "roadwork")
 CONTROLS = ("shared", "railway", "ferry")
 CASES = (*DEVELOPMENT, *NEW, *CONTROLS)
 SCHEMES = ("locklong", "lockroad", "lockroute")
-RESERVED = (*SCHEMES, "lockcivil")
+FOLLOW_UP = (*SCHEMES, "lockcivil")
+TRANSFER = ("lockcrossing", "locktitle", "lockdetail")
+RESERVED = (*FOLLOW_UP, *TRANSFER)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -221,7 +237,7 @@ def samples(case, cache, fetch=False):
 async def run(case, cache, fetch=False):
     check_selection()
     require(
-        runner.installed() in {"microfilm", "sheets", "sections", "profiles"},
+        runner.installed() in {"microfilm", "sheets", "sections", "profiles", "elevations"},
         "Use one of the paired readers",
     )
     version = reserve.identity()

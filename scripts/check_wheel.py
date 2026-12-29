@@ -65,6 +65,8 @@ REQUIRED = (
             "bridge_labels",
             "bridge_sections",
             "component_grid",
+            "revision_layers",
+            "underbridge",
             "contract_detail",
             "culvert_section",
             "dimension_lines",

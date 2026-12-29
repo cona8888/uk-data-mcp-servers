@@ -1,0 +1,859 @@
+{
+  "files": {
+    "TR010065-000358": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-000358-2.6%20Engineering%20Plans%20and%20Sections%20Part%203%20-%20Plan%20and%20Profiles.pdf",
+      "bytes": 45801101,
+      "total": 17,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "kind": "drawing",
+      "sha256": "ed96aba38e3c554cdc19e30c2c949367b3acb8317d6e06d616677b11b70ac9be",
+      "text_layer": true,
+      "group": "newark",
+      "known_project": true
+    },
+    "TR010066-000226": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010066-000226-2.5A%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 10880112,
+      "total": 18,
+      "pages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "kind": "drawing",
+      "sha256": "f4f85261f85577342dd22e97b84956ad81ad0636172a871587c06a54649df50b",
+      "text_layer": true,
+      "group": "walsgrave",
+      "known_project": true
+    },
+    "locked19x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010035-000218-2.5%20General%20Arrangement%20Plans.pdf",
+      "bytes": 15450294,
+      "total": 13,
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "2a2c87edf885a887ad7bc53d0ca093ec10bfa635f9047d15b2cbe93fb59e0947",
+      "text_layer": true,
+      "group": "windy",
+      "known_project": true
+    },
+    "locked19x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-003231-National%20Highways%20-%20Other-%209.59%20Enhanced%20Cross%20Sections%20%28Part%201%20of%202%29.pdf",
+      "bytes": 50069078,
+      "total": 16,
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "kind": "drawing",
+      "sha256": "4e9a3c01acec071328c824d9e89598bac2c72a64818b48c67ea469f49b5440d6",
+      "text_layer": true,
+      "group": "enhanced",
+      "known_project": true
+    },
+    "locked22x2": {
+      "url": "https://assets.publishing.service.gov.uk/media/6017b7ccd3bf7f70c3a495a3/M23_HA549337-JAJV-HGN-S3_32700-DR-C-0106.pdf",
+      "bytes": 5891097,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "9505ee9efef4fb5e195afca6ee522ff6fb74a0c9fef08200bf7d91a214ad28e6",
+      "text_layer": true,
+      "group": "m23",
+      "known_project": false
+    },
+    "locked22x6": {
+      "url": "https://assets.publishing.service.gov.uk/media/6017b95b8fa8f53fbce15cf1/Schematic_M56.pdf",
+      "bytes": 529901,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "6fc5b0a0a00a0579bdcd74fc0d57c496fa1485cc2be54157396aa18605b28bf9",
+      "text_layer": true,
+      "group": "m56",
+      "known_project": false
+    },
+    "locked9x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001841-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2007%20Bowes%20Bypass%20%28Rev2%29.pdf",
+      "bytes": 5161064,
+      "total": 7,
+      "pages": [
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "d995c54e5e9457d034699ee993ef30d76877f1a5ef4b95ecceafbe612b5735a9",
+      "text_layer": true,
+      "group": "bowes",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR010065-000358@3": {
+      "drawing_id_sha256": "1647b404e98bb6177974496aae2fa9dbda927382e9a09b5c8abb63fa9cc70208",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "528b0935be7f7a2ca20167420678ea93bcea2c4f4110567afb4fa3c326616339",
+      "sheet_sha256": "7812a8848d33ed3c5fab9f29d08efd32e61a71ad4192824e577505c2c8891756"
+    },
+    "TR010065-000358@4": {
+      "drawing_id_sha256": "e56ebbfaeb1e1ba4352827c0cd8ec1a11e5b200504e73bf21164632f6d97771a",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e6a9dc037f8e157253b9ec2bd8dcf429eaab3d93e72fa0979f40abf8a182a3df",
+      "page_bytes": 3160551,
+      "pdf_sha256": "4df7d14a9e086fcc16f108fd3c61572fcd740617274f2b3759e42c58593025d9",
+      "review_input": "mono",
+      "sheet_sha256": "8583b21c780e9b1550c8d27f67e8dea603335a26c8ba8a1b73d2df32d11e89cc"
+    },
+    "TR010065-000358@5": {
+      "drawing_id_sha256": "4e0c1cbfd4b0db0d9e5099d8d760961aa7f46a70a9aff432d00163f7972c1933",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "120beea7e8a7a22bc7c5c59bafcd3501c251859de6b690f29fc22edd8ca7320e",
+      "page_bytes": 3164921,
+      "pdf_sha256": "a5d3ab315adceff8606dddcedefda82e1bd88f405e97b8d85d385ed571cb4be4",
+      "review_input": "mono",
+      "sheet_sha256": "69b0f4166a9f68f568f946e96426c631fa73c1f6e617f3c85b24c0524e684521"
+    },
+    "TR010065-000358@6": {
+      "drawing_id_sha256": "9a8d26e23ca70b59d66b552154d81ea894b71a052a9494294d82232661520cca",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "36828ea2f1f88466420c467b6d250267352c2624c86443eefb288fea761f9014",
+      "page_bytes": 3165127,
+      "pdf_sha256": "042022b7aa4015afbe164d3b1d105e06bd417a77f06e3bd56d40dba5038091c4",
+      "review_input": "mono",
+      "sheet_sha256": "4002ff92b0371140919bfeed980f36252a7d6c204ed87c5b2526753075b657b2"
+    },
+    "TR010065-000358@7": {
+      "drawing_id_sha256": "836de916c8602f7e33047c4cb219fb9644c0eaf6cd6563b30653bbd91b7de61c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1aeb7d9801549e4f5835ca60d2d82683abd8371093aebede648a171421eab825",
+      "page_bytes": 3156295,
+      "pdf_sha256": "7521da78bec2544293bff8ce932d11a59361d4f4ecbd94e3e88dcd65d4d6ca01",
+      "review_input": "mono",
+      "sheet_sha256": "7dfcdb73f62455d870016791b8defbc16f611be0f9ab9af6d245e24a1ca05cbb"
+    },
+    "TR010065-000358@8": {
+      "drawing_id_sha256": "80a8262f7d594f203afcf04c3d23cd829e5acc39f8fe0b1245c9e3a4fcf60c6c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e6d4343bdbdf99aa8ee904b1fc3314d747d0d82d85a8b466b881013654f4cf15",
+      "page_bytes": 3343982,
+      "pdf_sha256": "d3dfa573755148ab3077e6680847ae1fb688a95f796337207e97642a0bd21565",
+      "review_input": "mono",
+      "sheet_sha256": "ff65b789f91f2bf8ce55798ca646e9ab1f021ef93e97f5aa38feafca337ddcbe"
+    },
+    "TR010065-000358@9": {
+      "drawing_id_sha256": "a3f758a15dc79fb7a84e595a17af48314c233b50decd635029bc43df6023dbb1",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4642db6ed28f18321757a3f60cf76fe04ec45d4b1ece666a9ad410465206700a",
+      "page_bytes": 3345013,
+      "pdf_sha256": "d8d8a1c81a8311152d5287dbfd103a666dc78e1de8318073b04a1eb4e8c9c6c0",
+      "review_input": "mono",
+      "sheet_sha256": "c3a81e28bd6cdc0a9eb92e5611ba7b00c13a415db2950460ad19ae0bd882e912"
+    },
+    "TR010065-000358@10": {
+      "drawing_id_sha256": "bb20d483d759e3cf6792a4e23fe4317b78ecf4922435835ebff421af26665f8a",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f204fe0be7aac3740be9404c244901b484678ede4d801a5042ed0ac2f0ec5fa2",
+      "page_bytes": 3342831,
+      "pdf_sha256": "f06de0261e0a763cfec0b2ba11f18a29025a3507e57d287131333d2ddd352fb9",
+      "review_input": "mono",
+      "sheet_sha256": "ff2a078521f2b1c52d35f55da81cd30aa056df09137208b08ac0224872d8e10e"
+    },
+    "TR010065-000358@11": {
+      "drawing_id_sha256": "2b09abd9fcec21e96e746e90749158b2448bd0e672b4bbb11545c7519fe1839e",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0d55f96e77498246edb64796fc67ff9ea2f1b375a90898fbbdf1eb19b3047198",
+      "page_bytes": 3163281,
+      "pdf_sha256": "fb4709908ed5dcefda51791fc4fac3dff38920c5ae8afaadb98a1cdb7eef5ae1",
+      "review_input": "mono",
+      "sheet_sha256": "7456ddae39bca80fdd99ab2d2599ac1042cbe30af1f3ecae1c14b5f396548593"
+    },
+    "TR010065-000358@12": {
+      "drawing_id_sha256": "f867e4625831b546de688ec10be172c0e3582d0828343564d4d885e44b262ad6",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a4e4d8b1660fb83dbca762582f86d850f91b3df5293a081994d26c38ebbdba4c",
+      "page_bytes": 3160267,
+      "pdf_sha256": "d8bd44fc2ebc4852ed32f138736193ba8158a0ef2527e0ca5784786749dcc8b7",
+      "review_input": "mono",
+      "sheet_sha256": "b82f3efd9a958683e24b5323ec5ce7da1d1428a98201c9213d6b34b2e1e017e6"
+    },
+    "TR010065-000358@13": {
+      "drawing_id_sha256": "9ec466ef74909dbcd6e4de56a03a3d0323456b8504ea91f9327b248baa44f58b",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3b132113f1dc22ddc5ee4a44ffc079ee582ea993f09cc04825d7bf3b29da1899",
+      "page_bytes": 3164309,
+      "pdf_sha256": "a496813305609beb630b7dd78c12286dee0396020e699782d6cdeec434b51572",
+      "review_input": "mono",
+      "sheet_sha256": "2ac2268f12220ef2ad9b20ab50bcef9eedee8038141d29d08f5d2e9ec9a12faa"
+    },
+    "TR010065-000358@14": {
+      "drawing_id_sha256": "32dab33b8755a1d54effb44998c5591159c5687cde0103946202c4eeab2a547d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "aa62210fe63269b75a34a2c78ef67d6f49be004718c1b0b22f77394b28d6225b",
+      "page_bytes": 3170940,
+      "pdf_sha256": "9b3df8c939158d45d789b3b9557107b3b8a87733fe283efa861146d5c59dde57",
+      "review_input": "mono",
+      "sheet_sha256": "1d33ae8f015801de06c90b454fc9a12813c61e7bfe7a848561e7545e670de23f"
+    },
+    "TR010065-000358@15": {
+      "drawing_id_sha256": "a9961a3f5b4b272c2ac13b25d83f71bf9a160facfb92a70ab982c9b457855114",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ae6b689a77df294b9a5dce63b39160f9c2b205ce76aeafba9f3ac04fd1e891ca",
+      "page_bytes": 3159989,
+      "pdf_sha256": "e023461966b578872d397c74a3373525020be2c567d31cfc2667fc69375f8f6c",
+      "review_input": "mono",
+      "sheet_sha256": "463b604a9112ea4cd76a01443ad906cc3c55abd66b33939ce8926a543d63d4c2"
+    },
+    "TR010065-000358@16": {
+      "drawing_id_sha256": "574b74718f5f11cbf6a2537b15d57d050f06a2ba9b2657a80f88537c7bb14c45",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "985be11e0af802b6bb2104aab62b0b584e1297d0aadcf5822cba4f84b558f980",
+      "page_bytes": 3159684,
+      "pdf_sha256": "675013f6f2218781fdb4482b38c0574543879dc82fcf4bbef1748ecb7dd1f90e",
+      "review_input": "mono",
+      "sheet_sha256": "64792e0c24c4a347cde181c03c95b706b72ae4d2d02cc7310ccd0ea7feba06c0"
+    },
+    "TR010065-000358@17": {
+      "drawing_id_sha256": "818b2defe00b81ed0b0ab5d08ef311806220de58f265e6ad48d1cb252fad6d3f",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass plans and sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f482fbc2873f542ca8177dea1f59ef465ce305ffafdf8076233552283bae28a9",
+      "page_bytes": 3154008,
+      "pdf_sha256": "f40fe1df86741a5b68c302abe47a0339aea2084f77c0ec836a4ed93c47f459d8",
+      "review_input": "mono",
+      "sheet_sha256": "ba8419ba5035db8969b5b8464594d8c54032032ceeb21c1a9b5a30bb8325d7e5"
+    },
+    "TR010066-000226@7": {
+      "drawing_id_sha256": "d5f749f0d81c1851964c7e69d774d46f4c51e1c744d565c4ca400beb83b415f2",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a467b9808697917ffbc8fd3fe22813090be86ee46ddbaf7fe5f9040578e2ee7f",
+      "page_bytes": 7817382,
+      "pdf_sha256": "559a6b4f174d96490f0fd5835e8f6720b4905a6d2ab247d9f39def2db740bece",
+      "review_input": "mono",
+      "sheet_sha256": "f364bbf83b9b09dec2779c66d58780621b449d39ed409ee8e6ff70404cfa9e26"
+    },
+    "TR010066-000226@8": {
+      "drawing_id_sha256": "10853585d964787a4ff22b27ed1656d4a7804f168da848d8f07b0df3772a6e64",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c79fd274ea858d30fe332837716e623b4da9b9e86471779efa86c5fba93ac392",
+      "sheet_sha256": "c0503f74b6a85d67fb598100e926b60205da9c4032bbddc25a2fb616b6f324af"
+    },
+    "TR010066-000226@9": {
+      "drawing_id_sha256": "13f7dc789168494ac5721e472a0d0723ae425cbf698ed684b2c77f954bcb24a9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a19466e9bee613c851a402436ed71618fff005db9a777e5a46dd12a8f57414cb",
+      "sheet_sha256": "5c5fecf9caeb91c75568d76d9d2a788022d0887b595536f8c575bc0899da63a6"
+    },
+    "TR010066-000226@10": {
+      "drawing_id_sha256": "03276f17ac0d415051709bf2625aadabbd7f5276ba736114fea82a180cf520ec",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c8224bb920cc49c3356cdf473d37033e82b87842f8f6d35fa9d217dee67d172",
+      "sheet_sha256": "f8490dc4988dea9c92599f365670b76d81f658a3a43ad4888a4346687e070a22"
+    },
+    "TR010066-000226@11": {
+      "drawing_id_sha256": "0318340fe2635acd8a74256dcda43231ac8016f912879b55af3d3c5c73b39c22",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b25ff151ea084608a7bf2d65007496cc0a33dacb85c2c92ec6ba79c77a08aa81",
+      "sheet_sha256": "4e6a0b493795de91ca737515fd739c3e3a319d80f8e248b22d100d5ed37fc6df"
+    },
+    "TR010066-000226@12": {
+      "drawing_id_sha256": "b28c2b72e31426a582d4ff433bfd02fbc06c1beb6dc6c7a25ef441b26d7b9a0a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ce9cc8cfcb134cd9b38dab692eef746a8408872e5ab5c7a54cbede23db38390d",
+      "sheet_sha256": "7e8656a4dada2601844fd454dce54dce141af569c9399b16c5d0a78d2c7aba02"
+    },
+    "TR010066-000226@13": {
+      "drawing_id_sha256": "44631829a31a0196791c898c3188e391d7bc228ce616e0bac871147dd5a63f8b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6126e5eccc7336aac35a08a422e7697a3c58c6d06d8f33dd6375f53b66c1a3bb",
+      "sheet_sha256": "b46a5c211bb5f7aaaefd6f076e5d061ae9f9ebccb72a8b35157e37a6c1ea1d55"
+    },
+    "TR010066-000226@14": {
+      "drawing_id_sha256": "91fa10f3c196f1bd62fb8df3f5593dace4fc63ae94790a761e5916ecb9359c57",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ef0ec144bb56736e149bed5920f1b6eda89c0dbb942cb20a86dc8624a016f4c4",
+      "sheet_sha256": "02cf648ee4339ed618d4358fdef69a0ae76525adfb99437ff76df15f5d07e692"
+    },
+    "TR010066-000226@15": {
+      "drawing_id_sha256": "cee3d69da2f3b3d185626966504d29a58558686c622d1b9855b3b1b4d4e05ed1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b5789d674f8c80e6cecf8d4ba6441696b0f11a793dbbcafdfe60be5dc6fa87e7",
+      "sheet_sha256": "15eb9858e8a970151e44b412e8a3db63d6cc8d77695980d0935a18053da4fc7b"
+    },
+    "TR010066-000226@16": {
+      "drawing_id_sha256": "791b362286e2c67f25dbd9dd4782fd53961eaaddd9e08e25d3e6421e55f670a0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e1a762ed9b10ce9ace983d7289fdc96aa46da1cd8c2fc09eb535659e1dd62ecc",
+      "sheet_sha256": "43380a4ff3176844d4ddefa1657b8d572a12bc87754b85b867e228b1477b3c6e"
+    },
+    "TR010066-000226@17": {
+      "drawing_id_sha256": "13464988b89d8faff12a3388588cbf0f1d0e506e531036d3e79e378634f9d639",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "45402cbaa56d965ce05f282a0a9b693bdd3df8a82865cb57c0a51d647cc7b96c",
+      "sheet_sha256": "1f7afeae516e5358a7953b7dae80e387571307ff92bdfed0cff83e3edf95e392"
+    },
+    "TR010066-000226@18": {
+      "drawing_id_sha256": "df37f439eaa2eb5426d3e94968ade6009f9544eb0e1933a0630ca7d35ab6f6cc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Coventry junction plans and profiles. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b3109b8c90f6a7c82f9384dbb8a0196e6a33b376da43a6877a9615733c8b16ca",
+      "sheet_sha256": "42a3b2dcdd5b28ae481e0cb31e349e5305e8435063fd3a6384f6e5d9204871dc"
+    },
+    "locked19x1@9": {
+      "drawing_id_sha256": "11eda4dbf16d0159a3ebbcfd0990cfae1968827ef6f88a90999621727fc8d72a",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A585 general arrangement. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2531e6b757f0d364e83df6b1b45433c670588baeb210763311d87ee1b72bc56c",
+      "page_bytes": 3464781,
+      "pdf_sha256": "c1143cdc0a6106f0e65a9002fd54cbf354f9c5b8afcf8f5b9e7f8ac8854d6513",
+      "review_input": "mono",
+      "sheet_sha256": "6c939190fa43146e96660211d1bf59b4a6d294d0995eb663ed21a70833384fb9"
+    },
+    "locked19x1@10": {
+      "drawing_id_sha256": "037aa71e63b2b46e5a7f0d852132d01663e9cdc28e9ac382d5cfea39f3df2692",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A585 general arrangement. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bd5c7772d8b0580e32af445ad4f985cc0bbed0c06df4af48ebe740fbb0803b7f",
+      "page_bytes": 3984589,
+      "pdf_sha256": "90b70c3ec5fc0aae2aa5d5cdf68e54bc88d50e7269d653e2ba739301a67e173b",
+      "review_input": "mono",
+      "sheet_sha256": "b71ffdda1d1a6220de3427639787d5f26fc99966fec8886104509a03dd1786f1"
+    },
+    "locked19x1@11": {
+      "drawing_id_sha256": "c0561406d564a97a4909d4b0f2775595c6124dc937637d5c71aaf39f9325115e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A585 general arrangement. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "48ca7c5ae7441a3632b70621c4106bbf157ae7ad168b6d17ae5470d8f6f375f1",
+      "page_bytes": 3462753,
+      "pdf_sha256": "a4bb3be04534e7e54524c572c951b89f775a21141cc4ccb44a2726ec7178392c",
+      "review_input": "mono",
+      "sheet_sha256": "30a4f0a0f7101f857884a21ba492d71fa1483b716a585ebc8f555b945beb835c"
+    },
+    "locked19x3@6": {
+      "drawing_id_sha256": "1d8617b1f56dc1fee07c041ad6c9fa6fa709304e403ed234de6b377851c06fb8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c3dae7793ff0444888d9adffd4ca29feb57e00d85dfa4ab407a6c991976ea421",
+      "page_bytes": 8669031,
+      "pdf_sha256": "969a3cdf60fb94c56bb64bd0471c432c5db6675273ac4d8f79cd7eecd7bb667f",
+      "review_input": "mono",
+      "sheet_sha256": "6fdb42f71d737b13984fc0b79aea3994899f1059c763429c77210eba630d50e4"
+    },
+    "locked19x3@7": {
+      "drawing_id_sha256": "4e76c523656107898596e945fbacb99035c61ecfa5b481407ffaeb3f4a70a063",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a8b8ab9eaf8e573564259043f6123aa1e73c394fb1a2665924321c6b104f5da5",
+      "page_bytes": 3739364,
+      "pdf_sha256": "ca209dd876cab89713052c536a7889614f78702d9103faf472b776af54480978",
+      "review_input": "mono",
+      "sheet_sha256": "6e83557cbad485362b14b9e5090fabef934f63ab53786237fe08061694dae4a1"
+    },
+    "locked19x3@8": {
+      "drawing_id_sha256": "3c9713a56500390402a227ecb26fc855dfac017c3c862df34c6cd4df71e0954d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8b390498d16bdd07700b912800635acbf81e0677458252558e51f7748951a7ef",
+      "sheet_sha256": "2eee450bc22accd5b3deaeb78af1aff0bae19972a96ce5a73514a0281fe5c249"
+    },
+    "locked19x3@9": {
+      "drawing_id_sha256": "a29363b6a26d6ed2ae4744e0241f8132a5de2f0a72881052e2ebd52fb3e86966",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8d51a7c0f6d0b891f7e43d9e571a2d6635b20254ff40c2dc79a7566d43644a0d",
+      "page_bytes": 4681450,
+      "pdf_sha256": "14bd90e4c60b2e189b39d186128a58bc7bfb440ea62de7ac6aad6600e9e0ffef",
+      "review_input": "mono",
+      "sheet_sha256": "bb5591bbb0d658854eb71a48a0b07cbce89c27582828e5561b346fee88eee881"
+    },
+    "locked19x3@10": {
+      "drawing_id_sha256": "aeaa2413f433056d1f63e64e84ebe4c1190c29b004e286d390f9ce4f4e703a23",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1897bbfe3404794b2bfc463e96ea90ef87b1639bc4e81ef62d3eb83c673c28c6",
+      "page_bytes": 5584517,
+      "pdf_sha256": "43571eaf155612f576e0b177259972be65d309c13b58b34b94bfd23dc56162a2",
+      "review_input": "mono",
+      "sheet_sha256": "f0a1c5c473493a3584bdf779762da18c8c5dfde9378f1daf90a563cc1446f554"
+    },
+    "locked19x3@11": {
+      "drawing_id_sha256": "64b6b9d0420dd4243e95d9c54cffe471dbbf785d296ec24deda9ce3772189746",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a8d5b9ad8c6e71053afc13cd969f2738970225d601804800c647a250f6c2df8c",
+      "sheet_sha256": "89a3425d769ae347befe7abd7ffa6262e782a7858f420409a73a9aea05411710"
+    },
+    "locked19x3@12": {
+      "drawing_id_sha256": "771513d7f40db792210dbfd241b9bf102da407dfa26bfddd1ebf0df0b61b35cf",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b204391d7ab7bf4fca36fa8d0b3bd1976ba6f02a63326b93e8c2702425bdf8ba",
+      "page_bytes": 4930311,
+      "pdf_sha256": "c9cea03506ef21ebc14b42b52938691f7bd7cbd440e639ccb1568962bd346654",
+      "review_input": "mono",
+      "sheet_sha256": "e03a095bb35ab1c3b58ca81e4a41735eee936ecdc8408dca57dfe4d300aa1a0d"
+    },
+    "locked19x3@13": {
+      "drawing_id_sha256": "d3c93f2ebe61bde83ac6925a9811c621913f49985285eceb5a85726202b0afbc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bc594cc9318fb0af6b2013b448e546efc5e7519a0424d995f37839026b473d83",
+      "page_bytes": 4597514,
+      "pdf_sha256": "3f575465f36309219fe01d4870f91b8e7bc5889772c98d692cd5e4e95ed91777",
+      "review_input": "mono",
+      "sheet_sha256": "c3b9cf24151130139a1118491d1613fa106a06cb4110ccab4673dde46367e749"
+    },
+    "locked19x3@14": {
+      "drawing_id_sha256": "83c125e3291cd92a6f2e747612a8155e8c39dd9b3ffa4668a3f4db898cc4d88a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d49db40444da386425ca5e0d443d5f0ab59fb84b7ddee9c82d32fa7356e9ed09",
+      "page_bytes": 4964568,
+      "pdf_sha256": "7cb4fb9d9317472f47866239eb7164ee37645decc8a2bc968200e8d03cebeee1",
+      "review_input": "mono",
+      "sheet_sha256": "09fa68f71895df6ec4aaa0102e97963da2118bb62bdc6982a77cf5af8b023762"
+    },
+    "locked19x3@15": {
+      "drawing_id_sha256": "25259e0be75f0aa2881b7b2611d5ac28d1163fba67143ad65e4d1a746a657591",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing enhanced cross sections. Review number, revision and status. Ignore map annotations, levels, chainages, graphics and scales. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffcb993565923b9316f8b8eac5128259816b3f91e6669f303c769fcaed4cbf76",
+      "page_bytes": 6487039,
+      "pdf_sha256": "f55a6d804f3f59421f86a4c45f285486966444fa08e2b93c7ce45b5e37e84ab1",
+      "review_input": "mono",
+      "sheet_sha256": "865c4e79123658f7035984c5bb14b6111edbfef711c2f8d785ec6306c8e244d6"
+    },
+    "locked22x2@1": {
+      "drawing_id_sha256": "688b81c60eb50a771304a58ac05ea9797b770ef3eaf47adf669cf3479181d425",
+      "revision_sha256": "34a44366294a5bf0e0fe5fb5137ccb36063e93aafb0ac25437ced4ee9937fe0d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M23, carriageway plan. Issued for construction. Do not promote to as built. Read only the printed title block, with component fields in order. No dimensional targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "28f2950f209ed14cec6327e9e746cdfde480b0534af215bc4e05ba8be06f65d4",
+      "page_bytes": 5891097,
+      "pdf_sha256": "9505ee9efef4fb5e195afca6ee522ff6fb74a0c9fef08200bf7d91a214ad28e6",
+      "review_input": "mono",
+      "sheet_sha256": "937c3503a4962e1346e53b0181078629a4ce6151157f8b3725377562d3b620b4"
+    },
+    "locked22x6@1": {
+      "drawing_id_sha256": "4916bd7b7ea9a823a243efda4641fbac9c30969ce76029c4208134b91f17456c",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M56, schematic. Issued for construction. Do not promote to as built. Read only the printed title block, with component fields in order. No dimensional targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e9d823350a8f621dcfd95f8e027c2d40ed936dd26b71e2e8a25fdcc925815f2e",
+      "sheet_sha256": "6fc5b0a0a00a0579bdcd74fc0d57c496fa1485cc2be54157396aa18605b28bf9"
+    },
+    "locked9x5@7": {
+      "drawing_id_sha256": "8e9b348fcd9c4cd99db00b77a405550a7bb764fa2bf41dadce645919dbe766d0",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Bowes Bypass, cross sections. Title and status check only. Do not derive widths from terrain levels, offsets or graphic scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a4b2f7b3fdec523b11e620db4e9f0cc274df2c064be66339f42dfa3a236f8f89",
+      "sheet_sha256": "1ad98a25eb43501b49d24eac45ca6c896cc08e1c6e3908a0bd16ba13c86fcdc0"
+    }
+  }
+}
