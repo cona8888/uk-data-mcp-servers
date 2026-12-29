@@ -158,6 +158,31 @@ def _fax_preview(page, size):
         return view.to_pil().copy()
 
 
+def _plain_view(reader, page):
+    """Ignore only non-painting links wholly outside the visible sheet."""
+    try:
+        if "/OCProperties" in reader.root_object:
+            return False
+        if "/Annots" not in page:
+            return True
+        entries = page["/Annots"]
+        if len(entries) > 24:
+            return False
+        x, y, r, b = page.cropbox
+        for entry in entries:
+            mark = entry.get_object()
+            if mark.get("/Subtype") != "/Link" or "/AP" in mark:
+                return False
+            left_edge, t, u, v = mark["/Rect"]
+            if not (
+                max(left_edge, u) <= x or min(left_edge, u) >= r or max(t, v) <= y or min(t, v) >= b
+            ):
+                return False
+        return True
+    except Exception:
+        return False
+
+
 def _strict(data):
     import pypdf
 
@@ -169,6 +194,8 @@ def _strict(data):
     pages = []
     dense = []
     no_render = []
+    outlined_pages = []
+    gantry = None
     fax = {}
     searchable = {}
     size = 0
@@ -190,6 +217,10 @@ def _strict(data):
                 steps = lines + curves
                 if steps > MAX_RENDER_STEPS:
                     no_render.append(len(pages))
+                    # A direct outline is not evidence of visibility in a
+                    # layered document or behind an annotation.
+                    if _plain_view(reader, page):
+                        outlined_pages.append(len(pages))
                 if len(stream) <= 512 and not fax:
                     try:
                         if dimensions := _packed_fax(page, content):
@@ -235,11 +266,25 @@ def _strict(data):
         size += len(text)
         if size > MAX_CHARS:
             return {"problem": "text_limit"}
+        if (
+            len(reader.pages) == 1
+            and all(s in text.upper() for s in ("GANTRY", "FRONT", "ELEVATION", "REAR"))
+            and _plain_view(reader, page)
+        ):
+            try:
+                from . import gantry_panels
+
+                gantry = gantry_panels.profile_page(page)
+            except Exception:
+                # Other formats keep all the original pixel and preview limits.
+                pass
         pages.append(text)
     return {
         "pages": pages,
         "dense": dense,
         "no_render": no_render,
+        **({"outlined_pages": outlined_pages} if outlined_pages else {}),
+        **({"gantry": gantry} if gantry else {}),
         "fax": fax,
         **({"searchable": searchable} if searchable else {}),
     }
@@ -462,6 +507,8 @@ def read_one(encoded, reader, show, selection=None):
         if len(document) != len(pages):
             return {"problem": "pdf_page_count_mismatch"}
         no_render = result.pop("no_render", [])
+        gantry = result.pop("gantry", None)
+        outlined_pages = result.pop("outlined_pages", [])
         fax = result.pop("fax", {})
         searchable = result.pop("searchable", {})
         if selection is not None:
@@ -513,7 +560,12 @@ def read_one(encoded, reader, show, selection=None):
                 with closing(document[i]) as page:
                     if i in no_render:
                         info = reader.examine(
-                            page, allow_ocr=False, show=False, text_only=True, dense_lines=True
+                            page,
+                            allow_ocr=False,
+                            show=False,
+                            text_only=True,
+                            dense_lines=True,
+                            trace_letters=i in outlined_pages and not view_conflict,
                         )
                         info["issues"].extend(["check_cad_text_limit", "check_render_limit"])
                         regions.append(info)
@@ -523,6 +575,15 @@ def read_one(encoded, reader, show, selection=None):
                         with closing(page.get_textpage()) as layer:
                             possible_scan = layer.count_chars() < 150
                     try:
+                        if gantry and not possible_scan and i not in limited and not view_conflict:
+                            # Do not send a complete multi-panel sheet through
+                            # the page rasteriser. Text and panel review only.
+                            info = reader.examine(
+                                page, allow_ocr=False, text_only=True, show=False, gantry=gantry
+                            )
+                            info["issues"].extend(["check_panel_view", "check_render_limit"])
+                            regions.append(info)
+                            continue
                         if i in fax:
                             with _fax_preview(page, fax[i]) as im:
                                 info = reader.examine(im, allow_ocr=True, show=show)

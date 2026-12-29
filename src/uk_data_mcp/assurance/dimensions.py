@@ -12,7 +12,8 @@ from .drawing import measurement, mm
 from .title_block import bbox, join, lines, reliable
 
 MAX_PER_PAGE = 28
-MAX_PER_DOCUMENT = 40
+MAX_SECTION_FIGURES = 56
+MAX_PER_DOCUMENT = 64
 UNITS = {
     "millimetres": "mm",
     "millimeters": "mm",
@@ -153,6 +154,56 @@ def _wrapped_units(row, starts):
     return row + ends[0] if len(ends) == 1 else row
 
 
+def _shared_units(row, rows):
+    """A general unit declaration, with chainages in the same clause."""
+    if not row or len(row) > 12:
+        return
+    start = 1 if re.fullmatch(r"\d{1,2}\.", row[0].text) else 0
+    group = row[start:]
+    text = " ".join(v.text for v in group)
+    match = re.fullmatch(
+        r"ALL DIMENSIONS (?:&|AND) CHAINAGES ARE IN (METRES|METERS) UNLESS"
+        r"( STATED OTHERWISE\.?)?",
+        text,
+        re.I,
+    )
+    if not match:
+        return
+    if not match[2]:
+        anchor = group[0]
+        continuations = [
+            other
+            for other in rows
+            if len(other) <= 2
+            and 0.72 < (other[0].cy - anchor.cy) / anchor.height < 1.75
+            and abs(other[0].left - anchor.left) < 0.66 * anchor.height
+            and re.fullmatch(r"STATED ?OTHERWISE\.?", " ".join(v.text for v in other), re.I)
+        ]
+        if len(continuations) != 1:
+            return
+        group = group + continuations[0]
+    return join(group)
+
+
+def check_large_sizes(words, vertical, issues):
+    """Flag unscaled bridge details under a combined metres note.
+
+    Dimensions printed without units in a drawing that also labels levels
+    and chainages in metres cannot safely be interpreted as millimetres.
+    Do not convert these figures or suppress explicit units elsewhere.
+    """
+    tokens = {v.token for v in words}
+    if {"DIMENSIONS", "CHAINAGES", "LEVELS", "METRES"} <= tokens and any(
+        re.fullmatch(r"[1-9]\d{4,5}", w.text) for w in words
+    ):
+        for group in (vertical or {}).values():
+            if any(w.token == "CLEARANCE" for w in group) and any(
+                re.fullmatch(r"[1-9]\d{3,4}", w.text) for w in group
+            ):
+                issues.append("check_dimension_scale")
+                return
+
+
 def unit_notes(words, method):
     """Only a general dimensions note can supply the unit on a separate figure."""
     notes = []
@@ -172,6 +223,18 @@ def unit_notes(words, method):
             row = _wrapped_units(row, starts)
         if method == "layout" and len(row) > 1 and row[0].text == "•" and row[1].token == "ALL":
             row = row[1:]
+        if method == "layout" and len(rows) <= 950 and len(row) >= 7:
+            shared = _shared_units(row, rows)
+            if shared and reliable(shared, 86):
+                notes.append(
+                    {
+                        "unit": "m",
+                        "raw": shared.text,
+                        "bbox": bbox(shared),
+                        "method": method,
+                        "confidence": shared.confidence,
+                    }
+                )
         # Some CAD exports merge an entire note into one text object.
         # Keep the original ink box and the actual raw note. Never use
         # the unit of the subsequent chainage/level clause for a size.
@@ -193,7 +256,16 @@ def unit_notes(words, method):
                 }
             )
         for i, word in enumerate(row):
-            if word.token not in {"DIMENSIONS", "DIMS"}:
+            if word.token not in {"DIMENSIONS", "DIMS"} and not (
+                method == "layout"
+                and word.token == "DIMENSION"
+                and i in (1, 2)
+                and re.fullmatch(
+                    r"ALL DIMENSION ARE IN MILLIMET(?:ER|RE)S UNLESS (?:NOTED|STATED) OTHERWISE\.?",
+                    " ".join(w.text for w in row[i - 1 :]),
+                    re.I,
+                )
+            ):
                 continue
             start = i - 1 if i and row[i - 1].token == "ALL" else i
             j = i + 1

@@ -127,3 +127,186 @@ def read(rows, words, note, clear):
                     **item,
                     "context": f"{name}. Verify the supports and the measurement direction on the original.",
                 }
+
+
+def _by_number(rows, words, figures, clear):
+    """Contiguous, printed 'SPAN n' captions with the value directly above each."""
+    labels = []
+    for row in rows:
+        if len(row) != 2 or row[0].token != "SPAN" or not re.fullmatch(r"[1-9]\d?", row[1].text):
+            continue
+        caption = join(row)
+        options = [
+            v
+            for v in figures
+            if 0.72 < (caption.cy - v.cy) / v.height < 1.95
+            and abs(caption.cx - v.cx) < 0.48 * v.height
+            and 0.75 < caption.height / v.height < 1.35
+        ]
+        if len(options) == 1 and clear([options[0], *row], words):
+            labels.append((int(row[1].text), options[0], caption))
+    if not 2 <= len(labels) <= 24:
+        return
+    labels.sort(key=lambda entry: entry[1].cx)
+    y = labels[0][1].cy
+    h = labels[0][1].height
+    if (
+        [i for i, _, _ in labels] == list(range(1, len(labels) + 1))
+        and all(abs(v.cy - y) < h * 0.41 for _, v, _ in labels)
+        and all(b.cx - a.cx > h * 5 for (_, a, _), (_, b, _) in zip(labels, labels[1:]))
+    ):
+        for index, fig, caption in labels:
+            yield fig, caption, "span", f"Span {index}"
+
+
+def _by_count(rows, words, figures, note, clear):
+    """Read the individual dimensions only if they add to the printed total."""
+    from decimal import Decimal
+
+    if note["unit"] != "mm":
+        return
+    for row in rows:
+        if not 5 <= len(row) <= 16 or row[1].token != "SPAN":
+            continue
+        match = re.fullmatch(
+            r"([2-9]) SPAN (?:CONTINUOUS |SIMPLY SUPPORTED )?(?:STEEL/CONCRETE |CONCRETE |STEEL )?"
+            r"(?:COMPOSITE )?(?:DECK )?(?:BRIDGE|SUPERSTRUCTURE) [-–] "
+            r"([1-9]\d{0,3}(?:\.\d{1,3})?)M \(BETWEEN (?:BEARING |SUPPORT )?CENTRE[- ]?LINES\)",
+            join(row).text.upper(),
+        )
+        if not match:
+            continue
+        title = join(row)
+        h = title.height
+        near = [
+            fig
+            for fig in figures
+            if 0.76 < (fig.cy - title.cy) / h < 2
+            and 0.8 < fig.height / h < 1.25
+            and abs(fig.cx - title.cx) < 54 * h
+        ]
+        near.sort(key=lambda fig: fig.cx)
+        if (
+            len(near) == int(match[1])
+            and max(v.cy for v in near) - min(v.cy for v in near) < 0.42 * h
+            and abs(near[0].cx + near[-1].cx - 2 * title.cx) < 5.0 * h
+            and all(clear([v], words) for v in near)
+            and sum(int(v.text) for v in near) == Decimal(match[2]) * 1000
+        ):
+            for fig in near:
+                yield fig, title, "span", "Span within stated distance between centrelines"
+
+
+def _axes(words):
+    markers = [w for w in words if w.text in {"CL", "℄", "C"} and 2 <= w.height <= 18]
+    if len(markers) > 80:
+        return
+    for w in markers:
+        if w.text == "C":
+            lower = [
+                v
+                for v in words
+                if v.text == "L"
+                and abs(w.cx - v.cx) < w.height * 0.45
+                and 0.12 < (v.cy - w.cy) / w.height < 0.75
+            ]
+            if len(lower) != 1:
+                continue
+            w = join([w, lower[0]], "")
+        direct = w.text == "℄"
+        labels = [
+            v
+            for v in words
+            if v.token in {"PIER", "ABUTMENT", "BEARINGS", "RETAINING", "BRIDGE"}
+            and abs(v.cx - w.cx) < v.height * (1.52 if v.token == "BEARINGS" else 1.28)
+            and -1.55 < (v.cy - w.cy) / v.height < 2.85
+        ]
+        if len(labels) != 1:
+            continue
+        ref = labels[0]
+        if ref.token == "RETAINING" and not any(
+            v.token == "WALL"
+            and abs(v.cy - ref.cy) < 0.3 * ref.height
+            and 0 < v.left - ref.right < ref.height
+            for v in words
+        ):
+            continue
+        if ref.token == "BRIDGE" and not direct:
+            continue
+        x = ref.cx if ref.token == "BEARINGS" else w.cx
+        yield x, ref, w
+
+
+def _by_axis(words, figures, clear):
+    """Check alignment against explicitly named supports in each view."""
+    axes = sorted(_axes(words), key=lambda a: a[0])
+    if not 2 <= len(axes) <= 36:
+        return
+    supports = {"PIER", "ABUTMENT", "BRIDGE"}
+    for fig in figures:
+        h = fig.height
+        adjacent = [
+            (x, ref, w)
+            for x, ref, w in axes
+            if -0.4 < (fig.cy - ref.cy) / h < 2.6
+            and 0.62 < ref.height / h < 1.53
+            and 0.3 < (fig.cy - w.cy) / h < 3.25
+        ]
+        left = [axis for axis in adjacent if axis[0] < fig.cx]
+        right = [axis for axis in adjacent if axis[0] > fig.cx]
+        if not left or not right:
+            continue
+        x, a, first = left[-1]
+        end, b, last = right[0]
+        if (
+            end - x < h * 7
+            or abs(x + end - 2 * fig.cx) > 1.18 * h
+            or abs(first.cy - last.cy) > 1.95 * h
+            or not clear([fig], words)
+        ):
+            continue
+        ref = join([first, a, b, last])
+        roles = {a.token, b.token}
+        if roles == {"RETAINING"}:
+            yield fig, ref, "width", "Width between retaining wall centrelines"
+        elif roles == {"BEARINGS"}:
+            yield fig, ref, "span", "Span between bearing centrelines"
+        elif roles <= supports and "BRIDGE" not in roles:
+            yield fig, ref, "span", "Span between support centrelines"
+        elif roles == {"BRIDGE", "PIER"} and sum(r.token == "PIER" for _, r, _ in adjacent) >= 3:
+            yield fig, ref, "span", "Interval between pier and bridge centrelines"
+
+
+def intervals(rows, words, note, clear):
+    """Centrelines locate an annotation. They never supply its value."""
+    figures = [
+        v
+        for v in words
+        if 2.0 < v.height < 15
+        and re.fullmatch(
+            r"[1-9]\d{3,5}" if note["unit"] == "mm" else r"[1-9]\d{0,2}\.\d{3}", v.text
+        )
+    ]
+    if not 1 <= len(figures) <= 300:
+        return
+    for sequence in (
+        _by_number(rows, words, figures, clear),
+        _by_count(rows, words, figures, note, clear),
+        _by_axis(words, figures, clear),
+    ):
+        for fig, caption, kind, label in sequence:
+            if item := _candidate(
+                kind,
+                label,
+                fig,
+                fig.text,
+                note["unit"],
+                "sheet_note",
+                "layout",
+                note=note,
+                ref=caption,
+            ):
+                yield {
+                    **item,
+                    "context": f"{label}. Check the dimension line and the bearing or support being referenced.",
+                }

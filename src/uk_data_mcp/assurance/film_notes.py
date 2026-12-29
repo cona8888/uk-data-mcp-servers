@@ -358,7 +358,7 @@ def _glyphs(image):
 
 def read(image, api):
     """Read selected notes on an already checked, bounded greyscale sheet."""
-    from . import film_decimals
+    from . import film_decimals, film_details
     from .recognition import _time_left, _TimeLimit, _turned_box
 
     if _time_left(api.started) < 4.5:
@@ -367,15 +367,29 @@ def read(image, api):
     if len(glyphs) > 14000:
         raise ValueError("Too many microfilm components")
     yield from film_decimals.read(image, api, glyphs)
+    horizontal = []
+    readings = []
     for vertical, limit in ((False, 17), (True, 3)):
         if vertical:
             glyphs = [(image.height - b, x, image.height - t, r) for x, t, r, b in glyphs]
         options = sorted((score(p), p) for p in pairs(glyphs))
         candidates = [p for quality, p in reversed(options[-limit:]) if quality >= 4.4]
+        if not vertical:
+            horizontal = candidates
         if not candidates:
             continue
         rotated = image.transpose(Image.Transpose.ROTATE_270) if vertical else None
         try:
+            if vertical and _time_left(api.started) > 2.5:
+                checked = list(film_details.paired(api, image, rotated, horizontal, candidates))
+                if checked:
+                    same = [item for item in readings if item["bbox"] == checked[0]["bbox"]]
+                    if not same or all(
+                        item["kind"] == "unassigned" and item["value_mm"] == checked[0]["value_mm"]
+                        for item in same
+                    ):
+                        readings = [item for item in readings if item not in same]
+                        readings.extend(checked)
             for entry in candidates:
                 if _time_left(api.started) < 1:
                     raise _TimeLimit("Microfilm detail deferred")
@@ -387,7 +401,9 @@ def read(image, api):
                         if key in reading:
                             reading[key] = _turned_box(reading[key], 270)
                     reading["rotate_ccw"] = 270
-                yield reading
+                if not any(item["bbox"] == reading["bbox"] for item in readings):
+                    readings.append(reading)
         finally:
             if rotated:
                 rotated.close()
+    yield from readings

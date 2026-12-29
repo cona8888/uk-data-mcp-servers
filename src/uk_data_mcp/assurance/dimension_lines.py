@@ -246,7 +246,26 @@ def _ticks(lines, aspect):
         return x, y, axis, []
 
 
-def _rules(page, transform, ticks=False):
+def _extended(shapes, aspect):
+    """A short vertical dimension can carry its caption on an extension."""
+    leader = shapes[-3]
+    if not (shapes[-4] and len(shapes[-4]) == len(leader) == 2):
+        return
+    rule = _match([shapes[-4]], shapes[-2:], aspect)
+    if not rule:
+        return
+    lo, hi, x, _ = rule
+    (start, a), (stop, b) = sorted(leader)
+    if (
+        abs(stop - lo) < 0.22
+        and 12 < lo - start < 64
+        and max(abs(a - x), abs(b - x)) < 0.22
+        and 14 < hi - lo < 95
+    ):
+        return (start, lo, hi, x)
+
+
+def _rules(page, transform, ticks=False, extended=None):
     # Read a short sequence in PDF paint order, using only direct page
     # objects. Nested forms have additional transforms. The cheap segment
     # count avoids traversing a map's complete path geometry in Python.
@@ -309,6 +328,8 @@ def _rules(page, transform, ticks=False):
             if data:
                 yield vertical, data
                 break
+            if vertical and extended is not None and (ext := _extended(shapes, wide / high)):
+                extended.append(ext)
 
 
 def framed_sections(page, words, note, transform, vertical_text, *, arrows=None):
@@ -366,15 +387,21 @@ def interrupted(page, words, note, existing, candidate, transform, oblique=(), v
     if not (1 <= len(numbers) <= 250 or elevation):
         return
     seen = [v["bbox"] for v in existing]
+    leaders = [] if {"ELEVATION", "PIER", "VIADUCT", "MAINLINE"} <= tokens else None
     arrows = list(
         _rules(
             page,
             transform,
+            extended=leaders,
             ticks="PARAPET" in tokens
             and bool(tokens & {"BRIDGE", "FOOTBRIDGE", "OVERBRIDGE", "UNDERBRIDGE"}),
         )
     )
     yield from framed_sections(page, words, note, transform, vertical_text, arrows=arrows)
+    if leaders and vertical_text:
+        from .frame_dimensions import rail_minimum
+
+        yield from rail_minimum(words, vertical_text.get(270, ()), note, leaders)
     if "GANTRY" in tokens and not tokens & {
         "BRIDGE",
         "OVERBRIDGE",

@@ -107,6 +107,8 @@
     tiff_single_page_required: "Select a single-page TIFF.",
     tiff_raster_limit: "Image dimensions or colour mode are unsupported.",
     verify_image_text: "The PDF has a hidden or unverified text layer. Check the visible drawing before using any readings.",
+    check_outline_evidence: "Only selected letter shapes could be checked on this complex sheet. Look for masking, overprints or missing text and verify each reading on the original.",
+    check_title_units: "The two unlabelled units were inferred by matching both callouts to the structure sizes in the title. Check both units on the sheet.",
     pdf_raster_limit: "Image limit reached. Only the PDF text layer could be checked. Verify every reading against the visible sheet.",
     check_reduced_scan: "This large black-and-white scan was read at reduced resolution. Check fine details at full resolution in the source PDF.",
     check_orientation: "A sideways scan was turned to read its title. Check the position on the original page.",
@@ -128,17 +130,23 @@
     check_draft_text: "Draft wording appears nearby. Check the issue panel and confirm the current revision with the owner.",
     check_watermark: "A diagonal as-built watermark is visible in the PDF text. Check its scope and the signed issue.",
     check_cad_text_limit: "Dense CAD linework prevented a complete text check. Only review evidence is available for this page.",
-    check_render_limit: "Complex linework prevented a visual check. Compare the embedded text with the visible drawing. Previews are unavailable for this page.",
+    check_render_limit: "The full sheet could not be rendered. Check the visible drawing before using these readings. Previews are unavailable for this page.",
+    check_panel_view: "Only separate, reduced gantry panels and the PDF text layer were checked. Verify any overlays, obscured figures and missing clearances on the original.",
     ocr_time_limit: "OCR reached the processing limit. Some checks were skipped. Review this sheet separately or select a smaller region.",
     check_ocr_conflict: "OCR passes disagree. Read the missing field on the original.",
     check_stamp_text: "The mark or issue history needs review. Check the original and confirm the current status with the owner.",
     check_dimension_position: "PDF text may be hidden or displaced. Figures in blank areas are withheld. Check the original.",
     check_dimension_conflict: "Two readings disagree at the same position. The figure was withheld. Check the original.",
+    check_dimension_sum: "The printed overall width and visible components differ. Check the extent, any omitted terms and the dimension lines with the issuer.",
     check_frame_ocr: "OCR checked the ruled title cells and printed dimension lines. Verify the revision, measurement basis and status on the original.",
+    check_reproduced_record: "The stamp is on a reproduced drawing. It does not certify the enclosing figure or its revision. Check the original record with the owner.",
     check_missing_issue: "The title cell gave no clear revision. Check the issue against the drawing register.",
     check_archive_number: "The drawing number was unclear. Check the title block and any handwritten suffix against the original.",
     check_dimension: "Check the printed dimensions, units and endpoints on the original.",
     check_dimension_units: "Conflicting unit notes. Figures without an explicit unit were withheld.",
+    check_dimension_scale: "The sheet mentions metres alongside levels and chainages. Check the units of the long numbers and vertical clearances with the issuer before converting them.",
+    check_crowded_widths: "Digits overlap or run together near a lane or verge. Check the individual widths on the original. Groundwork has left the combined figure unresolved.",
+    check_panel_clearance: "No reliable clearance reading from the reduced gantry panels. Check the rear elevation and allowances directly.",
     check_dimension_limit: "Only part of the dimension list is shown. Review the remaining figures on the original.",
     check_dimension_unreadable: "Dimension details could not be read. Check the sheet manually.",
     check_dense_title: "Dense map lettering limited the title search. Inspect the entire title block.",
@@ -285,6 +293,7 @@
     const mark = type?.value === "as-built" && type.state === "candidate";
     const wording = issue("check_issue_conflict") ? "Issue conflict" :
       type?.state === "ambiguous" ? "Conflicting text" :
+      mark && issue("check_reproduced_record") ? "Stamp on reproduced drawing" :
       mark && issue("check_record_basis") ? "Qualified wording" :
       mark ? "Wording found" : hints ? "Possible stamp" : "Check original";
     add("As-built", wording, hints && !mark && type?.state !== "ambiguous" ? "stamp-hints" :
@@ -382,6 +391,7 @@
         const note = reading.unit_note;
         if (note) {
           const kind = note.scope === "figure" ? "Figure caption" :
+            reading.unit_basis === "title_pair" ? "Structure sizes in title" :
             reading.unit_basis === "table_heading" ? "Table heading" :
             reading.unit_basis === "row_unit" ? "Row unit" : "Unit note";
           amount.append(make("small", join([kind + " “" + note.raw + "”",

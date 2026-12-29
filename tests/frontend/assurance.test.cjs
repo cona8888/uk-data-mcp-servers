@@ -879,6 +879,18 @@ test("Include archive diagrams on request with the correct source page and units
   }
 });
 
+test("The reproduced drawing is identified in the summary and the review note",async()=>{
+  const {n,mode}=await harness({...drawing,fields:{document_type:{state:"candidate",value:"as-built",
+    occurrences:[{raw:"AS CONSTRUCTED",page:1,method:"ocr",confidence:91}]}},
+    problems:[{problem:"check_reproduced_record",page:1},{problem:"check_panel_clearance",page:1}]});
+  await mode("extract");
+  await n["try-faded"].click();
+  assert.match(n.sources.textContent,/As-built Stamp on reproduced drawing/);
+  assert.match(n.sources.textContent,/does not certify the enclosing figure/);
+  assert.match(n.sources.textContent,/Check the rear elevation/);
+  assert.doesNotMatch(n.sources.textContent,/Wording found/);
+});
+
 test("Crowded stamps require manual review",async()=>{
   const check={kind:"archive_marks",sha256:"abc",issues:["stamp_search_limit"]};
   const {n,mode}=await harness(drawing,reviewDigest,check);

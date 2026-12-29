@@ -13,6 +13,7 @@ import json
 import logging
 import math
 import random
+import re
 import sys
 from collections import Counter
 from contextlib import closing
@@ -514,11 +515,29 @@ def check_trace(item):
         raise ValueError("Invalid measurement") from None
     nh.require(
         item["method"] in {"layout", "ocr"}
-        and item["unit_basis"] in {"value", "sheet_note", "table_heading", "label", "row_unit"},
+        and item["unit_basis"]
+        in {"value", "sheet_note", "table_heading", "label", "row_unit", "title_pair"},
         "Missing source",
     )
     x, y, r, b = item["bbox"]
     nh.require(0 <= x < r <= 1000 and 0 <= y < b <= 1000, "Invalid figure box")
+    if item["unit_basis"] == "title_pair":
+        note = item["unit_note"]
+        pair = re.fullmatch(
+            r"([1-9]\d?(?:\.\d{1,3})?)m [x×] ([1-9]\d?(?:\.\d{1,3})?)m", note["raw"], re.I
+        )
+        nh.require(
+            pair
+            and note["bbox"]
+            and note["unit"] == "m"
+            and item["printed_unit"] == "mm"
+            and item["method"] == "layout"
+            and item["kind"] in ("width", "length")
+            and Decimal(pair[1 if item["kind"] == "length" else 2]) * 1000
+            == n
+            == Decimal(item["raw"]),
+            "Mismatched title size",
+        )
     if item["unit_basis"] in ("sheet_note", "table_heading", "row_unit"):
         note = item["unit_note"]
         nh.require(

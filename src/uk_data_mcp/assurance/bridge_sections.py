@@ -544,11 +544,45 @@ _MARK = re.compile(
 )
 
 
+def _sloping_captions(text, raw, bounds, rotation, transform, aspect):
+    """Read whole sloping lines, preserving approximation and span direction."""
+    pattern = re.compile(
+        r"(?:^|[\r\n]) *(?:Span +(~\d{1,3}\.\d{1,3}) +\((Square|Skew)\)|"
+        r"([1-9]\d?(?:\.\d{1,3})?m) +clearance +for +construction) *(?=[\r\n]|$)",
+        re.I,
+    )
+    for i, m in enumerate(pattern.finditer(raw)):
+        if i >= 18:
+            return
+        line = m[0].strip()
+        start = m.start() + len(m[0]) - len(m[0].lstrip())
+        run = _oriented_run(text, raw, start, start + len(line), bounds, rotation, transform)
+        if not run:
+            continue
+        chars, angle = run
+        if not (
+            math.radians(3) < abs(math.remainder(angle, math.tau)) < math.radians(72)
+            and _linear(chars, angle, aspect)
+        ):
+            continue
+        if re.search(
+            r"\b(?:max(?:imum)?|min(?:imum)?|not|variable|nominal|or)\.?\s*$",
+            raw[max(0, start - 22) : start],
+            re.I,
+        ):
+            continue
+        if m[1]:
+            yield "angled_" + m[2].lower(), join(chars[4 : 4 + len(m[1])], ""), join(chars, "")
+        else:
+            yield "construction_clearance", join(chars[: len(m[3])], ""), join(chars, "")
+
+
 def oriented(text, raw, bounds, rotation, transform, aspect):
     """Read sloping pipe codes and vertical dimensions in displayed-page space."""
     from .qualified_bridge import minima
 
     yield from minima(text, raw, bounds, rotation, transform, aspect)
+    yield from _sloping_captions(text, raw, bounds, rotation, transform, aspect)
     for index, match in enumerate(
         re.finditer(r"(?<![\w.,+±/–-])([1-9]\d{2,4}mm) +HEADROOM +ENVELOPE(?![\w-])", raw, re.I)
     ):
@@ -700,7 +734,36 @@ def geometry(oblique, words, note, image, existing, candidate):
     """Preserve orientation and prefer a specific caption to any anonymous rule."""
     general = note and note["unit"] == "mm" and note["method"] == "layout"
     for kind, fig, label in oblique:
-        if kind == "diameter":
+        if (
+            kind in ("angled_square", "angled_skew")
+            and note
+            and note["unit"] == "m"
+            and note["method"] == "layout"
+        ):
+            name = "Approximate " + kind.split("_")[1] + " span"
+            if item := candidate(
+                "span", name, fig, fig.text[1:], "m", "sheet_note", "layout", ref=label, note=note
+            ):
+                yield {
+                    **item,
+                    "context": "Approximate span on a sloping dimension line. Check the span direction on the original.",
+                }
+        elif kind == "construction_clearance":
+            if item := candidate(
+                "clearance",
+                "Construction clearance",
+                fig,
+                fig.text[:-1],
+                "m",
+                "value",
+                "layout",
+                ref=label,
+            ):
+                yield {
+                    **item,
+                    "context": "Construction clearance. Check the feature and the continuation of the note on the drawing.",
+                }
+        elif kind == "diameter":
             item = candidate(
                 kind, "Diameter symbol", fig, fig.text[:-3], "mm", "value", "layout", ref=fig
             )

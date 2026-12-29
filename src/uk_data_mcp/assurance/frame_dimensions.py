@@ -291,6 +291,57 @@ def _repeated_headroom(words, vert, note, rules):
                 yield {**item, "raw": join(row).text}
 
 
+def rail_minimum(words, vert, note, leaders):
+    """Keep the printed minimum and require a named rail line by the lower arrow."""
+    from .section_callouts import _clear as clear
+
+    if len(leaders) > 28 or len(vert) > 600:
+        return
+    rail = [
+        join(row)
+        for row in dim._segments(words)
+        if 2 <= len(row) <= 4
+        and row[-1].token == "MAINLINE"
+        and all(w.token.isalpha() for w in row)
+        and clear(row, words)
+    ]
+    if not 1 <= len(rail) <= 8:
+        return
+    for row in dim._segments(vert):
+        if not (
+            len(row) == 2
+            and re.fullmatch(r"[1-9]\d{3,4}", row[0].text)
+            and row[1].token in ("MIN", "MINIMUM")
+            and clear(row, vert)
+        ):
+            continue
+        fig = row[0]
+        h = fig.height
+        group = join(row)
+        matches = [
+            ((lo, hi, x, []), label)
+            for start, lo, hi, x in leaders
+            for label in rail
+            if start < 1000 - group.right < 1000 - group.left < lo
+            and 0.4 * h < x - fig.cy < 1.1 * h
+            and abs((start + lo) / 2 - (1000 - group.cx)) < h
+            and label.left < x < label.right
+            and 0.35 * h < label.cy - hi < 2.35 * h
+        ]
+        if len(matches) == 1:
+            rule, label = matches[0]
+            for v in _item(
+                fig,
+                rule,
+                "clearance",
+                "Minimum above rail line in elevation",
+                label,
+                note,
+                vertical=True,
+            ):
+                yield {**v, "raw": group.text}
+
+
 def read(words, vertical, note, tokens, arrows):
     if not 2 <= len(arrows) <= 90:
         return

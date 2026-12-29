@@ -221,9 +221,11 @@ def _glyphs(
             if hidden:
                 issues.append("verify_image_text")
                 if search_spots is not None and len(hidden) == sum(not s.isspace() for s in raw):
-                    from .outlined_notes import locations
+                    from . import outlined_notes
 
-                    search_spots.extend(locations(text, raw, bounds, rotation, transform))
+                    search_spots.extend(
+                        outlined_notes.locations(text, raw, bounds, rotation, transform)
+                    )
                 # In a mixed run, removing only a digit or a negative prefix
                 # could create a different number or status. Suppress that row.
                 remove = set(hidden)
@@ -2856,6 +2858,21 @@ def scan(source, api, hints=None, notes=None):
         hits.extend(printed_codes.faded_title(*samples))
 
     if not has("drawing_id"):
+        if (
+            not incomplete
+            and isinstance(source, Image.Image)
+            and not getattr(api, "stopped", False)
+        ):
+            from . import ruled_footer
+
+            paired = ruled_footer.read(source, api)
+            if paired:
+                if len({v["value"] for v in hits + paired if v["key"] == "revision"}) > 1:
+                    warnings.append("check_ocr_revision")
+                    hits[:] = [v for v in hits if v["key"] != "revision"]
+                else:
+                    hits.extend(v for v in paired if not has(v["key"]))
+    if not has("drawing_id"):
         # First try small labels at higher resolution, then a wide footer.
         # A wide template starting outside this crop must not contribute a
         # truncated revision. A complete drawing heading is required.
@@ -3515,6 +3532,7 @@ def _dimensions(
     vertical_text=None,
     direct_paths=None,
     search_spots=(),
+    outline_figures=(),
 ):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -3621,11 +3639,25 @@ def _dimensions(
         note = None
         issues.append("check_dimension_units")
     results = list(dim.labelled(words, "layout", note))
+    results.extend(outline_figures)
+    if (
+        api is not None
+        and not turn
+        and hits
+        and not words
+        and "check_dimension_units" not in issues
+        and not getattr(api, "stopped", False)
+    ):
+        from . import scan_widths
+
+        try:
+            results.extend(scan_widths.read(source, api, hits, note))
+        except (ValueError, OverflowError):
+            issues.append("ocr_detail_limit")
     if (
         search_spots
         and api is not None
         and not turn
-        and not words
         and source is not None
         and "check_dimension_units" not in issues
         and not getattr(api, "stopped", False)
@@ -3633,13 +3665,43 @@ def _dimensions(
         from . import outlined_notes
 
         try:
-            results.extend(outlined_notes.read(source, api, search_spots, note, issues))
+            if not words:
+                results.extend(outlined_notes.read(source, api, search_spots, note, issues))
         except ValueError:
             issues.append("ocr_detail_limit")
     if not turn and words and len(words) <= 2600:
-        from . import section_callouts
+        from . import route_notes, section_callouts
 
+        if note is None:
+            dim.check_large_sizes(words, vertical_text, issues)
+        if any(
+            re.fullmatch(r"\d{7,}", v.text)
+            and v.cx < 820
+            and v.height >= 3
+            and v.right - v.left < len(v.text) * 0.34 * v.height
+            and any(
+                z.token in {"VERGE", "LANE", "CARRIAGEWAY"}
+                and abs(v.cx - z.cx) < 2 * v.height
+                and abs(z.cy - v.cy) < 3 * v.height
+                for z in words
+            )
+            for v in words
+            if 2 <= v.height <= 11
+        ):
+            issues.append("check_crowded_widths")
         results.extend(section_callouts.read(words, vertical_text, note, results, _turned_box))
+        results.extend(route_notes.read(words, vertical_text, note, results, _turned_box))
+        if source is not None and any(
+            v["label"] == "Minimum internal bridge width" for v in results
+        ):
+            from . import deck_details
+
+            try:
+                results.extend(deck_details.paired_plan(source, words, results))
+            except (ValueError, RuntimeError, OSError):
+                issues.append("check_dimension_position")
+        if any(item["label"] == "Printed deck width (sum differs)" for item in results):
+            issues.append("check_dimension_sum")
     if columns and not turn:
         results.extend(dim.schedule_row(words, columns))
     results.extend(details)
@@ -3824,16 +3886,38 @@ def _dimensions(
         from .bridge_labels import apply_captions
 
         apply_captions(words, results)
+    # Retain complete cross sections on densely labelled engineering sheets.
+    # A long table of one type or an unlabelled line cannot raise the limit.
+    limit = dim.MAX_PER_PAGE
+    if len(results) > limit and not turn and words:
+        width_boxes = {
+            tuple(q["bbox"])
+            for q in results
+            if q["kind"] == "width" and q["method"] == "layout" and q.get("label_bbox")
+        }
+        tokens = {w.token for w in words}
+        if (
+            len(width_boxes) >= 14
+            and "SECTION" in tokens
+            and tokens & {"CARRIAGEWAY", "LANE"}
+            and any(item["kind"] in {"span", "clearance"} for item in results)
+        ):
+            limit = dim.MAX_SECTION_FIGURES
     # Prefer a spread of annotations over many repeated schedule rows.
     # Keep the original evidence order within a kind and review the cap.
-    if len(results) > dim.MAX_PER_PAGE:
+    if len(results) > limit:
         counts = {}
         ordered = []
         for item in results:
             kind = item["kind"]
             counts[kind] = counts.get(kind, 0) + 1
             ordered.append((counts[kind], item))
-        results = [item for _, item in sorted(ordered, key=lambda pair: pair[0])]
+        results = [
+            item
+            for _, item in sorted(
+                ordered, key=lambda pair: (pair[1]["kind"] == "unassigned", pair[0])
+            )
+        ]
     unique = []
     conflicts = []
     for hit in results:
@@ -3862,10 +3946,13 @@ def _dimensions(
             and previous["method"] != "layout"
         ):
             unique[unique.index(previous)] = hit
-        if len(unique) > dim.MAX_PER_PAGE:
+        # Keep checking later conflicts even when the output cap is reached.
+        if len(unique) + len(conflicts) > limit * 6:
             issues.append("check_dimension_limit")
-            break
-    return unique[: dim.MAX_PER_PAGE]
+            return []
+    if len(unique) > limit:
+        issues.append("check_dimension_limit")
+    return unique[:limit]
 
 
 def _long_notes(readings):
@@ -4230,6 +4317,8 @@ class Reader:
         inset=None,
         text_only=False,
         dense_lines=False,
+        trace_letters=False,
+        gantry=None,
         checked_scan=False,
         searchable=False,
     ):
@@ -4256,6 +4345,7 @@ class Reader:
         angle = 0
         adjusted = False
         outlined = False
+        strokes = False
         quote = None
         component = None
         outlined_cells = None
@@ -4364,6 +4454,23 @@ class Reader:
                     w.left > 865 and 900 < w.cy < 975 and len(w.token) > 2 for w in sheet_words
                 )
             )
+            # Title letters can be stroked while the adjoining caption is
+            # searchable. Require a vacant lower band below a native title.
+            strokes = (
+                not hits
+                and not quote
+                and not overprint
+                and not garbled
+                and 120 <= len(sheet_words) <= 2300
+                and 0.58 < aspect < 0.84
+                and not any(w.cy > 941 and w.cx > 821 for w in sheet_words)
+                and any(
+                    842 < w.cx < 960
+                    and 906 < w.cy < 938
+                    and w.token in {"ARRANGEMENT", "DETAILS", "SECTION", "ELEVATION", "LAYOUT"}
+                    for w in sheet_words
+                )
+            )
             issues.extend(status_warnings(sheet_words))
             # Never lose the first word of a native line to the title crop.
             hits = [h for h in hits if h["key"] != "document_type"]
@@ -4378,6 +4485,10 @@ class Reader:
                 hits.extend(v for v in missing if v["key"] not in known)
             if not quote and (issue := component_grid.original_issue(words, hits)):
                 hits.append(issue)
+            if not quote and not overprint and not garbled:
+                from . import sheet_reference
+
+                hits.extend(sheet_reference.missing_fields(words, glyphs, aspect, hits))
             if not quote and not overprint and not allow_ocr:
                 if not any(h["key"] in {"drawing_id", "revision"} for h in hits):
                     hits.extend(component_grid.title_serial(words))
@@ -4409,6 +4520,16 @@ class Reader:
             )
         )
         embedded = bool(inset and not hits and len(sheet_words) <= 180)
+        figure_caption = None
+        if (
+            not raster
+            and not quote
+            and "check_status_options" not in issues
+            and len(sheet_words) < 350
+        ):
+            from . import microfilm
+
+            figure_caption = microfilm.record_figure(sheet_words, hits)
         # An issue notice or caption in a report page can be its only
         # selectable text. The actual drawing may be a separate image.
         tokens = {v.token for v in sheet_words} if len(sheet_words) <= 100 else set()
@@ -4476,6 +4597,7 @@ class Reader:
                 or quote
                 or mixed_title
                 or outlined
+                or strokes
                 or garbled
                 or embedded
                 or tonal
@@ -4484,6 +4606,7 @@ class Reader:
                 or repeated
                 or verify_stamp
                 or framed
+                or figure_caption
             )
             and (
                 tonal
@@ -4511,6 +4634,12 @@ class Reader:
                             from . import microfilm
 
                             film = microfilm.inspect_searchable(source, api, extra, warnings)
+                        elif raster and allow_ocr and not hits and isinstance(api, _OCRSession):
+                            from . import microfilm
+
+                            film = microfilm.inspect_raster(
+                                source, api, extra, frame_figures, warnings
+                            )
                         if not film and not hits and (garbled or (raster and allow_ocr)):
                             from . import issue_panel
 
@@ -4556,6 +4685,10 @@ class Reader:
                             from . import microfilm
 
                             film = microfilm.inspect(source, api, extra, frame_figures, warnings)
+                            if not film and not extra and not isinstance(source, Image.Image):
+                                from . import outlined_runs
+
+                                outlined_runs.inspect(source, api, extra, frame_figures, warnings)
                         if not film and not extra and allow_ocr and not sheet_words:
                             source, angle, adjusted = _prepare_scan(source)
                             if (
@@ -4649,6 +4782,12 @@ class Reader:
                         if film:
                             # Archive headings and scale cards are outside the original drawing.
                             pass
+                        elif figure_caption and not extra:
+                            mark = microfilm.stamp(_scan_image(source), api, illustration=True)
+                            if mark and mark["bbox"][2] < figure_caption.left:
+                                mark["label"] = "Record stamp in reproduced drawing"
+                                extra.append(mark)
+                                warnings.append("check_reproduced_record")
                         elif extra:
                             marks, flags = scan_stamp(source, api)
                             warnings.extend(flags)
@@ -4710,8 +4849,13 @@ class Reader:
                             source = _scan_image(source).point(lambda v: 0 if v < 128 else 255)
                             extra, warnings = scan(source, api, hints, scan_units)
                             warnings.append("verify_image_text")
-                        elif outlined and not hits:
-                            extra, warnings = _outlined_status(source, api)
+                        elif (outlined or strokes) and not hits:
+                            if outlined:
+                                extra, warnings = _outlined_status(source, api)
+                            if strokes and not any(v["key"] == "drawing_id" for v in extra):
+                                from . import ruled_footer
+
+                                extra.extend(ruled_footer.read(source, api, strokes=True))
                             if allow_ocr and not extra:
                                 extra, further = scan(source, api, hints, scan_units)
                                 warnings.extend(further)
@@ -4855,8 +4999,53 @@ class Reader:
             if film or frame_figures or frame_checked and checked_scan:
                 dimensions = frame_figures
             elif text_only:
-                # Rendering is prohibited. Only inspect positioned text and
-                # bounded, direct vector paths. Never decode an embedded image.
+                # No page rasterisation. Only the independent panel reader
+                # can decode an image, after strict checks on both parsers.
+                outline_figures = []
+
+                def use_ocr():
+                    nonlocal ocr, api
+                    self.remaining -= 1
+                    api = self.engine()
+                    ocr = self.version
+                    return api
+
+                if (
+                    gantry
+                    and not garbled
+                    and not self.out_of_time()
+                    and "verify_image_text" not in issues
+                    and self.remaining
+                ):
+                    from . import gantry_panels
+
+                    try:
+                        outline_figures = gantry_panels.read(source, gantry, separate_rows, use_ocr)
+                        if not any(v["kind"] == "clearance" for v in outline_figures):
+                            issues.append("check_panel_clearance")
+                    except Exception:
+                        issues.append("check_dimension_unreadable")
+                if (
+                    trace_letters
+                    and dense_lines
+                    and not garbled
+                    and "verify_image_text" in issues
+                    and self.remaining
+                    and not self.out_of_time()
+                ):
+                    from . import outline_evidence
+
+                    try:
+                        unit_notes = dim.unit_notes(separate_rows, "layout")
+                        note = unit_notes[0] if len({m["unit"] for m in unit_notes}) == 1 else None
+                        found, outline_figures = outline_evidence.inspect(
+                            source, not hits and not separate_rows, note, use_ocr
+                        )
+                        if found or outline_figures:
+                            issues.append("check_outline_evidence")
+                            hits.extend(found)
+                    except (ImportError, OSError, RuntimeError, ValueError, AttributeError):
+                        issues.append("check_outline_evidence")
                 dimensions = _dimensions(
                     None,
                     separate_rows,
@@ -4867,8 +5056,55 @@ class Reader:
                     vector_only=source if dense_lines and not garbled else None,
                     vertical_text=vertical_text,
                     direct_paths=source if not garbled else None,
+                    outline_figures=outline_figures,
                 )
             else:
+                title_sizes = []
+                if (
+                    not raster
+                    and not garbled
+                    and not turn
+                    and not separate_rows
+                    and not search_spots
+                    and "verify_image_text" not in issues
+                    and any(v["label"] == "Drawing number checked against model" for v in hits)
+                    and not dim.unit_notes(sheet_words, "layout")
+                ):
+                    from . import deck_details
+
+                    title_sizes = deck_details.paired_title(sheet_words)
+                    if title_sizes:
+                        issues.append("check_title_units")
+                if (
+                    not raster
+                    and not garbled
+                    and not turn
+                    and 12 <= len(separate_rows) <= 500
+                    and any(v.token == "FOOTBRIDGE" for v in separate_rows)
+                    and "verify_image_text" not in issues
+                    and not self.out_of_time()
+                    and (api is not None or self.remaining)
+                ):
+                    from . import outlined_extents
+
+                    def extent_engine():
+                        nonlocal ocr, api
+                        if api is None:
+                            self.remaining -= 1
+                            api = self.engine()
+                            ocr = self.version
+                        return api
+
+                    notes = dim.unit_notes(separate_rows, "layout")
+                    if len(notes) == 1:
+                        try:
+                            title_sizes.extend(
+                                outlined_extents.read(
+                                    source, separate_rows, notes[0], extent_engine
+                                )
+                            )
+                        except (ImportError, OSError, RuntimeError, ValueError, AttributeError):
+                            issues.append("check_dimension_unreadable")
                 dimensions = _dimensions(
                     source,
                     separate_rows if not raster and not garbled else [],
@@ -4884,6 +5120,7 @@ class Reader:
                     disputes=disputes,
                     vertical_text=vertical_text,
                     search_spots=search_spots,
+                    outline_figures=title_sizes,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")

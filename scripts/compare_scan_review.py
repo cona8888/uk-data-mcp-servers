@@ -237,7 +237,8 @@ def verify_locations(row, target):
         require(
             item["kind"] in (*scan.DIMENSIONS, "unassigned")
             and item["method"] in {"layout", "ocr"}
-            and item["unit_basis"] in {"value", "sheet_note", "table_heading", "label", "row_unit"}
+            and item["unit_basis"]
+            in {"value", "sheet_note", "table_heading", "label", "row_unit", "title_pair"}
             and re.fullmatch(r"\d+(?:\.\d+)?", item["value_mm"])
             and Decimal(item["value_mm"]) > 0,
             "Invalid dimension receipt",

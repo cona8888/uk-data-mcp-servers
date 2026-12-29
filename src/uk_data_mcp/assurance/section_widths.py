@@ -31,6 +31,7 @@ _PARTS = {
     "ACCESS TRACK",
     "SWALE",
     "CYCLEWAY/FOOTWAY",
+    "CYCLE/PEDESTRIAN FOOTPATH",
     "CENTRAL RESERVATION",
     "SHARED FOOTWAY",
     "SHARED USE PATH",
@@ -47,6 +48,7 @@ _WRAPPED = {
     "CYCLE TRACK/FOOTWAY/": {"SEPARATORS"},
     "FOOTWAY/": {"CYCLEWAY"},
     "CYCLEWAY/": {"FOOTWAY"},
+    "CYCLE/PEDESTRIAN": {"FOOTPATH"},
     "CENTRAL": {"RESERVE", "RESERVATION"},
     "ACCESS": {"TRACK"},
     **{s: {"CARRIAGEWAY"} for s in _DIRECTIONS},
@@ -125,6 +127,13 @@ def _captions(rows):
             ]
             if len(second) == 1:
                 yield anchor, join([anchor, second[0]])
+        elif text == "FOOTPATH" and any(
+            part == "CYCLE/PEDESTRIAN"
+            and abs(w.cx - anchor.cx) < anchor.height * 0.49
+            and 0.74 < (anchor.cy - w.cy) / anchor.height < 1.66
+            for part, w in phrases
+        ):
+            continue
         elif text in _PARTS or text in {"FW", "SP", "CARRIGEWAY"} or text.endswith("BOUND"):
             yield anchor, anchor
 
@@ -229,6 +238,100 @@ def _title(phrase):
     if raw == "WORKING WIDTH":
         return "Working width"
     return phrase.text.capitalize() + " width"
+
+
+_EXPLICIT_PARTS = {
+    "HARD STRIP",
+    "HARD SHOULDER",
+    "CENTRAL RESERVE",
+    "CARRIAGEWAY",
+    "VERGE",
+    "SLOT DRAIN",
+    "SWC",
+    "TRAFFIC ISLAND",
+    "NOSE",
+    "MAINTENANCE ACCESS TRACK",
+    "DRAINAGE DITCH",
+    "FOOTWAY",
+    "FOOTPATH",
+    "CYCLEWAY",
+}
+_EXPLICIT = {label.replace(" ", ""): label for label in _EXPLICIT_PARTS}
+
+
+def labelled_metres(words, tokens):
+    """Widths with an explicit suffix below a one- or two-line road label.
+
+    Adjacent columns often have staggered leaders. Check the centre of each
+    individual caption instead of pairing all the numbers in reading order.
+    """
+    if not tokens & {"SECTION", "SECTIONS"} or not tokens & {"CARRIAGEWAY", "LANE"}:
+        return
+    pairs = []
+    figures = [
+        w
+        for w in words
+        if 2 < w.height < 14 and re.fullmatch(r"(?:0|[1-9]\d?)(?:\.\d{1,3})?[mM]", w.text)
+    ]
+    if not 2 <= len(figures) <= 160:
+        return
+    for fig in figures:
+        h = fig.height
+        column = [
+            v
+            for v in words
+            if v != fig
+            and -0.93 < (fig.cy - v.cy) / h < 3.45
+            and max(fig.left - v.right, v.left - fig.right) < 0.52 * h
+        ]
+        if any(
+            _RISK.search(w.text)
+            or w.token in {"M", "MM", "FT", "CM", "MAX", "LEVEL", "AOD"}
+            or abs(w.cy - fig.cy) < h * 0.42
+            for w in column
+        ):
+            continue
+        stack = sorted(
+            (v for v in column if 0.7 < (fig.cy - v.cy) / h < 3.18),
+            key=lambda v: v.cy,
+        )
+        if not 1 <= len(stack) <= 4 or not all(
+            w.text.isalpha() and 0.73 < w.height / h < 1.35 for w in stack
+        ):
+            continue
+        lines = []
+        for w in stack:
+            if lines and abs(w.cy - lines[-1][0].cy) < 0.32 * h:
+                lines[-1].append(w)
+            else:
+                lines.append([w])
+        labels = [join(sorted(line, key=lambda w: w.left)) for line in lines]
+        if len(labels) > 2 or any(
+            abs(label.cx - fig.cx) > 0.67 * h or not 0.72 < (following.cy - label.cy) / h < 1.8
+            for label, following in zip(labels, [*labels[1:], fig])
+        ):
+            continue
+        phrase = join(labels)
+        if name := _EXPLICIT.get(phrase.token):
+            pairs.append((fig, phrase, name))
+    if len(pairs) < 2 or len({label for _, _, label in pairs}) < 2:
+        return
+    for fig, phrase, name in pairs:
+        if not any(
+            1.7 < abs(v.cx - fig.cx) / fig.height < 116
+            and abs(v.cy - fig.cy) < 6 * fig.height
+            and 0.75 < v.height / fig.height < 1.35
+            for v, _, _ in pairs
+        ):
+            continue
+        title = (name if name == "SWC" else name.capitalize()) + " width"
+        if item := dim._candidate(
+            "width", title, fig, fig.text[:-1], "m", "value", "layout", ref=phrase
+        ):
+            yield {
+                **item,
+                "context": f"{title} in a road section. Check the leader and the limits of this component.",
+            }
 
 
 def _value(fig, phrase, note, name, *, number=None, full=None):
