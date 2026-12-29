@@ -47,8 +47,12 @@ HOSTS = {
     "shared": {SOURCE},
     "railway": {"nationalhighways.disclosurelog.co.uk"},
     "ferry": {"dot.alaska.gov"},
+    "locklong": {SOURCE},
+    "lockroad": {SOURCE},
 }
 LOCKS = {
+    "locklong": "5b23dbc03219cac7a55ec2f9b64a84202b11d134a51bcb0ae4ca6e69961a4cfa",
+    "lockroad": "5c7c800b5d815bc5c72fc5186a7669544bc91db68081409ca480b0b3ff8d6044",
     "field": "76d340d6f11daacb5feb28f1d0ac9512a933bcd6734ae6491688f3b79e98ca7d",
     "works": "64c32f14a21c0a2905bbf534a7496b75aa62570de3b238613b400d0202ed06a1",
     "redraw": "1de213e91d5d056a572968905bdb79abd78ee88217c4d92194b1b6f4bce4ac5d",
@@ -67,6 +71,8 @@ DEVELOPMENT = ("field", "works", "redraw", "plates")
 NEW = ("firstlook", "approach", "viaduct", "tender", "record", "roadwork")
 CONTROLS = ("shared", "railway", "ferry")
 CASES = (*DEVELOPMENT, *NEW, *CONTROLS)
+SCHEMES = ("locklong", "lockroad")
+RESERVED = SCHEMES
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -115,7 +121,7 @@ def manifest(case):
 
 def check_selection():
     """Check original files and pages. Keep known or absent numbers in separate controls."""
-    require(set(CASES) == LOCKS.keys() == HOSTS.keys(), "Incomplete manifest lock")
+    require(set(CASES + RESERVED) == LOCKS.keys() == HOSTS.keys(), "Incomplete manifest lock")
     seen = set()
     past = {
         *(m for m, _ in scoring.p.GROUPS.values()),
@@ -129,11 +135,14 @@ def check_selection():
         spec = scoring.read(path)
         seen.update(info["sha256"] for info in spec["files"].values())
         for t in spec["targets"].values():
-            seen.update(t.get(k) for k in ("sheet_sha256", "drawing_id_sha256", "pdf_sha256"))
+            seen.update(
+                t.get(k)
+                for k in ("sheet_sha256", "drawing_id_sha256", "pdf_sha256", "render_sha256")
+            )
             if t.get("drawing_id"):
                 seen.add(nh.digest(t["drawing_id"].encode()))
     inventory = set()
-    for case in CASES:
+    for case in (*CASES, *RESERVED):
         spec = manifest(case)
         names = set()
         for k, info in spec["files"].items():
@@ -200,7 +209,8 @@ def samples(case, cache, fetch=False):
 async def run(case, cache, fetch=False):
     check_selection()
     require(
-        runner.installed() in {"microfilm", "sheets", "sections"}, "Use one of the paired readers"
+        runner.installed() in {"microfilm", "sheets", "sections", "profiles"},
+        "Use one of the paired readers",
     )
     version = reserve.identity()
     server = StdioServerParameters(
@@ -232,7 +242,7 @@ async def run(case, cache, fetch=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=(*CASES, *COQUET), nargs="+")
+    parser.add_argument("case", choices=(*CASES, *COQUET, *RESERVED), nargs="+")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument(

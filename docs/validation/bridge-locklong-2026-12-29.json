@@ -1,0 +1,1686 @@
+{
+  "files": {
+    "locked11x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000415-Engineering%20Section%20Drawings%20Plan.pdf",
+      "bytes": 14391763,
+      "total": 43,
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "kind": "drawing",
+      "sha256": "bf4f099a93be509f3737a9ea65fe943b86467be85f9ccf215dba4109f8ebccc8",
+      "text_layer": true,
+      "group": "morpeth",
+      "known_project": true,
+      "related_edition": false,
+      "owner_panel": "National Highways scheme"
+    },
+    "locked11x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000890-2.5%20Engineering%20Section%20Drawings.pdf",
+      "bytes": 8200085,
+      "total": 17,
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "kind": "drawing",
+      "sha256": "ca4a85774963e36b8b2ec9180922d19757bd674882f589259202e7946885a459",
+      "text_layer": true,
+      "group": "birtley",
+      "known_project": true,
+      "related_edition": true,
+      "owner_panel": "National Highways scheme"
+    },
+    "locked11x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010031-000779-2-7_Structures_Engineeri.pdf",
+      "bytes": 11406774,
+      "total": 20,
+      "pages": [
+        7,
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "2c029cb4cfc8b5ff6d49b96e718397339625f1290de59dafcab0eb22ea767547",
+      "text_layer": true,
+      "group": "longbank",
+      "known_project": true,
+      "related_edition": true,
+      "owner_panel": "National Highways scheme"
+    }
+  },
+  "targets": {
+    "locked11x5@9": {
+      "drawing_id_sha256": "4257e52047230832ad451a3b2e5be5f5108931692c3b31068cdb6ec8b0c6492e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9728af426ad83ec6184ec6ed5717d1d73cf4de6614e84d4f81791f5bad1b36bb",
+      "sheet_sha256": "2afaa5f1a6fbd8851df728b0510d052178ff9f849b165af3535464336e6a590f"
+    },
+    "locked11x5@10": {
+      "drawing_id_sha256": "56b0e7f3c23fc577d1f278d5d30e9769eadbf510091236267b30735188ea2ddc",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "300",
+          "centre": [
+            619,
+            53
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "600",
+          "centre": [
+            312,
+            633
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            292,
+            539
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d48ac7d460d8b046c299744b7bacbf0f8061a838f08def6421ac72267b66a722",
+      "sheet_sha256": "5ef9dbd540ab99a6625a0bc22ccdfdae7b9ea4af14482348cd63435e982fc98a"
+    },
+    "locked11x5@11": {
+      "drawing_id_sha256": "e26b42fdc9ed6aa9213970380b3a8c990184b8c20a9690e0535d4d8e87b265a1",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "700",
+          "centre": [
+            490,
+            110
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "900",
+          "centre": [
+            599,
+            606
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1500",
+          "centre": [
+            719,
+            589
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9658177aa701db5dfed9a1ca0753a315b4f3969598e2cc60f1d3b8a874f9d9e5",
+      "sheet_sha256": "f1b8aaf22e7057bdd0fa5a005a6cebe91d1d21d8f6b4ff6dd5fe86af9f6fe8fa"
+    },
+    "locked11x5@12": {
+      "drawing_id_sha256": "b24beffc057ebe807c8096e29edb0f66ed5d269a5c3654b9790996275ace3512",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1800",
+          "centre": [
+            401,
+            43
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "800",
+          "centre": [
+            537,
+            46
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5900",
+          "centre": [
+            118,
+            69
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "600",
+          "centre": [
+            137,
+            668
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "700",
+          "centre": [
+            578,
+            650
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "8600",
+          "centre": [
+            417,
+            560
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "41c2d286af7bb579a65ee5fe77d1651526017073cee10c55bf459e9c0e2f826b",
+      "sheet_sha256": "7cbe9a1fd6f62286ea370be0d3225e24dc1ec94d9f8d7f040530a536cf98eba2"
+    },
+    "locked11x5@13": {
+      "drawing_id_sha256": "9f73c9b0faaab598ea841c0ae39788dfb369243b38c26784305961ddbefe39f4",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            369,
+            164
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1300",
+          "centre": [
+            663,
+            79
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1800",
+          "centre": [
+            192,
+            546
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1000",
+          "centre": [
+            559,
+            551
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c0e781fd66aab69bdc9981fc20240b5f910929f4f032481d6d836df341431843",
+      "sheet_sha256": "4e402f1b9efce34d5bd88222b0cb9af032958e2eec972427e66378c4000400ac"
+    },
+    "locked11x5@14": {
+      "drawing_id_sha256": "c61c1bf1dd1362dba26c9caab025b9d03158dbc73465ee104fc4496158d19406",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1400",
+          "centre": [
+            394,
+            43
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "4200",
+          "centre": [
+            776,
+            234
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "4500",
+          "centre": [
+            231,
+            623
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2200",
+          "centre": [
+            707,
+            621
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d5ea916665f6352a13516bc24712d4f3a6b41fcf29b4cc4b49afcd92008a1044",
+      "sheet_sha256": "e58e0088bb2b2369103901e348965a86699ca28612c0c3dac1fbc755332ac57d"
+    },
+    "locked11x5@15": {
+      "drawing_id_sha256": "d0886360ec7844ecfea946a826cdc23a14e2751e3da76d445391ab2c8e869c26",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "5600",
+          "centre": [
+            292,
+            92
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "3000",
+          "centre": [
+            293,
+            106
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "1900",
+          "centre": [
+            454,
+            105
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "400",
+          "centre": [
+            673,
+            164
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2400",
+          "centre": [
+            315,
+            601
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "4500",
+          "centre": [
+            683,
+            535
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3ff5da1b9235bbeb8b3634cb5bf5e18b2a439a280a4e46398a40180b1ed57824",
+      "sheet_sha256": "7a448dbdb322e9db81b82de9f4b8ba284036cb7e07631298e58213f1d9d093aa"
+    },
+    "locked11x5@16": {
+      "drawing_id_sha256": "c5af829ba44033bcefe947c30c1c4c6db2ebcf26cf4c368392d6f52f791882bc",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            216,
+            40
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5100",
+          "centre": [
+            729,
+            109
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5700",
+          "centre": [
+            490,
+            578
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "3000",
+          "centre": [
+            489,
+            593
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6000",
+          "centre": [
+            646,
+            528
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "47b981e89bda1875325cf2b0b43bcc73e3f68eccbdb1531f4157990b243fc505",
+      "sheet_sha256": "e3eb00f1a70bf1d4ace3dca5a0e77215c4ca08fc6c86e6746f5edf892243ed86"
+    },
+    "locked11x5@17": {
+      "drawing_id_sha256": "2d6d5b869594edf7b5391298cb508da2fc0aed2c07400432fdb921ca749d4590",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "4150",
+          "centre": [
+            584,
+            94
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3800",
+          "centre": [
+            195,
+            600
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "900",
+          "centre": [
+            314,
+            594
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e235138842e658f68ae5a03dbff21364c8f8c738a32b0176b31d76e83394b6bb",
+      "sheet_sha256": "f8ffceda5ca4536dc9333ec36902043127957ab6a424decfbb8b030cc75b2af6"
+    },
+    "locked11x5@18": {
+      "drawing_id_sha256": "e3a08acb8b4a421aa6338bcd42ead26b74e3ca87965a1e87bdb0fa755167bfeb",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "300",
+          "centre": [
+            558,
+            57
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            645,
+            566
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "250",
+          "centre": [
+            335,
+            635
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b25659fdaf4fb5336ec989973f56465dcbdaf42fa63575c8f9ee370106dc6bfb",
+      "sheet_sha256": "500aab65f11895a1070d61430a04bc9433e04479adccf551649c2f8645bfff8a"
+    },
+    "locked11x5@19": {
+      "drawing_id_sha256": "90c7efe8e739f231b7e8d96ab041fdf88b0ac2a4eafc54c6cbc529213f2d5aaf",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7b0b931f88820f9f4aafddf47662a75821c1b11f82ea0ed70308aab12f70da5e",
+      "sheet_sha256": "562d2410f4ba986b21b69a5d6ef9513eede56bc78f4e31465a44c991f1df03dd"
+    },
+    "locked11x5@20": {
+      "drawing_id_sha256": "fab47d833fd7b407b88e935386a51439669844937038c08b7b485b188dbfa11d",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "6000",
+          "centre": [
+            356,
+            241
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "97150f9fd1f621a7a4983ca77e6e38903e52ccc2f618efdc348755c0fc49055a",
+      "sheet_sha256": "f671ccffe9311907eb9daa24995a3e64742ac10352f08232e9102cdb3b8de95d"
+    },
+    "locked11x5@21": {
+      "drawing_id_sha256": "0b31d68fb06006c4b8b60a239c2334e33e2ceca09a412d3aecac52261d6c3f67",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "300",
+          "centre": [
+            351,
+            133
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "2000",
+          "centre": [
+            501,
+            57
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "500",
+          "centre": [
+            470,
+            550
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b778e623928730eb6b45800500e3ec8009ea0f9d5681137f0a24edd4617de050",
+      "sheet_sha256": "cfc93b5038c341330ead79fb1f0f03eae279c4f7781cc9d44430bd2842c2e3cf"
+    },
+    "locked11x5@22": {
+      "drawing_id_sha256": "a9eb6386b470a59e57b8e155b1f2f2e5503a7a4e4ae8d5a2c1530d924a9129f2",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "8500",
+          "centre": [
+            630,
+            77
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "600",
+          "centre": [
+            276,
+            153
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "6500",
+          "centre": [
+            407,
+            67
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            596,
+            48
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "200",
+          "centre": [
+            313,
+            643
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1100",
+          "centre": [
+            711,
+            589
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "889828f522e49c1e392eba0e4f811c0789bbe3ea758f05acf8596ed15635c828",
+      "sheet_sha256": "1ece14ba89559654811f7359f91d7e6a25c6745c7c7e170592bcdaa049c8ad21"
+    },
+    "locked11x5@23": {
+      "drawing_id_sha256": "1f8734dd751405beb5b360937cd4f458675886fe5554f6f1be4ec552f8c9d615",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "7200",
+          "centre": [
+            668,
+            80
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "800",
+          "centre": [
+            761,
+            166
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "7000",
+          "centre": [
+            459,
+            73
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "8600",
+          "centre": [
+            647,
+            41
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "2800",
+          "centre": [
+            487,
+            634
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2a3313a42129af650ef5c69c37acfa894e8ac36c48c2874b3a49f7cb82c59cfc",
+      "sheet_sha256": "dc8eaab982d4d446aeb27aed87995e6e2198a2a738002392ab3410e76680965e"
+    },
+    "locked11x5@24": {
+      "drawing_id_sha256": "fc08d7b495507a6d8aed9fba9dc903e8689da5d0fdcc8cdab96bbdf42b6cab72",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "800",
+          "centre": [
+            388,
+            66
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "230",
+          "centre": [
+            675,
+            122
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "500",
+          "centre": [
+            533,
+            568
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "500",
+          "centre": [
+            463,
+            569
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1291076783a931562317182cb95f51acef3a769419712d545fa09f2ca591fe45",
+      "sheet_sha256": "e0a34625f009474cee677596ee7fd4b3a0c14acc132583a1664e6a496e470681"
+    },
+    "locked11x5@25": {
+      "drawing_id_sha256": "373a15b6f712eed179af90a166aa938c2a03202d2a42d768e7de69b87feb5b3f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "4600",
+          "centre": [
+            662,
+            199
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5500",
+          "centre": [
+            460,
+            218
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5600",
+          "centre": [
+            645,
+            157
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "83ed0485802a2c0926f1af73de3761e19fba2c7ffd7b902c898f53e5feca790a",
+      "sheet_sha256": "10d29104a0f106aec85052c2ed99a4541beb1d14d9f47b0ff45f3ed1ae1ce6a2"
+    },
+    "locked11x5@26": {
+      "drawing_id_sha256": "dc06c102ce12f6d86ff06d45b13361075abdf2ce994d699f3dea4bc1ed7f9650",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "1200",
+          "centre": [
+            643,
+            266
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5700",
+          "centre": [
+            663,
+            237
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1600",
+          "centre": [
+            331,
+            360
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d277d2d5d77f6cf5794cc0b1dfbece1ee5d34d8d7dc9f5d7bdcbaa4d8e65365e",
+      "sheet_sha256": "d02ad68d7bb18ea228c35bcdbdd5a58499061f1393ded119363f6763b4dcfca0"
+    },
+    "locked11x5@27": {
+      "drawing_id_sha256": "978b83d9dcf6967e97c426f426873aa9116c039b0947878b3b071cfef6aa57ba",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "800",
+          "centre": [
+            382,
+            185
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "600",
+          "centre": [
+            618,
+            113
+          ]
+        },
+        {
+          "kind": "depth",
+          "value_mm": "600",
+          "centre": [
+            206,
+            575
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "900",
+          "centre": [
+            556,
+            590
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "18943d74ae1b2452aed02db8eb5b1fd4e0f86e7eb90d22510d0ab63027b373ea",
+      "sheet_sha256": "ec78033cd2c24834de9c0222f431eeb22a8dce4ea9d864ba48496b72b82c9b5b"
+    },
+    "locked11x5@28": {
+      "drawing_id_sha256": "35695d09e1bbd8921b2524f1897c3f6e592b102a70a7bf9f28caba9d57e1f61f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1100",
+          "centre": [
+            589,
+            157
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "700",
+          "centre": [
+            383,
+            131
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "301fe2867af7b1883bc910403e4787c98cb6ca8a3ecd7327e16a524161b39fa3",
+      "sheet_sha256": "a12e38f5329244bee0e31e1c1869c3d57002a749245d769e58a85bd0e0724d8e"
+    },
+    "locked11x5@29": {
+      "drawing_id_sha256": "53e55afd226774e978d5a5dfa686d6f6c6edd0c88e718fa43371ba6bfb8ae6b5",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "7900",
+          "centre": [
+            673,
+            106
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "8800",
+          "centre": [
+            471,
+            69
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            654,
+            63
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1900",
+          "centre": [
+            530,
+            601
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "50610e5060578d5cdfafe0f3ed4388331fc2f14a634218996805f000d7924311",
+      "sheet_sha256": "8a0f0ea14a627d2d0654d2fc33c8bc1ef9213d85123a0c7a49df5f19355a1434"
+    },
+    "locked11x5@30": {
+      "drawing_id_sha256": "2e56a8d6c1297c50a622ec61f256867c99a20ad281a280e2053fbac63daa6d46",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1200",
+          "centre": [
+            493,
+            290
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79c4124dfbcf91e8a3c61fc0ccefa8c77c2d05c320f7ef6196b38e4d4efbfdd5",
+      "sheet_sha256": "e48682b8922ceff058e04cdcb0293d5f56c75562733b96fb12b402a0e0179412"
+    },
+    "locked11x5@31": {
+      "drawing_id_sha256": "071571546838188cee1618c23e1f6d586ff86037373e1ecd35579b4cb01a2d89",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "depth",
+          "value_mm": "800",
+          "centre": [
+            336,
+            128
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "700",
+          "centre": [
+            584,
+            135
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "400",
+          "centre": [
+            302,
+            597
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1300",
+          "centre": [
+            708,
+            588
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2cb9b454a5cae9266d9247b860e67716b6d182d262db7b8a4df2b1c695fdb4ea",
+      "sheet_sha256": "678df66398657d48f9b810d8a68079187a57ee73fecea2b87270b3fb9378827a"
+    },
+    "locked11x5@32": {
+      "drawing_id_sha256": "3fc1cd1ca938fb4bbdac87c5c1755ca2856fd5a5917701cdd8a8ad64a1075620",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "519720b112f5d83eddff343eaf06fdbdc5ca953dcefc86f1edcb68a0948063f9",
+      "sheet_sha256": "b5289eb5abff0daa7d7714c883a915393a81f0d897cd6327618e14ba849eeda3"
+    },
+    "locked11x5@33": {
+      "drawing_id_sha256": "064a1d4d4e1d458afa181a14d7aa8dcf420b789045f8c08b707c482685f8cb4e",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "8500",
+          "centre": [
+            586,
+            585
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "afcd0255db1a484d41dfac6d5b7c7042ff14f733cce2089bf8ab13d2862e92f6",
+      "sheet_sha256": "3892d08ffc9ad097628f88ae43af928c84d2e6db282995bd1a55304c6215c9da"
+    },
+    "locked11x5@34": {
+      "drawing_id_sha256": "e784894b536ab8a848610ab5cffd1ede48f9574c49b08bffc84549947b1d7ad4",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c9078470a5658ee39ea24a004c8dc5daa23338ea01e6814286c16a5bd1c5c54",
+      "sheet_sha256": "c997e93bb81fef05a43ea57a32d09e694df6203f33d6686fd79916f6e309ac1a"
+    },
+    "locked11x5@35": {
+      "drawing_id_sha256": "98cec43c081a6fd98c43967e1b269fe0715262da538c191ec69ae7e8e1b1f161",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b8f2c60dc12ece190b941404f32ab51f9719c69a16961c28944b149b39302710",
+      "sheet_sha256": "1ca39b1918ecc98895f6847e59ee963ae3a60eedef4c130b723526b794785fb5"
+    },
+    "locked11x5@36": {
+      "drawing_id_sha256": "6219999f49d2a0cbb5ed3dadd2be52080f331c997228124d05f17a8110f0b9ac",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "9000",
+          "centre": [
+            619,
+            488
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2e87a345495dbdbe0935f54442613f46c84c8a49c1d5dcba58712680f89deecf",
+      "sheet_sha256": "bc5746022e38262d5bbc1137e5e2029698f1658624608fa5cdcedd93a120118a"
+    },
+    "locked11x5@37": {
+      "drawing_id_sha256": "792cdb1d29ef60767ddfe6e5f2576b99339420c6dbdea08bdaedf8e4a9e79174",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d301a5d73f7e7b1e6251528a44aca90f04aad15595b4c5eddefddc2572b38c41",
+      "sheet_sha256": "10d734aa9597990d051ff857df06c749b218e7897ba8b2fc91fe54a50f065fc1"
+    },
+    "locked11x5@38": {
+      "drawing_id_sha256": "493798c7ff5fc8de51ea042e5a6a95416c4bcf071b8f5a1829fef77d5f9ba2a2",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5e382cec2361e8b07a4909d37b06d6ebe9771a0bce140908b87aa76d6e289c8d",
+      "sheet_sha256": "3e6b75f06e6b8e13dab4f2a90506b0777554e125964033f9688a3cc7e9afbda2"
+    },
+    "locked11x5@39": {
+      "drawing_id_sha256": "4fad75f41bcd11677976383742ca4bb2a3d8a0dc556f86576991a6cc3b14b77b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "9400",
+          "centre": [
+            582,
+            289
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0964e39fda6cb97fa6e1f962fde3805f110027e7f0a64f8e72544adaab0f2ab3",
+      "sheet_sha256": "71e4c16a276d071db0ef914a2a1eeaa6cc383bbf42dc872c5b08430cb1c380bc"
+    },
+    "locked11x5@40": {
+      "drawing_id_sha256": "4d7876439d3b6b3617650094ecf384bcb5a19540436cfeb4482d7a31f4279b57",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "adfe265f235aaf2f359660c90ea40375dce78f5e78103bc19aa674bb3542bf40",
+      "sheet_sha256": "4f10f415873c19b4fcaecc5314f578d9bac6f1ed6afea61aa45eb548a4f694fa"
+    },
+    "locked11x5@41": {
+      "drawing_id_sha256": "38948f46b6822676bcb9d12ca16177c75777237645cf6e001bbf67614e965c11",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2706e765a932dd1eba5c972e715b147ff6e1710eed217999cc38f1f11d40cbbc",
+      "sheet_sha256": "0bf1c9e2675dabccbcdd894f9ace52f4e3dbe5930938739de684fb8fba40ea99"
+    },
+    "locked11x5@42": {
+      "drawing_id_sha256": "a47a834d15568a743e4cb0ff6c4c2210e8145e2b709934e549fbd1f61a055af3",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "8500",
+          "centre": [
+            578,
+            290
+          ]
+        }
+      ],
+      "note": "A1 Morpeth to Ellingham. Engineering sections, issue 0. Score approximate heights and depths of structured crossings, embankments and cuttings. Preserve the printed ground datum and road-level or outfall references where present. Omit chainages, datum, alignment lengths and levels. These proposals do not establish as-built dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ddd0a80cf852ea46e59c9a501606a03c743a03847c1433b0817d28ebd76aa8b4",
+      "sheet_sha256": "bf55b497450f520247267f8f96942f53f90a6f97eeb1de8a50bac108d293b82b"
+    },
+    "locked11x1@8": {
+      "drawing_id_sha256": "d3bc79b4000eeefbc91346653f208a2c7b03de3ecdb7d880908ef2bd1d514c3a",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Key plan, no targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fef1a4d88b1f024368421088c4248cc10cfc4c11a026a42d9f77a085ccbffd02",
+      "sheet_sha256": "342ed387dd9dae10116fb73ca2bec79032a60704b9cb7ae2f57f7063b1db5fc5"
+    },
+    "locked11x1@9": {
+      "drawing_id_sha256": "3f05766859b30a0901df92008cf1df989011d68bbad754759ef97af99633f539",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5560",
+          "centre": [
+            484,
+            138
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            613,
+            570
+          ]
+        }
+      ],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "615e8d18e6c62899322120f6e39c53735128e5ee086e4504133af7c8d58136c8",
+      "sheet_sha256": "04aa48e7e9cbaced98a0e490c48be21b9de5fd2782cdadcdf6e6e2f125d7e6c2"
+    },
+    "locked11x1@10": {
+      "drawing_id_sha256": "f129fb3d729f8982f6e290306260e02c7af1910acde0a5a1033afc11784f0c66",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "6250",
+          "centre": [
+            214,
+            173
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            532,
+            557
+          ]
+        }
+      ],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b6b495e71e159c68a066a8657ae9de9dd06f0aa210206ba2ab9072de6e923233",
+      "sheet_sha256": "446ad6827c8b17c28be6b1b525bd17977584606a25b1a948eef024a5a86002a4"
+    },
+    "locked11x1@11": {
+      "drawing_id_sha256": "6a78b103988eaf734dd8b52e23fcfdab157276102c3b591161f073ac75561e66",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5220",
+          "centre": [
+            374,
+            71
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            141,
+            92
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            734,
+            96
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6300",
+          "centre": [
+            514,
+            568
+          ]
+        }
+      ],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a7dad7e4afae1523dbc0c922e9d604b435c76cd6bb39d645ebbb86078f7ba6e5",
+      "sheet_sha256": "e313128d74306021ac3c5b931439c599a1329ca47b49150e96fe63b077a0e10d"
+    },
+    "locked11x1@12": {
+      "drawing_id_sha256": "af2eff1129b03a82bfefab56ed8bb7f52571579f866609c91efe0e613c3ebb43",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5100",
+          "centre": [
+            529,
+            54
+          ]
+        }
+      ],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "abdb2a5b8122b7c21506eb5af6c213e538250fc6c71ae0f6c3306fb298d3b344",
+      "sheet_sha256": "2fc1bb1fed56ea6ff8500390dab2422290cb1df302dff25527ad0457fb6d606b"
+    },
+    "locked11x1@13": {
+      "drawing_id_sha256": "2883e2e0e39943083d819a2d75b4a65bd46bc064f7579b7b3a38c7958d76ca11",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2122bb125f70627f6da24e786f8c272aab3b80a260d9bae9b34e50ebde4b45dd",
+      "sheet_sha256": "268d24d78ea729d099af79bcd19485ac0aa94fdbc1f28c8fb6217261d69349de"
+    },
+    "locked11x1@14": {
+      "drawing_id_sha256": "cdc6d41c47695b6b5fbe038321ce852120b01ab604cd66e9462158ea2a829620",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ae052df9608ca69ecbe19ef4957165251d4f502c27ea81fd2ed5c2be11c1b655",
+      "sheet_sha256": "664945bfc295c2cc0de9847382404c7e6ff7942c639167be31a10c1d2d60c448"
+    },
+    "locked11x1@15": {
+      "drawing_id_sha256": "47934621bd161df67be041c1bd9536fc65f3be1a3f0f4c5e4aa58944e66b2e57",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "92d9ca545cc30f167cd01a5dd6be79b269c675561645ae2c8581058a44b81ae2",
+      "sheet_sha256": "c60fbe8585da9b2732ecec65fb8b4a4c47be4f5f6d934a92c03d3eee8254abd5"
+    },
+    "locked11x1@16": {
+      "drawing_id_sha256": "d414e304e35ae25b738e1dc7d69311dead59bb1f56f00869383631b2802045fa",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5907955df32de388f0658fc1a8901f3c3209a6c51ad46b1630a2a8134287ebfb",
+      "sheet_sha256": "af373861828a7bd3fda49529e50cfac7269f2151d531b4c80ffb30eb22af3460"
+    },
+    "locked11x1@17": {
+      "drawing_id_sha256": "f3b5745dd87b6cded116cf51236ce18deeb8d202ff68eaac4c5e797b5311f60d",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Long section. Only the minimum headroom callouts, including those qualified as proposed. Exclude levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "32f67ce290fa79b02fa23803c81c0e5635d6fd5c599d6b4941f3294bf6a0e926",
+      "sheet_sha256": "9cf8fc60fbe1a6daa9872a83ed72f9557bd36b8801cff60ccec94ad7267de70f"
+    },
+    "locked11x0@7": {
+      "drawing_id_sha256": "c83f0307beb84c71ea9b027f09447bf0a7d4715d802bab9ac442a761af5151b9",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Key plan, no targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2cf46e1dd096b0cee2bd97a3631b296d8d3f24ae91de2e106ba469543113c16b",
+      "sheet_sha256": "05311a03054d95fefa21dfb44380a534578e287b4c029407415fca5c0db2476b"
+    },
+    "locked11x0@16": {
+      "drawing_id_sha256": "21ad901311ddeb8f4d45852a19cf84c5a9fe258beef0b6e2db2af7371e15dab1",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "64125",
+          "centre": [
+            420,
+            481
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            404,
+            499
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22915",
+          "centre": [
+            287,
+            513
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25675",
+          "centre": [
+            459,
+            513
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            636,
+            224
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3250",
+          "centre": [
+            621,
+            240
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3310",
+          "centre": [
+            244,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4820",
+          "centre": [
+            268,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4120",
+          "centre": [
+            295,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4685",
+          "centre": [
+            321,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4680",
+          "centre": [
+            349,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4610",
+          "centre": [
+            376,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4595",
+          "centre": [
+            439,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            466,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4645",
+          "centre": [
+            494,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4900",
+          "centre": [
+            522,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4415",
+          "centre": [
+            550,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3920",
+          "centre": [
+            582,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            604,
+            531
+          ]
+        }
+      ],
+      "note": "A1 Birtley to Coal House. Read the drawing number and visible revision cell. Do not use stage code 3, history, or underlying text. Longbank Underpass. Earlier edition of the same reference was in the candidate archive, outside the scored development set. Overall, carriageway and component widths along the longitudinal section and oblique footway/verge callouts. Keep approximate and opening qualifiers separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "846f9c63fd0f8690e89cd31600f0c94824122b61c04318b1227c61a12c7f548a",
+      "sheet_sha256": "c49689e8d9dc0f4fd93ed2a15d21685440dd236ccc5b784267cbc959de3b4f48"
+    }
+  }
+}

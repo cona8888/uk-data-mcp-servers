@@ -1,0 +1,1657 @@
+{
+  "files": {
+    "locked8x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-000529-TR010054%20M54%202.10%20P02%20Engineering%20Section%20Drawings.pdf",
+      "bytes": 15832716,
+      "total": 28,
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "kind": "drawing",
+      "sha256": "8c43633caa6e0e8bf53b9acfa31335d9c0893545ea9d12fc3f98d955e60b5399",
+      "text_layer": true,
+      "group": "m54",
+      "known_project": true,
+      "related_edition": true,
+      "owner_panel": "National Highways scheme"
+    },
+    "locked11x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010055-000881-M3J9%202.15%20Engineering%20Sections%20at%2020m%20Intervals%20-%20ExA%20WQ2%201.2.3.pdf",
+      "bytes": 2511000,
+      "total": 10,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "08a16b70d09a0fe602bd7b6f81edae235e550bc3708546c50cc0b55320b89613",
+      "text_layer": true,
+      "group": "m3",
+      "known_project": true,
+      "related_edition": true,
+      "owner_panel": "National Highways scheme"
+    },
+    "locked11x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000181-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_2-10_Engineering_Sections_Part_2.pdf",
+      "bytes": 40236302,
+      "total": 28,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "kind": "drawing",
+      "sha256": "797a26c38fab07795ef56a69a84033aa31a846662a1868c8fe988bcddf7c0120",
+      "text_layer": true,
+      "group": "a428",
+      "known_project": true,
+      "related_edition": false,
+      "owner_panel": "National Highways scheme"
+    }
+  },
+  "targets": {
+    "locked8x2@5": {
+      "drawing_id_sha256": "1c83d8fd3cc60b83f414f30552efabb092b2a1ccfa1da27bf42b5de7bb8d4caf",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "d23b28707d079f80e9ad466d3b96d7d5eaa18871f579530a11cc7b5e4361f4cb",
+      "sheet_sha256": "bd6dd41647c9fbd3d1dc97108130eb20821308c577e148d3fa092dd374804378"
+    },
+    "locked8x2@6": {
+      "drawing_id_sha256": "c8846521aa542a1c2f5e716bad41ee4cf50ba37cc2bbc9b8921bb548384d5d4d",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "63b0a34b687b6306292a2da3e0656f56a6dc866b3c43ab39797557a51eed8588",
+      "sheet_sha256": "063dc8fd3356dcf080d3de26511cd91368c3aa82480aa3d8ab0e3765c52be240"
+    },
+    "locked8x2@7": {
+      "drawing_id_sha256": "58fa76823285c381ab14eb6bd4278d1be5e911cc2b45e808dd6f20ea7746bce5",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "3ab364058aa7c28042b93d2526d9954d10c6a0978b4b23974ba84e69782ec495",
+      "sheet_sha256": "24bfe491b59ca66809c626d2507d98c05aa014e097798a51ce3d0360a1ba08c5"
+    },
+    "locked8x2@8": {
+      "drawing_id_sha256": "a616c50b340b458a10c115df0f8261a71d8ba247b8255c1f84c523a9e9b0b2b1",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "e0b1103b1b9cc7e047d7a7df45eef624beba273ee5612dd8fff89b2840b17f63",
+      "sheet_sha256": "16cd8427e4843f4ab3de0943af4a44ee2a0654578518a980502c871063698d60"
+    },
+    "locked8x2@9": {
+      "drawing_id_sha256": "bbb41ba53bda2f96e0168bfc4016632954fa1dc950af8bda8b315b61504bca45",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "b3d7a3fdd01db421400999ec3501591f511c7e29006babc1794f5c5becaf30f9",
+      "sheet_sha256": "098aecf10cc032e0cd0b8b133cb6efafb1a8a6165a59a091ee638e21bdfaa46f"
+    },
+    "locked8x2@10": {
+      "drawing_id_sha256": "b8f1b459d448d268ffdc29c9c33b05ae694a960698123582770ac0c446d18227",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "300a145579ae3b7a3707678498b68d1e87e3fa41003f27dc6897df298fbfb8b6",
+      "sheet_sha256": "5057d25a151d1920e484ed0eeaef702afb7f87e20dfac3e726081376ea1d1d21"
+    },
+    "locked8x2@11": {
+      "drawing_id_sha256": "c0a0aad78f02cd0bbfcf8d242c6fa4eb496290be883df9c0bfb26ceb9ebec559",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "e59f0bdbbea993de56b283c385f14246065ea0a68eb9b877e83d089a88daf14f",
+      "sheet_sha256": "07948d6850c17fafc84ce23e77b0485a4a754381c56d43c3c4d70e6fdda8b81c"
+    },
+    "locked8x2@12": {
+      "drawing_id_sha256": "426ea78c73b0ba0340e74d15653fe4ab6b153f934a949df8e1f7601d67cc9ebd",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "43cf00c171ea2dc187e311cca6430013192ee23abb86fcc8faceeeb38733476d",
+      "sheet_sha256": "364b0339279889c4b748457dae290589345e82e5c3e142885ce80d6c78c1708a"
+    },
+    "locked8x2@13": {
+      "drawing_id_sha256": "eab3049e2ac427ee486c127602a47668c3b66126044bb9d43465dc6b0a1b3f57",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "8f9b6e3aa58af1c45bf6e0a8e4e66061b3dba1c6df690cba3bbb745ce27e8c66",
+      "sheet_sha256": "653462e6de562ac4c09eeaef01c1e845684f23bae38ba9b33285fc97008d3296"
+    },
+    "locked8x2@14": {
+      "drawing_id_sha256": "873722985790ee1a472d50b47b183c0fc7ba9b8147026ca0847b378ddfa554e0",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "4e875892414cd18dc300d4064933c518260489321d3d5b9c7985b101dd7f2feb",
+      "sheet_sha256": "ab11085321e73bdb8dbe370d5b0212d444090fbcf55b0841ef712fedab4282fd"
+    },
+    "locked8x2@15": {
+      "drawing_id_sha256": "1f3347099ac2b5569d0e54266ee0447666a48c2950ef227e28274d5dd3c0f509",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "5e9fc28cc6dc17d95d1685a485b7f084cc102d7e8d11cb8823c9f9cf69856e45",
+      "sheet_sha256": "762c57c50a9715da54ca4ebdfd4b1eb91100243a1b2fc4c8a0d022356a5a658c"
+    },
+    "locked8x2@16": {
+      "drawing_id_sha256": "2176afeacb68168c5b60cce1a9761786ad6efe79921a2e78f1ad73867ab67500",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "e10cc42d88b067d9fcc806fafdf8e080e382ebb15006799c2ae851871b03b94e",
+      "sheet_sha256": "cb3f46e1872372c4ae02f24efa3a06a6a6083bfe0c9452b0d86f2ebce2de35a4"
+    },
+    "locked8x2@17": {
+      "drawing_id_sha256": "f21d0610cc4ced496efa437b1d3c7d802e9708949986c388b10fae6aa37e8ab5",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "a566732a7d49af9e06d4b4474b0663c7b06c54b033e6311ec42acac365ccab11",
+      "sheet_sha256": "d1ca571af48541a9afbc9c08ad768acb4981c5fc37f8df6d15f944f4ad66a63b"
+    },
+    "locked8x2@18": {
+      "drawing_id_sha256": "fa5d44eddaa113ac3577d9d3a4e2849308bfcbaad12a54d1ccddb770af42dbe1",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Long section, title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "7b27116fe57ef96090363a2f08d88a712e05115cb761265514dadcb1a1e283a8",
+      "sheet_sha256": "d183753eeb44cc7393ccd4f7926df3461cebaa0f92bd26835a1e9539394a2ecb"
+    },
+    "locked8x2@19": {
+      "drawing_id_sha256": "8b767bfd7848b794a9f6894eef4804623d4281f962a403c3dbf0732c06d6dd40",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            600,
+            349
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            666,
+            352
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            586,
+            354
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            534,
+            355
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            614,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            648,
+            357
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            553,
+            358
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            559,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            581,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            620,
+            374
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            642,
+            375
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            663,
+            375
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            538,
+            377
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            485,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            473,
+            770
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            498,
+            772
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            420,
+            773
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            552,
+            774
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            533,
+            778
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            437,
+            779
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            423,
+            794
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            445,
+            794
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            466,
+            794
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            506,
+            794
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            527,
+            794
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            548,
+            800
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Component widths with explicit metre suffix, excluding variable lanes.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "c66591465accd42414eb90a646427924c565c987805d17366ebf0db923d39d22",
+      "sheet_sha256": "d239b0d49d3ecc94c0dfabd22038cf2ccf1805686a7047e97598ebe4dd9cdd32"
+    },
+    "locked8x2@20": {
+      "drawing_id_sha256": "9c639eaef00bc8824d8f707690784f8124ed559dd1ee6844b40e35c260404eed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            538,
+            145
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            486,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            591,
+            148
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            503,
+            154
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            525,
+            154
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            551,
+            154
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            576,
+            154
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            505,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            522,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            555,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            572,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            488,
+            175
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            589,
+            175
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            424,
+            596
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            348,
+            602
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            578,
+            602
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            363,
+            606
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            497,
+            606
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            563,
+            606
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            575,
+            621
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            350,
+            622
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Component widths with explicit metre suffix, excluding variable lanes.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "5335754f74c94b3859361a63d84c96895c12e3c8be90dbcb7716c8ada2c60fc3",
+      "sheet_sha256": "44448c64ffeb65f20345998dc623f62e5422ce64da7be37ca66ed6ea298691bb"
+    },
+    "locked8x2@21": {
+      "drawing_id_sha256": "656c8db03e0905e39b21c1389b032e9a71bbd5aad762e67b7e1cb7eaebe4e2c1",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            324,
+            396
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            632,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            327,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            388,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4350",
+          "centre": [
+            453,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            513,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            573,
+            412
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "23700",
+          "centre": [
+            227,
+            673
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5400",
+          "centre": [
+            167,
+            760
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Outlined print. Score the square widths, the inner 23.7 m span and the minimum clear height. Keep overall and clear spans separate.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "4eef0820922bda2500620c65042af2dc5f1a234d4cefab245b451717a736b8ce",
+      "sheet_sha256": "5bf9d65de90f0244cae461446e75c3532b864cc19ae7f686254161adfa0ff192"
+    },
+    "locked8x2@22": {
+      "drawing_id_sha256": "b3e4f1dc300e3415d1aba45fd9d09a03e8c2342278cf55de08a1c1664e79a298",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            310,
+            396
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            625,
+            397
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            314,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            375,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4350",
+          "centre": [
+            439,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            501,
+            412
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            559,
+            412
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "23700",
+          "centre": [
+            227,
+            673
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5400",
+          "centre": [
+            167,
+            760
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Outlined print. Score the square widths, the inner 23.7 m span and the minimum clear height. Keep overall and clear spans separate.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "5e2814a01ea2f34d2031c7775e35c5c16a1f1cc8fbed5c54f71f362be6ca0bcf",
+      "sheet_sha256": "02ab3ea52762dfac99703846d9df9940f87a2af4ed3ba8b90eac2cda7efdf59e"
+    },
+    "locked8x2@23": {
+      "drawing_id_sha256": "3d66cdf1e6f00aeea22829bde4b92de7fd9afec5bf5bf5fcec6d8eb02c926bcd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "42000",
+          "centre": [
+            441,
+            422
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            527,
+            540
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22400",
+          "centre": [
+            335,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1600",
+          "centre": [
+            320,
+            591
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9640",
+          "centre": [
+            441,
+            591
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1900",
+          "centre": [
+            562,
+            591
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            75,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            117,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            239,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            347,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            455,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            566,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            596,
+            749
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            132,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            200,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            268,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            335,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            403,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            471,
+            906
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2843",
+          "centre": [
+            538,
+            906
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Score span between supports, cross-section widths and labelled component widths. Separate the minimum clearance from the surfacing allowance and do not use the plotted scale.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "218d2a72a057f43fbc6efb3269eaec0ff7f41b327cc88a332ae03c3fdf454f3e",
+      "sheet_sha256": "da953e860670884329409c9bc836276458f505cb5d37b170d4f28d66a2117e10"
+    },
+    "locked8x2@24": {
+      "drawing_id_sha256": "544ca8a671545c4b94222c564f4781a2d30c30280d2a9e314a2ef08742bcf102",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "31000",
+          "centre": [
+            441,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12299",
+          "centre": [
+            333,
+            902
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            192,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            222,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            333,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            443,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            473,
+            747
+          ]
+        }
+      ],
+      "note": "M54 to M6 Link Road. Join the two rows of drawing components in labelled order. Score span between supports, cross-section widths and labelled component widths. Separate the minimum clearance from the surfacing allowance and do not use the plotted scale.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "3d4e5e133c5a17ad584701fe0c7034fa40866e6c38f47fb60678e3852e6b761e",
+      "sheet_sha256": "43869d397ffa7085f8342e91c460d19b47c6ab35b420cdb051b3a5d05fbc39c6"
+    },
+    "locked11x4@3": {
+      "drawing_id_sha256": "076ab971b9d1c01286259969324ed0ca942cc32dfb2a72061687b7db8dffe172",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f8596a4b9cce1100b56e66b4733d3a02558500c71bc8966319dce3ee34e2fc2c",
+      "sheet_sha256": "8a8f106e6f6ce9574f6b40ee98137989a1c845164bea59e90ef8b13306560d8d"
+    },
+    "locked11x4@4": {
+      "drawing_id_sha256": "51f10d551ca971d72d70a09d525aa929e79fe5da7a05acdcb0d5ed14c38323dc",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "90e2796bf8399890aa305ea5990965e42a5f82d1aadd28f13138532950879a54",
+      "sheet_sha256": "8fa10fed85ba0e34730de1b3bd0dae90b26d8625b46beb25c0790039c64e0702"
+    },
+    "locked11x4@5": {
+      "drawing_id_sha256": "99d3fd7244e7c84ef489688772e46f8a13fc640a0de1053ed7ade0a0ad2fe7a6",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "36123028c3c8518a44cf2ee16dd445dc68e125dd5be9a93a656eab8a8a2a5b5a",
+      "sheet_sha256": "54d06bc7bbe208b093195ed87339dd43b995c70a325c598df53070120ee1e39d"
+    },
+    "locked11x4@6": {
+      "drawing_id_sha256": "e2aff8480686a90349bc29595ed21201a549f80f5a3f4e762436d5156de4bedc",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "438ba592b388285ca4ed9115cb8f453f479e42dfa410981a405e7cb7e623a20d",
+      "sheet_sha256": "b86a2e23df2fdce3839e4c68470a60202070e80b9f8c7bd83849dcc790a3ddbf"
+    },
+    "locked11x4@7": {
+      "drawing_id_sha256": "05ee4e3946fb372e994876ac86b2ee4e564683fd8c13612b7c3ec413d5f9e50d",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8789cdef870b53b941df4444895aede202c88a908de3013be3da52c04366f311",
+      "sheet_sha256": "3a2ba3795a242fb325e8bc0f795aeec79c0676579dda0a904d242a2ea1b1e13b"
+    },
+    "locked11x4@8": {
+      "drawing_id_sha256": "9b97b305e3f343cc2def25273e03c307a1e4152da713f3c0051143e073820d07",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8fe62a69b012d259a7b46d29eb9d90b726c5674a5a029cbb8765c10eb7af0311",
+      "sheet_sha256": "5291ae92f9e4bd4eeb2b6cf7d646d19a5537f32c84e1d570b0c5961eb9fbf256"
+    },
+    "locked11x4@9": {
+      "drawing_id_sha256": "9e1b6428ab63fa71cbd61b5155e309955883ea56eea998292a27f279ea9a59ff",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d7a038300cfa2cfbf5a139c59ed6758d6b4676b7d40565aea2ca7a0f80f60781",
+      "sheet_sha256": "ca17bb4bc8518a6efc9c03a00dbbb9a94c23f1a437be9d7bffa76c41b94a58ba"
+    },
+    "locked11x4@10": {
+      "drawing_id_sha256": "e282588e835ea96dd79cf78c3595c03d920195a51c1315317b850f66df98aa16",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M3 Junction 9. Section series with no scored callouts. The 20 m section interval, plotted scale, offsets and chainages are excluded.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c06de8c36dac3778dc8cd7e88622a4f20750588c9996c11abba1201c1d3a0b3",
+      "sheet_sha256": "63926650a9ea8348ed4523a6d433ee183d4569d18171ae179603e58919d436e7"
+    },
+    "locked11x3@3": {
+      "drawing_id_sha256": "5615a79848f43f6ae72b19686095e1c4bf3cd39145abe882ced954c637e13882",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a653519964b7e60bfa09419ba1acc23b8b275e15fe0542116cd581e48a34926d",
+      "page_bytes": 12827911,
+      "pdf_sha256": "509a5567a61550475f6d4b5cbf27677cdd7087890c67a16d525011a71c3fbe96",
+      "review_input": "mono",
+      "sheet_sha256": "a5973e7001eeb52034e632591af7254c5154992b40a81f78e49309ede12d75ae"
+    },
+    "locked11x3@4": {
+      "drawing_id_sha256": "82ed549b5d452e773a3dd6b4b1e0f2a791c9ae6a3a2c00da0364b93089d42d92",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "37d5e366a471bf34c079033dae4e6fdbfc0f44a72251513c94027e4a551a19f2",
+      "sheet_sha256": "c8245b9abb141fb36ef24055bce52cf41e88a4b9d43f0b51d491b4087e74a0ed"
+    },
+    "locked11x3@5": {
+      "drawing_id_sha256": "e95a807d80d7241fbfca0c7d5ebdf502a6c5d4c0defd6a96b7d8e9f64a27e35e",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "566e158a64d4ea4344a13fde3eb5d64cb85a5a7bb3eaa777f12fed8445979d01",
+      "sheet_sha256": "7d4a4d02a1ec7feaf1d9e013b953f28ccf16dd956c034af7919a76d13e8128d5"
+    },
+    "locked11x3@6": {
+      "drawing_id_sha256": "f7ffa846c5e627b681107c063a0facf33ab78ed360c0a73efd0eec0365366758",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9c0010bee56af0bac7e4aff2074a5019c5041a932fb2fafd6af3c90840d2194d",
+      "sheet_sha256": "d6ec210b96885c0055a611c745538e6b45c1603485c09420f749fd2f3a3bb281"
+    },
+    "locked11x3@7": {
+      "drawing_id_sha256": "a94e45551c368824350f269210e3940c34193c542a8671eb936a19a503c42318",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c73a251f58dbf2f3634c12aadea85900f8ef4c94f03830a2acb4407be3b7050b",
+      "sheet_sha256": "45fac84184742d5a3cd9f64a89f2a5c1ba21fd641f4db71e60623cd4038fb92a"
+    },
+    "locked11x3@8": {
+      "drawing_id_sha256": "36207d1856681cd5461dead12dd6c6fea606aba6d2ec1485333a14708e792fc8",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6bcfa0037e1ee3794eb153ec8e56e5281e9817b75ebba915980d80c460b04120",
+      "sheet_sha256": "b130e7aca6559f19ebf10afe86561b374cfeb33b4321641c3da53afc17b3e1bd"
+    },
+    "locked11x3@9": {
+      "drawing_id_sha256": "7d4d524835cf84ae93175e48ab2a4b4e4c09b110ceccc29ebde3ada2dc1c737e",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4832b383c0dc2354f22ae7a4a4cb0aac9fdb8d3cc378e96333a206300aad79ee",
+      "sheet_sha256": "5e57f9063ca413ddd4d8a69f9b323081fa691bd102085e5c01f44077eef7cee3"
+    },
+    "locked11x3@10": {
+      "drawing_id_sha256": "6d06e7c4d4942210293a60e18fc748012fee4e724afb5cceee84721c83a39ecb",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b15c17673d21ec31602d31ef3b56d4ca2f44f3e6bc20cfac660f721a98f83ee1",
+      "sheet_sha256": "34b247f8ad45b661a7059afab99f273ddbd83612d9d03b378465039d4c5f4503"
+    },
+    "locked11x3@11": {
+      "drawing_id_sha256": "a55dd09cef07af5855f07bc1ee68dbb1002ede43162c9e6395ba776d728c3f63",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "732bd4988ba523dea1e0ee5fcf7eff8d8af6f31c2ec2485f130b03d35b43f379",
+      "sheet_sha256": "666bab6dc1bee5f06f5e95772b7bd91e57dfab5fd2cefc427348fc33dd42ee9a"
+    },
+    "locked11x3@12": {
+      "drawing_id_sha256": "2dfada434bd4e75f9b5b430d116a951b612ad748b19b702c104a06f06a03d64c",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f24aefa199b8ef342a287842d4cc5be5ff9cd7ad5826607071a22f30b77f3a8c",
+      "sheet_sha256": "9404470ccdf5494d24eeff9d8c58da27646fc352707a0169650ddf42fb3b839c"
+    },
+    "locked11x3@13": {
+      "drawing_id_sha256": "fdff551b3df796f8d4330e5b1f48e6b16aafcbbeeab40839d25f1e3a54d2aa50",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2a4903bf713087303228dce285f7e724f050de4b6650f3a121ec89e577627f95",
+      "sheet_sha256": "c18ea70edd7434d2eb897b97bd8718a959e21d5ffdf6097d2947d9ada159accd"
+    },
+    "locked11x3@14": {
+      "drawing_id_sha256": "f7665090606d6afba870359b23d6f7a24213d43426028d03ff4c1c7e557459ce",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9a5b2a741015e6877fc12b21eff90061676426c35805a5455560e992cc38dd25",
+      "sheet_sha256": "8e0557e3fe7a2f3749c450aa7a01be75d17c099ed8202dfde10b9f285f06c228"
+    },
+    "locked11x3@15": {
+      "drawing_id_sha256": "7ff052a2ee75d027dda7659c4f1b44e470e9a2d8cf45a232497bd6cd73489bad",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "239df2cbb7aa8539c9ff9b88fbb80b1a86dc2cd1bb060ea03283505051042a08",
+      "sheet_sha256": "364d3029125d7041e08532947262f977f4a79925914573a6167e472be4afab3e"
+    },
+    "locked11x3@16": {
+      "drawing_id_sha256": "d926b4462124600875ea4a3770668ecfa73cd8daea8958531d90117226cd37c0",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4a32b485e4e247ce63892b85c7e60ae7f381db69c2a15d1c742f8967a49d4bbe",
+      "sheet_sha256": "b5f5e4e04f190b3e4c475abe5a0c564aa2282349bc33e5f6f12cc53b61d74e82"
+    },
+    "locked11x3@17": {
+      "drawing_id_sha256": "f665ebfb6048b80f4cb34cada1f93374631e32909176a0c6d9c4c9646a2f4cb2",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "560aaaf6951921f457c675f1bf3b8629b9adcb6d8a4465232862631d2d64609e",
+      "sheet_sha256": "3b474fbe77c0d57ead780ab98ff4b93716ebce46e551ef09edc86d7b7402d0e9"
+    },
+    "locked11x3@18": {
+      "drawing_id_sha256": "27652930c5cbcde3299c8eadfad800fab9b06ec3c936bdd97f661e2098dbe413",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b6b08c739128d849d67876a71cc15c2c6d21b1825d0d14a598a999d595b6b6c1",
+      "sheet_sha256": "78cf9d34c9ee8fb22a8d3af9bd7ed3cbd4c928bbd109c98c08460af247e07c63"
+    },
+    "locked11x3@19": {
+      "drawing_id_sha256": "0b65ca029b523a98169c669a0cd2baccfce163c980664467308fe50e75bfdcc2",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6adc4e91f786dc96df47aa3c08dbf8019206e6290201e6b8d9d82db19ab5aed7",
+      "sheet_sha256": "438b7f6461f31a0c20737ae417c6d3ac5151f049a0ea06137f769a802927f5e0"
+    },
+    "locked11x3@20": {
+      "drawing_id_sha256": "aae96b937c75cddb966b51bf7782d5e048d87c9c3ab589a4cd3f85417b1109a1",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "04b401f5a40171240cf5c23b92582d80366fc70514201995538b8facf9f683b4",
+      "sheet_sha256": "0c8386106c8eb391558d288a1e5920d05a2585aa4a553e28a7386c4caecb55c4"
+    },
+    "locked11x3@21": {
+      "drawing_id_sha256": "d9317724c8936eb5867bb050aab00792796d105c331f22d165434c6db150d3d6",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "36cce617b5790fc099a948783b3ca07652523ccd4c76deff81992c9c959d6e43",
+      "sheet_sha256": "dd8babf05cc6f17880d7f78e305331aa9c51039617e34f3e33d51886708e7daf"
+    },
+    "locked11x3@22": {
+      "drawing_id_sha256": "33b88dc7c78f90bc17d06fbbecc4b6dbc7e244c1fbb13764bc9454da33b1b69b",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a279b039e5e77a7ab0d3e6aaa94984e303fd9bd5d996964056d77e7e96f80e6a",
+      "sheet_sha256": "a83d72bf21959293a09d4e74a94f879b60b27cc497b521c4655629152a52b943"
+    },
+    "locked11x3@23": {
+      "drawing_id_sha256": "6ce8fc7ff3deeac21d04dd92117287ad2f472a270d47ea47cdc636674462b401",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bc92888f42be6338040d2f455ed369f640295d47f7efeeceaae6379057c23e76",
+      "sheet_sha256": "d1726da04d060e4becb644ebb7ae6992fe187e560d566f96973b030257ec92c8"
+    },
+    "locked11x3@24": {
+      "drawing_id_sha256": "de9da21c49e6f5cbcabb0ef8fb9db2cc9262773dde75f2d182a360b8dd47c73b",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7a818e7cfc9d24dd3ce9355f6d1387d24bf90965886c00f0d8b2b16183b4e70c",
+      "sheet_sha256": "cb24477f3619b365b1e84bc997b7e607b5d0d9cae32a2827d5822cdfe2cb8b91"
+    },
+    "locked11x3@25": {
+      "drawing_id_sha256": "820cceb3666c6f3bdfb746e4862eb37570513899ae067d9e1d45ac3557ad619b",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "869a6885a8ff8aee4f0aea36201986d36245821a52085e021cabbcdb6d5a7c59",
+      "sheet_sha256": "9f46ba0b88d02d9b9d2bf3c993ffdf0313b5af5cbcecc51f487af90279a2074c"
+    },
+    "locked11x3@26": {
+      "drawing_id_sha256": "0920086bfaa009eddc2d0670ba994231fb7b05e45cc1d6a3b9694695c3b523e4",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ddf635dc2ac50d540a900d800d89f0e8096fbc57f68aa30e8bac36358d25bec8",
+      "sheet_sha256": "cc5b5ce4096191a17219acef4496102a11a167cf34e2e2eaa4bcb8b2f0252ce5"
+    },
+    "locked11x3@27": {
+      "drawing_id_sha256": "bec9547896949281c052a8b61fd2be083cfb720d561e426a0c65faf37b23ba1d",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b1a36f3d716fdada0a0f68f65a0846a86e73a9508d5f70a567807f3b4d12b0b4",
+      "sheet_sha256": "d6ab622e69a5dcdb58da278f402720e6e9307f0e0c5b6526d7258d7bdea55a85"
+    },
+    "locked11x3@28": {
+      "drawing_id_sha256": "e5d1624ab919bc5b0a7ea8d96db0c765dfe0610e48bf4dbfaeb9bde83ee813c2",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Drawing controls. No diameter targets from embedded plan text. Ignore levels, scales, distances along route and unexplained or obscured numbers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f6bb49ec137965909765547d8958b96e601617396cd34ceefa299c5e09e4513f",
+      "sheet_sha256": "fd5b7a73d20fe863e8cb86f56619757cc8eb05f4ebd2ee1fc82b16094a85258c"
+    }
+  }
+}

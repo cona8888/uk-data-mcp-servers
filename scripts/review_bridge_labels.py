@@ -91,6 +91,7 @@ async def replay(cache, fetch=False, *, copies=False):
             "historical": sha == update.HISTORICAL_READER,
             "microfilm": sha == update.MICROFILM_READER,
             "sheets": sha == update.SHEETS_READER,
+            "profiles": sha == update.PROFILES_READER,
             "sections": sha == update.SECTIONS_READER,
         }
         version = update.identity(**variant)

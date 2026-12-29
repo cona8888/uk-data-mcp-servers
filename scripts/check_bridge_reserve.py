@@ -166,6 +166,8 @@ def pinned_samples(case, cache, fetch, spec, refs, hosts):
 
 def identity():
     signature = bridge.reader_hash()
+    if signature == update.PROFILES_READER:
+        return update.identity(profiles=True)
     if signature == update.SECTIONS_READER:
         return update.identity(sections=True)
     if signature == update.SHEETS_READER:
@@ -201,6 +203,7 @@ async def run(case, cache, fetch=False):
                 update.MICROFILM_READER,
                 update.SHEETS_READER,
                 update.SECTIONS_READER,
+                update.PROFILES_READER,
                 BASELINE,
             },
             "Use the pre-study, full replay or archive reader for the holdout",
@@ -208,7 +211,13 @@ async def run(case, cache, fetch=False):
     if case in FILM:
         require(
             version["reader_sha256"]
-            in {update.MICROFILM_READER, update.SHEETS_READER, update.SECTIONS_READER, BASELINE},
+            in {
+                update.MICROFILM_READER,
+                update.SHEETS_READER,
+                update.SECTIONS_READER,
+                update.PROFILES_READER,
+                BASELINE,
+            },
             "Use the pre-study, microfilm or sheet reader for the film sample",
         )
     if case in TRIAL:
@@ -219,6 +228,7 @@ async def run(case, cache, fetch=False):
                 update.MICROFILM_READER,
                 update.SHEETS_READER,
                 update.SECTIONS_READER,
+                update.PROFILES_READER,
                 BASELINE,
             },
             "Use the pre-study, historic drawings or microfilm reader for the trial",
@@ -232,6 +242,7 @@ async def run(case, cache, fetch=False):
                 update.MICROFILM_READER,
                 update.SHEETS_READER,
                 update.SECTIONS_READER,
+                update.PROFILES_READER,
                 BASELINE,
             },
             "Use the pre-study, faint scan, historic drawings or microfilm reader for these sheets",
@@ -246,6 +257,7 @@ async def run(case, cache, fetch=False):
                 update.MICROFILM_READER,
                 update.SHEETS_READER,
                 update.SECTIONS_READER,
+                update.PROFILES_READER,
                 BASELINE,
             },
             "Use the pre-study or archive reader for the last sample",

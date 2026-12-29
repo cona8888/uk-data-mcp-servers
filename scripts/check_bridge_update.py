@@ -37,6 +37,8 @@ SHEETS = "cfecfea6958a8cb2e70d83d397475804e8e448f0"
 SHEETS_READER = "4830a061df0bd30a3ccb41b6bfe64e2009f96cd0d7fe5154819d3fdd60d27134"
 SECTIONS = "a02cd706bf29fcf560f7eff1557ee16faad9aec8"
 SECTIONS_READER = "364b9613d75afb2f1383ad532a3e764dc77e0abe355966d9d54ec4904912d160"
+PROFILES = "1edb3c62ab8bc2fa8a5433503962b319f465a183"
+PROFILES_READER = "9e127e53cb57f3aaf48590888c692a4992f953c50c6b94fff58d18d3b32494e4"
 FOOTER = "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
@@ -52,11 +54,12 @@ def identity(
     microfilm=False,
     sheets=False,
     sections=False,
+    profiles=False,
 ):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
     require(
-        sum((current, release, fallback, historical, microfilm, sheets, sections)) <= 1,
+        sum((current, release, fallback, historical, microfilm, sheets, sections, profiles)) <= 1,
         "Choose one reader",
     )
     if current:
@@ -67,15 +70,17 @@ def identity(
         expected, revision = HISTORICAL_READER, HISTORICAL
     if microfilm:
         expected, revision = MICROFILM_READER, MICROFILM
-    if sheets or sections:
+    if sheets or sections or profiles:
         from uk_data_mcp import _archive_worker
 
         expected, revision = (SECTIONS_READER, SECTIONS) if sections else (SHEETS_READER, SHEETS)
+        if profiles:
+            expected, revision = PROFILES_READER, PROFILES
         content = Path(_archive_worker.__file__).read_bytes().replace(b"\r\n", b"\n")
         require(scan.nh.digest(content) == FOOTER, "Changed sheet footer reader")
     support = (
         CURRENT_SUPPORT
-        if current or fallback or historical or microfilm or sheets or sections
+        if current or fallback or historical or microfilm or sheets or sections or profiles
         else SUPPORT
     )
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
@@ -95,6 +100,7 @@ async def run(
     microfilm=False,
     sheets=False,
     sections=False,
+    profiles=False,
 ):
     require(case in CASES, "Unknown reader check")
     selected = dict(
@@ -105,6 +111,7 @@ async def run(
         microfilm=microfilm,
         sheets=sheets,
         sections=sections,
+        profiles=profiles,
     )
     version = identity(**selected)
     if case in STANDARD:
@@ -134,6 +141,7 @@ def main():
     stage.add_argument("--current", action="store_true", help="Require the archive reader")
     stage.add_argument("--microfilm", action="store_true", help="Require the microfilm reader")
     stage.add_argument("--sheets", action="store_true", help="Require the sheet and section reader")
+    stage.add_argument("--profiles", action="store_true", help="Require the plotted profile reader")
     stage.add_argument(
         "--sections", action="store_true", help="Require the revised section and panel reader"
     )
@@ -166,6 +174,7 @@ def main():
                 microfilm=options.microfilm,
                 sheets=options.sheets,
                 sections=options.sections,
+                profiles=options.profiles,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:

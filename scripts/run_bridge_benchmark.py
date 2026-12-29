@@ -55,6 +55,9 @@ def installed():
     require(hashlib.sha256(language.read_bytes()).hexdigest() == ENGLISH, "Different English model")
     digest = bridge.reader_hash()
     matches = [side for side, code in compare.READERS.items() if digest == code]
+    if digest == reserve.update.PROFILES_READER:
+        reserve.update.identity(profiles=True)
+        return "profiles"
     if digest == reserve.update.SECTIONS_READER:
         reserve.update.identity(sections=True)
         return "sections"
@@ -84,7 +87,7 @@ def installed():
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
-    if side in {"sheets", "sections"}:
+    if side in {"sheets", "sections", "profiles"}:
         # Exercise precisely the same historical panels and copies. Keep
         # filenames and version flags distinct from the preceding release.
         for stem, program, args, scope in jobs("microfilm", suites):
@@ -288,7 +291,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.SECTIONS
+            reserve.update.PROFILES
+            if side == "profiles"
+            else reserve.update.SECTIONS
             if side == "sections"
             else reserve.update.SHEETS
             if side == "sheets"
@@ -330,6 +335,7 @@ def main():
                 "microfilm",
                 "sheets",
                 "sections",
+                "profiles",
             ):
                 reserve.update.identity(
                     release=side == "release",
@@ -339,6 +345,7 @@ def main():
                     microfilm=side == "microfilm",
                     sheets=side == "sheets",
                     sections=side == "sections",
+                    profiles=side == "profiles",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")
