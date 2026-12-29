@@ -351,7 +351,137 @@ def _history(panel, table):
 FOOTER = (0, 810, 1000, 1000)
 
 
-def footer(image, ocr, notes=None):
+def _ink_stroke(ink, span):
+    """Signed horizontal travel of a short stroke from top to bottom."""
+    left, right = span
+    width = right - left
+    stroke = ink.crop((left, 0, right, ink.height)).resize((width, 3), Image.Resampling.BOX)
+    positions = []
+    for row in range(3):
+        data = stroke.crop((0, row, width, row + 1)).tobytes()
+        positions.append(sum(i * v for i, v in enumerate(data)) / max(1, sum(data)))
+    a, b, c = positions
+    return (c - a) / width if min(a, c) < b < max(a, c) else 0.0
+
+
+def _middle_zero(panel, rect):
+    """Distinguish a closed zero from a six when three figures touch."""
+    a, t, r, b = rect
+    h, w = b - t, r - a
+    if not 1.38 * h < w < 1.64 * h:
+        return False
+    full = panel.image.crop(rect)
+    # Require a central, long light channel enclosed by uninterrupted
+    # ink on both sides. A six has a dark stroke across its waist.
+    for j in range(round(0.36 * h), round(0.65 * h) + 1):
+        row = full.crop((0, j, w, j + 1)).tobytes()
+        if not (
+            max(row[round(0.44 * w) : round(0.56 * w)]) >= 180
+            and min(row[round(0.34 * w) : round(0.44 * w)]) < 93
+            and min(row[round(0.56 * w) : round(0.66 * w)]) < 93
+        ):
+            return False
+    part = full.crop((int(0.35 * w), 0, round(0.65 * w), h))
+    for stretch in (1, 1.15):
+        im = part.resize((int(part.width * 2 * stretch), h * 2))
+        ws = panel.ocr(ImageOps.expand(im, 10, 255), panel.box(rect), 10)
+        if len(ws) != 1 or ws[0].text != "0" or ws[0].confidence < 90:
+            return False
+    return True
+
+
+def _compact_serial(panel):
+    """Recover a condensed slash serial with a detached scratch to its left.
+
+    A disconnected dark mark can become a false leading digit. Only a
+    short reverse stroke, over one character height away and opposite to
+    both separators, is eligible. Keep all ink in the number itself.
+    """
+    boxes = list(_serial_boxes(panel.image))
+    if len(boxes) != 1:
+        return
+    x, y, mid, right, end = boxes[0]
+    h0 = end - y
+    split = y + int(h0 * 0.35)
+    heading = _trim(panel.image, (x + 5, y + 2, mid - 5, y + int(h0 * 0.31)))
+    rev_heading = _trim(panel.image, (mid + 4, y + 3, right - 4, split))
+    body = _trim(panel.image, (x + 8, split, mid - 8, end - 10))
+    if not heading or not rev_heading or not body:
+        return
+    a, t, r, b = body
+    h = b - t
+    if not (
+        16 <= h <= 35
+        and 6 * h < r - a < 11 * h
+        and abs(heading[1] - rev_heading[1]) < 0.36 * h
+        and 4 * h < heading[2] - heading[0] < 8 * h
+        and 0.34 * h < rev_heading[2] - rev_heading[0] < 1.65 * h
+        and 0.8 * h < right - mid < 2.6 * h
+    ):
+        return
+    ink = panel.image.crop(body).point(lambda v: 255 if v < 163 else 0)
+    cols = bands(profile(ink, True), 24, 1)
+    if not 6 <= len(cols) <= 10:
+        return
+    scratch = ink.crop((cols[0][0], 0, cols[0][1], h))
+    first = scratch.getbbox()
+    if not first or not (
+        scratch.width < 0.31 * h
+        and first[3] - first[1] < 0.86 * h
+        and cols[1][0] - cols[0][1] > h
+        and _ink_stroke(ink, cols[0]) > 0.25
+    ):
+        return
+    slashes = [
+        i
+        for i in range(2, len(cols) - 1)
+        if 0.22 * h < cols[i][1] - cols[i][0] < 0.47 * h
+        and min(cols[i][0] - cols[i - 1][1], cols[i + 1][0] - cols[i][1]) > 0.15 * h
+        and _ink_stroke(ink, cols[i]) < -0.38
+    ]
+    if len(slashes) != 2 or slashes[1] - slashes[0] != 2:
+        return
+    i, j = slashes
+    if not (
+        1.27 * h < cols[i][0] - cols[1][0] < 2.6 * h
+        and 0.45 * h < cols[i + 1][1] - cols[i + 1][0] < 0.95 * h
+        and 1.4 * h < r - a - cols[j][1] < 2.8 * h
+    ):
+        return
+    rect = (a + cols[1][0] - 2, t, r, b)
+    patch = panel.image.crop(rect)
+    seen = []
+    for scale, stretch, cut in ((1.8, 1.4, 153), (2.3, 1.25, 130), (3, 1.4, 153), (2.3, 1.25, 175)):
+        size = (round(patch.width * scale * stretch), round(h * scale))
+        image = patch.resize(size, Image.Resampling.LANCZOS).point(lambda v: 0 if v < cut else 255)
+        left, top, u, z = panel.box(rect)
+        dx, dy = 13 * (u - left) / size[0], 13 * (z - top) / size[1]
+        ws = panel.ocr(ImageOps.expand(image, 13, 255), (left - dx, top - dy, u + dx, z + dy), 7)
+        if not ws:
+            continue
+        code = join(ws, "")
+        if re.fullmatch(r"\d{2,5}/[A-Z0-9]/\d{2,5}", code.text) and code.confidence >= 60:
+            seen.append(code)
+    if any(re.fullmatch(r"\d0\d/[A-Z]/\d{3}", v.text) for v in seen) and i == 2:
+        if not _middle_zero(panel, (a + cols[1][0], t, a + cols[1][1], b)):
+            return
+        # Keep only complete transcriptions. Never splice a replacement
+        # glyph into a serial. All other disagreements remain blocking.
+        seen = [
+            v
+            for v in seen
+            if not re.fullmatch(r"\d6\d/[A-Z]/\d{3}", v.text)
+            or not any(u.text == v.text[:1] + "0" + v.text[2:] for u in seen)
+        ]
+    if (
+        sum(v.confidence >= 75 for v in seen) >= 2
+        and len({v.text for v in seen}) == 1
+        and re.fullmatch(r"\d{3}/[A-Z]/\d{3}", seen[0].text)
+    ):
+        return min(seen, key=lambda v: v.confidence)
+
+
+def footer(image, ocr, notes=None, *, retry=None):
     panel = Panel(image, FOOTER, ocr)
     tables = list(_tables(image))
     if not tables or len(tables) > 5:
@@ -362,7 +492,18 @@ def footer(image, ocr, notes=None):
     for table in tables[:2]:
         if mark := _history(panel, table):
             break
-    return _legacy_title(panel), mark
+    title = _legacy_title(panel)
+    if not title and mark and retry is not None and (code := _compact_serial(panel)):
+        other = _compact_serial(Panel(retry(), FOOTER, ocr))
+        if (
+            other
+            and code.text == other.text
+            and abs(code.cx - other.cx) < 2
+            and abs(code.cy - other.cy) < 2
+        ):
+            number = min((code, other), key=lambda v: v.confidence)
+            title = [hit("drawing_id", number, "Drawing number (condensed cell)", "ocr")]
+    return title, mark
 
 
 def _components(words, divider):

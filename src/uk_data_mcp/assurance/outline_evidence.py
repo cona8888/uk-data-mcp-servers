@@ -65,7 +65,7 @@ def _windows(page, bounds, raw):
     return spots, objects
 
 
-def _paths(raw, obj, bounds, remaining):
+def _paths(raw, obj, bounds, remaining, rotation=0):
     from .recognition import transform
 
     mode, stroke = ct.c_int(), ct.c_int()
@@ -101,7 +101,7 @@ def _paths(raw, obj, bounds, remaining):
             return
         u = a * x.value + c * y.value + e
         v = b * x.value + d * y.value + f
-        point = transform((u, v, u, v), bounds, 0)[:2]
+        point = transform((u, v, u, v), bounds, rotation)[:2]
         kind = raw.FPDFPathSegment_GetType(step)
         if kind == 2 and not curve:
             polys.append([point])
@@ -122,11 +122,13 @@ def _paths(raw, obj, bounds, remaining):
                 curve = []
         else:
             return
-    if not curve and 1 <= len(polys) <= 8 and all(len(poly) >= 3 for poly in polys):
-        return polys
+    if not curve and 1 <= len(polys) <= 8:
+        # A fill-only subpath with fewer than three points encloses no area.
+        # Some fonts put a move and a single line before the loops of an 8.
+        return [poly for poly in polys if len(poly) >= 3]
 
 
-def _clear_frame(raw, obj, window, bounds, budget):
+def _clear_frame(raw, obj, window, bounds, budget, rotation=0):
     """An outer frame can surround a field without crossing or filling it."""
     from .recognition import transform
 
@@ -170,7 +172,7 @@ def _clear_frame(raw, obj, window, bounds, budget):
             polys.append([])
         elif kind != 0 or not polys:
             return False
-        polys[-1].append(transform((u, v, u, v), bounds, 0)[:2])
+        polys[-1].append(transform((u, v, u, v), bounds, rotation)[:2])
     left_edge, t, r, z = window
     for poly in polys:
         inside = False
@@ -189,11 +191,12 @@ def _clear_frame(raw, obj, window, bounds, budget):
     return True
 
 
-def _trace(page, objects, window, budget):
+def _trace(page, objects, window, budget, *, single=False):
     import pypdfium2.raw as raw
     from PIL import Image, ImageChops, ImageDraw, ImageOps
 
     bounds = page.get_bbox()
+    rotation = page.get_rotation()
     left_edge, t, r, b = window
     if not (
         0 <= left_edge < r <= 1000
@@ -208,20 +211,20 @@ def _trace(page, objects, window, budget):
             continue
         if not (left_edge < x < u < r and t < y < v < b):
             if letters and not _clear_frame(
-                raw, raw.FPDFPage_GetObject(page, i), window, bounds, budget
+                raw, raw.FPDFPage_GetObject(page, i), window, bounds, budget, rotation
             ):
                 return
             continue
         if not (0.03 < u - x <= 10 and 0.03 < v - y <= 13) or len(letters) >= 96:
             return
-        paths = _paths(raw, raw.FPDFPage_GetObject(page, i), bounds, budget)
+        paths = _paths(raw, raw.FPDFPage_GetObject(page, i), bounds, budget, rotation)
         if not paths:
             return
         letters.append(paths)
-    if not 2 <= len(letters) <= 96:
+    if not (1 if single else 2) <= len(letters) <= 96:
         return
     sx = min(24, 2100 / (r - left_edge))
-    sy = sx * (bounds[3] - bounds[1]) / (bounds[2] - bounds[0])
+    sy = sx * page.get_height() / page.get_width()
     size = round((r - left_edge) * sx), round((b - t) * sy)
     if not 30 <= min(size) or max(size) > 2100 or math.prod(size) > 440000:
         return
@@ -246,7 +249,7 @@ def _trace(page, objects, window, budget):
         )
 
 
-def _reads(crop, api, *, height=0, turn=False):
+def _reads(crop, api, *, height=0, turn=False, block=False):
     from PIL import Image, ImageOps
 
     from .recognition import _turned_box, tess_words
@@ -273,7 +276,7 @@ def _reads(crop, api, *, height=0, turn=False):
             continue
         dx, dy = (r - x) * 16 / w, (b - t) * 16 / h
         patch = ImageOps.expand(im.resize((w, h), Image.Resampling.LANCZOS), 16, 255)
-        yield tess_words(api, patch, (x - dx, t - dy, r + dx, b + dy), 6 if turn else 7)
+        yield tess_words(api, patch, (x - dx, t - dy, r + dx, b + dy), 6 if turn or block else 7)
 
 
 def _text(crop, api, pattern, minimum=70):

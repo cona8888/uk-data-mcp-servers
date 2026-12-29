@@ -99,6 +99,55 @@ def _title_mark(mark):
     return {**item, "source_text": mark.text, "pass": "outline"}
 
 
+def level_title(words):
+    """An as-built levels title is evidence about levels, not a whole-asset sign-off."""
+    if len(words) > 200 or status_warnings(words):
+        return
+    rows = lines([v for v in words if v.token and v.cx > 720 and v.cy > 665])
+    for n, row in enumerate(rows[:-2]):
+        if not (
+            3 <= len(row) <= 5
+            and _explicit_pair(*row[-2:])
+            and row[-3].token
+            in {"DECK", "MEMBRANE", "INVERT", "SLAB", "ROAD", "GROUND", "DRAINAGE"}
+            and all(reliable(v, 87) for v in row)
+        ):
+            continue
+        mark = join(row[-2:])
+        h = mark.height
+        if not 5 < h < 18 or any(b.left - a.right > h for a, b in zip(row, row[1:])):
+            continue
+        sub, foot = rows[n + 1 : n + 3]
+        if not (
+            len(sub) == 1
+            and sub[0].token in {"LEVEL", "LEVELS"}
+            and reliable(sub[0], 87)
+            and 0.9 * h < sub[0].cy - mark.cy < 2.3 * h
+            and abs(sub[0].cx - join(row).cx) < h
+            and foot[0].token == "DRAWN"
+            and 1.2 * h < foot[0].cy - sub[0].cy < 5 * h
+        ):
+            continue
+        headings = [
+            i
+            for i in range(max(0, n - 5), n)
+            if [v.token for v in rows[i]] == ["DRAWING", "TITLE"]
+            and abs(rows[i][0].left - foot[0].left) < h
+            and all(reliable(v, 75) for v in rows[i])
+        ]
+        if len(headings) != 1:
+            continue
+        text = join([v for line in rows[headings[0] + 1 : n + 1] for v in line])
+        if re.search(
+            r"\b(?:NOT|NO|EXCEPT|SUPERSEDED|CANCELLED|DRAFT|WITHDRAWN|FOR|VOID|PRELIMINARY|"
+            r"REQUIRED|PROPOSED|INDICATIVE|EXAMPLE|CHECK|SUBMIT|BASED|VERIFY|REQUEST|NON|TO|OR)\b",
+            text.text,
+            re.I,
+        ):
+            continue
+        return {**_title_mark(mark), "label": "As-built levels in drawing title", "pass": "detail"}
+
+
 def stacked_title(words):
     """Require an isolated 'Drawing title / As built / Drawing' stack."""
     if len(words) > 100 or status_warnings(words):

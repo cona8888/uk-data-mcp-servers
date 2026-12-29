@@ -16,12 +16,12 @@ import pypdfium2 as pdf
 from .bridge_sections import _clear
 
 
-def _shape(obj, count, bounds, rotation, transform):
+def _shape(obj, count, bounds, rotation, transform, *, leader=False):
     """Only two-point lines and filled, straight-sided triangles can participate."""
     fill, stroke = c_int(), c_int()
     if not pdf.raw.FPDFPath_GetDrawMode(obj, byref(fill), byref(stroke)):
         return
-    if count == 2:
+    if count == 2 or leader:
         if fill.value or not stroke.value:
             return
     elif not fill.value:
@@ -265,19 +265,239 @@ def _extended(shapes, aspect):
         return (start, lo, hi, x)
 
 
-def _rules(page, transform, ticks=False, extended=None):
+def _return_stroke(queue, bounds, rotation, transform, aspect, heads=None):
+    """Resolve a short horizontal segment drawn twice in opposite directions.
+
+    A mask shields the number, with a separate leader to the midpoint.
+    When present, both outside arrowheads must meet the same endpoints.
+    """
+    from .section_chains import Rule
+
+    shaft, mask, leader = queue[-1], queue[-2], queue[-3]
+    if shaft[1] != 3 or mask[1] != 8 or leader[1] not in (2, 3):
+        return
+    axis = _shape(*shaft, bounds, rotation, transform, leader=True)
+    if not axis or math.dist(axis[0], axis[2]) > 0.12 or abs(axis[0][1] - axis[1][1]) > 0.12:
+        return
+    a, b = sorted([axis[0][0], axis[1][0]])
+    y = axis[0][1]
+    if not 1.5 < b - a < 24 or not 2 < y < 998:
+        return
+    if heads is not None:
+        if not all(heads):
+            return
+        h1, h2 = sorted(heads, key=lambda v: sum(p[0] for p in v))
+        left, right = _arrow(h1, 1, aspect), _arrow(h2, -1, aspect)
+        if not (
+            left
+            and right
+            and abs(left[1] - a) < 0.2
+            and abs(right[1] - b) < 0.2
+            and abs(left[2] - y) < 0.18
+            and abs(right[2] - y) < 0.18
+        ):
+            return
+    else:
+        # A cramped annotation can omit both heads. Verify a pair of
+        # perpendicular witness lines bracketing the short segment.
+        if len(queue) < 5 or any(q[1] != 2 for q in queue[-5:-3]):
+            return
+        sides = [_shape(*q, bounds, rotation, transform) for q in queue[-5:-3]]
+        if not all(sides):
+            return
+        for pair, x in zip(sorted(sides, key=lambda z: z[0][0]), (a, b)):
+            top, base = sorted(v for u, v in pair)
+            if not (all(abs(u - x) < 0.18 for u, v in pair) and top < y < base and base - top > 4):
+                return
+    callout = _shape(*leader, bounds, rotation, transform, leader=True)
+    if not callout:
+        return
+    if len(callout) == 3:
+        (x, t), (u, v), (r, z) = callout
+        if not (
+            abs(t - y) < 0.2
+            and abs(x - (a + b) / 2) < 0.3
+            and abs(x - u) < 0.5 * abs(t - v)
+            and 2 < abs(t - v) < 36
+            and abs(z - v) < 0.14
+        ):
+            return
+    elif heads:
+        (r, z), (u, v) = sorted(callout, key=lambda q: abs(q[0] - (a + b) / 2), reverse=True)
+        if min(abs(u - a), abs(u - b)) > 0.18 or abs(z - y) > 0.18 or abs(v - y) > 0.18:
+            return
+    else:
+        return
+    lo, hi = sorted((u, r))
+    x, t, right, base = transform(mask[0].get_bounds(), bounds, rotation)
+    if not (
+        2 < hi - lo < 46
+        and 2 < right - x < 35
+        and 2 < base - t < 15
+        and lo - 0.5 < x < right < hi + 0.5
+        and 0 <= v - base < 3
+    ):
+        return
+    return Rule(a, b, y, (lo, hi, v))
+
+
+def _section_pair(queue, bounds, rotation, transform, aspect, heads):
+    """An ink leader or small text mask can be painted before a pair of arrowheads."""
+    from .section_chains import Rule
+
+    if not all(heads):
+        return
+    if len(queue) >= 5 and queue[-3][1] == 3 and queue[-4][1] == 8:
+        if rule := _return_stroke(list(queue)[:-2], bounds, rotation, transform, aspect, heads):
+            return rule
+    front, back = sorted(heads, key=lambda a: sum(p[0] for p in a))
+    leader = None
+    index = -3
+    mask = None
+    while queue[index][1] in (3, 8) and len(queue) + index > 0:
+        if queue[index][1] == 8 and not mask:
+            x, y, b, t = transform(queue[index][0].get_bounds(), bounds, rotation)
+            if b - x > 42 or t - y > 18 or abs(y - front[0][1]) > 41:
+                return
+            mask = (x, b)
+        elif queue[index][1] == 3 and not leader:
+            leader = _shape(*queue[index], bounds, rotation, transform, leader=True)
+            if not leader:
+                return
+        else:
+            return
+        index -= 1
+    if queue[index][1] != 2:
+        return
+    shaft = _shape(*queue[index], bounds, rotation, transform)
+    if not shaft:
+        return
+    normal = _match([shaft], heads, aspect)
+    if not normal and index == -3 and len(queue) >= 4 and queue[-4][1] == 2:
+        # A short, unbroken dimension with a separate extension behind
+        # its first head for the printed number.
+        inner = _shape(*queue[-4], bounds, rotation, transform)
+        match = _match([inner], heads, aspect)
+        if match:
+            a, b, y, _ = match
+            lo, hi = sorted(t for t, v in shaft)
+            if (
+                all(abs(v - y) < 0.18 for t, v in shaft)
+                and 4 < hi - lo < 36
+                and min(abs(hi - a), abs(lo - b)) < 0.18
+            ):
+                return Rule(a, b, y, (lo, hi, y))
+    if normal:
+        a, b, y, _ = normal
+    else:
+        # For small widths the arrowheads can sit *outside* the dimension.
+        # Require a line joining the tips as well as both external tails.
+        left, right = _arrow(front, 1, aspect), _arrow(back, -1, aspect)
+        if not left or not right or len(queue) + index < 2:
+            return
+        a, b, y = left[1], right[1], left[2]
+        if (
+            abs(y - right[2]) > 0.16
+            or abs(left[3] - right[3]) > 0.15 * left[3]
+            or not 1.5 < b - a < 45
+            or any(abs(t - y) > 0.15 for x, t in shaft)
+            or any(abs(x - c) > 0.18 for (x, _), c in zip(sorted(shaft), (a, b)))
+        ):
+            return
+        # Some exports place the leader immediately before the joining line.
+        if not leader and queue[index - 1][1] == 3:
+            leader = _shape(*queue[index - 1], bounds, rotation, transform, leader=True)
+            if not leader:
+                return
+        edges = [pair for pair in list(queue)[0 : len(queue) + index] if pair[1] == 2]
+        if len(edges) < 2:
+            return
+        strokes = [_shape(*pair, bounds, rotation, transform) for pair in edges[-2:]]
+        if not all(strokes) or any(abs(t - y) > 0.18 for s in strokes for _, t in s):
+            return
+        first, last = sorted(sorted(x for x, _ in q) for q in strokes)
+        if abs(first[-1] - left[0]) > 0.20 or abs(last[0] - right[0]) > 0.20:
+            return
+        if first[-1] - first[0] > 2 * left[3] or last[1] - last[0] > 2 * right[3]:
+            leader = tuple(first if first[-1] - first[0] > last[1] - last[0] else last) + (y,)
+    if isinstance(leader, list):
+        (x, t), (u, v), (r, bottom) = leader
+        if (
+            abs(t - y) > 0.25
+            or abs(x - (a + b) / 2) > 1
+            or abs(u - x) > max(1, 0.35 * abs(v - y))
+            or abs(bottom - v) > 0.15
+            or not 2 < abs(v - y) < 42
+            or not 1 < abs(u - r) < 44
+            or abs(u - x) > 1
+            and not (mask and min(u, r) - 0.5 < min(mask) < max(mask) < max(u, r) + 0.5)
+        ):
+            return
+        leader = (min(u, r), max(u, r), v)
+    if mask and not (
+        min(mask) <= b + 2
+        and max(mask) >= a - 2
+        or leader
+        and min(mask) <= leader[1] + 2
+        and max(mask) >= leader[0] - 2
+    ):
+        return
+    if 0 < a < b < 1000 and 1 < y < 999:
+        return Rule(a, b, y, leader)
+
+
+def _rules(
+    page,
+    transform,
+    ticks=False,
+    extended=None,
+    sections=None,
+    *,
+    horizontal_only=False,
+    bedding=None,
+):
     # Read a short sequence in PDF paint order, using only direct page
     # objects. Nested forms have additional transforms. The cheap segment
     # count avoids traversing a map's complete path geometry in Python.
     bounds, rotation = page.get_bbox(), page.get_rotation()
     wide, high = page.get_size()
-    queue = deque(maxlen=9 if ticks else 5)
+    queue = deque(maxlen=9 if ticks else (7 if sections is not None or bedding is not None else 5))
     tick_checks = 0
+    probes = 0
     examined = candidates = 0
     for index, obj in enumerate(page.get_objects(filter=[pdf.raw.FPDF_PAGEOBJ_PATH], max_depth=1)):
         if index >= (115_000 if ticks else 90_000) or examined >= 4_000 or candidates >= 380:
             return
         queue.append((obj, pdf.raw.FPDFPath_CountSegments(obj)))
+        if (
+            bedding is not None
+            and len(queue) >= 6
+            and len(bedding) < 60
+            and tuple(q[1] for q in list(queue)[-6:]) == (2, 2, 2, 3, 4, 4)
+            and probes < 6000
+        ):
+            from .drainage_arrows import side_leader
+
+            probes += 1
+            paths = [
+                _shape(o, n, bounds, rotation, transform, leader=n == 3)
+                for o, n in list(queue)[-6:]
+            ]
+            if item := side_leader(paths, high / wide, _arrow):
+                bedding.append(item)
+        if (
+            horizontal_only
+            and sections is not None
+            and len(queue) >= 5
+            and queue[-1][1] == 3
+            and queue[-2][1] == 8
+            and queue[-3][1] == 3
+            and len(sections) < 200
+            and probes < 6000
+        ):
+            probes += 1
+            if rule := _return_stroke(list(queue), bounds, rotation, transform, high / wide):
+                sections.append(rule)
         if ticks and len(queue) == 9 and tick_checks < 300 and all(n == 2 for _, n in queue):
             # Test only long, nearly horizontal paths followed by much
             # shorter paths. Sloping or interrupted strokes are excluded.
@@ -290,6 +510,32 @@ def _rules(page, transform, ticks=False, extended=None):
                 segments = [_shape(o, 2, bounds, rotation, transform) for o, _ in queue]
                 if edges := _ticks(segments, high / wide):
                     yield False, edges
+        if (
+            sections is not None
+            and len(queue) >= 4
+            and queue[-2][1] in (3, 4)
+            and queue[-1][1] in (3, 4)
+            and queue[-3][1] in (2, 3, 8)
+            and len(sections) < 200
+            and probes < 6000
+        ):
+            if horizontal_only:
+                # Eliminate long hatching and dots before walking their
+                # paths. Reserve the probe budget for possible arrowheads.
+                x, t, u, b = transform(obj.get_bounds(), bounds, rotation)
+                if not (
+                    0.5 < u - x < 16 and 0 < b - t < 15 and (b - t) * high / wide < 0.95 * (u - x)
+                ):
+                    continue
+            probes += 1
+            last = _shape(*queue[-1], bounds, rotation, transform)
+            if last and (_arrow(last, 1, high / wide) or _arrow(last, -1, high / wide)):
+                heads = [_shape(*queue[-2], bounds, rotation, transform), last]
+                if check := _section_pair(queue, bounds, rotation, transform, high / wide, heads):
+                    sections.append(check)
+        # Decimal cross-sections need only the horizontal pairs above.
+        if horizontal_only:
+            continue
         if (
             len(queue) < 3
             or queue[-3][1] != 2
@@ -355,10 +601,36 @@ def framed_sections(page, words, note, transform, vertical_text, *, arrows=None)
     )
 
 
+def road_chains(page, words, note, transform):
+    from .section_chains import road, road_sheet
+
+    if road_sheet(words, {v.token for v in words}):
+        extra = []
+        arrows = list(_rules(page, transform, sections=extra, horizontal_only=True))
+        yield from road(words, note, arrows, extra)
+
+
 def interrupted(page, words, note, existing, candidate, transform, oblique=(), vertical_text=None):
-    if not note or note["unit"] != "mm" or note["method"] != "layout" or len(words) > 4000:
+    if not note or note["method"] != "layout" or len(words) > 4000:
         return
     tokens = {w.token for w in words}
+    if note["unit"] == "m":
+        yield from road_chains(page, words, note, transform)
+        return
+    if note["unit"] != "mm":
+        return
+    if (
+        len(words) <= 1800
+        and "SECTION" in tokens
+        and ({"GULLY", "GRATING", "KERB"} <= tokens or {"BEDDING", "TRENCH", "TYPE"} <= tokens)
+    ):
+        from .drainage_arrows import drainage
+
+        bedding = []
+        rules = list(_rules(page, transform, bedding=bedding))
+        yield from drainage(
+            words, note, rules, bedding, tokens, page.get_height() / page.get_width()
+        )
     if not (
         tokens
         & {
@@ -388,16 +660,26 @@ def interrupted(page, words, note, existing, candidate, transform, oblique=(), v
         return
     seen = [v["bbox"] for v in existing]
     leaders = [] if {"ELEVATION", "PIER", "VIADUCT", "MAINLINE"} <= tokens else None
+    sections = [] if (len(words) <= 2600 and "CARRIAGEWAY" in tokens) else None
     arrows = list(
         _rules(
             page,
             transform,
             extended=leaders,
+            sections=sections,
             ticks="PARAPET" in tokens
             and bool(tokens & {"BRIDGE", "FOOTBRIDGE", "OVERBRIDGE", "UNDERBRIDGE"}),
         )
     )
     yield from framed_sections(page, words, note, transform, vertical_text, arrows=arrows)
+    if vertical_text and "PARAPET" in tokens:
+        from .structure_sizes import vertical_limits
+
+        yield from vertical_limits(words, vertical_text.get(270, ()), note, arrows, tokens)
+    if len(words) <= 2600 and tokens & {"CARRIAGEWAY", "SPAN", "GIRDER"}:
+        from .section_chains import bridge
+
+        yield from bridge(words, note, arrows, tokens, sections or ())
     if leaders and vertical_text:
         from .frame_dimensions import rail_minimum
 

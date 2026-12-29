@@ -244,6 +244,8 @@ def _lines(content, spatial=False):
                     yield i, NAMES[label], line, ""
                     continue
                 line = label + ": " + other
+            if re.fullmatch(r"(?:ISSUES?|DRAWING|NO\.?)\s*[/|]\s*REVISIONS?", line, re.I):
+                continue
             if title := _TITLE.fullmatch(line):
                 yield i, "drawing_id", "Drawing no.", title["drawing"]
                 yield i, "revision", "Rev", title["rev"]

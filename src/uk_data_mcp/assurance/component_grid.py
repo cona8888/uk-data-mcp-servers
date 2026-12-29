@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, replace
 
 from .ruled_scans import Panel, _values, bands, profile
-from .title_block import hit, join, revision
+from .title_block import drawing_number, hit, join, reliable, revision
 
 
 def compatible(doubtful, checked):
@@ -102,7 +102,7 @@ class Grid:
         )
 
 
-def grid(words):
+def _frame(words):
     """Find matching heading columns and the parallel project reference."""
     tail = [v for v in words if v.left > 625 and v.cy > 780]
     if len(tail) > 460:
@@ -144,6 +144,91 @@ def grid(words):
     lower = [w.token for w in inner if abs(w.cy - low.cy) < 2 * step]
     if not all(any(v.endswith(t) for v in lower) for t in ("TYPE", "ROLE", "NUMBER")):
         return
+    return a, low, ref, step, tail, inner
+
+
+def _printed_rows(words):
+    """Read the two baselines between the seven headings, excluding the project reference."""
+    if not (frame := _frame(words)):
+        return
+    a, low, ref, step, _, inner = frame
+    for line, expected in (
+        (a.cy + 6 * step, ["PIN", "ORIGINATOR", "VOLUME"]),
+        (low.cy, ["LOCATION", "TYPE", "ROLE", "NUMBER"]),
+    ):
+        headings = sorted(
+            (w for w in inner if w.token and abs(w.cy - line) < 2 * step),
+            key=lambda w: w.left,
+        )
+        if [w.token for w in headings][-len(expected) :] != expected or not all(
+            reliable(w, 70) for w in headings
+        ):
+            return
+    values = sorted(
+        (w for w in inner if w.token and a.cy + 9 * step < w.cy < low.cy - 4 * step),
+        key=lambda w: w.left,
+    )
+    top = [w for w in values if abs(w.cy - a.cy - 15 * step) < 3 * step]
+    base = [w for w in values if abs(w.cy - low.cy + 9 * step) < 3 * step]
+    if (
+        len(top) != 3
+        or len(base) != 4
+        or len(values) != 7
+        or not all(reliable(w, 82) for w in [*top, base[0], base[-1]])
+        or not all(reliable(w, 25) for w in base[1:3])
+        or not all(3 * step < w.height < 11 * step for w in values)
+    ):
+        return
+    parts = [w.text.strip("-") for w in top + base]
+    full = "-".join(parts)
+    if not re.fullmatch(
+        r"[A-Z]{1,5}\d{3,9}-[A-Z0-9]{2,8}-[A-Z0-9]{1,8}-[A-Z0-9]{2,8}-"
+        r"[A-Z]{2}-[A-Z]{1,2}-\d{3,7}",
+        full,
+    ):
+        return
+    return Grid(a.left, ref.left, a.cy, low.cy, full), top + base
+
+
+def printed_number(words, check):
+    """Confirm a scanned PIN grid in two views plus a separate type/role reading."""
+    first = _printed_rows(words)
+    if not first:
+        return
+    g, values = first
+    outer = g.bounds(-34, -10, 174, 48)
+    if min(outer) < 0 or max(outer) > 1000:
+        return
+    second = _printed_rows(check(outer, 6200, 11))
+    if not second or second[0].prefix != g.prefix or not drawing_number(g.prefix):
+        return
+    if any(abs(w.cy - v.cy) > 2 or abs(w.left - v.left) > 3 for w, v in zip(values, second[1])):
+        return
+    # Type and role are very close on the scan. They can be low-confidence
+    # individual words. Verify both or the complete run including its dashes.
+    bottom = g.bounds(-1, 21, 122, 36)
+    row = [v for v in check(bottom, 7500, 7) if v.token]
+    if len(row) not in {3, 4} or row[0].text != values[3].text or row[-1].text != values[-1].text:
+        return
+    if len(row) == 4 and [v.text.strip("-") for v in row[1:3]] != g.prefix.split("-")[4:6]:
+        return
+    middle = join(row[1:-1])
+    if (
+        len(row) == 3
+        and middle.text != "-" + "-".join(g.prefix.split("-")[4:6]) + "-"
+        or not reliable(middle, 83)
+        or abs(middle.cy - values[4].cy) > 2
+        or abs(middle.cx - join(values[4:6]).cx) > 6
+    ):
+        return
+    confirmed = [*values[:4], middle, values[-1]]
+    return hit("drawing_id", join(confirmed), "Drawing number (components)", "ocr", value=g.prefix)
+
+
+def grid(words):
+    if not (frame := _frame(words)):
+        return
+    a, low, ref, step, tail, inner = frame
     items = [
         w
         for w in tail

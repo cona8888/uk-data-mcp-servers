@@ -3,10 +3,262 @@
 from __future__ import annotations
 
 import re
+from itertools import groupby
 
-from .title_block import drawing_number, hit, join, lines, reliable, status_warnings
+from .title_block import drawing_number, hit, join, lines, reliable, revision, status_warnings
 
 _SLASH_SERIAL = re.compile(r"[1-9][0-9]{2,7}/[A-Z]{1,3}/[A-Z]{2,6}[0-9]{1,4}")
+
+
+def conflicting_run(value, words):
+    """Detect a different reading in a single component, including a short z versus 2."""
+    if value.count("-") < 5:
+        return False
+    parts = value.split("-")
+    for w in words:
+        if not reliable(w, 35) or not drawing_number(w.text):
+            continue
+        other = w.text.split("-")
+        if len(other) != len(parts):
+            continue
+        diffs = [(x, y) for x, y in zip(parts, other) if x != y]
+        if len(diffs) == 1:
+            x, y = diffs[0]
+            if reliable(w, 72) or re.fullmatch(r"\d+[a-z]", x) or re.fullmatch(r"\d+[a-z]", y):
+                return True
+    return False
+
+
+def _component(image, count, index):
+    """Locate a field by its two printed hyphens. Demand two tall digits
+    and a separate letter on the same baseline at lower-case height.
+    """
+    ink = image.point(lambda v: 255 if v < 107 else 0)
+    bounds = ink.getbbox()
+    if not bounds or not 0 < index < count - 1:
+        return
+    x, top, right, base = bounds
+    h = base - top
+    if not 17 <= h <= 74 or min(x, top, image.width - right, image.height - base) < 0.2 * h:
+        return
+    cuts = []
+    for i in range(x, right):
+        box = ink.crop((i, top, i + 1, base)).getbbox()
+        if box and 0.32 * h < box[1] and box[3] < 0.81 * h:
+            cuts.append(i)
+    spans = []
+    for _, group in groupby(enumerate(cuts), key=lambda pair: pair[1] - pair[0]):
+        run = [v for _, v in group]
+        if len(run) > 0.23 * h:
+            spans.append((run[0], run[-1] + 1))
+    if len(spans) != count - 1 or any(b - a > 0.75 * h for a, b in spans):
+        return
+    start, stop = spans[index - 1][1], spans[index][0]
+    if not 1.7 * h < stop - start < 2.5 * h:
+        return
+    mask = ink.crop((start, top, stop, base))
+    glyphs = []
+    for on, group in groupby(enumerate(mask.getprojection()[0]), key=lambda t: t[1]):
+        if on:
+            cols = [n for n, _ in group]
+            glyphs.append(mask.crop((cols[0], 0, cols[-1] + 1, h)).getbbox())
+    if len(glyphs) != 3:
+        return
+    if not all(0.37 * h < r - a < 0.82 * h and b >= h * 0.9 for a, t, r, b in glyphs):
+        return
+    if max(g[1] for g in glyphs[:2]) > 0.12 * h or not 0.19 * h < glyphs[-1][1] < 0.39 * h:
+        return
+    margin = round(0.045 * h)
+    return image.crop(
+        (
+            start - margin,
+            max(0, top - round(0.65 * h)),
+            stop + margin,
+            min(image.height, base + round(0.65 * h)),
+        )
+    )
+
+
+def lower_case(value, views, read):
+    """Check a single disputed 2/z in a multi-part scanned number.
+
+    Never replace digits by syntax. Require the full alternative on two
+    views and confirm the separated field against the character heights.
+    """
+    parts = value.split("-")
+    if len(parts) < 6 or not all(re.fullmatch("[A-Z0-9_]+", s) for s in parts):
+        return
+    alternatives = []
+    for _, words in views:
+        if len(words) != 1 or not reliable(words[0], 35):
+            return
+        other = words[0].text.split("-")
+        if len(other) != len(parts):
+            return
+        diff = [i for i, (a, b) in enumerate(zip(parts, other)) if a != b]
+        if len(diff) != 1:
+            return
+        n = diff[0]
+        if not re.fullmatch(r"\d{2}2", parts[n]) or other[n] not in (
+            parts[n][:-1] + "z",
+            parts[n] + "z",
+        ):
+            return
+        if len(other[n]) == 3:
+            alternatives.append(words[0])
+    if len(alternatives) < 2 or len({w.text for w in alternatives}) != 1:
+        return
+    expected = alternatives[0].text.split("-")
+    n = next(i for i, group in enumerate(expected) if group.endswith("z"))
+    results = []
+    for image, _ in views:
+        if not (crop := _component(image, len(parts), n)):
+            return
+        line = read(crop)
+        if len(line) != 1 or not reliable(line[0], 65) or line[0].text != expected[n]:
+            return
+        results.append(line[0].confidence)
+    if sum(v >= 80 for v in results) >= 2:
+        return min(alternatives, key=lambda v: v.confidence)
+
+
+def bilingual_number(words):
+    """Locate a legacy bilingual cell even if the number has a broken font map."""
+    if not 10 <= len(words) < 600:
+        return
+    foot = [v for v in words if v.left > 480 and v.cy > 820]
+    if not {"RHIF", "LLUNIAD", "DRAWING", "NO", "REV", "SHEET", "SCALES"} <= {
+        v.token for v in foot
+    }:
+        return
+    rows = lines(foot)
+    labels = []
+    for row in rows:
+        for left, right in zip(row, row[1:]):
+            if (left.token, right.token) in {
+                ("RHIF", "LLUNIAD"),
+                ("DRAWING", "NO"),
+            } and 0 < right.left - left.right < left.height:
+                labels.append(join([left, right]))
+    revs = [v for v in foot if v.token == "REV"]
+    if len(labels) != 2 or len(revs) != 1:
+        return
+    a, b = sorted(labels, key=lambda v: v.cy)
+    rev = revs[0]
+    h = b.height
+    if not (
+        a.text.upper().startswith("RHIF")
+        and b.text.upper().startswith("DRAWING")
+        and abs(a.left - b.left) < 0.25 * h
+        and 0.92 * h < b.cy - a.cy < 1.8 * h
+        and 6 < h < 17
+        and 0.38 * h < rev.height < 0.85 * h
+        and abs(a.cy - rev.cy) < 0.5 * h
+        and 5 * h < rev.left - b.right < 15 * h
+        and all(abs(v.cx - rev.cx) > h or v.top <= rev.bottom for v in foot)
+    ):
+        return
+    rect = (b.right + 0.68 * h, rev.cy - 0.55 * h, rev.left - 0.88 * h, b.bottom + 0.23 * h)
+    if max(rect) > 1000 or any(
+        v.left > rect[0]
+        and v.right < rect[2]
+        and a.top < v.cy < b.bottom
+        and drawing_number(v.text)
+        for v in foot
+    ):
+        return
+    return rect
+
+
+def read_bilingual(rect, check):
+    reads = []
+    for edge in (3500, 4900):
+        row = check(rect, edge, 7)
+        if len(row) != 1:
+            return
+        code = row[0]
+        if not (
+            re.fullmatch(r"[1-9]\d{2,6}/[A-Z]{1,4}/\d{1,4}[A-Z]?", code.text)
+            and reliable(code, 85)
+            and code.left > rect[0] + 1
+            and code.right < rect[2] - 1
+        ):
+            return
+        reads.append(code)
+    a, b = reads
+    if a.text == b.text and abs(a.cx - b.cx) < 1.8 and abs(a.cy - b.cy) < 1.8:
+        return hit(
+            "drawing_id",
+            min(reads, key=lambda v: v.confidence),
+            "Drawing number (bilingual title)",
+            "ocr",
+        )
+
+
+def adjacent_revision(item, check):
+    """Require the REV heading and its single printed character on two crops."""
+    if not (
+        re.fullmatch(r"\d{3,7}/[A-Z]{1,4}/\d{2,6}", item["value"])
+        and item.get("confidence", 0) >= 83
+        and item.get("label") == "Drawing number"
+    ):
+        return
+    x, y, r, b = item["bbox"]
+    h = b - y
+    if not 7 < h < 18 or x < 650 or y < 800 or r + 2.14 * h > 1000 or b + 1.38 * h > 1000:
+        return
+    outer = (x - 5.6 * h, y - 2.37 * h, r + 2.14 * h, b + 1.38 * h)
+    refs = []
+    for edge in (4550, 4900):
+        panel = check(outer, edge, 6)
+        if status_warnings(panel):
+            return
+        revs = [
+            v
+            for v in panel
+            if v.token == "REV"
+            and reliable(v, 82)
+            and 0.5 * h < v.cx - r < 1.6 * h
+            and -0.6 * h < v.cy - y < 0.3 * h
+        ]
+        if len(revs) != 1:
+            return
+        refs.extend(revs)
+    if abs(refs[0].cx - refs[1].cx) > 1.2 or not any(
+        v.text == item["value"] and reliable(v, 83) for v in panel
+    ):
+        return
+    if not any(
+        v.token == "DRAWING"
+        and reliable(v, 82)
+        and v.right < x
+        and abs(v.cy - (y + b) / 2) < 0.5 * h
+        for v in panel
+    ):
+        return
+    cx = refs[0].cx
+    cell = (cx - 0.46 * h, y + 0.08 * h, cx + 0.46 * h, b + 0.08 * h)
+    seen = []
+    for edge in (3500, 4900):
+        row = check(cell, edge, 7)
+        if (
+            len(row) != 1
+            or not reliable(row[0], 89)
+            or not re.fullmatch("[A-HJ-NP-Z]", row[0].text)
+        ):
+            return
+        seen.extend(row)
+    a, b = seen
+    if (
+        a.text == b.text
+        and revision(a.text)
+        and abs(a.cx - b.cx) < 1.2
+        and abs(a.cy - b.cy) < 1.5
+        and all(abs(v.cx - cx) < 0.22 * h and 0.62 * h < v.height < 1.1 * h for v in seen)
+    ):
+        return hit(
+            "revision", min(seen, key=lambda v: v.confidence), "Revision (adjacent cell)", "ocr"
+        )
 
 
 def wrapped_code(item, words, check):

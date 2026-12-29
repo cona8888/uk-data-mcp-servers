@@ -815,6 +815,11 @@ def read(words, vertical, note, existing, restore):
                 yield item
     metric = note if note and note["unit"] == "mm" and note["method"] == "layout" else None
     if metric:
+        from . import structure_sizes
+
+        for item in structure_sizes.read(rows, words, metric, tokens, _clear):
+            if _fresh(item, existing):
+                yield item
         if "ELEVATION" in tokens and tokens & {"BRIDGE", "OVERBRIDGE", "UNDERBRIDGE", "VIADUCT"}:
             from . import span_rows
 
@@ -833,7 +838,7 @@ def read(words, vertical, note, existing, restore):
                 yield item
     for turn, group in [(0, words), *(vertical or {}).items()]:
         if not any(
-            w.token in {"HEADROOM", "CLEAR", "CLEARANCE", "PROW", "MINIMUM", "FREEBOARD"}
+            w.token in {"HEADROOM", "HEAD", "CLEAR", "CLEARANCE", "PROW", "MINIMUM", "FREEBOARD"}
             for w in group
         ):
             continue
@@ -841,6 +846,8 @@ def read(words, vertical, note, existing, restore):
         if len(lines) > 950:
             continue
         readings = list(_minimums(group, lines, metric))
+        if metric:
+            readings.extend(structure_sizes.clearances(lines, group, metric, tokens, _clear))
         if turn and metric:
             readings.extend(_allowances(lines, group, tokens, metric))
         for item in readings:

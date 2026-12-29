@@ -408,6 +408,9 @@ test("Dimension evidence and uncertain stamps remain review-only with the origin
         unit_note:note,line_bbox:[605,775,739,775]},
       {...evidence,kind:"span",raw:"20",value_mm:"20000",unit_basis:"sheet_note",
         unit_note:{...note,scope:"figure",raw:"Figure 2. Dimensions in metres"}},
+      {...evidence,kind:"clearance",label:"Base term only, sag allowance required",
+        raw:"5.8M PLUS SAG CURVE COMPENSATION MINIMUM CLEARANCE",value_mm:"5800",
+        context:"Check the allowances on the source.",unit_basis:"value",printed_unit:"m"},
       {...evidence,kind:"width",label:"Footway width",raw:"1.8",value_mm:"1800",
         unit_basis:"label",printed_unit:"m",pass:"detail"}
     ]});
@@ -418,6 +421,7 @@ test("Dimension evidence and uncertain stamps remain review-only with the origin
   assert.match(n.sources.textContent,/Unassigned figure.*2286 mm.*All dimensions in mm/);
   assert.match(n.sources.textContent,/Figure caption.*Figure 2. Dimensions in metres/);
   assert.match(n.sources.textContent,/Dimension line on page 2.*60.5%/);
+  assert.match(n.sources.textContent,/5800 mm base term only.*5\.8M PLUS SAG.*Check the allowances/);
   assert.match(n.sources.textContent,/1800 mm.*Unit in label \(m\).*Value rechecked/);
   assert.match(n.sources.textContent,/cannot trigger a register edit/);
   assert.equal(n.exports.hidden,true);

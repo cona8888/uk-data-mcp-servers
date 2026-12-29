@@ -155,19 +155,21 @@ def _wrapped_units(row, starts):
 
 
 def _shared_units(row, rows):
-    """A general unit declaration, with chainages in the same clause."""
+    """A general declaration with chainages or levels in the same clause."""
     if not row or len(row) > 12:
         return
     start = 1 if re.fullmatch(r"\d{1,2}\.", row[0].text) else 0
     group = row[start:]
     text = " ".join(v.text for v in group)
     match = re.fullmatch(
-        r"ALL DIMENSIONS (?:&|AND) CHAINAGES ARE IN (METRES|METERS) UNLESS"
-        r"( STATED OTHERWISE\.?)?",
+        r"ALL DIMENSIONS (?:&|AND) (?:CHAINAGES|LEVELS) ARE IN (?:METRES|METERS) UNLESS"
+        r"( STATED)?( OTHERWISE\.?)?",
         text,
         re.I,
     )
     if not match:
+        return
+    if match[2] and not match[1]:
         return
     if not match[2]:
         anchor = group[0]
@@ -177,12 +179,50 @@ def _shared_units(row, rows):
             if len(other) <= 2
             and 0.72 < (other[0].cy - anchor.cy) / anchor.height < 1.75
             and abs(other[0].left - anchor.left) < 0.66 * anchor.height
-            and re.fullmatch(r"STATED ?OTHERWISE\.?", " ".join(v.text for v in other), re.I)
+            and re.fullmatch(
+                r"OTHERWISE\.?" if match[1] else r"STATED ?OTHERWISE\.?",
+                " ".join(v.text for v in other),
+                re.I,
+            )
         ]
         if len(continuations) != 1:
             return
         group = group + continuations[0]
     return join(group)
+
+
+def _continued_units(row, rows):
+    """A complete three-line unit declaration with the exception on its own line."""
+    if not re.fullmatch(
+        r"(?:\d{1,2}\. )?ALL DIMENSIONS (?:ARE )?(?:(?:SHOWN|GIVEN) )?IN",
+        " ".join(w.text for w in row),
+        re.I,
+    ):
+        return row
+    anchor = row[0]
+    h = anchor.height
+    continued = []
+    for line in rows:
+        start = line[0]
+        if (
+            abs(start.left - anchor.left) < 0.9 * h
+            and 0.7 < (start.cy - anchor.cy) / h < 3.4
+            and 0.8 < start.height / h < 1.25
+        ):
+            continued.append(line)
+    if len(continued) != 2:
+        return row
+    a, b = sorted(continued, key=lambda z: z[0].cy)
+    if (
+        len(a) == 3
+        and len(b) == 1
+        and a[0].text.lower() in UNITS
+        and re.fullmatch(r"UNLESS (?:STATED|NOTED|SHOWN) OTHERWISE\.?", join(a[1:] + b).text, re.I)
+        and 0.72 < (a[0].cy - anchor.cy) / h < 1.67
+        and 0.72 < (b[0].cy - a[0].cy) / h < 1.67
+    ):
+        return row + a + b
+    return row
 
 
 def check_large_sizes(words, vertical, issues):
@@ -221,6 +261,31 @@ def unit_notes(words, method):
     for row in rows:
         if 0 < len(starts) < 20:
             row = _wrapped_units(row, starts)
+        if method == "layout" and len(rows) <= 950 and 3 <= len(row) <= 6 and row[-1].token == "IN":
+            row = _continued_units(row, rows)
+        # Some title strips specify the dimensions unit beside the paper
+        # size. Require the entire printed label and keep any conflicting
+        # general note so the caller can decline to infer a unit.
+        if (
+            method == "layout"
+            and 7 <= len(row) <= 10
+            and re.fullmatch(
+                r"ORIGINAL DRAWING SIZE ?: ?A[0-4] DIMENSIONS ?: ?MILLIMET(?:RE|ER)S\.?",
+                join(row).text,
+                re.I,
+            )
+        ):
+            title = join(row)
+            if title.top > 700 and title.left > 530:
+                notes.append(
+                    {
+                        "unit": "mm",
+                        "raw": title.text,
+                        "bbox": bbox(title),
+                        "method": method,
+                        "confidence": title.confidence,
+                    }
+                )
         if method == "layout" and len(row) > 1 and row[0].text == "•" and row[1].token == "ALL":
             row = row[1:]
         if method == "layout" and len(rows) <= 950 and len(row) >= 7:
@@ -406,6 +471,7 @@ def _label_readings(row, method, note, threshold):
         if end < len(row) and (
             _unsafe(row[end])
             or row[end].token in {"MAX", "MIN", "TYP", "BY", "MM", "M", "CM", "KM"}
+            or re.match(r"^(?:DEG(?:REE)?S?|RAD(?:IANS?)?)\b", row[end].text, re.I)
             or (not suffix and re.match(r"^(mm|cm|km|m)[^a-z]", row[end].text, re.I))
         ):
             continue
@@ -928,7 +994,21 @@ def _postfix(row, method, threshold):
         if first and first < i and _unsafe(row[first - 1]):
             continue
         if last + 1 < len(row) and _unsafe(row[last + 1]):
-            continue
+            # Two neighbouring pipe callouts at the same level can share
+            # a text baseline. Only separate two complete, spaced captions.
+            if not (
+                method == "layout"
+                and label == "Pipe diameter"
+                and i == 0
+                and len(row) == 6
+                and re.fullmatch(
+                    r"[1-9]\d{1,3}mm DIAMETER PIPE [1-9]\d{1,3}mm DIAMETER PIPE",
+                    join(row).text,
+                    re.I,
+                )
+                and row[3].left - row[2].right > 1.8 * fig.height
+            ):
+                continue
         ref = join(row[first : last + 1])
         if not reliable(ref, 82):
             continue
@@ -2159,6 +2239,84 @@ def inline_figures(words, image):
                 y,
             ]
             yield item
+
+
+def landing_lengths(words, image):
+    """Two horizontal dimensions across a landing, one expressly approximate."""
+    if not 6 <= len(words) <= 800 or not any(w.text.startswith("~") for w in words):
+        return
+    captions = [join(row) for row in _segments(words) if join(row).text.lower() == "top landing"]
+    if len(captions) != 1:
+        return
+    caption = captions[0]
+    row = [w for w in words if 2 * caption.height < caption.cy - w.cy < 7 * caption.height]
+    if len(row) != 2:
+        return
+    a, b = sorted(row, key=lambda v: v.cx)
+    if not (
+        re.fullmatch(r"~[1-9]\d{0,2}(?:\.\d{1,2})?m", a.text)
+        and re.fullmatch(r"[1-9]\d{0,2}(?:\.\d{1,2})?m", b.text)
+        and abs(a.cy - b.cy) < 0.16 * a.height
+        and abs(a.height - b.height) < 0.14 * a.height
+        and a.cx < caption.cx < b.cx
+        and b.left - a.right > 9 * a.height
+    ):
+        return
+    # Retain the original qualifier in the record. Reuse the isolated
+    # text and line checks on the numeric part of the first annotation.
+    found = list(inline_figures([replace(a, text=a.text[1:]), b], image))
+    if len(found) != 2:
+        return
+    y = found[0]["line_bbox"][1]
+    if found[1]["line_bbox"][1] != y:
+        return
+    w, h = image.size
+    middle = round(y * h / 1000)
+    left, right = (
+        round(found[0]["line_bbox"][2] * w / 1000),
+        round(found[1]["line_bbox"][0] * w / 1000),
+    )
+    if not 1 < middle < h - 4 or right - left < 24:
+        return
+    data = image.crop((left, middle - 1, right, middle + 2)).tobytes()
+    if not any(max(data[i * (right - left) : (i + 1) * (right - left)]) < 154 for i in range(3)):
+        return
+    # Confirm the outer limits and the common witness line. The printed
+    # lengths, and only those, supply the magnitudes.
+    depth = round(1.8 * a.height * h / 1000)
+    if depth < 8 or middle + depth >= h:
+        return
+    strip = image.crop((0, middle + 2, w, middle + depth))
+    axes = [
+        i
+        for i, v in enumerate(
+            strip.point(lambda p: 255 if p < 156 else 0)
+            .resize((w, 1), Image.Resampling.BOX)
+            .tobytes()
+        )
+        if v > 232
+    ]
+    for v, original, label in zip(
+        found, (a, b), ("Approximate horizontal length", "Horizontal length")
+    ):
+        x = original.cx * w / 1000
+        start = max((i for i in axes if i < x), default=0)
+        end = min((i for i in axes if i > x), default=w)
+        if not (
+            0 < start < x < end < w
+            and abs((start + end) / 2 - x) < 0.32 * original.height * w / 1000
+        ):
+            return
+        v.update(
+            kind="length",
+            label=label,
+            raw=original.text,
+            label_bbox=bbox(caption),
+            line_bbox=[round(start * 1000 / w), y - 1, round(end * 1000 / w), y + 1],
+            context="Check the approach on the elevation. The landing level is a separate annotation.",
+        )
+    if abs(found[0]["line_bbox"][2] - found[1]["line_bbox"][0]) <= 2:
+        yield from found
 
 
 def centre_word(words, x, y):

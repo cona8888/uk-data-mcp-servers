@@ -217,10 +217,10 @@ def _strict(data):
                 steps = lines + curves
                 if steps > MAX_RENDER_STEPS:
                     no_render.append(len(pages))
-                    # A direct outline is not evidence of visibility in a
-                    # layered document or behind an annotation.
-                    if _plain_view(reader, page):
-                        outlined_pages.append(len(pages))
+                # A direct outline is not evidence of visibility in a
+                # layered document or behind an annotation.
+                if steps > 10000 and _plain_view(reader, page):
+                    outlined_pages.append(len(pages))
                 if len(stream) <= 512 and not fax:
                     try:
                         if dimensions := _packed_fax(page, content):
@@ -644,6 +644,7 @@ def read_one(encoded, reader, show, selection=None):
                         allow_ocr=has_content and (possible_scan or full_scan),
                         mixed_image=image and not (possible_scan or full_scan),
                         inset=inset,
+                        trace_letters=i in outlined_pages and not view_conflict and not full_scan,
                         show=show,
                     )
                     if full_scan and not empty and "verify_image_text" not in info["issues"]:

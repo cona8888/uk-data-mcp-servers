@@ -1030,6 +1030,15 @@ def status_hits(words, labels, method, *, framed=False):
                 continue
             stamp = join(parts)
             rest = row[:i] + row[i + len(parts) :]
+            # On a report cover "Revision    As Built" describes the report.
+            # Leave independent drawing stamps on other rows available.
+            if any(v.token == "REVISION" and v.right < stamp.left for v in row[:i]) and {
+                "REPORT",
+                "PREPARED",
+                "ISSUE",
+                "PURPOSE",
+            } <= {v.token for v in words}:
+                continue
             # A mention in the revision history, a note or a filename is not a status.
             if not reliable(stamp, 65):
                 continue
@@ -1612,6 +1621,8 @@ def ambiguous_ocr_number(text):
         or re.search(r"[0-9][ol][0-9]", text)
         or re.fullmatch(r"[0-9]+of[0-9]*", text, re.I)
         or re.search(r"[0-9][OI][0-9]", text)
+        or re.fullmatch(r"\d{2,}/[A-Z]{1,4}O\d{1,3}", text)
+        or re.fullmatch(r"O\d{1,3}O[A-Z]{1,3}", text)
         # A mixed reference cell such as ABC1 can conceal a digit
         # at a letter/serial boundary. Do not silently replace O with 0.
         or text.count("-") >= 5
@@ -1780,8 +1791,13 @@ def _sheet_identifier(words):
         for w in words
         if abs(w.left - sheet.left) < 4
         and 0 < w.cy - sheet.cy < 25
-        and w.text.startswith(refs[0].text + "-")
-        and re.fullmatch(r"[A-Z0-9]{5,12}(?:-[A-Z0-9_]{1,18}){5}-\d{4,7}", w.text)
+        and (
+            w.text.startswith(refs[0].text + "-")
+            and re.fullmatch(r"[A-Z0-9]{5,12}(?:-[A-Z0-9_]{1,18}){5}-\d{4,7}", w.text)
+            or w.text.startswith(refs[0].text + "/DWG/")
+            and re.fullmatch(r"\d{5,12}/DWG/[A-Z0-9]{2,8}/\d{3,7}", w.text)
+            and w.height >= 0.85 * sheet.height
+        )
     ]
     if len(codes) == 1:
         return codes[0]
@@ -1837,6 +1853,19 @@ def _named_code(words):
 def _component_columns(words):
     """Read aligned, individually labelled columns with their own issue field."""
     for col_names, patterns in [
+        (
+            ("PROJECT", "ORG", "FUNCTION", "SPATIAL", "FORM", "DISCIPLINE", "NUMBER", "REV"),
+            (
+                r"[A-Z0-9]{2,12}",
+                r"[A-Z0-9]{2,8}",
+                r"[A-Z0-9]{2,6}",
+                r"[A-Z0-9]{2,6}",
+                r"[A-Z]{1,2}",
+                r"[A-Z]",
+                r"\d{3,7}",
+                r"[A-Z]\d{2}",
+            ),
+        ),
         (
             ("PUBLISHER", "ZONE", "CATEGORY", "NUMBER", "REVISION"),
             (r"[A-Z]{2,6}", r"[A-Z0-9]{2,6}", r"\d{2,4}", r"\d{3,6}", r"[A-Z]\d{2}"),
@@ -1974,15 +2003,69 @@ def _paired_serial(words, ident, neighbours, scope):
         return serial
 
 
+def sheet_column(words, hits, *, allow_number=True):
+    """Bound the revision by its own heading when Sheet is the next column."""
+    for row in lines([v for v in words if v.left > 480 and v.cy > 680]):
+        for index, heading in enumerate(row[:-1]):
+            sheet = row[index + 1]
+            if heading.token not in {"REV", "REVISION"} or sheet.token != "SHEET":
+                continue
+            if not 0 < sheet.left - heading.right < 8 * heading.height:
+                continue
+            if index < 2 or [v.token for v in row[index - 2 : index]] not in (
+                ["DRAWING", "NO"],
+                ["DRAWING", "NUMBER"],
+            ):
+                continue
+            bottom = heading.cy + 5 * heading.height
+            boundary = (heading.right + sheet.left) / 2
+            for item in hits[:]:
+                lft, top, right, base = item["bbox"]
+                if (
+                    item["key"] == "revision"
+                    and heading.bottom < (top + base) / 2 < bottom
+                    and boundary < (lft + right) / 2 < sheet.right + sheet.height
+                ):
+                    hits.remove(item)
+            if not allow_number or any(item["key"] == "drawing_id" for item in hits):
+                continue
+            name = row[index - 2]
+            codes = [
+                v
+                for v in words
+                if re.fullmatch(r"[A-Z0-9]{4,10}_[A-Z]{2,5}\d{4,7}_[A-Z]", v.text)
+                and name.left - 6 * name.height < v.left < name.cx < v.right <= heading.left
+                and name.cy + 1.4 * name.height < v.cy < bottom
+            ]
+            if len(codes) == 1:
+                hits.append(hit("drawing_id", codes[0], "Drawing number", "layout"))
+
+
 def recognise(words, method, extra_cells=()):
     """Propose only explicit sheet metadata. No engineering values come from geometry."""
     from .issue_cells import wrapped_reference
 
     ids, revs, status = anchors(words)
+    # Exclude the full printed plot path even where spaces turn a folder
+    # name into a plausible second serial directly below the title block.
+    if method == "layout" and any(w.token == "FILE" and w.cy > 905 for w in words):
+        paths = set()
+        for row in lines([w for w in words if w.cy > 905]):
+            if len(row) >= 3 and re.search(r"\.(?:dwg|dgn|dxf)$", row[-1].text, re.I):
+                for i, (a, b) in enumerate(zip(row, row[1:])):
+                    if a.token == "FILE" and b.token == "LOCATION":
+                        paths.update(row[i:])
+                        break
+        if paths:
+            words = [w for w in words if w not in paths]
+            ids, revs, status = anchors(words)
     hits = list(wrapped_reference(words)) if method == "layout" else []
     tables = []
     if method == "layout" and any(v.token in {"PUBLISHER", "ORG"} for v in words):
-        hits.extend(_component_columns(words))
+        component_hits = list(_component_columns(words))
+        hits.extend(component_hits)
+    else:
+        component_hits = []
     if method == "layout" and not ids and revs and (named := _named_code(words)):
         label, code = named
         if any(w.left >= code.right and 0 < label.cy - w.cy < 40 for w in revs):
@@ -2411,9 +2494,39 @@ def recognise(words, method, extra_cells=()):
                     and 0 < last.left - first.right < first.height * 0.35
                 ):
                     options = [join([first, last], "")]
+            if method == "layout" and "SHEET" in neighbours:
+                # Exclude the adjoining sheet before merging duplicates.
+                # Both legitimate cells may independently contain "1".
+                stops = [
+                    (anchor.right + v.left) / 2
+                    for v in words
+                    if v.token == "SHEET"
+                    and 0 < v.left - anchor.right < 8 * anchor.height
+                    and abs(v.cy - anchor.cy) < 0.5 * anchor.height
+                ]
+                if stops:
+                    options = [v for v in options if v.cx < min(stops)]
             for w in _pick(options)[:3]:
                 hits.append(hit("revision", w, "Revision", method))
         hits.extend(status_hits(words, status, method))
+    if method == "layout" and any(w.token == "SHEET" for w in words):
+        sheet_column(words, hits)
+    if len(component_hits) == 2:
+        # The same block can print the concatenated filename directly
+        # above its component grid. Only split an exact, local repeat.
+        number, issue = component_hits
+        left, top, right, _ = number["bbox"]
+        combined = number["value"] + "-" + issue["value"]
+        hits = [
+            item
+            for item in hits
+            if not (
+                item["key"] == "drawing_id"
+                and item["value"] == combined
+                and left - 10 < item["bbox"][0] < right
+                and 0 < top - item["bbox"][3] < 32
+            )
+        ]
     seen = set()
     result = []
     for item in hits:

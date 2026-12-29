@@ -228,7 +228,12 @@ def html_report(report):
                             )
                             + (" · " + v["context"] if v.get("context") else ""),
                             v["raw"],
-                            v["value_mm"],
+                            (
+                                v["value_mm"] + " (base term only)"
+                                if v["kind"] == "clearance"
+                                and v["label"].startswith("Base term only")
+                                else v["value_mm"]
+                            ),
                             _unit_location(v),
                         ]
                         for v in doc["dimensions"]

@@ -117,6 +117,7 @@
     check_turn_anticlockwise: "The heading reads upright after turning 90° anticlockwise. This rotation is preset for selected areas.",
     check_ocr_number: "The drawing number may be incomplete or misread. Check all letters, digits and separators on the original.",
     check_ocr_revision: "OCR could not distinguish letters and digits in a revision. Confirm the characters manually.",
+    check_marked_title: "The title block contains an uncertain code. Check the original for struck-out text, handwritten changes and the current issue.",
     check_drawing_references: "The sheet refers to another drawing or has a split reference. Check the full owner number and revision together.",
     check_application_reference: "The title shows an application number shared by several sheets. Check the individual drawing number in the printed footer against the register.",
     document_time_limit: "Processing time ran out before this file or page could be checked. Review it separately.",
@@ -138,6 +139,7 @@
     check_dimension_position: "PDF text may be hidden or displaced. Figures in blank areas are withheld. Check the original.",
     check_dimension_conflict: "Two readings disagree at the same position. The figure was withheld. Check the original.",
     check_dimension_sum: "The printed overall width and visible components differ. Check the extent, any omitted terms and the dimension lines with the issuer.",
+    check_dimension_provisional: "Cross-section dimensions are marked TBC. Confirm the affected view and design status with the issuer.",
     check_frame_ocr: "OCR checked the ruled title cells and printed dimension lines. Verify the revision, measurement basis and status on the original.",
     check_reproduced_record: "The stamp is on a reproduced drawing. It does not certify the enclosing figure or its revision. Check the original record with the owner.",
     check_missing_issue: "The title cell gave no clear revision. Check the issue against the drawing register.",
@@ -380,7 +382,9 @@
       for (const [index, reading] of doc.dimensions.entries()) {
         const name = reading.kind === "unassigned" ? "Unassigned figure" : label(reading.label);
         const amount = make("dd");
-        amount.append(make("strong", reading.value_mm + " mm"),
+        const firstTerm = reading.kind === "clearance" && /^Base term only\b/i.test(reading.label);
+        amount.append(make("strong", firstTerm ? reading.value_mm + " mm base term only" :
+          reading.value_mm + " mm", firstTerm ? "exception" : ""),
           make("small", join(["Printed “" + reading.raw + "”", "p." + reading.page])));
         if (expanded && reading.page === 1 && zoomSource?.references && reading.bbox) {
           const warning = make("p", "", "dispute");
