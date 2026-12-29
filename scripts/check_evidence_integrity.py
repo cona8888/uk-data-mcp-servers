@@ -66,6 +66,23 @@ def reference(raw, report):
             'interpretation':'Separate published coordinate representations, not surveyed ground truth.'}
 
 
+def check_tool_list(tools):
+    """Check the advertised registry and the four read-only drawing and assurance tools."""
+    names = [tool.name for tool in tools]
+    if len(set(names)) != len(names) or len(set(NAMES)) != len(NAMES):
+        raise AssertionError("Duplicate civil tool name")
+    if set(names) != set(NAMES):
+        raise AssertionError("Civil tool list differs from the registered names")
+    required = {
+        "asset_assurance", "extract_asset_drawing", "check_bridge_scan", "check_archive_marks"
+    }
+    if not required.issubset(names):
+        raise AssertionError("Missing civil document tool")
+    if not all(tool.annotations and tool.annotations.read_only_hint is True for tool in tools):
+        raise AssertionError("Civil tools must be marked read-only")
+    return len(names)
+
+
 async def main():
     DEST.mkdir(exist_ok=True)
     outcome={'commit':os.getenv('GITHUB_SHA'), 'python':sys.version, 'platform':platform.platform(),
@@ -84,9 +101,7 @@ async def main():
                 tools=await client.list_tools()
                 tools=getattr(tools,'tools',tools)
                 cold.append((time.perf_counter()-start)*1000)
-                assert len(tools) == len(NAMES) == 32
-                assert {t.name for t in tools} == set(NAMES)
-                assert all(t.annotations.read_only_hint for t in tools)
+                outcome["checks"]["read_only_tools"] = check_tool_list(tools)
         outcome['cold_start_ms']=cold
         async with Client(parameters, read_timeout_seconds=120) as client:
             async def call(tool,args):

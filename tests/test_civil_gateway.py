@@ -4,10 +4,12 @@ import asyncio
 import io
 import json
 import zipfile
+from pathlib import Path
 
 import pytest
 from mcp import Client
 
+from scripts.check_evidence_integrity import check_tool_list
 from uk_data_mcp import civil_tables as t
 from uk_data_mcp.civil_coverage import civil_coverage
 from uk_data_mcp.civil_server import NAMES, context, create_server, invoke
@@ -99,8 +101,20 @@ async def test_same_handshake_exposes_ground_public_and_civil(tmp_path, monkeypa
     monkeypatch.setenv('UK_CIVIL_CACHE', str(tmp_path))
     async with Client(create_server()) as client:
         tools = await client.list_tools()
-        actual = {t.name for t in getattr(tools, 'tools', tools)}
+        listed = getattr(tools, 'tools', tools)
+        count = check_tool_list(listed)
+        guide = Path(__file__).parents[1] / "docs/CIVIL_GATEWAY.md"
+        assert f"exposes {count} read-only tools" in guide.read_text(encoding="utf-8")
+        actual = {t.name for t in listed}
         assert actual == set(NAMES)
+        with pytest.raises(AssertionError, match="Duplicate"):
+            check_tool_list([*listed, listed[0]])
+        with pytest.raises(AssertionError, match="registered"):
+            check_tool_list([t for t in listed if t.name != "check_archive_marks"])
+        altered = [t.model_copy(deep=True) for t in listed]
+        altered[0].annotations.read_only_hint = False
+        with pytest.raises(AssertionError, match="read-only"):
+            check_tool_list(altered)
         for name, args in [('list_sources',{}), ('public_sources',{}), ('civil_coverage',{'query':'rail'})]:
             result = await client.call_tool(name, args)
             assert not result.is_error and result.structured_content
