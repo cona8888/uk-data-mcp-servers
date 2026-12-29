@@ -1,0 +1,3 @@
+{
+  "delta": {"base":"d95276e4526d8c9f5f73e080f69869f0107c25c39411f3f99dc2779f5a86961b","changes":{"pdf20b5@30":{"set":{"queries":["change_reference","document_mismatch","evidence_mismatch","measurement_unresolved","revision_mismatch"]}},"study-h-2@92":{"set":{"issues":["check_dimension","ocr_time_limit"]}}},"result":"da331d78a8727b0719103ae03bfd766e292959d0a5f21f40a9bb014cc4a88121"}
+}
