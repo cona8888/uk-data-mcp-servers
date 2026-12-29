@@ -27,6 +27,9 @@ _PARTS = {
     "FOOTPATH",
     "CYCLE TRACK/FOOTWAY/SEPARATORS",
     "H/S",
+    "C/R",
+    "F/WAY",
+    "SLIP",
     "HARDSTRIP",
     "ACCESS TRACK",
     "SWALE",
@@ -231,7 +234,7 @@ def _same_row(a, b):
 
 def _title(phrase):
     raw = phrase.text.upper()
-    if raw in {"SP", "FW", "H/S"} or raw.endswith("BOUND"):
+    if raw in {"SP", "FW", "H/S", "C/R", "F/WAY"} or raw.endswith("BOUND"):
         return raw + " width"
     if raw == "CARRIGEWAY":
         return "Carriageway width (printed CARRIGEWAY)"
@@ -296,7 +299,7 @@ def labelled_metres(words, tokens):
             key=lambda v: v.cy,
         )
         if not 1 <= len(stack) <= 4 or not all(
-            w.text.isalpha() and 0.73 < w.height / h < 1.35 for w in stack
+            (w.text.isalpha() or w.text == "C/R") and 0.73 < w.height / h < 1.35 for w in stack
         ):
             continue
         lines = []
@@ -312,7 +315,9 @@ def labelled_metres(words, tokens):
         ):
             continue
         phrase = join(labels)
-        if name := _EXPLICIT.get(phrase.token):
+        if phrase.text == "C/R" and {"HARD", "STRIP", "LANE"} <= tokens:
+            pairs.append((fig, phrase, "C/R"))
+        elif name := _EXPLICIT.get(phrase.token):
             pairs.append((fig, phrase, name))
     if len(pairs) < 2 or len({label for _, _, label in pairs}) < 2:
         return
@@ -324,7 +329,7 @@ def labelled_metres(words, tokens):
             for v, _, _ in pairs
         ):
             continue
-        title = (name if name == "SWC" else name.capitalize()) + " width"
+        title = (name if name in {"SWC", "C/R"} else name.capitalize()) + " width"
         if item := dim._candidate(
             "width", title, fig, fig.text[:-1], "m", "value", "layout", ref=phrase
         ):
@@ -654,6 +659,15 @@ def read(rows, words, note):
         if not neighbours:
             continue
         parts = {z.text.upper() for _, z in neighbours} | {phrase.text.upper()}
+        if phrase.text.upper() == "C/R" and not (
+            any(v.cx < fig.cx and z.token == "CARRIAGEWAY" for v, z in neighbours)
+            and any(v.cx > fig.cx and z.token == "CARRIAGEWAY" for v, z in neighbours)
+        ):
+            continue
+        if phrase.text.upper() in {"SLIP", "F/WAY"} and not (
+            len(neighbours) >= 3 and "VERGE" in parts and {"LANE 1", "LANE 2"} <= parts
+        ):
+            continue
         if phrase.token.startswith(("LANE", "SLIP")) and phrase.text[-1:].isdigit():
             # Only take individual lanes from a numbered sequence, never
             # from an isolated road or traffic management reference.
@@ -700,6 +714,11 @@ def read(rows, words, note):
     if metric:
         return
     yield from _totals(words, plain, note)
+    tokens = {w.token for w in words}
+    if {"SECTION", "GIRDERS", "CARRIAGEWAY", "OVERBRIDGE"} <= tokens:
+        yield from _girder_pitch(rows, words, plain, note)
+    if {"SECTION", "WIDENING", "REALIGNMENT", "CARRIAGEWAY", "LANE"} <= tokens:
+        yield from _widening(rows, words, plain, note)
 
     # A dimension between two named verges with no other interior labels.
     # Only accept a symmetric section with equal sides and end dimensions.
@@ -739,6 +758,137 @@ def read(rows, words, note):
         ):
             continue
         yield from _value(line[len(line) // 2], join([left, end]), note, "Width between verges")
+
+
+def _widening(rows, words, plain, note):
+    """Overall callout above opposing carriageways and a lane breakdown."""
+    for row in rows:
+        cap = join(row)
+        route = re.fullmatch(r"PROPOSED ([AM]\d{1,4}) REALIGNMENT AND WIDENING", cap.text.upper())
+        if not route or not 2 < cap.height < 11:
+            continue
+        h = cap.height
+        adjacent = [
+            w for w in words if abs(w.cx - cap.cx) < 12 * h and 0.6 < (cap.cy - w.cy) / h < 2
+        ]
+        if not (
+            len(adjacent) == 1
+            and _NUMBER.fullmatch(adjacent[0].text)
+            and abs(adjacent[0].cx - cap.cx) < h / 2
+        ):
+            continue
+        lanes = [
+            v
+            for v, name in plain.items()
+            if name.token.startswith("LANE")
+            and abs(v.cx - cap.cx) < 45 * h
+            and 5 < (v.cy - cap.cy) / h < 10
+        ]
+        roads = [
+            line
+            for line in rows
+            if len(line) == 4
+            and _NUMBER.fullmatch(line[0].text)
+            and line[1].token == route[1]
+            and line[2].token in _DIRECTIONS
+            and line[3].token == "CARRIAGEWAY"
+            and 3 < (line[0].cy - cap.cy) / h < 6
+            and abs(join(line).cx - cap.cx) < 32 * h
+        ]
+        if (
+            len(roads) != 2
+            or len(lanes) < 5
+            or {row[2].token for row in roads}
+            not in ({"NORTHBOUND", "SOUTHBOUND"}, {"EASTBOUND", "WESTBOUND"})
+        ):
+            continue
+        left, right = sorted(join(r).cx for r in roads)
+        if left < cap.cx < right and int(adjacent[0].text) > sum(int(v[0].text) for v in roads):
+            yield from _value(adjacent[0], cap, note, "Proposed realignment and widening width")
+
+
+def _girder_pitch(rows, words, matched, note):
+    """Repeated figures flanked by identical end distances below an independently labelled deck."""
+    for row in rows:
+        cap = join(row)
+        if not re.fullmatch(r"SECTION ([1-9])-\1", cap.text.upper()) or not 6 < cap.height < 17:
+            continue
+        h = cap.height
+        girder = [
+            w
+            for w in words
+            if w.token == "GIRDERS" and abs(w.cx - cap.cx) < 14 * h and 8 < (cap.cy - w.cy) / h < 21
+        ]
+        if len(girder) != 1:
+            continue
+        above = [
+            w
+            for w, name in matched.items()
+            if name.token == "CARRIAGEWAY"
+            and abs(w.cx - cap.cx) < 20 * h
+            and 0 < girder[0].cy - w.cy < h * 5
+        ]
+        if len(above) != 2 or not min(v.cx for v in above) < cap.cx < max(v.cx for v in above):
+            continue
+        strip = sorted(
+            [
+                w
+                for w in words
+                if abs(w.cx - cap.cx) < 29 * h
+                and 2 < (cap.cy - w.cy) / h < 5
+                and w.height > h * 0.26
+            ],
+            key=lambda w: w.cx,
+        )
+        if not (
+            6 <= len(strip) <= 18
+            and all(_NUMBER.fullmatch(w.text) for w in strip)
+            and strip[0].text == strip[-1].text
+            and int(strip[0].text) < int(strip[1].text)
+            and all(w.text == strip[1].text for w in strip[1:-1])
+            and abs(strip[0].cx + strip[-1].cx - 2 * cap.cx) < h
+            and max(w.cy for w in strip) - min(w.cy for w in strip) < h * 0.15
+            and all(0.42 * h < w.height < 0.63 * h for w in strip)
+        ):
+            continue
+        step = strip[2].cx - strip[1].cx
+        if not (
+            step > h * 2
+            and all(abs(b.cx - a.cx - step) < h * 0.18 for a, b in zip(strip[1:-2], strip[2:-1]))
+        ):
+            continue
+        # Distinct printed totals may differ by rounding. Never divide the
+        # total, adjust an interval or convert the end offsets to spacings.
+        totals = [
+            w
+            for w in words
+            if _NUMBER.fullmatch(w.text)
+            and abs(w.cx - cap.cx) < h
+            and 1.2 * h < above[0].cy - w.cy < 4 * h
+        ]
+        if len(totals) != 1:
+            continue
+        delta = sum(int(w.text) for w in strip) - int(totals[0].text)
+        if abs(delta) > len(strip) / 2:
+            continue
+        for fig in strip[1:-1]:
+            if item := dim._candidate(
+                "spacing",
+                "Repeated spacing in girder section",
+                fig,
+                fig.text,
+                "mm",
+                "sheet_note",
+                "layout",
+                ref=cap,
+                note=note,
+            ):
+                item["context"] = (
+                    f"Intervals and end distances differ from the printed width by {abs(delta)} mm. "
+                    if delta
+                    else ""
+                ) + "Verify the girder reference points and extension lines."
+                yield item
 
 
 def _qualified_total(rows, words, matched, note):

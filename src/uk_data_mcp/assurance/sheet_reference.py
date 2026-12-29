@@ -5,6 +5,253 @@ from __future__ import annotations
 import re
 from contextlib import closing
 
+from .title_block import hit, join, lines
+
+
+def _rows(tail, label, cells):
+    """Only take a full heading row with the expected columns and order."""
+    for row in lines(tail, tolerance=0.38):
+        for i, w in enumerate(row):
+            if w.token != label:
+                continue
+            part = row[i:]
+            if [v.token or v.text for v in part] != cells:
+                continue
+            if any(b.left < a.right for a, b in zip(part, part[1:])):
+                continue
+            yield part
+
+
+def _wrapped(tail, revisions):
+    """A trailing hyphen continues a drawing number on the next line."""
+    if len(revisions) != 1:
+        return
+    for head, num, rev in _rows(tail, "DRAWING", ["DRAWING", "NUMBER", "REVISION"]):
+        if rev.left - num.right < head.height * 10:
+            continue
+        under = [
+            w
+            for w in tail
+            if head.left - head.height < w.cx < rev.left
+            and 0.5 * head.height < w.cy - head.cy < head.height * 6.6
+        ]
+        pair = lines(under, tolerance=0.32)
+        if len(pair) != 2:
+            continue
+        top, bottom = pair
+        if (
+            len(top) != 6
+            or len(bottom) != 7
+            or any(w.text != "-" for w in top[1::2] + bottom[1::2])
+            or not all(1.2 < w.height / head.height < 3.3 for w in under)
+            or any(a.right > b.left for row in pair for a, b in zip(row, row[1:]))
+            or not 0.75 < (bottom[0].cy - top[0].cy) / top[0].height < 1.6
+            or revisions[0]["bbox"][0] < rev.left - 2
+            or not head.cy < revisions[0]["bbox"][1] < bottom[0].cy
+        ):
+            continue
+        value = join(top + bottom, "")
+        if re.fullmatch(
+            r"[A-Z0-9]{5,10}-[A-Z]{2,5}-[A-Z0-9]{2,5}-[A-Z0-9_]{2,9}-DR-[A-Z]{1,2}-\d{4,6}",
+            value.text,
+        ):
+            yield hit("drawing_id", value, "Drawing number (continued)", "layout")
+
+
+def _number_status_revision(tail):
+    """Read three cells under the full key for a project drawing code."""
+    fields = "PROJECT - ORIGINATOR - ZONE - LEVEL - TYPE - ROLE - NUMBER STATUS REV".split()
+    for heading in _rows(tail, "PROJECT", fields):
+        head = heading[0]
+        vals = sorted(
+            (
+                w
+                for w in tail
+                if head.left - head.height < w.cx
+                and 0.65 * head.height < w.cy - head.cy < 3.8 * head.height
+            ),
+            key=lambda w: w.cx,
+        )
+        if len(vals) != 3:
+            continue
+        code, status, rev = vals
+        if (
+            re.fullmatch(
+                r"[A-Z0-9]{3,10}-[A-Z]{2,6}-[A-Z0-9]{2,6}-[A-Z0-9_]{2,8}-DR-[A-Z]{1,2}-\d{4,6}",
+                code.text,
+            )
+            and re.fullmatch(r"[A-Z]\d", status.text)
+            and re.fullmatch(r"[A-Z]\d{2}(?:\.\d{1,2})?", rev.text)
+            and abs(code.left - head.left) < head.height
+            and code.right < status.left < status.right < rev.left
+            and abs(heading[-2].cx - status.cx) < head.height
+            and abs(heading[-1].cx - rev.cx) < head.height
+            and max(v.cy for v in vals) - min(v.cy for v in vals) < head.height * 0.45
+        ):
+            yield hit("drawing_id", code, "Drawing number (project components)", "layout")
+            yield hit("revision", rev, "Revision", "layout")
+
+
+def _suitability(tail, code):
+    for a, _, _, rev in _rows(
+        tail, "SUITABILITY", ["SUITABILITY", "SUITABILITY", "DESCRIPTION", "REVISION"]
+    ):
+        if not 1 < a.cy - code["bbox"][3] < 7 * a.height:
+            continue
+        line = sorted(
+            (
+                w
+                for w in tail
+                if w.left >= a.left - 2 and 0.6 * a.height < w.cy - a.cy < 2.6 * a.height
+            ),
+            key=lambda w: w.cx,
+        )
+        if len(line) < 3:
+            continue
+        val = line[-1]
+        if (
+            re.fullmatch(r"[A-Z]\d", line[0].text)
+            and re.fullmatch(r"[A-Z]\d{2}(?:\.\d{1,2})?", val.text)
+            and abs(val.left - rev.left) < a.height * 0.7
+            and line[-2].right < rev.left - 2 * a.height
+            and max(v.cy for v in line) - min(v.cy for v in line) < a.height * 0.4
+        ):
+            yield hit("revision", val, "Revision", "layout")
+
+
+def _size_cell(tail, code, hits):
+    """Separate a paper size from the issue in an adjacent, labelled row."""
+    cells = []
+    for v in tail:
+        if v.token not in {"SIZE", "REV"}:
+            continue
+        vals = [w for w in tail if abs(w.cy - v.cy) < v.height * 0.45 and w.left > v.right]
+        if len(vals) == 1 and 0 < vals[0].left - v.right < 5 * v.height:
+            cells.append((v, vals[0]))
+    if len(cells) != 2:
+        return
+    (rev, issue), (size, paper) = sorted(cells, key=lambda p: p[0].cy)
+    if not (
+        rev.token == "REV"
+        and size.token == "SIZE"
+        and abs(size.left - rev.left) < rev.height
+        and abs(issue.left - paper.left) < rev.height
+        and 1.1 * rev.height < size.cy - rev.cy < 4 * rev.height
+        and re.fullmatch(r"A[0-5]", paper.text)
+        and re.fullmatch(r"[A-Z]\d{1,2}", issue.text)
+        and 0 < rev.cy - code["bbox"][3] < 7 * rev.height
+        and any(
+            h["key"] == "revision" and h["value"] == issue.text and h["method"] == "layout"
+            for h in hits
+        )
+    ):
+        return
+    for h in hits[:]:
+        if (
+            h["key"] == "revision"
+            and h["method"] == "layout"
+            and h["value"] == paper.text
+            and abs(h["bbox"][0] - paper.left) < 1
+            and abs(h["bbox"][1] - paper.top) < 1
+        ):
+            hits.remove(h)
+    # Distinct job and sheet groups under a single drawing number heading.
+    if not re.fullmatch(r"\d{2,4}-\d{3,5}", code["value"]):
+        return
+    row = sorted(
+        [w for w in tail if abs(w.cy - sum(code["bbox"][1::2]) / 2) < 1.5], key=lambda w: w.cx
+    )
+    if len(row) != 2:
+        return
+    first, last = row
+    if (
+        first.text == code["value"]
+        and re.fullmatch(r"\d{3,5}", last.text)
+        and 0 < last.left - first.right < first.height * 0.48
+        and abs(first.height - last.height) < 0.12 * first.height
+        and first.left > 750
+        and last.right < rev.left
+        and any(
+            w.token == "NO"
+            and 0 < first.cy - w.cy < 1.55 * first.height
+            and abs(first.left - w.cx) < first.height
+            for w in tail
+        )
+        and not any(
+            w.token in {"SHEET", "SHT", "PAGE", "REVISION"} and first.top - 10 < w.cy < last.bottom
+            for w in tail
+        )
+    ):
+        code.update(hit("drawing_id", join(row), "Drawing number (job and sheet)", "layout"))
+
+
+def issue_fields(words, hits):
+    tail = [v for v in words if v.left > 620 and v.cy > 781]
+    if not 8 <= len(tail) <= 450:
+        return
+    codes = [v for v in hits if v["key"] == "drawing_id"]
+    revisions = [v for v in hits if v["key"] == "revision"]
+    tokens = {w.token for w in tail}
+    if not codes and {"DRAWING", "NUMBER", "REVISION"} <= tokens:
+        options = list(_wrapped(tail, revisions))
+        if len(options) == 1:
+            hits.extend(options)
+    if not codes and not revisions and {"PROJECT", "ORIGINATOR", "ROLE", "STATUS", "REV"} <= tokens:
+        options = list(_number_status_revision(tail))
+        if len(options) == 2:
+            hits.extend(options)
+    if len(codes) != 1 or codes[0]["method"] != "layout":
+        return
+    if {"SIZE", "REV"} <= tokens and revisions:
+        _size_cell(tail, codes[0], hits)
+    if not revisions and {"ORIGINAL", "SIZE", "SCALE", "REV"} <= tokens:
+        if issue := _large_digit(tail, codes[0]):
+            hits.append(issue)
+    if (
+        not revisions
+        and "SUITABILITY" in tokens
+        and codes[0]["label"] == "Drawing number (components)"
+    ):
+        options = list(_suitability(tail, codes[0]))
+        if len(options) == 1:
+            hits.extend(options)
+
+
+def _large_digit(tail, code):
+    """A large issue digit beside an equally large application number."""
+    if not re.fullmatch(r"[A-Z]{2}\d{3,8}/APP/\d+(?:\.\d+)+", code["value"]):
+        return
+    x, y, r, b = code["bbox"]
+    if x < 700 or y < 810 or not 9 < b - y < 24:
+        return
+    labels = [v for v in tail if v.token == "REV" and r < v.left < r + 25 and 0 < y - v.cy < 20]
+    if len(labels) != 1:
+        return
+    head = labels[0]
+    options = [
+        v for v in tail if head.left - 1 < v.cx < head.left + 26 and head.cy + 3 < v.cy < b + 4
+    ]
+    if len(options) != 1:
+        return
+    val = options[0]
+    if (
+        re.fullmatch(r"\d", val.text)
+        and 0.85 * (b - y) < val.height < 1.15 * (b - y)
+        and head.right < val.left
+        and abs(val.cy - (y + b) / 2) < 0.3 * (b - y)
+        and any(
+            v.token == "DRAWING" and abs(v.cy - head.cy) < 1.5 and abs(v.cx - x) < 15 for v in tail
+        )
+        and any(
+            re.fullmatch(r"A[0-5]", v.text)
+            and v.right < head.left
+            and 0 < head.left - v.right < 6
+            and b < v.cy < b + 32
+            for v in tail
+        )
+    ):
+        return hit("revision", val, "Revision (large title cell)", "layout")
+
 
 def _numbered_sheet(words, panel):
     """Require 'Sheet k of n' next to the bottom title and revision."""

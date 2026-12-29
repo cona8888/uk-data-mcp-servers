@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .title_block import join
+from .title_block import bbox, join
 
 _WORD = re.compile(
     r"\b(?:not|except|variable|allow|varies|about|circa|approx\w*|typ\w*|"
@@ -185,6 +185,92 @@ def notes(rows, note, candidate):
                         **item,
                         "context": "Printed requirement in notes. Check the full clause and reference surface.",
                     }
+
+
+def beam_section(figures, items, words):
+    """An independently printed width under the beam row can differ from the top strips."""
+    if not {"BEAMS", "SECTION", "CARRIAGEWAY", "OVERBRIDGE"} <= {w.token for w in words}:
+        return
+    edges = [
+        v
+        for v in items
+        if v["kind"] == "width"
+        and v["method"] == "layout"
+        and v["label"] == "Section width"
+        and v.get("line_bbox")
+        and v.get("unit_note", {}).get("unit") == "mm"
+        and v["raw"].isdigit()
+    ]
+    for fig in figures:
+        x, t, r, b = fig["line_bbox"]
+        if (
+            fig["kind"] != "unassigned"
+            or abs(b - t) > 2
+            or r - x < 90
+            or not re.fullmatch(r"[1-9]\d{3,4}", fig["raw"])
+        ):
+            continue
+        mid = (x + r) / 2
+        if abs(sum(fig["bbox"][::2]) / 2 - mid) > 2:
+            continue
+        sections = [
+            w
+            for w in words
+            if w.token == "SECTION"
+            and abs(w.cx - mid) < w.height
+            and 2 * w.height < w.cy - t < 6 * w.height
+        ]
+        if len(sections) != 1:
+            continue
+        h = sections[0].height
+        beams = [
+            w
+            for w in words
+            if w.token == "BEAMS" and abs(w.cx - mid) < 6 * h and 0 < t - w.cy < 2 * h
+        ]
+        ends = [
+            v
+            for v in edges
+            if x - 2 <= v["line_bbox"][0] < v["line_bbox"][2] <= r + 2
+            and 8 * h < t - v["line_bbox"][1] < 24 * h
+            and (abs(x - v["line_bbox"][0]) <= 2 or abs(r - v["line_bbox"][2]) <= 2)
+        ]
+        ends = list({(tuple(v["bbox"]), v["raw"]): v for v in ends}.values())
+        if len(beams) != 1 or len(ends) != 2:
+            continue
+        first, last = sorted(ends, key=lambda v: v["line_bbox"][0])
+        left, y, _, _ = first["line_bbox"]
+        _, y2, right, _ = last["line_bbox"]
+        if max(abs(x - left), abs(y - y2), abs(right - r)) > 2 or first["raw"] != last["raw"]:
+            continue
+        parts = [
+            v
+            for v in items
+            if v["kind"] == "width"
+            and v["method"] == "layout"
+            and x < v["bbox"][0] < v["bbox"][2] < r
+            and abs(v["bbox"][3] - y) < h * 0.5
+            and v.get("unit_note", {}).get("unit") == "mm"
+            and v["raw"].isdigit()
+        ]
+        if not any(v["label"] == "Carriageway width" for v in parts):
+            continue
+        parts = list({(tuple(v["bbox"]), v["raw"]): v for v in parts}.values())
+        if len(parts) < 5:
+            continue
+        delta = abs(sum(int(v["raw"]) for v in parts) - int(fig["raw"]))
+        if delta > len(parts) / 2 or any(
+            v.text != fig["raw"] and abs(v.cx - mid) < 4 * h and abs(v.cy - t + 3) < 0.47 * h
+            for v in words
+        ):
+            continue
+        fig.update(
+            kind="width",
+            label="Printed width below the beams",
+            label_bbox=bbox(sections[0]),
+            context=(f"The printed upper components differ by {delta} mm. " if delta else "")
+            + "Check the end limits and tolerances on the section.",
+        )
 
 
 def totals(figures, items):

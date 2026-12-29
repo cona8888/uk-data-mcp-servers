@@ -211,6 +211,14 @@ def _lines(content, spatial=False):
                 ):
                     continue
                 other = " ".join(lines[i].split()) if i < len(lines) else ""
+                if (
+                    spatial
+                    and NAMES[label] == "revision"
+                    and re.fullmatch(r"HE PIN\s*:|SAFETY, HEALTH AND ENVIRONMENTAL", other, re.I)
+                ):
+                    # Reading order can place an unrelated box immediately
+                    # after a standalone Rev: heading. Keep explicit values.
+                    continue
                 if NAMES[label] == "drawing_id" and re.fullmatch(r"A[0-9]", other, re.I):
                     # PDF content order can put the paper size after a bare
                     # heading. Preserve the missing field for review.
@@ -360,6 +368,10 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
                     and (
                         re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{2}", value)
                         or (
+                            hit.get("label") == "Drawing number (job and sheet)"
+                            and re.fullmatch(r"\d{2,4}-\d{3,5} \d{3,5}", value)
+                        )
+                        or (
                             hit.get("label") == "Repeated drawing number"
                             and re.fullmatch(r"[1-9][0-9]{3,6}:[0-9]{3}", value)
                         )
@@ -398,6 +410,9 @@ def _extract(document: dict, source: str, digest: str, parser: str) -> dict:
             )
             continue
         for number, key, label, value in _lines(content, spatial=bool(hits)):
+            if key == "revision" and "check_revision_layers" in info.get("issues", []):
+                # Flattening an overlaid revision can resurrect a covered issue.
+                continue
             if (
                 key == "drawing_id"
                 and "check_application_reference" in info.get("issues", [])

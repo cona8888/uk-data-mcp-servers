@@ -287,10 +287,186 @@ def _following(row, rows):
         return near[0]
 
 
+_EARTHWORK = re.compile(
+    r"APPROXIMATE (HEIGHT|DEPTH) OF (EMBANKMENT|CUTTING|STRUCTURE \(ROAD LEVEL\)) "
+    r"(ABOVE|BELOW) EXISTING GROUND LEVEL"
+    r"(?: AT CH(?:AINAGE)?\.? ([0-9]{1,6}(?:\.[0-9]{1,3})?M))?"
+    rf" = ({_METRES})"
+)
+
+
+def _courses(rows, words):
+    """Only select the stated course thickness, never aggregate size or binder grade."""
+    for row in rows:
+        if not 5 <= len(row) <= 34 or row[0].token not in {"BASE", "BINDER", "SURFACE", "SUBBASE"}:
+            continue
+        ix = [i for i, w in enumerate(row[:9]) if re.fullmatch(r"[1-9]\d{1,2}mm", w.text, re.I)]
+        if not ix:
+            continue
+        i = ix[0]
+        if not 2 <= i <= 6 or row[i - 1].text != "-" or i + 1 >= len(row):
+            continue
+        # Some CAD fonts leave expanded spaces inside COURSE and THICK.
+        key = "".join(w.text.upper() for w in row[: i - 1])
+        names = {
+            "BASE": "Base",
+            "BINDERCOURSE": "Binder course",
+            "SURFACECOURSE": "Surface course",
+            "SUB-BASE": "Sub-base",
+        }
+        if key not in names:
+            continue
+        j = i + 1
+        while j < len(row) and j <= i + 4 and len("".join(w.text for w in row[i + 1 : j])) < 5:
+            j += 1
+        if "".join(w.text.upper() for w in row[i + 1 : j]) != "THICK":
+            continue
+        ref = row[:j]
+        if (
+            any(b.left - a.right > max(a.height, b.height) * 0.85 for a, b in zip(ref, ref[1:]))
+            or any(
+                v.token
+                in {"NOT", "MIN", "MINIMUM", "MAX", "MAXIMUM", "NOMINAL", "APPROX", "VARIABLE"}
+                for v in row[j : j + 1]
+            )
+            or not labels._clear(ref, words)
+        ):
+            continue
+        value = row[i]
+        if item := dim._candidate(
+            "thickness",
+            names[key] + " thickness",
+            value,
+            value.text[:-2],
+            "mm",
+            "value",
+            "layout",
+            ref=join(ref),
+        ):
+            item["context"] = (
+                "Stated layer thickness. Check material, build-up and any subgrade conditions on the sheet."
+            )
+            yield item
+
+
+def _features(chunks, words, note):
+    """Keep the feature, stage and qualification on a wrapped sectional note."""
+    tokens = {w.token for w in words}
+    sections = bool(tokens & {"SECTION", "SECTIONS"})
+    if not sections and "ELEVATION" not in tokens:
+        return
+    for group in chunks:
+        if group[0].token not in {"EXISTING", "PROPOSED", "TYPICAL"} and not re.fullmatch(
+            _METRES, group[0].text.upper()
+        ):
+            continue
+        last = group
+        phrase = group[:]
+        for _ in range(3):
+            t = _text(phrase)
+            label = None
+            if (
+                sections
+                and note
+                and note["unit"] == "m"
+                and {"FOOTWAYCYCLEWAY", "SHARED"} <= tokens
+                and (
+                    m := re.fullmatch(
+                        rf"(PROPOSED) {_METRES} (SHARED FOOTWAY/CYCLEWAY|VERGE|ISLAND|CARRIAGEWAY)",
+                        t,
+                    )
+                )
+            ):
+                label = f"Proposed {m[2].lower()} width"
+                kind, fig = "width", phrase[1]
+            elif (
+                sections
+                and note
+                and note["unit"] == "m"
+                and "SHARED" in tokens
+                and re.fullmatch(rf"EXISTING {_METRES} DRAINAGE DITCH", t)
+            ):
+                label = "Existing drainage ditch width in section"
+                kind, fig = "width", phrase[1]
+            elif sections and re.fullmatch(rf"{_METRES} HIGH POST AND RAIL FENCING(?: TYPE)?", t):
+                label = "Post and rail fence height"
+                kind, fig = "height", phrase[0]
+            elif re.fullmatch(rf"{_METRES} HIGH ACOUSTIC BARRIER(?: \(SHOWN INDICATIVELY\))?", t):
+                label = ("Indicative " if t.endswith(")") else "") + "acoustic barrier height"
+                kind, fig = "height", phrase[0]
+            elif re.fullmatch(
+                rf"TYPICAL [A-Z]\d[A-Z]? PARAPET {_METRES} HIGH WITH FULL HEIGHT INFILL", t
+            ):
+                label = "Typical parapet height with full-height infill"
+                kind, fig = "height", phrase[3]
+            if label:
+                yield from _marked(phrase, words, note, kind, label[0].upper() + label[1:], fig)
+                break
+            last = _following(last, chunks)
+            if not last or len(last) + len(phrase) > 13:
+                break
+            phrase += last
+
+
+def _earthwork(first, chunks, words):
+    """Keep a relative height separate from the station and from absolute levels."""
+    group = first[:]
+    last = first
+    for _ in range(3):
+        if any(w.text == "=" for w in last):
+            break
+        last = _following(last, chunks)
+        if (
+            not last
+            or abs(last[0].left - first[0].left) > first[0].height
+            or len(group) + len(last) > 20
+        ):
+            return
+        group.extend(last)
+    match = _EARTHWORK.fullmatch(_text(group))
+    if not match or not labels._clear(group, words):
+        return
+    name, feature, side, station, value = match.groups()
+    if (name == "HEIGHT") != (side == "ABOVE"):
+        return
+    if feature in {"CUTTING", "EMBANKMENT"} and (feature == "CUTTING") != (name == "DEPTH"):
+        return
+    # Only the complete, explicit result after the equals sign is a size.
+    # A cumulative distance in metres may be larger by several orders of magnitude.
+    fig = group[-1]
+    if len(last) < 2 or last[-2].text != "=" or fig.text.upper() != value:
+        return
+    if fig.left - last[-2].right > fig.height or any(
+        v not in group
+        and abs(v.cy - fig.cy) < fig.height * 0.52
+        and -fig.height < v.left - fig.right < fig.height * 2.5
+        for v in words
+    ):
+        return
+    item = dim._candidate(
+        name.lower(),
+        f"Approximate {name.lower()} of {feature.lower()}",
+        fig,
+        value[:-1],
+        "m",
+        "value",
+        "layout",
+        ref=join(group),
+    )
+    if item:
+        where = f" at chainage {station[:-1]} m" if station else ""
+        item["context"] = (
+            f"Approximate {name.lower()} {side.lower()} existing ground level{where}. "
+            "Check the profile, datum and issue before using this value."
+        )
+        yield item
+
+
 def _paragraphs(rows, words, note):
     chunks = [g for row in rows for g in _chunks(row) if len(g) <= 16]
     if len(chunks) > 950:
         return
+    yield from _features(chunks, words, note)
     starts = {
         "NEW",
         "PROPOSED",
@@ -313,6 +489,8 @@ def _paragraphs(rows, words, note):
             group = group[1:]
         if not group:
             continue
+        if group[0].token == "APPROXIMATE" and note and note["unit"] == "m":
+            yield from _earthwork(group, chunks, words)
         multi = (
             group[0].token in starts
             or (
@@ -379,6 +557,8 @@ def _in_orientation(words, note, tokens, turn, vertical, restore):
     if len(rows) > 950:
         return
     if not turn:
+        if {"COURSE", "THICK"} <= tokens:
+            yield from _courses(rows, words)
         yield from widths.labelled_metres(words, tokens)
         if note:
             from . import deck_details
@@ -422,6 +602,8 @@ def read(words, vertical, note, existing, restore):
             "CARRIAGEWAY",
             "RETAINING",
             "JETTY",
+            "EMBANKMENT",
+            "CUTTING",
             "PIER",
         }
     ):

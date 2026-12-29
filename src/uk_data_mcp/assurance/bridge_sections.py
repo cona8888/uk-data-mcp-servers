@@ -577,12 +577,57 @@ def _sloping_captions(text, raw, bounds, rotation, transform, aspect):
             yield "construction_clearance", join(chars[: len(m[3])], ""), join(chars, "")
 
 
+def _sloping_widths(text, raw, bounds, rotation, transform, aspect):
+    """Side-by-side strips in a plan. Both figures and both labels must align."""
+    pair = re.compile(
+        r"(?<![\w.,+±/–-])([1-9]\d{3}) +(F/W|FOOTWAY|VERGE) +"
+        r"([1-9]\d{3}) +(F/W|FOOTWAY|VERGE)(?![\w/–-])",
+        re.I,
+    )
+    for j, m in enumerate(pair.finditer(raw)):
+        if j >= 10:
+            break
+        if (m[2].upper() == "VERGE") == (m[4].upper() == "VERGE") or re.search(
+            r"\b(?:max\w*|min\w*|not|var\w*|est\w*|nominal|approx\w*|or)\.?\s*$",
+            raw[max(0, m.start() - 25) : m.start()],
+            re.I,
+        ):
+            continue
+        runs = [
+            _oriented_run(text, raw, *m.span(i), bounds, rotation, transform) for i in range(1, 5)
+        ]
+        if not all(runs):
+            continue
+        angle = math.remainder(runs[0][1], math.tau)
+        if not math.radians(10) < abs(angle) < math.radians(70) or any(
+            abs(math.remainder(a - angle, math.tau)) > 0.02 or not _linear(chars, a, aspect)
+            for chars, a in runs
+        ):
+            continue
+        u, v = math.cos(angle), math.sin(angle)
+        parts = [join(chars, "") for chars, _ in runs]
+        positions = [(p.cx * u + p.cy * aspect * v, p.cy * aspect * u - p.cx * v) for p in parts]
+        (a, b), (x, y), (c, d), (z, t) = positions
+        size = max(runs[0][0][0].height * aspect, runs[0][0][0].right - runs[0][0][0].left)
+        if not (
+            2 < size < 10
+            and max(abs(x - a), abs(z - c), abs(d - b), abs(t - y)) < 0.4 * size
+            and 0.8 < (y - b) / size < 2.1
+            and 0.8 < (t - d) / size < 2.1
+            and 2.5 < abs(a - c) / size < 20
+        ):
+            continue
+        yield "angled_width", parts[0], parts[1]
+        yield "angled_width", parts[2], parts[3]
+
+
 def oriented(text, raw, bounds, rotation, transform, aspect):
     """Read sloping pipe codes and vertical dimensions in displayed-page space."""
     from .qualified_bridge import minima
 
     yield from minima(text, raw, bounds, rotation, transform, aspect)
     yield from _sloping_captions(text, raw, bounds, rotation, transform, aspect)
+    yield from _sloping_widths(text, raw, bounds, rotation, transform, aspect)
     for index, match in enumerate(
         re.finditer(r"(?<![\w.,+±/–-])([1-9]\d{2,4}mm) +HEADROOM +ENVELOPE(?![\w-])", raw, re.I)
     ):
@@ -747,6 +792,26 @@ def geometry(oblique, words, note, image, existing, candidate):
                 yield {
                     **item,
                     "context": "Approximate span on a sloping dimension line. Check the span direction on the original.",
+                }
+        elif (
+            general
+            and kind == "angled_width"
+            and {"PLAN", "SECTION", "VERGE"} <= {w.token for w in words}
+        ):
+            if item := candidate(
+                "width",
+                label.text + " width on plan",
+                fig,
+                fig.text,
+                "mm",
+                "sheet_note",
+                "layout",
+                ref=label,
+                note=note,
+            ):
+                yield {
+                    **item,
+                    "context": "Printed on an inclined line. Verify the limits of the strip on plan.",
                 }
         elif kind == "construction_clearance":
             if item := candidate(

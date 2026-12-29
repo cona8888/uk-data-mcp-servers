@@ -269,9 +269,10 @@ def apply_captions(words, items):
         and v.get("line_bbox")
     ]
     tokens = {w.token for w in words}
-    from .section_notes import totals
+    from .section_notes import beam_section, totals
 
     totals(figures, items)
+    beam_section(figures, items, words)
     if figures and {"ELEVATION", "ABUTMENT", "SECTION"} <= tokens:
         from . import structure_sizes
 
@@ -289,7 +290,9 @@ def apply_captions(words, items):
     ):
         from . import dimensions, section_axes
 
-        section_axes.qualify(list(dimensions._segments(words)), words, figures, _open_area)
+        rows = list(dimensions._segments(words))
+        section_axes.qualify(rows, words, figures, _open_area)
+        section_axes.elevation(rows, words, figures, tokens, _open_area)
     if {"CULVERT", "PIPE", "SECTION", "DIA", "PLAN"} <= tokens:
         from . import dimensions, pipe_sections
 

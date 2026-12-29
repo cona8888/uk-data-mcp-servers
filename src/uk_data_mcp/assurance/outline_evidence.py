@@ -39,6 +39,8 @@ def _windows(page, bounds, raw):
         name = " ".join("".join(chars).lower().split())
         if name == "headroom":
             terms[key] = "vertical"
+        elif re.fullmatch(r"[\d.,]+m min(?:imum)?\.? (?:proposed )?headroom", name):
+            terms[key] = "horizontal"
         elif name == "revision":
             terms[key] = "revision"
         elif name.startswith("project code"):
@@ -417,8 +419,66 @@ def _headroom(words, note):
     )
 
 
+def _minimum(words):
+    """The complete visible phrase must confirm the role, restriction and unit."""
+    if len(words) not in {3, 4} or any(v.confidence is None or v.confidence < 80 for v in words):
+        return
+    words = sorted(words, key=lambda v: v.left)
+    figure = words[0]
+    h = figure.height
+    if (
+        not 1.8 < h < 7
+        or any(abs(v.cy - figure.cy) > 0.3 * h or not 0.64 * h < v.height < 1.32 * h for v in words)
+        or any(not 0 < b.left - a.right < h for a, b in zip(words, words[1:]))
+    ):
+        return
+    phrase = join(words)
+    match = re.fullmatch(
+        r"([1-9]\d?\.\d{1,3})m MIN(?:IMUM)?\.? (PROPOSED )?HEADROOM", phrase.text, re.I
+    )
+    if not match:
+        return
+    return dim._candidate(
+        "clearance",
+        "Minimum proposed headroom" if match[2] else "Minimum headroom",
+        figure,
+        match[1],
+        "m",
+        "value",
+        "ocr",
+        ref=phrase,
+    )
+
+
+def _profile(spots, get, api):
+    """Search runs on CAD profiles may extend well past the final outlined letter."""
+    for x, t, r, b in spots.get("horizontal", ())[:6]:
+        h = b - t
+        if not (2.5 < h < 6 and 6 * h < r - x < 18 * h):
+            continue
+        # Retain padding on the numeric side. A nearby box border on the
+        # right can prevent tracing. Never accept a clipped final word.
+        for left, right in ((0.45, 0.48), (0.45, -0.4), (0.48, -0.88), (0.65, -0.97)):
+            crop = get((x - left * h, t - 0.21 * h, r + right * h, b + 0.12 * h))
+            if not crop:
+                continue
+            ink = crop[1]
+            if ink[0] < x - 0.32 * h or ink[0] > x + 0.38 * h or ink[2] - ink[0] < 0.79 * (r - x):
+                break
+            item = _agreed(_minimum(words) for words in _reads(crop, api))
+            if item:
+                item["context"] = (
+                    "Printed minimum in the profile. Check the proposed or existing condition, "
+                    "road level and governing point on the original."
+                )
+                yield item
+            break
+
+
 def _read(spots, get, api, note):
     from .recognition import _turned_box
+
+    yield from _profile(spots, get, api)
 
     if note and note["unit"] == "mm" and note["method"] == "layout":
         for x, t, r, b in spots["vertical"][:4]:

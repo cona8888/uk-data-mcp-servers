@@ -754,9 +754,9 @@ def course_stack(words):
             }
 
 
-def _course(row, method):
+def _course(row, method, *, paired=False):
     """A material designation is not a second size. Keep all layers as specifications."""
-    if method != "layout" or len(row) < 3:
+    if (method != "layout" and not paired) or len(row) < 3:
         return
     text = [v.text.lower().rstrip(":") for v in row]
     # A list bullet is accepted only for a complete specification with

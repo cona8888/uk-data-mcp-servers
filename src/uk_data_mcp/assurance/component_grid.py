@@ -225,6 +225,175 @@ def printed_number(words, check):
     return hit("drawing_id", join(confirmed), "Drawing number (components)", "ocr", value=g.prefix)
 
 
+def _pin_parts(words, pin, step):
+    """Read the values of an unhyphenated grid, excluding the project reference."""
+    x, y = pin.left, pin.cy
+    rows = []
+    for line, size in [(9, 3), (24, 4)]:
+        row = sorted(
+            (
+                w
+                for w in words
+                if x - 4 * step < w.cx < x + 119 * step and abs(w.cy - y - line * step) <= 3 * step
+            ),
+            key=lambda w: w.left,
+        )
+        if len(row) != size or not all(
+            3.9 * step < v.height < 10 * step and reliable(v, 77) for v in row
+        ):
+            return
+        rows.extend(row)
+    if not all(
+        abs(v.left - x - start * step) < 5 * step
+        for v, start in zip(rows, (-5, 30, 61, -1, 52, 66, 88))
+    ):
+        return
+    code = "-".join(w.text for w in rows)
+    if drawing_number(code) and re.fullmatch(
+        r"HE\d{5,8}-[A-Z0-9]{2,6}-[A-Z0-9]{2,6}-[A-Z0-9]{2,7}_[A-Z0-9]{2,7}-"
+        r"[A-Z]{2}-[A-Z]{1,2}-\d{4,7}",
+        code,
+    ):
+        return rows
+
+
+def pin_cells(words, crop, ocr):
+    """A PIN, project reference and revision on separate baselines.
+
+    The project reference must repeat the first component. Read the
+    location including its printed underscore twice. Neither a guessed
+    separator nor a project reference alone can complete a drawing number.
+    """
+    if not 16 <= len(words) <= 250:
+        return []
+    pins = [w for w in words if w.token == "PIN" and w.left > 740 and w.cy > 845]
+    if len(pins) != 1:
+        return []
+    pin = pins[0]
+    lower = [
+        w
+        for w in words
+        if w.token == "LOCATION" and abs(w.left - pin.left) < 3 and 23 < w.cy - pin.cy < 47
+    ]
+    if len(lower) != 1:
+        return []
+    step = (lower[0].cy - pin.cy) / 34
+    x, y = pin.left, pin.cy
+
+    def box(a, b, r, z):
+        return round(x + a * step), round(y + b * step), round(x + r * step), round(y + z * step)
+
+    def at(group, key, a, b, threshold=65):
+        return [
+            w
+            for w in group
+            if w.token == key
+            and abs(w.left - x - a * step) < 5 * step
+            and abs(w.cy - y - b * step) < 2.5 * step
+            and reliable(w, threshold)
+        ]
+
+    if not all(
+        at(words, name, a, b)
+        for name, a, b in (
+            ("HE", -5, 0),
+            ("ORIGINATOR", 35, 0),
+            ("VOLUME", 63, 0),
+            ("PROJECT", 125, -6),
+            ("REVISION", 125, 18),
+            ("NUMBER", 9, -6),
+        )
+    ):
+        return []
+    first = _pin_parts(words, pin, step)
+    repeat = [
+        w
+        for w in words
+        if abs(w.left - x - 130 * step) < 5 * step and abs(w.cy - y - 5 * step) < 3 * step
+    ]
+    if len(repeat) != 1 or not reliable(repeat[0], 80):
+        return []
+    outer = box(-13, -15, 165, 42)
+    if min(outer) < 0 or max(outer) > 1000:
+        return []
+    if not first:
+        # A low confidence location may have lost a short baseline stroke.
+        # Never insert one. Require both a complete grid and an independent
+        # line reading of the location. Preserve every other component.
+        locations = [
+            v for v in words if abs(v.left - x) < 4 * step and abs(v.cy - y - 25 * step) < 3 * step
+        ]
+        if len(locations) != 1 or reliable(locations[0], 77):
+            return []
+        old = locations[0]
+        if not re.fullmatch("[A-Z0-9]{4,14}", old.text):
+            return []
+        tight = box(-10, 19, 47, 32)
+        found = [w for w in ocr(crop(tight, 8200), tight, 7) if w.token]
+        if (
+            len(found) != 1
+            or not reliable(found[0], 78)
+            or found[0].token != old.token
+            or abs(found[0].cx - old.cx) > 2
+            or abs(found[0].cy - old.cy) > 2
+        ):
+            return []
+        first = _pin_parts([v if v != old else found[0] for v in words], pin, step)
+        if not first:
+            return []
+        outer = box(-13, -15, 166, 42)
+        if max(outer) > 1000:
+            return []
+        checked = ocr(crop(outer, 8020), outer, 11)
+    else:
+        checked = ocr(crop(outer, 6600), outer, 11)
+    if repeat[0].text != first[0].text:
+        return []
+    if not at(checked, "DRAWING", -7, -6, 75) or not at(checked, "NUMBER", 9, -6, 75):
+        return []
+    if not all(
+        at(words, token, a, 34, 0) or at(checked, token, a, 34, 55)
+        for token, a in (("LOCATION", 0), ("TYPE", 52), ("ROLE", 67), ("NUMBER", 88))
+    ):
+        return []
+    other = _pin_parts(checked, pin, step)
+    if not other or any(
+        a.text != b.text or abs(a.cx - b.cx) > 2 or abs(a.cy - b.cy) > 2
+        for a, b in zip(first, other)
+    ):
+        return []
+    number = min((join(first, "-"), join(other, "-")), key=lambda w: w.confidence)
+    results = [hit("drawing_id", number, "Drawing number (PIN grid)", "ocr")]
+    if not at(checked, "REVISION", 125, 18, 75):
+        return results
+    values = []
+    for edge in (5100, 6900):
+        rect = box(132, 22, 151, 33)
+        panel = Panel(crop(rect, edge), rect, ocr)
+        value = _values(
+            panel, (0, 0, *panel.image.size), r"[A-Z]\d{2}", 65, variants=(0, 1, 2, 3, 4)
+        )
+        if not value or not revision(value.text):
+            return results
+        values.append(value)
+    a, b = values
+    if a.text != b.text or abs(a.cy - b.cy) > 2 or abs(a.cx - b.cx) > 2:
+        return results
+    if any(
+        abs(w.cx - a.cx) < 9 * step
+        and abs(w.cy - a.cy) < 4 * step
+        and reliable(w, 70)
+        and revision(w.text)
+        and w.text != a.text
+        for w in [*words, *checked]
+    ):
+        return results
+    results.append(
+        hit("revision", min(values, key=lambda w: w.confidence), "Revision (verified cell)", "ocr")
+    )
+    return results
+
+
 def grid(words):
     if not (frame := _frame(words)):
         return
@@ -265,6 +434,77 @@ def grid(words):
     if max(g.bounds(132, 27, 160, 42)) > 999:
         return
     return g
+
+
+def printed_issue(words, hits, crop, ocr):
+    """Check a small raised cell in scans with Original Size and Revision side by side."""
+    if any(v["key"] == "revision" for v in hits):
+        return
+    ids = [v for v in hits if v["key"] == "drawing_id" and v["method"] == "ocr"]
+    if len(ids) != 1 or not re.fullmatch(r"HE\d{5,8}-(?:[A-Z0-9_]+-){5}\d{4,7}", ids[0]["value"]):
+        return
+    _, top, right, _ = ids[0]["bbox"]
+    heads = [
+        w
+        for w in words
+        if w.token == "REVISION"
+        and reliable(w, 85)
+        and abs(w.left - right) < 25
+        and 40 < top - w.cy < 130
+    ]
+    if len(heads) != 1:
+        return
+    head = heads[0]
+    h = head.height
+    adj = sorted(
+        [
+            v
+            for v in words
+            if v.token and abs(v.cy - head.cy) < 0.4 * h and 0 < head.left - v.left < 7.5 * h
+        ],
+        key=lambda v: v.left,
+    )
+    if not 2.5 < h < 6 or [w.token for w in adj] != ["ORIGINAL", "SIZE"]:
+        return
+    values = [
+        w for w in words if head.left - 1 < w.cx < head.right + 1 and h < w.cy - head.cy < 2.75 * h
+    ]
+    if len(values) != 1 or not re.fullmatch("[A-Z][oO0][0-9]", values[0].text):
+        return
+    rect = round(head.left - 1), round(head.cy + h), round(head.right), round(head.cy + 3 * h)
+    if min(rect) < 0 or max(rect) > 1000:
+        return
+    found = []
+    for edge in (6800, 8200):
+        panel = Panel(crop(rect, edge), rect, ocr)
+        width, height = panel.image.size
+        if height < 15:
+            return
+        digits = _values(panel, (0, 0, width, height), r"[A-Z]\d{2}", 65, variants=(0, 1, 2, 3, 4))
+        if not digits or digits.text[1] != "0" or digits.text[::2] != values[0].text[::2]:
+            return
+        # O and zero can look alike. Read both individual digits too.
+        ink = panel.image.point(lambda i: 255 if i < 185 else 0)
+        cols = bands(profile(ink, True), 16)
+        if len(cols) != 3 or cols[0][0] < 2 or cols[-1][1] > width - 2:
+            return
+        for i, (a, b) in enumerate(cols[1:], 1):
+            readings = [
+                v
+                for j in (0, 2, 4)
+                for v in panel.line((a - 1, 0, b + 1, height), j, mode=10)
+                if reliable(v, 83)
+            ]
+            if len(readings) < 2 or any(v.text != digits.text[i] for v in readings):
+                return
+        found.append(digits)
+    if found[0].text == found[1].text and abs(found[0].cx - found[1].cx) < 2:
+        return hit(
+            "revision",
+            min(found, key=lambda v: v.confidence),
+            "Revision (beside original size)",
+            "ocr",
+        )
 
 
 def issue_by_size(words, hits):

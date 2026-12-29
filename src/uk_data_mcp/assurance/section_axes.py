@@ -10,7 +10,7 @@ _SECTION = re.compile(r"(?:SECTION ([1-9])-\1|(?:NORTH|SOUTH|EAST|WEST) ELEVATIO
 _MINIMUM = re.compile(r"([1-9]\d{1,3}) MIN\.? ((?:R\.?C\.? )?DECK SLAB|SURFACING)")
 
 
-def _chains(figures):
+def _chains(figures, *, tolerance=1):
     horizontal = [
         item
         for item in figures
@@ -18,7 +18,7 @@ def _chains(figures):
         and item.get("line_bbox")
         and re.fullmatch(r"[1-9]\d{3,5}", item["raw"])
         and item["line_bbox"][2] - item["line_bbox"][0] >= 18
-        and abs(item["line_bbox"][1] - item["line_bbox"][3]) <= 1
+        and abs(item["line_bbox"][1] - item["line_bbox"][3]) <= tolerance
     ]
     for first in horizontal:
         x, y, r, _ = first["line_bbox"]
@@ -83,6 +83,165 @@ def _assign_axes(chain, axes, caption):
                 "Clear opening and effective span are unconfirmed."
             ),
         )
+
+
+def _supports(words, chain, rows):
+    """Require both a marker and its named support for widely spaced axes."""
+    x, y, _, _ = chain[0]["line_bbox"]
+    marks = []
+    for i, edge in enumerate([x] + [v["line_bbox"][2] for v in chain]):
+        letters = [
+            w
+            for w in words
+            if re.fullmatch("[A-Z]", w.text)
+            and abs(w.cx - edge) < 2.5
+            and 2 < w.height < 14
+            and 2 < (y - w.cy) / w.height < 7
+        ]
+        if len(letters) != 1:
+            return
+        mark = letters[0]
+        names = [
+            join(row)
+            for row in rows
+            if len(row) in (1, 2)
+            and row[-1].token in {"ABUTMENT", "PYLON", "PIER"}
+            and (len(row) == 1 or row[0].token in {"EAST", "WEST", "NORTH", "SOUTH"})
+            and abs(join(row).cx - edge) < mark.height
+            and 1 < (mark.cy - row[0].cy) / mark.height < 3
+        ]
+        if len(names) != 1 or (
+            names[0].text.upper().endswith("ABUTMENT") != (i in (0, len(chain)))
+        ):
+            return
+        if marks and (ord(mark.text) != ord(marks[-1].text) + 1 or abs(mark.cy - marks[0].cy) > 2):
+            return
+        marks.append(mark)
+    return marks
+
+
+def _above_deck(words, axes, y):
+    marks = []
+    for x in axes:
+        possible = [
+            w
+            for w in words
+            if re.fullmatch("G[1-9]", w.text)
+            and abs(w.cx - x) <= 2
+            and 3 < w.height < 15
+            and 1.5 < (y - w.cy) / w.height < 5
+        ]
+        if len(possible) != 1:
+            return
+        marks.extend(possible)
+    if all(
+        abs(v.cy - marks[0].cy) < 2 and int(v.text[1]) == int(marks[0].text[1]) + i
+        for i, v in enumerate(marks)
+    ):
+        return marks
+
+
+def elevation(rows, words, figures, tokens, clear):
+    """Use the printed axes and dimension endpoints, never the plotted scale."""
+    if not ({"BRIDGE", "PLAN", "ELEVATION"} <= tokens and 1 <= len(figures) <= 80):
+        return
+    captions = [
+        join(row)
+        for row in rows
+        if 1 <= len(row) <= 7
+        and any(v.token == "ELEVATION" for v in row)
+        and re.fullmatch(
+            r"(?:ELEVATION [A-Z]|(?:PROPOSED |EXISTING )?BRIDGE - (?:SOUTHERN|NORTHERN|EASTERN|WESTERN) ELEVATION)",
+            join(row).text.upper(),
+        )
+    ]
+    if not captions:
+        return
+    eligible = []
+    for v in figures:
+        x, y, r, b = v["line_bbox"]
+        if v["kind"] != "unassigned" or r - x < 35 or abs(y - b) > 2:
+            continue
+        if not re.fullmatch(r"[1-9]\d{3,5}", v["raw"]):
+            continue
+        values = [w for w in words if w.text == v["raw"] and bbox(w) == v["bbox"]]
+        if len(values) != 1:
+            continue
+        fig = values[0]
+        if (
+            2 < fig.height < 13
+            and abs(2 * fig.cx - x - r) < fig.height
+            and 0 < y - fig.cy < fig.height * 1.4
+            and clear(fig, words, fig.height)
+            and not any(
+                w != fig
+                and abs(w.cy - fig.cy) < fig.height * 0.75
+                and fig.left - 8 < w.cx < fig.right + 8
+                for w in words
+            )
+        ):
+            eligible.append(v)
+    chains = list(_chains(eligible, tolerance=2))
+    singles = [[v] for v in eligible if not any(v in c for c in chains)]
+    for chain in chains + singles:
+        x, y, _, _ = chain[0]["line_bbox"]
+        right = chain[-1]["line_bbox"][2]
+        axes = [x] + [v["line_bbox"][2] for v in chain]
+        refs = [
+            cap
+            for cap in captions
+            if 6 < cap.height < 23
+            and abs(cap.cx - (x + right) / 2) < 3 * cap.height
+            and 7 < (cap.cy - y) / cap.height < 32
+        ]
+        if len(refs) != 1 or any(v["kind"] != "unassigned" for v in chain):
+            continue
+        cap = refs[0]
+        if len(chain) >= 2 and "ABUTMENT" in tokens:
+            if marks := _supports(words, chain, rows):
+                _assign_axes(chain, marks, cap)
+                continue
+        if {"SECTION", "PARAPET", "OVERBRIDGE", "CARRIAGEWAY"} <= tokens:
+            if marks := _above_deck(words, axes, y):
+                _assign_axes(chain, marks, cap)
+                continue
+        if not (
+            len(chain) == 2
+            and {
+                "OVERBRIDGE",
+                "PARAPET",
+                "SECTION",
+                "DECK",
+                "ABUTMENT",
+                "SPAN",
+            }
+            <= tokens
+        ):
+            continue
+        # A two-span elevation may show the deck total directly above
+        # the split dimension string. Check it against both printed terms.
+        totals = [
+            v
+            for v in eligible
+            if v["kind"] == "unassigned"
+            and abs(v["line_bbox"][0] - x) <= 2
+            and abs(v["line_bbox"][2] - right) <= 2
+            and 6 < y - v["line_bbox"][1] <= 20
+        ]
+        if len(totals) != 1 or int(totals[0]["raw"]) != sum(int(v["raw"]) for v in chain):
+            continue
+        if not any(w.token == "PARAPET" and x < w.cx < right and 0 < y - w.cy < 55 for w in words):
+            continue
+        for i, v in enumerate([totals[0], *chain]):
+            v.update(
+                kind="span" if i else "length",
+                label="Span in two-part elevation" if i else "Overall dimension on elevation",
+                label_bbox=bbox(cap),
+                context=(
+                    "The printed parts add to the printed overall length. "
+                    "Confirm the support positions and measurement direction. Clear opening is unconfirmed."
+                ),
+            )
 
 
 def _deck_chains(chains, figures, captions, words):

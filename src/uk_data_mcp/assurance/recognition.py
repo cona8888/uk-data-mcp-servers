@@ -188,6 +188,37 @@ def _vertical_headers(text, raw, bounds, rotation):
                 yield m[1].lower(), join(glyphs, "")
 
 
+def _profile_line(text, line, hidden, bounds, rotation):
+    """PDFium sometimes groups a visible result with distant slope labels.
+
+    Preserve only an entire, painted chainage/result line. Never bridge a
+    gap within a figure or use the unpainted labels as numbers or units.
+    """
+    m = re.match(
+        r" *AT CH\.? \d{1,6}(?:\.\d{1,3})?M = \d{1,3}(?:\.\d{1,3})?M(?= )",
+        line[0],
+        re.I,
+    )
+    if not m or len(line[0]) > 384:
+        return False
+    top = bottom = None
+    for j, char in enumerate(line[0]):
+        if char.isspace():
+            continue
+        i = line.start() + j
+        if (j < m.end()) == (i in hidden):
+            return False
+        _, y, _, b = transform(text.get_charbox(i, loose=True), bounds, rotation)
+        if not 0 <= y < b <= 1000:
+            return False
+        if j < m.end():
+            top = y if top is None else min(top, y)
+            bottom = b if bottom is None else max(bottom, b)
+        elif top is None or not (b < top - 24 or y > bottom + 24):
+            return False
+    return True
+
+
 def _glyphs(
     page,
     watermarks=None,
@@ -198,6 +229,7 @@ def _glyphs(
     upright=None,
     issues=None,
     search_spots=None,
+    detail_areas=None,
 ):
     import pypdfium2 as pdf
 
@@ -227,11 +259,20 @@ def _glyphs(
                     search_spots.extend(
                         outlined_notes.locations(text, raw, bounds, rotation, transform)
                     )
+                    if detail_areas is not None:
+                        detail_areas.extend(
+                            outlined_notes.areas(text, raw, bounds, rotation, transform)
+                        )
                 # In a mixed run, removing only a digit or a negative prefix
                 # could create a different number or status. Suppress that row.
                 remove = set(hidden)
                 for line in re.finditer(r"[^\n\r]+", raw):
                     if any(i in remove for i in range(line.start(), line.end())):
+                        try:
+                            if _profile_line(text, line, remove, bounds, rotation):
+                                continue
+                        except pdf.PdfiumError:
+                            pass
                         remove.update(range(line.start(), line.end()))
                 raw = "".join(" " if i in remove else s for i, s in enumerate(raw))
         if watermarks is not None:
@@ -2715,6 +2756,15 @@ def scan(source, api, hints=None, notes=None):
             )
             if number:
                 hits.append({**number, "pass": "detail"})
+            elif not any(v["key"] == "revision" for v in hits):
+                hits.extend(
+                    {**item, "pass": "detail"}
+                    for item in component_grid.pin_cells(
+                        words,
+                        lambda rect, edge: region(source, rect, edge),
+                        lambda *args: tess_words(api, *args),
+                    )
+                )
         if (
             {"CLASSIFICATION", "AS", "BUILT"} <= {w.token for w in words}
             and not any(v["key"] == "document_type" for v in hits)
@@ -2974,6 +3024,14 @@ def scan(source, api, hints=None, notes=None):
         hits.extend(extra)
         warnings.extend(flags)
     rescue(source, api, hits, warnings, turn, words, hints)
+    if not turn and not has("revision") and "check_ocr_conflict" not in warnings:
+        if raised := component_grid.printed_issue(
+            words,
+            hits,
+            lambda rect, edge: region(source, rect, edge),
+            lambda *args: tess_words(api, *args),
+        ):
+            hits.append({**raised, "pass": "detail"})
     if clipped and not turn and not has("document_type") and "check_status_options" not in warnings:
         _confirm_stamps(source, api, clipped, hits, warnings, turn)
     if not has("document_type") and "check_status_options" not in warnings:
@@ -3603,6 +3661,7 @@ def _dimensions(
     vertical_text=None,
     direct_paths=None,
     search_spots=(),
+    detail_areas=(),
     outline_figures=(),
     plotted=(),
 ):
@@ -3626,7 +3685,18 @@ def _dimensions(
     overview = None
     profile = []
     if api is not None:
-        overview = _upright(source, (0, 0, 1000, 1000), 2100, turn)
+        if detail_areas and not (words or turn or plotted_notes):
+            from . import outlined_notes
+
+            try:
+                details.extend(outlined_notes.details(source, api, detail_areas))
+            except (ValueError, OverflowError):
+                issues.append("ocr_detail_limit")
+        # A fully outlined section with a confirmed stack can contain
+        # thousands of strokes. Keep the broad status and unit check but
+        # leave the small lettering to the paired detail reads.
+        stack = sum(v["kind"] == "thickness" for v in details) >= 3
+        overview = _upright(source, (0, 0, 1000, 1000), 1600 if stack else 2100, turn)
         if (
             not words
             and not turn
@@ -3663,13 +3733,17 @@ def _dimensions(
             h["label"] in {"Drawing number (divided title)", "Revision (divided title)"}
             for h in hits or ()
         )
-        if not words and (
-            ("ocr_detail_limit" in issues and not scan_words and not split_title)
-            or any(
-                w.token in {"SUBBASE", "BINDER", "COURSE", "CAPPING"}
-                and w.left < 350
-                and w.top < 300
-                for w in scan_words
+        if (
+            not words
+            and not stack
+            and (
+                ("ocr_detail_limit" in issues and not scan_words and not split_title)
+                or any(
+                    w.token in {"SUBBASE", "BINDER", "COURSE", "CAPPING"}
+                    and w.left < 350
+                    and w.top < 300
+                    for w in scan_words
+                )
             )
         ):
             try:
@@ -4484,6 +4558,7 @@ class Reader:
         disputes = []
         frame_figures = []
         search_spots = []
+        detail_areas = []
         film = False
         frame_checked = False
         illustration = False
@@ -4518,6 +4593,7 @@ class Reader:
                 upright,
                 issues,
                 None if text_only else search_spots,
+                detail_areas,
             )
             if "verify_image_text" in issues and not glyphs_all and not text_only:
                 # An outlined drawing can have a wholly invisible search
@@ -4641,6 +4717,7 @@ class Reader:
                 from . import sheet_reference
 
                 hits.extend(sheet_reference.missing_fields(words, glyphs, aspect, hits))
+                sheet_reference.issue_fields(words, hits)
             if not quote and not overprint and not allow_ocr:
                 if not any(h["key"] in {"drawing_id", "revision"} for h in hits):
                     hits.extend(component_grid.title_serial(words))
@@ -5217,6 +5294,10 @@ class Reader:
         ):
             hits = [h for h in hits if h["key"] != "revision" or h["method"] != "ocr"]
             issues.append("check_ocr_revision")
+        if not (raster or adjusted or garbled or overprint or quote):
+            from . import revision_layers
+
+            revision_layers.check(source, words, glyphs, hits, issues)
         if disputes:
             issues.append("check_dimension_conflict")
             frame_figures = [f for f in frame_figures if not _disputed(f["bbox"], disputes, 0)]
@@ -5307,12 +5388,12 @@ class Reader:
                     and not garbled
                     and not turn
                     and 12 <= len(separate_rows) <= 500
-                    and any(v.token == "FOOTBRIDGE" for v in separate_rows)
+                    and any(v.token in {"FOOTBRIDGE", "UNDERBRIDGE"} for v in separate_rows)
                     and "verify_image_text" not in issues
                     and not self.out_of_time()
                     and (api is not None or self.remaining)
                 ):
-                    from . import outlined_extents
+                    from . import outlined_extents, underbridge
 
                     def extent_engine():
                         nonlocal ocr, api
@@ -5325,11 +5406,20 @@ class Reader:
                     notes = dim.unit_notes(separate_rows, "layout")
                     if len(notes) == 1:
                         try:
-                            title_sizes.extend(
-                                outlined_extents.read(
-                                    source, separate_rows, notes[0], extent_engine
+                            if any(w.token == "FOOTBRIDGE" for w in separate_rows):
+                                title_sizes.extend(
+                                    outlined_extents.read(
+                                        source, separate_rows, notes[0], extent_engine
+                                    )
                                 )
-                            )
+                            elif not overprint and not adjusted and not quote:
+                                title_sizes.extend(
+                                    underbridge.read(source, separate_rows, notes[0], extent_engine)
+                                )
+                                if title_sizes:
+                                    issues.append("check_outline_evidence")
+                        except _TimeLimit:
+                            issues.append("ocr_detail_limit")
                         except (ImportError, OSError, RuntimeError, ValueError, AttributeError):
                             issues.append("check_dimension_unreadable")
                 dimensions = _dimensions(
@@ -5347,6 +5437,7 @@ class Reader:
                     disputes=disputes,
                     vertical_text=vertical_text,
                     search_spots=search_spots,
+                    detail_areas=detail_areas,
                     outline_figures=title_sizes,
                     plotted=plotted,
                 )

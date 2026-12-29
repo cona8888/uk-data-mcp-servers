@@ -128,6 +128,7 @@
     check_issue_conflict: "The issue cell conflicts with the as-built mark. Obtain the authorised revision and issue history.",
     check_construction_history: "The sheet also mentions a final construction issue. Check the revision history and survey coverage.",
     check_revision_history: "An amendment may record earlier construction. Verify the dated entry against the latest authorised issue.",
+    check_revision_layers: "Revision text overlaps in the PDF. Check the visible issue against the owner’s register and revision history.",
     check_draft_text: "Draft wording appears nearby. Check the issue panel and confirm the current revision with the owner.",
     check_watermark: "A diagonal as-built watermark is visible in the PDF text. Check its scope and the signed issue.",
     check_cad_text_limit: "Dense CAD linework prevented a complete text check. Only review evidence is available for this page.",
