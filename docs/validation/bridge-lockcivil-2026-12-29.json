@@ -1,0 +1,648 @@
+{
+  "files": {
+    "locked12x3": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=HEYF-5-1719+D.pdf&imageId=187837&isPlan=True&module=PLA&planId=177837&recordNumber=167973",
+      "bytes": 621617,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "52522e25efcc046b96671f7dfe71ee75ad3628b84137fd89b9a2ad664a33d8d6",
+      "text_layer": true,
+      "group": "heyford",
+      "known_project": true
+    },
+    "locked12x4": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=HEYF-5-1726+A.pdf&imageId=187844&isPlan=True&module=PLA&planId=177844&recordNumber=167973",
+      "bytes": 672357,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "19a73550cddabb20cc620106e7e1166555ffefd9b2a940c4d8ef939c43b5a52f",
+      "text_layer": false,
+      "group": "heyford",
+      "known_project": true
+    },
+    "locked15x3": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=19367-OAKL-5-901+-+Typical+Highway+Details_B.pdf&imageId=553309&isPlan=True&module=PLA&planId=543309&recordNumber=105173",
+      "bytes": 793312,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "bc5f54422dfcab86d31d74147897446a4a125fc33a5c2c67ee238b971297af69",
+      "text_layer": true,
+      "group": "oakleigh",
+      "known_project": true
+    },
+    "locked15x6": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=19755-LEM-5-505+-+S278+Site+Clearance.pdf&imageId=595001&isPlan=True&module=PLA&planId=585001&recordNumber=110528",
+      "bytes": 696294,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "f06b606dca2d9d0c4ba9553832b877ec48434149088fa17f5c7cfdcf93e18626",
+      "text_layer": true,
+      "group": "lemsford",
+      "known_project": true
+    },
+    "locked13x2": {
+      "url": "https://www.daera-ni.gov.uk/sites/default/files/2025-06/Location%20drawing.PDF",
+      "bytes": 2362467,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "d6122f1e67dcb0b4e809086887dce9c1bb038e64568535eca0d1580c8a9e8ed5",
+      "text_layer": true,
+      "group": "footbridge",
+      "known_project": false
+    },
+    "locked13x3": {
+      "url": "https://www.guildford.gov.uk/media/35692/ASH-ROAD-BRIDGE-HIGHWAY-SITE-PLAN-GENERAL-ARRANGEMENT-P01/pdf/ASHB-VFTG-HGN-ML-DR-CH-0171_HIGHWAY_SITE_PLAN_GENERAL_ARRANGEMENT_P01.pdf?ccp=true&m=1695661368150",
+      "bytes": 1036290,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1d650c7e6ff2caa97ff5e171618f430c27c5391333a7077ec2754e843ee0ebc7",
+      "text_layer": true,
+      "group": "ash",
+      "known_project": false
+    },
+    "locked13x4": {
+      "url": "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=22+047+260+Adoptable+Highway+Details+Rev+P2.pdf&imageId=10&isPlan=False&module=PLA&planId=666323&recordNumber=83397",
+      "bytes": 330495,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "e403892639dff089bd4f00bcb2a99c17b199e14e9338bbc3360ab09e5ffaebd0",
+      "text_layer": true,
+      "group": "adoptable",
+      "known_project": false
+    },
+    "locked13x5": {
+      "url": "https://www.valeofglamorgan.gov.uk/Documents/Living/Transport/Active-Travel/10058585-ARC-XX-072-DR-C-00001-P01-Typical-Cross-Sections.pdf",
+      "bytes": 318348,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "011db0f73dc297c49e497180bdb65293065e4dbc7fcdde46fbe3c745b11179bf",
+      "text_layer": true,
+      "group": "active",
+      "known_project": false
+    },
+    "locked16x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR050007-001534-Tritax%20Symmetry%20%28Hinckley%29%20Limited%202.19%20Hinckley%20NRFI%20Bridge%20Plan%20-%20S1-P06.pdf",
+      "bytes": 661161,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c3235c3253a495ba99258489ae6d182a80e165e62d60f2687dc94a041f5f29a8",
+      "text_layer": true,
+      "group": "hinckley",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked12x3@1": {
+      "drawing_id_sha256": "e0daa7a5d3227d8558984d3383280e36c3aa8f48f3e705e066602227c781010b",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The AS BUILT option is unselected. Chilgrove Drive. Title and status only.",
+      "size": [
+        2971,
+        4200
+      ],
+      "text_layer": true,
+      "render_sha256": "39d0811049b7d152defc331184114ac0b6773db29c83a42943e81dfa68ee71bb",
+      "sheet_sha256": "52522e25efcc046b96671f7dfe71ee75ad3628b84137fd89b9a2ad664a33d8d6"
+    },
+    "locked12x4@1": {
+      "drawing_id_sha256": "93ddd6c868d0c3f1c708ab1f9a3bd9157de33bc4f4ae1d24011ad5416834bc2d",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The AS BUILT option is unselected. Chilgrove Drive. Raster original. Title and status only.",
+      "scan": true,
+      "size": [
+        2972,
+        4200
+      ],
+      "text_layer": false,
+      "render_sha256": "a4cd839a08178b99ce9be28d8fc0870153f96026372757811c14f0143c47bf44",
+      "sheet_sha256": "19a73550cddabb20cc620106e7e1166555ffefd9b2a940c4d8ef939c43b5a52f"
+    },
+    "locked15x3@1": {
+      "drawing_id_sha256": "d63992291b4cbdfdc7324d918e8138fe6a69aa634945d57752817e8f8e7d502d",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            119,
+            363
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5200",
+          "centre": [
+            321,
+            363
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            317,
+            504
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            317,
+            530
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "90",
+          "centre": [
+            317,
+            555
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            318,
+            581
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "350",
+          "centre": [
+            318,
+            589
+          ]
+        }
+      ],
+      "note": "The AS BUILT option is unselected. Oakleigh Meadows. Use the printed drawing number. Score the lay-by and carriageway widths and five construction layer depths as thicknesses.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0b819f06378539fdec19b38617aad7951e69d49fd797bf6f3f98c7e8ddf614f6",
+      "sheet_sha256": "bc5f54422dfcab86d31d74147897446a4a125fc33a5c2c67ee238b971297af69"
+    },
+    "locked15x6@1": {
+      "drawing_id_sha256": "689bcb1b309575f9c110dfc9bd490d0e37f8e85942ad3c7f803f158169194c23",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The AS BUILT option is unselected. Lemsford Lane. Dash for the revision. Title and status only.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "bf1f9994e0439ee770a1a4e8257018b6f4462a4543241ad11622aeaa7525a2f2",
+      "sheet_sha256": "f06b606dca2d9d0c4ba9553832b877ec48434149088fa17f5c7cfdcf93e18626"
+    },
+    "locked13x2@1": {
+      "drawing_id_sha256": "00f68d6e88b0362178be3a62112a37c6d8e56ecb4c44656b5d37edde5a600e41",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "33500",
+          "centre": [
+            183,
+            642
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "76000",
+          "centre": [
+            444,
+            642
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33500",
+          "centre": [
+            704,
+            642
+          ]
+        }
+      ],
+      "note": "Footbridge elevation. Three support intervals. Exclude bedrock and water levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "897c0ae595ea8f16d609efdef95fbe61a8ac795f4d27663c4d4b096c836a4f7c",
+      "sheet_sha256": "d6122f1e67dcb0b4e809086887dce9c1bb038e64568535eca0d1580c8a9e8ed5"
+    },
+    "locked13x3@1": {
+      "drawing_id_sha256": "0daafd5f44a4a967dfd05373260f97a47d7ed92c5ae903d78463351ccd8d8f43",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Ash Road Bridge, highway general arrangement. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f43a390f661821afee3053f6ef9cb9965c1337d076dcabda06fce46f17d8f373",
+      "sheet_sha256": "1d650c7e6ff2caa97ff5e171618f430c27c5391333a7077ec2754e843ee0ebc7"
+    },
+    "locked13x4@1": {
+      "drawing_id_sha256": "5373fe615283e74866a83b586eae2f43a38aff56a330be27ef1a681d676e9dc6",
+      "revision_sha256": "acbbb742c7524cecdec7557d60e4a19af062346309ce5731c88485c7daf48982",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            200,
+            60
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            198,
+            68
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "80",
+          "centre": [
+            187,
+            76
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            192,
+            88
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            111,
+            349
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            69,
+            346
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            150,
+            349
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            536,
+            281
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            508,
+            289
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "90",
+          "centre": [
+            481,
+            297
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "280",
+          "centre": [
+            487,
+            305
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "25",
+          "centre": [
+            279,
+            350
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            313,
+            553
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "40",
+          "centre": [
+            111,
+            513
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "60",
+          "centre": [
+            109,
+            521
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "90",
+          "centre": [
+            98,
+            533
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "280",
+          "centre": [
+            103,
+            545
+          ]
+        }
+      ],
+      "note": "Highway construction details. Exclude the adjacent paper size. Score explicit mm THICK statements, including the bedding and courses.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "0e018bc7c4619617fe9717e5651389583b3c92fb678fcf70f747afc5353d05be",
+      "sheet_sha256": "e403892639dff089bd4f00bcb2a99c17b199e14e9338bbc3360ab09e5ffaebd0"
+    },
+    "locked13x5@1": {
+      "drawing_id_sha256": "6ee186cda149aeede9d91f243494bf15eb8651a90cd7bc3302fe84d57380ed6f",
+      "revision_sha256": "3bd60706a6454e4b7bf9af2bfe507082e6d671e63847556b03be425b06d82272",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            152,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            221,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            307,
+            72
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            628,
+            111
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            93,
+            150
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            297,
+            155
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            199,
+            404
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            582,
+            428
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            674,
+            450
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            95,
+            461
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            296,
+            461
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            755,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11000",
+          "centre": [
+            442,
+            687
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4610",
+          "centre": [
+            609,
+            687
+          ]
+        }
+      ],
+      "note": "Active travel sections. Score explicit widths and the four post heights in metres, excluding ratios and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ab1abc5d13d907f78ce35818dbf45a430677e2202cc7e78cda4d75b8dbf59c89",
+      "sheet_sha256": "011db0f73dc297c49e497180bdb65293065e4dbc7fcdde46fbe3c745b11179bf"
+    },
+    "locked16x0@1": {
+      "drawing_id_sha256": "7c634f953080edd85ef077435cf67c03bcae2599fc0d57fe608f6ab5ca14ef7c",
+      "revision_sha256": "f5d98b10bd2d59d9753d3195f629198f7185953f50e5c3c0b1de86637ffe3585",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "53000",
+          "centre": [
+            375,
+            57
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34750",
+          "centre": [
+            321,
+            66
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "18250",
+          "centre": [
+            479,
+            66
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            202,
+            46
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            552,
+            39
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            113,
+            417
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            186,
+            617
+          ]
+        }
+      ],
+      "note": "Hinckley NRFI overbridge. Overall length, both spans, four parapet or barrier heights. Exclude superseded references, levels and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "08e263bfb97e18c5267e89313368515451ef10d83212e78d3daaac74d69c68c6",
+      "sheet_sha256": "c3235c3253a495ba99258489ae6d182a80e165e62d60f2687dc94a041f5f29a8"
+    }
+  }
+}

@@ -49,8 +49,20 @@ HOSTS = {
     "ferry": {"dot.alaska.gov"},
     "locklong": {SOURCE},
     "lockroad": {SOURCE},
+    "lockroute": {SOURCE},
+    "lockcivil": {
+        SOURCE,
+        "planningregister.cherwell.gov.uk",
+        "planning.welhat.gov.uk",
+        "www.daera-ni.gov.uk",
+        "www.guildford.gov.uk",
+        "planning.redcar-cleveland.gov.uk",
+        "www.valeofglamorgan.gov.uk",
+    },
 }
 LOCKS = {
+    "lockroute": "d899ad4aea973bf271a65a46570ce0a577b31cd4a64e35c8899465cb880c0b66",
+    "lockcivil": "54e329cd5cf00feb8bf40aa838d954b89472130b7ac2a8d4088245c77004118d",
     "locklong": "5b23dbc03219cac7a55ec2f9b64a84202b11d134a51bcb0ae4ca6e69961a4cfa",
     "lockroad": "5c7c800b5d815bc5c72fc5186a7669544bc91db68081409ca480b0b3ff8d6044",
     "field": "76d340d6f11daacb5feb28f1d0ac9512a933bcd6734ae6491688f3b79e98ca7d",
@@ -71,8 +83,8 @@ DEVELOPMENT = ("field", "works", "redraw", "plates")
 NEW = ("firstlook", "approach", "viaduct", "tender", "record", "roadwork")
 CONTROLS = ("shared", "railway", "ferry")
 CASES = (*DEVELOPMENT, *NEW, *CONTROLS)
-SCHEMES = ("locklong", "lockroad")
-RESERVED = SCHEMES
+SCHEMES = ("locklong", "lockroad", "lockroute")
+RESERVED = (*SCHEMES, "lockcivil")
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"

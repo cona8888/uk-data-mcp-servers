@@ -1,0 +1,569 @@
+{
+  "files": {
+    "locked11x9": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005763-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20F%20%28A13%20junction%20plan%20and%20profiles%29_v3.0_clean.pdf",
+      "bytes": 32235729,
+      "total": 41,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "kind": "drawing",
+      "sha256": "162bec8df944a361be7b26558556b3107fe7c0815f8090d7ea1415b94ce4d555",
+      "text_layer": true,
+      "group": "a13",
+      "known_project": true
+    },
+    "locked11x7": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-000360-2.6%20Engineering%20Plans%20and%20Sections%20Part%205%20-%20Drainage%20Engineering%20Plans.pdf",
+      "bytes": 32636334,
+      "total": 10,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "59e6905db2182bb807a4740ab0907b85c6cf563e0abe67573a1507a3d81e99ec",
+      "text_layer": true,
+      "group": "a46",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked11x9@17": {
+      "drawing_id_sha256": "75c353943be983c017b7d6d2f0c4039c4edbd2e5d6cca71496dc97b1e3cc2ccb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5c6f090949412db57bd0a2913203487889b8d6dc2a75e8cbedf8bf7453912473",
+      "page_bytes": 7786535,
+      "pdf_sha256": "f19132b11bbe7b0d4443fb09f17a94c58043e18d01f4c0737ab4ed4945e68c3b",
+      "review_input": "mono",
+      "sheet_sha256": "1f2e6f8b9c5d6d81eeecc63fef3d5e3a2b313ca30a3f375d8135b64dc10e2f5e"
+    },
+    "locked11x9@18": {
+      "drawing_id_sha256": "4e8f19c0d53298b7f08df132e3bb6f3832dedaaa48ccfed81f48e344c9d07e0c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba3c8a59141114d9131302cef5018dc1ab0d0299e4acdeb10ed1c0754ca276de",
+      "sheet_sha256": "588462bc42e1fa3c7aafb4923096ac632075a54aba791d225ebff7dbfb371876"
+    },
+    "locked11x9@19": {
+      "drawing_id_sha256": "f1f3f8b235754ce4069e0db8d2fa9da7afa1323d8070fef5ac90cc2b97f3302d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9221731d0fe4500c6c5a6fc2cc346288c7f2c463e0d3efe20480079404bfac12",
+      "sheet_sha256": "7efdce2618d93b16fa546d92f36d3fb2d25ba65ffb93712c13330ae89b2f5674"
+    },
+    "locked11x9@20": {
+      "drawing_id_sha256": "d82186d5ad3ba2f1abb5a4e49e4c1d17997b8d2c293c264d654197968bd3adf3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "add1d8653d2f0c3785c108fc72c57167ee6e256f4b7b1c1e9b932d706ac10791",
+      "sheet_sha256": "892db69c2bdfd8e0cd705b7629f2467804e4bd74f2e15fd7b89d65795e5af362"
+    },
+    "locked11x9@21": {
+      "drawing_id_sha256": "f6b8c588cafdcf505328d475b12c9a1aceb5bc2e92226c6f7602de90e416e181",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d92ac902b6198b56bfb57a06132c76ff79b4fb9d02eb2b2258507064132318d7",
+      "sheet_sha256": "8c32d21e3b3983c25b1a5126ac44e2c221d51db3e8adc2525b76e77af1ce4623"
+    },
+    "locked11x9@22": {
+      "drawing_id_sha256": "e71bf0c93f18c0d9e36bdcc4780c616d68132783b70140678d46bc643a297286",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fd7ec6693ab3fc230dd879399e4137f2ec917c399129504f591da06bd716a38b",
+      "sheet_sha256": "ebeade668b029ccfd78c2126edc7a02c0b26b5d5fd6fd57cd176f4a1c62d62c2"
+    },
+    "locked11x9@23": {
+      "drawing_id_sha256": "555c00eadacb3f5065c2672c7f226655fe4c470dee82a1f3b7e22caf86e199ae",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "05d3f7fe640e9728bc94629df72a24d0fddc07e1bfa350907a16578103949138",
+      "sheet_sha256": "8bf40915e6647abda332ca6800e059ea2bf9e2033915bfc0d5f3e1495d714bf5"
+    },
+    "locked11x9@24": {
+      "drawing_id_sha256": "4ea0952e59a570018b6b389b7035593e1a8d79a2bbb18e152a81e6577f3173cc",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "60972633ac1283acc405d805bc10ba602d0a2504ab569d521fcd100f7d3217c5",
+      "sheet_sha256": "510135744ec8c495724782577e0f992e9c93cc17d8f0f7ae83dfd531665fd934"
+    },
+    "locked11x9@25": {
+      "drawing_id_sha256": "355c7d8e5d1890d037eba658a90e79332175299844ab737f9c341c7793eea192",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7971cc1d6e6146c0ce7e66440d8da53571f994a92e7b25a3ffea12155575a979",
+      "sheet_sha256": "cf26f1a0d28990fafc1afc5d7ebaa2d51d3e7f988405732bcca097913646f412"
+    },
+    "locked11x9@26": {
+      "drawing_id_sha256": "0dd4ea50a6eaf6a29aabb64cb884abfb493be73d2978c4cd79a3ba46819804e3",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "364f8edeb1f97da823e82010406a58877f3704327a80a4cd962c8edd12d4f162",
+      "sheet_sha256": "0b2dce01a01223cda4387693b8658029c44cb4f51e2bad7d951aa7ceeebca4af"
+    },
+    "locked11x9@27": {
+      "drawing_id_sha256": "f75c8ad0b73a983265ec221ccefc07686003441fbfef92c55afebeb789354b99",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1d9079fec457a69af2f16db1cad099ecbf9dd14029dc4f41e83b24f917ca6150",
+      "sheet_sha256": "0666d4d83ee2755fefa00291758f21d55dc2da91eb16c27019062f77d2b2773b"
+    },
+    "locked11x9@28": {
+      "drawing_id_sha256": "539c10bef2e8245139530fce78fe84b32037e053cd21b7e92fa349c252f361eb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "18df25de90347d8cbf2cad263b15a747b44965dd62620e63f61d672c995239e2",
+      "sheet_sha256": "f6299828e6701186804afd1ffd79b5172f18b99c4f3dc17c739a26705cf3f423"
+    },
+    "locked11x9@29": {
+      "drawing_id_sha256": "2b30a7b4d3507043da5d6703c10059eb6a874dbce91fe85c9ba0adf3a40e0760",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "39e02f9dcfa08a40d34b6f38041a834d5c1f487bad30a76501af9a0504ba7b8c",
+      "sheet_sha256": "281fb0d02e2d51995886c9e33d6ebf541c7231648ae2b6bec17ea12aaa3b1259"
+    },
+    "locked11x9@30": {
+      "drawing_id_sha256": "0520db59cbd4a2778b2c7605ff84d877139f1b96a3e5641e708c50fb5f082a65",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cfe7b5cd253fe988b6777c421de3f2094ce25fbaf6aa3c808e363173cbe2bbfa",
+      "sheet_sha256": "7b2f6f267cf1631be4a9f9d944b21103543d83af973c08e3753be47bb4d1b783"
+    },
+    "locked11x9@31": {
+      "drawing_id_sha256": "cf9e5ef73b66acf8946191086176fd9f5cdce46e36f2533657833c618c948616",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "58b24f0c6bdf088e3340a9d53ded9956de1680483e03f454c75856ac0e9e9696",
+      "sheet_sha256": "b1f80398e411b06d39c7b8ea4bf3b8c8f4ba9b3e36f7ea17db9de29e273549b7"
+    },
+    "locked11x9@32": {
+      "drawing_id_sha256": "312161b45ac581f32f1301e85a1b0dedecd54a6c108545363511468183930ea3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0eec5268930a07ca2f837d6325f1456fb507d67770241393f4d9971ad32d1402",
+      "sheet_sha256": "3df2ba8958ceda0a15a2228c19870253092ce2028683faf9bd16e83c0f00e392"
+    },
+    "locked11x9@33": {
+      "drawing_id_sha256": "3b495e98be38fdd601cb135a992d5fd21817bcf3ea2ea3f8402388e256fba025",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7ebbb660266c648098801e5dc9bd35e8d530b280d88f8868b35765b6e9fe0986",
+      "sheet_sha256": "7612fc653b364a9173af1f73554d93e88464ff5c3f959ecdaaa8b40d92905be4"
+    },
+    "locked11x9@34": {
+      "drawing_id_sha256": "605de7ed2ceff638c85402d1215bbf56bef169e66e1938b4b6df37340e258aa7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "75ead8996ccac3422c1c6fd553c3e08ddd2917c62f460f137e61e796d3d7fbe8",
+      "sheet_sha256": "30f6ef9b80fde87ecc9ed7399fd0926648edc1ff7f5709a75c958da535a83a75"
+    },
+    "locked11x9@35": {
+      "drawing_id_sha256": "354584bbdf83093931c7bfe74f616d52fefb7d469e0388eed96c463c74c1b450",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "49ce5b7ad67d99d0d7859b03df9f60250205c47a20d5884d18246882855420bf",
+      "sheet_sha256": "219efd8b84151ce818910018e1f59d86dd4d21d33ab8becb9f5bb306ce7d5d84"
+    },
+    "locked11x9@36": {
+      "drawing_id_sha256": "94d12ccb1d127534f4eb156dce239852708121afaea8fdfbb087fe5a1643753f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5914f12ceec9d7a6060d2911ae1469a746e07c818cf84e28a48070ec8b23eda1",
+      "sheet_sha256": "9e89d68dd5e9bb15bafae0364c85491f3a2f1341ada5c66f638ddef4ca97dadc"
+    },
+    "locked11x9@37": {
+      "drawing_id_sha256": "9559c225d8f5d098b747621970c28a2d9c09c559becb251a920b85b35d4a4203",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8728e7f8c610dc94b081f9a64d6aae20e1c8907e861ddfe202d168c0858c5300",
+      "sheet_sha256": "e9fba886d83e16945eb7156412e23cc8bbaa0ffe9c88effe59d774846b77cfbc"
+    },
+    "locked11x9@38": {
+      "drawing_id_sha256": "7ec7f5fd6bdf94d3826e904e4a8911a2de161021a94e885d7f130a324453a437",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0d071cb5b3d121bb7df7b8b966266b33ddc0171cdddb4526efd9eecd46c2e3da",
+      "sheet_sha256": "47a9b8102bb8242ce4725a343e31a179cd28ac6b38830d95f7ecf664e5b6f03e"
+    },
+    "locked11x9@39": {
+      "drawing_id_sha256": "b6b30a5c63e084a18f0b2e7437f8ec5613d7e9d531fb1da6c3e326f9ca372956",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cdad7e2e52faa37ef6263cbd1f11f12e8421021ed3e15aa0c2d62c5e8651082d",
+      "sheet_sha256": "338575a437cfd22a39c05fbb8b6838f6043357902ee69b1c570d8cf67741e1ab"
+    },
+    "locked11x9@40": {
+      "drawing_id_sha256": "fc193642a6d44c6ee0b701c4c9d093a1c09417e8f2bc4cef2a0228af3c466101",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing, A13 plans and profiles. Score the title block, ignoring the CAD filename, and status. No profile, level or offset targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d10e1833f5223a0a594860a856d545ffad3c7f16e0a5b6c5700f61b77a708687",
+      "sheet_sha256": "557329d8ade5d08f5afc92fa02c5e01ab333ec5887bcb8ac1f6f5db6841bc3ec"
+    },
+    "locked11x7@3": {
+      "drawing_id_sha256": "6376704462ae781a0f895614aaa03ead301cf427f9a899b26a60d2005bc3708c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "62e29001f1bb7bc715b8f94b668517ffac1bce1982029e7a5fec4ef8b7d9e4cd",
+      "page_bytes": 4868928,
+      "pdf_sha256": "f7aa98c2df7779d8dd317291a52485cd6fb75aefd9d59e8f6938cb5d72826a9a",
+      "review_input": "mono",
+      "sheet_sha256": "76934571385bed6db95c81e061fa7c64ebfd32813b6e9ff85c40722dbc258dc7"
+    },
+    "locked11x7@4": {
+      "drawing_id_sha256": "fbe264d867930ae924c7ae4da3fd71d32278315a184b5d16c56345b3d5132761",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "899bffc0153fc07fe9e456a7b5ba5a7147dbed9ad49b2e1b10bc208c172180f3",
+      "page_bytes": 3412193,
+      "pdf_sha256": "1f4cda5402b5ce63b4968b89f63025e974dd7f076a7eabd0c01e7acee43b2d82",
+      "review_input": "mono",
+      "sheet_sha256": "afb7645c95d926a957c57d3df1d1af220027688f3966caca4ee83f64b7e55533"
+    },
+    "locked11x7@5": {
+      "drawing_id_sha256": "8037cb17e7d06988fc8fce8f510c83de9b67b5ff46f1bf7efa1d1b6c3e590eb2",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "de2f160b1e508c121fce8e3be5b0e1e5d29ed976148dd3d08d70c91e031caf5f",
+      "page_bytes": 4119843,
+      "pdf_sha256": "706b2526ad1d2e8aaeb1f691c3af642d40240d35e13bc2d43152333b38945702",
+      "review_input": "mono",
+      "sheet_sha256": "e53375ab84c73979b2ab531280cf743be9a1359d981cee4d546d3b848f03839a"
+    },
+    "locked11x7@6": {
+      "drawing_id_sha256": "e58af9d4572da2b7f7037f58ef333aa5eceeb32f1b04c5d0bcb6d31a39b7d199",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a1afb2fa4e100294d5d2557a3ef333483b434390f6c6f262ff66a8580a4b701c",
+      "page_bytes": 4632597,
+      "pdf_sha256": "4bb72c165c8e03269584d3a5c758c70fc07d33362b96f51045deff5c169c410f",
+      "review_input": "mono",
+      "sheet_sha256": "e01b1d3a1c3bc901665bd4fbece041a2a18bca196a77586c0f2793503f4f491f"
+    },
+    "locked11x7@7": {
+      "drawing_id_sha256": "f4abe9c1b0b5436d3fa0f3b2eb67da55e9731946d04d512eb6879c559ff0a3d6",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "33fed8587472542160024efef2fb55bb01f77db78802ddb8b0f25abfe54af1ba",
+      "page_bytes": 4432956,
+      "pdf_sha256": "13553a2bd29a64a695569d9d18251fc20a305b9bcd178b2e60a38ccdd9f6ffa4",
+      "review_input": "mono",
+      "sheet_sha256": "51de7e4f73912049fabce83d670af98228487eb9656e616596e6470d76c883d1"
+    },
+    "locked11x7@8": {
+      "drawing_id_sha256": "d0c740bce45b64ef812f3f68cd292d59224338a6af7cc45ab5dc26c66d2976a5",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "33d5270760978ff247a7b2a12209277979fc79bca4280c8d947d049a0f18d860",
+      "page_bytes": 4909099,
+      "pdf_sha256": "033401e6b0385eb57e91666a75aeb240fb5a98b674b2cc679ea724f26394414a",
+      "review_input": "mono",
+      "sheet_sha256": "909fb549ed510c54afd8dc69ed6a533e29e8886b4f84085c826b1437ea90042d"
+    },
+    "locked11x7@9": {
+      "drawing_id_sha256": "a1f3a549058c3a627658ea72625132589e0fafe2ed6f165ac1e7c7b7474dcbdd",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bef1f761a602ca86833974efb47d7740687db61c5a035d0a5eebdcdfa2026e2f",
+      "page_bytes": 3514968,
+      "pdf_sha256": "51c1ea00028d035c8fc889323b060c9361e5d816168b2e6232dc74c035fa6434",
+      "review_input": "mono",
+      "sheet_sha256": "301ba6f756c285aaa13159e9b3b17a9440fa77f57c5988a6e4640a3084cbdabb"
+    },
+    "locked11x7@10": {
+      "drawing_id_sha256": "4bcc74382f88dffcd5769aba93519a8e196cb5ca4791eadff49182b598fa65ff",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass drainage. Join the fields in both rows. Check the separate revision cell and status only. No pipe sizes from map symbols or levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "12596350f89b49e0080259b875de1f816f2c903c4d48dc248426f612dc8b403e",
+      "page_bytes": 3243909,
+      "pdf_sha256": "e993bc33637047f75d78e04215274fca38f095b90880ab91b6462b1215eaefc2",
+      "review_input": "mono",
+      "sheet_sha256": "53524a579913e7d97aa34e6a97532fb0307741a484348ee2b1f3db0285d4ef0f"
+    }
+  }
+}
