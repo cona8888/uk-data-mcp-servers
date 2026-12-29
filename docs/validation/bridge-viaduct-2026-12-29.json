@@ -1,0 +1,611 @@
+{
+  "files": {
+    "unseen32x32": {
+      "url": "https://www.milton-keynes.gov.uk/sites/default/files/2022-02/V11%20Extension%20Feasibility%20Report%202021-09-03.pdf",
+      "bytes": 12010541,
+      "total": 90,
+      "pages": [
+        56,
+        57,
+        59,
+        60,
+        61
+      ],
+      "kind": "drawing",
+      "sha256": "6b2e0066b07ced471b7e76409aa0edcab9d6ee3b0cd71080d486eba0a12355c5",
+      "text_layer": true,
+      "group": "v11",
+      "known_project": false
+    },
+    "unseen32x36": {
+      "url": "https://www.warrington.gov.uk/sites/default/files/2019-09/outline_business_case_-_appendix_d_-_scheme_drawings_part_9_of_10.pdf",
+      "bytes": 13742944,
+      "total": 21,
+      "pages": [
+        2,
+        8,
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "266b03477a57cba3b6493f04e0748cfe83dbbc9da63de2901602ec5c43bcafdc",
+      "text_layer": true,
+      "group": "warrington",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "unseen32x32@56": {
+      "drawing_id_sha256": "2f555fe4e87120cdd2ac322385f75fef8d91e983a7e294b656fe5c0a556ae283",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Milton Keynes V11 extension. Use the full Sheet Number, with an empty issue register. Exclude chainages, access gradients, scales, service ducts and levels. Score selected bridge and underpass lengths, spans, headroom, cross-section widths, parapet, slab and surfacing. Retain minimum, approximate and variable qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "da5b21527ae50eda30e4677130a0d521c6deeabad13cca0ffd82d5a55eea1996",
+      "sheet_sha256": "c393ec257d234aad4ae66fc6e8cc48bbd6256be301bb4675f56b488b290d5b04"
+    },
+    "unseen32x32@57": {
+      "drawing_id_sha256": "b6d7a596d7805c794069b607dac8de9def427d56a66aef607a29ca0a2d918b63",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Milton Keynes V11 extension. Use the full Sheet Number, with an empty issue register. Exclude chainages, access gradients, scales, service ducts and levels. Score selected bridge and underpass lengths, spans, headroom, cross-section widths, parapet, slab and surfacing. Retain minimum, approximate and variable qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3048c920db0c7d567fa12310ef75d580e90880b16a26df07509a4107ec715985",
+      "sheet_sha256": "5ad0c6126035e38d8c76070e3f6bab3cd981b58fb5f223fe6648a33f8c0b853b"
+    },
+    "unseen32x32@59": {
+      "drawing_id_sha256": "9f3f76bb155a7dcb8f3f4ae4504e96c98b6913f90ab179d2a1950b89f8270941",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "20150",
+          "centre": [
+            279,
+            185
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27200",
+          "centre": [
+            418,
+            185
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20150",
+          "centre": [
+            559,
+            184
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            677,
+            194
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "83600",
+          "centre": [
+            422,
+            221
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6200",
+          "centre": [
+            400,
+            300
+          ]
+        }
+      ],
+      "note": "Milton Keynes V11 extension. Use the full Sheet Number, with an empty issue register. Exclude chainages, access gradients, scales, service ducts and levels. Score selected bridge and underpass lengths, spans, headroom, cross-section widths, parapet, slab and surfacing. Retain minimum, approximate and variable qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "194ae79b13bae73728cc6a0b8d5d6bd314aea2639381cf97cde54c2970e5af0a",
+      "sheet_sha256": "cf7f3bd52df22860f31d2af43ea20cd95be0d2eeecb4e3e19f7942a403029fac"
+    },
+    "unseen32x32@60": {
+      "drawing_id_sha256": "8846022ddee57e03c14b3ae8517cfa92f8e127078c244cd57bcf515450cce9d9",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "24500",
+          "centre": [
+            410,
+            212
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            306,
+            240
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            543,
+            241
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            263,
+            242
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            575,
+            242
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            365,
+            243
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            419,
+            243
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            473,
+            243
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            593,
+            253
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            331,
+            271
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            314,
+            272
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            550,
+            272
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            452,
+            282
+          ]
+        }
+      ],
+      "note": "Milton Keynes V11 extension. Use the full Sheet Number, with an empty issue register. Exclude chainages, access gradients, scales, service ducts and levels. Score selected bridge and underpass lengths, spans, headroom, cross-section widths, parapet, slab and surfacing. Retain minimum, approximate and variable qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ec61aff38e25641836b7c8e29378e6c51cf5089cb79bbbc1b4c5464fcf74c91",
+      "sheet_sha256": "e3edde9e9eb5f8a44fe7dae80e299e5ecd1c9fb35dfefe91ca47af70ad75b52b"
+    },
+    "unseen32x32@61": {
+      "drawing_id_sha256": "f5e028eb2e5799c74620326d6e69375cf329a0b500e8d92258291ed5d29276f1",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "50750",
+          "centre": [
+            438,
+            147
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2000",
+          "centre": [
+            202,
+            164
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "800",
+          "centre": [
+            531,
+            242
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            387,
+            265
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            359,
+            320
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6750",
+          "centre": [
+            411,
+            320
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            464,
+            320
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            504,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            401,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            422,
+            640
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            345,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            373,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            464,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            501,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            529,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            410,
+            649
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            341,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            575,
+            661
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "800",
+          "centre": [
+            513,
+            709
+          ]
+        }
+      ],
+      "note": "Milton Keynes V11 extension. Use the full Sheet Number, with an empty issue register. Exclude chainages, access gradients, scales, service ducts and levels. Score selected bridge and underpass lengths, spans, headroom, cross-section widths, parapet, slab and surfacing. Retain minimum, approximate and variable qualifiers.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f7890530cfc17a23994a2baf9fc4ecedd9b9c07d8d5cfefc3e9624bae2bb6f61",
+      "sheet_sha256": "b6a8672f8ec6b8d731e4cee3a88bfc18e4c67437e09501dd7cb80bcce4b1c25f"
+    },
+    "unseen32x36@2": {
+      "drawing_id_sha256": "3981e43fe208bd6ceb626f2a78f5949c2ba70e2c0b352e78e85139e4afb1aaac",
+      "revision_sha256": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Warrington Western Link. Read revision in its own cell. Section spans and clearance, approximate approach lengths, footpath, deck and carriageway widths, girder spacing. Exclude allowances, offsets and notes on concrete.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4b60c8e93a6bdd4f22a397933069a8c15a48e361a3e3e0174f5fbccf51cd0620",
+      "sheet_sha256": "604e5492bba07b71757e145b6068193cc47fb4012ce905a7d36265bc819997b3"
+    },
+    "unseen32x36@8": {
+      "drawing_id_sha256": "8b84077223f07431d81fc02133f149b92e6141246e76779e4a74b8bacbdac453",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "150000",
+          "centre": [
+            310,
+            166
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            686,
+            166
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            694,
+            263
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            693,
+            332
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "150000",
+          "centre": [
+            388,
+            616
+          ]
+        }
+      ],
+      "note": "Warrington Western Link. Read revision in its own cell. Section spans and clearance, approximate approach lengths, footpath, deck and carriageway widths, girder spacing. Exclude allowances, offsets and notes on concrete.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0680eafea8dd3dc506c54f35c61217d68c8eff99d86a31b13272f8391f3aa911",
+      "sheet_sha256": "c06d6f79c6f423e60dd358a101baead5e58a202c4f8900b1617ca6532ac73477"
+    },
+    "unseen32x36@9": {
+      "drawing_id_sha256": "f401066163458b910528a34e03eef49027ef5eda5554737d8f0b9cb212d34e1c",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            282,
+            167
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40000",
+          "centre": [
+            424,
+            235
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            325,
+            207
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            617,
+            215
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            282,
+            330
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            541,
+            339
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "300000",
+          "centre": [
+            561,
+            383
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9700",
+          "centre": [
+            640,
+            590
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            628,
+            603
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9950",
+          "centre": [
+            640,
+            795
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            581,
+            774
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            640,
+            774
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            700,
+            774
+          ]
+        }
+      ],
+      "note": "Warrington Western Link. Read revision in its own cell. Section spans and clearance, approximate approach lengths, footpath, deck and carriageway widths, girder spacing. Exclude allowances, offsets and notes on concrete.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9b7fea6960677974127be42a2b739ac1d7893e6e752945106f977af986fe94cf",
+      "sheet_sha256": "77d82ca834f9d1359a4839f1d0f67585c27a68052ad84145e30de7c9f8c624bb"
+    }
+  }
+}

@@ -38,14 +38,68 @@ HOSTS = {
         "www.transport.gov.scot",
         "www.wolverhampton.gov.uk",
     },
+    "firstlook": {SOURCE},
+    "approach": {SOURCE, "www.warrington.gov.uk", "www.infrastructure-ni.gov.uk"},
+    "viaduct": {"www.milton-keynes.gov.uk", "www.warrington.gov.uk"},
+    "tender": {"democracy.kent.gov.uk", "planning.welhat.gov.uk"},
+    "record": {"www.queenelizabetholympicpark.co.uk", "powys.moderngov.co.uk"},
+    "roadwork": {SOURCE},
+    "shared": {SOURCE},
+    "railway": {"nationalhighways.disclosurelog.co.uk"},
+    "ferry": {"dot.alaska.gov"},
 }
 LOCKS = {
     "field": "76d340d6f11daacb5feb28f1d0ac9512a933bcd6734ae6491688f3b79e98ca7d",
     "works": "64c32f14a21c0a2905bbf534a7496b75aa62570de3b238613b400d0202ed06a1",
     "redraw": "1de213e91d5d056a572968905bdb79abd78ee88217c4d92194b1b6f4bce4ac5d",
     "plates": "76f89b8bc4b45347462da9047ec86526e6b6c4620d25b396cd5da397a2689152",
+    "firstlook": "27c9f157a0e2914bbc2f08b6c74d6b199ce9379bff2f80da96dd9f6fd7b79f9e",
+    "approach": "59d9e40c450999117212cedeca29afa18b425d40d46f66b746989cf65b19ecc7",
+    "viaduct": "8cf4107a48d7dc0209b4d5b19c1785ff64b1d43dc7188d18bb2e32ac373eae8e",
+    "tender": "f339e74c433b49356e294c299eb57c306cde0cbf94b5ad4d23612bc6793dadab",
+    "record": "dcb3dcc606e9de6b49ad4030941b39f2bb6a159a88d61cbc7b3be9171e78f517",
+    "roadwork": "60e1f6d1b76d01c0fc70e4f67d6253dbf46fcaeec9e4ba2a09cf6629ee106bf3",
+    "shared": "f75165158141ba500d65495286ba4f7e0191fe862a1541ae7be46719c3ef3663",
+    "railway": "733bf8f137cc6d5f0613cdd185cabd790c1df6ef03f5847a4887e506506c0bb3",
+    "ferry": "421ed5c43c23b0fe04feaa10f8cc1c5003cc7154621fe83fe3457dffce23bfdb",
 }
-CASES = tuple(LOCKS)
+DEVELOPMENT = ("field", "works", "redraw", "plates")
+NEW = ("firstlook", "approach", "viaduct", "tender", "record", "roadwork")
+CONTROLS = ("shared", "railway", "ferry")
+CASES = (*DEVELOPMENT, *NEW, *CONTROLS)
+COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
+COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
+COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
+
+
+def copies(case):
+    """Re-use the original Coquet readings, including the original mark positions."""
+    raw = COPIES.read_bytes().replace(b"\r\n", b"\n")
+    require(case in COQUET and nh.digest(raw) == COPY_SHA, "Changed Coquet inventory")
+    mode = case.partition("_")[2]
+    expected = json.loads(raw)[mode]
+    sources = {COPIES.name: COPY_SHA}
+    refs = {}
+    files = {}
+    for original in ("trial27", "film28"):
+        path, digest = reserve.reference(original)
+        sources[path.name] = digest
+        spec = reserve.manifest(original)
+        for name, target in spec["targets"].items():
+            if name not in expected:
+                continue
+            require(
+                name not in refs and target.get("as_built") and target["marks"],
+                "Unexpected stamp reference",
+            )
+            refs[name] = target
+            key, num = name.split("@")
+            info = spec["files"][key]
+            entry = files.setdefault(key, {**info, "pages": []})
+            require(entry["sha256"] == info["sha256"], "Changed archive")
+            entry["pages"].append(int(num))
+    require(refs.keys() == expected.keys() and len(refs) == 18, "Missing Coquet sheets")
+    return {"files": files, "targets": refs}, expected, sources
 
 
 def reference(case):
@@ -60,7 +114,8 @@ def manifest(case):
 
 
 def check_selection():
-    """Reject reuse of an earlier original, selected page or labelled identifier."""
+    """Check original files and pages. Keep known or absent numbers in separate controls."""
+    require(set(CASES) == LOCKS.keys() == HOSTS.keys(), "Incomplete manifest lock")
     seen = set()
     past = {
         *(m for m, _ in scoring.p.GROUPS.values()),
@@ -77,6 +132,7 @@ def check_selection():
             seen.update(t.get(k) for k in ("sheet_sha256", "drawing_id_sha256", "pdf_sha256"))
             if t.get("drawing_id"):
                 seen.add(nh.digest(t["drawing_id"].encode()))
+    inventory = set()
     for case in CASES:
         spec = manifest(case)
         names = set()
@@ -86,16 +142,33 @@ def check_selection():
                 url.scheme == "https"
                 and url.netloc in HOSTS[case]
                 and not url.fragment
-                and info["sha256"] not in seen,
+                and info["sha256"] not in seen
+                and bool(info.get("shared_id")) == (case == "shared"),
                 f"Repeated or unexpected source for {k}",
             )
             seen.add(info["sha256"])
             for n in info["pages"]:
                 key = f"{k}@{n}"
-                require(1 <= n <= info["total"] and key not in names, "Repeated or invalid page")
+                require(
+                    1 <= n <= info["total"] and key not in inventory, "Repeated or invalid page"
+                )
+                inventory.add(key)
                 names.add(key)
                 t = spec["targets"][key]
-                values = [t["render_sha256"], t["drawing_id_sha256"]]
+                values = [t["render_sha256"]]
+                drawing = t["drawing_id_sha256"]
+                if case == "shared":
+                    require(
+                        drawing == nh.digest(b"TR010030/APP/2.9") and drawing in seen,
+                        "Expected the same printed M25 reference on every sheet",
+                    )
+                elif case in ("railway", "ferry"):
+                    require(
+                        drawing is None and t["revision_sha256"] is None and not t["dimensions"],
+                        "Status controls have no modern title or metric targets",
+                    )
+                else:
+                    values.append(drawing)
                 if info["total"] != 1 or t["sheet_sha256"] != info["sha256"]:
                     values.append(t["sheet_sha256"])
                 if t.get("pdf_sha256") and info["total"] != 1:
@@ -109,6 +182,15 @@ def check_selection():
 
 
 def samples(case, cache, fetch=False):
+    if case in COQUET:
+        spec, expected, _ = copies(case)
+        for name, data, ref in reserve.pinned_samples(
+            "coquet", cache / reserve.bridge.CACHE, fetch, spec, spec["targets"], {SOURCE}
+        ):
+            image, target = scan.scanned_copy(data, ref, case.partition("_")[2])
+            require(nh.digest(image) == expected[name], f"Different raster for {name}")
+            yield name, image, target
+        return
     spec = manifest(case)
     yield from reserve.pinned_samples(
         case, cache / CACHE, fetch, spec, spec["targets"], HOSTS[case]
@@ -117,7 +199,9 @@ def samples(case, cache, fetch=False):
 
 async def run(case, cache, fetch=False):
     check_selection()
-    require(runner.installed() in {"microfilm", "sheets"}, "Use one of the paired readers")
+    require(
+        runner.installed() in {"microfilm", "sheets", "sections"}, "Use one of the paired readers"
+    )
     version = reserve.identity()
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
@@ -127,19 +211,28 @@ async def run(case, cache, fetch=False):
             client, case, cache, fetch, sample=samples(case, cache, fetch), extras=scan.extras
         )
     panel = scoring.c.panel(data["rows"])
-    scoring.c.verify_new(manifest(case), case, panel)
+    if case in COQUET:
+        spec, expected, sources = copies(case)
+        require(
+            {k: row["sha256"] for k, row in panel["rows"].items()} == expected,
+            "Unexpected Coquet render",
+        )
+    else:
+        spec = manifest(case)
+        sources = {reference(case).name: LOCKS[case]}
+    scoring.c.verify_new(spec, case, panel)
     require(reserve.identity() == version, "Reader changed during replay")
     return {
         **version,
         "transport": "stdio",
-        "sources_sha256": {reference(case).name: LOCKS[case]},
+        "sources_sha256": sources,
         "sets": {case: panel},
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=CASES, nargs="+")
+    parser.add_argument("case", choices=(*CASES, *COQUET), nargs="+")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cache", type=Path, default=nh.ROOT / "data/raw")
     parser.add_argument(

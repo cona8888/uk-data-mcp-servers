@@ -1,0 +1,717 @@
+{
+  "files": {
+    "extra10": {
+      "url": "https://dot.alaska.gov/sereg/asbuilts/Assetts/TKE/68145%20TKE%20As-Built.pdf",
+      "bytes": 34772663,
+      "total": 142,
+      "pages": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        22,
+        25,
+        31,
+        34,
+        40,
+        49,
+        57,
+        66,
+        72,
+        81,
+        93,
+        100,
+        110,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "kind": "drawing",
+      "sha256": "79beeb22676cbfc8a5dc332a8aaab68535c9684bb94ec41a9bfcc8abe70edcec",
+      "text_layer": true,
+      "group": "ferry",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "extra10@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "5aa7d79d0814d6b02301590ed0b494c1a92f4e37239ad026facc6638eca9fbac",
+      "sheet_sha256": "c3db61ca4ba0124170a06dc399dcf4ee2155685a015b18f3a04585d94b7db17d"
+    },
+    "extra10@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            479,
+            902
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "b0dda343dd1b49b06f6048b0de55e9871cf88408641ef0c5d677115900a5167d",
+      "sheet_sha256": "3f3b308649ad5b7a77636a0ab8b1c5b4c2ec048369ce08bdd17c27752637dd32"
+    },
+    "extra10@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "e8d04a5036c9ae2bf6524019a7b533bef3ab7ccb9388e0c694d1390bfc1d02bf",
+      "sheet_sha256": "a3e8c7a9fe2011772be967615ffb8d4d971bdca713c24c0875df8fbfd828cda9"
+    },
+    "extra10@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "c5955e636950807a8974aa4ac9be8495b699eeb8e6c645117159685cb76d038d",
+      "sheet_sha256": "231a0cb880a4bd345dae8c20db7e50347fe2ed6cddd93d3bcefef303e7b40c15"
+    },
+    "extra10@9": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            819,
+            825
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "a10921c7c7be8c7246318f2de303de9b06daf7944f878417ccb83935b456d6a2",
+      "sheet_sha256": "795d9f5c8cfd79ff65e21868518471538e58116edf84c8d8a148ab211ccda3c1"
+    },
+    "extra10@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "299593cfbda0785b9df3d4f60f5e6eeb161f80d68c1fc9aee494153470660dfc",
+      "sheet_sha256": "bb874962891d1c696c9214eb4d657bbbc1948b9c9c0f79469f02c5288bfa4c03"
+    },
+    "extra10@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "6d6b50834f96c8a42491e8448c5ce1ce80ed0c27112d5c3c031fc82eb37582be",
+      "sheet_sha256": "48d8d476df36bf945c2168fc76dc6d75f86a0980bfb60ccf4d4ee74213259449"
+    },
+    "extra10@22": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "52034d292cd66f838d73dcb5ad3b55f96b5f99d2c61f6f82d86587c70c6da110",
+      "sheet_sha256": "207f82a8cb869e4b17983065a3c153638b66e324ec1626113c9ae4f9438daa64"
+    },
+    "extra10@25": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "9d49dd65469802f891677e89e34dc9af140150990d14f45fe2e58e16d9dfa228",
+      "sheet_sha256": "ed53579a908642304da7f325ad121a67f1c45a7dde5e87ede889dfd67bac1ae1"
+    },
+    "extra10@31": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "6923c00ad3e38802481176e256383b6c5e5f2784d149a88cf9ab9303a55624f3",
+      "sheet_sha256": "84f58615f85f051ab208fb152f31f9a62fa1230c0f5c29bd18c019a2f20f2609"
+    },
+    "extra10@34": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "fd0afd707caf046ca9551b7a6a1a78c1c06ae3162a20202ce24c561be565dfc3",
+      "sheet_sha256": "23dd3f5640447324ace3d807abc07967fe621c28a564357eda3ca16e66f11ee9"
+    },
+    "extra10@40": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "be0097131ebdbbe496413b54a7555f2df452b2ded138b84e3cbc0100c21f131b",
+      "sheet_sha256": "945493c352f4ad4f0abb822254717c37fed27bfd2e1b9450c7e8658b306a2f1d"
+    },
+    "extra10@49": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "98bd5865da80182b1db9e2ba706adaf331e56f45638e347ed57c7e6de4730c8e",
+      "sheet_sha256": "d6c16a70a758c2c39346677240d89122b647c5cee4e96da75f0caf4a7b5958be"
+    },
+    "extra10@57": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "a83633a251b64bd055441ee3eec17fa1de1a08d5010e7e05f9f945bdfb2a0b40",
+      "sheet_sha256": "4e7383d1d6d5277014f291ce6acae827500648e0c401c00204dc63ab37fa7f03"
+    },
+    "extra10@66": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "c12f3c2f10e9ba14d5b7702e7997e0a1fd16bce01d0f62adc27e6dcf1fe18f25",
+      "sheet_sha256": "c3ebc9f4bb7d1797b5f276e132281b70ef0241b93e73ef0961fbdd3f9e649a1f"
+    },
+    "extra10@72": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "ebb0850e164360385756b3f6f8e4803148a44a486ed06fabdbd6422ff7588276",
+      "sheet_sha256": "deafc4af27543f8cde011abcf075ffb9bed4d9856f9472854a73c53c001a8fc8"
+    },
+    "extra10@81": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "28152f7a47178b0c960e15f8a14279b8338b83ba346f979c4fd6314d69f1afa1",
+      "sheet_sha256": "8eccc481faa83f9573d7111bb1dab057830dd2e7a861e8c243e04f025e0d75ac"
+    },
+    "extra10@93": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "49947c3bc7ec5c97627252ca6619d9a20e92aae99630d9f3e4f7292fabf2f261",
+      "sheet_sha256": "eed2c3a54be5c3763eecc5ec769a12700b8edf6e1572bb863856be041f1869d2"
+    },
+    "extra10@100": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "2206d2ac1c4f2402f39f0cb756337fb7a4f397d754e410e5bf171f94e9adf8e1",
+      "sheet_sha256": "8fc0511a928c11b541080b22486728fa5cd38a631f6f58ac8ca3b01e71d1c61b"
+    },
+    "extra10@110": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            484,
+            914
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "ecd8e61e715a2ee592c32c8cc5568df5599f22e4bdde6c0df006f690889075ee",
+      "sheet_sha256": "cf5b98a219e1f4d6bd5d30bb49eef14205f8983c97d9c09c85f02bd971c97b03"
+    },
+    "extra10@120": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            578,
+            802
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "c539bdf7cbe40fe79ee86ee2cab0aecbc6bde25daf369ca0c6c50394f43f904e",
+      "sheet_sha256": "3068bb5a58b1316cd73bf0817713b08b280ad2d698614a06463a6a67b080a0f9"
+    },
+    "extra10@121": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            560,
+            802
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "d5612c80dca1f6af40306fdcbd83b978bc208cdde1ddb39aea7e4cfecaf0abab",
+      "sheet_sha256": "693bfbd00340436ad1bdbd19bc3801506d035ea1f9043e37af15f239ee3d06d9"
+    },
+    "extra10@122": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            474,
+            883
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "be5cb64ebf8d451dc19b6d7e5da743cbd99a2cb2cc6d88b2b4ac7362795169dc",
+      "sheet_sha256": "aeb818d04520f9186964c81eb05c4723435d1e1039f166087b19fd3d219d6a85"
+    },
+    "extra10@123": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            787,
+            681
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "9f7d74457672d7f2a5fd3729f29bc66e0217bdb1db8552d6ae6045551bfbbe4f",
+      "sheet_sha256": "c2836031dd9a05dceedf008c6339cea2bf16d4da502552a86377a7a5ddbc1feb"
+    },
+    "extra10@124": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            504,
+            928
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "8626e8a6c4f5d4e2ffb483712695fc78159cf7e3a7bbe582da50c0b156487326",
+      "sheet_sha256": "0837e0b79f7f55355dc08b5e24a47fee69eb066df2538f6a0d44d6fc706d813c"
+    },
+    "extra10@125": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            789,
+            794
+          ]
+        },
+        {
+          "kind": "status",
+          "centre": [
+            736,
+            585
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "US transfer control only. Alaska DOT ferry terminal. A signed record statement ends with AS and CONSTRUCTED on separate lines. Anchor the last word. An additional cloud indicates the as-built sheet. Test location and false metric calls only. Exclude sheet numbers, all title fields and imperial dimensions.",
+      "imperial": true,
+      "size": [
+        4200,
+        2718
+      ],
+      "text_layer": true,
+      "render_sha256": "f8520a2d09af59ee59ee6e1eb75285bd957b72741e001f2cc1688e418a0e66b3",
+      "sheet_sha256": "8c24f0d28fe7d94ac0b2d9f88cccfeaeca0af3f6574ec47faccf7b8f4bc74a63"
+    }
+  }
+}

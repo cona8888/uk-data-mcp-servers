@@ -1,0 +1,325 @@
+{
+  "files": {
+    "public36x31": {
+      "url": "https://www.queenelizabetholympicpark.co.uk/sites/default/files/attachments/20-021.%20Culvert%20discharges%20IR%20Annex%20B_Redacted-%20large.pdf",
+      "bytes": 22815187,
+      "total": 12,
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "1e5a1ca9cdd94529df3561c640f1335ecad7a2b8eed162e77475bd8b483d14ca",
+      "text_layer": false,
+      "group": "olympic",
+      "known_project": false
+    },
+    "public36x34": {
+      "url": "https://powys.moderngov.co.uk/documents/s9312/Appendix%203%20YGC%20Alexandra%20Road%20Footbridge%20Report%20Replacement%20Options%20Report.pdf",
+      "bytes": 11966571,
+      "total": 32,
+      "pages": [
+        17,
+        21,
+        23
+      ],
+      "kind": "drawing",
+      "sha256": "429417e1b8283622611f40cd1f977f8fcacd230f63df1bc208f9b896bc544bc4",
+      "text_layer": false,
+      "group": "powys",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "public36x31@5": {
+      "drawing_id_sha256": "7513fab061ad2dedb97c969b6d16da4802d3f73ff2c1dfbd8a17bf384808bb4b",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            932,
+            952
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. Printed AS-BUILT in the purpose box. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "13b7ac6e6822a1445c970f0ac93822264efde3e5c0f6d207cfd7d9d9fb4373f7",
+      "sheet_sha256": "e3d887cb853a7e0e9eea609f374662c8e2576cf70e3f0a2905fd7d833a3bb065"
+    },
+    "public36x31@6": {
+      "drawing_id_sha256": "4e71c5603ae36ee3a1ac58e73d8c585020a662dda3f2712ac33f20c311165fd4",
+      "revision_sha256": "7926ba219b4e889bfb17f35dc91b31beac1ce59abdde9ca00a0872e5d85e050e",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            907,
+            925
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. As Built handwritten over struck out construction purpose. Read handwritten X01 above the cancelled revision. Small letters, issue status and corrections need visual confirmation. Report this subset separately. No dimension targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "scan": true,
+      "handwritten": true,
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": false,
+      "render_sha256": "cb8e6c614ab71b9fb845280bbf8bd3e5a127e6a5457c36d2d1cf9365373b2b38",
+      "page_bytes": 6160713,
+      "pdf_sha256": "1b6aeb1a92bbda8725de7ef9a8427a32d749df17a0d6407845bf2193e4eb590a",
+      "review_input": "mono",
+      "sheet_sha256": "de82f5d06341d89c681851f19e98c4a88a42ec5094acdba6a1db2f968144954e"
+    },
+    "public36x31@7": {
+      "drawing_id_sha256": "9b36e58f230ab0035d21c22360910e9481aef2c83bd578afa50afd95ccad3d1f",
+      "revision_sha256": "7926ba219b4e889bfb17f35dc91b31beac1ce59abdde9ca00a0872e5d85e050e",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            906,
+            925
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. As Built handwritten over struck out construction purpose. Read handwritten X01 above the cancelled revision. Small letters, issue status and corrections need visual confirmation. Report this subset separately. No dimension targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "scan": true,
+      "handwritten": true,
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": false,
+      "render_sha256": "421e48a25a13f2f31ef8f5b8d3013d4b89d14990e8146c62706a39636d80f9a4",
+      "page_bytes": 4386399,
+      "pdf_sha256": "c8739db9a31a310c4dd0fe3e5f3e3815c90a4e370a91981274f522181efa6ccc",
+      "review_input": "mono",
+      "sheet_sha256": "ddf1c6da4c1e1030195b9d32a6e111ee7ba468d71d8376dada438d5373de3744"
+    },
+    "public36x31@8": {
+      "drawing_id_sha256": "3be329cde4cd523e5e11be675e5217801eff2e642e80d5fdc7ec0c30d63d1fab",
+      "revision_sha256": "7926ba219b4e889bfb17f35dc91b31beac1ce59abdde9ca00a0872e5d85e050e",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            891,
+            939
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. As Built handwritten over struck out construction purpose. Read handwritten X01 above the cancelled revision. Small letters, issue status and corrections need visual confirmation. Report this subset separately. No dimension targets.",
+      "scan": true,
+      "handwritten": true,
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": false,
+      "render_sha256": "dd4b9cc094668ba0e08e5f5a1daefaeccfbc42c5acf4990f51945aad795d36da",
+      "sheet_sha256": "7e54ffd41b6107bf51bb0917f6a180920262fd1f4baa8ead81ebd10024a50677"
+    },
+    "public36x31@9": {
+      "drawing_id_sha256": "d83cf38d185db32df2a335de427142971b4c86d2845f41b6e3e76f1f34a29c14",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            932,
+            952
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. Printed AS-BUILT in the purpose box. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "dc29844364430946122556c5daf321c726c8a670269dfef3d27bb76d650c9d0c",
+      "sheet_sha256": "64fcf75083d9a0ba3ac966c8f3a657ad2d72875eb3f62281b2fb042b1e767b79"
+    },
+    "public36x31@10": {
+      "drawing_id_sha256": "69bbb223b2d24a415323e9768ed7431dc772c59e63b53fa4061be227704d296d",
+      "revision_sha256": "7926ba219b4e889bfb17f35dc91b31beac1ce59abdde9ca00a0872e5d85e050e",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            925,
+            932
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. As Built handwritten over struck out construction purpose. Read handwritten X01 above the cancelled revision. Small letters, issue status and corrections need visual confirmation. Report this subset separately. No dimension targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "scan": true,
+      "handwritten": true,
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": false,
+      "render_sha256": "91507ab9016177291a890da2fabe326847fbd8123e41c735a9f369a655abb7a7",
+      "page_bytes": 3835316,
+      "pdf_sha256": "9cdc61fc74f067fdc453a9eda9b95b41399ac08cf9c50f463de7b7bc23715bc9",
+      "review_input": "mono",
+      "sheet_sha256": "2b97fabc12946cb4137c2a5edc3d945ce970285abf3b7237e868a05aadbe98d7"
+    },
+    "public36x31@11": {
+      "drawing_id_sha256": "24b235219079f4e4d9923f6413cf2c2acb2dd7a95b1204be6509443afb5fb012",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            981,
+            937
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            956,
+            850
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Queen Elizabeth Olympic Park. Redacted public drainage release. As built title and status. Preserve lower-case z in the printed code. Status applies to the membrane levels on this plan only. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": false,
+      "render_sha256": "37a144cb9c3256fab0fdfa61fbbdd2c4c0cbdec66c2cfb5a45049c2ffacf179b",
+      "sheet_sha256": "26a2a28934b27130364a891981baead98882601997c8f91c3714b2c4229dee63"
+    },
+    "public36x34@17": {
+      "drawing_id_sha256": "dc992726a64498000b59bbeb27f916d416213831ca01e8e29c2b652c3aff3bf2",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "10500",
+          "centre": [
+            239,
+            48
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "10500",
+          "centre": [
+            484,
+            48
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5250",
+          "centre": [
+            514,
+            239
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5230",
+          "centre": [
+            535,
+            240
+          ]
+        }
+      ],
+      "note": "Alexandra Road footbridge. Existing arrangement. Two adjacent dimensions between supports and rail head clearances in black and grey. Do not interchange the two. Blank revision box.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "e3181432639f87d40d62a787e2d76780e2f2c9723a38bb93626d38aaf7a5da6e",
+      "sheet_sha256": "6e75cb5c6131dacf057774296b1889a70b65d4be3541b6ced7a8d39a5ff4e76a"
+    },
+    "public36x34@21": {
+      "drawing_id_sha256": "d2af191a41cd37793abf064febd2c58a01b7c054b6c531de935f93944abbe9bf",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "35000",
+          "centre": [
+            312,
+            332
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "40000",
+          "centre": [
+            709,
+            332
+          ]
+        }
+      ],
+      "note": "Alexandra Road footbridge options. Separate an approximate approach length and a second horizontal length. Exclude top landing level. Blank revision.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "a1be802b1877dae329535adae802614c1ebb8422d404387ccf1fbb2371ef742c",
+      "sheet_sha256": "4f71ca05d81336d51e0d2aed5125559a30c2b48fbf46144640a7b987d8e0b36d"
+    },
+    "public36x34@23": {
+      "drawing_id_sha256": "8e03788b2401d42ac4c81dae7f117f92d316d1d8eae7153a4d82203147d6e461",
+      "revision_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Land span steel details included as a precedent in the Powys footbridge report. Title and issue control. Exclude local steel connection details.",
+      "scan": true,
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": false,
+      "render_sha256": "6ab655898657425ec8aa485d551d094504419c4035c02dcf4742d19e8240fa38",
+      "sheet_sha256": "d458ecbcdb9817c1a2b299a45e98366387a43edda90a68919d1b0a6fed7dd403"
+    }
+  }
+}

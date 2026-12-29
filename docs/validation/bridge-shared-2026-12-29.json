@@ -1,0 +1,2793 @@
+{
+  "files": {
+    "TR010030-000918": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010030-000918-TR010030_Volume_2.9%20%281%29%20-%20Engineering%20drawings%20and%20sections.pdf",
+      "bytes": 49713214,
+      "total": 77,
+      "pages": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        70,
+        71,
+        72,
+        73
+      ],
+      "kind": "drawing",
+      "sha256": "1a2b5e7e464471c229961b86468b7dd3f8ac842d9ae668af4b7cb30b5bd23271",
+      "text_layer": true,
+      "group": "wisley",
+      "known_project": true,
+      "shared_id": true
+    }
+  },
+  "targets": {
+    "TR010030-000918@54": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            200,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            230,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7700",
+          "centre": [
+            266,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            298,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9810",
+          "centre": [
+            336,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            374,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8950",
+          "centre": [
+            409,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3600",
+          "centre": [
+            447,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18260",
+          "centre": [
+            511,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2090",
+          "centre": [
+            572,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18430",
+          "centre": [
+            633,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7500",
+          "centre": [
+            710,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7600",
+          "centre": [
+            755,
+            220
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9660",
+          "centre": [
+            406,
+            432
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6130",
+          "centre": [
+            444,
+            432
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            465,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8730",
+          "centre": [
+            494,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18250",
+          "centre": [
+            558,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2050",
+          "centre": [
+            606,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "31350",
+          "centre": [
+            686,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            769,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            783,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7000",
+          "centre": [
+            806,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13970",
+          "centre": [
+            98,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5360",
+          "centre": [
+            144,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11090",
+          "centre": [
+            183,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18750",
+          "centre": [
+            254,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18290",
+          "centre": [
+            342,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1960",
+          "centre": [
+            390,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15200",
+          "centre": [
+            431,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4540",
+          "centre": [
+            478,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14450",
+          "centre": [
+            523,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7000",
+          "centre": [
+            574,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8200",
+          "centre": [
+            610,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8400",
+          "centre": [
+            650,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "24000",
+          "centre": [
+            727,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7310",
+          "centre": [
+            802,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6920",
+          "centre": [
+            835,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5650",
+          "centre": [
+            865,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5200",
+          "centre": [
+            891,
+            738
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7500",
+          "centre": [
+            921,
+            738
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Selected decimal widths along horizontal section chains in metres, including access and verge. Omit levels, scales, slopes and distances outside the chains.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffc23649bb45523d7b13e6f70df7c2509d7ca5579b42cd3010946663b4a282fa",
+      "sheet_sha256": "53e845b2cc5c5769e2f4a7592a8a4b4b96cda5d184cc46bce00c970f2b675147"
+    },
+    "TR010030-000918@55": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "40020",
+          "centre": [
+            428,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10950",
+          "centre": [
+            492,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18100",
+          "centre": [
+            526,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12110",
+          "centre": [
+            567,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10800",
+          "centre": [
+            603,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "32800",
+          "centre": [
+            664,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            710,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            266,
+            120
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            734,
+            129
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2250",
+          "centre": [
+            536,
+            143
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            591,
+            143
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3550",
+          "centre": [
+            626,
+            143
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2850",
+          "centre": [
+            447,
+            296
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11470",
+          "centre": [
+            481,
+            296
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2170",
+          "centre": [
+            514,
+            296
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9410",
+          "centre": [
+            541,
+            296
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "41900",
+          "centre": [
+            72,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "29250",
+          "centre": [
+            241,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6140",
+          "centre": [
+            325,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12950",
+          "centre": [
+            371,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2520",
+          "centre": [
+            408,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5470",
+          "centre": [
+            427,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13080",
+          "centre": [
+            595,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            632,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12010",
+          "centre": [
+            666,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5330",
+          "centre": [
+            708,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            732,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            751,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22400",
+          "centre": [
+            811,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6600",
+          "centre": [
+            880,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            900,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            940,
+            311
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            912,
+            332
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6700",
+          "centre": [
+            940,
+            332
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11540",
+          "centre": [
+            463,
+            462
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9800",
+          "centre": [
+            403,
+            463
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1890",
+          "centre": [
+            438,
+            475
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7050",
+          "centre": [
+            507,
+            482
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            530,
+            482
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13200",
+          "centre": [
+            567,
+            482
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27970",
+          "centre": [
+            665,
+            482
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5060",
+          "centre": [
+            229,
+            495
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10490",
+          "centre": [
+            266,
+            495
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2530",
+          "centre": [
+            297,
+            495
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16100",
+          "centre": [
+            341,
+            495
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6700",
+          "centre": [
+            133,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5780",
+          "centre": [
+            163,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8510",
+          "centre": [
+            197,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            809,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            820,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4810",
+          "centre": [
+            860,
+            512
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            835,
+            523
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1550",
+          "centre": [
+            882,
+            524
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18000",
+          "centre": [
+            139,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "34600",
+          "centre": [
+            262,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8400",
+          "centre": [
+            363,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            398,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            759,
+            745
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            740,
+            746
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18210",
+          "centre": [
+            652,
+            762
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4160",
+          "centre": [
+            705,
+            762
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5060",
+          "centre": [
+            423,
+            763
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12420",
+          "centre": [
+            464,
+            763
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3550",
+          "centre": [
+            502,
+            763
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18450",
+          "centre": [
+            555,
+            763
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2050",
+          "centre": [
+            604,
+            763
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Selected decimal widths along horizontal section chains in metres, including access and verge. Omit levels, scales, slopes and distances outside the chains.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "57b3d92600abad6292738c42626524e5232e5291167cac9a2260d38f4a3433a5",
+      "sheet_sha256": "7ffc7ad7c11f572dc99e9f7c12fc9fe75de5e9c51582db7c2619673022e04277"
+    },
+    "TR010030-000918@56": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            199,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25540",
+          "centre": [
+            209,
+            237
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3550",
+          "centre": [
+            295,
+            246
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18450",
+          "centre": [
+            360,
+            246
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2040",
+          "centre": [
+            421,
+            246
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18200",
+          "centre": [
+            477,
+            247
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4130",
+          "centre": [
+            548,
+            247
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "20000",
+          "centre": [
+            619,
+            247
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "30600",
+          "centre": [
+            770,
+            247
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            879,
+            247
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7400",
+          "centre": [
+            228,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            265,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19080",
+          "centre": [
+            336,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            401,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18230",
+          "centre": [
+            462,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            530,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            824,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            844,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            865,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4130",
+          "centre": [
+            883,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7180",
+          "centre": [
+            132,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            159,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            180,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            200,
+            431
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3050",
+          "centre": [
+            105,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            297,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8050",
+          "centre": [
+            328,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12340",
+          "centre": [
+            376,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2150",
+          "centre": [
+            411,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11850",
+          "centre": [
+            444,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10420",
+          "centre": [
+            497,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            530,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            567,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26890",
+          "centre": [
+            660,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3050",
+          "centre": [
+            731,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9580",
+          "centre": [
+            761,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            791,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10580",
+          "centre": [
+            823,
+            587
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            853,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            869,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            885,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1670",
+          "centre": [
+            894,
+            588
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16730",
+          "centre": [
+            152,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            199,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4260",
+          "centre": [
+            216,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            231,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4800",
+          "centre": [
+            247,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            263,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3570",
+          "centre": [
+            276,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            334,
+            732
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1970",
+          "centre": [
+            255,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11050",
+          "centre": [
+            294,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13200",
+          "centre": [
+            702,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            749,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4980",
+          "centre": [
+            770,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            791,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7320",
+          "centre": [
+            819,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "20000",
+          "centre": [
+            190,
+            757
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "950",
+          "centre": [
+            370,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14720",
+          "centre": [
+            431,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2180",
+          "centre": [
+            482,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14730",
+          "centre": [
+            532,
+            780
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14590",
+          "centre": [
+            619,
+            780
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Selected decimal widths along horizontal section chains in metres, including access and verge. Omit levels, scales, slopes and distances outside the chains.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bcf622546d6cfdea13a305f50cfb6d030bf945ae2c4c42e93d854d579d919e40",
+      "sheet_sha256": "574707e5098348d64bc48c2b5cf46037ce5f6ded246780ccf14f5e33a77d9bcb"
+    },
+    "TR010030-000918@57": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            130,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "21890",
+          "centre": [
+            205,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            279,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3510",
+          "centre": [
+            368,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10810",
+          "centre": [
+            416,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            462,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22030",
+          "centre": [
+            540,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "20610",
+          "centre": [
+            675,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4250",
+          "centre": [
+            749,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5350",
+          "centre": [
+            778,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            810,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7740",
+          "centre": [
+            849,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5220",
+          "centre": [
+            888,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4540",
+          "centre": [
+            917,
+            196
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            349,
+            208
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            386,
+            208
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1330",
+          "centre": [
+            615,
+            208
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            842,
+            208
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            776,
+            209
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12620",
+          "centre": [
+            120,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8490",
+          "centre": [
+            170,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5310",
+          "centre": [
+            203,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11900",
+          "centre": [
+            244,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            278,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7430",
+          "centre": [
+            302,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2180",
+          "centre": [
+            327,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19140",
+          "centre": [
+            377,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16300",
+          "centre": [
+            468,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            513,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7990",
+          "centre": [
+            538,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            563,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10740",
+          "centre": [
+            595,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5870",
+          "centre": [
+            634,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            684,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            728,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15930",
+          "centre": [
+            773,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            818,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6950",
+          "centre": [
+            842,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5060",
+          "centre": [
+            871,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5050",
+          "centre": [
+            895,
+            417
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1430",
+          "centre": [
+            434,
+            429
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6660",
+          "centre": [
+            813,
+            596
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            154,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6170",
+          "centre": [
+            167,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9340",
+          "centre": [
+            185,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26060",
+          "centre": [
+            235,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4780",
+          "centre": [
+            278,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            291,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13650",
+          "centre": [
+            314,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8120",
+          "centre": [
+            340,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16100",
+          "centre": [
+            369,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "23460",
+          "centre": [
+            423,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15560",
+          "centre": [
+            476,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16300",
+          "centre": [
+            517,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3230",
+          "centre": [
+            554,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "21810",
+          "centre": [
+            571,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16160",
+          "centre": [
+            621,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6130",
+          "centre": [
+            648,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19440",
+          "centre": [
+            678,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            709,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11870",
+          "centre": [
+            730,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19530",
+          "centre": [
+            774,
+            597
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            806,
+            605
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            204,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            265,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            396,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2660",
+          "centre": [
+            450,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            595,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            743,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "10620",
+          "centre": [
+            195,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11510",
+          "centre": [
+            261,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4580",
+          "centre": [
+            309,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9560",
+          "centre": [
+            351,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4910",
+          "centre": [
+            394,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "16530",
+          "centre": [
+            457,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1490",
+          "centre": [
+            511,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26680",
+          "centre": [
+            595,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            688,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4290",
+          "centre": [
+            714,
+            776
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5350",
+          "centre": [
+            743,
+            777
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Selected decimal widths along horizontal section chains in metres, including access and verge. Omit levels, scales, slopes and distances outside the chains.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9d8ff9219c223cc131bbf77e6deffe4ced97999f7d7e5201933d03e9c327ec6c",
+      "sheet_sha256": "68328a72d8b57e286d0d9361023e722a35811916f5a6b2fe0eaa518ce79a736a"
+    },
+    "TR010030-000918@58": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "27500",
+          "centre": [
+            319,
+            596
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            421,
+            642
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18700",
+          "centre": [
+            720,
+            540
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            620,
+            565
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            683,
+            565
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            712,
+            565
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            768,
+            565
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            857,
+            563
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            557,
+            588
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1000",
+          "centre": [
+            878,
+            596
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3ddb53045ac8e33941d892d3af2032d50c7fcaf61d6fea37ca932b641ad8dc22",
+      "sheet_sha256": "819b1e34a33118ae1168a96ab5c201bff382ee10657fbf01d8dff060653f2d27"
+    },
+    "TR010030-000918@59": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "15800",
+          "centre": [
+            797,
+            321
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15800",
+          "centre": [
+            828,
+            505
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            737,
+            527
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            751,
+            527
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            807,
+            527
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            883,
+            527
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            919,
+            527
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            944,
+            555
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33180",
+          "centre": [
+            272,
+            623
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33180",
+          "centre": [
+            351,
+            623
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33000",
+          "centre": [
+            270,
+            633
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "33000",
+          "centre": [
+            348,
+            633
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            298,
+            710
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "953eb010d52f49d2d89057a4e9d2d30afe22d528328686ed98e453a67d4e0dfe",
+      "sheet_sha256": "f87179a5b4d3c1a66c8605a648fb38cb63a8504a271a51e41e6a34a242b03412"
+    },
+    "TR010030-000918@60": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "31300",
+          "centre": [
+            743,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            577,
+            171
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            560,
+            180
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4100",
+          "centre": [
+            595,
+            180
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "25600",
+          "centre": [
+            771,
+            180
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            926,
+            180
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            881,
+            213
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "31300",
+          "centre": [
+            738,
+            642
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "31674",
+          "centre": [
+            255,
+            658
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34188",
+          "centre": [
+            333,
+            658
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "31500",
+          "centre": [
+            253,
+            668
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "34000",
+          "centre": [
+            331,
+            668
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            274,
+            721
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a81c9860b2e924740fc80f5bee7e2094408a04a93a88dbbd5a3b0442958ce191",
+      "sheet_sha256": "08b0f3bfdd04ba560f06f13ad129691d1d3e336e4d8891640529951c18071c38"
+    },
+    "TR010030-000918@61": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "33100",
+          "centre": [
+            700,
+            447
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "33100",
+          "centre": [
+            699,
+            457
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            678,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            811,
+            474
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15600",
+          "centre": [
+            733,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15600",
+          "centre": [
+            733,
+            496
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            861,
+            511
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "41400",
+          "centre": [
+            347,
+            627
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "42100",
+          "centre": [
+            346,
+            637
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            308,
+            699
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c9424322fbf3bf1341620b340d46cf230840164b6a57f93627be4ecb451ce1d8",
+      "sheet_sha256": "be9febdaafe6b68a87bd00837b1cf44e7489a880e64f20fec01a190327dd9e33"
+    },
+    "TR010030-000918@62": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "25500",
+          "centre": [
+            185,
+            611
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40300",
+          "centre": [
+            263,
+            611
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "25500",
+          "centre": [
+            341,
+            611
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            300,
+            724
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            611,
+            531
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            652,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            837,
+            592
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1700bfccdf47f81f149d736fe9b3d8947db9ade5b6fa230e5ce204c419f6d19c",
+      "sheet_sha256": "217daa3bbe0e89561f93c5d3857e0bad90443e595049d1c207a5efc8e004d5ad"
+    },
+    "TR010030-000918@63": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "60000",
+          "centre": [
+            342,
+            567
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            277,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            779,
+            301
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            885,
+            313
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            779,
+            639
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d050d98040d1e5d92f66eae4028ab764710cf043df107a28400ba03388f2fdbf",
+      "sheet_sha256": "1c67258995cbad8b31b05cba61500dd0e08317159807fe783bb134b03d733d74"
+    },
+    "TR010030-000918@64": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "61000",
+          "centre": [
+            327,
+            574
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            295,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6500",
+          "centre": [
+            806,
+            453
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            863,
+            482
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Score printed skew and square spans separately. Separate long dimension between bearing or support axes from total length. Selected deck, parapet, width, headroom and clearance figures. Exclude ranges, freeboard, chainage, grid, variable maxima and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c420e73fbb3f52d22f1a42264ae489d1609659930b182f66fc04429671610bd7",
+      "sheet_sha256": "dfbc7c54d1b61b61e1b6ea48da06b5260831c35c6cf4f35b9158f626cffe9dab"
+    },
+    "TR010030-000918@70": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            314,
+            411
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Gantry details. Score only the printed lower bound for minimum headroom, subject to the indicated sag allowance. Exclude foundations, changes in depth and panel sizes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "56a06491c0111569df7f44f511922fdbcb71ebd2ca7483055ec8545269065881",
+      "sheet_sha256": "ecad54f879e7ed75b1d8cb52969b3dc206ca62ebc45816c101a162515abbaf8e"
+    },
+    "TR010030-000918@71": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            642,
+            634
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Gantry details. Score only the printed lower bound for minimum headroom, subject to the indicated sag allowance. Exclude foundations, changes in depth and panel sizes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b2e3ccb01eb4e5d697b84b40e19d4ec2f2496a55a52d4056f6cf0307c0018fd3",
+      "sheet_sha256": "6c4ea431f7a1d2ea9eea65bcda7b7640b52cdb312946281bf6fa3187010ff047"
+    },
+    "TR010030-000918@72": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Gantry details. Score only the printed lower bound for minimum headroom, subject to the indicated sag allowance. Exclude foundations, changes in depth and panel sizes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0356155230812a462298316b3e3ea79801c96a72da10c57ef00039e84a0b3275",
+      "sheet_sha256": "0b089558b43b0e2fd108bbf05748a550011c30afe31ed8a873dfbb5381ed8d33"
+    },
+    "TR010030-000918@73": {
+      "drawing_id_sha256": "56a4c02f66dc19c61e4135648a2a483500c3cc90a1722a6b3b6ac54df1e1795f",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            305,
+            256
+          ]
+        }
+      ],
+      "note": "M25 Junction 10. Common Drawing Number already seen on a different sheet. Gantry details. Score only the printed lower bound for minimum headroom, subject to the indicated sag allowance. Exclude foundations, changes in depth and panel sizes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b6315f9d7c25a5f1362fd650b486da86e31274989a5455560b7ee17f829b8ed5",
+      "sheet_sha256": "5656b506d256d682b15e67bf11d8cf23ec5d027b3cc0ea98b94669a238759260"
+    }
+  }
+}

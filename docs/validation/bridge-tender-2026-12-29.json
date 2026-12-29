@@ -1,0 +1,381 @@
+{
+  "files": {
+    "built35x0": {
+      "url": "https://democracy.kent.gov.uk/documents/s62223/Appendix%20C%20Public%20Footpath%20ZF5%20Feasibility%20Report%20.1.pdf",
+      "bytes": 4809413,
+      "total": 47,
+      "pages": [
+        42,
+        43,
+        44
+      ],
+      "kind": "drawing",
+      "sha256": "8d2a020ac29d3039f419755c22d6bee422c0294c7bf8e2acf1228f9158b2b715",
+      "text_layer": true,
+      "group": "kent",
+      "known_project": false
+    },
+    "built35x6": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=2306261-ACE-XX-XX-DR-C-2001_Herns+Lane+Horizontal+Alignment.pdf&imageId=586170&isPlan=True&module=PLA&planId=576170&recordNumber=99845",
+      "bytes": 935584,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "66479c30f28f2be5d9a0d3621001a0ca977cfc85bd8af89c9eb8a6a11a0abd69",
+      "text_layer": true,
+      "group": "welwyn",
+      "known_project": false
+    },
+    "built35x9": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=2306261-ACE-XX-XX-DR-C-2002_Bericot+Way+Horizontal+Alignment.pdf&imageId=587461&isPlan=True&module=PLA&planId=577461&recordNumber=108527",
+      "bytes": 1166575,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "45dac1da1550ce3ecdf873f744aaba846702865921d643f426e2785d5bbd1ebc",
+      "text_layer": true,
+      "group": "welwyn",
+      "known_project": false
+    },
+    "built35x10": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=2306261-ACE-XX-XX-DR-C-2003_Halifax+Way+Horizontal+Alignment.pdf&imageId=587462&isPlan=True&module=PLA&planId=577462&recordNumber=108527",
+      "bytes": 1147470,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "27ab987d0e691490cf03204ad638b43864b8cecc4bb73e1987bb233c6e550455",
+      "text_layer": true,
+      "group": "welwyn",
+      "known_project": false
+    },
+    "built35x11": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=2306261-ACE-XX-XX-DR-C-1241_S278+Contours+and+Geometry+Plan.pdf&imageId=579348&isPlan=True&module=PLA&planId=569348&recordNumber=99845",
+      "bytes": 662155,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "334dedbb3345c922110047ef27c32b7c416cc06b6b9ea0e4b83758a483f2a7a3",
+      "text_layer": true,
+      "group": "welwyn",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "built35x0@42": {
+      "drawing_id_sha256": "65620c74ba152481b3d8fc51125df79cd946655271179a4567c40cd251c3f839",
+      "revision_sha256": "2842de9d43a98b535ed75b3176a95e9bb11fd5c7f04979b329a35f578f7e0ba2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "11400",
+          "centre": [
+            220,
+            290
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "13750",
+          "centre": [
+            220,
+            316
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2350",
+          "centre": [
+            276,
+            375
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "7165",
+          "centre": [
+            646,
+            315
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "9500",
+          "centre": [
+            646,
+            341
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2335",
+          "centre": [
+            685,
+            373
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            179,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "530",
+          "centre": [
+            209,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3750",
+          "centre": [
+            260,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            585,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "950",
+          "centre": [
+            620,
+            705
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "530",
+          "centre": [
+            567,
+            718
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1470",
+          "centre": [
+            591,
+            718
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "530",
+          "centre": [
+            615,
+            718
+          ]
+        }
+      ],
+      "note": "Kent ZF5 feasibility. Preliminary is checked and As Constructed is empty. Selected annotated lengths, widths and approximate clearances only. Exclude materials, step rise, scales, gradients and slab notes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "25d104fb76c3db20b5266677f745d97f7e8df76a4fa0b1eaaddfaa8ec9be376a",
+      "sheet_sha256": "b52cb923ea5d779bef47a38d7bdd4c99465f2f178a5ae574a9d9381c38c88728"
+    },
+    "built35x0@43": {
+      "drawing_id_sha256": "9a0635aaefae934648f5046b8cb56e4c4de0ae5af816d5ba007102448de8a65e",
+      "revision_sha256": "2842de9d43a98b535ed75b3176a95e9bb11fd5c7f04979b329a35f578f7e0ba2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "7580",
+          "centre": [
+            236,
+            313
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "7580",
+          "centre": [
+            641,
+            313
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4450",
+          "centre": [
+            277,
+            337
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4450",
+          "centre": [
+            682,
+            337
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1750",
+          "centre": [
+            278,
+            409
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1750",
+          "centre": [
+            682,
+            409
+          ]
+        }
+      ],
+      "note": "Kent ZF5 feasibility. Preliminary is checked and As Constructed is empty. Selected annotated lengths, widths and approximate clearances only. Exclude materials, step rise, scales, gradients and slab notes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3fc64dd80210d4076869d9672f0ab6c1df3165b92a6dc8c908fefb6059969bfa",
+      "sheet_sha256": "a8b3d3fde974a216aa328fa5e811c15a6c957798cde6fcafd3cc9797fd2c1c8b"
+    },
+    "built35x0@44": {
+      "drawing_id_sha256": "67303c73f76bdb6e7888e13774a3917b54e564421ec494558503bbfa4c4d08ad",
+      "revision_sha256": "2842de9d43a98b535ed75b3176a95e9bb11fd5c7f04979b329a35f578f7e0ba2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "12600",
+          "centre": [
+            485,
+            419
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2030",
+          "centre": [
+            491,
+            547
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2030",
+          "centre": [
+            643,
+            720
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            637,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "530",
+          "centre": [
+            661,
+            733
+          ]
+        }
+      ],
+      "note": "Kent ZF5 feasibility. Preliminary is checked and As Constructed is empty. Selected annotated lengths, widths and approximate clearances only. Exclude materials, step rise, scales, gradients and slab notes.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5ff330d3fe131776fe5272f1a110744836f86743091f9c9e73836e91a5682286",
+      "sheet_sha256": "79588b93d6c96f04836fae4eb5d2f49f10d09559052f97488fceef1f973fcf8d"
+    },
+    "built35x6@1": {
+      "drawing_id_sha256": "5b0b681c439c049310a744623e5bec171d6d670f4641b11c853eb69d9d04c86c",
+      "revision_sha256": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Welwyn. Highway alignment or contours. The instruction to record variances for a future as-built issue does not describe the issued drawing. Controls for status and decimal revisions. No dimension targets.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "891368200bf71c4e9b878a178377c7e115768a995396aa6a52ea4d6e3d02d294",
+      "sheet_sha256": "66479c30f28f2be5d9a0d3621001a0ca977cfc85bd8af89c9eb8a6a11a0abd69"
+    },
+    "built35x9@1": {
+      "drawing_id_sha256": "289526f356acc4c63a035de6e57ddec2f96ef75964b5e8bb008cf24e25835718",
+      "revision_sha256": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Welwyn. Highway alignment or contours. The instruction to record variances for a future as-built issue does not describe the issued drawing. Controls for status and decimal revisions. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c7a4dc93b5ede6630a1f04d38d4b4d803dbac9077afa94d24ee4e0c048516097",
+      "sheet_sha256": "45dac1da1550ce3ecdf873f744aaba846702865921d643f426e2785d5bbd1ebc"
+    },
+    "built35x10@1": {
+      "drawing_id_sha256": "004e8818e9c6381677ff2316cec6a6ecc0ff94d10154939a5ac0ec3c7f9fc4df",
+      "revision_sha256": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Welwyn. Highway alignment or contours. The instruction to record variances for a future as-built issue does not describe the issued drawing. Controls for status and decimal revisions. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dcf8c228a9535f69b1efd63b74b69547475c6bb7b079e04461264ab27973629e",
+      "sheet_sha256": "27ab987d0e691490cf03204ad638b43864b8cecc4bb73e1987bb233c6e550455"
+    },
+    "built35x11@1": {
+      "drawing_id_sha256": "33275c44ba16dbd544e2f31d7a7cbd14e97e2dbc34e565809f6fdfb9eba8bb0c",
+      "revision_sha256": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Welwyn. Highway alignment or contours. The instruction to record variances for a future as-built issue does not describe the issued drawing. Controls for status and decimal revisions. No dimension targets.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "024aabbcdd4d73980b13317308b79f1394a57de62efefe7b8d78b6e8e221fa85",
+      "sheet_sha256": "334dedbb3345c922110047ef27c32b7c416cc06b6b9ea0e4b83758a483f2a7a3"
+    }
+  }
+}

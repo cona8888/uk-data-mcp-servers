@@ -1,0 +1,1148 @@
+{
+  "files": {
+    "TR010044-000184": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000184-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_2-10_Engineering_Sections_Part_5.pdf",
+      "bytes": 43201581,
+      "total": 24,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "kind": "drawing",
+      "sha256": "95e198d42b6be9997e38efe51ca8c10e05e23f5ef0bc4d011f39037c6443dd3b",
+      "text_layer": true,
+      "group": "black_cat",
+      "known_project": true
+    },
+    "TR010032-005755": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005755-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20H%20%28overhead%20diversion%20routes%20and%20pylon%20general%20arrangement%29_v2.0_clean.pdf",
+      "bytes": 6417817,
+      "total": 31,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "kind": "drawing",
+      "sha256": "744b240335a20eb6d5fa72aa68cc59f64c591f3ec65438796be6c97b476bff28",
+      "text_layer": true,
+      "group": "crossing",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR010044-000184@3": {
+      "drawing_id_sha256": "f3b532f638f4019169f022918660f16efad0ec2db5268fbed1e884ea7400ca68",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "47b50b7572ed17915d5730bf7f0b8d197a70adb5784e28834f4996267bc5e14b",
+      "sheet_sha256": "3268d24ac80cb19616af9279320d2989b219c37add21fe0cd7adc884f4d48c70"
+    },
+    "TR010044-000184@4": {
+      "drawing_id_sha256": "b3fb2865fd5570b03e907016c057856add3ea0cc1dad198dce2cce126e5b55cd",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a5303ee24cef49e3ef029e15df7ce1a3d3140454a37273889cdb08ebd012e766",
+      "sheet_sha256": "ec59e36e12a057dbd35519c1c70f051fce65f748f61ff7971d54da18554dc8ca"
+    },
+    "TR010044-000184@5": {
+      "drawing_id_sha256": "f72af3b058289a34a4629d66fa657bcfc76c7f2beb06ef137dab50f210138486",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d98e44abfbb16aadb74e8d7a269504469a3008d4fd891fe1cda33b846d9bcf1b",
+      "sheet_sha256": "2e77b76c5ff686e48e638c4fc08e423b324734056d7b3af791955c0fc80f8353"
+    },
+    "TR010044-000184@6": {
+      "drawing_id_sha256": "256863635a9d5d46fd808e6e6ff38bd51ad0aee4ec0e1781b83bc385d16693d5",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8caaa92b99ea78e52a602ffc29e4371994a1dd01868e38167600273af5e4b41",
+      "sheet_sha256": "1c8b16130662954af648a343863eca3a157f14706aa20fc53e552a8a8236dd28"
+    },
+    "TR010044-000184@7": {
+      "drawing_id_sha256": "a4ed5581ac4fd49085802b39a3e061dd8c057a9ad422894e0fc5d614fccb633e",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5559961dd0d53e797f445f3dac65cad7373b529be3e78a7d208ad86f1608842f",
+      "sheet_sha256": "f3a47b630b8cb7fc41c35ea67d0ba6b6d7a0e135b0f80941c660e5464e11cd6b"
+    },
+    "TR010044-000184@8": {
+      "drawing_id_sha256": "2ef4ceca1f4c0624c6eb18571a17e5c06dc58e3304d5d966d68fae8fd71a2c7d",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c3d40fc47d358379bd30b65be767fe0fc3f938568b1e6c2f10790f139c20c77",
+      "sheet_sha256": "ddacf11817def82134884efcde9c484663046934d65325d3c20a76fb416c80ce"
+    },
+    "TR010044-000184@9": {
+      "drawing_id_sha256": "f1dfc24b962c0c3b167cb4611a2c805f79d9b917d07be62f595374c2efb3f8e1",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c401b72585a153bc9dc2ca8cfd3d838be450fc1f1d4ce1dc9b81c35178ad646d",
+      "sheet_sha256": "710159e470895141115ebb38f799e3e44a5e1c1b76bcc81b36b38c5ef7c9d80e"
+    },
+    "TR010044-000184@10": {
+      "drawing_id_sha256": "c19eeaa53b60b04beb5b12c0cbfcc25d12541bd2aba21c05f15997fabeb3677a",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4f5185d59cbde29b8a3476630844b101f8f2cd2080b47454cbda6d0755786867",
+      "sheet_sha256": "93e406b28b25e618719fc042e83f60609795cb578d66cebb0997a252263bed3c"
+    },
+    "TR010044-000184@11": {
+      "drawing_id_sha256": "9ace186827b07e7cac28964bef1cf8ab196adfacc866298cd7c44b1cda89a103",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8643e310a75908c06c86a27bf47f8d426df04684430986808d1a6a2a9622841f",
+      "sheet_sha256": "08332434bea01ec9d34a6a15a00458811c45ad851343eb71fad117fc44856c7f"
+    },
+    "TR010044-000184@12": {
+      "drawing_id_sha256": "d123d2b4940a8d7764f2348dad0749cd6df951acb4ee4657e44fecc524476ae1",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c221a97e57e6e354a2b3851ff51daef780875677c42cc66feb8cfaacff02e0e9",
+      "sheet_sha256": "b72354fc4276e8b569410c8d20dc225cac5359c24ae5f2438e78b1b5fbed8dfa"
+    },
+    "TR010044-000184@13": {
+      "drawing_id_sha256": "f8e602a0e00c24c01566754d122c5f49fce61abea0d3d5bc1995b0c2a5f23519",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8fe29bebece7e06d5fbc8d3332c4d7cfe6fa9e5b299c0431a9e390e7752a4260",
+      "sheet_sha256": "27a3d1e214a1a158e29358b508b7d3ca52ee9fa1de962eb35798dd23968a13af"
+    },
+    "TR010044-000184@14": {
+      "drawing_id_sha256": "2c49bd54244354a129cef9e0dea0d2611869c596a030608ad2f6c866fefe8102",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a206c098dd17437341f9db2c73f15b383668a1e5d96b4cab27846de21110bbd2",
+      "sheet_sha256": "d1e5bc1ebe65102eb2f7c10ab423f27db4a60f7654583624399cf7b0f5505cfa"
+    },
+    "TR010044-000184@15": {
+      "drawing_id_sha256": "7b3eb96d2f9b4510fbfd5e86b5c08ab9ecf28330feb871372940bc00610592de",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cce059141da776c79954361ff594eb06129024d5ef009fd5c402760fef13b420",
+      "sheet_sha256": "afbda4fa0062ece5ba22916d9f8260305ff03cadeac183402746ff97d1b2fe1d"
+    },
+    "TR010044-000184@16": {
+      "drawing_id_sha256": "efb4aa24299666b73aba607935f8ae6e0ef2457cfbe193d16bed318dcf1aff37",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cd800971a8c1473fa6c98da89fd9168e5863b83174bf5215ed08530ab16108da",
+      "sheet_sha256": "cfb9f5dde47d1bcde80a8148455b4e7e2e694245e54c20b210775cd0232f3ce3"
+    },
+    "TR010044-000184@17": {
+      "drawing_id_sha256": "d7b7b92cb34464e5db1d1d35c409dd8a322cf027000b638a37adf56f94fbaf32",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bfb542e37fb009af1828084ebfc144848374ed9e86cd80f55bccda929c384b56",
+      "sheet_sha256": "ff7a8f71c965d865b139180ce79a30aee2f68ca1dddbd75fbe40ffc744be6acc"
+    },
+    "TR010044-000184@18": {
+      "drawing_id_sha256": "d6c53f64e8312cb2224ccd976d9e9393192af821ff09e4dd05767273f8d3bd41",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5b9ace1b660c7daa1dff8b248811bc42574b0ff5f9d7d244740911523a74ffae",
+      "sheet_sha256": "36ad4effce75cd08c09f98e5ed2b546952a37329c24d67b687cda6d49bf32d55"
+    },
+    "TR010044-000184@19": {
+      "drawing_id_sha256": "14e00a66df7bae5c59cb95f5a5c733436c5fdcdb2ec9769f8804220da36ef1a9",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "20ceb74bcf40cf760f3c60bb42053a6d23991fb006291ef30c30894b294497ff",
+      "sheet_sha256": "fd70e533ab2e36e5673ceb837b45178f130e549b956b530f5ff7d37ea32d0c53"
+    },
+    "TR010044-000184@20": {
+      "drawing_id_sha256": "0638e01f34859daec14a01d85b012862ccc47dbab6a32acda5b3f72417161d65",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f2285efa3ef28515f50d5b1bd831245ac68eb21892626acf9bb0d042ec883048",
+      "sheet_sha256": "ef67d081a1fd57acca57a4c26593104a47ff9273302f1186d2716d5267fae943"
+    },
+    "TR010044-000184@21": {
+      "drawing_id_sha256": "fcfeec4c165f3043e41a496fecdf5d12fd7eb1e96e0a1908cb8e5491c36bc821",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f5968ab215635070de0a743d71e4ba5b8ddfcae00cb7b53f455711f1fe6683fc",
+      "sheet_sha256": "03977ee76086eed58cc7c78e138a8cd679bb8767f6b1c98d33ef5de94071fb86"
+    },
+    "TR010044-000184@22": {
+      "drawing_id_sha256": "b001678cc518022847f883e250960fd4c454b28149603dfdbb2eef742ae1797e",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2ffe62a79f8c8f9976864622fc0d526886a5f4885c448dc2da558ca6c60d1e79",
+      "sheet_sha256": "a9dbc8d50d07b7e39962b25cfb35d22faf250b1f63e68cf8d85c5e735cf7929d"
+    },
+    "TR010044-000184@23": {
+      "drawing_id_sha256": "2caca46d2657cead334fd60d8cd74de6c0cb639fe4d4b07f1db6f923f4cf9196",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3977fbb3856829aa7d73a67829f2611b0a5f044180ed7b528fd3fc2947f47686",
+      "sheet_sha256": "eb4889e10bf23a9b188707f2307970c9a66d793d97bb3970c85121ecbfda11d4"
+    },
+    "TR010044-000184@24": {
+      "drawing_id_sha256": "55381618ad8007ec606fa988c2745b8e66e06f6f71e6491232226238d48a6d34",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 Black Cat to Caxton Gibbet. Plan and profile plates. Title and status controls. No selected dimension targets. Exclude offsets, densely overprinted map annotations, levels, chainage, plan references and directions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b1132c0b1efe01d45027ed525eb9072d23975b498864de97bcdb8d71d5b4f717",
+      "sheet_sha256": "dcbc07086be8f14ee787431f964dba17b11ea67d467f0ef838d8a1343230bfa9"
+    },
+    "TR010032-005755@17": {
+      "drawing_id_sha256": "dfb5111a3480723a935df5a2a137327db1f419064a7678f16624b3c4a335c0b0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6a797761fbdc44bd9b9f3d2bde5ac217c3463234e34f59e678b8b50b6ef47752",
+      "sheet_sha256": "7fef0426834dbf8ff0a525a2096144571befd8c55f892feefe7d2e2b441f2079"
+    },
+    "TR010032-005755@18": {
+      "drawing_id_sha256": "bbe46d2a15cb43cc39e8009965b4f21623625519b6d3609584e2fd170525a7a0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "49600",
+          "centre": [
+            74,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51300",
+          "centre": [
+            255,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51300",
+          "centre": [
+            313,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48800",
+          "centre": [
+            496,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48800",
+          "centre": [
+            553,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "45300",
+          "centre": [
+            663,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "45300",
+          "centre": [
+            719,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48700",
+          "centre": [
+            866,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "73500",
+          "centre": [
+            323,
+            385
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "58200",
+          "centre": [
+            506,
+            385
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48700",
+          "centre": [
+            75,
+            386
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "29e03617576032681958419e82ed6fdfc45689f2404a35a0ade9f2b8290a694f",
+      "sheet_sha256": "318eb0d3157aa7d8963d54304f3b72e134f791603c90e86ee74801063fa91acd"
+    },
+    "TR010032-005755@19": {
+      "drawing_id_sha256": "fd73ef94080ccfe3dd18166096d5e75433ac6ed5e598921f52cbe9c9087cd746",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "51300",
+          "centre": [
+            339,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "50200",
+          "centre": [
+            71,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            142,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            198,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51800",
+          "centre": [
+            532,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51800",
+          "centre": [
+            589,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51800",
+          "centre": [
+            716,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48900",
+          "centre": [
+            272,
+            385
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "57400",
+          "centre": [
+            484,
+            385
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "44000",
+          "centre": [
+            714,
+            385
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51800",
+          "centre": [
+            71,
+            386
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "42900",
+          "centre": [
+            917,
+            386
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "19f276bfaa7f66ea6230a158d4930557ed9441c041b1c3c364853a3b646a31dd",
+      "sheet_sha256": "aa9389229f88803b5e44fa78ee45a59aabeaca58ded3ec20f3b353ee26397201"
+    },
+    "TR010032-005755@20": {
+      "drawing_id_sha256": "6ba19d19d468c40b3b5fd7a5784904048ff800db6fa03da7ca8b217efd2243b2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "41600",
+          "centre": [
+            271,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "52600",
+          "centre": [
+            492,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48900",
+          "centre": [
+            709,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43400",
+          "centre": [
+            951,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "42900",
+          "centre": [
+            71,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43400",
+          "centre": [
+            71,
+            347
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "50100",
+          "centre": [
+            539,
+            347
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "47500",
+          "centre": [
+            291,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "47500",
+          "centre": [
+            347,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            707,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            71,
+            618
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48200",
+          "centre": [
+            305,
+            618
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dccef3afd2310233edcbd6bed50580d23464762e078d470479e596ab78941e91",
+      "sheet_sha256": "d4647455ca161c5fd643760ea2b8efe306e60b3b0bb51960d1280afee11aabcf"
+    },
+    "TR010032-005755@21": {
+      "drawing_id_sha256": "1c7e81ce04535f31504395993f866d60027840583347ed99555baf6a0adfa47b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "46400",
+          "centre": [
+            272,
+            78
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48200",
+          "centre": [
+            71,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43800",
+          "centre": [
+            765,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "53700",
+          "centre": [
+            485,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "50100",
+          "centre": [
+            618,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43800",
+          "centre": [
+            71,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43800",
+          "centre": [
+            253,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43800",
+          "centre": [
+            308,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "41600",
+          "centre": [
+            504,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "47700",
+          "centre": [
+            680,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43400",
+          "centre": [
+            71,
+            616
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "57400",
+          "centre": [
+            327,
+            616
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "43400",
+          "centre": [
+            481,
+            616
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "60fc16b42bb2128e59608ce37ace4ef492d3ecb61780f897b7ac32489f34f82a",
+      "sheet_sha256": "5c38ca42427d2ee435eff3f1fcfa9769454f2f3007cfb317b70c3b2b2da4d6e9"
+    },
+    "TR010032-005755@22": {
+      "drawing_id_sha256": "20dcf5d0abf951de8f2d9d15ddfc0a4508ef5e707608f712ab1b4abb00b15699",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "42900",
+          "centre": [
+            71,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "46500",
+          "centre": [
+            290,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "46500",
+          "centre": [
+            509,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "44000",
+          "centre": [
+            721,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "44000",
+          "centre": [
+            944,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48200",
+          "centre": [
+            300,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "48200",
+          "centre": [
+            357,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            603,
+            349
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "44000",
+          "centre": [
+            71,
+            353
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "51100",
+          "centre": [
+            71,
+            618
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "47500",
+          "centre": [
+            477,
+            618
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "57400",
+          "centre": [
+            273,
+            622
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "09d3e7b414eda8b0b64d40df66dd21512545c346aa311372f17c17809ed0e486",
+      "sheet_sha256": "31400eb2c791909ccbb08423add30d0fd534a54e07b2cb17b12f6fdbeb45afa9"
+    },
+    "TR010032-005755@23": {
+      "drawing_id_sha256": "27d8da0707754fd7b1b02598d28515833954a79ff506d48c6e934bb67107cda7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "47500",
+          "centre": [
+            71,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "56500",
+          "centre": [
+            515,
+            79
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "57500",
+          "centre": [
+            206,
+            84
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "56500",
+          "centre": [
+            71,
+            386
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "39200",
+          "centre": [
+            697,
+            386
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "46500",
+          "centre": [
+            289,
+            391
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "44000",
+          "centre": [
+            509,
+            391
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5c8a89a37b65ff76fac3749e2bbd971e9f5f340df07708b33aabebba9f6e917b",
+      "sheet_sha256": "e03cbce6145948ab6cfe5e52807f2b1d1f0025097e9a0eca8b2fcee8de054ddd"
+    },
+    "TR010032-005755@24": {
+      "drawing_id_sha256": "22a7d083d862bbd78c7e888669c80646eb3d0d6e23a829c3aea5f40d4b862451",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ba50bc5e11e065e2ac60ba5d918930cf69954e8284c4e8696fab5e2bfee8af2",
+      "sheet_sha256": "10f0b2e9b1031d9bece33c68668c711ea412ad2c141254f68c4e5f95f34b3f0f"
+    },
+    "TR010032-005755@25": {
+      "drawing_id_sha256": "95acd57fcc53d9be740339cdb2251f11c03a56181d57e1611eb7ea55611f555b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b7a58bf5f18fba819ebd7d4c60dd52b8ad5bc0e94cb799066857f26a06f57797",
+      "sheet_sha256": "558730cc54438c2552018287079071aca6fff53310128297df08fd30ca4a9f20"
+    },
+    "TR010032-005755@26": {
+      "drawing_id_sha256": "3a4426dba9dfe0b37b28c5620fe21db3f0068f2ef3ff7afc5689861915d29ca8",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4233e55c0530fb16dda00f714adc8e8ce69769f7cbb3b79acf454892e5498ac9",
+      "sheet_sha256": "19ab964dbf355a7fc21f76ffce56a7124adda19b497294439703873c6ca76a0e"
+    },
+    "TR010032-005755@27": {
+      "drawing_id_sha256": "87bab994cc56d60378bafbef7e0af68b1f0f479d0b0c19738e3e1d359932778a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "320681966301f46676ddaf9cd5b091da338e260fed43a9e6de735f5bc2c71e3b",
+      "sheet_sha256": "df20b9bead3573440e981b96f0b0012939892e3c6a4b348452eef4df58e7a0af"
+    },
+    "TR010032-005755@28": {
+      "drawing_id_sha256": "b276aa86f8f3f3bcceb844c1f285672a7be65e02345bf90aedfa4cb40b7b16e7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ccc3a7787d50bda6687ced575dab7374c4bb7f8b863d967fc7f51288c56ef945",
+      "sheet_sha256": "b7bfff9d4460ef9106860202a0c336bf8b464fe6fef33d210ca3c11cd9ebd51e"
+    },
+    "TR010032-005755@29": {
+      "drawing_id_sha256": "be51082bc8eb93a5360c09d0da3c08c356bf260168156581dda329045a8f14ed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c83d677f95f022e16639cd32c600953ab686e8a7ddb0bd3e664f5738c6443fe5",
+      "sheet_sha256": "de7b572885ddd782d7694bab50b286b4f9266d53433263b9e7c4cb034e9cfea9"
+    },
+    "TR010032-005755@30": {
+      "drawing_id_sha256": "092f41b365de80960c613976488e5182ac41585c267c00caee33aeee26c0912b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Overhead diversion. Use title cell including trailing underscore in location. On six profile sheets score pylon heights printed in metres as defined by the legend. Keep repeated locations on separate profiles. Exclude coordinates, sag, wire spacing and section lengths. Other pages for title and status.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "73983cea214c50bb3e827e0a9d5aac032342b16d50a8855ec1641b1ae8e8a48d",
+      "sheet_sha256": "54768fb9c75d61af99739dc9332efde91c9edabf5fb5114b5361fcaebae1e9b5"
+    }
+  }
+}

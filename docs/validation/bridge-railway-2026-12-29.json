@@ -1,0 +1,438 @@
+{
+  "files": {
+    "own7-2": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/a65f0fca-7df2-4517-b98d-aa32a244d4e8",
+      "bytes": 696148,
+      "total": 5,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "9e7a1a23549f3beba7c9c7f71e6ec016d50ae4dd5e279c87e0a256f06a03f9c7",
+      "text_layer": false,
+      "group": "estate",
+      "known_project": false
+    },
+    "own7-3": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/db4bf68a-6e13-43fa-9628-74ad78c1cae3",
+      "bytes": 815148,
+      "total": 6,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "sha256": "bd05a90d2dd15ceda5090a9354ae0077599adea0df733042401f4bcf4ec0f835",
+      "text_layer": false,
+      "group": "estate",
+      "known_project": false
+    },
+    "own7-4": {
+      "url": "https://nationalhighways.disclosurelog.co.uk/documents/1c2b6f62-9f7f-4533-ba34-e71c82c494db",
+      "bytes": 1463435,
+      "total": 11,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "43ad237cccb7edb18f46955cfaa1155e0b30b7257ac07ed7b8f11e737ced9671",
+      "text_layer": false,
+      "group": "estate",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "own7-2@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "14d0ece8166732beec5df01a78c4b8dd68f5bd8a93b2c179efe473d9dba4b995",
+      "sheet_sha256": "fffd548af17fbcbb0aba45c23c6618bdaf3812c1af3fbed7e95d2e39128aa617"
+    },
+    "own7-2@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "1b3eec8745715f8b0e9b400fa20ac5517ff07ed9871c147cff1d94fa41344946",
+      "sheet_sha256": "5f78c490cca0515e7c776091bc1c05030b8f59f09965b2180d1ad54a3dd1372c"
+    },
+    "own7-2@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "8e9ba6797d9231501e8c552ed8727f640be8217b2c4ba7890230c7593454b56c",
+      "sheet_sha256": "7c4feee483b4c6fc8a5976ab888be10776927b9953dc7fcfd022f43f64c8f4a4"
+    },
+    "own7-2@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2801
+      ],
+      "text_layer": false,
+      "render_sha256": "b155f684fa583b90bf1c0c5331c9df63115c3d68563ac17abf5f445a40358964",
+      "sheet_sha256": "df23576a503a953f8d98bd19b70c8b48475527e76b16bdd6b9e918dd36a62015"
+    },
+    "own7-2@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "81e86ac0edd6316aedbe408326d63b81b2f2a3d1b364aa86a25ff4d80985d9c6",
+      "sheet_sha256": "55bcfacb1ffd922b25dc501b65468bcf0189b5cf418e49caf46a286298abdff7"
+    },
+    "own7-3@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "0d28ef9461fb06a31701514bc4c885910ec9d431dab3efd06a16af9902d4f262",
+      "sheet_sha256": "66f446005f97f084f5b749553283082ec75e9a843040f7c0df5b1a8315e9d8ce"
+    },
+    "own7-3@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "487b99cdad602a4dc5595ecfd0504cc9c52426e5c04f7c6f5000bef5ebf21a68",
+      "sheet_sha256": "a7416fbcf4179edbb4db651f7e2b63322e540008c695584ea4993cc6f05f7f06"
+    },
+    "own7-3@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "f88e5edb74f077c9213d92ebe4044f2b46b87146f2d10907ace0899f9cc4de92",
+      "sheet_sha256": "c4ce279a3368adf0e742caeb65c8ac93ebd7685ee046998cb791d94f08279119"
+    },
+    "own7-3@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "c5bb4d46dc4e1e6d3e949dd59507d62b1aa76170cfb3bc379c043a3e4455a3fb",
+      "sheet_sha256": "d847155fe79d46af5b52d0056691a553b0559b520da52bae938109128402005f"
+    },
+    "own7-3@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "b434e8a2b4055c94fbe7e22577285db30b7391837ea9465ec07073b3a0d11036",
+      "sheet_sha256": "678de2cb91d0b1019666950b7f1ddbd03a186d4975841afa9ba621d52208a75f"
+    },
+    "own7-3@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "79cb4e05481b74c97e632ec6b7857dcc6969c50625ee7799a274f79f7512496b",
+      "sheet_sha256": "3936f369c434ea52384dcdec2408e48f082724c113e3e55721d65d3c361f719a"
+    },
+    "own7-4@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "a70b6e540c8a0098c2707d7e43f316fb086b005e73301d4ea276b0ba4ed04c70",
+      "sheet_sha256": "117d00d5d43738aa739d03135ff2a0fd6a13a6cf7b68974a26c8e753e142cd71"
+    },
+    "own7-4@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "42f25770482c95fe1b2006c343af4b6974f0537fcd374eaa439b2613381865a8",
+      "sheet_sha256": "3c3eaa4365a77f86974863e77bc7da1fda431aaaee593698b65b6e313a74878b"
+    },
+    "own7-4@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "655dfe9a464a8ab0901dee10a9ae74d3d3405892ef958e412ec6073199f9f7fb",
+      "sheet_sha256": "3ec777be921cf5a358634555948a2f8422dc97acd2f1b5d6d87f6f645fc90d1d"
+    },
+    "own7-4@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "dfffbece107ca2eb92cd5bd74ceed4f7aab4c6ff8e0ef934fcf8e8241d547d02",
+      "sheet_sha256": "b27e05b897b5edde8ec913902c5c6bac141fd7347a93fc2906f006b9cf474c99"
+    },
+    "own7-4@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "307caeba8c9bbd726127565fddbc99ef9580d29d4ff236a6005cc19bf20ad64f",
+      "sheet_sha256": "325adf975babe901ad13bb3f5167fe022c050251135f4f1fd1449e6b58ff354b"
+    },
+    "own7-4@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "e8e9fb7175e079ab2ecbe0b91d6f2575818437dc46fac3ae5c0975b2acdc833b",
+      "sheet_sha256": "04f7f9a881f35ea76776ee102c813b02c7250d1ba07e54c292816c714d686b04"
+    },
+    "own7-4@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "e92b46c21c5895334d126c54c9dd0b643954475d5328f4b5b7a15810e030e63a",
+      "sheet_sha256": "00b186403f6aa04ff5aaf0d7e6b1bf6cb94786d8fae9f07dfa636211a9db0f4e"
+    },
+    "own7-4@8": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "15b22ade6803aadda34b8e8a970103b3d6b3c45fb9d9d336aab92dc823652c78",
+      "sheet_sha256": "92c868462d679aae69dda1edfecf3b9d3145375cb39ddace42bd37c3c6e6941e"
+    },
+    "own7-4@9": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "2d652158e06033b5ce6b40fb7f9c107533277a9dd198d3dfabe026df51f3bae3",
+      "sheet_sha256": "6bb03da5b0d2198ff13c67f2adb2fd2bb0f68cb9d68ae87c45663ca95d288930"
+    },
+    "own7-4@10": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "25ab9f9d846b741adf81ca04027be854706057a809bd2e3d851f96d1cb8bf49e",
+      "sheet_sha256": "f90221d04d10a9880f3666110838837234725c43f52ccbdf92e25da10596a33a"
+    },
+    "own7-4@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "National Highways Historic Railways Estate. Scanned archive. Control for spurious status and modern title claims. Exclude sheet and archive references, manuscript numbers and all dimensions.",
+      "scan": true,
+      "imperial": true,
+      "size": [
+        4200,
+        2800
+      ],
+      "text_layer": false,
+      "render_sha256": "2600b38c721ffea75667acf67755abe887abdcef21984e998ee98fa4bac4f85a",
+      "sheet_sha256": "a6fa168f0269cabf15bad0938808261a36fbfb33feae5b4640c127d18f1963b6"
+    }
+  }
+}

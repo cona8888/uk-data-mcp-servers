@@ -1,0 +1,1112 @@
+{
+  "files": {
+    "depth0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010012-002067-SZC_Bk6_ES_V6_Ch2_Description_of_Sizewell_Link_Road_App2A_Part_2_of_2.pdf",
+      "bytes": 48649909,
+      "total": 22,
+      "pages": [
+        15,
+        17,
+        18
+      ],
+      "kind": "drawing",
+      "sha256": "b2e01f89fd5b3b4879f444f2eed1002f5b65105a81e90e8efb348ccb7c24c9ad",
+      "text_layer": true,
+      "group": "link_road",
+      "known_project": true
+    },
+    "depth6": {
+      "url": "https://www.warrington.gov.uk/sites/default/files/2019-09/outline_business_case_-_appendix_k_-_scheme_costs_report_-_part_4_of_4.pdf",
+      "bytes": 8457320,
+      "total": 34,
+      "pages": [
+        1,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "8bb561a69fcb6ccbf33addd6e5cbcf89126a08588206a561199236534cd07df2",
+      "text_layer": true,
+      "group": "warrington",
+      "known_project": true
+    },
+    "depth9": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-000501-6.25%20ES%20Volume%204%20Appendix%2017.1%20FRA%20App%20O%20part%202%20%28Part%2015%20of%2017%29.pdf",
+      "bytes": 19626978,
+      "total": 29,
+      "pages": [
+        26,
+        27,
+        29
+      ],
+      "kind": "drawing",
+      "sha256": "2da6d05a8cd8f375d4b87a35f4cd8981f4cdea32faef2ccb9b0813980f6ef5f1",
+      "text_layer": true,
+      "group": "portishead_line",
+      "known_project": true
+    },
+    "civil9": {
+      "url": "https://www.infrastructure-ni.gov.uk/sites/default/files/publications/infrastructure/DFI%202023-0051%20-%20IR%20Attachment.PDF",
+      "bytes": 1762557,
+      "total": 10,
+      "pages": [
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "d076815872d62d8408bba82eeb8d6f591a3088de04349eb1dd4d85cac81974f7",
+      "text_layer": true,
+      "group": "dfi",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "depth0@15": {
+      "drawing_id_sha256": "03fa18c24f1cd7b7bec2747709e0e718b21f669ce8dfc095e8c98d49c91e58d7",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "44000",
+          "centre": [
+            431,
+            487
+          ]
+        }
+      ],
+      "note": "Sizewell Link Road. Proposed bridge. Retain clear and skew qualifiers. Score span, road section width chain, minimum height, slab depth and five girder spacings. Ignore chainages and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ccd81a807f35cd8539eceb0d0f521b868ee2c4188fbca5c17481a501b4680d8c",
+      "sheet_sha256": "73e42df52b437e7debf0feee097bf6f3b9712803c3f292324d2e6aa0f0edd459"
+    },
+    "depth0@17": {
+      "drawing_id_sha256": "e3119692a55fc78fd074e3dd4c2544d6455f309a41ccbff48d2df6e2f43c07e2",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "50000",
+          "centre": [
+            400,
+            610
+          ]
+        }
+      ],
+      "note": "Sizewell Link Road. Proposed bridge. Retain clear and skew qualifiers. Score span, road section width chain, minimum height, slab depth and five girder spacings. Ignore chainages and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e8cd993661321d6ab92e1c66ab18f94142ba05c7f59c5c6e270e366e8b299c18",
+      "sheet_sha256": "3b55b54d556df73f8017dfa575dee6bec6517e17b22bcd0afc04a256ef14cec8"
+    },
+    "depth0@18": {
+      "drawing_id_sha256": "18b8c1bb0ad9256d7ad9a2f78a320556efe13b34ea30d56e01e4e2cc0eaab086",
+      "revision_sha256": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            301,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            343,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            540,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            582,
+            119
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            266,
+            130
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            618,
+            131
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            423,
+            132
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            285,
+            195
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "250",
+          "centre": [
+            649,
+            238
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            323,
+            287
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            382,
+            287
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            442,
+            287
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            501,
+            287
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "2500",
+          "centre": [
+            561,
+            287
+          ]
+        }
+      ],
+      "note": "Sizewell Link Road. Proposed bridge. Retain clear and skew qualifiers. Score span, road section width chain, minimum height, slab depth and five girder spacings. Ignore chainages and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ac6bbc8567a86a63bf43aa2a0965a4ce2fca61bd633f2d8b93eab9bbc33dd1ea",
+      "sheet_sha256": "c22219181631ac5632fc862798d348154fae844f0a25953da08a89a226d1ee36"
+    },
+    "depth6@1": {
+      "drawing_id_sha256": "6458839fadc48e8595d7067c14ca95629ffce156271c19f87c2838e9ecc9e14c",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "13600",
+          "centre": [
+            598,
+            77
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13600",
+          "centre": [
+            695,
+            77
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "14000",
+          "centre": [
+            551,
+            276
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13000",
+          "centre": [
+            163,
+            538
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "16000",
+          "centre": [
+            167,
+            779
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            696,
+            156
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            598,
+            159
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            183,
+            610
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5800",
+          "centre": [
+            163,
+            614
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            157,
+            854
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            374,
+            112
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            238,
+            522
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            347,
+            557
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            652,
+            565
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            66,
+            789
+          ]
+        }
+      ],
+      "note": "Warrington. Preliminary scheme. Approximate clear spans, minimum clearances, section widths, heights, surfacing, slab thickness and repeated beam spacings. Read P from Rev. Two canal clearances use different datums. Exclude transitions, levels and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "91c59a8d1caa69ea4a56c1b2a1ae075061ad3f4cb19c7d67feaf00f03ef0c380",
+      "sheet_sha256": "eed62ec83d7d6bb866f569b0fae58c91c01c6e9e7552c7f2297c45b5e8f28cd3"
+    },
+    "depth6@3": {
+      "drawing_id_sha256": "bc000ef83c9585c6ec89b1150a60b07527aab607c2622368ee930c9486033215",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "15000",
+          "centre": [
+            589,
+            391
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            516,
+            402
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            577,
+            402
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            645,
+            402
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            618,
+            428
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            617,
+            436
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            488,
+            454
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            518,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            532,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            546,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            561,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            575,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            589,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            603,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            618,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            632,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            646,
+            487
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            661,
+            487
+          ]
+        }
+      ],
+      "note": "Warrington. Preliminary scheme. Approximate clear spans, minimum clearances, section widths, heights, surfacing, slab thickness and repeated beam spacings. Read P from Rev. Two canal clearances use different datums. Exclude transitions, levels and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8f55906480b5ef563f0a98e14f885a86f82cbcb4bdfb0d24e23e23dfc5503b8e",
+      "sheet_sha256": "fa258b445b883c361a99b9125d39b234121844761daa9e1547580f171454d1a9"
+    },
+    "depth6@4": {
+      "drawing_id_sha256": "790f333c13e42879d30fa45683baf046c6e049b63c38a925fc424ebc03d88807",
+      "revision_sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "14300",
+          "centre": [
+            622,
+            230
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            551,
+            240
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            610,
+            240
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            675,
+            240
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "125",
+          "centre": [
+            649,
+            266
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "200",
+          "centre": [
+            649,
+            274
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "15400",
+          "centre": [
+            392,
+            598
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1400",
+          "centre": [
+            512,
+            605
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            421,
+            727
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2400",
+          "centre": [
+            390,
+            740
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            553,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            567,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            580,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            594,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            608,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            622,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            636,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            649,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            663,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            677,
+            323
+          ]
+        },
+        {
+          "kind": "spacing",
+          "value_mm": "1200",
+          "centre": [
+            691,
+            323
+          ]
+        }
+      ],
+      "note": "Warrington. Preliminary scheme. Approximate clear spans, minimum clearances, section widths, heights, surfacing, slab thickness and repeated beam spacings. Read P from Rev. Two canal clearances use different datums. Exclude transitions, levels and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7e91519b5f0130273080e0e038a937677727b5b7f40a729a957325b84c1eb827",
+      "sheet_sha256": "f6bf8bd7b5bcca4127733c980285ed6cd33780d8f2d2546a99f2cdefcf30027a"
+    },
+    "depth9@26": {
+      "drawing_id_sha256": "db0517b9281ff82a67c5c488a0e454a412bd0b6e91a24988bb0fad1b622ca35b",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "10909",
+          "centre": [
+            421,
+            699
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            377,
+            769
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4500",
+          "centre": [
+            453,
+            769
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5535",
+          "centre": [
+            419,
+            822
+          ]
+        }
+      ],
+      "note": "Portishead line. Different plan, elevation and section views. Selected bearing span, minimum lateral and vertical clearances, ramp and landing lengths, clear and overall widths, handrail and parapet heights. Preserve tolerance and note references.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "65f35e1f6a29c13d406ebe36f0754f90e039146d7bcdc2d70547287a019620c8",
+      "sheet_sha256": "9e2f47468701da7a8f2828380f5d2a510025483582a96917c6ebf40acb199c1f"
+    },
+    "depth9@27": {
+      "drawing_id_sha256": "abffab8bf9035d4815e3b55834e5c58b8814b3e47308c8e4a0e29f3d0b40bcf0",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "2000",
+          "centre": [
+            441,
+            96
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "6000",
+          "centre": [
+            465,
+            96
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "2000",
+          "centre": [
+            396,
+            438
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "6000",
+          "centre": [
+            420,
+            438
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            396,
+            736
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            388,
+            754
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            653,
+            782
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            645,
+            794
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1850",
+          "centre": [
+            479,
+            825
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1247",
+          "centre": [
+            727,
+            841
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "950",
+          "centre": [
+            698,
+            854
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "950",
+          "centre": [
+            336,
+            855
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "525",
+          "centre": [
+            706,
+            868
+          ]
+        }
+      ],
+      "note": "Portishead line. Different plan, elevation and section views. Selected bearing span, minimum lateral and vertical clearances, ramp and landing lengths, clear and overall widths, handrail and parapet heights. Preserve tolerance and note references.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "703863f79b2916b830ca87254407095d5fa6e896fffeb98534eb980704a4b40d",
+      "sheet_sha256": "40df1b7b3fb11433a637b337db30c171352c3da99a6a76715e851fb09fff6073"
+    },
+    "depth9@29": {
+      "drawing_id_sha256": "e0ad0012dd81daa3d8cc7ac5ac3d8fc93654bf0d6ce0943f325d75456d2736c1",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4600",
+          "centre": [
+            640,
+            301
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            574,
+            426
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            705,
+            426
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "10000",
+          "centre": [
+            305,
+            919
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1100",
+          "centre": [
+            199,
+            905
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1950",
+          "centre": [
+            236,
+            905
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1950",
+          "centre": [
+            282,
+            905
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1950",
+          "centre": [
+            328,
+            905
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1950",
+          "centre": [
+            375,
+            905
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "1100",
+          "centre": [
+            411,
+            905
+          ]
+        }
+      ],
+      "note": "Portishead line. Existing bridge profile and structure. Selected opening and footing widths in Section B and lower horizontal length chain in elevation. Exclude levels, wall thickness and minimum depths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "809f8c3c7937e6cdf8c70b1bc7fd71e559933c9bf07f1d725eaeef4237513850",
+      "sheet_sha256": "ad76f638199d8ba78ad7d32c74d8c455b700e5b57f0b82ea8cb6fc8b0344e52f"
+    },
+    "civil9@10": {
+      "drawing_id_sha256": "2f2f5ddb50fdf2e671074e2ca4665695c016d87e571aafd9fe15feab5ed7449c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "435",
+          "centre": [
+            161,
+            114
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            161,
+            226
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "915",
+          "centre": [
+            111,
+            414
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "915",
+          "centre": [
+            166,
+            414
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "915",
+          "centre": [
+            220,
+            414
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            775,
+            303
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "685",
+          "centre": [
+            440,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1560",
+          "centre": [
+            440,
+            702
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1320",
+          "centre": [
+            497,
+            622
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "150",
+          "centre": [
+            686,
+            177
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            689,
+            201
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "300",
+          "centre": [
+            804,
+            342
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "50",
+          "centre": [
+            747,
+            386
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            804,
+            386
+          ]
+        }
+      ],
+      "note": "Department for Infrastructure. Selected construction details. Gully grating and kerb surround horizontal chain, bedding widths and thicknesses, headwall top and base width and overall height. Exclude product references, variable covers and the catchpit schedule.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5d2563538f429a6f0440ccf09d183835983e2bd6d3eb6489f59ed06b03fefe88",
+      "sheet_sha256": "49f253234aa817b2e82f69e6e391380ae7087860b3eec2b7b6ddaccd913de0e8"
+    }
+  }
+}

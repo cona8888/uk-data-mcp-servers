@@ -1,0 +1,1323 @@
+{
+  "files": {
+    "TR010040-000091": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010040-000091-2.5%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 2726131,
+      "total": 14,
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "c1f8c440217ba8b5af260ff5dc6b5f78f8735321a1ddbc45950d1c4caaebe5c2",
+      "text_layer": true,
+      "group": "blofield",
+      "known_project": true
+    },
+    "TR010065-000356": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-000356-2.6%20Engineering%20Plans%20and%20Sections%20Part%201%20-%20Typical%20Cross%20Sections.pdf",
+      "bytes": 5967646,
+      "total": 13,
+      "pages": [
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "7b2cf1546c15bebacb17c10c82818888b0d3583c696ed118c4cb640b5b2782ef",
+      "text_layer": true,
+      "group": "newark",
+      "known_project": true
+    },
+    "TR010036-000693": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010036-000693-2.17%20Engineering%20Sections%20%28Drawings%202185%20to%202189%20added%29.pdf",
+      "bytes": 6430133,
+      "total": 20,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "7feace907f72c787283a4dbd6eb355adf5e8e371a64a54f474322c5c04434a34",
+      "text_layer": true,
+      "group": "sparkford",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR010040-000091@6": {
+      "drawing_id_sha256": "607823ad419890a6201e24da32a790d20cc6efeffc81e51332afcd8f67df1351",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c6e2fcc0a1d7b8e1a26166fa493f7b2f3c0e02ae4cdc0862c8edc1132c8af8be",
+      "sheet_sha256": "a6d6253f3864a8b9419603185935b29e39031e0eb0b1a148f6f73a86c3ecafdc"
+    },
+    "TR010040-000091@7": {
+      "drawing_id_sha256": "9fe35124be43060ba8993653897136f6c2b19ce66d5b7ac617a56b55a46d5a10",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79bccfba0dd23c5308cc3835cafcfb5235850f280fb34746c18fd057ea3f5a4b",
+      "sheet_sha256": "3722dce8d167fea9e59e837d1ede2e94e33b70e606b81295cef7b0c5f8c68259"
+    },
+    "TR010040-000091@8": {
+      "drawing_id_sha256": "0ad06addb4137be87998369ac02c39dfc70096dead79af6c67da0044c2d8fef5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0b0a14d7dd3dd1c7f45b414d1929ee54f958d1350dc536b22b56ab68f85067d8",
+      "sheet_sha256": "f3ca015acc061649608ecf9e996c109e14d0c15503c22654393e7bbf419289b6"
+    },
+    "TR010040-000091@9": {
+      "drawing_id_sha256": "861fd85ce512f18cc915f8661df0d1e3f52627ac9829e909f31068b64a87bbf0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "62c9bf10a6e24b0552a040c8c0637c10e6cae1ec5ce6eca02280da98cc005a72",
+      "sheet_sha256": "218202edb57b6fc121cc44e54f080d8e788477049853c56fc30f9c58dc35fdbd"
+    },
+    "TR010040-000091@10": {
+      "drawing_id_sha256": "3254c0f6cfe2c1c84d21c9c24ffb2b434148f979ce5acaded2451007d9335beb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            391,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            418,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            506,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            539,
+            69
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            566,
+            267
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            381,
+            277
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            453,
+            277
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3300",
+          "centre": [
+            577,
+            302
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3400",
+          "centre": [
+            296,
+            493
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            597,
+            493
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            390,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            425,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            508,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            543,
+            507
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            191,
+            756
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            212,
+            756
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            251,
+            756
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            318,
+            756
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            353,
+            756
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3000",
+          "centre": [
+            407,
+            757
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            616,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            726,
+            766
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            470,
+            68
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            424,
+            263
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            473,
+            505
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            290,
+            742
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            662,
+            765
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8800",
+          "centre": [
+            693,
+            766
+          ]
+        }
+      ],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Score five sections with verge, lane and central reserve widths including printed minima, plus separately labelled bund and barrier heights. One 8.8 is unitless beside equivalent metre labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a020657b9995bafb98ac5d4fae61bb0264ae390c31fe0e507c02550ccc8d035b",
+      "sheet_sha256": "0cab5493b031ab220bafac36f2a55ef5b26d19a862ac27c259c31a7d8832762a"
+    },
+    "TR010040-000091@11": {
+      "drawing_id_sha256": "a1068011653d2e8e65094a4523d8046cd2a3490d88c37af1fe0bb7097856c646",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4567d9dc9cffec35a8eb5fc82cfd1d5b812e5a0a592d044c83cd2a646f9c414f",
+      "sheet_sha256": "072ae3a56d9aa561291965705c6d3accfd0094b58eb105d3efb9d77b5d8ca974"
+    },
+    "TR010040-000091@12": {
+      "drawing_id_sha256": "b6004abcc306609e6345d1094732469535d5abe69fe4fc403f7f13071ead569d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8bc2589088ebf9a007a2b202b2990060e26b86829d7488976ea7aba0c031a8f4",
+      "sheet_sha256": "51089edad2cda7a2251ca6d1ec1206247efbfea332af67c5ba2c7e72ae29829f"
+    },
+    "TR010040-000091@13": {
+      "drawing_id_sha256": "c335be4cd799ebf8b5f5a9d5d0ef1a6aa78ed6a7184b1f5f68212fd798151bf5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "deaa42945fbe605c51a38ba11ac63cf80d1a53acdb3adcf27b2fed8ad09c3401",
+      "sheet_sha256": "0d0add7b21fbbc69d7d5e78eb6e601d7f4286b5d6c142a9f8d2134d8669e7289"
+    },
+    "TR010040-000091@14": {
+      "drawing_id_sha256": "410370e6715f28cfc4559e173b35f921c774302981e4cffcc04990072f371fcb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A47 Blofield to North Burlingham. Information drawing. Exclude chainages, levels, offsets, scale and slopes. Long section, title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "035d17e59d7c6e42b758bff780680b11d4c39d2c0025a3f399435f6dd69403e9",
+      "sheet_sha256": "d84e1fd7f74359af739bf52d0fe3da59abdd4d4be0b505fbd6cbf6f241416ad0"
+    },
+    "TR010065-000356@13": {
+      "drawing_id_sha256": "bcf6770160c53e9a66fdeb92bfe22544e8bf1f7630c6fb9995d03c3150771563",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            425,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            773,
+            116
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            124,
+            125
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            589,
+            831
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            310,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            332,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            376,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            398,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            436,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            456,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            473,
+            59
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            354,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            375,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            419,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            441,
+            314
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            364,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            386,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            448,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            470,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            366,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            388,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            473,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            495,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            552,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            574,
+            823
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            603,
+            823
+          ]
+        }
+      ],
+      "note": "A46 Newark Bypass. Four typical sections. Decimal widths on dimension lines. Units note in metres. Exclude approximate break lengths, slopes, chainage and scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "61940ea8c0b83d532501f43bf1f0b8376d35247a25b104cb892c812f876409ea",
+      "sheet_sha256": "80d361dfbfca26b7da0c2b318632ea2f5f4a5bea8a3e62e2259e64bce656ed69"
+    },
+    "TR010036-000693@2": {
+      "drawing_id_sha256": "4d2552f52c126f97eaebf7d3c8bbd3974ae63ccc01afc44585a7b3ff3c734d54",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            575,
+            128
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            124,
+            139
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            328,
+            139
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "225",
+          "centre": [
+            634,
+            139
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            213,
+            508
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d0eced8e29f9cbf8b64a3e220103ebacd7ad1003b445259bf09965904173901d",
+      "sheet_sha256": "3201dd93fb56ba72d167f85dfb1da342896244dc9b597847ccf0711cb4521dce"
+    },
+    "TR010036-000693@3": {
+      "drawing_id_sha256": "74076fe074cba66f6a2e69adab88127ab94a51954bc97b95a45a8a3d9ab0749d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            106,
+            169
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            106,
+            196
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            125,
+            518
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "750",
+          "centre": [
+            396,
+            528
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            466,
+            528
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            530,
+            528
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eb99282259b5056357063a135920c1d1670c2a4fef8fa03000f90ab02d2e5800",
+      "sheet_sha256": "2d7e4ac1a355c394b0c71a196f5e1cc4996c16efdaa5a80471062d1b43f174ca"
+    },
+    "TR010036-000693@4": {
+      "drawing_id_sha256": "e994815b6411edd193bc201b61442a44c39ae6388faebce0d8c7dcf5f9e126cd",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "300",
+          "centre": [
+            142,
+            223
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            302,
+            223
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            363,
+            223
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            483,
+            223
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            643,
+            223
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            826,
+            223
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4daf8475a301bff6ca517df7a8ec557f84e05775a0806768eb787fde857202a3",
+      "sheet_sha256": "6398aac7eec4ba826379e9bd72d93cfea81ae8f4ff81774ce17ec8c8822876ae"
+    },
+    "TR010036-000693@5": {
+      "drawing_id_sha256": "008bf7c938d76bfc5902a3aec3382f221c6c52b91309c2c8c6860c5fbcb5c627",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3bf792f6068fe0bfead32b22c3b243ff72a5cc8b07d14c6f1863c9dda6120d53",
+      "sheet_sha256": "811a614f75639c5493ef57bca4d4d9ceb213da5b196a31aae702ca7ef38600e1"
+    },
+    "TR010036-000693@6": {
+      "drawing_id_sha256": "45f1cb6b4d30894490a65eae41a0f781f534bf1ddf60ea7758594316953d6c9a",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "7b646106474347f00dc4ee06ee83cc60609df4b65c3df81796c6386b212442f2",
+      "sheet_sha256": "b6d454abe54d21666cf2abe8612374af7afc6a299847fb8384dadf9581f83126"
+    },
+    "TR010036-000693@7": {
+      "drawing_id_sha256": "6551f922c144bee5df08f2ed1f78361bb653b3bf335c7e14bc11538b0590724a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "300",
+          "centre": [
+            725,
+            65
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            408,
+            73
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            502,
+            73
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            188,
+            93
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            592,
+            94
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "150",
+          "centre": [
+            534,
+            97
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            354,
+            101
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            238,
+            334
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "225",
+          "centre": [
+            481,
+            356
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            548,
+            356
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            771,
+            356
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "225",
+          "centre": [
+            167,
+            603
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            82,
+            662
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "91ba9046dd8355bba0081169570a6cbb917354e1d8d24468212e0b88a81ddfcd",
+      "sheet_sha256": "41691525c3cfd3cc1592724d18cd57a7e76f59872b92f1cd909dfefc9695e1e6"
+    },
+    "TR010036-000693@8": {
+      "drawing_id_sha256": "3e51b75ee7f294c73d8cc5291f80ccf76f328884ca630f484fb17c55d4ca7588",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            420,
+            108
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "300",
+          "centre": [
+            789,
+            121
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            472,
+            154
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            530,
+            162
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            340,
+            480
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            726,
+            485
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "40ae9e99a64c8a13ca6a3acab85b6a6d289957e19485bd5d4c1dce636a35e91b",
+      "sheet_sha256": "dadf42d426071c01b8aff6f9910f9ad6638d81a4873528ac96fbca6aae9684b7"
+    },
+    "TR010036-000693@9": {
+      "drawing_id_sha256": "7c30e9d499516f036810c0eb89fd69843c0929a8391ee842ecd5388ad9cd9832",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "300",
+          "centre": [
+            212,
+            86
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            438,
+            77
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "900",
+          "centre": [
+            891,
+            299
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "450",
+          "centre": [
+            90,
+            568
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "600",
+          "centre": [
+            219,
+            538
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "375",
+          "centre": [
+            618,
+            580
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            718,
+            573
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "525",
+          "centre": [
+            789,
+            573
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "67c3c4c2142296bd40cb78819e0b33f0daeadeef090d34e6c3a0cebc35f6a5de",
+      "sheet_sha256": "7c2e3c01759aa6ec8bdd7739d47a34689601ead7791ca8df042e389e059f11c3"
+    },
+    "TR010036-000693@10": {
+      "drawing_id_sha256": "12979dc6033f9f1671f03db6ccd0bf5f5a2ca9ba61a915930ec2924048c58c86",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "diameter",
+          "value_mm": "675",
+          "centre": [
+            655,
+            184
+          ]
+        },
+        {
+          "kind": "diameter",
+          "value_mm": "750",
+          "centre": [
+            421,
+            190
+          ]
+        }
+      ],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ee5f7b244aaac6075cf37500d54d850964972f9f673a0a01a5cb3e5bcc57bdc0",
+      "sheet_sha256": "b5f2c44ca0fceb9d73425c1601275badf44373002a7d825092b3138e6dcc1824"
+    },
+    "TR010036-000693@11": {
+      "drawing_id_sha256": "13f67c118772adb5670d542f357c0d9ff5ff734c2d0d3b5b6cdd5526888dc4b8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "505ba285514792d579467f08a47829602ce6133d3647e8b53594b84f0a707daa",
+      "sheet_sha256": "cc50c8517d101a9b9a287f452bce1a8d15df1a9ff58ae3fe7282b064fcf52d34"
+    },
+    "TR010036-000693@12": {
+      "drawing_id_sha256": "f7e29749c7bf04d8b81296e1f3d7090e46f1dd887fad6344f14120b178d75784",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "6289367e2c173645d0f3310b5aaeb9f3ac00c790976309788c358eb599adecc2",
+      "sheet_sha256": "2db0ac4ee8f8ad41cf19a9dd35b3d3ea9d8aed18aea46badb87102b566c32230"
+    },
+    "TR010036-000693@13": {
+      "drawing_id_sha256": "2a787897bc17cea210d323f34d0b2061828bf19aa9a97bc25e19259d830b7bc2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dbce62f8ba2f2b3b47650842209952de8a55aa4f3e70d83e507f224a9f7ff4b8",
+      "sheet_sha256": "e4dcbe031fb590a44817d6a6cfc6bb048fb6681631863876f22ec9da648311c9"
+    },
+    "TR010036-000693@14": {
+      "drawing_id_sha256": "de6607c2c0fe0e149e6e495c6d5b90ea0e55d7ca35d5d9993ee8403f8482dfa8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d089c57178eeb5bd3585ba647b59cc2c83d6a1051dcdbcf4b91f19dd09e4eb5a",
+      "sheet_sha256": "74f7578046a49d9715946763df2e361875c4bdaf4c3e98ab283caf25d126c827"
+    },
+    "TR010036-000693@15": {
+      "drawing_id_sha256": "c55aacb4f24276fc296b01373abc872bdba6af3a6f5487c9b1def5a9a2292bc8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a4a7d66354e6fc32fc45d03fef97b32cd1120e19a2825c3636b47715aebd8f8d",
+      "sheet_sha256": "12a485c723418aa42fcbed44edfaf55220dbeba51a506a857363d86a19c9e298"
+    },
+    "TR010036-000693@16": {
+      "drawing_id_sha256": "5201572f4925c7ae55a2a39336a0c114284b572087832b9fe1ceeb6ce220962f",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "3bbb81dbb9900287b8440777c69ee0e16b06bc06007e7f9903068dff3957fd88",
+      "sheet_sha256": "bd26a9e89d1ab390b2b4def3e764505d2e12452bc8e6f17de689dbd83dde83e1"
+    },
+    "TR010036-000693@17": {
+      "drawing_id_sha256": "ab6638cc430844c4fdbccefdade672d0de8cee8719704636b60048c01c8bc611",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "2743af62f8a96b1ca04604313c54f7f8de7c4e4794e8ea92ff9b6fd17060f0ab",
+      "sheet_sha256": "2984f19437e49d94bd195d45c97aa8aabd88f504531a5768251ba3b84a9b8a6f"
+    },
+    "TR010036-000693@18": {
+      "drawing_id_sha256": "6ea371de7df998ad903c964b4fed139055495c1bba12b8f5804191bc1d68efce",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "7625c80916eb82785f8085cc1d26427887f8cf316984ad970b121b36e7ff2ffc",
+      "sheet_sha256": "420ed9abd3e5ea32f675a0c1c4f2e91b7793c46231c03065a9f6d46a0a1220a3"
+    },
+    "TR010036-000693@19": {
+      "drawing_id_sha256": "eb06cc50633ae4fc8794173455412a20ee3a1595b3bed34c470478991bc314df",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "7f92fe70cdd66555bfb2a0cc4bc087380db4f67ee6dcb76206e834e4a4e45c11",
+      "sheet_sha256": "fa76e2c8b20e7f198fbccdcaa547ed1a339cc8d53dbf7b924602b813ef4f8a90"
+    },
+    "TR010036-000693@20": {
+      "drawing_id_sha256": "7b1b78a142d3971981b79bfc7081a07076ccbd8f54944c0ddd939abf082b15a8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Sparkford to Ilchester. Engineering sections include revised and additional plates. Only explicit pipe diameters in mm. Exclude inverts, chainages, levels, work numbers and slopes. Use title cells in labelled order.",
+      "scan": true,
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": false,
+      "render_sha256": "8abffa2edfcf7ae8ec7196a0a623814a17acaf9363197b6741b62c9b623440cf",
+      "sheet_sha256": "106b8becc6d1e1a6fe0e1bc412df6f3218c30110285ed4219fead91a4469f6a1"
+    }
+  }
+}
