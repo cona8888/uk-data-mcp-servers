@@ -2,11 +2,37 @@
 
 import gzip
 import json
+from collections import Counter
 from copy import deepcopy
 
 import pytest
 
 from scripts import compare_bridge_sheets as report
+
+
+def test_arundel_and_consultation_references_are_separate():
+    report.sheets.check_selection()
+    arun, bores = (report.sheets.manifest(k) for k in report.sheets.OPENING_TRIAL)
+    drawings, views = arun["targets"].values(), bores["targets"].values()
+    assert len(drawings) == len({r["drawing_id_sha256"] for r in drawings}) == 7
+    assert all(r["drawing_id_sha256"] and r["revision_sha256"] for r in drawings)
+    assert len(views) == 6
+    assert not any(r["drawing_id_sha256"] or r["revision_sha256"] for r in views)
+    assert not any(r["marks"] or r["as_built"] for r in (*drawings, *views))
+    assert Counter(t["kind"] for r in drawings for t in r["dimensions"]) == {
+        "width": 63,
+        "span": 8,
+        "height": 1,
+        "clearance": 5,
+    }
+    assert Counter(t["kind"] for r in views for t in r["dimensions"]) == {
+        "width": 95,
+        "clearance": 2,
+    }
+    scope, sides, _ = report.STUDIES["opening-trial"]
+    assert sides == ("microfilm", "overprints", "openings")
+    for side in sides:
+        assert report.groups(side, scope) == {scope: {"lockarun", "lockbores", "review"}}
 
 
 def test_nearby_readings_say_why_a_location_failed():

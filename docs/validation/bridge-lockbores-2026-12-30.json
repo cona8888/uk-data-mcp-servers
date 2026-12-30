@@ -1,0 +1,896 @@
+{
+  "files": {
+    "locked716x3": {
+      "url": "https://nationalhighways.citizenspace.com/ltc/community-impacts-consultation-2021/supporting_documents/Map%20book%203%20%20Engineering%20plans.pdf",
+      "bytes": 14735564,
+      "total": 33,
+      "pages": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "drawing",
+      "sha256": "494e70cd3247150a59992f1dfa0a57595c595c1ac343d2bbe1a5d6cb5e3f11a0",
+      "text_layer": true,
+      "group": "lowerthames",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked716x3@26": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            240,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            275,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            370,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            405,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            440,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            475,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            621,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            656,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            692,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            727,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            821,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            856,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            168,
+            568
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            895,
+            568
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            207,
+            581
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            337,
+            581
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            760,
+            581
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            297,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            600,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            799,
+            614
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            878,
+            614
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select each stated lane, hard shoulder, hard strip, verge and reserve width in the cross section. Exclude variable widths, slopes and key plan levels. Count the two rows separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "8ff84ef4d1ca715756dfd99ce05f10482e9b249f5a111f7b1d258f2985ab5745",
+      "sheet_sha256": "84061a0f5dcf5172e0e3ff40a5de4e8a4e6b82a0cbb12630a636414c2469e714"
+    },
+    "locked716x3@27": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            442,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            477,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            512,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            590,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            625,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            660,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3100",
+          "centre": [
+            551,
+            710
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            534,
+            752
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            568,
+            752
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            682,
+            752
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            419,
+            755
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select each stated lane, hard shoulder, hard strip, verge and reserve width in the cross section. Exclude variable widths, slopes and key plan levels. Count the two rows separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "9ffb2754f36a745a82a8766a3ddc532818860b87d8b3f646455edbfaba440b2a",
+      "sheet_sha256": "7a9f7097399946caae53dd5ba87fb02d5f910697419b0c9a8d60ce5b73a454ab"
+    },
+    "locked716x3@28": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            339,
+            667
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5030",
+          "centre": [
+            645,
+            671
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select the two vertical 5.03 m clearance dimensions within the bores. Verify the additional zone separately. Do not infer a vehicle limit. Exclude the unlabeled widths.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "db004eb7cc0c3099d8dda815a10b1a6eda8f096da37add4898973fe0fe60ec4d",
+      "sheet_sha256": "43a43e9b6cc0896cfbe33994983bc18af38a3206974adf876c946cda1b5f51eb"
+    },
+    "locked716x3@29": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            412,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            447,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            482,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            571,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            605,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            389,
+            717
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            503,
+            717
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            548,
+            717
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            627,
+            717
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select each stated lane, hard shoulder, hard strip, verge and reserve width in the cross section. Exclude variable widths, slopes and key plan levels. Count the two rows separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "264df4d392a60a29b92917d2880668c59e7fc9f3bce013ea07ee2447ad96c13b",
+      "sheet_sha256": "77391d6cd3a3b0f865a41c480302710a2b7abcfc3a0ca5ed56145996df161886"
+    },
+    "locked716x3@30": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            155,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            215,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            250,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            289,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            377,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            437,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            473,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            509,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            544,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            627,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            662,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            697,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            732,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            767,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            828,
+            625
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            182,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            402,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            800,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            272,
+            670
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select each stated lane, hard shoulder, hard strip, verge and reserve width in the cross section. Exclude variable widths, slopes and key plan levels. Count the two rows separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "519d977db200dcb201641fa184b610881b92b79b265a096dcdd00f99e38499f5",
+      "sheet_sha256": "c08cb59e9103d0d7d2272f410076cd0da930db87c45cffbefab217573fd23aba"
+    },
+    "locked716x3@31": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            314,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            355,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            376,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            450,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            469,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            487,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            504,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            543,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            560,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            578,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            597,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            736,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            760,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            778,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "11200",
+          "centre": [
+            818,
+            340
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            327,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            366,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            458,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            589,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            749,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            788,
+            369
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            189,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            213,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            230,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            254,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            703,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            723,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            740,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            762,
+            734
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            711,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            751,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            201,
+            762
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            241,
+            762
+          ]
+        }
+      ],
+      "note": "Lower Thames Crossing consultation. Drawing title only. No drawing number or revision. Use the printed metres note. Select each stated lane, hard shoulder, hard strip, verge and reserve width in the cross section. Exclude variable widths, slopes and key plan levels. Count the two rows separately where present.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "76d4ddec8477139b2bab2ca4abe36490daae1722a066fe81704ac620138bdce8",
+      "sheet_sha256": "f741fb4a287e2c733940d58bd662be5282bc28230d447db1d8a19e517b4ee916"
+    }
+  }
+}

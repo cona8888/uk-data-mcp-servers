@@ -67,6 +67,8 @@ HOSTS = {
     "locksubways": {"www.transport.gov.scot"},
     "lockrural": {"www.transport.gov.scot"},
     "lockthick": {"nationalhighways.citizenspace.com"},
+    "lockbores": {"nationalhighways.citizenspace.com"},
+    "lockarun": {"nationalhighways.citizenspace.com"},
     "locklimits": {
         "next.shropshire.gov.uk",
         "www.bracknell-forest.gov.uk",
@@ -142,6 +144,8 @@ LOCKS = {
     "locksubways": "28527702e9144d92827d58d444bc3750eb8997f0f40beafcd41d228040054964",
     "lockrural": "991902d483cf88fe61ceb9e6ffd327d3cd62b8833848f2448a4300c2adb838ab",
     "lockthick": "26496ba5700afa0a331d9a953e905248aec29643dc09616113fa4e722518c272",
+    "lockbores": "faa555a21d6a895195d238f14d55f926f8d412a77dfbb37d635831a6cf595988",
+    "lockarun": "09e3f03845732e36871427001432d7af97cdce9de827662666e8e8ccfcf9ab41",
     "locknewplans": "3f0e7c78fe3111e7de2a8702e74b1ea30efa9e42d4fa978cf8e88f5e700bea96",
     "locknounits": "f33801372ca5e0e2af87dd27d64067e1c1cbde98b59dd7a8e515ebed677b353f",
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
@@ -223,6 +227,7 @@ SOURCE_TRIAL = (
 WIDTH_TRIAL = ("locknewplans", "lockstation", "locklimits", "lockopen")
 GRID_TRIAL = ("lockclass", "lockappendix", "locka5", "locka7", "locksubways", "lockrural")
 STRUCTURE_TRIAL = ("lockthick",)
+OPENING_TRIAL = ("lockarun", "lockbores")
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -237,6 +242,7 @@ RESERVED = (
     *WIDTH_TRIAL,
     *GRID_TRIAL,
     *STRUCTURE_TRIAL,
+    *OPENING_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -289,6 +295,7 @@ def reference(case):
             *WIDTH_TRIAL,
             *GRID_TRIAL,
             *STRUCTURE_TRIAL,
+            *OPENING_TRIAL,
         )
         else "2026-12-29"
     )
@@ -379,6 +386,14 @@ def check_selection():
                         and len(t["dimensions"]) == (20 if case == "lockopen" else 11),
                         "A96 illustration with report fields only",
                     )
+                elif case == "lockbores":
+                    require(
+                        drawing is None
+                        and t["revision_sha256"] is None
+                        and len(t["dimensions"])
+                        == {26: 22, 27: 11, 28: 2, 29: 9, 30: 19, 31: 34}.get(n),
+                        "Consultation illustrations have titles only",
+                    )
                 elif case == "lockfigures":
                     require(
                         drawing is None and t["revision_sha256"] == nh.digest(b"P02"),
@@ -428,6 +443,7 @@ async def run(case, cache, fetch=False):
             "corridors",
             "carriageways",
             "overprints",
+            "openings",
         },
         "Use one of the paired readers",
     )

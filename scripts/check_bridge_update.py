@@ -49,6 +49,8 @@ CARRIAGEWAYS = "96fece8aee7417ebb9a9e88eb34ac0786812095c"
 CARRIAGEWAYS_READER = "a4729ad56adad13169536f2c4de7c4cc6e2ee82da611f8a61cd9bba2e38a1dc9"
 OVERPRINTS = "86bfd5a7b4de7fcbeb855c4db3a18213689c5da9"
 OVERPRINTS_READER = "7ec9627d40f0a9b8b98517ea78a89b56849b66eb55457cb1fe9d4da9211776ad"
+OPENINGS = "8a230fe203430fa9aebbffe294fa1ee593027fe6"
+OPENINGS_READER = "9a3d81b9a5927b31bdd400305252b03fd251f2e4174e9221d8cf93766756cba6"
 FOOTER = "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
@@ -70,6 +72,7 @@ def identity(
     corridors=False,
     carriageways=False,
     overprints=False,
+    openings=False,
 ):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
@@ -89,6 +92,7 @@ def identity(
                 corridors,
                 carriageways,
                 overprints,
+                openings,
             )
         )
         <= 1,
@@ -111,6 +115,7 @@ def identity(
         or corridors
         or carriageways
         or overprints
+        or openings
     ):
         from uk_data_mcp import _archive_worker
 
@@ -127,6 +132,8 @@ def identity(
             expected, revision = CARRIAGEWAYS_READER, CARRIAGEWAYS
         if overprints:
             expected, revision = OVERPRINTS_READER, OVERPRINTS
+        if openings:
+            expected, revision = OPENINGS_READER, OPENINGS
         content = Path(_archive_worker.__file__).read_bytes().replace(b"\r\n", b"\n")
         require(scan.nh.digest(content) == FOOTER, "Changed sheet footer reader")
     support = (
@@ -143,6 +150,7 @@ def identity(
         or corridors
         or carriageways
         or overprints
+        or openings
         else SUPPORT
     )
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
@@ -168,6 +176,7 @@ async def run(
     corridors=False,
     carriageways=False,
     overprints=False,
+    openings=False,
 ):
     require(case in CASES, "Unknown reader check")
     selected = dict(
@@ -184,6 +193,7 @@ async def run(
         corridors=corridors,
         carriageways=carriageways,
         overprints=overprints,
+        openings=openings,
     )
     version = identity(**selected)
     if case in STANDARD:
@@ -219,6 +229,9 @@ def main():
         "--overprints",
         action="store_true",
         help="Require the overprinted section and component reader",
+    )
+    stage.add_argument(
+        "--openings", action="store_true", help="Require the opening and mixed title panel reader"
     )
     stage.add_argument(
         "--carriageways", action="store_true", help="Require the traffic and scanned section reader"
@@ -263,6 +276,7 @@ def main():
                 corridors=options.corridors,
                 carriageways=options.carriageways,
                 overprints=options.overprints,
+                openings=options.openings,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:

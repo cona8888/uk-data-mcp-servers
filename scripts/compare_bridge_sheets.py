@@ -68,6 +68,11 @@ VERSIONS = {
         "reader_commit": u.u.OVERPRINTS,
         "reader_sha256": u.u.OVERPRINTS_READER,
     },
+    "openings": {
+        **film.MICROFILM,
+        "reader_commit": u.u.OPENINGS,
+        "reader_sha256": u.u.OPENINGS_READER,
+    },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
 MAX_JSON = 12 * 1024 * 1024
@@ -578,6 +583,14 @@ def structure_trial(folders):
     return check_exclusions(folders, cases, result)
 
 
+def opening_trial(folders):
+    """Keep consultation sections without drawing numbers separate from A27 sheets."""
+    cases = sheets.OPENING_TRIAL
+    return field_comparison(
+        folders, cases, {"arundel": ["lockarun"], "consultation": ["lockbores"]}
+    )
+
+
 def check_exclusions(folders, cases, result):
     refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
     result["exclusions"] = {
@@ -685,6 +698,7 @@ def groups(side, scope):
         "width-trial": sheets.WIDTH_TRIAL,
         "grid-trial": sheets.GRID_TRIAL,
         "structure-trial": sheets.STRUCTURE_TRIAL,
+        "opening-trial": sheets.OPENING_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -769,6 +783,7 @@ FINAL_PAIR = ("microfilm", "spans")
 CORRIDOR_PAIR = ("microfilm", "corridors")
 CARRIAGEWAY_PAIR = ("microfilm", "carriageways")
 OVERPRINT_PAIR = ("microfilm", "overprints")
+OPENING_PAIR = ("microfilm", "openings")
 RETESTS = ("microfilm", "profiles", "elevations", "spans")
 # The reader order also determines the CLI directory order.
 STUDIES = {
@@ -808,6 +823,22 @@ STUDIES = {
     "width-trial": ("width-trial", OVERPRINT_PAIR, width_trial),
     "grid-trial": ("grid-trial", OVERPRINT_PAIR, grid_trial),
     "structure-trial": ("structure-trial", OVERPRINT_PAIR, structure_trial),
+    "retests-openings": ("trials", OPENING_PAIR, field_retests),
+    "follow-openings": ("follow", OPENING_PAIR, follow_up),
+    "transfer-openings": ("transfer", OPENING_PAIR, transfer),
+    "extra-openings": ("extra", OPENING_PAIR, additional),
+    "benchmark-openings": ("benchmark", OPENING_PAIR, benchmark),
+    "unseen-openings": ("evaluation", OPENING_PAIR, evaluation),
+    "heldout-openings": ("supplemental", OPENING_PAIR, supplemental),
+    "prospective-openings": ("prospective", OPENING_PAIR, prospective),
+    "regional-openings": ("regional", OPENING_PAIR, regional),
+    "wording-openings": ("wording", OPENING_PAIR, wording),
+    "further-openings": ("further", OPENING_PAIR, cross_check),
+    "source-trial-openings": ("source-trial", OPENING_PAIR, source_trial),
+    "width-trial-openings": ("width-trial", OPENING_PAIR, width_trial),
+    "grid-trial-openings": ("grid-trial", OPENING_PAIR, grid_trial),
+    "structure-trial-openings": ("structure-trial", OPENING_PAIR, structure_trial),
+    "opening-trial": ("opening-trial", ("microfilm", "overprints", "openings"), opening_trial),
 }
 
 

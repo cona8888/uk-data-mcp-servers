@@ -232,6 +232,8 @@ def check_source_distribution():
             "docs/validation/bridge-locksubways-2026-12-30.json",
             "docs/validation/bridge-lockrural-2026-12-30.json",
             "docs/validation/bridge-lockthick-2026-12-30.json",
+            "docs/validation/bridge-lockarun-2026-12-30.json",
+            "docs/validation/bridge-lockbores-2026-12-30.json",
             "docs/validation/bridge-sheets/width-trial.json",
             "docs/validation/bridge-sheets/width-trial-microfilm.json.gz",
             "docs/validation/bridge-sheets/width-trial-overprints.json.gz",

@@ -1,0 +1,753 @@
+{
+  "files": {
+    "locked716x4": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass/supporting_documents/Technical%20Appraisal%20Report_Appendices_HO.pdf",
+      "bytes": 18865103,
+      "total": 123,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "62e8d9b4a86925e95b9006c7546d3399641758d51a9c2536b520543a6235f50b",
+      "text_layer": true,
+      "group": "arundel",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked716x4@3": {
+      "drawing_id_sha256": "e7a1b0a20416e449e5420d5a4232275539bd9317f81abda66426533b91f573c9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            543,
+            472
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            563,
+            471
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            613,
+            472
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            662,
+            471
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            683,
+            472
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            704,
+            471
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            753,
+            472
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            802,
+            471
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            823,
+            472
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "29400",
+          "centre": [
+            666,
+            227
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            751,
+            372
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Section B-B. Select the nine road widths, minimum headroom and stated square span. Exclude variable dimensions and the plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0b9fb98e7b13ddd829218f82c2d206932b90125cb988b68440f8ff5f9916dd01",
+      "sheet_sha256": "41347b21b66a34143cf1e21ec5d9915ee7bc26d5dd49911374ebec5e3e9c3dd3"
+    },
+    "locked716x4@4": {
+      "drawing_id_sha256": "9363262baffa5534dce4b321aef440fd1b9781066cea6c6d8132c2c9ed4da8ea",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            556,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            577,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            627,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            676,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            697,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            717,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            767,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            816,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            837,
+            744
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "26100",
+          "centre": [
+            683,
+            497
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            624,
+            655
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Elevation A-A. Select the nine road widths, clear span and minimum headroom. Exclude deck build-up, beam spacing and the plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "de77bb2e60168f9ec6b8fc07b0cd84a7a326d8a5da22fc442ffeb7fdc31c2332",
+      "sheet_sha256": "a36ce84c07ecdc0354d256435cb3dfe14dac581fecad1b115a88a3c9e38ccc2c"
+    },
+    "locked716x4@5": {
+      "drawing_id_sha256": "dc1d0a33af3eeef96705c4fe776dbd0138553e8ba743f04089165055e3253879",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            749,
+            665
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "3950",
+          "centre": [
+            820,
+            658
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Section B-B. Select the internal width and internal height, excluding the outside dimensions, wall thicknesses and materials.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e5641cbb8ceba043cda9e550daf4932cd280afc05b1f71ab72f9043ceadee465",
+      "sheet_sha256": "57818af1cec60f5b2e30b00b070cad48629511c27ea63a158c62e74ca8266299"
+    },
+    "locked716x4@6": {
+      "drawing_id_sha256": "039a7cc154ba81b8b6fa12884299e062c33602d4c8d054dc59ad60b49d459c3a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            347,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            357,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            417,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            456,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            487,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            519,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            557,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            617,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            628,
+            554
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "8150",
+          "centre": [
+            727,
+            170
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5380",
+          "centre": [
+            746,
+            156
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            664,
+            256
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            718,
+            256
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            816,
+            256
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Select the upper clear span, minimum headroom and three route widths. On the lower deck select both hard strip pairs, the two verges, both carriageways and the central reserve. Exclude edge beams and excavation.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cd3d8080436fe036b65bef8a913a01de0fab33d05319a5c1d5f531dc24719b37",
+      "sheet_sha256": "a30c9d21161f59ac884f41e86c501524ebafedf216f64b7b02715fc22c85ca5e"
+    },
+    "locked716x4@7": {
+      "drawing_id_sha256": "0341d6e6336c738136999d98ece63bae3b16bd945c84982cc5ae6613d3a5bccd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            347,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            357,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            418,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            456,
+            531
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            488,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            519,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            558,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            617,
+            530
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            628,
+            554
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "11800",
+          "centre": [
+            749,
+            170
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5380",
+          "centre": [
+            781,
+            156
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            664,
+            256
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            740,
+            256
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            860,
+            256
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Select the upper clear span, minimum headroom and three route widths. On the lower deck select both hard strip pairs, the two verges, both carriageways and the central reserve. Exclude edge beams and excavation.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2b1cfa3a3198f317ada6bc3d003396516652d409da684eb07c2e3a85873eb66f",
+      "sheet_sha256": "64610bea3a90c0af465b9f8d934d325c6e402bbe64cf17977dc3cd37b555b2fc"
+    },
+    "locked716x4@8": {
+      "drawing_id_sha256": "a717e11d7b000eb8583c13f9b728e54bd132ee885def062db490477a1d38f8c9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            580,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            601,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            651,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            700,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            721,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            741,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            791,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            840,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            861,
+            616
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27300",
+          "centre": [
+            721,
+            601
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "38000",
+          "centre": [
+            199,
+            403
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "55000",
+          "centre": [
+            475,
+            403
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "38000",
+          "centre": [
+            752,
+            403
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Select three bearing centre spans on the elevation. On the deck use the overall width and nine road widths. Exclude the parapet edges and the plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "24dae3a1682a25c039498c33e1bac4896bed7c3adaf784a70679dfd2b9ac2dc1",
+      "sheet_sha256": "4c07f39f130542b83429fa161339258af882133e76a5379e0f836d792bb766cc"
+    },
+    "locked716x4@9": {
+      "drawing_id_sha256": "bfd1ebc3ea2c73e9e4999b7dc35711ac63bfe38e52974ea54c396e282b3cf82e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            471,
+            657
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4640",
+          "centre": [
+            523,
+            731
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            342,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19000",
+          "centre": [
+            473,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            616,
+            704
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "27300",
+          "centre": [
+            744,
+            163
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            566,
+            186
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            614,
+            186
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            669,
+            186
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            756,
+            186
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            811,
+            186
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            854,
+            186
+          ]
+        }
+      ],
+      "note": "A27 Arundel. For information. Join the two lines of the Drawing Number using the printed hyphens. Exclude the project reference. Use the clear span and minimum headroom on the elevation, the three land widths, the overall deck width, the two visible carriageway lane widths, the hard strips, central reserve and verge. Do not mirror across the break.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0c06fd9ace3fe2263ffa22fe0e1a30cf100ca42c15618c6e1b7d1ecfaab2e270",
+      "sheet_sha256": "127b403f0c1809c87f39218ccc36e99c1873a5e9f6dd7f4d6aa15debca1e15f1"
+    }
+  }
+}
