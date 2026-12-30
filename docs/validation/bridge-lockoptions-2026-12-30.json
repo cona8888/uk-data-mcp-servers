@@ -1,0 +1,1039 @@
+{
+  "files": {
+    "locked779x0": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-preferred-route-announcement/supporting_documents/Scheme%20Assessment%20Report%20Appendix%20DG.pdf",
+      "bytes": 16323655,
+      "total": 44,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "a3f4fdc1a2289edea68a1764cd9e09f9778e866a419086d6d8a42c1ac44a76ec",
+      "text_layer": true,
+      "group": "options",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked779x0@2": {
+      "drawing_id_sha256": "b1ec511311289ba999ccd433da0a0b0c31a16c33ab2da7ab4cfcb7b27dbd177c",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            299,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            315,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            355,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            379,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            394,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            434,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fdde7b4318c1ace56b476219d976c37aae42bcb6f60dde9ffeadf0e1f8727cba",
+      "sheet_sha256": "1866bc443838db3df7acb7a5c40fcd90f31c6eaf110dee56ac0d39fe38af44a1"
+    },
+    "locked779x0@3": {
+      "drawing_id_sha256": "01e8f33f702b842ea29682c65dff716c53dddd5efaa9ed4d1d77680bcf6c9f9a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "216ebcd7f479a37b2335a205f1a8725f2f940ce21bc428b3c852efb232f05664",
+      "sheet_sha256": "c2b7c3e0dc03adcba96930e2cb4704ce09ffce0e0b12f6120445a11584e66208"
+    },
+    "locked779x0@4": {
+      "drawing_id_sha256": "36a82a996e0138bb9fbdbd00b0329144bb16ba1f061b5c1e7df3957ca130e853",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            318,
+            873
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            342,
+            873
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            384,
+            873
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            408,
+            873
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes only. No hard strip is shown. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "297ec442fcceb28407d7df3af3834410a0f0709212569cbf35ded8af80df23ca",
+      "sheet_sha256": "e19f08580a8f139d28d698307fa006a3c68c17d8655593bce10c511f0b772b11"
+    },
+    "locked779x0@5": {
+      "drawing_id_sha256": "b333fc8ebb850152bda19db6640fdcb6000b0efd7409281e32e4ca5676db8904",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "491334621274e29c9f79a5c9842fa08a0b9a24b8cf109811fe197afdf9607130",
+      "sheet_sha256": "b4368c777bc4574763ea3eb85ddd4fff75abc21c36dba2f31e28307e96493a25"
+    },
+    "locked779x0@6": {
+      "drawing_id_sha256": "64c7de0a00967cff1220996f0099a297fb274df923a87e9dd1a0e00d5d658c6c",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated. Count each printed figure once despite duplicate text.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6f15ab55177ace30f80fa2a7a25328b07da87833663af604e22c8ee4b4c399a3",
+      "sheet_sha256": "1cafbc1d44834179bc231e2c697a72aa46124e4149cb9930f4700bd028412aaa"
+    },
+    "locked779x0@7": {
+      "drawing_id_sha256": "af6764ef533c6b64b43f5b7681ca5d7e00bacea1471af380743e18e51c555e2d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffc7629f16b932676f33c3387712df9292e10c70f53abb22305dab63c0856da0",
+      "sheet_sha256": "e254f9d8b1e64e76bd7516d3f508e0624c07614dfe51c07a0454d081d384434a"
+    },
+    "locked779x0@8": {
+      "drawing_id_sha256": "cc5ce2c659787c95b16a5663af84ee6180d0bd0d2434b1f76e052a2fceb69391",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c4781520c014bd4389860ad9933cc29793fce54379c1306ca5a7cf2cccee9f85",
+      "sheet_sha256": "062647f37589182323652685bf98a65866d922a6aa835e61a528d45b5b35a1bc"
+    },
+    "locked779x0@9": {
+      "drawing_id_sha256": "b7c2a13fdd96dbfb7f4548733557170d7338b964c1e27f668ecacb43162a6ee8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e263e451deda03a513c06590506e668424545f5eb10cbe72a74e7953b98ff70c",
+      "sheet_sha256": "05a2ce76161c12f63bacb94c5510fc4e25b6cc61019bf82ee3488b12806b9376"
+    },
+    "locked779x0@10": {
+      "drawing_id_sha256": "4a733cfa4b516c6e93af0e2592bf1dc1ca3f90b395391f295116f5ff2f17cc88",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bf605b1b1fd37520ba05532750dc81f86553839473a5c3bb17c40ef8158b19b7",
+      "sheet_sha256": "960ab857b9cc5ff4b974d99d5ffc70adb9a754439aca9c8aada28fa8db9e436a"
+    },
+    "locked779x0@11": {
+      "drawing_id_sha256": "c5d491fbefdad3e8155f5924191a1f0ae21f4b9b2c4f91340b74167573e89653",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eaba41fbf0c0f3761b22e132117ed9d12cbc54202df1c7a48c9cc1d69563c5fb",
+      "sheet_sha256": "0889c614fad31e514ceeadaebf33b744a78cd333b930263a8496aa11df08cd0a"
+    },
+    "locked779x0@12": {
+      "drawing_id_sha256": "0dda9511e2344230ca3bf1f4b814c3a5127dba6891cf2bbf29b5ea1205215d2e",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "57686af3ee05883400197afe011ef882f0ce1c5e1d5fcf93895f621c2a4b9ac1",
+      "sheet_sha256": "0476891098688a7ad6ca154929a1da64a1cb96a2ab7b8128f61f190e761376bd"
+    },
+    "locked779x0@13": {
+      "drawing_id_sha256": "daa63ca05dfbb54139c1095d87829a6b2508ada54ba081372e45902baa9a4fda",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5de65d5ecad1fecb308e586f666a39aded911b6a610d6bebe70d1bceb8dac316",
+      "sheet_sha256": "dcda68707928040925ed653d0b05fe01dd495bc5ec97ad437568d202d9d56984"
+    },
+    "locked779x0@14": {
+      "drawing_id_sha256": "186a6988aab0064c913725fdd55669312ba1660d37c8e5f60e6ca188ffef0f67",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            871
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            871
+          ]
+        }
+      ],
+      "note": "A27 alternative alignments. Read the full number below the frame and the revision cell above. Ignore the design stage and previous issues. Typical section in metres. Count the four lanes and four hard strips. Exclude slopes, minima and levels. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "381293d4420915ef652d1887d5961fe3fec9c1b0019d5b566772d367122884ae",
+      "sheet_sha256": "3c37d281fa8ebd8c6e50c211e7a5e4d8dd0152a928a87a6a62ee82927edc2241"
+    }
+  }
+}

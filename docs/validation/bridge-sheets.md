@@ -661,6 +661,43 @@ located 10 of 13 selected dimensions, up from eight on the first trial
 and zero before development. The three misses were an A66 minimum
 headroom and two measurements beside an A19 parapet.
 
+## What changed after the A27 and Thames test
+
+The [caption reader](https://github.com/cona8888/uk-data-mcp-servers/commit/74664ab3bb77b6d1b89555202c7c52dbffaa0090)
+checks adjacent lane numbers and individual section labels, including
+stacked captions. For bridge openings it looks for the printed figure,
+the adjoining features and the dimension line. It never converts a line
+length into a dimension. On sheets with hidden text, render checks can
+recover a visible number and its unit. A search layer alone is insufficient.
+
+On [the same 13 sheets](bridge-sheets/opening-trial-captions.json) the
+new reader located all 77 selected A27 dimensions and 96 of 97 Thames
+dimensions. The first run located 44 and 22 respectively. One Thames
+hard strip still needs review. The change was developed on these pages.
+
+### Next drawing sample
+
+The next test uses five earlier National Highways consultation documents.
+The reference sheets and scoring points were fixed after freezing the
+reader and before running the four versions. None of the 32 drawing
+numbers, isolated sheets or rendered page fingerprints is in the previous
+sets. The same typical section appears on multiple plans. Treat it as a
+test of repeated layouts with small variations.
+
+| Source | Pages | What is scored |
+|---|---|---|
+| [A30 Chiverton to Carland Cross](https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/results/scheme-assesstment-report.pdf#page=63) | 63–65 and 82–85 | Seven title pairs and two sets of eight widths |
+| [M25 junction 28](https://nationalhighways.citizenspace.com/he/m25-junction-28-statutory-consultation/supporting_documents/Preliminary%20Environmental%20Information%20Report%20%20Volume%203%20%20Figures%20Chapters%2012.pdf#page=6) | 6–8 | Three title pairs, with the revision beside the sheet index |
+| [A66 scheme 7](https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021DraftConstructionMethodandManagementStatementVolume2S07.pdf#page=2) and [scheme 8](https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021DraftConstructionMethodandManagementStatementVolume2S08.pdf#page=2) | 2, 3, 5, 6 and 2–6 respectively | Nine title pairs, first occurrence per number. Preserve the full issue including the decimal suffix on scheme 8. |
+| [A27 Arundel scheme assessment](https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-preferred-route-announcement/supporting_documents/Scheme%20Assessment%20Report%20Appendix%20DG.pdf#page=2) | 2–14 | Thirteen title pairs and 100 widths. Count each printed width once, including on the page with duplicate text. |
+
+[The first three rows](bridge-lockalternatives-2026-12-30.json) include
+ten monochrome copies of isolated pages over 3 MiB, including both A30
+sections. [The A27 options](bridge-lockoptions-2026-12-30.json) use
+native PDFs. Both sets select lanes and hard strips in metres. Exclude
+minimum verge and reserve dimensions, slopes, chainages and levels. All
+32 sheets are negative controls for as-built detection.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families

@@ -24,6 +24,24 @@ def test_caption_replays_keep_prior_samples_and_use_the_new_identity():
         }
 
 
+def test_unseen_design_options_are_repeated_sections():
+    report.sheets.check_selection()
+    cases = report.sheets.CAPTION_TRIAL
+    options, repeated = (report.sheets.manifest(k)["targets"] for k in cases)
+    assert len(options) == 19 and len(repeated) == 13
+    rows = [*options.values(), *repeated.values()]
+    assert len({r["drawing_id_sha256"] for r in rows}) == 32
+    assert all(r["revision_sha256"] and not r["as_built"] for r in rows)
+    assert sum(r.get("review_input") == "mono" for r in rows) == 10
+    assert Counter(len(r["dimensions"]) for r in options.values()) == {0: 17, 8: 2}
+    assert Counter(len(r["dimensions"]) for r in repeated.values()) == {4: 1, 8: 12}
+    assert Counter(t["value_mm"] for r in rows for t in r["dimensions"]) == {"1000": 56, "3650": 60}
+    scope, sides, _ = report.STUDIES["caption-trial"]
+    assert sides == ("microfilm", "overprints", "openings", "captions")
+    for side in sides:
+        assert report.groups(side, scope) == {scope: {*cases, "review"}}
+
+
 def test_arundel_and_consultation_references_are_separate():
     report.sheets.check_selection()
     arun, bores = (report.sheets.manifest(k) for k in report.sheets.OPENING_TRIAL)

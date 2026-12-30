@@ -29,6 +29,8 @@ nh = scan.nh
 CACHE = "bridge-field-20261229"
 SOURCE = "nsip-documents.planninginspectorate.gov.uk"
 HOSTS = {
+    "lockalternatives": {"nationalhighways.citizenspace.com"},
+    "lockoptions": {"nationalhighways.citizenspace.com"},
     "field": {SOURCE, "councildecisions.bury.gov.uk", "planningregister.cherwell.gov.uk"},
     "works": {SOURCE},
     "redraw": {SOURCE, "www.westofengland-ca.gov.uk"},
@@ -129,6 +131,8 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockalternatives": "e643f003e7032ca946cd9fee0819d8e01264db5e2f61d12bdd2ac4abe9796630",
+    "lockoptions": "1badb22633927ff45bf7b15c6704fd79f64ff76ef0cb4fd0172994e5be5d72bc",
     "lockspitals": "51d16f0de0f0450c0978163c0a47e79178a94a0d44f930b905ba3c1f1030e428",
     "lockjunctions": "7ed1cb83684c8e447d406853bc9e1c0663d6c2709c06ff07c2b13f68598d0b4b",
     "lockchelt": "e4679f3d6337c2e6df9aa99d0f2c86219fc5d8f00f42f300412f68d203f14698",
@@ -228,6 +232,7 @@ WIDTH_TRIAL = ("locknewplans", "lockstation", "locklimits", "lockopen")
 GRID_TRIAL = ("lockclass", "lockappendix", "locka5", "locka7", "locksubways", "lockrural")
 STRUCTURE_TRIAL = ("lockthick",)
 OPENING_TRIAL = ("lockarun", "lockbores")
+CAPTION_TRIAL = ("lockalternatives", "lockoptions")
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -243,6 +248,7 @@ RESERVED = (
     *GRID_TRIAL,
     *STRUCTURE_TRIAL,
     *OPENING_TRIAL,
+    *CAPTION_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -296,6 +302,7 @@ def reference(case):
             *GRID_TRIAL,
             *STRUCTURE_TRIAL,
             *OPENING_TRIAL,
+            *CAPTION_TRIAL,
         )
         else "2026-12-29"
     )

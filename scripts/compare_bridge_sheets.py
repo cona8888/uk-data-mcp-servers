@@ -596,6 +596,15 @@ def opening_trial(folders):
     )
 
 
+def caption_trial(folders):
+    """Keep repeated layout families separate from previously reviewed section details."""
+    return field_comparison(
+        folders,
+        sheets.CAPTION_TRIAL,
+        {"other_routes": ["lockalternatives"], "arundel_options": ["lockoptions"]},
+    )
+
+
 def check_exclusions(folders, cases, result):
     refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
     result["exclusions"] = {
@@ -704,6 +713,7 @@ def groups(side, scope):
         "grid-trial": sheets.GRID_TRIAL,
         "structure-trial": sheets.STRUCTURE_TRIAL,
         "opening-trial": sheets.OPENING_TRIAL,
+        "caption-trial": sheets.CAPTION_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -861,6 +871,11 @@ STUDIES = {
     "structure-trial-captions": ("structure-trial", CAPTION_PAIR, structure_trial),
     "opening-trial-captions": ("opening-trial", CAPTION_PAIR, opening_trial),
     "opening-trial": ("opening-trial", ("microfilm", "overprints", "openings"), opening_trial),
+    "caption-trial": (
+        "caption-trial",
+        ("microfilm", "overprints", "openings", "captions"),
+        caption_trial,
+    ),
 }
 
 
