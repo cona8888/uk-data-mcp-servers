@@ -260,7 +260,16 @@ async def run(case, cache, fetch=False):
     check_selection()
     require(
         runner.installed()
-        in {"microfilm", "sheets", "sections", "profiles", "elevations", "spans", "corridors"},
+        in {
+            "microfilm",
+            "sheets",
+            "sections",
+            "profiles",
+            "elevations",
+            "spans",
+            "corridors",
+            "carriageways",
+        },
         "Use one of the paired readers",
     )
     version = reserve.identity()

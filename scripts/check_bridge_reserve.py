@@ -170,6 +170,8 @@ def identity():
         return update.identity(spans=True)
     if signature == update.CORRIDORS_READER:
         return update.identity(corridors=True)
+    if signature == update.CARRIAGEWAYS_READER:
+        return update.identity(carriageways=True)
     if signature == update.ELEVATIONS_READER:
         return update.identity(elevations=True)
     if signature == update.PROFILES_READER:
@@ -213,6 +215,7 @@ async def run(case, cache, fetch=False):
                 update.ELEVATIONS_READER,
                 update.SPANS_READER,
                 update.CORRIDORS_READER,
+                update.CARRIAGEWAYS_READER,
                 BASELINE,
             },
             "Use the pre-study, full replay or archive reader for the holdout",
@@ -228,6 +231,7 @@ async def run(case, cache, fetch=False):
                 update.ELEVATIONS_READER,
                 update.SPANS_READER,
                 update.CORRIDORS_READER,
+                update.CARRIAGEWAYS_READER,
                 BASELINE,
             },
             "Use the pre-study, microfilm or sheet reader for the film sample",
@@ -244,6 +248,7 @@ async def run(case, cache, fetch=False):
                 update.ELEVATIONS_READER,
                 update.SPANS_READER,
                 update.CORRIDORS_READER,
+                update.CARRIAGEWAYS_READER,
                 BASELINE,
             },
             "Use the pre-study, historic drawings or microfilm reader for the trial",
@@ -261,6 +266,7 @@ async def run(case, cache, fetch=False):
                 update.ELEVATIONS_READER,
                 update.SPANS_READER,
                 update.CORRIDORS_READER,
+                update.CARRIAGEWAYS_READER,
                 BASELINE,
             },
             "Use the pre-study, faint scan, historic drawings or microfilm reader for these sheets",
@@ -279,6 +285,7 @@ async def run(case, cache, fetch=False):
                 update.ELEVATIONS_READER,
                 update.SPANS_READER,
                 update.CORRIDORS_READER,
+                update.CARRIAGEWAYS_READER,
                 BASELINE,
             },
             "Use the pre-study or archive reader for the last sample",

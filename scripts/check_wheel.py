@@ -101,6 +101,8 @@ REQUIRED = (
             "profile_lines",
             "profile_vertical",
             "road_profiles",
+            "raster_sections",
+            "traffic_layout",
             "serial_cells",
             "pipe_sections",
             "report_figures",

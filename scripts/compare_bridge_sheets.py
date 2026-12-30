@@ -57,6 +57,11 @@ VERSIONS = {
         "reader_commit": u.u.CORRIDORS,
         "reader_sha256": u.u.CORRIDORS_READER,
     },
+    "carriageways": {
+        **film.MICROFILM,
+        "reader_commit": u.u.CARRIAGEWAYS,
+        "reader_sha256": u.u.CARRIAGEWAYS_READER,
+    },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
 MAX_JSON = 12 * 1024 * 1024
@@ -564,6 +569,7 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
 
 FINAL_PAIR = ("microfilm", "spans")
 CORRIDOR_PAIR = ("microfilm", "corridors")
+CARRIAGEWAY_PAIR = ("microfilm", "carriageways")
 RETESTS = ("microfilm", "profiles", "elevations", "spans")
 # The reader order also determines the CLI directory order.
 STUDIES = {
@@ -581,6 +587,12 @@ STUDIES = {
     "extra-corridors": ("extra", CORRIDOR_PAIR, additional),
     "benchmark-corridors": ("benchmark", CORRIDOR_PAIR, benchmark),
     "unseen": ("evaluation", CORRIDOR_PAIR, evaluation),
+    "retests-carriageways": ("trials", CARRIAGEWAY_PAIR, field_retests),
+    "follow-carriageways": ("follow", CARRIAGEWAY_PAIR, follow_up),
+    "transfer-carriageways": ("transfer", CARRIAGEWAY_PAIR, transfer),
+    "extra-carriageways": ("extra", CARRIAGEWAY_PAIR, additional),
+    "benchmark-carriageways": ("benchmark", CARRIAGEWAY_PAIR, benchmark),
+    "retested-unseen": ("evaluation", CARRIAGEWAY_PAIR, evaluation),
 }
 
 

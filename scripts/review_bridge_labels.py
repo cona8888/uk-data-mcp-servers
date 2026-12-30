@@ -95,6 +95,7 @@ async def replay(cache, fetch=False, *, copies=False):
             "elevations": sha == update.ELEVATIONS_READER,
             "spans": sha == update.SPANS_READER,
             "corridors": sha == update.CORRIDORS_READER,
+            "carriageways": sha == update.CARRIAGEWAYS_READER,
             "sections": sha == update.SECTIONS_READER,
         }
         version = update.identity(**variant)
