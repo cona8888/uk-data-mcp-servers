@@ -1,0 +1,360 @@
+{
+  "packages": {
+    "Pillow": "12.3.0",
+    "mcp": "2.3.0",
+    "pypdf": "7.4.2",
+    "pypdfium2": "5.16.0",
+    "tessdata-fast-eng": "1.0.0",
+    "tesserocr": "2.13.0"
+  },
+  "reader": {
+    "reader_commit": "86bfd5a7b4de7fcbeb855c4db3a18213689c5da9",
+    "reader_sha256": "7ec9627d40f0a9b8b98517ea78a89b56849b66eb55457cb1fe9d4da9211776ad",
+    "support_sha256": "20a51223c2993c11017d3bd74e29173cf936b33b01a429306c906078f2f62333",
+    "uk_data_mcp._divided_sections": "e387006cd42097790b4ebebea533ac984896c1a05fd90737bdcdbcb008ab6f05",
+    "uk_data_mcp._label_worker": "fe0f0dbefd9db2e7bd40b5050fdc2fe694307269821fa927d0bc06caff21ff01",
+    "uk_data_mcp._open_sections": "b7a1542d35700bea804858a26823118c35826622c4ee67e62a60e6c6ab767200",
+    "uk_data_mcp._width_cells": "9e6357679b92d4b21c0674556ae7323078000e540b2010d2c90de2987b22b0ee",
+    "uk_data_mcp._width_render": "3a2cd1cc7d45dedca0e95f71e93b3840e917e9e2fa57b6e01f944410a1b12ce0",
+    "uk_data_mcp.civil_server": "750492f385279b16e8ba6f48cba295714c4e2ee988a98b81cc6181bf89d56b36",
+    "uk_data_mcp.visible_labels": "5b53793471c448748f3899ced93ce91dd0ba7380431adaa0e24e743884ade822"
+  },
+  "sets": {
+    "locka5": {
+      "locked584x4@1": {
+        "outcome": "render_limit",
+        "sha256": "9379c18209cbffa4aba552792cd17e81808aee3a03fae0968bca36fad9322e6d"
+      }
+    },
+    "locka7": {
+      "locked292x2@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "85b1a0dfe731bcc65c95163d0c01ebd0a2660b292361f25664123b74ce9a1bf1",
+        "title": null
+      }
+    },
+    "lockappendix": {
+      "locked619x3@35": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "10ca69757e7143d8bf1d8e879e9a28dd7d996985f147949eecf7e73443a4e807",
+        "title": null
+      },
+      "locked619x3@37": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "d98cfea7fbcdec41e9fa1b38817ea705c63d306f26f4bf634a5c386524707ff9",
+        "title": null
+      },
+      "locked619x3@38": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "919574f220c5542d278eb4f6540e75574758c82cd29809d1cbd29018b2119d84",
+        "title": null
+      },
+      "locked619x3@39": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "fc760c39fd6fa6d46687c74a7b44faa8689d9b2b9b4b630032e7d438edb06a93",
+        "title": null
+      },
+      "locked619x3@40": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "cbeaca02a8458e64280aac52f5b2297c1a51267ed1a5a1dc3d5361b7cd7a6c13",
+        "title": null
+      },
+      "locked619x3@41": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "49d009ebc170e19840e195ce05f981918f6719996562db8002975e2235db6fc5",
+        "title": null
+      },
+      "locked619x3@42": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "1c3d39306359b4b8d29f7dec12d178d2d88acd1a3099ec361a8638edd3c9c2c7",
+        "title": null
+      },
+      "locked619x3@43": {
+        "outcome": "render_limit",
+        "sha256": "2c77f9b853343bb20cf5a192b37acaf8180ec6051f6246ed701e76412a5345ee"
+      },
+      "locked619x3@44": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "00064299d426b8935d00ef0df515fd4d34991de98cb0cd5be39b6e139a275ca8",
+        "title": null
+      },
+      "locked619x3@9": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_frame_limit",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "6c8a12a11dd75bb7f0037fbea1f4766caf431520bf8a6f439a2eedc4691e86e5",
+        "title": null
+      }
+    },
+    "lockclass": {
+      "locked620x2@10": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "01be9af878c6de01fb62d5568fe323b51448ffdf13b4f805b1997480e02319ae",
+        "title": null
+      },
+      "locked620x2@11": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "fb83a8df47480fa42a6a992e2ce28618b36626fb19bf7dad3be6e5ac08505b86",
+        "title": null
+      },
+      "locked620x2@12": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "79a7bb716157ad01b149bf621255e6255b0fe467ecbb8ee95d188f2ba0457724",
+        "title": null
+      },
+      "locked620x2@13": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "47f1336932dc16c5768045ddedf68457d3dafc3e635861024878bdab2d86bb13",
+        "title": null
+      },
+      "locked620x2@14": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "bb02be490a184ad9fcfcb56d3d555ac02d0334e77f8e7267aae3f439ec84632f",
+        "title": null
+      },
+      "locked620x2@4": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "2d8424dd46b29f2428ee9cf682fb70f4d385591478a2d080e70efd0e737673db",
+        "title": null
+      },
+      "locked620x2@5": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "ee84daf40870fdff2f987e766e73b7a95d1cf72e48aa38e4d56c12d6290fe118",
+        "title": null
+      },
+      "locked620x2@6": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "3260e5e59cad5a0fd646a72733dcf395168eaa58eb8302833f0425e22033e49b",
+        "title": null
+      },
+      "locked620x2@7": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "19ef9badf65e2fd8e687ea09ea19d90d5c367f44135787f55e932b347511496e",
+        "title": null
+      },
+      "locked620x2@8": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "697daa1f82a6d64eed0be74814a8a1f28c6801fc4e738d8c0aef6f2a83dcc89a",
+        "title": null
+      },
+      "locked620x2@9": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "4cab6736747164c5dead69d9075a2a09f1d582c489d4e69509e57680b1667766",
+        "title": null
+      }
+    },
+    "lockrural": {
+      "locked637x1@87": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "95a77a859ffe27a3d28106fe4939d32f5cd215ba793569692844c9ac7a87f780",
+        "title": null
+      }
+    },
+    "locksubways": {
+      "locked633x3@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "62a068138a2b08c6f471857084327f54929db5985516d5f0ac141d02a5a03ffe",
+        "title": null
+      },
+      "locked633x4@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "651ac95cc2703b3f4ec0e4e6c1c40c390ca89d81f929157960a279738e27fa98",
+        "title": null
+      },
+      "locked633x5@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "ab708005f6119be067d2c098451299183e7f9bbd871a709431fb0d477eb7536b",
+        "title": null
+      },
+      "locked633x6@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "5101d8d66e41b16311b720d2e8788274dfd3cb9ccb3cd9089ecd87e7b26b75bf",
+        "title": null
+      },
+      "locked633x7@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "f19dd9e7b8e09b1f0afb2d8b03c7633de00210b62fd8f01b1f7b0c7162d4eaaa",
+        "title": null
+      },
+      "locked634x0@1": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_pdf_view",
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "7cf5b721de73c9d5b4a394f01b1e5e41dc43679beb9ae0e3b06e3dfc5ad70054",
+        "title": null
+      }
+    }
+  }
+}

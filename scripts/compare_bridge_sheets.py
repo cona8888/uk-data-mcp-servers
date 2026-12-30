@@ -554,6 +554,30 @@ def width_trial(folders):
     return check_exclusions(folders, cases, result)
 
 
+def grid_trial(folders):
+    """Reserved after the first labelled grid and open section replays."""
+    cases = sheets.GRID_TRIAL
+    result = field_comparison(
+        folders,
+        cases,
+        {
+            "highways": ["lockclass", "lockappendix"],
+            "a5": ["locka5"],
+            "a7": ["locka7"],
+            "structures": ["locksubways"],
+            "rural": ["lockrural"],
+        },
+    )
+    return check_exclusions(folders, cases, result)
+
+
+def structure_trial(folders):
+    """New earlier designs for a familiar road scheme. Keep missing glyphs separate."""
+    cases = sheets.STRUCTURE_TRIAL
+    result = field_comparison(folders, cases, {"highways": list(cases)})
+    return check_exclusions(folders, cases, result)
+
+
 def check_exclusions(folders, cases, result):
     refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
     result["exclusions"] = {
@@ -659,6 +683,8 @@ def groups(side, scope):
         "further": sheets.CROSS_CHECK,
         "source-trial": sheets.SOURCE_TRIAL,
         "width-trial": sheets.WIDTH_TRIAL,
+        "grid-trial": sheets.GRID_TRIAL,
+        "structure-trial": sheets.STRUCTURE_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -780,6 +806,8 @@ STUDIES = {
     "further": ("further", OVERPRINT_PAIR, cross_check),
     "source-trial": ("source-trial", OVERPRINT_PAIR, source_trial),
     "width-trial": ("width-trial", OVERPRINT_PAIR, width_trial),
+    "grid-trial": ("grid-trial", OVERPRINT_PAIR, grid_trial),
+    "structure-trial": ("structure-trial", OVERPRINT_PAIR, structure_trial),
 }
 
 

@@ -1,0 +1,100 @@
+{
+  "packages": {
+    "Pillow": "12.3.0",
+    "mcp": "2.3.0",
+    "pypdf": "7.4.2",
+    "pypdfium2": "5.16.0",
+    "tessdata-fast-eng": "1.0.0",
+    "tesserocr": "2.13.0"
+  },
+  "reader": {
+    "reader_commit": "86bfd5a7b4de7fcbeb855c4db3a18213689c5da9",
+    "reader_sha256": "7ec9627d40f0a9b8b98517ea78a89b56849b66eb55457cb1fe9d4da9211776ad",
+    "support_sha256": "20a51223c2993c11017d3bd74e29173cf936b33b01a429306c906078f2f62333",
+    "uk_data_mcp._label_worker": "2ddabec2ff8e0cc87e84b75ce10c0c760173b3c291a3b3d6f129e664cd505607",
+    "uk_data_mcp._width_cells": "9e6357679b92d4b21c0674556ae7323078000e540b2010d2c90de2987b22b0ee",
+    "uk_data_mcp.civil_server": "750492f385279b16e8ba6f48cba295714c4e2ee988a98b81cc6181bf89d56b36",
+    "uk_data_mcp.visible_labels": "6245916b10fcc169cdfcd75c970ff56b8bd7ca9f73eeb938577f68be731fbea4"
+  },
+  "sets": {
+    "lockthick": {
+      "654x13@29": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "6db097a1c86072d7e2746af0d7e1fa1b98860d31f208c8c09344ded7838adcef",
+        "title": null
+      },
+      "654x13@30": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "6edb96698738f7536e1cce5657a0ad1e91119bbbe2afc9a4e8caf537e3010ea5",
+        "title": null
+      },
+      "654x13@31": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "5b2122951abe22858ed32ccae74085dd860b65953afb162a9685bbfeddffb9e9",
+        "title": null
+      },
+      "654x13@32": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "72809c41edbbc5b9cc23ceaebe1e901459edb05e1ee556359ce12932b6ee1a51",
+        "title": null
+      },
+      "654x13@33": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "e0881e78ae2686c544481a68444933bad03a58325cd5000e64300a9b7d7202d8",
+        "title": null
+      },
+      "654x13@34": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "54e27cb7cb0d617ae30322d67edb3354c4f5cab889050d5f4cb2d2c924e2e23c",
+        "title": null
+      },
+      "654x13@35": {
+        "engine": "tesseract 5.5.4",
+        "figures": [],
+        "issues": [
+          "check_title_manually",
+          "check_dimensions_manually"
+        ],
+        "outcome": "partial",
+        "sha256": "791e6142ab3defd7f7ae9ba36aa588c21db1309199bc8caa3167f373f6eb4566",
+        "title": null
+      }
+    }
+  }
+}

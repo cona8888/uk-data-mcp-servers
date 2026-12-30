@@ -1,0 +1,142 @@
+{
+  "packages": {
+    "mcp": "2.3.0",
+    "pypdf": "7.4.2",
+    "pypdfium2": "5.16.0"
+  },
+  "reader": {
+    "uk_data_mcp._archive_worker": "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d",
+    "uk_data_mcp._bridge_layout": "ffebbd6a5f911dee278cac250b156c44e266ef5f7c065d4810583aba8c8a569a",
+    "uk_data_mcp._page_worker": "fdfcfda2b92d728a174f39d5fe17f1e4aa84279c679fc78ebee50ca5320f76d0",
+    "uk_data_mcp.assurance.component_grid": "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339",
+    "uk_data_mcp.assurance.dimensions": "f870e9d041a4e95f4ba1056172ba3e2e4dc5bccdebb2ae4797c396d9cc173a27",
+    "uk_data_mcp.assurance.drawing": "e6b9cde5abae27aeca1e90e2452d3f637f5346c3c9b2e774d6c1b3252086c5ed",
+    "uk_data_mcp.assurance.recognition": "595d0349b6b3d2da8cb23693cffae4d5a5b818bb8910358bb9cfd6fbd674a1a7",
+    "uk_data_mcp.assurance.section_callouts": "b8feb9e884ab775ae9f662755d2bfa3536c672a13eef88d0cc4730c6e32ece12",
+    "uk_data_mcp.assurance.sheet_reference": "0af34620f502f2c933f000fa2f3b010dd89bc74e2b1d53303459b7064201cfb6",
+    "uk_data_mcp.assurance.title_block": "fa46821f470ed6cfbcaf88b8b08a7b00acf6f5f1af8c83fb36623405807f474d",
+    "uk_data_mcp.bridge_dimensions": "9b07a9ce0eb1e42cdcf5ccc0a92e0d7c7138a0b5b9abb7dd47a9a76e989fbc5a",
+    "uk_data_mcp.civil_server": "750492f385279b16e8ba6f48cba295714c4e2ee988a98b81cc6181bf89d56b36",
+    "uk_data_mcp.drawing_page": "cbe45c9af7f2b2f36554945675b109edc316257504790d0803f4cde65ca7fdd1",
+    "uk_data_mcp.printed_dimensions": "778550bc6d1e5fbe61a03dea464195fdbc7a97225ddc7a0e718ba49cede3814a",
+    "uk_data_mcp.title_review": "bc6415599c4e8b3d5a1810e1d16d4f00c6354eee10908648f8ced22713cfdc60"
+  },
+  "sets": {
+    "lockthick": {
+      "654x13@29": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@30": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@31": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@32": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@33": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@34": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      },
+      "654x13@35": {
+        "figures": [],
+        "outcome": "no_match",
+        "via": "local"
+      }
+    }
+  },
+  "summary": {
+    "lockthick": {
+      "additional_matches": [],
+      "by_kind": {
+        "clearance": {
+          "before": 0,
+          "both": 0,
+          "neither": 10,
+          "revised": 0,
+          "revised_only": 0,
+          "source_only": 0,
+          "targets": 10,
+          "unresolved": 10
+        },
+        "height": {
+          "before": 0,
+          "both": 0,
+          "neither": 2,
+          "revised": 0,
+          "revised_only": 0,
+          "source_only": 0,
+          "targets": 2,
+          "unresolved": 2
+        },
+        "span": {
+          "before": 0,
+          "both": 0,
+          "neither": 1,
+          "revised": 0,
+          "revised_only": 0,
+          "source_only": 0,
+          "targets": 1,
+          "unresolved": 1
+        },
+        "thickness": {
+          "before": 0,
+          "both": 0,
+          "neither": 12,
+          "revised": 0,
+          "revised_only": 0,
+          "source_only": 0,
+          "targets": 12,
+          "unresolved": 12
+        },
+        "width": {
+          "before": 0,
+          "both": 0,
+          "neither": 58,
+          "revised": 0,
+          "revised_only": 0,
+          "source_only": 0,
+          "targets": 58,
+          "unresolved": 58
+        }
+      },
+      "counts": {
+        "before": 0,
+        "both": 0,
+        "check_pdf_view": 0,
+        "exclusions": 8,
+        "mixed_text": 0,
+        "neither": 83,
+        "outcome_no_match": 7,
+        "pages": 7,
+        "pages_adding_matches": 0,
+        "revised": 0,
+        "revised_only": 0,
+        "source_only": 0,
+        "suggestions": 0,
+        "targets": 83,
+        "translucent_text": 0,
+        "unresolved": 83,
+        "via_local": 7,
+        "with_targets": 7
+      },
+      "excluded_positions_flagged": [],
+      "suggestions_without_unique_match": {}
+    }
+  }
+}

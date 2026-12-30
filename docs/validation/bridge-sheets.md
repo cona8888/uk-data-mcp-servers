@@ -12,6 +12,7 @@ in this test.
 [Another 28 drawings](#another-28-drawings) ·
 [35 new sheets](#35-new-sheets) ·
 [27 more sheets](#27-more-sheets) ·
+[M54 and Thickthorn](#m54-and-thickthorn) ·
 [Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
@@ -271,6 +272,51 @@ already a wording control, so these results stay outside new-sheet totals.
 On a [separate M6 section](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001543-NH-EX-7-30-ISH3-Post-Hearing-Submission-Appendix-G-M6-Junction-40-Typical-Sections-15167-3.pdf#page=3),
 the revised reader recovered P02. Both left the labelled carriageway
 and verge widths unknown. There are no numerical widths on those lines.
+
+## M54 and Thickthorn
+
+The next two tests used **new drawing numbers from familiar schemes**.
+We locked [30 sheets](https://github.com/cona8888/uk-data-mcp-servers/commit/eefe8ab227302fdcd4ccdee1fa4af6170de3f88a)
+and [seven further sheets](https://github.com/cona8888/uk-data-mcp-servers/commit/a1a80bce28d7cc80d2622872941b06f5e52c6c55)
+before running each set. Neither standard reader gave a wrong complete
+pair, called a false as-built mark or stopped a check. The samples had no
+positive as-built marks.
+
+| Standard MCP, both versions | Correct pairs | Correct labelled dimensions |
+|---|---:|---:|
+| [M54 classification plans and appendix](bridge-sheets/grid-trial.json) | 11/21 | None selected |
+| A5, A7, A96 and six Sheriffhall structures | 7/7 | 0/27 |
+| [A47/A11 Thickthorn](bridge-sheets/structure-trial.json) | 7/7 | 0/83 |
+
+The two A5 and A96 pages had no complete reference pair. On the
+[Sheriffhall rail bridge](https://www.transport.gov.scot/media/47098/figure-430-rail-bridge-general-arrangement-sheet-1-of-2.pdf)
+both standard readers located **32,895** and **26,010 mm**. Neither
+assigned them to the rail extensions. Both failed the length test.
+All 25 other positions on this group were widths. The two excluded
+blurred A96 positions and the compound A7 note drew no suggestions.
+
+**Did the new PDF check transfer?** On the 30 sheets it rose from
+[7 of 28](bridge-sheets/grid-numbers-first.json) to
+[19 of 28](bridge-sheets/grid-numbers.json) pairs with no wrong pair.
+All 12 gains were on the M54. The check read all 11 classification
+plans and appendix page 9 from the original PDFs. These include two
+oversized pages supplied to the standard readers as TIFFs. The separate
+PDF check missed page 35 which the standard reader read correctly.
+Eight M54 pages reached a standard OCR time limit before and seven
+after. The PDF text result measures a different way to read the sheet.
+
+**What still failed?** On the seven [Thickthorn designs](https://nationalhighways.citizenspace.com/he/a47-a11-thickthorn-junction-improvement/results/schemeassessmentreportappendix2018part2.pdf#page=29),
+both versions of the PDF title check found six numbers and only
+[one complete pair](bridge-sheets/structure-numbers.json). The separate
+PDF dimension check suggested nothing on either the
+[30 sheets](bridge-sheets/grid-dimensions.json) or the
+[seven designs](bridge-sheets/structure-dimensions.json). None of the
+eight missing digits on the latter sheets caused a false suggestion.
+Both versions of the visual width check missed all
+[25 widths](bridge-sheets/grid-widths.json) and all
+[58 further widths](bridge-sheets/structure-widths.json). Two render
+limits affected the first group, including the A5 section. Common
+formats and repeated labels make the counts sensitive to one layout.
 
 ## Other new sheets
 

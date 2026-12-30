@@ -32,6 +32,7 @@ study, sheets, require = titles.study, titles.sheets, titles.require
 scan, page_reader = sheets.scan, titles.drawing_page
 FIRST_USE = {"source-trial": sheets.SOURCE_TRIAL}
 WIDTH_TRIAL = {"width-trial": sheets.WIDTH_TRIAL}
+TRIALS = {name: {f"{name}-trial": cases} for name, cases in titles.TRIALS.items()}
 DEVELOPMENT = {
     "further": sheets.CROSS_CHECK,
     "prospective": sheets.PROSPECTIVE,
@@ -60,6 +61,8 @@ SCHEMA = {
 }
 OPTIONS = {"mixed_text", "translucent_text"}
 LOCKED = {
+    "grid-dimensions": "2f09e98c6721f79513e979d44992cb03ef06163285d9255d57c63a9facc74e1c",
+    "structure-dimensions": "26261f706004d5b2d6f3f0ac74b7012e12a3d5263c96e8b42b9f77bbe5639bcb",
     "source-dimensions-width-trial": "8ce801ea794979e31a33b4fd9939db5f1261ededa4743b7b0581aebf741f3bd5",
     "source-dimensions": "36611153ba2ff11bc832270f1eba457f6ec8a7a5c980260a9257cf3ce417019c",
     "source-dimensions-fresh": "1f0dcc23fca1121445eae6a2db007e5a460dd493d9d4df25f41491bce02feefc",
@@ -308,8 +311,8 @@ def metrics(rows, refs, earlier, revised):
 
 def verify(record, panels=DEVELOPMENT, *, source=study.STUDY, saved=False):
     cases = [k for group in panels.values() for k in group]
-    stamp = reader(archived=saved)
-    if saved and panels != WIDTH_TRIAL:
+    stamp = reader(archived=saved and panels not in TRIALS.values())
+    if saved and panels in (DEVELOPMENT, FIRST_USE):
         # These two hash-locked receipts predate registration of check_printed_widths.
         # Pin both gateways. The PDF check and all shared reader hashes must still
         # match exactly. Never re-label a live run as using the earlier gateway.
@@ -367,6 +370,7 @@ def main():
     mode.add_argument("--run", type=Path, help="Read original PDFs and write a new file")
     mode.add_argument("--check", type=Path)
     trials = parser.add_mutually_exclusive_group()
+    trials.add_argument("--trial", choices=TRIALS, help="Check the later PDF drawings")
     trials.add_argument("--width-trial", action="store_true", help="Use the 27 later sheets")
     trials.add_argument(
         "--fresh", action="store_true", help="Use the 35 sheets reserved after both PDF checks"
@@ -382,6 +386,8 @@ def main():
     default = "source-dimensions-fresh" if args.fresh else "source-dimensions"
     if args.width_trial:
         panels, default = WIDTH_TRIAL, "source-dimensions-width-trial"
+    if args.trial:
+        panels, default = TRIALS[args.trial], f"{args.trial}-dimensions"
     sheets.check_selection()
     if args.run:
         record = asyncio.run(run(args.cache, args.fetch, panels))

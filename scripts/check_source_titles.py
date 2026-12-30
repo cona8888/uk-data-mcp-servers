@@ -56,6 +56,17 @@ PUBLISHED = {
 }
 CORRECTION = "0dfb505242d9079ac2458c1a70c3c77b2d1ffdc514327a8306d858afb6fa4fb0"
 GRID = "7dfdcc0ee4d2c4f18633cf1b32623d607f91b4a271cd44e48860f26d636ecd62"
+TRIALS = {"grid": sheets.GRID_TRIAL, "structure": sheets.STRUCTURE_TRIAL}
+TRIAL_HASHES = {
+    "grid": (
+        "7506877dd3643d79f0936dd05b600c8073cbb61e1789ade7e5c811df0df1887e",
+        "fe3dc81406bbcc372af9774e0e9168ef16af20076ee5c9c8252219c3f499b053",
+    ),
+    "structure": (
+        "01f5d9712b22d8b6d52d409773769b4b9bb8ff497116b4fe2ab7c9822b6a3cf2",
+        "ff256d4e5f6f1ff9f1a8ccaedaa6431cf396d929f621ef129ebadb5ae2f0d144",
+    ),
+}
 
 
 def reader(*, archived=False):
@@ -290,6 +301,20 @@ def grid_records(*, source=study.STUDY):
     return records
 
 
+def trial_records(name, *, source=study.STUDY):
+    """Verify both readers on the same new pages before displaying either result."""
+    cases = TRIALS[name]
+    results = []
+    for suffix, digest in zip(("-first", ""), TRIAL_HASHES[name], strict=True):
+        raw = (source / f"{name}-numbers{suffix}.json").read_bytes().replace(b"\r\n", b"\n")
+        require(sha(raw) == digest, "Changed title trial")
+        record = json.loads(raw)
+        summary = verify(record, updated=True, live=not suffix, cases=cases)
+        require(summary == record["summary"], "Changed title scores")
+        results.append(record)
+    return tuple(results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
@@ -297,6 +322,7 @@ def main():
     action.add_argument("--check", type=Path)
     action.add_argument("--grid", action="store_true", help="Verify all 272 grid retests")
     panels = parser.add_mutually_exclusive_group()
+    panels.add_argument("--trial", choices=TRIALS, help="Check both versions on new drawings")
     panels.add_argument(
         "--width-trial",
         action="store_true",
@@ -317,13 +343,23 @@ def main():
     if args.fetch and not args.run:
         parser.error("--fetch requires --run")
     if args.grid:
-        if args.updated or args.fresh or args.further or args.width_trial:
+        if args.updated or args.fresh or args.further or args.width_trial or args.trial:
             parser.error("--grid checks all four saved panels")
         for panel, result in grid_records().items():
             print(panel, dict(sum(map(Counter, result["summary"].values()), Counter())))
         return
     if args.run and args.run.exists():
         parser.error("Choose a new output file")
+    if args.trial:
+        sheets.check_selection()
+        if args.updated:
+            parser.error("--trial already includes both readers")
+        if not (args.check or args.run):
+            for version, receipt in zip(
+                ("Earlier", "Grid"), trial_records(args.trial), strict=True
+            ):
+                print(version, dict(sum(map(Counter, receipt["summary"].values()), Counter())))
+            return
     cases = sheets.CROSS_CHECK if args.further else CASES
     name = (
         "source-titles"
@@ -338,8 +374,11 @@ def main():
         sheets.check_selection()
         cases = sheets.WIDTH_TRIAL
         name = "source-titles-width-trial"
+    if args.trial:
+        cases = TRIALS[args.trial]
     path = args.check or study.STUDY / (name + ".json")
-    live = bool(args.run or (args.check and (args.updated or args.fresh or args.width_trial)))
+    recent = bool(args.updated or args.fresh or args.width_trial or args.trial)
+    live = bool(args.run or (args.check and recent))
     if args.run:
         record = run(args.cache, args.fetch, cases=cases)
     elif name in PUBLISHED and not args.check:
@@ -349,7 +388,7 @@ def main():
     summary = verify(
         record,
         earlier=not args.run and path.resolve() == FIRST.resolve(),
-        updated=args.updated or args.fresh or args.width_trial or bool(args.run),
+        updated=recent or bool(args.run),
         cases=cases,
         live=live,
     )

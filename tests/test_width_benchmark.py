@@ -94,6 +94,46 @@ def test_new_readings_remain_separate_from_known_sheets_and_revisions():
     assert n["partial"] == 21
 
 
+@pytest.mark.parametrize(
+    "trial,pages,pairs,widths,all_positions,earlier_pairs,later_pairs",
+    [("grid", 30, 28, 25, 27, 7, 19), ("structure", 7, 7, 58, 83, 1, 1)],
+)
+def test_new_positions_and_fields_stay_separate(
+    trial, pages, pairs, widths, all_positions, earlier_pairs, later_pairs
+):
+    name = trial + "-trial"
+    cases = w.ps.titles.TRIALS[trial]
+    record = w.ps.study.compute(name)
+    results = record["comparisons"]["overprints"]
+    assert sum(r["targets"] for r in results.values()) == all_positions
+    assert not any(a["flagged"] for side in record["exclusions"].values() for a in side.values())
+    for i in range(2):
+        for group in results.values():
+            counts = group["observations"][i]
+            assert not counts["complete_wrong_pairs"] and not counts["marked"]
+            assert not counts["extraction_stops"] and not counts["assurance_stops"]
+            assert not counts["dimensions"].get("correct")
+        assert results["highways"]["observations"][i]["complete_pairs"] == (
+            11 if trial == "grid" else 7
+        )
+        if trial == "grid":
+            assert results["structures"]["observations"][i]["unique_nearby"] == {"needs_label": 2}
+    earlier, later = w.ps.titles.trial_records(trial)
+    for run, expected in [(earlier, earlier_pairs), (later, later_pairs)]:
+        n = sum(map(Counter, run["summary"].values()), Counter())
+        assert n["pages"] == pages and n["pair_correct"] == expected
+        assert n["pair_incomplete"] == pairs - expected and not n["pair_wrong"]
+    first, _ = w.checked_record(cases)
+    second, score = w.checked_record(cases, retest=True)
+    assert first["sets"] == second["sets"]
+    n = sum(map(Counter, score.values()), Counter())
+    assert (n["widths"], n["unresolved"], n["reported"]) == (widths, widths, 0)
+    assert n["render_limit"] == (2 if trial == "grid" else 0)
+    pdf = w.ps.checked(trial + "-dimensions", w.ps.TRIALS[trial])
+    assert sum(i["counts"].get("unresolved", 0) for i in pdf.values()) == all_positions
+    assert all(not i["excluded_positions_flagged"] for i in pdf.values())
+
+
 def test_open_section_replay_changes_only_the_m5_limit_description():
     first, _ = w.checked_record()
     later, results = w.checked_record(retest=True)

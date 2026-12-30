@@ -599,6 +599,26 @@ For example the final digit of the skew span on page 34 appears
 as an empty box. Check responses at the eight excluded positions
 separately. A text-layer value there cannot earn credit.
 
+### Recheck both trials
+
+Use `grid` for the 30 sheets and `structure` for the seven designs.
+Replace `grid` with `structure` in the commands below for the second set.
+
+```sh
+python scripts/compare_bridge_sheets.py --study grid-trial
+python scripts/check_source_titles.py --trial grid
+python scripts/check_printed_dimensions.py --trial grid
+python scripts/check_printed_widths.py --trial grid
+python scripts/check_printed_widths.py --trial grid --retest
+```
+
+The last two commands score the first and second width readers on the
+same new sheets. A setup attempt on the first group lacked the English
+OCR data in the isolated environments. We discarded the setup output,
+verified the language file against the installed benchmark reader and
+ran both versions from the beginning. The saved records include the
+package versions, outcome and any limits on each sheet.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers

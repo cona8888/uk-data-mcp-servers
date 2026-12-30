@@ -34,6 +34,14 @@ KNOWN = (*sheets.SOURCE_TRIAL, "highways", *(k for g in ps.DEVELOPMENT.values() 
 FRESH = sheets.WIDTH_TRIAL
 PACKAGES = ("pypdf", "pypdfium2", "Pillow", "mcp", "tesserocr", "tessdata-fast-eng")
 SAVED = {
+    sheets.GRID_TRIAL: (
+        "grid-widths-first",
+        "9deb9dac15f6441f288ee83a46b534f0aa40c779fc4a2f2656cfc917c7e9b3fb",
+    ),
+    sheets.STRUCTURE_TRIAL: (
+        "structure-widths-first",
+        "15f49a656d14f2e814d480ff78a58099a4adc2c4399a0ccadb9c2031a594f990",
+    ),
     FRESH: (
         "printed-widths-fresh",
         "5b3784217f49b5080ff36fd58a34e27a51415906e74438609a20f9f60f4334d1",
@@ -42,6 +50,14 @@ SAVED = {
 }
 HIGHWAY_SHEETS = "4d79457da69522bc241fb111831da07cf9ed8bff0745cde0add1494d31a95e0f"
 RETESTS = {
+    sheets.GRID_TRIAL: (
+        "grid-widths",
+        "a27691942565cbcf5b2048131f56cf59dd719ab1080bc62bc8ce30b555abea63",
+    ),
+    sheets.STRUCTURE_TRIAL: (
+        "structure-widths",
+        "24607dea82d12e9d4bb526aa651fa468eb000ed5db620e6fcc1d6a0b22db4779",
+    ),
     KNOWN: (
         "open-sections-known",
         "3754653b427f62617faf9a391ccbdabc5d3ce968e0064876dd938097f68ef252",
@@ -332,14 +348,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", type=Path, help="Run local MCP and write a new receipt")
     mode.add_argument("--check", type=Path, help="Score a local result with the installed reader")
-    mode.add_argument("--retest", action="store_true", help="Score the saved open section retest")
-    parser.add_argument("--fresh", action="store_true", help="Use the 27 later sheets")
+    mode.add_argument("--retest", action="store_true", help="Score the saved open section reader")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--fresh", action="store_true", help="Use the 27 later sheets")
+    group.add_argument("--trial", choices=ps.titles.TRIALS, help="New drawings for both readers")
     parser.add_argument("--cache", type=Path, default=sheets.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
     if args.fetch and not args.run:
         parser.error("--fetch requires --run")
     cases = FRESH if args.fresh else KNOWN
+    if args.trial:
+        cases = ps.titles.TRIALS[args.trial]
     sheets.check_selection()
     if args.run:
         if args.run.exists():
