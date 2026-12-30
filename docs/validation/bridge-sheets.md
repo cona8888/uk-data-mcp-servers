@@ -10,6 +10,7 @@ in this test.
 [Check the evidence](bridge-sheet-protocol.md) ·
 [Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
 [Another 28 drawings](#another-28-drawings) ·
+[35 new sheets](#35-new-sheets) ·
 [Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
@@ -133,6 +134,62 @@ revised suggestions, including 14 outside the selected positions in each
 run. All were read from PDF text. Five revised suggestions lacked the
 required span label, and no off-target suggestion earns credit. Neither
 reader made a false record call on these 28 negative controls.
+
+## 35 new sheets
+
+I [recorded the answers](https://github.com/cona8888/uk-data-mcp-servers/commit/5b9a657fc934bae85493ff56a20b16092102dabc)
+for 35 more drawings from 15 files before running either reader.
+On the 21 National Highways sheets, the [paired test](bridge-sheets/source-trial.json)
+found **16 correct title pairs, up from eight**. Both readers got 16
+drawing numbers. Correct revisions rose from 12 to 20. All eight gains
+were on [one A66 section series](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001542-NH-EX-7-30-ISH3-Post-Hearing-Submission-Appendix-B-Engineering-Cross-Sections-15167-2.pdf#page=7).
+The revised reader still left five pairs incomplete. One was a monochrome
+copy. The [four A1 options](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000998-7.8.3%20Appendix%20GEN.3%20Junction%20Drawings%20WQ%20GEN.1.33.pdf#page=3)
+have a space within each number. Neither version returned those numbers.
+
+| Group | Sheets | Correct pairs, earlier → revised | Exact measures, earlier → revised | Separate PDF check, exact measures |
+|---|---:|---:|---:|---:|
+| National Highways | 21 | 8 → 16 | 0 → 5 of 5 | 5 of 5 |
+| Gloucestershire, M5 | 2 | 0 → 0 | 0 → 0 of 3 | 0 of 3 |
+| Portishead rail | 6 | 0 → 0 | 4 → 0 of 7 | 0 of 7 |
+| Transport Scotland, A9 | 2 | 2 → 2 | 0 → 0 of 15 | 0 of 15 |
+| Council sections without local units | 4 | 2 → 4 | No targets | No targets |
+
+* **Only two underpasses supplied the five National Highways dimensions.**
+  Three A66 profiles repeat [4.3 m at Spitals and 4.65 m at Priest Lane](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002564-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301001_P02.pdf#page=1)
+  in different combinations. These are printed minima. The [Marton Bridge](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002578-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301023_P01.pdf#page=1)
+  expression includes an extra term. Neither reader reduced it to 5.7 m.
+* **The revised reader lost evidence on the rail sheets.** The PDF
+  search layer on all six is invisible. The earlier reader used those
+  positions to report four [platform widths](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001592-_DOC_169557549%281%29_2.8.1%20to%202.8.10%20Engineering%20Sections%20Version%202.PDF#page=3).
+  The revised reader withheld the hidden text. It also lost both
+  [Trinity footbridge numbers](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001593-_DOC_169557551%281%29_2.15%20to%202.17%20-%20Trinity%20Footbridge%20plans%20Version%202%20%281%29.PDF#page=3)
+  on pages with rendering limits. Correct drawing numbers fell from six
+  to four. Both readers missed all six revisions. Two revised reads
+  reached an OCR time limit. A note about another structure's records
+  triggered no false as-built call.
+* **Visible figures still need inspection.** The two M5 sheets exceeded
+  the single-page limit and both readers used monochrome copies. One
+  [clearance](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001322-Gloucestershire%20County%20Council%20-%20Any%20further%20information%20requested%20by%20the%20ExA%20under%20Rule%2017%20of%20The%20Infrastructure%20Planning%20%28Examination%20Procedure%29%20Rules%202010%209.pdf#page=14)
+  runs between existing ground and finished road level. The [A9 sections](https://www.transport.gov.scot/media/40305/43-b2103501-hw-4100-dr-002.pdf#page=1)
+  have searchable titles but their width chains are outside the text layer.
+
+The [separate PDF check](bridge-sheets/source-dimensions-fresh.json)
+found the same five A66 positions as the revised reader. **It added no
+matches here.** The [PDF title check](bridge-sheets/source-titles-fresh.json)
+got six complete pairs and ten individual revisions correct, with no
+wrong values. The other 29 pairs stayed incomplete. Both checks left
+all three oversized sheets unresolved. This first test offers much less
+evidence for the extra checks than the 210 development sheets below.
+
+Each standard version returned 35 extractions and raised all 35
+deliberate mismatch queries. No version made a false status call. None
+of the 35 had a positive stamp. No figure landed at any of 19 selected
+positions without a local unit or the three compound or conditional
+positions. I compared all 14 earlier and 12 revised readings with print,
+including 17 outside the selected points across the two readers. All
+matched print, including seven unassigned numbers per reader. A number
+without a feature cannot establish a width.
 
 ## Other new sheets
 

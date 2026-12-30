@@ -442,7 +442,15 @@ python scripts/check_source_titles.py --fresh --run reports/title-test.json
 python scripts/check_printed_dimensions.py --fresh --run reports/dimension-test.json
 ```
 
-The dimension comparison needs the corresponding paired receipts.
+The dimension comparison needs the corresponding [paired receipts](bridge-sheets/source-trial.json).
+Run both original-page commands with `--fresh` alone to check the saved
+scores offline. The [title](bridge-sheets/source-titles-fresh.json) and
+[dimension](bridge-sheets/source-dimensions-fresh.json) checks use their
+own receipts. The [viewer](../../scripts/bridge_sheet_results.py) shows
+both on the same sheet. Filter by **Extra figures in PDF check** or
+**Figures only in revised reader** to inspect disagreements. The figures
+remain separate even where they agree.
+
 The earlier 210 development sheets stay separate. The later set of 35
 falls outside the processing-limit diagnostic fixed in advance below.
 

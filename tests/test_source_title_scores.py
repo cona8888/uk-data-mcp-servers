@@ -5,6 +5,18 @@ import pytest
 from scripts import check_source_titles as source
 
 
+def test_title_display_verifies_saved_locations_as_well_as_scores(tmp_path):
+    name = "source-titles-updated"
+    receipt = source.checked_record(name)
+    assert set(receipt["sets"]) == set(source.CASES)
+    path = source.study.STUDY / (name + ".json")
+    changed = path.read_bytes().replace(b"974", b"973")
+    assert changed != path.read_bytes()
+    (tmp_path / path.name).write_bytes(changed)
+    with pytest.raises(ValueError, match="Changed title receipt"):
+        source.checked_record(name, source=tmp_path)
+
+
 def test_first_source_pass_on_further_drawings_keeps_the_abstentions():
     record = source.study.read(source.study.STUDY / "source-titles-further.json")
     stats = source.verify(record, cases=source.sheets.CROSS_CHECK)

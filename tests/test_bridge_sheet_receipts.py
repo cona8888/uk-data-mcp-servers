@@ -84,6 +84,27 @@ def test_further_panels_keep_the_shared_number_and_the_interrupted_sheet():
         assert not any(q["exceptions"] for q in reviews.values())
 
 
+def test_new_highway_and_rail_results_keep_regressions_and_misses():
+    result = report.compute("source-trial")
+    groups = result["comparisons"]["overprints"]
+    roads = groups["highways"]
+    assert roads["sheets"] == 21 and roads["targets"] == 5
+    assert [roads["pair"][k] for k in ("before", "after", "lost")] == [8, 16, 0]
+    assert roads["revision"]["after"] == 20
+    assert [o["dimensions"].get("correct", 0) for o in roads["observations"]] == [0, 5]
+    assert all(not c["affected_inputs"] for c in roads["calls"])
+    rail = groups["rail"]
+    assert rail["drawing_id"]["lost"] == 2
+    assert [o["dimensions"].get("correct", 0) for o in rail["observations"]] == [4, 0]
+    assert rail["calls"][1]["time_limited"] == 2
+    assert rail["as_built"]["spurious"] == [0, 0]
+    for checks in result["exclusions"].values():
+        assert checks == {
+            "compound": {"positions": 3, "flagged": []},
+            "no_unit": {"positions": 19, "flagged": []},
+        }
+
+
 def test_first_release_drawings_and_controls_stay_distinct():
     groups = report.compute("prospective")["comparisons"]["overprints"]
     road = groups["highways"]

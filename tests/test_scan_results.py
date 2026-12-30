@@ -69,6 +69,27 @@ def test_first_test_viewer_checks_each_round_and_publisher_link(tmp_path):
     assert "bridge-sheet-protocol.md" in document
     data = json.loads(document.split('id="data">')[1].split("</script>")[0])
     assert len(data["prospective"]) == 92
+    assert len(data["newhighways"]) == 21
+    assert all(s["originalCheck"]["fresh"] and s["highways"] for s in data["newhighways"])
+    assert not any(
+        s["highways"] for k in ("portishead", "chelt", "nounits", "inshes") for s in data[k]
+    )
+    assert len(data["portishead"]) == 6
+    for row in data["prospective"]:
+        extra = row["originalCheck"]
+        assert len(extra["targets"]) == len(row["targets"])
+        assert not extra["fresh"]
+        assert not any(key in str(extra) for key in ("sha256", "reader_commit"))
+        assert all(len(v) == 4 for v in extra["cells"].values())
+    assert (
+        sum(
+            row["originalCheck"]["title"]["revision"] == "correct"
+            for row in data["prospective"]
+            if row["converted"]
+        )
+        == 7
+    )
+    assert all("originalCheck" not in row for row in data["roads"])
     assert len(data["links"]) == 21
     assert len(data["regional"]) == 24
     assert len(data["grove"]) == 8 and all(x["highways"] for x in data["grove"])

@@ -12,11 +12,13 @@ from pathlib import Path
 
 if __package__:
     from . import bridge_results as archive
+    from . import check_printed_dimensions as printed
     from . import check_source_titles as titles
     from . import compare_bridge_sheets as report
     from . import scan_results as view
 else:
     import bridge_results as archive
+    import check_printed_dimensions as printed
     import check_source_titles as titles
     import compare_bridge_sheets as report
     import scan_results as view
@@ -118,6 +120,43 @@ ROUNDS = (
                 "Other road plans and sections",
                 ("lockarrange",),
                 "Two Walsgrave sheets exceed the single-page limit and use monochrome copies. All selected widths are on one A428 section.",
+            ),
+        ),
+    ),
+    (
+        "source-trial",
+        "source-trial",
+        CURRENT,
+        (
+            (
+                "newhighways",
+                "Further National Highways drawings",
+                ("lockspitals", "lockjunctions"),
+                "A66, A428 and A1. Five printed headrooms describe just two underpasses. The additional clearance at Marton prevents use of a single number.",
+            ),
+            (
+                "chelt",
+                "M5 headrooms and clearance",
+                ("lockchelt",),
+                "Gloucestershire. One clearance runs from existing ground to finished road level. Do not treat it as the available headroom under a bridge.",
+            ),
+            (
+                "portishead",
+                "Portishead branch line",
+                ("lockplatforms",),
+                "Rail transfer test. Two drawings carry alternative numbers. A note citing as-built drawings of another structure cannot establish the issue of this sheet.",
+            ),
+            (
+                "inshes",
+                "Transport Scotland · A9",
+                ("lockinshes",),
+                "The sheets have searchable text elsewhere. The width chains are graphic elements. Read the original at the Inshes overbridge.",
+            ),
+            (
+                "nounits",
+                "Carriageways without local units",
+                ("locknounits",),
+                "Check 19 exclusions in Gloucestershire and Nottinghamshire. No positive dimensions selected. A plausible number alone cannot establish its unit.",
             ),
         ),
     ),
@@ -274,6 +313,8 @@ ROUNDS = (
 )
 
 ROADS = {
+    "lockspitals",
+    "lockjunctions",
     "lockland",
     "lockgrove",
     "lockarrange",
@@ -306,6 +347,9 @@ PROJECTS = {
     "castle_street",
 }
 LABELS = {
+    "portishead": "Portishead branch line",
+    "inshes": "A9 Inshes overbridge",
+    "a1": "A1 Charlton Mires",
     "land": "Lower Thames Crossing land plans",
     "m5": "M5 junction 10",
     "m25": "M25 junction 28",
@@ -443,6 +487,7 @@ def field_rows(source, first, rounds=ROUNDS):
                 rows[side] = report.sheet_sets(path, side, names)
                 reviews[side] = report.read(path / "review.json")
         for key, title, cases, note in groups:
+            report.require(key not in data, "Duplicate drawing set in viewer")
             side = ("sheets" if key == "early" else earlier) if first else CURRENT
             stage = "First test" if first or earlier == CURRENT else "Retest"
             basis = f"{stage} · {short_version(BASE)} → {short_version(side)}. {note}"
@@ -529,8 +574,53 @@ def previous_rows(source, copies):
     return data, labels
 
 
+def add_source_results(data, source):
+    """Show original-page results without filling gaps in either automatic run."""
+    title_rows = {}
+    number_rows = {}
+    for name in titles.PUBLISHED:
+        record = titles.checked_record(name, source=source)
+        report.require(title_rows.keys().isdisjoint(record["sets"]), "Repeated title panel")
+        title_rows.update(record["sets"])
+    for name, panels in (
+        ("source-dimensions", printed.DEVELOPMENT),
+        ("source-dimensions-fresh", printed.FIRST_USE),
+    ):
+        record = printed.checked_record(name, panels, source=source)
+        report.require(number_rows.keys().isdisjoint(record["sets"]), "Repeated dimension panel")
+        number_rows.update(record["sets"])
+    report.require(number_rows.keys() == title_rows.keys(), "Different original PDF panels")
+    checks = {}
+    for case, rows in number_rows.items():
+        for key, ref in sheets.manifest(case)["targets"].items():
+            report.require(key not in checks, "Duplicate page in original PDF reviews")
+            text = title_rows[case][key]
+            figures = rows[key]["figures"]
+            checks[key] = {
+                "fresh": case in sheets.SOURCE_TRIAL,
+                "title": titles.classify(text, ref, updated=True),
+                "cells": {k: v["bbox"] for k, v in text["fields"].items()},
+                "titleState": text["outcome"],
+                "figureState": rows[key]["outcome"],
+                "checkView": bool(rows[key].get("check_pdf_view") or text.get("check_pdf_view")),
+                "route": rows[key]["via"],
+                "targets": [grade for grade, _ in printed.locate(figures, ref["dimensions"])],
+                "figures": figures,
+            }
+    seen = set()
+    for items in data.values():
+        for item in items:
+            key = item["key"]
+            if key in checks:
+                report.require(len(item["targets"]) == len(checks[key]["targets"]), "Lost target")
+                item["originalCheck"] = checks[key]
+                seen.add(key)
+    report.require(seen == checks.keys(), "Missing original PDF results")
+
+
 def render(source=report.STUDY, *, first=False):
     data, labels, copies = field_rows(source, first)
+    add_source_results(data, source)
     if not first:
         earlier, names = previous_rows(source, copies)
         report.require(not set(earlier).intersection(data), "Duplicate result set")
@@ -538,6 +628,11 @@ def render(source=report.STUDY, *, first=False):
         labels.update(names)
         order = (
             "prospective",
+            "newhighways",
+            "coquet",
+            "highways",
+            "structures",
+            "film28",
             "links",
             "figures303",
             "a83",
@@ -547,10 +642,10 @@ def render(source=report.STUDY, *, first=False):
             "piffs",
             "land",
             "arrange",
-            "coquet",
-            "highways",
-            "structures",
-            "film28",
+            "chelt",
+            "portishead",
+            "inshes",
+            "nounits",
         )
         data = {key: data[key] for key in order} | data
         labels = {key: labels[key] for key in data}

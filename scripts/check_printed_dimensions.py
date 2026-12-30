@@ -58,7 +58,10 @@ SCHEMA = {
     "printed_unit",
 }
 OPTIONS = {"mixed_text", "translucent_text"}
-LOCKED = {"source-dimensions": "36611153ba2ff11bc832270f1eba457f6ec8a7a5c980260a9257cf3ce417019c"}
+LOCKED = {
+    "source-dimensions": "36611153ba2ff11bc832270f1eba457f6ec8a7a5c980260a9257cf3ce417019c",
+    "source-dimensions-fresh": "1f0dcc23fca1121445eae6a2db007e5a460dd493d9d4df25f41491bce02feefc",
+}
 
 
 def reader():
@@ -328,14 +331,19 @@ def verify(record, panels=DEVELOPMENT, *, source=study.STUDY):
     return totals
 
 
-def checked(name="source-dimensions", panels=DEVELOPMENT, *, source=study.STUDY):
+def checked_record(name="source-dimensions", panels=DEVELOPMENT, *, source=study.STUDY):
+    """Return only the same bytes whose hash and scores were verified."""
     require(name in LOCKED, "No saved receipt for this panel yet")
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(titles.sha(data) == LOCKED[name], "Changed printed-dimension receipt")
     record = json.loads(data)
     summary = verify(record, panels, source=source)
     require(record["summary"] == summary, "Changed scores")
-    return summary
+    return record
+
+
+def checked(name="source-dimensions", panels=DEVELOPMENT, *, source=study.STUDY):
+    return checked_record(name, panels, source=source)["summary"]
 
 
 def main():

@@ -211,6 +211,15 @@ def render(
         )
         if bridge_reader:
             template = template.replace("Original sheets</option>", "First input</option>")
+        if any(row.get("originalCheck") for rows in data.values() for row in rows):
+            start = template.index('      <option value="figureCheck">')
+            template = (
+                template[:start]
+                + '      <option value="sourceGain">Extra figures in PDF check</option>\n'
+                + '      <option value="sourceLoss">Figures only in revised reader</option>\n'
+                + '      <option value="sourceRevision">Revisions recovered from PDF</option>\n'
+                + template[start:]
+            )
         template = template.replace(
             "Compare two versions on the same public sheets.",
             "Historic bridge scans and new public drawings. Compare both readers on the same sheets.",

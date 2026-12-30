@@ -36,6 +36,20 @@ EARLIER = {
 }
 CASES = (*sheets.PROSPECTIVE, *sheets.REGIONAL, *sheets.WORDING)
 KEYS = ("drawing_id", "revision")
+PUBLISHED = {
+    "source-titles-fresh": (
+        "cce7d7413ab4c2a088ae569af9751fb3fd186729c2ee427a712d8bd40252053a",
+        sheets.SOURCE_TRIAL,
+    ),
+    "source-titles-updated": (
+        "91a6659a51dc0106105606eb053b74943f2bdb87480673e5bff18bac95282cfb",
+        CASES,
+    ),
+    "source-titles-updated-further": (
+        "776c869c81bb5b114af5cbf1c5b0f6ea98036bbaa092e9f7073e17b47c23d9e7",
+        sheets.CROSS_CHECK,
+    ),
+}
 CORRECTION = "0dfb505242d9079ac2458c1a70c3c77b2d1ffdc514327a8306d858afb6fa4fb0"
 
 
@@ -210,6 +224,19 @@ def verify(record, *, earlier=False, updated=False, cases=CASES, review=False):
     return {k: dict(v) for k, v in sorted(results.items())}
 
 
+def checked_record(name, *, source=study.STUDY):
+    """Verify the saved title review before showing its locations to a reader."""
+    expected, cases = PUBLISHED[name]
+    raw = (source / f"{name}.json").read_bytes().replace(b"\r\n", b"\n")
+    require(sha(raw) == expected, "Changed title receipt")
+    record = json.loads(raw)
+    require(
+        verify(record, updated=True, cases=cases) == record["summary"],
+        "Source title scores differ",
+    )
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
@@ -243,7 +270,12 @@ def main():
         cases = sheets.SOURCE_TRIAL
         name = "source-titles-fresh"
     path = args.check or study.STUDY / (name + ".json")
-    record = run(args.cache, args.fetch, cases=cases) if args.run else study.read(path)
+    if args.run:
+        record = run(args.cache, args.fetch, cases=cases)
+    elif name in PUBLISHED and not args.check:
+        record = checked_record(name)
+    else:
+        record = study.read(path)
     summary = verify(
         record,
         earlier=not args.run and path.resolve() == FIRST.resolve(),

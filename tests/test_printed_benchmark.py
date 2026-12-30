@@ -94,3 +94,21 @@ def test_reader_receipts_reject_inconsistent_units_bounding_boxes_and_raw_text(t
     path2.write_bytes(path.read_bytes().replace(b"2500", b"2501"))
     with pytest.raises(ValueError, match="Changed printed"):
         report.checked(source=tmp_path)
+
+
+def test_first_use_can_find_nothing_added_despite_development_gains():
+    groups = report.checked("source-dimensions-fresh", report.FIRST_USE)
+    counts = Counter()
+    for row in groups.values():
+        counts.update(row["counts"])
+        assert not row["additional_matches"]
+        assert not row["suggestions_without_unique_match"]
+        assert not row["excluded_positions_flagged"]
+    assert (counts["pages"], counts["targets"], counts["exclusions"]) == (35, 30, 22)
+    assert (counts["via_stdio"], counts["via_local"], counts["outcome_stopped"]) == (29, 6, 0)
+    assert counts["both"] == counts["correct"] == counts["suggestions"] == 5
+    assert counts["neither"] == 25 and counts["mixed_text"] == 5
+    assert groups["lockspitals"]["counts"]["correct"] == 5
+    assert groups["lockplatforms"]["counts"]["before"] == 4
+    assert not groups["lockplatforms"]["counts"]["revised"]
+    assert groups["lockinshes"]["counts"]["unresolved"] == 15

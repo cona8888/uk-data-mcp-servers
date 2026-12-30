@@ -1,0 +1,388 @@
+{
+  "reader": {
+    "uk_data_mcp._archive_worker": "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d",
+    "uk_data_mcp._page_worker": "fdfcfda2b92d728a174f39d5fe17f1e4aa84279c679fc78ebee50ca5320f76d0",
+    "uk_data_mcp.assurance.component_grid": "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339",
+    "uk_data_mcp.assurance.recognition": "595d0349b6b3d2da8cb23693cffae4d5a5b818bb8910358bb9cfd6fbd674a1a7",
+    "uk_data_mcp.assurance.sheet_reference": "0af34620f502f2c933f000fa2f3b010dd89bc74e2b1d53303459b7064201cfb6",
+    "uk_data_mcp.assurance.title_block": "fa46821f470ed6cfbcaf88b8b08a7b00acf6f5f1af8c83fb36623405807f474d",
+    "uk_data_mcp.drawing_page": "cbe45c9af7f2b2f36554945675b109edc316257504790d0803f4cde65ca7fdd1",
+    "uk_data_mcp.title_review": "83223542ccb6fab2d1100fb60dafea101999137c8171c4195efbcbf0050c5864"
+  },
+  "sets": {
+    "lockchelt": {
+      "locked241x9@14": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked241x9@15": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockinshes": {
+      "locked12x0@1": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              843,
+              935,
+              951,
+              946
+            ],
+            "sha256": "2642dd574b415c0dc508b361faa735c0fd5d17f4838df88e2b8a51979a8e9dc2"
+          },
+          "revision": {
+            "bbox": [
+              969,
+              935,
+              974,
+              946
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked515x7@1": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              843,
+              935,
+              951,
+              946
+            ],
+            "sha256": "04ff874c3307861500c9bb1870e5081209ca6b40e39514eccd40ba7e579cc19d"
+          },
+          "revision": {
+            "bbox": [
+              969,
+              935,
+              974,
+              946
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "lockjunctions": {
+      "locked189x5@10": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@13": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@15": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@17": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@19": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@5": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@7": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked189x5@9": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x5@10": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              871,
+              953,
+              963,
+              975
+            ],
+            "sha256": "7ddd68fd4998336bca086a6e4ee15ae3f64568c56da8a8a36bc5c9e52e47f4ca",
+            "source": "component_cells"
+          },
+          "revision": {
+            "bbox": [
+              972,
+              955,
+              984,
+              966
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x5@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              871,
+              953,
+              963,
+              975
+            ],
+            "sha256": "7372b8ef9075997d7bc6d3a6b3fb5bd1e598ecc8dcf70701379d774c7b677f5f",
+            "source": "component_cells"
+          },
+          "revision": {
+            "bbox": [
+              972,
+              955,
+              984,
+              966
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x5@22": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              871,
+              953,
+              963,
+              975
+            ],
+            "sha256": "5d9a7b809a53386e24ec2ff53c9ccf0cdb057636db4e787ee3095fc09a88baf0",
+            "source": "component_cells"
+          },
+          "revision": {
+            "bbox": [
+              972,
+              955,
+              984,
+              966
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x5@24": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              871,
+              953,
+              963,
+              975
+            ],
+            "sha256": "4030f049a5a037cea90dcabb8099b5578cf70487d0f372220734430a4a2a9cb8",
+            "source": "component_cells"
+          },
+          "revision": {
+            "bbox": [
+              972,
+              955,
+              984,
+              966
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked510x65@3": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              970,
+              934,
+              973,
+              942
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked510x65@4": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              970,
+              934,
+              973,
+              942
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked510x65@5": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              970,
+              934,
+              973,
+              942
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked510x65@6": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              970,
+              934,
+              973,
+              942
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "locknounits": {
+      "locked241x10@10": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked241x10@11": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x2@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x3@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockplatforms": {
+      "TR040011-001592@3": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR040011-001592@4": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR040011-001592@5": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR040011-001592@6": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR040011-001593@3": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR040011-001593@4": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      }
+    },
+    "lockspitals": {
+      "locked155x2@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked155x5@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked503x0@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked503x1@1": {
+        "check_pdf_view": true,
+        "fields": {},
+        "outcome": "uncertain_text"
+      }
+    }
+  },
+  "summary": {
+    "lockchelt_oversize": {
+      "drawing_id_unresolved": 2,
+      "no_clear_cells": 2,
+      "pages": 2,
+      "pair_incomplete": 2,
+      "revision_unresolved": 2
+    },
+    "lockinshes_pdf": {
+      "check_original": 2,
+      "drawing_id_correct": 2,
+      "pages": 2,
+      "pair_correct": 2,
+      "revision_correct": 2
+    },
+    "lockjunctions_oversize": {
+      "drawing_id_unresolved": 1,
+      "no_clear_cells": 1,
+      "pages": 1,
+      "pair_incomplete": 1,
+      "revision_unresolved": 1
+    },
+    "lockjunctions_pdf": {
+      "check_original": 8,
+      "component_cells": 4,
+      "drawing_id_correct": 4,
+      "drawing_id_unresolved": 12,
+      "no_clear_cells": 8,
+      "pages": 16,
+      "pair_correct": 4,
+      "pair_incomplete": 12,
+      "revision_correct": 8,
+      "revision_unresolved": 8
+    },
+    "locknounits_pdf": {
+      "check_pdf_view": 2,
+      "drawing_id_unresolved": 4,
+      "no_clear_cells": 4,
+      "pages": 4,
+      "pair_incomplete": 4,
+      "revision_unresolved": 4
+    },
+    "lockplatforms_pdf": {
+      "drawing_id_unresolved": 6,
+      "pages": 6,
+      "pair_incomplete": 6,
+      "revision_unresolved": 6,
+      "uncertain_text": 6
+    },
+    "lockspitals_pdf": {
+      "check_pdf_view": 4,
+      "drawing_id_unresolved": 4,
+      "pages": 4,
+      "pair_incomplete": 4,
+      "revision_unresolved": 4,
+      "uncertain_text": 4
+    }
+  }
+}

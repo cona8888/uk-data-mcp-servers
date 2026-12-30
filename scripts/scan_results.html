@@ -36,6 +36,12 @@
   .muted,small {color:var(--hint);font-size:.89rem}
   .warning {color:var(--warn);font-weight:600}
   .guide {border-left:4px solid var(--accent);padding-left:12px;margin:12px 0 24px}
+  .source-check {border:1px solid #bdd6ce;border-left:4px solid var(--accent);background:#ecf5f1;padding:14px 16px;border-radius:6px;margin:16px 0}
+  .source-check:empty {display:none}
+  .source-check h3 {margin-top:0}
+  .source-check p:last-child {margin-bottom:0}
+  .source-stats {display:flex;gap:8px 24px;flex-wrap:wrap;margin:8px 0}
+  .source-stats strong {font-size:1.2rem}
   .section {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 10px;flex-wrap:wrap}
   .section label {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .section select {width:auto;max-width:100%;margin:0}
@@ -105,6 +111,7 @@
   </div>
   <div id="counts" class="counts"></div>
   <div id="errors"></div>
+  <div id="originalCheck" class="source-check"></div>
   <p class="guide">Each check uses its own eligible sheets or figures. A stamp needs a match at its printed location. A hint alone earns no credit. The image copies repeat the same pages. All readings need review.</p>
   <div class="section">
     <h2 id="shown" aria-live="polite"></h2>
@@ -163,7 +170,7 @@ const notes = {
 };
 const words = {
   correct:"Correct", negative:"No false call", unresolved:"Missed", wrong:"Wrong",
-  spurious:"Unexpected", blank:"Left blank", ambiguous:"Ambiguous", undefined:"No target"
+  spurious:"Unexpected", blank:"Left blank", incomplete:"Incomplete", ambiguous:"Ambiguous", undefined:"No target"
 };
 const selected = (sheet, scope) => ({
   all:true, scan:!sheet.text, scanned:!!sheet.scanned, text:sheet.text, highways:sheet.highways,
@@ -192,6 +199,9 @@ const match = (sheet, run, focus) => {
     figureLoss:a.targets.some((t,i)=>t==="correct" && b.targets[i]!=="correct"),
     figureCheck:Object.keys(run.exceptions||{}).length>0,
     excluded:!!sheet.exclusions?.length,
+    sourceGain:sheet.originalCheck?.targets.some((t,i)=>t==="correct" && b.targets[i]!=="correct"),
+    sourceLoss:sheet.originalCheck?.targets.some((t,i)=>t!=="correct" && b.targets[i]==="correct"),
+    sourceRevision:sheet.originalCheck?.title.revision==="correct" && b.score.revision!=="correct",
     unassigned:run.figures.some(f=>f.kind==="unassigned"),
     timeLimit:b.issues.some(issue=>["ocr_time_limit","document_time_limit"].includes(issue)),
     guard:b.issues.some(issue=>["check_render_limit","pdf_raster_limit","tiff_raster_limit"].includes(issue)),
@@ -282,6 +292,58 @@ function bulletList(lines) {
   for (const line of lines) list.append(el("li",line));
   return list;
 }
+const ruleName = {no_match:"No supported label",no_text:"No usable text",uncertain_text:"Text unclear",
+  no_clear_cells:"No clear cells",uncertain_units:"Units unclear",stopped:"Stopped",ambiguous:"Ambiguous",
+  check_original:"Verify on original"};
+const middle = box => position([(box[0]+box[2])/2,(box[1]+box[3])/2]);
+function originalDetails(o) {
+  const panel=el("div",undefined,"source-check");
+  panel.append(el("h3","Separate check on the original PDF"));
+  const field=(key,name)=>name+" · "+words[o.title[key]]+(o.cells[key]?" · "+middle(o.cells[key]):"");
+  panel.append(el("p","Title · "+ruleName[o.titleState]),
+    bulletList([field("drawing_id","Drawing number"),field("revision","Revision")]));
+  panel.append(el("p","Dimensions · "+ruleName[o.figureState]+" · "+
+    (o.route==="stdio"?"MCP":"Local check on a larger file")));
+  if (o.figures.length) panel.append(bulletList(o.figures.map(f=>
+    f.label+" · "+f.raw+(f.unit_basis==="sheet_note"?" mm from sheet note":"")+" · "+
+    measure(f)+" · "+middle(f.bbox)+(f.translucent_text?" · translucent text":"")+
+    (f.mixed_text?" · mixed text":""))));
+  if (o.checkView) panel.append(el("p","Check the visible layers. The PDF has conflicting opening settings.","warning"));
+  return panel;
+}
+
+function originalSummary(rows,kind) {
+  const panel=get("originalCheck");
+  panel.replaceChildren();
+  if (kind!=="original" || !rows.length || !rows.every(s=>s.originalCheck)) return;
+  const checks=rows.map(s=>s.originalCheck);
+  panel.append(el("h3","Separate check on the original PDFs · "+
+    (checks[0].fresh?"New sheets":"Development sheets")));
+  const totals=el("div",undefined,"source-stats");
+  const score=(title,grades)=>{
+    if (!grades.length) return;
+    const part=el("span");
+    part.append(el("strong",good(grades)+" / "+grades.length),el("span"," "+title));
+    totals.append(part);
+  };
+  for (const [key,title] of [["pair","title pairs"],["revision","revisions"]]) {
+    score(title,checks.map(o=>o.title[key]).filter(t=>t==="incomplete" || eligible(t)));
+  }
+  const points=checks.flatMap(o=>o.targets);
+  score("figures",points);
+  panel.append(totals);
+  const standard=rows.flatMap(s=>s.runs[kind].after.targets);
+  const common=points.filter((t,i)=>t==="correct" && standard[i]==="correct").length;
+  const added=good(points)-common, kept=good(standard)-common;
+  if (points.length) panel.append(el("p","Exact figures · Both "+common+" · PDF check only "+added+
+    " · Revised reader only "+kept+" · Neither "+(points.length-common-added-kept)));
+  const wrong=checks.filter(o=>off(o.title.drawing_id)||off(o.title.revision)).length;
+  const stopped=checks.filter(o=>o.titleState==="stopped" || o.figureState==="stopped").length;
+  const flags=checks.filter(o=>o.checkView).length;
+  panel.append(el("p","Wrong or unexpected title fields on "+plural(wrong,"sheet")+
+    " · Stops on "+plural(stopped,"sheet")+" · Check visible layers on "+plural(flags,"sheet"),"muted"),
+    el("p","These checks use the original document, even for oversized pages. They leave both reader scores unchanged. Expand a sheet to compare the evidence.","muted"));
+}
 function details(s, run, kind) {
   const b = run.after;
   const detail = el("div",undefined,"detail");
@@ -308,6 +370,8 @@ function details(s, run, kind) {
   if (b.issues.length) note.append(el("h3","Review flags"),el("p",b.issues.map(x=>x.replaceAll("_"," ")).join(" · "),"muted"));
   cols.append(compareTable(s,run),note);
   detail.append(cols);
+  const o=kind==="original" ? s.originalCheck : null;
+  if (o) detail.append(originalDetails(o));
   if (s.targets.length) {
     const explain = (r,i) => {
       const label=words[r.targets[i]];
@@ -315,9 +379,9 @@ function details(s, run, kind) {
       return ({needs_label:"Value matches, feature missing",different_kind:"Value matches, feature differs",
         wrong_value:"Different number",ambiguous:"Failed match, nearby readings overlap"})[r.nearby?.[i]] || label;
     };
-    detail.append(el("h3","Selected figures on original · before → after"),
+    detail.append(el("h3","Selected figures on original · before → after"+(o?" → PDF check":"")),
       bulletList(s.targets.map((t,i)=>measure(t)+" · "+position(t.centre)+" · "+
-        explain(run.before,i)+" → "+explain(b,i))));
+        explain(run.before,i)+" → "+explain(b,i)+(o?" → "+words[o.targets[i]]:""))));
   }
   function readings(title, figures, outside, exceptions) {
     if (!figures?.length) return;
@@ -397,6 +461,10 @@ function show() {
   const rows = candidates.filter(s=>selected(s,choice.value));
   const filter=get("filter");
   for (const option of filter.options) {
+    if (option.value.startsWith("source")) {
+      option.disabled=kind!=="original" || !candidates.every(s=>s.originalCheck);
+      if (option.disabled && filter.value===option.value) filter.value="all";
+    }
     if (["labelNeeded","valueWrong"].includes(option.value)) {
       option.disabled=!candidates.some(s=>s.runs[kind].after.nearby);
       if (option.disabled && filter.value===option.value) filter.value="all";
@@ -474,6 +542,7 @@ function show() {
       (returned?" · Readings "+returned+" · unassigned "+unassigned:"")+
       (printed?" · Printed figures checked "+printed+" · exceptions "+exceptions:""),"muted"));
   }
+  originalSummary(rows,kind);
   const list = rows.filter(s=>match(s,s.runs[kind],get("filter").value));
   get("shown").textContent = "Review "+list.length+" of "+plural(rows.length,"sheet");
   get("rows").replaceChildren(...(list.length ? list.map(s=>entry(s,kind)) :
