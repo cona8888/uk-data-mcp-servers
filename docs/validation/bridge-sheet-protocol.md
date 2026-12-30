@@ -500,12 +500,21 @@ number of dimensions even when there are few independent drawings.
 
 ```sh
 python scripts/check_printed_widths.py
+python scripts/check_printed_widths.py --fresh
+python scripts/check_source_titles.py --width-trial
+python scripts/check_printed_dimensions.py --width-trial
+python scripts/compare_bridge_sheets.py --study width-trial
 python scripts/check_printed_widths.py --run result.json --fresh
 python scripts/check_printed_widths.py --check result.json --fresh
 ```
 
 Use `--fetch` only for an authorised source download. The default
 verification uses the saved, hash-locked public evidence offline.
+For the two standard readers use `locknewplans lockstation locklimits lockopen`
+with the paired commands above. For the extra A63 revision and M6
+diagnostics, run `python -c "from scripts.compare_bridge_sheets import issue_checks; print(list(issue_checks()))"`
+to verify both sets of digests and results. These controls are separate
+from the 27-sheet trial.
 
 ## Check sensitivity to processing limits
 

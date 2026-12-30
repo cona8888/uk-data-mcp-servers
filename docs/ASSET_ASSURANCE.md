@@ -185,6 +185,29 @@ encoding. Use the workspace for larger files. Each result refers to the
 supplied file by its SHA-256 fingerprint. A page exported to a new PDF
 has a new fingerprint and page number.
 
+### Compare titles and dimensions in one run
+
+In **Inspect a drawing**, choose an authorised PDF and enter the PDF
+page, counting from the cover. Tick **Compare titles and dimensions
+automatically** and select **Read drawing**. For one upright TIFF,
+leave the page blank. The embedded PDF checks will be skipped.
+
+* **Read drawing** supplies the standard candidates and is the only
+  source for the standard dimensions CSV.
+* **PDF text** looks for labelled title cells and selected dimensions on
+  the original page, even if the isolated sheet is too large.
+* **Visible print** reads boxed widths and title cells using local OCR.
+  This check needs a single working sheet that fits within 3 MiB.
+
+Select a count to inspect the readings. Two counts can include the same
+figure. Groundwork flags differences between title suggestions and between
+figures that overlap uniquely. Check the number, issue and measurement
+points by eye even if no difference was flagged. A failed check remains
+visible. Earlier disagreements stay on screen until you start a new
+reading or change the input. The comparison makes no register changes.
+For document status, also select **Look for archive marks and small
+drawings**.
+
 ### Check printed widths
 
 Use **Inspect a drawing → Check printed widths** when the figures are

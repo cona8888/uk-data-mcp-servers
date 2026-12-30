@@ -35,7 +35,7 @@
   function resetView() {
     generation++;
     pdfPin = null;
-    for (const id of ["title-results","figures-results","widths-results"]) {
+    for (const id of ["title-results","figures-results","widths-results","compare-results"]) {
       get(id).replaceChildren();
       get(id).hidden = true;
     }
@@ -766,8 +766,7 @@
   // Require a unique correspondence in both directions on the verified page.
   // Coincident numbers can have very different meanings. Do not join on value
   // or choose the closest of two plausible figures in a dimension chain.
-  function corresponding(figures) {
-    const main = zoomSource.references || [];
+  function corresponding(figures, main = zoomSource.references || []) {
     function overlaps(a, b) {
       if (![a,b].every(v => Array.isArray(v) && v.length === 4 &&
           v.every(t => Number.isFinite(t) && t >= 0 && t <= 1000) &&
@@ -929,6 +928,77 @@
   }
   get("bridge-read").addEventListener("click",()=>crossCheck());
 
+  function compareDetails(source, action, result) {
+    // This view never supplies a missing field or adds together multiple
+    // counts. A page or file change invalidates the entire comparison.
+    if (!source?.checks || source !== zoomSource) return;
+    const panel = get("compare-results"), checks = source.checks;
+    if (action) checks[action] = result;
+    const planned = source.body.file ? ["title","figures","widths"] : ["widths"];
+    const names = {title:"PDF title",figures:"PDF dimensions",widths:"Visible widths"};
+    const fields = source.fields || {};
+    const candidate = k => fields[k]?.state === "candidate" ? fields[k].value : null;
+    const clip = checks.widths, text = checks.title?.fields;
+    const notes = source.disagreements;
+    const rows = [
+      ["Read drawing","trace",candidate("drawing_id"),candidate("revision"),source.count],
+      ...(source.body.file ? [["PDF text","title-results",text?.drawing_id?.value,
+        text?.revision?.value,checks.figures?.figures.length]] : []),
+      ["Visible print","widths-results",clip?.title?.drawing_id,clip?.title?.revision,clip?.dimensions.length]
+    ];
+    panel.hidden = false;
+    panel.replaceChildren(make("h2","Compare this sheet"));
+    if (source.failure) panel.append(make("p","Standard read unavailable. No standard CSV is available.","exception"));
+    if (!source.body.file) panel.append(make("p","For a PDF, enter a page number to include embedded text checks.","quiet"));
+    const list = make("div",undefined,"comparison");
+    const numeric = numericOCRRevision(fields) || clip?.issues?.includes("check_revision_prefix");
+    for (const [name,anchor,number,issue,count] of rows) {
+      const box = make("div");
+      const link = make(get(anchor).hidden ? "strong" : "a",name);
+      if (!get(anchor).hidden) link.href = "#" + anchor;
+      box.append(link,make("span",number || "Number unresolved"),make("span",issue ? "Revision " + issue : "Revision unresolved"));
+      if (Number.isInteger(count)) {
+        const figures = make("a",count + (count === 1 ? " figure" : " figures"));
+        figures.href = "#" + (anchor === "title-results" ? "figures-results" : anchor);
+        box.append(figures);
+      }
+      list.append(box);
+    }
+    panel.append(list);
+    for (const [column,heading] of [[2,"Drawing numbers"],[3,"Revisions"]]) {
+      if (new Set(rows.map(row=>row[column]).filter(Boolean)).size > 1) {
+        notes.add(heading + " differ across readings. Check the complete title block and owner’s register.");
+      }
+    }
+    const primary = source.references || [];
+    const visible = clip?.dimensions || [], printed = checks.figures?.figures || [];
+    function inspectPairs(a, b, from, to) {
+      for (const [i,item] of corresponding(b,a).entries()) {
+        if (!item) continue;
+        const value = item.value_mm ?? item.value;
+        if (Number(value) === Number(b[i].value_mm)) continue;
+        const [x,y] = b[i].bbox;
+        notes.add("Near " + x/10 + "% across and " + y/10 + "% down, " + from +
+          " returned " + value + " mm and " + to + " returned " + b[i].value_mm +
+          " mm. Check the figure and units.");
+      }
+    }
+    inspectPairs(primary,printed,"Read drawing","PDF text");
+    inspectPairs(primary,visible,"Read drawing","visible print");
+    inspectPairs(printed,visible,"PDF text","visible print");
+    for (const entry of notes) panel.append(make("p",entry,"exception"));
+    if (numeric) panel.append(make("p",guidance.check_revision_prefix,"exception"));
+    if (rows.some(([, , number, issue])=>possibleApplication(number) || repeatedRevision(number,issue))) {
+      panel.append(make("p","Check for a shared application number or a revision repeated in the number. Confirm the individual sheet reference.","exception"));
+    }
+    for (const key of planned) {
+      if (checks[key] === null) panel.append(make("p",names[key] + " unavailable. See the check below.","exception"));
+    }
+    const waiting = planned.filter(k=>checks[k] === undefined);
+    if (waiting.length) panel.append(make("p","Remaining checks · " + waiting.map(k=>names[k]).join(" → "),"quiet"));
+    panel.append(make("p","Read each column separately. Counts can include the same figure. Only unique overlaps are compared. Verify all values on the original. Earlier disagreements remain until you start a new reading.","quiet"));
+  }
+
   function displayWidths(panel, result, original) {
     const source = result.source_document, title = result.title;
     const ready = original?.sha === result.sha256 && original?.references;
@@ -980,6 +1050,7 @@
     if (active || get("mode").value !== "extract") return;
     const id = generation, panel = get("widths-results");
     const prior = zoomSource?.example ? null : zoomSource;
+    compareDetails(prior,"widths",undefined);
     busy(true);
     panel.hidden = false;
     panel.replaceChildren(make("h2","Checking printed widths…"));
@@ -1001,7 +1072,9 @@
       if (prior) rememberSheet(prior,result);
       if (body.file) pdfPin = {...body,digest:result.source_document.sha256};
       displayWidths(panel,result,prior);
+      compareDetails(prior,"widths",result);
     } catch (e) {
+      if (id === generation) compareDetails(prior,"widths",null);
       if (id === generation) panel.replaceChildren(make("h2","Printed widths unavailable"),make("p",e.message,"exception"));
     } finally {
       busy(false);
@@ -1086,6 +1159,7 @@
     if (active || get("mode").value !== "extract") return;
     const id = generation, panel = get(action + "-results"), title = action === "title";
     const subject = title ? "PDF title" : "Bridge dimensions";
+    compareDetails(zoomSource,action,undefined);
     busy(true);
     panel.hidden = false;
     panel.replaceChildren(make("h2","Checking " + (title ? "PDF title" : "bridge dimensions") + "…"));
@@ -1110,7 +1184,9 @@
       pdfPin = {...payload,digest:src.sha256};
       if (title) displayTitle(panel, result, zoomSource?.fields);
       else displayFigures(panel, result);
+      compareDetails(zoomSource,action,result);
     } catch (e) {
+      if (id === generation) compareDetails(zoomSource,action,null);
       if (id === generation) panel.replaceChildren(make("h2",subject + " unavailable"),make("p",e.message,"exception"));
     } finally {
       busy(false);
@@ -1259,6 +1335,7 @@
     const requestId = resetView(), mode = get("mode").value;
     const both = !sample && mode === "extract" && get("also-bridge").checked;
     const archive = !sample && mode === "extract" && get("also-archive").checked;
+    const details = !sample && mode === "extract" && get("also-details").checked;
     let followUp = null;
     busy(true);
     message("Checking the documents…", "Reading the source on this computer. Scans can take a few seconds.");
@@ -1290,6 +1367,7 @@
         }
         rememberSheet(zoomSource,result);
         zoomSource.fields = result.fields;
+        zoomSource.count = result.dimensions?.length ?? 0;
         zoomSource.references = [];
         zoomSource.turns = new Map();
         for (const {page, problem} of result.problems) {
@@ -1326,12 +1404,29 @@
         zoomSource = source;
         get("zoom-area").hidden = !source;
         message("Review unavailable", e.message, true);
-        if (source) source.failure = e.message || "Standard read failed.";
+        if (source) {
+          source.failure = e.message || "Standard read failed.";
+          delete source.fields;
+          delete source.count;
+          delete source.references;
+        }
       }
     } finally {
       busy(false);
     }
     if (!followUp || followUp !== zoomSource) return;
+    if (details) {
+      followUp.checks = {};
+      followUp.disagreements = new Set();
+      if (followUp.body.file) {
+        await checkSource("title");
+        if (followUp !== zoomSource) return;
+        await checkSource("figures");
+        if (followUp !== zoomSource) return;
+      }
+      await checkWidths();
+      if (followUp !== zoomSource) return;
+    }
     if (both) await crossCheck();
     if (archive && followUp === zoomSource) {
       get("archive-panel").open = true;
@@ -1394,7 +1489,7 @@
   for (const id of ["single","package"]) {
     get(id).addEventListener("submit",e => {e.preventDefault(); return run();});
     get(id).addEventListener("change",e => {
-      if (e.target === get("also-bridge") || e.target === get("also-archive")) return;
+      if (["also-bridge","also-archive","also-details"].some(id=>e.target === get(id))) return;
       resetView();
       message("Inputs changed", "Run a new check to review these files.");
     });

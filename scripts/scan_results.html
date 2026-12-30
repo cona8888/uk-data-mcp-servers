@@ -42,6 +42,7 @@
   .source-check p:last-child {margin-bottom:0}
   .source-stats {display:flex;gap:8px 24px;flex-wrap:wrap;margin:8px 0}
   .source-stats strong {font-size:1.2rem}
+.visual-check {border-top:1px solid #bdd6ce;margin:16px 0 0;padding-top:12px}
   .section {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 10px;flex-wrap:wrap}
   .section label {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .section select {width:auto;max-width:100%;margin:0}
@@ -309,6 +310,16 @@ function originalDetails(o) {
     measure(f)+" · "+middle(f.bbox)+(f.translucent_text?" · translucent text":"")+
     (f.mixed_text?" · mixed text":""))));
   if (o.checkView) panel.append(el("p","Check the visible layers. The PDF has conflicting opening settings.","warning"));
+  if (o.visual) {
+    const v=o.visual;
+    panel.append(el("h3","Visible print on the working sheet","visual-check"));
+    const state={partial:"Partial reading",render_limit:"Render limit",unreadable:"Unreadable",stopped:"Stopped"};
+    panel.append(el("p",state[v.outcome]+(v.pair?" · Title pair · "+words[v.pair]:" · No eligible title pair")));
+    if (v.cells.length) panel.append(el("p","Number at "+middle(v.cells[0])+" · Revision at "+middle(v.cells[1])));
+    if (v.figures.length) panel.append(bulletList(v.figures.map(f=>
+      f.label+" · "+f.printed+" ("+format(f.value_mm)+" mm) · "+middle(f.bbox))));
+    if (v.issues.length) panel.append(el("p",v.issues.map(t=>t.replaceAll("_"," ")).join(" · "),"muted"));
+  }
   return panel;
 }
 
@@ -343,6 +354,18 @@ function originalSummary(rows,kind) {
   panel.append(el("p","Wrong or unexpected title fields on "+plural(wrong,"sheet")+
     " · Stops on "+plural(stopped,"sheet")+" · Check visible layers on "+plural(flags,"sheet"),"muted"),
     el("p","These checks use the original document, even for oversized pages. They leave both reader scores unchanged. Expand a sheet to compare the evidence.","muted"));
+  if (checks.every(o=>o.visual)) {
+    const visible=checks.map(o=>o.visual), pairs=visible.map(o=>o.pair).filter(Boolean);
+    const widths=visible.flatMap(o=>o.targets);
+    const parts=[];
+    if (pairs.length) parts.push(good(pairs)+" / "+pairs.length+" title pairs");
+    if (widths.length) parts.push(good(widths)+" / "+widths.length+" selected widths");
+    parts.push(plural(visible.filter(o=>o.outcome!=="partial").length,"unavailable reading"));
+    panel.append(el("h3","Visible print on working sheets · "+
+      (visible[0].fresh?"New sheets":"Development sheets"),"visual-check"),
+      el("p",parts.join(" · ")),
+      el("p","Independent OCR of ruled titles and printed widths. A partial reading may miss an entire section. Do not add the counts together.","muted"));
+  }
 }
 function details(s, run, kind) {
   const b = run.after;

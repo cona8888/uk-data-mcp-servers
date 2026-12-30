@@ -1,0 +1,324 @@
+{
+  "note": "Separate diagnostics. A63 revisions 1 and 2 share a number. Two notes report missing records on each. M6 junction 40 shows labels without numerical widths. No selected dimensions. Excluded from all first-use scores.",
+  "pages": {
+    "locked241x8@16": {
+      "checks": {
+        "microfilm": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "c6a33129b06339d2eb7636906b3deb545846845a6dcedc1824ec5ebad46f58a0",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        },
+        "overprints": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "c6a33129b06339d2eb7636906b3deb545846845a6dcedc1824ec5ebad46f58a0",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        }
+      },
+      "file": {
+        "bytes": 8924579,
+        "kind": "drawing",
+        "pages": [
+          16
+        ],
+        "sha256": "3c72fcbe40fef814446f7b43aa5940263bf0ad3e05008e4b60b3e183fbeeb40d",
+        "total": 17,
+        "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000402-A63%202.7%20Drainage%20Engineering%20Drawings%20%28Clean%29%20.pdf"
+      },
+      "reference": {
+        "as_built": false,
+        "dimensions": [],
+        "drawing_id_sha256": "dc22fcd2be89ae754c0e04e1b72d30453de9074964e0f1be744c033fd065b9c7",
+        "marks": [],
+        "render_sha256": "edd9a974808d78b620aa6a796075aa5b661d532da769e520640c0b44fea68c15",
+        "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "sheet_sha256": "c6a33129b06339d2eb7636906b3deb545846845a6dcedc1824ec5ebad46f58a0",
+        "size": [
+          4200,
+          2967
+        ],
+        "text_layer": true
+      }
+    },
+    "locked570x0@3": {
+      "checks": {
+        "microfilm": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "unresolved",
+            "revision": "unresolved"
+          },
+          "sha256": "7d0ce0f844ea354291ad38faa710a2a4f31fe62d6edb4b18b3f26804b951f1a8",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        },
+        "overprints": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "7d0ce0f844ea354291ad38faa710a2a4f31fe62d6edb4b18b3f26804b951f1a8",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        }
+      },
+      "file": {
+        "bytes": 1489096,
+        "kind": "drawing",
+        "pages": [
+          3
+        ],
+        "sha256": "d1d5e90ee6618c01f90c856cf5c58e0891a1dbd70569eb3bf146f49329b94116",
+        "total": 3,
+        "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001543-NH-EX-7-30-ISH3-Post-Hearing-Submission-Appendix-G-M6-Junction-40-Typical-Sections-15167-3.pdf"
+      },
+      "reference": {
+        "as_built": false,
+        "dimensions": [],
+        "drawing_id_sha256": "71444384e1b53c4a5bcf6e648255fc9491aa929475e32ea3299c83885133cc91",
+        "marks": [],
+        "render_sha256": "b3756f3083e66e5ab60d5bac284367ff19446c267666d14069320e6d7e631fe8",
+        "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+        "sheet_sha256": "7d0ce0f844ea354291ad38faa710a2a4f31fe62d6edb4b18b3f26804b951f1a8",
+        "size": [
+          4200,
+          2967
+        ],
+        "text_layer": true
+      }
+    },
+    "locked570x1@16": {
+      "checks": {
+        "microfilm": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "check_render_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "290780689ba25b41520f1bf799822ecff908887a885099ba49aa78eec7b6b2a4",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        },
+        "overprints": {
+          "duplicate": false,
+          "form_width_mm": null,
+          "has_stamp": false,
+          "hint_only": false,
+          "issues": [
+            "check_cad_text_limit",
+            "check_render_limit",
+            "verify_title_block"
+          ],
+          "mark_boxes": [],
+          "mark_matches": [],
+          "methods": {
+            "drawing_id": [
+              "layout"
+            ],
+            "revision": [
+              "layout"
+            ]
+          },
+          "non_drawing": false,
+          "off_panel": [],
+          "queries": [
+            "document_mismatch",
+            "measurement_unresolved"
+          ],
+          "readings": [],
+          "score": {
+            "as_built": "negative",
+            "drawing_id": "correct",
+            "pair": "correct",
+            "revision": "correct"
+          },
+          "sha256": "290780689ba25b41520f1bf799822ecff908887a885099ba49aa78eec7b6b2a4",
+          "status": "partial",
+          "targets": [],
+          "title_only": false
+        }
+      },
+      "file": {
+        "bytes": 9922151,
+        "kind": "drawing",
+        "pages": [
+          16
+        ],
+        "sha256": "40fe90ae58d54ae64d79ffe798e09c428e6cd21476234ad9c33e3771ceb1d961",
+        "total": 17,
+        "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000722-Highways%20England%20-%202.7%20Drainage%20Eng%20Drawings%20%28Clean%29.pdf"
+      },
+      "reference": {
+        "as_built": false,
+        "dimensions": [],
+        "drawing_id_sha256": "dc22fcd2be89ae754c0e04e1b72d30453de9074964e0f1be744c033fd065b9c7",
+        "marks": [],
+        "render_sha256": "97181a34ca7fd959a9df0e73b53f5d4c1f9c6d84f0dc07c04dd9dd3b865039d5",
+        "revision_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "sheet_sha256": "290780689ba25b41520f1bf799822ecff908887a885099ba49aa78eec7b6b2a4",
+        "size": [
+          4200,
+          2967
+        ],
+        "text_layer": true
+      }
+    }
+  },
+  "readers": {
+    "microfilm": {
+      "reader_commit": "4ce27e6f24c7f517313db627ae854c059b5b951e",
+      "reader_sha256": "9671590a30bb1ae365d2fe41caa2bef73080dd64a02c578ca03313261d0c08eb",
+      "support_sha256": "20a51223c2993c11017d3bd74e29173cf936b33b01a429306c906078f2f62333",
+      "transport": "stdio"
+    },
+    "overprints": {
+      "reader_commit": "86bfd5a7b4de7fcbeb855c4db3a18213689c5da9",
+      "reader_sha256": "7ec9627d40f0a9b8b98517ea78a89b56849b66eb55457cb1fe9d4da9211776ad",
+      "support_sha256": "20a51223c2993c11017d3bd74e29173cf936b33b01a429306c906078f2f62333",
+      "transport": "stdio"
+    }
+  }
+}

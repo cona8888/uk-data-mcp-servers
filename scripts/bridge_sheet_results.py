@@ -13,12 +13,14 @@ from pathlib import Path
 if __package__:
     from . import bridge_results as archive
     from . import check_printed_dimensions as printed
+    from . import check_printed_widths as widths
     from . import check_source_titles as titles
     from . import compare_bridge_sheets as report
     from . import scan_results as view
 else:
     import bridge_results as archive
     import check_printed_dimensions as printed
+    import check_printed_widths as widths
     import check_source_titles as titles
     import compare_bridge_sheets as report
     import scan_results as view
@@ -157,6 +159,37 @@ ROUNDS = (
                 "Carriageways without local units",
                 ("locknounits",),
                 "Check 19 exclusions in Gloucestershire and Nottinghamshire. No positive dimensions selected. A plausible number alone cannot establish its unit.",
+            ),
+        ),
+    ),
+    (
+        "width-trial",
+        "width-trial",
+        CURRENT,
+        (
+            (
+                "newplans",
+                "A46, M54 and Lower Thames plans",
+                ("locknewplans",),
+                "National Highways. Thirteen pages use monochrome copies. The three cross sections have numbers shared with other sheets. Check the section letter and register.",
+            ),
+            (
+                "station",
+                "Portishead station",
+                ("lockstation",),
+                "Alternative references, two-axis clearances and a platform length repeated in two views. No selected widths.",
+            ),
+            (
+                "details",
+                "A9 profiles and two standard details",
+                ("locklimits",),
+                "Only Bracknell has a selected dimension. Its footway width is a minimum. The note supplies the units. The Shropshire revision is a dash.",
+            ),
+            (
+                "open",
+                "A96 cross sections",
+                ("lockopen",),
+                "Forty selected widths on two Transport Scotland illustrations. Do not treat report references as drawing numbers. Check the extent of each overall width.",
             ),
         ),
     ),
@@ -313,6 +346,7 @@ ROUNDS = (
 )
 
 ROADS = {
+    "locknewplans",
     "lockspitals",
     "lockjunctions",
     "lockland",
@@ -347,6 +381,10 @@ PROJECTS = {
     "castle_street",
 }
 LABELS = {
+    "inverurie": "Transport Scotland · A96",
+    "ltc": "Lower Thames Crossing",
+    "shropshire": "Shropshire Council",
+    "bracknell": "Bracknell Forest",
     "portishead": "Portishead branch line",
     "inshes": "A9 Inshes overbridge",
     "a1": "A1 Charlton Mires",
@@ -574,6 +612,28 @@ def previous_rows(source, copies):
     return data, labels
 
 
+def visual_check(row, ref, fresh):
+    """Only scored fields and permitted evidence. Do not expose a title or raw page."""
+    title = row.get("title")
+    pair = None
+    keys = ("drawing_id_sha256", "revision_sha256")
+    if title:
+        pair = "correct" if all(title[k] == ref[k] for k in keys) else "wrong"
+    elif all(ref[k] for k in keys):
+        pair = "incomplete"
+    items = row.get("figures", [])
+    targets = [p for p in ref["dimensions"] if p["kind"] == "width"]
+    return {
+        "fresh": fresh,
+        "outcome": row["outcome"],
+        "pair": pair,
+        "cells": [title[k] for k in ("bbox", "revision_bbox")] if title else [],
+        "issues": row.get("issues", []),
+        "figures": [{k: it[k] for k in ("label", "bbox", "printed", "value_mm")} for it in items],
+        "targets": [grade for grade, _ in printed.locate(items, targets)],
+    }
+
+
 def add_source_results(data, source):
     """Show original-page results without filling gaps in either automatic run."""
     title_rows = {}
@@ -585,11 +645,17 @@ def add_source_results(data, source):
     for name, panels in (
         ("source-dimensions", printed.DEVELOPMENT),
         ("source-dimensions-fresh", printed.FIRST_USE),
+        ("source-dimensions-width-trial", printed.WIDTH_TRIAL),
     ):
         record = printed.checked_record(name, panels, source=source)
         report.require(number_rows.keys().isdisjoint(record["sets"]), "Repeated dimension panel")
         number_rows.update(record["sets"])
     report.require(number_rows.keys() == title_rows.keys(), "Different original PDF panels")
+    visual = {}
+    for group in (widths.KNOWN, widths.FRESH):
+        record, _ = widths.checked_record(group, source)
+        visual.update(record["sets"])
+    report.require(visual.keys() == number_rows.keys() | {"highways"}, "Different visual panels")
     checks = {}
     for case, rows in number_rows.items():
         for key, ref in sheets.manifest(case)["targets"].items():
@@ -597,7 +663,8 @@ def add_source_results(data, source):
             text = title_rows[case][key]
             figures = rows[key]["figures"]
             checks[key] = {
-                "fresh": case in sheets.SOURCE_TRIAL,
+                "fresh": case in (*sheets.SOURCE_TRIAL, *sheets.WIDTH_TRIAL),
+                "visual": visual_check(visual[case][key], ref, case in widths.FRESH),
                 "title": titles.classify(text, ref, updated=True),
                 "cells": {k: v["bbox"] for k, v in text["fields"].items()},
                 "titleState": text["outcome"],
@@ -631,6 +698,10 @@ def render(source=report.STUDY, *, first=False):
             "newhighways",
             "coquet",
             "highways",
+            "newplans",
+            "station",
+            "details",
+            "open",
             "structures",
             "film28",
             "links",

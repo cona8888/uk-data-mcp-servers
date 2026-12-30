@@ -1,0 +1,254 @@
+{
+  "reader": {
+    "uk_data_mcp._archive_worker": "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d",
+    "uk_data_mcp._page_worker": "fdfcfda2b92d728a174f39d5fe17f1e4aa84279c679fc78ebee50ca5320f76d0",
+    "uk_data_mcp.assurance.component_grid": "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339",
+    "uk_data_mcp.assurance.recognition": "595d0349b6b3d2da8cb23693cffae4d5a5b818bb8910358bb9cfd6fbd674a1a7",
+    "uk_data_mcp.assurance.sheet_reference": "0af34620f502f2c933f000fa2f3b010dd89bc74e2b1d53303459b7064201cfb6",
+    "uk_data_mcp.assurance.title_block": "fa46821f470ed6cfbcaf88b8b08a7b00acf6f5f1af8c83fb36623405807f474d",
+    "uk_data_mcp.drawing_page": "cbe45c9af7f2b2f36554945675b109edc316257504790d0803f4cde65ca7fdd1",
+    "uk_data_mcp.title_review": "83223542ccb6fab2d1100fb60dafea101999137c8171c4195efbcbf0050c5864"
+  },
+  "sets": {
+    "locklimits": {
+      "locked548x0@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked548x1@1": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked548x2@1": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              844,
+              935,
+              951,
+              946
+            ],
+            "sha256": "769c4487aa32eb595be871dcc9e08e2e7c3b8948fb306f0c117f0a0cfe2c17c2"
+          },
+          "revision": {
+            "bbox": [
+              969,
+              935,
+              974,
+              946
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked548x3@1": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              843,
+              935,
+              951,
+              946
+            ],
+            "sha256": "7e2a324a35f058f318b281dcc43f6e5079bcf9aaf101114e256505a31cf67963"
+          },
+          "revision": {
+            "bbox": [
+              969,
+              935,
+              974,
+              946
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "locknewplans": {
+      "locked546x12@6": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked546x12@7": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked546x14@4": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              826,
+              962,
+              969,
+              970
+            ],
+            "sha256": "1105820544898da61dc5d84d16375ee6302a27ec381975f21d377788c7bd7318"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              888,
+              973,
+              894
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked546x14@5": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              826,
+              962,
+              969,
+              970
+            ],
+            "sha256": "d8e5f9fd7162e335a58a8d5b0f7563c6710d163ad8d80c5e484457828e86f2e3"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              888,
+              973,
+              894
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked546x15@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x15@23": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x15@8": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x54@4": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@10": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@11": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@13": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@6": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@7": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@8": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked546x60@9": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockopen": {
+      "locked548x4@7": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked556x1@16": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockstation": {
+      "locked548x64@3": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked548x64@4": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked548x64@5": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked548x64@6": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked548x64@7": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    }
+  },
+  "summary": {
+    "locklimits_pdf": {
+      "check_original": 2,
+      "drawing_id_correct": 2,
+      "drawing_id_unresolved": 2,
+      "no_clear_cells": 1,
+      "pages": 4,
+      "pair_correct": 2,
+      "pair_incomplete": 1,
+      "revision_blank": 1,
+      "revision_correct": 2,
+      "revision_unresolved": 1,
+      "uncertain_text": 1
+    },
+    "locknewplans_oversize": {
+      "check_original": 2,
+      "drawing_id_correct": 2,
+      "drawing_id_unresolved": 11,
+      "no_clear_cells": 9,
+      "pages": 13,
+      "pair_correct": 2,
+      "pair_incomplete": 11,
+      "revision_correct": 2,
+      "revision_unresolved": 11,
+      "uncertain_text": 2
+    },
+    "locknewplans_pdf": {
+      "drawing_id_unresolved": 3,
+      "no_clear_cells": 3,
+      "pages": 3,
+      "pair_incomplete": 3,
+      "revision_unresolved": 3
+    },
+    "lockopen_pdf": {
+      "drawing_id_blank": 2,
+      "no_clear_cells": 2,
+      "pages": 2,
+      "revision_blank": 2
+    },
+    "lockstation_pdf": {
+      "drawing_id_unresolved": 5,
+      "no_clear_cells": 2,
+      "pages": 5,
+      "pair_incomplete": 5,
+      "revision_unresolved": 5,
+      "uncertain_text": 3
+    }
+  }
+}

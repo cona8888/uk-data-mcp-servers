@@ -67,3 +67,28 @@ def test_replay_rejects_unexpected_errors():
     assert row["outcome"] == "render_limit"
     with pytest.raises(ValueError, match="failure"):
         w.check_row({**row, "figures": []})
+
+
+def test_new_readings_remain_separate_from_known_sheets_and_revisions():
+    assert len(w.ps.study.issue_checks()) == 3
+    standard = w.ps.study.compute("width-trial")
+    results = standard["comparisons"]["overprints"]
+    road = results["highways"]
+    assert (road["pair"]["before"], road["pair"]["after"], road["targets"]) == (4, 15, 0)
+    assert [side["time_limited"] for side in road["calls"]] == [2, 1]
+    assert results["rail"]["drawing_id"]["lost"] == 1
+    for entry in standard["exclusions"].values():
+        assert entry == {"compound": {"positions": 2, "flagged": []}}
+    assert results["illustrations"]["targets"] == 40
+    assert results["profiles_and_details"]["targets"] == 1
+    assert not any(
+        a["dimensions"].get("correct") for r in results.values() for a in r["observations"]
+    )
+    title = w.ps.titles.checked_record("source-titles-width-trial")["summary"]
+    assert sum(t.get("pair_correct", 0) for t in title.values()) == 4
+    pdf = w.ps.checked("source-dimensions-width-trial", w.ps.WIDTH_TRIAL)
+    assert sum(o["counts"].get("unresolved", 0) for o in pdf.values()) == 41
+    n = sum((Counter(m) for m in w.checked(w.FRESH).values()), Counter())
+    assert (n["pairs"], n["widths"], n["render_limit"]) == (24, 41, 6)
+    assert not (n["reported"] or n["correct_pair"] or n["wrong_pair"])
+    assert n["partial"] == 21

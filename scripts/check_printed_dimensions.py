@@ -31,6 +31,7 @@ else:
 study, sheets, require = titles.study, titles.sheets, titles.require
 scan, page_reader = sheets.scan, titles.drawing_page
 FIRST_USE = {"source-trial": sheets.SOURCE_TRIAL}
+WIDTH_TRIAL = {"width-trial": sheets.WIDTH_TRIAL}
 DEVELOPMENT = {
     "further": sheets.CROSS_CHECK,
     "prospective": sheets.PROSPECTIVE,
@@ -59,6 +60,7 @@ SCHEMA = {
 }
 OPTIONS = {"mixed_text", "translucent_text"}
 LOCKED = {
+    "source-dimensions-width-trial": "8ce801ea794979e31a33b4fd9939db5f1261ededa4743b7b0581aebf741f3bd5",
     "source-dimensions": "36611153ba2ff11bc832270f1eba457f6ec8a7a5c980260a9257cf3ce417019c",
     "source-dimensions-fresh": "1f0dcc23fca1121445eae6a2db007e5a460dd493d9d4df25f41491bce02feefc",
 }
@@ -307,7 +309,7 @@ def metrics(rows, refs, earlier, revised):
 def verify(record, panels=DEVELOPMENT, *, source=study.STUDY, saved=False):
     cases = [k for group in panels.values() for k in group]
     stamp = reader()
-    if saved:
+    if saved and panels != WIDTH_TRIAL:
         # These two hash-locked receipts predate registration of check_printed_widths.
         # Pin both gateways. The PDF check and all shared reader hashes must still
         # match exactly. Never re-label a live run as using the earlier gateway.
@@ -364,7 +366,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", type=Path, help="Read original PDFs and write a new file")
     mode.add_argument("--check", type=Path)
-    parser.add_argument(
+    trials = parser.add_mutually_exclusive_group()
+    trials.add_argument("--width-trial", action="store_true", help="Use the 27 later sheets")
+    trials.add_argument(
         "--fresh", action="store_true", help="Use the 35 sheets reserved after both PDF checks"
     )
     parser.add_argument("--cache", type=Path, default=sheets.nh.ROOT / "data/raw")
@@ -376,6 +380,8 @@ def main():
         parser.error("Choose a new result file")
     panels = FIRST_USE if args.fresh else DEVELOPMENT
     default = "source-dimensions-fresh" if args.fresh else "source-dimensions"
+    if args.width_trial:
+        panels, default = WIDTH_TRIAL, "source-dimensions-width-trial"
     sheets.check_selection()
     if args.run:
         record = asyncio.run(run(args.cache, args.fetch, panels))

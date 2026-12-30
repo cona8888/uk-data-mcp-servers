@@ -85,11 +85,15 @@
               <label class="combined-read"><input id="also-bridge" type="checkbox">
                 Include the bridge cross-check
               </label>
-                <label class="combined-read"><input id="also-archive" type="checkbox">
-                  Look for archive marks and small drawings
-                </label>
+              <label class="combined-read"><input id="also-archive" type="checkbox">
+                Look for archive marks and small drawings
+              </label>
+              <label class="combined-read"><input id="also-details" type="checkbox" aria-describedby="details-help">
+                Compare titles and dimensions automatically
+              </label>
+              <p class="quiet" id="details-help">Checks visible widths on one upright sheet. Enter a PDF page to include the embedded title and dimensions. Results stay separate for review.</p>
               <button type="submit" class="primary">Read drawing</button>
-              <p class="quiet" id="bridge-help">The bridge check looks for dimension lines. The archive check looks for stamps and small drawings. Allow up to 90 seconds for all three readings.</p>
+              <p class="quiet" id="bridge-help">The bridge check looks for dimension lines. The archive check looks for stamps and small drawings. Allow a few minutes with all checks selected.</p>
               <h3>Check visible print</h3>
               <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
               <button type="button" id="widths-read" aria-describedby="widths-help">Check printed widths</button>
@@ -112,7 +116,8 @@
         </details>
       </aside>
       <div id="results" tabindex="-1">
-          <section id="widths-results" class="panel" role="status" aria-live="polite" hidden></section>
+        <section id="compare-results" class="panel" role="status" aria-live="polite" hidden></section>
+        <section id="widths-results" class="panel" role="status" aria-live="polite" hidden></section>
         <section id="title-results" class="panel" role="status" aria-live="polite" hidden></section>
         <section id="figures-results" class="panel" role="status" aria-live="polite" hidden></section>
         <div id="message" role="status" aria-live="polite" class="panel" hidden></div>

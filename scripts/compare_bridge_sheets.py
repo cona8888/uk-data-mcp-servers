@@ -495,6 +495,66 @@ def source_trial(folders):
             "no_unit": ["locknounits"],
         },
     )
+    return check_exclusions(folders, cases, result)
+
+
+def issue_checks(source=STUDY):
+    """Two real issues of one number and an M6 section without width values."""
+    raw = (source / "additional-issues.json").read_bytes().replace(b"\r\n", b"\n")
+    require(
+        digest(raw) == "5a4204b96ddf6cd5776fda9a7dc9a2b814ffff104ccfdd9d62a11e8903d09935",
+        "Changed issue examples",
+    )
+    data = json.loads(raw)
+    require(data["readers"] == {k: VERSIONS[k] for k in OVERPRINT_PAIR}, "Unexpected reader")
+    old = sheets.manifest("lockwording")["targets"]["locked241x8@16"]
+    for key, issue in (("locked241x8@16", "1"), ("locked570x1@16", "2"), ("locked570x0@3", "P02")):
+        sample = data["pages"][key]
+        target = sample["reference"]
+        a63 = issue != "P02"
+        require(
+            target["revision_sha256"] == digest(issue.encode())
+            and (target["drawing_id_sha256"] == old["drawing_id_sha256"]) == a63
+            and (target["sheet_sha256"] == old["sheet_sha256"]) == (issue == "1")
+            and not (target["dimensions"] or target["marks"] or target["as_built"]),
+            "Check reference issue",
+        )
+        for side in OVERPRINT_PAIR:
+            r = sample["checks"][side]
+            outcome = "unresolved" if not a63 and side == "microfilm" else "correct"
+            require(
+                r["sha256"] == target["sheet_sha256"]
+                and r["score"]
+                == {
+                    "drawing_id": "correct",
+                    "revision": outcome,
+                    "pair": outcome,
+                    "as_built": "negative",
+                }
+                and not (r["readings"] or r["has_stamp"] or r["targets"])
+                and "document_mismatch" in r["queries"],
+                "Unexpected issue reading",
+            )
+    return data["pages"]
+
+
+def width_trial(folders):
+    """New pages for the independent visible width check and the standard readers."""
+    cases = sheets.WIDTH_TRIAL
+    result = field_comparison(
+        folders,
+        cases,
+        {
+            "highways": ["locknewplans"],
+            "rail": ["lockstation"],
+            "profiles_and_details": ["locklimits"],
+            "illustrations": ["lockopen"],
+        },
+    )
+    return check_exclusions(folders, cases, result)
+
+
+def check_exclusions(folders, cases, result):
     refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
     result["exclusions"] = {
         side: exclusion_checks(combined(sheet_sets(folder, side, cases), cases), refs)
@@ -598,6 +658,7 @@ def groups(side, scope):
         "wording": sheets.WORDING,
         "further": sheets.CROSS_CHECK,
         "source-trial": sheets.SOURCE_TRIAL,
+        "width-trial": sheets.WIDTH_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -718,6 +779,7 @@ STUDIES = {
     "wording": ("wording", OVERPRINT_PAIR, wording),
     "further": ("further", OVERPRINT_PAIR, cross_check),
     "source-trial": ("source-trial", OVERPRINT_PAIR, source_trial),
+    "width-trial": ("width-trial", OVERPRINT_PAIR, width_trial),
 }
 
 

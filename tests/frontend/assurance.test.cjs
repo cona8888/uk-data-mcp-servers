@@ -121,6 +121,81 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null,
   return {n:nodes,requests,downloads,mode,faults};
 }
 
+function automaticChecks() {
+  const source_document={page:7,pages:64,sha256:"source-fingerprint"};
+  const title={kind:"source_title_review",review_required:true,source_document,warning:"Check print",
+    fields:{drawing_id:{value:raw,bbox:[803,910,912,943]},revision:{value:"P02",bbox:[920,915,956,923]}}};
+  const figures={kind:"source_dimension_review",review_required:true,source_document,warning:"Check print",
+    figures:[{label:"Footway",raw:"3.00m",value_mm:"3000",bbox:[400,315,420,324]}]};
+  const widths={kind:"printed_width_review",review_required:true,sha256:"abc",source_document,
+    issues:["check_revision_prefix"],title:{drawing_id:"DR-012",revision:"2",
+      bbox:[800,900,910,944],revision_bbox:[921,912,966,952]},
+    dimensions:[{label:"Footway width",printed:"3.90m",value_mm:"3900",bbox:[401,315,420,324],context_bbox:[335,300,441,344]}]};
+  return {title, figures, widths};
+}
+
+test("Automatic comparison keeps independent title and width evidence on the same page",async()=>{
+  const {title,figures,widths}=automaticChecks();
+  const {n,mode,requests,downloads}=await harness(drawing,reviewDigest,null,title,figures,widths);
+  await mode("extract");
+  n.pdf.files=[file("report")]; n["source-page"].value="7";
+  n["also-details"].checked=true;
+  await n.single.emit("submit");
+  const panel=n["compare-results"];
+  assert.deepEqual(requests.slice(-4).map(r=>r.url.split("/").at(-1)),["extract","title","figures","widths"]);
+  for (const request of requests.slice(-3)) assert.equal(request.headers["X-Document-SHA256"],"source-fingerprint");
+  assert.equal(panel.hidden,false);
+  assert.ok(panel.textContent.includes(raw));
+  assert.match(panel.textContent,/Revisions differ/);
+  assert.match(panel.textContent,/Drawing numbers differ/);
+  assert.match(panel.textContent,/3000 mm and visible print returned 3900 mm/);
+  assert.match(panel.textContent,/missing letter/);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(downloads.length,0);
+  widths.title.revision="P02"; widths.dimensions[0].value_mm="3000";
+  await n["widths-read"].click();
+  assert.match(panel.textContent,/Revisions differ/);
+  assert.match(panel.textContent,/3900 mm/);
+  n["source-page"].value="6";
+  await n["source-page"].emit("input");
+  assert.equal(panel.textContent,"");
+  assert.equal(panel.hidden,true);
+});
+
+test("Automatic comparison keeps an unavailable main read and a mismatched input visible",async()=>{
+  const {title,figures,widths}=automaticChecks();
+  widths.source_document={...widths.source_document,sha256:"different"};
+  const {n,mode,requests,faults}=await harness(drawing,reviewDigest,null,title,figures,widths);
+  await mode("extract");
+  n.pdf.files=[file("report")]; n["source-page"].value="7"; n["also-details"].checked=true;
+  faults.push("Page too large");
+  await n.single.emit("submit");
+  const panel=n["compare-results"];
+  assert.equal(panel.hidden,false);
+  assert.match(panel.textContent,/Standard read unavailable/);
+  assert.match(panel.textContent,/Visible widths unavailable/);
+  assert.doesNotMatch(panel.textContent,/DR-012|3900/);
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.match(panel.textContent,/P02/);
+  assert.equal(n["dimension-export"].hidden,true);
+  await n.clear.click();
+  assert.equal(panel.textContent,"");
+});
+
+test("Automatic comparison skips PDF-only calls on a raw scan and never runs on a demo",async()=>{
+  const {widths}=automaticChecks();
+  delete widths.source_document;
+  const {n,mode,requests}=await harness(drawing,reviewDigest,null,null,null,widths);
+  await mode("extract");
+  n.pdf.files=[file("scan")]; n["also-details"].checked=true;
+  await n.single.emit("submit");
+  assert.deepEqual(requests.slice(-2).map(r=>r.url),["/api/assurance/extract","/api/assurance/widths"]);
+  assert.match(n["compare-results"].textContent,/enter a page number/);
+  await n["try-faded"].click();
+  assert.equal(n["compare-results"].hidden,true);
+  assert.equal(requests.filter(r=>r.url.endsWith("widths")).length,1);
+});
+
 test("visible widths stay on the selected sheet and outside the CSV",async()=>{
   const widths = {kind:"printed_width_review",review_required:true,sha256:"abc",
     source_document:{page:5,pages:8,sha256:"source-fingerprint"},

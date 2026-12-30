@@ -156,6 +156,10 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 #widths-results .title-reading{overflow-wrap:anywhere}
 #widths-results .title-reading img{max-height:140px;object-fit:contain;object-position:left}
 #widths-results .flag{white-space:normal}
+#compare-results .comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1px;padding:1px;background:var(--line);border-radius:9px;overflow:hidden}
+#compare-results .comparison div{display:grid;align-content:start;gap:6px;padding:12px;background:var(--paper);font-size:14px;overflow-wrap:anywhere}
+#compare-results .comparison :is(a,strong){color:var(--green);font-weight:650}
+#compare-results .exception{margin:10px 0 0;font-weight:600}
 #bridge-canvas{display:block;width:100%;height:auto;outline:1px solid var(--line);margin-top:16px}
 #bridge-readings .row{border-top:1px solid var(--line);padding:10px 0}
 #bridge-readings strong,#bridge-summary{overflow-wrap:anywhere}

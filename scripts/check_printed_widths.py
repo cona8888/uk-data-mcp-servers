@@ -26,7 +26,11 @@ KNOWN = (*sheets.SOURCE_TRIAL, "highways", *(k for g in ps.DEVELOPMENT.values() 
 FRESH = sheets.WIDTH_TRIAL
 PACKAGES = ("pypdf", "pypdfium2", "Pillow", "mcp", "tesserocr", "tessdata-fast-eng")
 SAVED = {
-    KNOWN: ("printed-widths", "a62c20582dc961f3f75dfe438fc38fbe408e518add2b7055312c994d3f0046d1")
+    FRESH: (
+        "printed-widths-fresh",
+        "5b3784217f49b5080ff36fd58a34e27a51415906e74438609a20f9f60f4334d1",
+    ),
+    KNOWN: ("printed-widths", "a62c20582dc961f3f75dfe438fc38fbe408e518add2b7055312c994d3f0046d1"),
 }
 HIGHWAY_SHEETS = "4d79457da69522bc241fb111831da07cf9ed8bff0745cde0add1494d31a95e0f"
 ISSUES = {
@@ -243,12 +247,17 @@ def verify(record, cases=KNOWN):
     return {k: metrics(k, record["sets"][k]) for k in cases}
 
 
-def checked(cases=KNOWN, source=ps.study.STUDY):
+def checked_record(cases=KNOWN, source=ps.study.STUDY):
     require(cases in SAVED, "Panel has not been replayed yet")
     name, digest = SAVED[cases]
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(sha(data) == digest, "Changed visual receipt")
-    return verify(json.loads(data), cases)
+    record = json.loads(data)
+    return record, verify(record, cases)
+
+
+def checked(cases=KNOWN, source=ps.study.STUDY):
+    return checked_record(cases, source)[1]
 
 
 def main():

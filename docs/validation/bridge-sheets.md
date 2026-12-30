@@ -11,6 +11,7 @@ in this test.
 [Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
 [Another 28 drawings](#another-28-drawings) ·
 [35 new sheets](#35-new-sheets) ·
+[27 more sheets](#27-more-sheets) ·
 [Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
@@ -190,6 +191,66 @@ positions. I compared all 14 earlier and 12 revised readings with print,
 including 17 outside the selected points across the two readers. All
 matched print, including seven unassigned numbers per reader. A number
 without a feature cannot establish a width.
+
+## 27 more sheets
+
+The next [paired trial](bridge-sheets/width-trial.json) used
+[27 sheets reserved before the runs](https://github.com/cona8888/uk-data-mcp-servers/commit/b46071fbf945cf495f7489d19f94431cf919cfbd).
+The best result was the **A46 title block**. The most important gap
+was the **A96 cross section**. No reader recovered a selected width
+in this first test. All 27 pages were negative for as-built status and
+neither standard reader made a false call.
+
+| Group | Sheets | Exact number and issue, earlier → revised | Exact widths |
+|---|---:|---:|---:|
+| [A46 Newark](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-001175-2.5%20General%20Arrangement%20Plans_CLEAN.pdf#page=6) | 8 | 1 → 8 of 8 | No targets |
+| [M54 key plan](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-001007-TR010054_M54_2-5_General.pdf#page=4) | 1 | 0 → 0 of 1 | No targets |
+| [Lower Thames Crossing](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-003230-National%20Highways%20-%20Other-%209.58%20Engineering%20Cross%20Sections.pdf#page=8) | 7 | 3 → 7 of 7 | No targets |
+| [Portishead station](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001595-_DOC_169557550%281%29_2.11%20to%202.14%20Portishead%20Station%20Plans%20Version%202.PDF#page=3) | 5 | 0 → 1 of 5 | No targets |
+| Two A9 profiles and two council details | 4 | 2 → 2 of 3 | 0 → 0 of 1 |
+| [A96 presentation](https://www.transport.gov.scot/media/45299/view-appendix-e-part-5.pdf#page=7) and [report figure](https://www.transport.gov.scot/media/45338/view-appendix-k.pdf#page=16) | 2 | No eligible pairs | 0 → 0 of 40 |
+
+**National Highways.** Correct numbers rose from 11 to 15 of 16,
+revisions from 5 to 16 and complete pairs from 4 to 15. Neither version
+returned a wrong complete pair. Thirteen pages were supplied as identical
+monochrome copies to both readers because the individual PDFs exceeded
+3 MiB. Two earlier reads and one revised read reached an OCR time limit.
+This includes the M54 sheet on both runs. All 16 mismatch tests raised
+a query. No extraction or assurance check stopped. On Lower Thames,
+three numbers are also printed on other sheets in the same file. Check
+the section letter before matching them to a record.
+
+**Other owners.** On the rail drawings, the revised reader gained one
+complete pair but lost the number on page 4. It also withheld two
+supported 130 m platform lengths shown in different views. Neither
+reader split a two-axis clearance into independent figures. The revised
+reader reached an OCR time limit on the [Bracknell detail](https://www.bracknell-forest.gov.uk/sites/default/files/2021-08/footways-and-paved-areas-concrete-flags-and-stone-paving.pdf).
+The missed footway width is a minimum, with units in the notes.
+
+**Separate checks.** On the original PDFs, the
+[title check](bridge-sheets/source-titles-width-trial.json) got two
+Lower Thames pairs and both A9 pairs. It withheld the other 20 eligible
+pairs. The [dimension check](bridge-sheets/source-dimensions-width-trial.json)
+returned no figures. The first [visible width check](bridge-sheets/printed-widths-fresh.json)
+returned no title pairs or widths. It reached render limits on three rail
+sheets, both A9 profiles and one A96 illustration. All six remain in
+the scores. On [261 development sheets](bridge-sheets/printed-widths.json),
+the same tool had matched 19 of 288 selected widths and 11 of 214 title
+pairs. Those 19 widths were confined to the earlier A9 and Portishead
+examples. They give no estimate of success on new layouts.
+
+### Two issues of the same drawing
+
+The [separate issue check](bridge-sheets/additional-issues.json) compares
+[revision 1](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000402-A63%202.7%20Drainage%20Engineering%20Drawings%20%28Clean%29%20.pdf#page=16)
+and [revision 2](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000722-Highways%20England%20-%202.7%20Drainage%20Eng%20Drawings%20%28Clean%29.pdf#page=16)
+of the same A63 drainage drawing. Both readers returned the correct
+number and revision twice. Both sheets contain two notes about missing
+as-built records. Neither reader reported a stamp. One issue was
+already a wording control, so these results stay outside new-sheet totals.
+On a [separate M6 section](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001543-NH-EX-7-30-ISH3-Post-Hearing-Submission-Appendix-G-M6-Junction-40-Typical-Sections-15167-3.pdf#page=3),
+the revised reader recovered P02. Both left the labelled carriageway
+and verge widths unknown. There are no numerical widths on those lines.
 
 ## Other new sheets
 

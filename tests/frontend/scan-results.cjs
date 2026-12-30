@@ -154,6 +154,15 @@ if (sheets) {
   change("filter","all");
   change("sample","nounits");
   check(4);
+  change("sample","inshes");
+  check(2);
+  assert.match(nodes.originalCheck.textContent,/Visible print on working sheets · Development sheets.*15 \/ 15 selected widths/);
+  change("sample","newplans");
+  check(16);
+  assert.match(nodes.originalCheck.textContent,/Visible print on working sheets · New sheets/);
+  change("sample","open");
+  check(2);
+  assert.match(nodes.originalCheck.textContent,/\/ 40 selected widths/);
   change("sample","prospective");
   const originalStats=nodes.originalCheck.textContent;
   assert.match(originalStats,/Development sheets.*17 \/ 92\s+title pairs.*9 \/ 13\s+figures/);

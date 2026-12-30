@@ -37,6 +37,10 @@ EARLIER = {
 CASES = (*sheets.PROSPECTIVE, *sheets.REGIONAL, *sheets.WORDING)
 KEYS = ("drawing_id", "revision")
 PUBLISHED = {
+    "source-titles-width-trial": (
+        "d846a6830c42484905980e26c655c8af90e4fbe87f62e1edf9b6da1ef1a58879",
+        sheets.WIDTH_TRIAL,
+    ),
     "source-titles-fresh": (
         "cce7d7413ab4c2a088ae569af9751fb3fd186729c2ee427a712d8bd40252053a",
         sheets.SOURCE_TRIAL,
@@ -244,6 +248,11 @@ def main():
     action.add_argument("--check", type=Path)
     panels = parser.add_mutually_exclusive_group()
     panels.add_argument(
+        "--width-trial",
+        action="store_true",
+        help="Use the 27 later sheets from the visible width trial",
+    )
+    panels.add_argument(
         "--fresh", action="store_true", help="Use the 35 sheets reserved after both PDF checks"
     )
     panels.add_argument(
@@ -269,6 +278,10 @@ def main():
         sheets.check_selection()
         cases = sheets.SOURCE_TRIAL
         name = "source-titles-fresh"
+    if args.width_trial:
+        sheets.check_selection()
+        cases = sheets.WIDTH_TRIAL
+        name = "source-titles-width-trial"
     path = args.check or study.STUDY / (name + ".json")
     if args.run:
         record = run(args.cache, args.fetch, cases=cases)
@@ -279,7 +292,7 @@ def main():
     summary = verify(
         record,
         earlier=not args.run and path.resolve() == FIRST.resolve(),
-        updated=args.updated or args.fresh or bool(args.run),
+        updated=args.updated or args.fresh or args.width_trial or bool(args.run),
         cases=cases,
     )
     if args.run:
