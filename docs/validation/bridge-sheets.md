@@ -625,6 +625,26 @@ Both disagreed with the locked M5 key twice. Applying the
 75 and 85 correct pairs. The PDF title check alone missed every A27
 pair. Use the standard drawing reader first.
 
+The same reader was also replayed on these earlier drawings. The middle
+column is the result on the first use of each group. These follow-up
+checks measure recovery on known examples. Keep each group separate.
+
+| Group and check | First use | Opening reader |
+|---|---:|---:|
+| [M25 selected dimensions](bridge-sheets/further-openings.json) | 33/60 | 54/60 |
+| [M5 selected dimensions](bridge-sheets/further-openings.json) | 18/55 | 35/55 |
+| [Regional dimensions](bridge-sheets/regional-openings.json) | 37/146 | 115/146 |
+| [Status wording](bridge-sheets/wording-openings.json) | 1/2 | 1/2 |
+| [National Highways title pairs in the 35-sheet test](bridge-sheets/source-trial-openings.json) | 16/21 | 20/21 |
+| [Widths on two road illustrations](bridge-sheets/width-trial-openings.json) | 0/40 | 0/40 |
+| [Selected dimensions in the 30-sheet test](bridge-sheets/grid-trial-openings.json) | 0/27 | 3/27 |
+
+Five wrongly assigned M25 figures no longer scored as errors. Twenty
+selected M5 dimensions still had no match, and the standard reader did
+not return a correct M5 title pair. The four net title gains in the
+35-sheet test were on the A1. The dropped rail readings and the M54
+processing limits remain in these results.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families
