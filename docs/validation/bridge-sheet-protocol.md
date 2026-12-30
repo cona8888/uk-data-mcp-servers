@@ -12,6 +12,8 @@ python -m pip install .
 python scripts/compare_bridge_sheets.py --study prospective
 python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
+python scripts/check_source_titles.py
+python scripts/check_source_titles.py --check docs/validation/bridge-sheets/source-titles-first.json
 python scripts/bridge_sheet_results.py --first --out output/first-tests.html
 ```
 
@@ -262,3 +264,29 @@ Use a separate output path so that new runs never replace a locked result.
 For `regional` supply the corresponding regional audits. Review the
 originals to investigate apparent disagreements. Separately record any
 correction to the reference and keep the closed trial intact.
+
+## Check labelled PDF text separately
+
+The [source-title check](../../scripts/check_source_titles.py) uses the
+182 pages in the prospective, regional and wording studies after seeing
+their results. The controls and oversized sheets stay in their original
+groups. It uses neither a handback tool nor a TIFF. The [first version](https://github.com/cona8888/uk-data-mcp-servers/commit/806dfb139b49641fde1232a0112a9a92bef5d13c)
+abstained for overlapping text anywhere in the corner. The [revision](https://github.com/cona8888/uk-data-mcp-servers/commit/55cc9713df67375796574766112bc539852e97c8)
+checks for overlap around candidate cells and reuses the one-page
+catalogue check for conflicting opening panes. It reads the original bytes
+and warns the user. Other duplicate-key failures stay blocked.
+
+Each record stores the source key and page, field digests and positions in
+thousandths from the displayed top left. The manifest provides the source
+digest. The comparison uses exact UTF-8 text including punctuation and
+leading zeros. A correct pair needs both exact fields. Omitted fields,
+absent reference fields and processing stops are separate. No visibility
+or stamp claim follows from embedded text.
+
+To rerun the latest check on the pinned originals, use
+
+    python scripts/check_source_titles.py --run title-check.json --fetch
+    python scripts/check_source_titles.py --check title-check.json
+
+Omit the fetch option if the files are already in the local cache.
+The comparator verifies the saved scores without opening the originals.

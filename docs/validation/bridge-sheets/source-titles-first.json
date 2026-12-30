@@ -1,0 +1,1563 @@
+{
+  "reader": {
+    "uk_data_mcp._page_worker": "d65ea2d4b3fdbcfb3f45ece1618ae6b62543795a0f10a456b17142b4e42428f5",
+    "uk_data_mcp.drawing_page": "0d98858f7872d477bcd927409601bcf7905012fee50c0b61552596fa9440a7f5",
+    "uk_data_mcp.title_review": "655f83c8191460983d5c856d124aefcbfb6d8505aa92482d7404d2786bdfa13e"
+  },
+  "sets": {
+    "lockfigures": {
+      "TR010025-000163@10": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@11": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@12": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@13": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "TR010025-000163@14": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@2": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@3": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@4": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@5": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@6": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@7": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@8": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010025-000163@9": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@1": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@10": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@11": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@12": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@13": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@14": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@15": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@16": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@17": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked286x1@19": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@2": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@20": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked286x1@22": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@23": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@24": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@25": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              974,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@3": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@4": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@5": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@6": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@7": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@8": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked286x1@9": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              973,
+              963,
+              985,
+              974
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "locklinks": {
+      "TR010024-000102@10": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@11": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@12": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@13": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@16": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@17": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010024-000102@9": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              969,
+              940,
+              973,
+              951
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked301x0@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked301x10@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x11@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x12@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x13@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x1@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked301x2@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked301x3@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x4@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x5@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x6@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x7@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x8@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked301x9@1": {
+        "fields": {},
+        "outcome": "stopped"
+      }
+    },
+    "lockprofiles": {
+      "locked241x13@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "07cbc53d8b6bef61093317b272515f5118628c0688fd72d9ab1e930e2fb4fc77"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@19": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@20": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@22": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@23": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "f47c8c35facbf1d1e853b31bd147ac94572deb7be2735273759c404d5e9e050f"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@24": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "155f5c48bdf2ab7da3f49ec074d87e6635321c33e7da287461090ebbe47be80e"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@25": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "9f134e02d8f3bb24af5d9f30f8d02a289962d2917a69b1db40bddb9aba069e54"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@26": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "9432ed37ed1ed2247b422723163df6b5d552b7224859c5f50a027f5afd037561"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@27": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "1fe9bf15d3947ff66904615ef35e7a7699d14532a7cbf58a9f6f330ed87a49cc"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@28": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@29": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@30": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@31": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x13@32": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "9c04e963d55a88ba73f362451b89d556442703a9998cf875f1fc8c8fa27d115b"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x13@33": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "270ba5c375668835ce6177fc34396c60eba5586bfe005424b75b6a4ec7042eb8"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x3@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "40db442a35dc4f6709494e344dbc19f8914aaabff914ad5648c88d55ead3e846"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x3@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@19": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@20": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@22": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@23": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@24": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "865bba7aaa7e7b256b4d9eeb6cc964496f53da13da3b61054cbc3cbab09364f4"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x3@25": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@26": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@27": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x3@28": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "5b7219e6cb5509082e603dd3ab5bd3393e661358158aedb93c8fac353b4c1830"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x4@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@19": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@20": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@22": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@23": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@24": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@25": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@26": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@27": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@28": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@29": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@30": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x4@31": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "bf23da0675bbbf1475704334913790aedfaaec5b5536d45489344b63fa42756a"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x4@32": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "f45bb3fa2b53169dfad8744fa57947ff35c95e2a4b26fc5c48bb884cb47bdda7"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x4@33": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "40a2529cf5ad4686b2d7a0664c8fed53503c2c4c659d2d7e6b1e0d3db438cce6"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x5@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@19": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@20": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "68aecfd491f67a903cbaa78d4655cc551838edc8cc57412ec063fdd56f1a47e5"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x5@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@22": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "35514ddbc2c49e970d239e0398dd7054dcfe4419f874edf911e3b5dcac2f0e1b"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              975,
+              891
+            ],
+            "sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked241x5@23": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@24": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@25": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked241x5@26": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              828,
+              959,
+              969,
+              967
+            ],
+            "sha256": "520f93a7bd41df424baf7db6f919a6e4e8e33f91c19e365c444998190b9c8341"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              885,
+              976,
+              891
+            ],
+            "sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked263x8@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@19": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@20": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@22": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@23": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@24": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@25": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@26": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@27": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@28": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@29": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@30": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked263x8@31": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      }
+    },
+    "lockregional": {
+      "civil10@11": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "civil10@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "civil10@13": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "civil10@14": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked326x0@123": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x1@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@1": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@10": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@11": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@12": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked329x4@13": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@14": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@15": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@16": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@17": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@18": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked329x4@2": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@3": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@4": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@5": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@6": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@7": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@8": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked329x4@9": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockviaduct": {
+      "locked292x3@15": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@13": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@14": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@15": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@16": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@17": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@18": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x3@2": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@21": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@22": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@23": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@24": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@25": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@3": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@4": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@5": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@6": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@7": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x3@8": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked298x8@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x8@15": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked298x8@5": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockwording": {
+      "locked241x8@16": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked263x1@1": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked376x1@1": {
+        "fields": {},
+        "outcome": "stopped"
+      },
+      "locked380x0@1": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked383x0@1": {
+        "fields": {},
+        "outcome": "stopped"
+      }
+    }
+  },
+  "summary": {
+    "lockfigures_oversize": {
+      "check_original": 2,
+      "drawing_id_blank": 2,
+      "pages": 2,
+      "revision_correct": 2
+    },
+    "lockfigures_pdf": {
+      "check_original": 33,
+      "drawing_id_blank": 36,
+      "pages": 36,
+      "revision_correct": 33,
+      "revision_unresolved": 3,
+      "uncertain_text": 3
+    },
+    "locklinks_pdf": {
+      "check_original": 7,
+      "drawing_id_unresolved": 21,
+      "no_clear_cells": 3,
+      "pages": 21,
+      "pair_incomplete": 21,
+      "revision_correct": 7,
+      "revision_unresolved": 14,
+      "stopped": 11
+    },
+    "lockprofiles_oversize": {
+      "check_original": 7,
+      "drawing_id_correct": 7,
+      "pages": 7,
+      "pair_correct": 7,
+      "revision_correct": 7
+    },
+    "lockprofiles_pdf": {
+      "check_original": 10,
+      "drawing_id_correct": 10,
+      "drawing_id_unresolved": 54,
+      "pages": 64,
+      "pair_correct": 10,
+      "pair_incomplete": 54,
+      "revision_correct": 10,
+      "revision_unresolved": 54,
+      "uncertain_text": 54
+    },
+    "lockregional_pdf": {
+      "drawing_id_unresolved": 24,
+      "no_clear_cells": 22,
+      "pages": 24,
+      "pair_incomplete": 20,
+      "revision_blank": 4,
+      "revision_unresolved": 20,
+      "uncertain_text": 2
+    },
+    "lockviaduct_pdf": {
+      "drawing_id_unresolved": 23,
+      "no_clear_cells": 10,
+      "pages": 23,
+      "pair_incomplete": 23,
+      "revision_unresolved": 23,
+      "uncertain_text": 13
+    },
+    "lockwording_pdf": {
+      "drawing_id_unresolved": 5,
+      "no_clear_cells": 1,
+      "pages": 5,
+      "pair_incomplete": 4,
+      "revision_blank": 1,
+      "revision_unresolved": 4,
+      "stopped": 2,
+      "uncertain_text": 2
+    }
+  }
+}

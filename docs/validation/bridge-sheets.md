@@ -59,6 +59,36 @@ left and right edges of the revision cell. The warning leaves the
 candidate and benchmark scores intact. Confirm the current issue against
 the owner’s register.
 
+### Can the original PDF recover a lost letter?
+
+**Yes, on all seven oversized Lower Thames Crossing sheets in this test.**
+Try [Check PDF title](../ASSET_ASSURANCE.md#check-the-title-on-the-original-pdf)
+on the A2/M2 example above. The source check reads **P02** directly from
+the embedded text beside the paper size. It retains the separate drawing
+number and highlights any disagreement with a standard reading of that PDF.
+
+This is a [follow-up on known pages](bridge-sheets/source-titles.json).
+It uses the original PDF even when a single page is too large for the
+standard reader. The first-use comparison above still counts the six wrong
+TIFF revisions and one omission. This test measures access to a different
+source of evidence. It cannot show improved OCR.
+
+| Original PDFs | Correct suggestions from the separate text check |
+|---|---|
+| Lower Thames Crossing | 17 of 71 pairs, including all seven oversized sheets |
+| A303 | All 38 revisions, including the two oversized sheets. No false drawing numbers. |
+| A19 and A66 | Seven of 21 revisions and no individual numbers |
+| Other 52 sheets | No suggestions |
+
+All 17 suggested numbers and 62 revisions matched the reference.
+**122 of 139 eligible pairs remained incomplete.** The other 43 sheets
+had no individual number or no revision to score. Map labels away from
+the title caused three early abstentions. Thirteen files stopped on
+conflicting PDF opening settings. The [first run](bridge-sheets/source-titles-first.json)
+is retained. The second run recovered three revisions and flagged all
+13 files for a layer check, leaving their fields unresolved. There were
+no processing stops on the second run.
+
 ## Other new sheets
 
 These controls use different drawing conventions. None adds positive
