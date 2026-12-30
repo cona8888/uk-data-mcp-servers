@@ -675,6 +675,36 @@ new reader located all 77 selected A27 dimensions and 96 of 97 Thames
 dimensions. The first run located 44 and 22 respectively. One Thames
 hard strip still needs review. The change was developed on these pages.
 
+### Did the new reader recover missing drawing numbers?
+
+These are repeat runs on the National Highways sheets in four earlier
+tests. A pair needs both the full drawing number and the printed revision.
+The first run is the first revised version used on each group. The last
+two columns use the [same frozen reader](https://github.com/cona8888/uk-data-mcp-servers/tree/74664ab3bb77b6d1b89555202c7c52dbffaa0090).
+
+| Repeat group | Earlier pairs | First run pairs | Latest pairs | Exact dimensions on repeat |
+|---|---:|---:|---:|---:|
+| [Junctions and Spitals](bridge-sheets/source-trial-captions.json) | 8/21 | 16/21 | 20/21 | 5/5 |
+| [A46, M54 and Lower Thames](bridge-sheets/width-trial-captions.json) | 4/16 | 15/16 | 16/16 | None selected |
+| [M54 plans and appendix](bridge-sheets/grid-trial-captions.json) | 11/21 | 11/21 | 20/21 | None selected |
+| [Thickthorn](bridge-sheets/structure-trial-captions.json) | 7/7 | 7/7 | 7/7 | 83/83 |
+
+The M54 grid check recovered one more classification plan and eight
+appendix sheets. It reads the components of a ruled number box and
+checks the revision separately. On [appendix page 43](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-000314-TR010054%20M54%206.3%20Environmental%20Statement%20Appendix%2013.2.pdf#page=43),
+both the text and rendering limits prevented a reading. The reader
+left both fields blank. Across these four groups it returned no wrong
+number, revision or false as-built mark. Each supplied mismatch raised
+a query. Seven of the 21 M54 pages reached the first revised reader's
+time limit. None did on this repeat. The page that could not be
+rendered still counts as a miss.
+
+The other owners' drawings remain in the linked results. Only three
+of 27 selected dimensions on the A5, A7, A96 and Sheriffhall sheets
+matched. All 41 selected widths in the earlier width trial still went
+unread by the standard reader. The separate A96 visible width results
+above do not count towards these totals.
+
 ### Next drawing sample
 
 The next test uses five earlier National Highways consultation documents.
