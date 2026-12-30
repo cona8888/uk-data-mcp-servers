@@ -10,6 +10,7 @@ in this test.
 [Check the evidence](bridge-sheet-protocol.md) ·
 [Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
 [Another 28 drawings](#another-28-drawings) ·
+[Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
 [Previous study](bridge-review.md)
 
@@ -226,6 +227,50 @@ The next 116 sheets gained 59 dimensions and lost six correct drawing
 numbers and two correct title pairs. All 247 dimensions in that round
 occurred on 14 Lower Thames Crossing sheets, including 45 on one sheet.
 The earlier A1 width test found no dimensions at all on its first pass.
+
+## Retesting familiar drawings
+
+These [standard reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
+results show what changed on **820 previously tested inputs**. Some are
+copies of the same sheet. The earlier version is `4ce27e6`. Revisions to
+the software followed inspection of these layouts, so use the first tests
+above when judging performance on a new contract.
+
+| Input group | Inputs | Exact dimensions, earlier → revised | Time-limited inputs, earlier → revised |
+|---|---:|---:|---:|
+| [First two rounds, controls and Coquet copies](bridge-sheets/retests-overprints.json) | 294 | 165 → 1,221 of 1,317 | 5 → 18 |
+| [Three road schemes and other civil work](bridge-sheets/follow-overprints.json) | 141 | 36 → 249 of 249 | 0 → 4 |
+| [Structures, titles and details](bridge-sheets/transfer-overprints.json) | 78 | 16 → 104 of 136 | 12 → 1 |
+| [A1 widths and nine status checks](bridge-sheets/extra-overprints.json) | 72 | 0 → 385 of 390 | 4 → 2 |
+| [A12, A66 and five status checks](bridge-sheets/unseen-overprints.json) | 107 | 86 → 174 of 176 | 0 → 0 |
+| [Four schemes and 12 further A66 sheets](bridge-sheets/heldout-overprints.json) | 128 | 134 → 254 of 254 | 0 → 0 |
+
+Neither reader stopped on these 820 inputs. Time limits still affected
+21 earlier and 25 revised inputs. A returned result can be incomplete.
+The revised reader lost three exact dimensions on the second 100 sheets
+and two correct title pairs in the 116-sheet group.
+
+The print supported all 2,723 revised suggestions, including 332
+outside the selected positions. Support means the figure could be traced
+to the page. Four [Lower Thames Crossing figures](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005651-National%20Highways%20-%20Other-%202.13%20Structures%20Plans%20Volume%20B%20%28sheets%2012%20to%2079%29_v3.0_tracked%20changes.pdf#page=15)
+were returned without a feature type on pages 15, 18 and 20. They failed
+the depth or height check. The boxes for 60 and 30 mm on a separate
+construction detail left two thickness positions ambiguous.
+
+## Coquet copies
+
+The [18 River Coquet sheets](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000672-Environmental%20Statement%20Appendix%2011.2%20-%20Ground%20Investigation%20Report%20Part%20A.pdf#page=217)
+are PDF pages 217–234. The [copy test](bridge-coquet-2026-12-29.json)
+uses three TIFFs per sheet. These 54 inputs are already in the first row
+above. On **each** set of 18, the revised reader located 18 stamps, up
+from one, and read all 18 drawing numbers, up from zero. No revision
+was scored. It matched just **2 of 15** selected dimensions in the
+monochrome set, **2 of 15** in the faded set and **1 of 15** in the
+degraded set. The earlier reader matched none.
+
+The stamp helps a reviewer find a record. It cannot establish the
+current issue, the built geometry or a safe working clearance. Inspect
+the higher quality original and verify the issue with the asset owner.
 
 ## A further check of the PDF title tool
 

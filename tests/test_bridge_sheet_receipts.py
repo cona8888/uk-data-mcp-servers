@@ -129,6 +129,47 @@ def test_wording_distinguishes_record_boxes_and_unticked_options():
         assert rows["supported"] == rows["off_panel"] == 17
 
 
+@pytest.mark.parametrize(
+    ("name", "parts", "inputs", "limits", "matches", "targets", "supported"),
+    [
+        ("retests", None, 294, [5, 18], [165, 1221], 1317, 1368),
+        ("follow", None, 141, [0, 4], [36, 249], 249, 254),
+        ("transfer", None, 78, [12, 1], [16, 104], 136, 129),
+        ("extra", None, 72, [4, 2], [0, 385], 390, 527),
+        ("unseen", ("highways", "other_status"), 107, [0, 0], [86, 174], 176, 186),
+        ("heldout", ("highways", "a66_headroom"), 128, [0, 0], [134, 254], 254, 259),
+    ],
+)
+def test_final_reader_replays_include_all_copies_and_partial_calls(
+    name, parts, inputs, limits, matches, targets, supported
+):
+    data = report.compute(name + "-overprints")
+    results = data["comparisons"]["overprints"]
+    rows = [results[k] for k in parts or results.keys()]
+    assert sum(r["sheets"] for r in rows) == inputs
+    assert sum(r["targets"] for r in rows) == targets
+    for i in (0, 1):
+        assert sum(r["calls"][i]["affected_inputs"] for r in rows) == 0
+        assert sum(r["calls"][i]["time_limited"] for r in rows) == limits[i]
+        assert sum(r["observations"][i]["dimensions"].get("correct", 0) for r in rows) == matches[i]
+    checks = data["readings"]["overprints"].values()
+    assert sum(r["supported"] for r in checks) == sum(r["readings"] for r in checks) == supported
+    if name == "retests":
+        for mode in ("mono", "faded", "degraded"):
+            group = results["coquet_" + mode]
+            assert [v["stamp_hits"] for v in group["observations"]] == [1, 18]
+            assert group["drawing_id"]["after"] == 18
+            assert group["observations"][1]["dimensions"]["correct"] == (
+                1 if mode == "degraded" else 2
+            )
+        assert results["next_100"]["dimension_changes"]["lost"] == 3
+    elif name == "transfer":
+        assert results["schemes"]["observations"][1]["dimensions"]["wrong"] == 4
+        assert results["other_uk"]["observations"][1]["dimensions"]["ambiguous"] == 2
+    elif name == "heldout":
+        assert results["highways"]["pair"]["lost"] == 2
+
+
 def test_log_link_failure_without_relaxing_the_owner_decision():
     expected = report.p.receipt("width-scan", report.p.FINAL)
     changed = deepcopy(expected)
