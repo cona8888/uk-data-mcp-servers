@@ -74,6 +74,95 @@ def overprinted_units(words, glyphs):
     return [edits.get(w, w) for w in words] if edits else words
 
 
+def profile_words(words, glyphs):
+    """Separate joined or exactly overprinted captions in the visible layer.
+
+    Keep a real box for the value. Never split by estimated character width
+    or deduplicate digits based on the text alone.
+    """
+    components = {"VERGEVERGE": 5, "EARTHWORKSHARDSTRIP": 10}
+    candidates = [
+        w
+        for w in words
+        if w.text.upper().startswith(("HEADROOM=", "HHEEAADDRROOOOMM"))
+        or w.text.upper() in components
+    ]
+    if len(glyphs) > 24000 or not 1 <= len(candidates) <= 24:
+        return words
+    counts = Counter(glyphs)
+    changes = {}
+
+    def letters(word, copies):
+        chars = sorted(
+            (
+                c
+                for c in counts
+                if word.left <= c.cx <= word.right and word.top <= c.cy <= word.bottom
+            ),
+            key=lambda c: c.left,
+        )
+        if (
+            chars
+            and all(counts[c] == copies and len(c.text) == 1 for c in chars)
+            and "".join(c.text * copies for c in chars) == word.text
+            and all(a.cx < b.cx for a, b in zip(chars, chars[1:]))
+        ):
+            return chars
+        return []
+
+    for word in candidates:
+        if split := components.get(word.text.upper()):
+            chars = letters(word, 1)
+            # A real gap between captions, larger than the gaps in either
+            # single word. Each column still needs its own aligned number.
+            if chars:
+                gaps = [b.left - a.right for a, b in zip(chars, chars[1:])]
+                gap = gaps.pop(split - 1)
+                if gap > max(0.06 * word.height, 1.75 * max(gaps)):
+                    changes[word] = [join(chars[:split], ""), join(chars[split:], "")]
+            continue
+        if re.fullmatch(r"HEADROOM=[1-9]\d?\.\d{1,3}M", word.text.upper()):
+            if chars := letters(word, 1):
+                changes[word] = [
+                    join(chars[:8], ""),
+                    chars[8],
+                    join(chars[9:], ""),
+                ]
+            continue
+        if word.token != "HHEEAADDRROOOOMM":
+            continue
+        h = word.height
+        row = sorted(
+            (
+                w
+                for w in words
+                if abs(w.cy - word.cy) < 0.4 * h and word.left <= w.left < word.right + 2 * h
+            ),
+            key=lambda w: w.left,
+        )
+        if len(row) != 3 or row[0] != word or row[1].text != "==":
+            continue
+        heading = [
+            w
+            for w in words
+            if w.text[::2].upper() == "MINIMUM"
+            and (
+                (0.8 * h < word.cy - w.cy < 1.7 * h and abs(w.cx - join(row).cx) < h * 0.45)
+                or (abs(word.cy - w.cy) < 0.4 * h and 0 <= word.left - w.right < 0.7 * h)
+            )
+        ]
+        if len(heading) != 1:
+            continue
+        if not re.fullmatch(r"[1-9]\d?\.\d{1,3}M", row[-1].text[::2].upper()):
+            continue
+        # Check *every* character, including punctuation, the unit and the
+        # matching header. A shifted copy or third layer is ambiguous.
+        if all(letters(w, 2) for w in heading + row):
+            for w in heading + row:
+                changes[w] = [replace(w, text=w.text[::2])]
+    return [v for w in words for v in changes.get(w, [w])] if changes else words
+
+
 def _clear(group, words):
     """Decline clipped phrases, e.g. a cropped 'maximum' or a second unit."""
     box = join(group)

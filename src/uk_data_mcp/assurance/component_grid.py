@@ -11,8 +11,158 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, replace
 
-from .ruled_scans import Panel, _values, bands, profile
+from .ruled_scans import Panel, _trim, _values, bands, profile
 from .title_block import drawing_number, hit, join, reliable, revision
+
+
+def _letter_digits(crop, ocr, bounds, count):
+    """Read the letter and numeric run independently, without substituting glyphs."""
+    if min(bounds) < 0 or max(bounds) > 1000 or not 2 <= count <= 5:
+        return
+    image = crop(bounds, 5300)
+    panel = Panel(image, bounds, ocr)
+    rect = _trim(image, (0, 0, *image.size))
+    if not rect:
+        return
+    x, y, end, b = rect
+    ink = image.crop(rect).point(lambda p: 255 if p < 140 else 0)
+    columns = bands(profile(ink, True), 16)
+    if len(columns) != count + 1 or any(not 0.17 < (j - i) / (b - y) < 0.95 for i, j in columns):
+        return
+    first = (x + columns[0][0], y, x + columns[0][1], b)
+    chars = []
+    for variant in (0, 1, 2, 4):
+        words = panel.line(first, variant, mode=10)
+        if len(words) == 1 and re.fullmatch("[A-Z]", words[0].text) and reliable(words[0], 70):
+            chars.append(words[0])
+    if len(chars) < 2 or len({w.text for w in chars}) != 1:
+        return
+    digits = _values(
+        panel, (x + columns[1][0], y, end, b), rf"\d{{{count}}}", 85, variants=(0, 1, 2, 3)
+    )
+    if digits:
+        return join([min(chars, key=lambda w: w.confidence), digits], "")
+
+
+def _drawing_rows(words):
+    """Read the seven components in a table with the revision underneath."""
+    if not 15 <= len(words) <= 230:
+        return
+    panel = [w for w in words if w.left > 805 and w.cy > 820]
+    locations = [w for w in panel if w.token == "LOCATION" and reliable(w, 85)]
+    if len(locations) != 1:
+        return
+    loc = locations[0]
+
+    def row(offset, limit=3):
+        return sorted(
+            (w for w in panel if abs(w.cy - loc.cy - offset) < limit and w.text != "|"),
+            key=lambda w: w.cx,
+        )
+
+    for offset, names in (
+        (-46, "DRAWING NUMBER"),
+        (-38, "PROJECT ORIGINATOR VOLUME"),
+        (0, "LOCATION TYPE ROLE NUMBER"),
+        (18, "SUITABILITY SUITABILITY DESCRIPTION REVISION"),
+    ):
+        cells = row(offset)
+        if offset == -46:
+            # Check the short heading at the left of the box. A separate
+            # annotation can be level with it on a neighbouring panel.
+            cells = [w for w in cells if loc.cx - 48 < w.cx < loc.cx + 2]
+        if [w.token for w in cells] != names.split() or any(
+            not reliable(w, 60 if w.token == "ORIGINATOR" else 75) for w in cells
+        ):
+            return
+    top, base = row(-27), row(-11)
+    if len(top) != 6 or len(base) != 3 or any(v.text != "-" for v in top[1::2]):
+        return
+    project, origin, volume = top[::2]
+    where, types, number = base
+    if (
+        not re.fullmatch(r"[A-Z]{2}\d{5,8}", project.text)
+        or any(not re.fullmatch("[A-Z]{2,5}", v.text) for v in (origin, volume))
+        or not re.fullmatch(r"[A-Z$]\d{2,5}", where.text)
+        or not re.fullmatch(r"-DR-[A-Z]{1,2}-", types.text)
+        or not re.fullmatch(r"\d{4,7}", number.text)
+        or any(not reliable(w, 80) for w in (project, origin, volume, types, number))
+        or any(abs(a.cx - b.cx) > 4 for a, b in zip(top[::2], row(-38), strict=True))
+        or abs(where.cx - loc.cx) > 4
+        or abs(number.cx - row(0)[-1].cx) > 4
+        or not where.right < types.left < types.right < number.left
+    ):
+        return
+    issue = row(18)[-1]
+    values = row(29)
+    if (
+        len(values) != 6
+        or [w.token for w in values[:-1]] != ["A", "APPROVED", "FOR", "STAGE", "COMPLETE"]
+        or abs(values[-1].cx - issue.cx) > 3
+        or not re.fullmatch("[A-Z][0-9OI][0-9]?", values[-1].text.upper())
+    ):
+        return
+    return [project, origin, volume, where, types, number], loc, issue, values[-1]
+
+
+def printed_pair(words, crop, ocr):
+    """Check the full table twice and re-read both short cells as separate runs."""
+    if not (first := _drawing_rows(words)):
+        return []
+    area = (806, 850, 994, 989)
+    if not (second := _drawing_rows(ocr(crop(area, 7700), area, 11))):
+        return []
+    parts, loc, rev, _ = first
+    if any(
+        abs(a.cx - b.cx) > 2 or abs(a.cy - b.cy) > 2 or (i != 3 and a.text != b.text)
+        for i, (a, b) in enumerate(zip(parts, second[0], strict=True))
+    ):
+        return []
+    where = _letter_digits(
+        crop, ocr, (loc.cx - 16, loc.cy - 16.5, loc.cx + 16, loc.cy - 3), len(parts[3].text) - 1
+    )
+    issue = _letter_digits(crop, ocr, (rev.cx - 9, rev.cy + 5, rev.cx + 9, rev.cy + 16), 2)
+    if not where or not issue:
+        return []
+    for cells, _, _, version in (first, second):
+        # A dollar sign only permits a second look. It cannot supply an S.
+        if where.text != cells[3].text and not (
+            cells[3].text == "$" + where.text[1:] and where.text.startswith("S")
+        ):
+            return []
+        raw = version.text.upper()
+        if len(raw) < 3:
+            if reliable(version, 35) or raw[0] != issue.text[0]:
+                return []
+            if raw[1] != issue.text[1] and (raw[1], issue.text[1]) != ("O", "0"):
+                return []
+            continue
+        if raw != issue.text and not compatible([raw], [issue.text]):
+            return []
+    if issue.text not in {first[-1].text, second[-1].text} and (
+        max(len(first[-1].text), len(second[-1].text)) < 3
+        or not _confirm_issue(crop, ocr, rev, issue.text)
+    ):
+        return []
+    project, origin, volume, _, types, number = parts
+    code = "-".join(w.text for w in (project, origin, volume, where)) + types.text + number.text
+    if not drawing_number(code) or not revision(issue.text):
+        return []
+    evidence = join([project, origin, volume, where, types, number])
+    return [
+        hit("drawing_id", evidence, "Drawing number (printed cells)", "ocr", value=code),
+        hit("revision", issue, "Revision", "ocr"),
+    ]
+
+
+def _confirm_issue(crop, ocr, rev, code):
+    bounds = (rev.cx - 9, rev.cy + 5, rev.cx + 9, rev.cy + 16)
+    image = crop(bounds, 5300)
+    rect = _trim(image, (0, 0, *image.size))
+    if not rect:
+        return False
+    word = _values(Panel(image, bounds, ocr), rect, r"[A-Z]\d{2}", 55, variants=(0, 1, 2, 3, 4))
+    return bool(word and word.text == code)
 
 
 def compatible(doubtful, checked):
@@ -739,7 +889,7 @@ def _location(panel):
         return max(found, key=lambda v: v.confidence)
 
 
-def read(g, crop, ocr):
+def read(g, crop, ocr, *, project_only=False):
     def panel(*area):
         box = g.bounds(*area)
         return Panel(crop(box), box, ocr)
@@ -753,7 +903,11 @@ def read(g, crop, ocr):
     first = _values(
         top, (0, 0, *top.image.size), r"[A-Z]{1,5}\d{3,9}-[A-Z0-9]{2,6}-[A-Z0-9]{2,6}", 75
     )
-    if first and first.text == g.prefix and (bottom := _location(panel(1, 22, 126, 37))):
+    if (
+        first
+        and (first.text.split("-")[0] if project_only else first.text) == g.prefix
+        and (bottom := _location(panel(1, 22, 126, 37)))
+    ):
         result.append(
             hit("drawing_id", join([first, bottom], "-"), "Drawing number (verified rows)", "ocr")
         )

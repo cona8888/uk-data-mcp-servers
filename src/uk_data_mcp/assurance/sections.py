@@ -82,6 +82,73 @@ def _captions(rows):
                     yield first, label
 
 
+def _local_columns(words, labels):
+    """Retain the full caption when a road component is split across rows."""
+    columns = list(labels)
+    for word in words:
+        if word.token not in {"LANE", "HATCHING", "FOOTWAY"}:
+            continue
+        if not 1.5 <= word.height <= 18:
+            continue
+        if word.token == "LANE":
+            # Do not drop the number of a numbered lane.
+            if not any(first == word for first, _ in columns) and not any(
+                other.text.isdigit()
+                and -0.2 < (other.left - word.right) / word.height < 1.8
+                and abs(other.cy - word.cy) < 0.48 * word.height
+                for other in words
+            ):
+                columns.append((word, word))
+            continue
+        upper = [
+            w
+            for w in words
+            if abs(w.cx - word.cx) < 0.45 * word.height
+            and 0.75 < w.height / word.height < 1.35
+            and 0.83 < (word.cy - w.cy) / word.height < 4.32
+        ]
+        upper.sort(key=lambda w: w.cy)
+        if word.token == "HATCHING" and [w.token for w in upper] == ["ROAD"]:
+            columns.append((word, join([*upper, word])))
+        if word.token == "FOOTWAY" and any(w.token in {"CYCLEWAY", "WAY"} for w in upper):
+            columns = [(a, b) for a, b in columns if a != word]
+            if [v.text.upper() for v in upper] in (
+                ["SHARED", "CYCLEWAY/"],
+                ["SHARED", "CYCLE", "WAY/"],
+            ):
+                columns.append((word, join([*upper, word])))
+    return columns
+
+
+def _side_components(pairs):
+    """Identify staggered measurements beside slip roads and shared paths.
+
+    Require the surrounding captioned values. One lane or a pair of verges
+    alone could also be an unconnected label on a plan.
+    """
+    for fig, label in pairs:
+        h = fig.height
+        nearby = [
+            (n, v)
+            for n, v in pairs
+            if n != fig
+            and abs(n.cy - fig.cy) < 5.8 * h
+            and 1.3 < abs(n.cx - fig.cx) / h < 16
+            and 0.75 < n.height / h < 1.35
+            and n.text.endswith("m") == fig.text.endswith("m")
+        ]
+        peers = {v.token for _, v in nearby}
+        if label.token == "LANE" and {"HARDSHOULDER", "HARDSTRIP", "VERGE"} <= peers:
+            yield fig
+        if re.fullmatch(r"LANE\d+", label.token) and {"HARDSTRIP", "VERGE"} <= peers:
+            if any(v.token == label.token and abs(n.cy - fig.cy) < 0.4 * h for n, v in nearby):
+                yield fig
+        if label.token == "SHAREDCYCLEWAYFOOTWAY":
+            verges = [n.cx - fig.cx for n, v in nearby if v.token == "VERGE"]
+            if verges and min(verges) < 0 < max(verges):
+                yield fig
+
+
 def _widths_below(words, labels, note, varying_verge, candidate):
     """Read a series of widths *below* their captions in a road section."""
     values = [
@@ -92,6 +159,16 @@ def _widths_below(words, labels, note, varying_verge, candidate):
     ]
     if not 2 <= len(values) <= 200:
         return
+    tokens = {w.token for w in words}
+    staggered = (
+        note is not None
+        and {"LANE", "VERGE", "HARDSTRIP"} <= tokens
+        and bool(tokens & {"SECTION", "SECTIONS"})
+    )
+    if staggered:
+        if sum(w.token in {"LANE", "HATCHING", "FOOTWAY"} for w in words) > 180:
+            return
+        labels = _local_columns(words, labels)
     pairs = []
     for fig in values:
         h = fig.height
@@ -104,6 +181,18 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             and 0.28 < (fig.cy - label.bottom) / h < (1.8 if explicit else 9)
             and label.token != "CARRIAGEWAY"
         ]
+        if staggered:
+            # A second component can share the same axis. Only keep the
+            # immediately preceding caption when an intervening caption
+            # physically separates the other component from this value.
+            matches = [
+                v
+                for v in matches
+                if not any(
+                    v.bottom < w.top < w.bottom < fig.top and abs(w.cx - fig.cx) < 0.45 * h
+                    for w in matches
+                )
+            ]
         if len(matches) != 1:
             continue
         label = matches[0]
@@ -132,7 +221,7 @@ def _widths_below(words, labels, note, varying_verge, candidate):
         ):
             continue
         pairs.append((fig, label))
-    anchors = []
+    anchors = list(_side_components(pairs)) if staggered else []
     paths = []
     for fig, label in pairs:
         if label.token in {
@@ -182,13 +271,26 @@ def _widths_below(words, labels, note, varying_verge, candidate):
         ) and not any(
             a.text.endswith("m") == explicit
             and abs(a.cx - fig.cx) < 16 * fig.height
-            and abs(a.cy - fig.cy) < 4 * fig.height
+            and abs(a.cy - fig.cy)
+            < (
+                5.8
+                if staggered and label.token in {"HARDSHOULDER", "ROADHATCHING"}
+                else 4.6
+                if staggered
+                else 4
+            )
+            * fig.height
             for a in anchors
         ):
             continue
+        title = (
+            "Shared cycleway/footway"
+            if label.token == "SHAREDCYCLEWAYFOOTWAY"
+            else label.text.title()
+        )
         item = candidate(
             "width",
-            label.text.title() + " width",
+            title + " width",
             fig,
             fig.text.removesuffix("m"),
             "m",

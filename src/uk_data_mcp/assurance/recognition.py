@@ -232,6 +232,8 @@ def _glyphs(
     detail_areas=None,
     profile_bands=None,
     vertical_areas=None,
+    painted_title=None,
+    raster_sections=None,
 ):
     import pypdfium2 as pdf
 
@@ -255,6 +257,22 @@ def _glyphs(
             ]
             if hidden:
                 issues.append("verify_image_text")
+                if (
+                    painted_title is not None
+                    and len(hidden) < sum(not s.isspace() for s in raw)
+                    and re.search(r"\bOriginator\b", raw, re.I)
+                    and re.search(r"\bSuitability\b", raw, re.I)
+                ):
+                    from . import sheet_reference
+
+                    try:
+                        painted_title.extend(
+                            sheet_reference.painted_corner(
+                                text, raw, hidden, bounds, rotation, transform
+                            )
+                        )
+                    except pdf.PdfiumError:
+                        painted_title.clear()
                 if profile_bands is not None:
                     from . import profile_ink
 
@@ -263,6 +281,15 @@ def _glyphs(
                     )
                 if search_spots is not None and len(hidden) == sum(not s.isspace() for s in raw):
                     from . import outlined_notes
+
+                    if raster_sections is not None:
+                        from . import raster_sections as scanned
+
+                        try:
+                            if hints := scanned.locate(text, raw, bounds, rotation, transform):
+                                raster_sections.append(hints)
+                        except pdf.PdfiumError:
+                            pass
 
                     if vertical_areas is not None:
                         from . import profile_vertical
@@ -2763,6 +2790,19 @@ def scan(source, api, hints=None, notes=None):
             extra_words = tess_words(api, region(source, rect, 5200), rect)
             if (other := stamps.level_title(extra_words)) and _same_hit(mark, other):
                 hits.append(min([mark, other], key=lambda v: v["confidence"]))
+        if (
+            not incomplete
+            and not warnings
+            and not any(v["key"] in {"drawing_id", "revision"} for v in hits)
+            and any(w.token == "ORIGINATOR" for w in words)
+        ):
+            pair = component_grid.printed_pair(
+                words,
+                lambda rect, edge: region(source, rect, edge),
+                lambda *args: tess_words(api, *args),
+            )
+            if pair and not any(_struck_serial(source, cell, 0) for cell in pair):
+                hits.extend({**cell, "pass": "detail"} for cell in pair)
         if not incomplete and not any(v["key"] == "drawing_id" for v in hits):
             number = component_grid.printed_number(
                 words,
@@ -4613,6 +4653,7 @@ class Reader:
         scan_units = []
         disputes = []
         frame_figures = []
+        scanned_sections = []
         search_spots = []
         detail_areas = []
         profile_bands = []
@@ -4641,6 +4682,7 @@ class Reader:
         if not raster:
             title_spaces = []
             horizontal = []
+            painted_title = []
             glyphs_all, aspect = _glyphs(
                 source,
                 watermarks,
@@ -4654,6 +4696,8 @@ class Reader:
                 detail_areas,
                 profile_bands if trace_letters and not text_only else None,
                 vertical_areas if not text_only else None,
+                painted_title,
+                scanned_sections if allow_ocr and not text_only and not trace_letters else None,
             )
             if "verify_image_text" in issues and not glyphs_all and not text_only:
                 # An outlined drawing can have a wholly invisible search
@@ -4732,6 +4776,7 @@ class Reader:
                 from . import section_callouts
 
                 separate_rows = section_callouts.overprinted_units(separate_rows, horizontal)
+                separate_rows = section_callouts.profile_words(separate_rows, horizontal)
                 for direction, chars in upright.items():
                     if 8 <= len(chars) <= 5000:
                         vertical_text[direction] = words_from_glyphs(chars, 1 / aspect)
@@ -4778,6 +4823,8 @@ class Reader:
 
                 hits.extend(sheet_reference.missing_fields(words, glyphs, aspect, hits))
                 sheet_reference.issue_fields(words, hits)
+                if painted_title and not any(h["key"] in {"drawing_id", "revision"} for h in hits):
+                    hits.extend(sheet_reference.component_pair(painted_title, aspect))
             if not quote and not overprint and not allow_ocr:
                 if not any(h["key"] in {"drawing_id", "revision"} for h in hits):
                     hits.extend(component_grid.title_serial(words))
@@ -4977,6 +5024,47 @@ class Reader:
                                     article_sections.plate(source, api, sheet_words, heading)
                                 )
                                 illustration = bool(frame_figures)
+                        if (
+                            allow_ocr
+                            and not hits
+                            and not extra
+                            and not raster
+                            and not embedded
+                            and len(sheet_words) == 4
+                            and not frame_figures
+                            and isinstance(api, _OCRSession)
+                        ):
+                            from . import traffic_layout
+
+                            if traffic_layout.paginated(sheet_words):
+                                extra, sizes = traffic_layout.inspect(source, api)
+                                if extra:
+                                    frame_figures.extend(sizes)
+                                    warnings.append("check_frame_ocr")
+                        if (
+                            scanned_sections
+                            and not hits
+                            and not extra
+                            and allow_ocr
+                            and not sheet_words
+                            and not raster
+                            and not embedded
+                            and isinstance(api, _OCRSession)
+                        ):
+                            from . import raster_sections
+
+                            section_image = _scan_image(source)
+                            extra, sizes = raster_sections.read(
+                                source, section_image, api, scanned_sections[0]
+                            )
+                            if extra:
+                                # Use the same ink for subsequent status and
+                                # dimension checks. The preview keeps the PDF.
+                                source, raster = section_image, True
+                                frame_figures.extend(sizes)
+                                warnings.append("check_frame_ocr")
+                            else:
+                                section_image.close()
                         if (
                             not hits
                             and not extra

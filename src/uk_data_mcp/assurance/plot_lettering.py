@@ -17,7 +17,7 @@ from itertools import chain
 
 from . import dimensions as dim
 from . import outline_evidence as ink
-from .title_block import Word, hit, join, revision
+from .title_block import Word, drawing_number, hit, join, revision
 
 _NUMBER = re.compile(r"[A-Z0-9]{3,12}(?:-[A-Z0-9_]{1,17}){2,7}-[0-9]{4,7}")
 _HEIGHT = re.compile(r"(?:ht=)?([1-9]\d{1,2}(?:\.\d{1,2})?)m", re.I)
@@ -45,8 +45,13 @@ def _hints(text, raw, locate=None):
             if locate:
                 handles[key] = obj
     tags = {}
+    components = {}
+    labels = set()
     for key, letters in by_object.items():
         label = " ".join("".join(letters).split())
+        if re.fullmatch(r"[A-Za-z0-9]{1,12}|Drawing Number", label):
+            components[key] = "component"
+            labels.add(label.upper())
         if locate:
             locate(label, handles[key])
         if name := _HEADINGS.get(label.lower()):
@@ -59,6 +64,11 @@ def _hints(text, raw, locate=None):
             tags[key] = "metres"
         elif re.fullmatch(r"[XY]=\d{4,8}(?:\.\d{1,4})?", label):
             tags[key] = label[0]
+    # Keep only a locator, never the text. All seven components, headings
+    # and the printed separators must be recoverable from the outlines.
+    if {"ORIGINATOR", "VOLUME", "LOCATION", "ROLE", "TYPE", "SUITABILITY"} <= labels:
+        for key, value in components.items():
+            tags.setdefault(key, value)
     return tags
 
 
@@ -87,7 +97,9 @@ def _scan(page, raw, tags):
             x, t, u, b = box
             if not tag or not (1 < x < u < 999 and 1 < t < b < 999 and 1.5 < b - t < 14):
                 continue
-            if tag in {"number", "serial", "revision", "issue"} and (x < 725 or t < 820):
+            if tag in {"number", "serial", "revision", "issue", "component"} and (
+                x < 725 or t < 820
+            ):
                 continue
             word = Word(tag, *box)
             types[tag].append(word)
@@ -156,7 +168,7 @@ def _characters(image):
             start = None
 
 
-def _zero(crop, reference, code, api):
+def _zero(crop, reference, code, api, *, separate=False):
     """Resolve O/0 only with a matching zero in the labelled numeric suffix."""
     from PIL import Image, ImageChops, ImageStat
 
@@ -168,12 +180,16 @@ def _zero(crop, reference, code, api):
         return
     first, zero, last = glyphs
     suffix = code.text.rsplit("-", 1)[-1]
-    trailing = list(_characters(reference[0]))[-len(suffix) - 1 :]
+    trailing = list(_characters(reference[0]))
+    if not separate:
+        trailing = trailing[-len(suffix) - 1 :]
+        if len(trailing) != len(suffix) + 1 or trailing[0].height >= 0.25 * trailing[-1].height:
+            return
+        trailing = trailing[1:]
     if not (
         suffix.isdigit()
         and "0" in suffix
-        and len(trailing) == len(suffix) + 1
-        and trailing[0].height < 0.25 * trailing[-1].height
+        and len(trailing) == len(suffix)
         and 0.47 < zero.width / zero.height < 0.73
     ):
         return
@@ -187,9 +203,25 @@ def _zero(crop, reference, code, api):
         a, b = (v.resize((36, 56), Image.Resampling.LANCZOS) for v in (zero, other))
         return ImageStat.Stat(ImageChops.difference(a, b)).mean[0] < 15
 
-    if any(matches(im) != (num == "0") for num, im in zip(suffix, trailing[1:])):
+    if any(matches(im) != (num == "0") for num, im in zip(suffix, trailing)):
         return
     prefix = _agreed((first, box), api, r"[A-Z]", minimum=82)
+    if separate and not prefix:
+        # Here the six-digit component is a separate labelled cell.
+        # Require three letter votes and a second read of the isolated zero.
+        votes = [
+            group[0]
+            for group in ink._reads((first, box), api)
+            if len(group) == 1
+            and re.fullmatch("[A-Z]", group[0].text)
+            and group[0].confidence >= 78
+        ]
+        if (
+            len(votes) >= 3
+            and len({w.text for w in votes}) == 1
+            and _agreed((zero, box), api, r"0", minimum=85)
+        ):
+            prefix = min(votes, key=lambda w: w.confidence)
     digit = _agreed((last, box), api, r"\d", minimum=85)
     if not prefix or not digit:
         return
@@ -207,6 +239,91 @@ def _zero(crop, reference, code, api):
     if len(whole) >= 2:
         conf = min(prefix.confidence, digit.confidence, code.confidence)
         return replace(whole[0], text=expected, confidence=conf)
+
+
+def _component_table(spots, objects, get, api):
+    """Verify a complete two-row title without rendering the entire CAD sheet."""
+    cells = [
+        w
+        for k in ("number", "component", "issue", "revision")
+        for w in spots.get(k, [])
+        if w.cx > 820 and w.cy > 855
+    ]
+    if not 18 <= len(cells) <= 90:
+        return []
+    labels = [c for c in cells if c.text == "number"]
+    if len(labels) != 1:
+        return []
+    label = labels[0]
+
+    def row(y):
+        return sorted((w for w in cells if abs(w.cy - label.cy - y) < 3), key=lambda w: w.cx)
+
+    top, base = row(19), row(35)
+    headings, lower = row(9), row(46)
+    if not (
+        len(top) == len(headings) == 3
+        and len(base) == len(lower) == 4
+        and all(abs(a.cx - b.cx) < 3 for a, b in zip(top + base, headings + lower))
+        and all(6 < w.height < 12 for w in top + base)
+        and all(a.right < b.left for line in (top, base) for a, b in zip(line, line[1:]))
+    ):
+        return []
+    # The individual text windows exclude the six dividing marks. Check
+    # those against separate short horizontal strokes in the displayed ink.
+    for line in (top, base):
+        y = line[0].cy
+        dashes = [
+            (x + u) / 2
+            for _, (x, t, u, b) in objects
+            if label.left < x < 985
+            and abs((t + b) / 2 - y) < 2
+            and 1.6 < u - x < 3.5
+            and 0.6 < b - t < 1.5
+        ]
+        if len(dashes) != 3 or not all(
+            a.right < x < end
+            for x, a, end in zip(
+                sorted(dashes), line, [w.left for w in line[1:]] + [line[-1].right + 12]
+            )
+        ):
+            return []
+    expected = "Project Originator Volume Location Type Role Number".split()
+    if not _agreed(get(label), api, "DrawingNumber") or not all(
+        _agreed(get(w), api, name) for w, name in zip(headings + lower, expected)
+    ):
+        return []
+    parts = []
+    patterns = [
+        r"[A-Z]{2}\d{5,8}",
+        r"[A-Z]{2,5}",
+        r"[A-Z]{2,5}",
+        r"[A-Z]\d{2,5}",
+        r"DR",
+        r"[A-Z]{1,2}",
+        r"\d{4,7}",
+    ]
+    for w, pattern in zip(top + base, patterns):
+        crop = get(w)
+        value = _agreed(crop, api, pattern)
+        if not value:
+            return []
+        parts.append(value)
+    code = join(parts, "-")
+    if not drawing_number(code.text):
+        return []
+    output = [hit("drawing_id", code, "Drawing number (outlines)", "ocr")]
+    revisions = [w for w in row(64) if w.text == "revision"]
+    if len(revisions) != 1 or not _agreed(get(revisions[0]), api, "Revision"):
+        return output
+    candidates = [w for w in row(76) if abs(w.cx - revisions[0].cx) < 3]
+    if len(candidates) != 1:
+        return output
+    cell = get(candidates[0])
+    token = _agreed(cell, api, r"[A-Z]\d{2}") or _zero(cell, crop, parts[-1], api, separate=True)
+    if token and revision(token.text):
+        output.append(hit("revision", token, "Revision (outlines)", "ocr"))
+    return output
 
 
 def _title(spots, get, api, hits):
@@ -427,7 +544,17 @@ def inspect(page, hits, engine, *, render=False, issues=None):
     titles = {"number", "serial"} <= kinds and not any(h["key"] == "drawing_id" for h in hits)
     pylons = {"type", "height", "position", "metres", "X", "Y"} <= kinds
     sections = locate and locate.enabled()
-    found = _scan(page, raw, tags) if titles or pylons else None
+    components = (
+        {"number", "component", "revision"} <= kinds
+        and not titles
+        and not pylons
+        and not render
+        and not hits
+        and raw.FPDFPage_CountObjects(page) <= 12000
+    )
+    if not components:
+        tags = {k: v for k, v in tags.items() if v != "component"}
+    found = _scan(page, raw, tags) if titles or pylons or components else None
     if not (found or sections):
         return [], []
     spots, objects = found or ({}, [])
@@ -445,6 +572,8 @@ def inspect(page, hits, engine, *, render=False, issues=None):
     try:
         if found and titles:
             title = _title(spots, get, api, hits)
+        elif found and components:
+            title = _component_table(spots, objects, get, api)
         if found and pylons and (legend := _legend(spots, get, api)):
 
             def read_line(fig, support):

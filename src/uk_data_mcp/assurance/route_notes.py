@@ -572,10 +572,79 @@ def _paragraphs(rows, words, note):
             yield from _caption(group, words, note)
 
 
+def _stacked_headroom(words, note):
+    """Read a complete centred minimum, including a literal metre unit."""
+    for head in words:
+        if head.text.upper() != "HEADROOM" or not 1.5 < head.height < 18:
+            continue
+        h = head.height
+        nearby = [
+            w
+            for w in words
+            if abs(w.cy - head.cy) < 3 * h and max(head.left - w.right, w.left - head.right) < 6 * h
+        ]
+        same = sorted(
+            (
+                w
+                for w in nearby
+                if abs(w.cy - head.cy) < h * 0.5 and head.left <= w.left < head.right + 2.2 * h
+            ),
+            key=lambda w: w.cx,
+        )
+        if same == [head]:
+            below = [
+                w
+                for w in nearby
+                if 0.85 < (w.cy - head.cy) / h < 1.65 and abs(w.cx - head.cx) < 0.42 * h
+            ]
+            if len(below) != 1:
+                continue
+            line = [head, *below]
+        elif (
+            len(same) == 3
+            and same[0] == head
+            and same[1].text == "="
+            and all(-0.08 * h <= b.left - a.right < 0.72 * h for a, b in zip(same, same[1:]))
+        ):
+            line = same
+        else:
+            continue
+        fig = line[-1]
+        if not re.fullmatch(r"[1-9]\d?\.\d{1,3}M", fig.text.upper()):
+            continue
+        box = join(line)
+        above = [
+            w
+            for w in nearby
+            if 0.85 < (head.cy - w.cy) / h < 1.65 and abs(w.cx - box.cx) < 0.45 * h
+        ]
+        if len(above) != 1 or above[0].text.upper() != "MINIMUM":
+            continue
+        group = above + line
+        if not all(0.75 < v.height / h < 1.33 for v in (above[0], fig)):
+            continue
+        if any(
+            w not in group
+            and max(box.left - w.right, w.left - box.right) < 1.8 * h
+            and above[0].cy - 1.55 * h < w.cy < fig.cy + 1.6 * h
+            and (
+                above[0].cy - 0.6 * h < w.cy < fig.cy + 0.6 * h
+                or _UNCERTAIN.search(w.text.upper())
+                or re.search(r"[\d+−*/=≤≥><-]", w.text)
+                or w.token in {"M", "MM", "FT", "IN", "AOD", "LESS", "ALLOWANCE", "PLUS"}
+            )
+            for w in nearby
+        ):
+            continue
+        yield from _marked(group, words, note, "clearance", "Minimum headroom", fig)
+
+
 def _in_orientation(words, note, tokens, turn, vertical, restore):
     rows = list(dim._segments(words))
     if len(rows) > 950:
         return
+    if {"MINIMUM", "HEADROOM"} <= tokens and sum(w.token == "HEADROOM" for w in words) <= 32:
+        yield from _stacked_headroom(words, note)
     if not turn:
         if {"CONSTRUCTION", "PAVEMENT"} <= tokens or (
             {"CONSTRUCTION", "SUBBASE"} <= tokens and tokens & {"HRA", "SMA"}

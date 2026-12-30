@@ -5,7 +5,66 @@ from __future__ import annotations
 import re
 from contextlib import closing
 
-from .title_block import hit, join, lines
+from .title_block import Word, hit, join, lines
+
+
+def painted_corner(text, raw, hidden, bounds, rotation, transform):
+    """Recover only a whole painted corner, spatially separate from hidden ink.
+
+    A CAD exporter can combine a footer and distant contour labels in the
+    same PDF text line. Never drop isolated characters from that line.
+    Reject any unpainted text even in a margin around this panel.
+    """
+    import pypdfium2 as pdf
+
+    if len(hidden) > 6500 or len(raw) > 18000:
+        return []
+    excluded = set(hidden)
+    result = []
+    for i, char in enumerate(raw):
+        if char.isspace():
+            continue
+        x, y, right, bottom = transform(text.get_charbox(i, loose=True), bounds, rotation)
+        if right < 805 or bottom < 829:
+            continue
+        obj = pdf.raw.FPDFText_GetTextObject(text, i)
+        if (
+            i in excluded
+            or not obj
+            or pdf.raw.FPDFTextObj_GetTextRenderMode(obj) not in (0, 1, 2)
+            or not char.isprintable()
+            or not 0 < right - x < 35
+            or not 0 < bottom - y < 40
+            or right > 1000
+            or bottom > 1000
+        ):
+            return []
+        result.append(Word(char, x, y, right, bottom))
+        if len(result) > 1200:
+            return []
+    return result
+
+
+def component_pair(glyphs, aspect):
+    """Keep both values only when a whole labelled table agrees at two spacings."""
+    from .title_block import recognise, words_from_glyphs
+
+    votes = []
+    for spacing in (0.16, 0.08):
+        words = words_from_glyphs(glyphs, aspect, spacing=spacing)
+        if not {"ORIGINATOR", "SUITABILITY", "VOLUME", "REVISION"} <= {w.token for w in words}:
+            return []
+        hits = recognise(words, "layout")
+        issue_fields(words, hits)
+        if (
+            len(hits) != 2
+            or {v["key"] for v in hits} != {"drawing_id", "revision"}
+            or {v["label"] for v in hits} != {"Drawing number (components)", "Revision"}
+            or any(v["bbox"][0] < 821 or v["bbox"][1] < 854 for v in hits)
+        ):
+            return []
+        votes.append(hits)
+    return votes[0] if votes[0] == votes[1] else []
 
 
 def _rows(tail, label, cells):
@@ -113,7 +172,17 @@ def _suitability(tail, code):
         if (
             (re.fullmatch(r"[A-Z]\d", line[0].text) or complete)
             and re.fullmatch(r"[A-Z]\d{2}(?:\.\d{1,2})?", val.text)
-            and abs(val.left - rev.left) < a.height * 0.7
+            and (
+                abs(val.left - rev.left) < a.height * 0.7
+                # A short value can be centred under a much wider heading.
+                # Require the whole code in the column and the complete
+                # suitability description to distinguish it from an issue log.
+                or (
+                    complete
+                    and rev.left <= val.left < val.right <= rev.right
+                    and abs(val.cx - rev.cx) < a.height * 0.32
+                )
+            )
             and line[-2].right < rev.left - (1 if complete else 2) * a.height
             and max(v.cy for v in line) - min(v.cy for v in line) < a.height * 0.4
         ):
