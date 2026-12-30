@@ -103,6 +103,28 @@ All 177 new sheets returned a partial extraction on the revised reader.
 Every unrelated handback was challenged. A mismatch query does not tell
 the owner which individual fields are accurate.
 
+## Can the reader tell when a drawing says as built?
+
+Five [further drawings](bridge-sheets/wording.json) test that question.
+Both readers produced the same scores. Only one page has a separate
+boxed mark. This small test cannot establish a general detection rate.
+
+| Original | Meaning of the wording | Both versions |
+|---|---|---|
+| [New Stone](https://planningregister.cherwell.gov.uk/Document/Download?fileName=8447520.pdf&imageId=1&isPlan=False&module=PLA&planId=792321&recordNumber=51366#page=1) | Separate box above the change table | Located it. Missed revision J. |
+| [Hill Farm](https://planningregister.cherwell.gov.uk/Document/Download?fileName=Hill+Farm+-+Site+Layout+A0B0C02%281%29.pdf&imageId=24090&isPlan=True&module=PLA&planId=14090&recordNumber=140917#page=1) | Dated title strip above the project name | Missed it and the drawing number. |
+| [Oakleigh Meadows](https://planning.welhat.gov.uk/Document/Download?fileName=19367-OAKL-5-900+-+Surface+Water+Construction+Details_D.pdf&imageId=571010&isPlan=True&module=PLA&planId=561010&recordNumber=107353#page=1) | Preliminary selected, as-built option empty | No false status. |
+| [Skelton](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=QD2359-00-03-A+ENGINEERING+STRATEGY+SHEET+2.pdf&imageId=56190&isPlan=True&module=PLA&planId=46190&recordNumber=86155#page=1) | Request for records on completion | No false status. Missed the number. |
+| [A63 Castle Street, page 16](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000402-A63%202.7%20Drainage%20Engineering%20Drawings%20%28Clean%29%20.pdf#page=16) | Two notes say that records were unavailable | No false status. |
+
+Both solar layouts show changes after an earlier record entry. Verify
+which changes the mark covers. The A63 sheet is an additional negative
+control and stays outside the 92-sheet test. Both readers got three
+numbers and two of four eligible pairs right. The 17 unselected figures
+on the Skelton plan were a depth and 16 pipe diameters, all supported by
+the print. Two labels overlap other linework. No dimension score is
+claimed for these five drawings.
+
 ## First tests by round
 
 Each row compares the same baseline with the version frozen for that

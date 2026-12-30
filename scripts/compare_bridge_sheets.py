@@ -457,6 +457,11 @@ def regional(folders):
     return result
 
 
+def wording(folders):
+    """Two different marks and three sheets where the words are not a status."""
+    return field_comparison(folders, sheets.WORDING, {"wording": sheets.WORDING})
+
+
 def selected_by_mode(panels, cases):
     return {
         name: rows
@@ -549,6 +554,7 @@ def groups(side, scope):
         "supplemental": sheets.SUPPLEMENTAL,
         "prospective": sheets.PROSPECTIVE,
         "regional": sheets.REGIONAL,
+        "wording": sheets.WORDING,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -666,6 +672,7 @@ STUDIES = {
     "heldout-overprints": ("supplemental", OVERPRINT_PAIR, supplemental),
     "prospective": ("prospective", OVERPRINT_PAIR, prospective),
     "regional": ("regional", OVERPRINT_PAIR, regional),
+    "wording": ("wording", OVERPRINT_PAIR, wording),
 }
 
 

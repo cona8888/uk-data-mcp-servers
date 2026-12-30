@@ -11,6 +11,7 @@ Use the current checkout with Python 3.11 or newer. From the repository root, ru
 python -m pip install .
 python scripts/compare_bridge_sheets.py --study prospective
 python scripts/compare_bridge_sheets.py --study regional
+python scripts/compare_bridge_sheets.py --study wording
 python scripts/bridge_sheet_results.py --first --out output/first-tests.html
 ```
 
@@ -32,6 +33,8 @@ require an internet connection.
 4. Choose **Four other UK projects** and **Excluded positions to check**.
    Two sheets have conflicting unit evidence. A point shown here is
    excluded from the accuracy totals.
+5. Choose **Record wording and controls** and filter for **Missed as-built
+   wording**. Check the dated title strip on the Hill Farm drawing.
 
 The set, input and source selectors change the denominators. The list
 filter hides rows only. Positions are given from the top left of the
@@ -42,8 +45,8 @@ Some publisher links open at the beginning or download a file.
 
 All rows use the [previous reader](https://github.com/cona8888/uk-data-mcp-servers/tree/4ce27e6f24c7f517313db627ae854c059b5b951e)
 (`microfilm`) as the baseline. The [current reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
-is `overprints`. It was frozen before selecting the last 153 sheets and the
-24 further regional sheets. Earlier rounds used the reader identified
+is `overprints`. It was frozen before selecting the 153 sheets, the
+24 regional sheets and five wording checks. Earlier rounds used the reader identified
 below. The first pass after locking a sample is kept even where a later
 reader recovered many more fields.
 
@@ -57,6 +60,7 @@ reader recovered many more fields.
 | [heldout](bridge-sheets/heldout.json) | `carriageways` | `lockthames lockroutes locknewark` cover 116 highway sheets. Twelve further A66 profiles in `lockclearance`. |
 | [prospective](bridge-sheets/prospective.json) | `overprints` | [A19 and A66](bridge-locklinks-2026-12-30.json), [Lower Thames](bridge-lockprofiles-2026-12-30.json), [A303](bridge-lockfigures-2026-12-30.json) and [A83](bridge-lockviaduct-2026-12-30.json) |
 | [regional](bridge-sheets/regional.json) | `overprints` | [A38, Wellsway, Shifnal and Narrow Water](bridge-lockregional-2026-12-30.json) |
+| [wording](bridge-sheets/wording.json) | `overprints` | [Two solar park layouts and three negative controls](bridge-lockwording-2026-12-30.json) |
 
 For the 78-sheet transfer round the [labels](https://github.com/cona8888/uk-data-mcp-servers/commit/18fd9776dc59b3c58ef65bd9e2f86b48086d91a7)
 preceded a [span-label correction](https://github.com/cona8888/uk-data-mcp-servers/commit/78477258e685861323681978f509b98d37d528ed)
@@ -65,6 +69,9 @@ The [A1 and status checks](https://github.com/cona8888/uk-data-mcp-servers/commi
 followed that correction. For the final comparison see the exact locks for
 [153 sheets](https://github.com/cona8888/uk-data-mcp-servers/commit/54440a5b6b389edca5d1beb58a75a5a76f239fda)
 and [24 more](https://github.com/cona8888/uk-data-mcp-servers/commit/a83670414044032c75b28d03b3cbd066f9fe9b42).
+The [five wording checks](https://github.com/cona8888/uk-data-mcp-servers/commit/6c1aa149ed71f885621e396adff0faabef6cf340)
+were selected later to include positive examples, before scoring either
+reader on those pages. Only the two solar park projects were unfamiliar.
 
 **What unseen means here.** The reader had no scored run on that sheet in
 this study before its first trial. A reviewer inspected the public PDFs
@@ -195,7 +202,9 @@ Together the five cases need about 251 MiB of originals.
 ../gw-new/bin/python scripts/check_bridge_sheets.py lockprofiles lockfigures lockviaduct lockregional --out reports/revised
 ```
 
-The three Coquet stresses can also be run by name with
+For the separate status exercise use `lockwording` in each environment.
+Use `--fetch` on the first run for those five files. The three Coquet
+stresses can also be run by name with
 `coquet_mono coquet_faded coquet_degraded`. Use
 `python scripts/check_bridge_sheets.py --help` for all remaining names.
 For the earlier benchmark, run the same commands under each installed

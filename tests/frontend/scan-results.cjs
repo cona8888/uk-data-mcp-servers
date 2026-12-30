@@ -182,6 +182,13 @@ if (sheets) {
   unit.handlers.toggle();
   assert.match(unit.textContent,/Excluded from dimension totals.*unit conflict/);
   change("filter","all");
+  change("sample","wording");
+  check(5,"1 / 2");
+  assert.match(nodes.errors.textContent,/0 false as-built calls on 3 negatives/);
+  change("filter","status");
+  check(1);
+  assert.match(nodes.rows.textContent,/Hill Farm/);
+  change("filter","all");
   change("sample","roads");
   check(102);
   if (nodes.sample.options.some(o=>o.value==="coquet")) {

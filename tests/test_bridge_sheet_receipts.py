@@ -70,6 +70,19 @@ def test_first_release_drawings_and_controls_stay_distinct():
     assert a83["unique_nearby"] == {"same_kind": 14, "needs_label": 26, "missing": 49}
 
 
+def test_wording_distinguishes_record_boxes_and_unticked_options():
+    study = report.compute("wording")
+    stats = study["comparisons"]["overprints"]["wording"]
+    assert (stats["sheets"], stats["targets"], stats["stamp_pages"]) == (5, 0, 1)
+    assert [r["stamp_hits"] for r in stats["observations"]] == [1, 1]
+    assert stats["as_built"]["spurious"] == [0, 0]
+    assert [stats["as_built"][k] for k in ("before", "after", "eligible")] == [1, 1, 2]
+    assert [r["challenged"] for r in stats["calls"]] == [5, 5]
+    for data in study["readings"].values():
+        rows = data["lockwording"]
+        assert rows["supported"] == rows["off_panel"] == 17
+
+
 def test_log_link_failure_without_relaxing_the_owner_decision():
     expected = report.p.receipt("width-scan", report.p.FINAL)
     changed = deepcopy(expected)

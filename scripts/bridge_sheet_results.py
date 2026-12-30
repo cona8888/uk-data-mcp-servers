@@ -76,6 +76,19 @@ ROUNDS = (
         ),
     ),
     (
+        "wording",
+        "wording",
+        CURRENT,
+        (
+            (
+                "wording",
+                "Record wording and controls",
+                sheets.WORDING,
+                "A separate box and a dated title strip on two solar park plans. Three controls refer to a blank option, a future record or absent data. Only the separate box is a stamp target.",
+            ),
+        ),
+    ),
+    (
         "heldout-overprints",
         "heldout",
         "carriageways",
@@ -257,6 +270,11 @@ PROJECTS = {
     "castle_street",
 }
 LABELS = {
+    "new_stone": "New Stone solar park",
+    "hill_farm": "Hill Farm solar park",
+    "skelton": "Skelton engineering strategy",
+    "oakleigh": "Oakleigh Meadows",
+    "castle_street": "A63 Castle Street",
     "sgc38": "A38 South Gloucestershire",
     "wellsway": "Wellsway",
     "shifnal": "Shifnal",
@@ -480,6 +498,7 @@ def render(source=report.STUDY, *, first=False):
             "figures303",
             "a83",
             "regional",
+            "wording",
             "coquet",
             "highways",
             "structures",
