@@ -87,15 +87,21 @@ def check_pdf_title(data: bytes | bytearray, number: int, checkpoint: str | None
     """Read only labelled cells on the source. Never create a working sheet or a register row."""
     digest = _source_digest(data, number, checkpoint)
     count, summary = _isolate(data, number, title_only=True)
+    details = json.loads(summary)
+    warning = (
+        "PDF text can differ from the visible sheet. Check the number and full revision "
+        "on the original and in the owner’s register. No status or dimensions were checked."
+    )
+    if details.get("check_pdf_view"):
+        warning = "This PDF has conflicting opening panes. Check the visible layers. " + warning
     return {
         "kind": "source_title_review",
         "review_required": True,
         "source_document": {"page": number, "pages": count, "sha256": digest},
-        "warning": (
-            "PDF text can differ from the visible sheet. Check the number and full revision "
-            "on the original and in the owner’s register. No status or dimensions were checked."
-        ),
-        **json.loads(summary),
+        "warning": warning,
+        "fields": details["fields"],
+        "outcome": details["outcome"],
+        "check_pdf_view": details.get("check_pdf_view", False),
     }
 
 

@@ -47,15 +47,33 @@ def copy_page(data, number, *, title_only=False):
         if not 1 <= number <= count:
             raise PageError("range")
         original = geometry(document, number - 1)
-        if len(source.pages) != count:
-            raise PageError("invalid")
+        flags = []
+        try:
+            if len(source.pages) != count:
+                raise PageError("invalid")
+        except pypdf.errors.PdfReadError:
+            if not title_only or count != 1:
+                raise
+            # The existing bridge check verifies that the only conflict is
+            # between two known opening panes on the root catalogue. Never
+            # accept other repeated keys or use modified bytes for extraction.
+            from .bridge_check.raster import _preflight
+
+            _preflight(data, flags)
+            if flags != ["check_pdf_view"]:
+                raise PageError("invalid") from None
         if title_only:
             from contextlib import closing
 
             from .title_review import read_cells
 
+            if pdfium.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
+                raise PageError("encrypted")
             with closing(document[number - 1]) as page:
-                return count, json.dumps(read_cells(page), allow_nan=False).encode("ascii")
+                result = read_cells(page)
+                if flags:
+                    result["check_pdf_view"] = True
+                return count, json.dumps(result, allow_nan=False).encode("ascii")
     writer = pypdf.PdfWriter()
     writer.add_page(source.pages[number - 1])
     stream = io.BytesIO()

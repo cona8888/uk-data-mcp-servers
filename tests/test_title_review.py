@@ -73,6 +73,28 @@ def test_raised_revision_beside_sheet_size_requires_context():
     assert "revision" not in cells(words + [Word("Rev", 910, 813, 918, 818)])
 
 
+def test_map_label_overprint_away_from_title_does_not_hide_issue():
+    data = sheet("ROAD-999", extra=[(1260, 303, 14, "105"), (1260, 303, 14, "110")])
+    assert read(data)["fields"]["revision"]["value"] == "C03"
+
+
+def test_only_a_known_catalogue_pane_conflict_is_permitted():
+    from test_bridge_crosscheck import duplicate_setting
+
+    from uk_data_mcp.drawing_page import check_pdf_title
+
+    title = check_pdf_title(duplicate_setting(), 1)
+    assert title["check_pdf_view"] is True and "visible layers" in title["warning"]
+    assert not title["fields"]
+    for data in (
+        duplicate_setting(conflict=True),
+        duplicate_setting(nested=True),
+        duplicate_setting().replace(b"/UseOC", b"/Other"),
+    ):
+        with pytest.raises(ValueError, match="Cannot isolate"):
+            check_pdf_title(data, 1)
+
+
 def test_do_not_report_an_application_or_a_filename_as_a_drawing():
     for number in ("TR123456/APP/2.9", "ABC-123.dwg"):
         assert "drawing_id" not in read(sheet(number))["fields"]

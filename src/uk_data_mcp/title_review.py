@@ -55,14 +55,28 @@ def _corner(page):
                 glyphs.append(tb.Word(char, x, y, r, b))
                 if len(glyphs) > 6000:
                     return None
+    words = tb.words_from_glyphs(glyphs, height / width)
     # Overprinted issues can sort into a valid-looking new revision. Check
-    # individual glyphs before joining runs or normalising repeated headings.
+    # individual glyphs on and beside the returned cells. Two overlapping
+    # spot levels elsewhere on the map should not veto a clear title block.
+    fields = cells(words)
+    if not fields:
+        return {}
     for row in tb.lines(glyphs):
         for left, right in zip(row, row[1:]):
             common = min(left.right, right.right) - right.left
-            if common > 0.6 * min(left.right - left.left, right.right - right.left):
-                return None
-    return tb.words_from_glyphs(glyphs, height / width)
+            if common <= 0.6 * min(left.right - left.left, right.right - right.left):
+                continue
+            for item in fields.values():
+                x, y, r, b = item["bbox"]
+                padding = b - y
+                if (
+                    left.right >= x - padding
+                    and left.left <= r + padding
+                    and y - 2 * padding <= left.cy <= b + padding
+                ):
+                    return None
+    return fields
 
 
 def _labels(words):
@@ -154,11 +168,10 @@ def cells(words):
 
 
 def read_cells(page):
-    words = _corner(page)
-    fields = cells(words) if words else {}
+    fields = _corner(page)
     return {
-        "fields": fields,
+        "fields": fields or {},
         "outcome": (
-            "check_original" if fields else "uncertain_text" if words is None else "no_clear_cells"
+            "check_original" if fields else "uncertain_text" if fields is None else "no_clear_cells"
         ),
     }
