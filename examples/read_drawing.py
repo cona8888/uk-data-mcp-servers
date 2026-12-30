@@ -85,6 +85,18 @@ def repeated_revision(value, revision):
     return value.strip().upper().endswith(("-" + issue, "_" + issue, "/" + issue))
 
 
+def numeric_ocr_revision(fields):
+    """A purely numeric issue can be correct. Never infer or prepend a letter."""
+    field = fields.get("revision", {})
+    value = field.get("value")
+    return (
+        field.get("state") == "candidate"
+        and isinstance(value, str)
+        and bool(re.fullmatch(r"[0-9]+", value.strip()))
+        and any(hit.get("method") == "ocr" for hit in field.get("occurrences", ()))
+    )
+
+
 def check_page_number(value, revision=None):
     """Flag a possible multi-sheet application code without changing the underlying reading."""
     if shared_reference(value):
@@ -193,6 +205,11 @@ def show(doc):
             )
         value = ascii(field["value"]) if field.get("state") == "candidate" else "check manually"
         print(f"{key:16} {value}")
+        if key == "revision" and numeric_ocr_revision(doc["fields"]):
+            print(
+                "OCR found only digits in the revision. A leading letter may be missing. "
+                "Check both edges of the printed cell and the issue register."
+            )
     for hint in doc["stamp_hints"]:
         print(f"Page {hint['page']}    Possible stamp at {hint['bbox']}. Verify the wording.")
     for dispute in doc.get("disputed_figures", ()):
@@ -202,8 +219,14 @@ def show(doc):
             "Check the original."
         )
     for d in doc["dimensions"]:
+        caution = (
+            " base term only"
+            if d["kind"] == "clearance" and d.get("label", "").lower().startswith("base term only")
+            else ""
+        )
         print(
-            f"Page {d['page']}    {d['kind']}    {d['value_mm']} mm    {d['method']}    {d['bbox']}"
+            f"Page {d['page']}    {d['kind']}    {d['value_mm']} mm{caution}    "
+            f"{d['method']}    {d['bbox']}"
         )
         if d.get("context"):
             print(f"    {d['context']}")
@@ -281,6 +304,8 @@ async def review_page(pdf, page, digest):
         flags.add("check_individual_number_below_frame")
     if repeated_revision(candidates.get("drawing_id"), candidates.get("revision")):
         flags.add("check_revision_suffix")
+    if numeric_ocr_revision(doc["fields"]):
+        flags.add("check_revision_prefix")
     record.update(
         status=doc["status"],
         parser=doc["parser"],

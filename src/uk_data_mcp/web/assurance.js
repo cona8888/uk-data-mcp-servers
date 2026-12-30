@@ -270,6 +270,10 @@
     return fields.revision?.state === "candidate" && fields.drawing_id?.state === "candidate" &&
       repeatedRevision(fields.drawing_id.value, fields.revision.value);
   }
+  function numericOCRRevision(field) {
+    return field?.state === "candidate" && typeof field.value === "string" &&
+      /^[0-9]+$/.test(field.value.trim()) && !!field.occurrences?.some(hit=>hit.method==="ocr");
+  }
   function readingSummary(doc) {
     const list = make("dl", undefined, "reading-summary");
     const add = (caption, value, target, attention = false) => {
@@ -285,8 +289,9 @@
     };
     for (const [name, key] of [["Drawing number", "drawing_id"], ["Revision", "revision"]]) {
       const field = doc.fields[key];
-      const check = key === "drawing_id" && (possibleApplication(field?.value) || checkNumber(doc.fields));
-      const single = field?.state === "candidate" && (check ? "Check sheet number" : field.value);
+      const check = key === "drawing_id" && (possibleApplication(field?.value) || checkNumber(doc.fields)) ?
+        "Check sheet number" : key === "revision" && numericOCRRevision(field) ? "Check full revision" : "";
+      const single = field?.state === "candidate" && (check || field.value);
       add(name, single || (field?.state === "ambiguous" ? "Conflicting values" : "Check original"),
         field?.occurrences?.length && "reading-" + key, check || !single);
     }
@@ -328,6 +333,9 @@
       source.append(make("p",applicationNote,"exception"));
     }
     if (checkNumber(doc.fields)) source.append(make("p",suffixNote,"exception"));
+    if (numericOCRRevision(doc.fields.revision)) {
+      source.append(make("p","OCR found only digits in the revision. A leading letter may be missing. Check both edges of the printed cell and the issue register.","exception"));
+    }
     const warnings = new Map();
     for (const {problem, page} of doc.problems) {
       if (!warnings.has(problem)) warnings.set(problem, new Set());
@@ -354,7 +362,12 @@
           && hit.normalised + " " + item.unit, location, item.state !== "candidate" && label(item.state)]);
         const value = make("dd", evidence, item.state !== "candidate" ? "exception" : "");
         if (hit.method) value.append(titleEvidence(hit, key, expanded));
-        const first = hit === item.occurrences[0] && ["drawing_id","revision","document_type"].includes(key);
+        const title = {drawing_id:"Drawing number",revision:"Revision",document_type:"Record wording"}[key];
+        if (expanded && title && hit.bbox?.length===4 && Number.isInteger(hit.page) &&
+            !doc.problems.some(p=>p.problem==="check_render_limit" && (!p.page || p.page===hit.page))) {
+          value.append(locator(hit,title));
+        }
+        const first = hit === item.occurrences[0] && title;
         dl.append(first ? heading("dt", label(key), "reading-" + key) : make("dt", label(key)), value);
       }
     }

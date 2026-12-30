@@ -174,6 +174,72 @@ async def test_serial_read_preserves_both_candidates_and_marks_repeated_issue(mo
     assert saved["candidates"] == fields and csv is None
 
 
+@pytest.mark.parametrize(
+    "value,method,flag",
+    [("02", "ocr", True), (" 2 ", "ocr", True), ("P02", "ocr", False), ("02", "layout", False)],
+)
+@pytest.mark.asyncio
+async def test_ocr_issue_warnings_keep_raw_digits_and_do_not_guess_a_prefix(
+    monkeypatch, value, method, flag, capsys
+):
+    data = b"test"
+    sha = hashlib.sha256(data).hexdigest()
+    doc = {
+        "status": "partial",
+        "kind": "asset_drawing_extraction",
+        "sha256": sha,
+        "page_count": 1,
+        "parser": "test",
+        "fields": {
+            "revision": {
+                "state": "candidate",
+                "value": value,
+                "occurrences": [{"method": method}],
+            }
+        },
+        "problems": [],
+        "stamp_hints": [],
+        "dimensions": [],
+    }
+
+    async def extract(sheet):
+        return doc
+
+    monkeypatch.setattr(read_drawing, "isolate_page", lambda *a, **kw: (data, {"pages": 1}))
+    monkeypatch.setattr(read_drawing, "extract", extract)
+    saved, csv = await read_drawing.review_page(data, 1, sha)
+    assert ("check_revision_prefix" in saved["warnings"]) is flag
+    assert saved["review_required"] and saved["candidates"]["revision"] == value
+    assert csv is None
+    read_drawing.show(doc)
+    text = capsys.readouterr().out
+    assert ("leading letter" in text) is flag
+    assert ascii(value) in text
+
+
+def test_clearance_annotation_keeps_incomplete_expression_visible(capsys):
+    read_drawing.show(
+        {
+            "status": "partial",
+            "sha256": "a" * 64,
+            "fields": {},
+            "stamp_hints": [],
+            "dimensions": [
+                {
+                    "kind": "clearance",
+                    "label": "Base term only (check additions)",
+                    "page": 1,
+                    "value_mm": "5150",
+                    "method": "layout",
+                    "bbox": [3, 5, 7, 15],
+                }
+            ],
+            "problems": [],
+        }
+    )
+    assert "5150 mm base term only" in capsys.readouterr().out
+
+
 def test_print_conflict_without_returning_a_dimension(capsys):
     read_drawing.show(
         {

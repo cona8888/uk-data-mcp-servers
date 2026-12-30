@@ -298,6 +298,49 @@ test("Stamp notes, issue conflicts and transformations stay with the reading",as
   assert.match(n.sources.textContent,/across 75.1%/);
 });
 
+test("Numeric OCR revisions prompt a check of the full cell and keep the reported digits",async()=>{
+  for (const [method,value,warning] of [["ocr","02",true],["layout","02",false],["ocr","C02",false]]) {
+    const revision={state:"candidate",value,
+      occurrences:[{page:1,raw:value,method,bbox:[971,885,975,889]}]};
+    const {n,mode,requests}=await harness({...drawing,fields:{revision}});
+    await mode("extract");
+    await n["try-scan"].click();
+    assert.equal(n.sources.textContent.includes("Check full revision"),warning);
+    assert.equal(n.sources.textContent.includes("leading letter"),warning);
+    assert.ok(n.sources.textContent.includes(value));
+    const walk=x=>[x,...(x.children||[]).flatMap(walk)];
+    const buttons=walk(n.sources).filter(x=>x.className==="locate-reading");
+    assert.equal(buttons.length,1);
+    await buttons[0].click();
+    assert.deepEqual(requests.at(-1).body.selection,{page:1});
+    assert.match(n["zoom-location"].textContent,/Revision/);
+    assert.equal(n["zoom-left"].value,"968");
+    assert.equal(n["zoom-right"].value,"978");
+    assert.equal(n["zoom-readings"].textContent,"");
+    await n["zoom-read"].click();
+    assert.deepEqual(requests.at(-1).body.selection,{page:1,bbox:[968,882,978,892],rotate:0});
+    assert.equal(revision.value,value);
+    assert.equal(n.sources.textContent.includes("leading letter"),warning);
+  }
+});
+test("Record and title locators skip blocked pages and do not go on an unrelated document",async()=>{
+  const item=page=>({state:"candidate",value:"AB-1",
+    occurrences:[{page,raw:"AB-1",method:"layout",bbox:[150,250,220,400]}]});
+  const {n,mode,requests}=await harness({...drawing,fields:{
+    drawing_id:item(1),revision:item(2),document_type:item(1),asset_id:item(1)
+  },problems:[{problem:"check_render_limit",page:2}]});
+  await mode("extract");
+  await n["try-scan"].click();
+  const walk=x=>[x,...(x.children||[]).flatMap(walk)];
+  const buttons=walk(n.sources).filter(x=>x.className==="locate-reading");
+  assert.equal(buttons.length,2);
+  assert.match(buttons[0].attrs["aria-label"],/Drawing number/);
+  assert.match(buttons[1].attrs["aria-label"],/Record wording/);
+  await n["try-faded"].click();
+  const prior=requests.length;
+  await buttons[0].click();
+  assert.equal(requests.length,prior);
+});
 test("A repeated revision prompts verification without silently shortening a drawing number",async()=>{
   for (const [value,revision,state,flag] of [
     ["PLAN-011-P01","P01","candidate",true],
