@@ -1,0 +1,1145 @@
+{
+  "files": {
+    "locked292x3": {
+      "url": "https://www.transport.gov.scot/media/53670/1-of-5-volume-2-engineering-drawings-dmrb-stage-2-a83-access-to-argyll-and-bute.pdf",
+      "bytes": 20692543,
+      "total": 37,
+      "pages": [
+        15
+      ],
+      "kind": "drawing",
+      "sha256": "5539aa1e52e8867dedfa5ff4ab789661c9802d9494efa78f254df4a52488ff57",
+      "text_layer": true,
+      "group": "a83road",
+      "known_project": true
+    },
+    "locked298x3": {
+      "url": "https://www.transport.gov.scot/media/53674/5-of-5-volume-2-engineering-drawings-dmrb-stage-2-a83-access-to-argyll-and-bute.pdf",
+      "bytes": 11314880,
+      "total": 33,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "kind": "drawing",
+      "sha256": "88b0fb04d8d157bc27b0233d66c01f5f7009e6f3944e7307f6d42ba725d2e9f4",
+      "text_layer": true,
+      "group": "a83purple",
+      "known_project": true
+    },
+    "locked298x8": {
+      "url": "https://www.transport.gov.scot/media/hrvggusc/a83aab-awj-gen-lts_gen-rp-zz-000021_c01-smaller_part5.pdf",
+      "bytes": 8988916,
+      "total": 15,
+      "pages": [
+        5,
+        12,
+        15
+      ],
+      "kind": "drawing",
+      "sha256": "ad8c9a3ee9b4552e2185b7b786478a08adb40cc147f2e8a6404bfa5315182fe3",
+      "text_layer": true,
+      "group": "a83details",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked292x3@15": {
+      "drawing_id_sha256": "c2bf712a7cb4729d9636eb28d3caa9685a41a8e13dc3c009312795f7ab41291e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            429,
+            67
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            528,
+            69
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            626,
+            67
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            429,
+            407
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            528,
+            408
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            626,
+            407
+          ]
+        }
+      ],
+      "note": "A83. Printed number and revision. Both clear carriageways and hard strips. All dimensions in metres. Exclude minimum verges and markings.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6e94cfb4fb7eff19aff758271a9e572f50385f286bccd87b86206bd0ad72b9fc",
+      "sheet_sha256": "6915dd95ed66a66ab85add3eedd292788cb275d3009c74678547dba1ca30991c"
+    },
+    "locked298x3@2": {
+      "drawing_id_sha256": "05e58d56c72c81e10bcf44358f883706130a31686e3c6fb79d262127dab37a10",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            623,
+            44
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            821,
+            44
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            570,
+            51
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            662,
+            51
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            749,
+            51
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            852,
+            51
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            495,
+            60
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Upper deck cross-section only. Footways, hard strips, carriageway components and labelled parapet height.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0bbd9e3fbd097e37046da606b4f97e28ddf9e25ef0b4e307528baf73ee12acbf",
+      "sheet_sha256": "45afc7e23504d898e55a4112d963e3f3ff97f2e58007ab43d82e7bbc7c347945"
+    },
+    "locked298x3@3": {
+      "drawing_id_sha256": "b3ef56657363ce6473802473d3940fdab91d5a6284fbee4f65033728a318297c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "69245",
+          "centre": [
+            350,
+            476
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100060",
+          "centre": [
+            552,
+            476
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "51584b01e7c00ce3205c688fa4569e8fa5fc9029a25825e02169f7be38e2cdeb",
+      "sheet_sha256": "b3fd62ef7af1a6f02c0ef3bbb4bdc1d6a6ea0f4b1b5376d1158be023f39034a1"
+    },
+    "locked298x3@4": {
+      "drawing_id_sha256": "d5627fd114d0d3b6aa83b673c2bd2815611e76ceb848ff602ccbe6271bd69c23",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100025",
+          "centre": [
+            740,
+            428
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "99925",
+          "centre": [
+            503,
+            428
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "99920",
+          "centre": [
+            265,
+            427
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "92acbc6cb1f461be3e7fe756e08ca3d589417659a8b3cda631b421994b483ba4",
+      "sheet_sha256": "b91e864990612269caef2a8bf8291bd0dae10839f7568819e90c5cad217dec08"
+    },
+    "locked298x3@5": {
+      "drawing_id_sha256": "64253321fcd968ced3f052eaffc954a06639dfb6481eee41da84e1b74165ec6b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            269,
+            389
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            507,
+            389
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            745,
+            389
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d015b9374f07f72ec56ab54d00ac10b3540018b8afd0b3942ed63670dd7a5e6c",
+      "sheet_sha256": "cc6f29ffa3cf81ecb1b8995c40ecb7cc6e90cceb5e49eb77e7a4c33662d07ab3"
+    },
+    "locked298x3@6": {
+      "drawing_id_sha256": "e43d6f094c2a1ee5249a22976e138786f6b69258bb8ed56a6f63bcd04d07168f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            270,
+            408
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            508,
+            408
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "95013",
+          "centre": [
+            740,
+            408
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "21620ffe21b3ac5d4372f99ad92d74c0b956fe2528aec3e23202a2ee34253e52",
+      "sheet_sha256": "58801e197a62e3ef93736cdab459e8a97b251f83bf3dd66bb767c4fec73c160c"
+    },
+    "locked298x3@7": {
+      "drawing_id_sha256": "b82de90020dd7b47467e47557a9b1b8bf1467193486e047975ee29ae8bc0ae14",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "90000",
+          "centre": [
+            298,
+            405
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "79985",
+          "centre": [
+            500,
+            405
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "80065",
+          "centre": [
+            690,
+            405
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "44a421b50f441a37296ceaa464516a63bfb2d45383d40772f51d5b9e3cdd119c",
+      "sheet_sha256": "dc34a925ed00de0373d7c54473735d33cb5baedeb23ed403cf76605905df9962"
+    },
+    "locked298x3@8": {
+      "drawing_id_sha256": "794ab3416f6019c9cd4783e6acf1db7ae925a08524f0bf4111a362e993603947",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "79990",
+          "centre": [
+            351,
+            484
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "77840",
+          "centre": [
+            539,
+            484
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79f89500dd379e089db1871f0e553784c9d73be9a528301f0804e30031b2fe23",
+      "sheet_sha256": "8c3da27a69d5e63b0b8549840abba090fc7e056b140847294233a27cb36d038f"
+    },
+    "locked298x3@12": {
+      "drawing_id_sha256": "5ecca64689a80f0cad47f06eff22eae74d938effd69863e3a59fe13d3f4ffda4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            537,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            577,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            629,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            716,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            775,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            818,
+            56
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1500",
+          "centre": [
+            463,
+            70
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "15300",
+          "centre": [
+            689,
+            39
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            513,
+            56
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            865,
+            56
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Upper deck cross-section only. Footways, hard strips, carriageway components and labelled parapet height. Include edges and overall width.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f074511167b9906888fbda9bc1c6b843d6b0ef6a852682b63ec52b1e3d39692f",
+      "sheet_sha256": "0d968a0e3e9f8bbeb825fbbaa56bad6c291df2e8eee8df57889034c992a59d53"
+    },
+    "locked298x3@13": {
+      "drawing_id_sha256": "95e7930d80b2f1f2f690cf8322fb06fea72ce13141535e4c0940c442cd6a9e7f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "68970",
+          "centre": [
+            341,
+            492
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100110",
+          "centre": [
+            542,
+            492
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4135bf58e73b861e4bdc9c82eb13152f302db02e3cff1d840152775fab8a1fc1",
+      "sheet_sha256": "1c614bf64df6e41747c5c9146e3b2be9352e38132ae4cbe45e696b8e5adc8d2d"
+    },
+    "locked298x3@14": {
+      "drawing_id_sha256": "2ab95994797872b9fc6117eb75e7a907196af61fc77068021ded3c366df9911d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100110",
+          "centre": [
+            317,
+            457
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100100",
+          "centre": [
+            555,
+            457
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e5f4969faecf68bb77ac19d2b1172ff7b5aefe1446350d0799984153c849a0ea",
+      "sheet_sha256": "51fb2019ebb70d44801c3beffaa567ef8cd6c32db65985e5c73ac38dead7e1a8"
+    },
+    "locked298x3@15": {
+      "drawing_id_sha256": "57722c64f889b983e9c5828414bb433c92e748281223556d347f6fdd180ebc66",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            263,
+            444
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            500,
+            444
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            738,
+            444
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "83403000027edecec41f36e0f0605bb842bf034c743d75f3ee9bf9c692b10b56",
+      "sheet_sha256": "eed01010a70939dad1d94a3ecb1aae0553f97aca129f19b9879b19a9ef6e154d"
+    },
+    "locked298x3@16": {
+      "drawing_id_sha256": "d35a3b42420fbbf035ac0d4fdf4ef6d618b16e6b3fd8aa6c4b9095d370498a8e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            252,
+            441
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            490,
+            441
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "100000",
+          "centre": [
+            728,
+            441
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2709065da700d65303b7710288bebfc55c9a9534f9b38d20ac69906683859fdb",
+      "sheet_sha256": "bd2cb466571f42581261c42bae36e5eb2935ecd4501cca455044cff85ce23b74"
+    },
+    "locked298x3@17": {
+      "drawing_id_sha256": "5eb6d592cd05f97f6241c784fb25c4974b829a0ce94376355f8bb03a2e29e7d9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "95000",
+          "centre": [
+            279,
+            444
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "90000",
+          "centre": [
+            499,
+            444
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "80000",
+          "centre": [
+            701,
+            444
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d08e501394c1e312fcde91f5b838f0ce692dcf2c5a649bbf52a514f5b05db5b5",
+      "sheet_sha256": "26316b1e51467553fbea4eacd3eb3ab6ac247fab334b36e44079c837dfea4edf"
+    },
+    "locked298x3@18": {
+      "drawing_id_sha256": "e495f0d0c6e36759f87b4e0cbce25f83a198d05438e5e18bd1293c246003f57c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "80115",
+          "centre": [
+            287,
+            474
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "79995",
+          "centre": [
+            478,
+            474
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "78050",
+          "centre": [
+            666,
+            474
+          ]
+        }
+      ],
+      "note": "A83 indicative options. Read drawing and revision boxes. Dimensions in mm unless marked. Longitudinal span chain between supports only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ff34ccdae8206cd49aa35020b5910e86316bbc1a08b05fe1ced4edb3abea80cc",
+      "sheet_sha256": "3e04722c4e11344e8446fdca8ee3755dc676b04589ac319e0cdba9493c2ec155"
+    },
+    "locked298x3@21": {
+      "drawing_id_sha256": "7b9809c01ee86ff8bc0e2a18328512c3168093245b903347ca3c4d186e86a7c7",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            510,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            409,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            615,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "945",
+          "centre": [
+            644,
+            543
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14975",
+          "centre": [
+            495,
+            667
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            605,
+            474
+          ]
+        }
+      ],
+      "note": "A83 tunnel options. Printed number and issue. Score selected roadway width chain, overall section where annotated and 5350 mm vertical traffic clearances. Exclude wall details, inverts, rooms and escape passage.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e1080c8ff35fdd098d9b9c0d6f011615d6fa44b9eb38cc45f523ce8ebe51b019",
+      "sheet_sha256": "36f1c82e16c35d45190ef3314dd6a283a64b5ad4e00f5487cf6ef5f283e9a030"
+    },
+    "locked298x3@22": {
+      "drawing_id_sha256": "d3d02f1ab32b9a6a31762e13f8f56731e2e2f445e19749b0ae04f2b7b72f1877",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            394,
+            578
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            496,
+            578
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            600,
+            578
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "965",
+          "centre": [
+            630,
+            578
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "14975",
+          "centre": [
+            481,
+            702
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            401,
+            509
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            591,
+            516
+          ]
+        }
+      ],
+      "note": "A83 tunnel options. Printed number and issue. Score selected roadway width chain, overall section where annotated and 5350 mm vertical traffic clearances. Exclude wall details, inverts, rooms and escape passage.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eb57126dc3cd1fa2d7a7d3b40c828af730ad13fc427a045756b31be0a57f4d96",
+      "sheet_sha256": "557766f01703e2a22e0b4c219744c27fd51697b35619728ce27d7e9cffdbec45"
+    },
+    "locked298x3@23": {
+      "drawing_id_sha256": "9fb4c39c5189c364c3293001ea51f2d9ff7b2ded36d4d83c3418d72d325732c6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            417,
+            592
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            518,
+            592
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            622,
+            592
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "905",
+          "centre": [
+            651,
+            592
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "19405",
+          "centre": [
+            453,
+            737
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            613,
+            538
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            424,
+            538
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            524,
+            538
+          ]
+        }
+      ],
+      "note": "A83 tunnel options. Printed number and issue. Score selected roadway width chain, overall section where annotated and 5350 mm vertical traffic clearances. Exclude wall details, inverts, rooms and escape passage.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4bb847f52e68013e7d7f94e28341692f2758515e878961eeb3ff4803cced01ef",
+      "sheet_sha256": "0b3b288793a5f94da8dfea8d3e26bb4c2fe738fa669ab96ed313bde2a434655f"
+    },
+    "locked298x3@24": {
+      "drawing_id_sha256": "0f9465c078bb54f3b4f752fc9ae8138aa90160d79d1dad22540466d6ddf97b64",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            375,
+            510
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            477,
+            510
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2443",
+          "centre": [
+            592,
+            510
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            570,
+            448
+          ]
+        }
+      ],
+      "note": "A83 tunnel options. Printed number and issue. Score selected roadway width chain, overall section where annotated and 5350 mm vertical traffic clearances. Exclude wall details, inverts, rooms and escape passage.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8835c7e2d48c1ce0efc00365a0ed78cdfd943bfe3708dee605b43c03f620dd2",
+      "sheet_sha256": "2f38a378fc56669b526498c46bcd11dbfec35b00696937227d3b2f89bca3ed34"
+    },
+    "locked298x3@25": {
+      "drawing_id_sha256": "414bc5f993cb8b84e6a841f3a5895fa0c0703eadab7ea8b5aac27a87b2269c0a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1200",
+          "centre": [
+            530,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            581,
+            729
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2443",
+          "centre": [
+            639,
+            729
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            626,
+            708
+          ]
+        }
+      ],
+      "note": "A83 tunnel options. Printed number and issue. Score selected roadway width chain, overall section where annotated and 5350 mm vertical traffic clearances. Exclude wall details, inverts, rooms and escape passage.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8ff2f0b80efc9583b8cd3c79ec9ad505b28bc4680d2ee30f8e334d3e5f48525",
+      "sheet_sha256": "5386b257e55f8abfa60773f6038968ac7ef874e50e24e71fd922299372d07b6b"
+    },
+    "locked298x8@5": {
+      "drawing_id_sha256": "f450d67bc07506e7d172f8f5de1773e18afa6d1ebdf8f906300e5594a095efb6",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            193,
+            508
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            647,
+            763
+          ]
+        }
+      ],
+      "note": "A83. Read drawing and revision boxes. Explicit units only. Internal headroom in each section. Repeated detail across drawings. Exclude rockhead qualifier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "aed916f1070649055be40379ef79b936a91d5dbd5b6f50af3ea01f97578731ef",
+      "sheet_sha256": "e946f981bed36c96f8cee972be0b8f80ddc04e8cf5987547808903952fe98f06"
+    },
+    "locked298x8@12": {
+      "drawing_id_sha256": "2184445eddf2e815bb5557bdc1f83e4770c6e757bfad86aa70c7cb4a4012cbe0",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            193,
+            508
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            647,
+            763
+          ]
+        }
+      ],
+      "note": "A83. Read drawing and revision boxes. Explicit units only. Internal headroom in each section. Repeated detail across drawings. Exclude rockhead qualifier.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "886af5f022525704d21a8ead9e29a17faa8e216df914d3d6628332ec32a535fe",
+      "sheet_sha256": "37002272636439050b43f8649cc9777ca911b189c42ca2951e6433bf3ab155e9"
+    },
+    "locked298x8@15": {
+      "drawing_id_sha256": "16ff496223bb0a906fe7fb5c4270465a767d94aba4a4269bdf4e92e6dba579e8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "3000",
+          "centre": [
+            220,
+            857
+          ]
+        }
+      ],
+      "note": "A83. Read drawing and revision boxes. Explicit units only. Minimum channel clearance in note.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "082559a568dfbfcd6e94ab65edb53b87b6e615eba249a7a4c1fe293707fcf110",
+      "sheet_sha256": "922da593bdba0f75467e4b945959197d9fbb5de43017e54ad300c80f7426546b"
+    }
+  }
+}

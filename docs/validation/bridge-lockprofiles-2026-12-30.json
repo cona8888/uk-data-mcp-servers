@@ -1,0 +1,1223 @@
+{
+  "files": {
+    "locked263x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005759-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20A%20%28A122%20LTC%20plan%20and%20profiles%29_v6.0_clean.pdf",
+      "bytes": 33950466,
+      "total": 32,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "drawing",
+      "sha256": "4300272e8fa9c2f2a0fa8c21a5ed03bef700b1a69c983bbe632dee2d0f36f57e",
+      "text_layer": true,
+      "group": "ltcprofiles",
+      "known_project": true
+    },
+    "locked241x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005845-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20C%20%28A2%20M2%20and%20A2%20mainline%20plan%20and%20profiles%29_v2.0_clean.pdf",
+      "bytes": 35097031,
+      "total": 29,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "kind": "drawing",
+      "sha256": "7e66400b08c25b15ceaac10eddef43a2fb598d8b90e68a3fe49fce5b94e019d1",
+      "text_layer": true,
+      "group": "ltcprofiles",
+      "known_project": true
+    },
+    "locked241x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005847-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20D%20%28A122%20LTC%20A2%20junction%20plan%20and%20profiles%29_v2.0_clean.pdf",
+      "bytes": 31098157,
+      "total": 34,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "kind": "drawing",
+      "sha256": "70d5565487ae4ff0256fe535a5aa5bcf5f54f3a4bd76b1642c49d142d0962255",
+      "text_layer": true,
+      "group": "ltcprofiles",
+      "known_project": true
+    },
+    "locked241x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005849-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20E%20%28South%20portal%20and%20Tilbury%20plan%20and%20profiles%29_v5.0_clean.pdf",
+      "bytes": 20935508,
+      "total": 27,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "kind": "drawing",
+      "sha256": "7bd115b6345bcca268f74bc21b12e822c8578953aa007cdd423603653b3a51a4",
+      "text_layer": true,
+      "group": "ltcprofiles",
+      "known_project": true
+    },
+    "locked241x13": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005765-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20G%20%28A122%20LTC%20M25%20junction%20plan%20and%20profiles%29_v2.0_clean.pdf",
+      "bytes": 20476882,
+      "total": 34,
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "kind": "drawing",
+      "sha256": "e573fd094a46df43488ed1bcddd1800f9cf27aab3fc6ae72fac0e95118799fe4",
+      "text_layer": true,
+      "group": "ltcprofiles",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked263x8@17": {
+      "drawing_id_sha256": "520f93a7bd41df424baf7db6f919a6e4e8e33f91c19e365c444998190b9c8341",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bea0b2d177b87edc1b27b5c534f61a235b04e80dce0d9fff379e52bc95c38747",
+      "page_bytes": 23373549,
+      "pdf_sha256": "5ead364a21da65f07659fa263db05bf7b2f040674606d74c5e76da38980e058e",
+      "review_input": "mono",
+      "sheet_sha256": "2e366dae83475698e2619eb8ae94b94e5bab20793abb07455cc715d74131f291"
+    },
+    "locked263x8@18": {
+      "drawing_id_sha256": "953e9634c797c497b5e0d0751c1f8051e2b816f2a91fc316fb72977cb80fde30",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79017e99e4106d566975bcee5e08e4190cd1954256ef669d53b028629d26055c",
+      "sheet_sha256": "c9298fe41f22cfdc5baf72aa1a9b87f07a0c6924bbd7c2bfe51418fe59eee53c"
+    },
+    "locked263x8@19": {
+      "drawing_id_sha256": "ce80d36cdbba3241aa64f70b01bd2152025378707703735d23ceb3376f9a98da",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "004ac637766a44fd7892a7323d5068e7947eca13d1e7ee838d4826a8d5250816",
+      "sheet_sha256": "502bdecf4d0e227ff87263b7d35c65ab4399417dac61a40028cd95905867496f"
+    },
+    "locked263x8@20": {
+      "drawing_id_sha256": "62ef9736e04a8d09a3df959798da5652cff307d2382cf8e6ba230462df3ce7e6",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d3d5d90201ac58028444ff0c3113e5ea91688fc200d8a0b467529bb0e1302bd3",
+      "sheet_sha256": "9ab37de0fa75ee223d3a6f6c16a4ef695201945c8ff2a12d199b61d45debd80c"
+    },
+    "locked263x8@21": {
+      "drawing_id_sha256": "36cb6659115e825d8dc9a6ba38bf6e7d3aac811de92430ec411e343a8ef8899a",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7e4a0df12292604fe164a7963ac29fbad7685657b79f984ad258b771392aa1fe",
+      "sheet_sha256": "5dfb0c0cd9330b2d4a52e9cb7c789d0739160a87a6f6bb5f9bc2800c6825b503"
+    },
+    "locked263x8@22": {
+      "drawing_id_sha256": "119474f22412f9e3ebca4b089774f3b7fdd230d2b82ab6085cf9e7ff050aad8d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "47d8b3a173ff879289da09eff726dde64ce43538f52d2d66ac32b41e91cc4949",
+      "sheet_sha256": "b626dce2d202caafe6345535ea19c4d8c74be2a6e9b987487760944e066d8803"
+    },
+    "locked263x8@23": {
+      "drawing_id_sha256": "0eb671e8898bcbf74546665f07081164b63c98b884398999dd4041a00fa43118",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8de112cfd75682f7b6f6f3fedc962727069c9cc204d57e4193e1c61dfde13b08",
+      "sheet_sha256": "53d20f3d8a11d959b5689b9fbbd621c708cfce199221d3f5b58c2944eb320c9b"
+    },
+    "locked263x8@24": {
+      "drawing_id_sha256": "9c9bfb70e8468974b94fe88343aee3eb9ea16596c64d7523acf83088d6b095be",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a1e1ef9792c687d5ee878b87a6a2927306abd8a8410f2747e707797c9a6880e2",
+      "sheet_sha256": "01dc375d8948b8dd218016b914dee70d2ba7f3682dfc6b43b4578617aa7f7194"
+    },
+    "locked263x8@25": {
+      "drawing_id_sha256": "1e6f7d436b21beff14af7ce2a5163457f817e8458862daf4b649e9d0683d43c8",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "75dc5a86e588e1fe32609c117f21fc13ae75c08e1f2e305ed3f2e8fb02832e4c",
+      "sheet_sha256": "811f4c3529df6ca8f593a1b283e2a7fa556b046ab0c2917e6bb1e86b50da8940"
+    },
+    "locked263x8@26": {
+      "drawing_id_sha256": "30b174b0465d4a2372b7911eda7917b8a4790b923f0ad05350de50f45db77dcd",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c800f7fc8e5d1c4d216aa91f3f0c422a12f79e8d23575e9082bd3940379eb80",
+      "sheet_sha256": "214ac90166f2633ebbeda5b50076567b23ebf47fbc8e658c79a50b6e7895b134"
+    },
+    "locked263x8@27": {
+      "drawing_id_sha256": "35373702a32a805baf0da20b3f678b0651c8ba31f49f76e5b590198d7c082223",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a780c43138f4e978353acf8840359fae09b8a44b34d2326188708cab16a56c17",
+      "sheet_sha256": "1257babebc858b1df7cc7c3728d4cc477eeef48971733f92367ced51b8ef9b94"
+    },
+    "locked263x8@28": {
+      "drawing_id_sha256": "beb5b3f57d007570ab6eda14f6571b94535afd0c9c80645511e5b4e5a6a58ad1",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "263e09aa0627e3d0af233a7600c6999f12b8505d96e12ee88c8bc109dbf460d2",
+      "sheet_sha256": "f57e2f1714c83fd379d07205a62e9de5f9ac4f27360912f0ef2768a610bfa7c9"
+    },
+    "locked263x8@29": {
+      "drawing_id_sha256": "1204c66e5ccef745b14afd7dd8d1c80b99d6c54f395607b15197299613ad4808",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ef04d77e46a58d9cbf8e51a92e72b97cf1f93141025747f9768bfebf6d8a29dd",
+      "sheet_sha256": "5a4dd6f650ea5a116980c904b8d1cd5436131550f415c697849210a40efbcbe0"
+    },
+    "locked263x8@30": {
+      "drawing_id_sha256": "279ea508fc34e082ff8a608bc5534a7118afd6fc37e9ab5334b1759f31e10fae",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1d259246634d31ed56c84681f6f565e61ca3092431dca593c92e6ce4c8ed81f5",
+      "sheet_sha256": "44a18050f9fe8bae39cbbf335c598ac60d3e93ba1bff75c305d3f3b688d9aff4"
+    },
+    "locked263x8@31": {
+      "drawing_id_sha256": "c8418c76679f066ba331717b6cf9cb517d16c1f27982cc1acf7b4e5aa72a5882",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3c0a03442ffc4f7a063c23e06b7150d7c3517f9e5adeb2041ab821a6a8c7f781",
+      "sheet_sha256": "e2171e660008fe31ca6277768ac3e2726181409ddcf0e571161e9de6ba6129db"
+    },
+    "locked241x3@17": {
+      "drawing_id_sha256": "40db442a35dc4f6709494e344dbc19f8914aaabff914ad5648c88d55ead3e846",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6ec74c3a6b541232740487fcb59cb57e496d29e6b73df1d939415f2d2db97072",
+      "page_bytes": 12847665,
+      "pdf_sha256": "695422b8a545ba3e68a658b8abe8dbbc265198816a6e141f5ee22b9928a991cf",
+      "review_input": "mono",
+      "sheet_sha256": "1d45dfa496113c4ec147717a34122a767a609123352fc255915bdbb9fc0cb658"
+    },
+    "locked241x3@18": {
+      "drawing_id_sha256": "8ce46b38906770c056d0a52ad4138426c339171d7dc8eb5a28e50905cddef473",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "db96838ce81caaaeac7bbc64255b59f5560c76ed47fdad178c743dba3f3a255b",
+      "sheet_sha256": "35585f58313568ae6cb53694b241aeaf59c660f0892601e32ccde583946b4fe4"
+    },
+    "locked241x3@19": {
+      "drawing_id_sha256": "6905ae023047ada9a6fa7d7a7e87f88d9b7c48f05f66dc4402033a7df13e7370",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bb2b678546d7a21517e776ad32082716702106f0e490fd344e227f351c177985",
+      "sheet_sha256": "266f526002953cf547c6ff2f36f30345d06530abf594d87b5adcb1acaef331c6"
+    },
+    "locked241x3@20": {
+      "drawing_id_sha256": "60873b5dd34b4068809b99a6a495f999b821c591f5e3ea8b7bda6b86e727a043",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. The number visible in the title box differs from the PDF text. Use the visible number.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e2bbba3d4a5bc75311c3c65ece5435628e62eaf50609047b08d2231c838ec378",
+      "sheet_sha256": "e9eeddb9587a1afd19d08cda232ec31454fbeed981fcc0ff550bb038882802f9"
+    },
+    "locked241x3@21": {
+      "drawing_id_sha256": "af585612c773d04a7d50fee2b16f88f5caaea0d7f809653488152f8b13400ce9",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "068206040beb068da39fefdbd8663ecb0d1d7275762b1e021e06a17f68f5ba82",
+      "sheet_sha256": "33bb975cbb09fb15642aea17da94be88525c0de4ff253dbe8e43702940f2b0e7"
+    },
+    "locked241x3@22": {
+      "drawing_id_sha256": "7aa28aed9f59d5336ed2b6411196f8eb86e271763b58a879af506ba2f197e0ed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1a3c0cb3c15552eba021ee381b9414aaa8f493087f735ec6d9e5bfa524561856",
+      "sheet_sha256": "0d3571146560523f919eb997089a8e66c811ee4d786cac875f5a4b3ce2686c65"
+    },
+    "locked241x3@23": {
+      "drawing_id_sha256": "ff9f4b209e628840b93d9eb5cc14a2eacc513cb498711002974cead5fc698328",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f8179f7bf0771064b359b7c825c17dc67a69baea32749fdc2bb93691138475c3",
+      "sheet_sha256": "518ccdd4295da77f3eac0cc3770b2d9bd156b2bb6198fb3c25008adb5830a5d1"
+    },
+    "locked241x3@24": {
+      "drawing_id_sha256": "865bba7aaa7e7b256b4d9eeb6cc964496f53da13da3b61054cbc3cbab09364f4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "065e89993669abfa88912b597ebb74ec99a4317318f2396755649b09d47d905a",
+      "page_bytes": 13200708,
+      "pdf_sha256": "ea45e507c262993669c4ad73b4e69aa95bb699944bf881d2a1c50d5ca66743fe",
+      "review_input": "mono",
+      "sheet_sha256": "e10eb9962d91c0ab65a2dfb88056fcf93a34d1d8be7d4c4614914d3f2bf55c2e"
+    },
+    "locked241x3@25": {
+      "drawing_id_sha256": "97150e819687732775d9f6ad7965585a7cc551bfc766de5244111fcde69aa406",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "15c8ef7b515bd81f4d37db248c33bbc374563de83a1464731804bdc3883575e8",
+      "sheet_sha256": "2b46086c68fe1ab363d2a2f1b6bbb89bad4b79ab5d20550b4324af7adf6f5827"
+    },
+    "locked241x3@26": {
+      "drawing_id_sha256": "eee68ad0f3c60ea43bf1ee9a023139601d1e93ba271c1a7e6967ecac6ba90a44",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cb7971126514d406bcced0951b686a41a6753dcf3293a9b9e275a4b55e9901ff",
+      "sheet_sha256": "e75a8ebece8d68a7bb17441654beb1022e3d0e6f691661d287a7535936c4b0e5"
+    },
+    "locked241x3@27": {
+      "drawing_id_sha256": "9a25bae7eba3d4ebc6a173a2dc162abd083df0283caa6777a66cd6a1c95d2250",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "972d9778a3433d46e988f4e0adf5633738da70f82f870d54b7c33a0f08f40365",
+      "sheet_sha256": "d125c8e5599ff8e38b8b65593cbc5fe5bfe0b1a657c5015f79d5af5e4ccca676"
+    },
+    "locked241x3@28": {
+      "drawing_id_sha256": "cf6fc394aa2e9cd3a1f7b0cc6d1b95d2e916a1525e6031bff94218d258374efd",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0fc81a282edd918d0ef1c8787f727cd0e31a94ed738814dd51c6a8057de94545",
+      "sheet_sha256": "622fb8c6db5a1ace122f38effa6b22722a7371c70b2f30897c0232dffed13029"
+    },
+    "locked241x4@17": {
+      "drawing_id_sha256": "5b7219e6cb5509082e603dd3ab5bd3393e661358158aedb93c8fac353b4c1830",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5856674fca5f43f24f553137d5d88d0acba0b9315345215be406f0aa9a2b2296",
+      "page_bytes": 10609375,
+      "pdf_sha256": "80b308e9a5b1510270e382464bc248ce52d203e90beadb6dbf476338b8c38d6d",
+      "review_input": "mono",
+      "sheet_sha256": "894be01f710dbdc9eaf7d419aba96e14b80167130bde6f4fc722452553e3b26d"
+    },
+    "locked241x4@18": {
+      "drawing_id_sha256": "c1669790194d73306272b23e968fd5d8966610995b950034ec8a77af60da2383",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "692dfa07aa8a4177bdbf1f81aa2ce1eb1ba597a6304193322c31111a9f181061",
+      "sheet_sha256": "847b333ddd88a57a95ab48e061cb83de7861026459a34ddb36f0cc07323d91a1"
+    },
+    "locked241x4@19": {
+      "drawing_id_sha256": "2bb4a6fa1aa51ab90e03d748a6a233771977e3fe63aa85d1a0107d8be8c78350",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b6777ef5fdf80664c00568bcb72c4b7dc8f886d9d6a84ad4e120ca433e8b4eae",
+      "sheet_sha256": "8783a5aa1999dee970ca198322bbde5be7f4b5a4d347b31e3a1a1d5f4fb62056"
+    },
+    "locked241x4@20": {
+      "drawing_id_sha256": "ef0b242c73c2e6a5f9e0b268b900ed65f68924c5da3f913211082e85037132d7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "44e74ad36468ea347a9243fe97d8661f71aa6cdb897cb1e793702d5b5386a1b5",
+      "sheet_sha256": "371d2061a2344bc1cca43dd47166891b5d8bf30a3b38cf5ae987e1fa2fa5d4d2"
+    },
+    "locked241x4@21": {
+      "drawing_id_sha256": "0de027b19a7a2d83ee25d026d09da01d82e06e5536558bd340b982bd1441c337",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "66beccefd4b699d7f73c397fedfad67150582a5fe98dd403628d3186f0a66841",
+      "sheet_sha256": "b64bf87072fdb7be6f10532263f0448ce11e32bb2f37a57f8c116bd46b8572d1"
+    },
+    "locked241x4@22": {
+      "drawing_id_sha256": "dad509321fed044e9e38103ff7a73513bcbf60edf049b6ace598708219b7c52f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "48eca714358fe55421b3bf5621a7f3d1de6bec52be054530071130c60c912700",
+      "sheet_sha256": "34a5b507eb08dc4831b955e112319cf299318dfe80612df163be39676bb20d2d"
+    },
+    "locked241x4@23": {
+      "drawing_id_sha256": "fae9f8a3e189c2eb053b1eae391d04a4f388519045f1e6c5dd1fabac96c5563a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9e91878e593f83963076351cee25db1b0b6aabedefff9c2b0e7e27a577d8e8d6",
+      "sheet_sha256": "a7ad58cd6410d74db647f151692e9b660e1a6d12fbefa10a557d5f8875d3aa80"
+    },
+    "locked241x4@24": {
+      "drawing_id_sha256": "29d439e1013a8402202caad04272c4668451f48c37355c4e6dbf9068dd464c52",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "22a2a15ef4c1786b3db879a4499b3dfe2df28ce283043a400ecca76ac61172f2",
+      "sheet_sha256": "85eeeeba39b20526fd711075355107c1c61eb89623117aca32f48dff64810a50"
+    },
+    "locked241x4@25": {
+      "drawing_id_sha256": "7d7d7b22da015685f0d59de2703fcbb482dc5388010f8479a3e844d409062bed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "33e8f28b69ab39710e33a154802f20fd1c7fbad288dbf933c8217cad87975a56",
+      "sheet_sha256": "661715e4f5cb7b567f5db8596dd3b881a37d993f160f85353ef4863c682e9ec8"
+    },
+    "locked241x4@26": {
+      "drawing_id_sha256": "4eaf872f2dcfbcb08b4ad3446477ff3c3a207b42bb2475e091d14624216e9bf0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "26bbcbd051fc485e0b7fdd9590576cc01152a11d3cb195d5546a911f39d101eb",
+      "sheet_sha256": "72b2aa0f99dda8db227234d5506c824b2f34014b3474b97cfb7b5c3b374b4022"
+    },
+    "locked241x4@27": {
+      "drawing_id_sha256": "03d672334368dd768845fb52d636d7d2acad8ad843c9a9a2e00099e40fd8f9ca",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f689fcf64dc728e22afa27a339867467d7f105f6969d2af26c33af2e05f25fa8",
+      "sheet_sha256": "c6a4a5d7b7a85377377fdb6cbafcebba1e4487e7f672441d1428490437505134"
+    },
+    "locked241x4@28": {
+      "drawing_id_sha256": "19be31aad6b81a9616be9c3cc400f402d4f90220253d3b782da68b4b4d7a91c0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5e382d6da029526d98dcdc7efe0db10f0b4c43fe1a80748205ec914f94ec8751",
+      "sheet_sha256": "742c92bceb0d40b0ac66cfdcf501dd15507b7011f18d8b01411caf6764e08f64"
+    },
+    "locked241x4@29": {
+      "drawing_id_sha256": "96180af3a5bfc766dff6ec88a5d8ca4b29c119ed0e9c30635b48eaa27bac6db2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. The title box differs from the .dwg filename below it. Use the number in the box.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a0ca17a9f65143aa41839e89620a191d82e11e5e3c2595047b772096c2149063",
+      "sheet_sha256": "58684bf547aaa95666d30439bbe12f4557697acf453b4faa4821e69875e96134"
+    },
+    "locked241x4@30": {
+      "drawing_id_sha256": "c22f6f4899c6dc80e6c3a17ed8f5d6a8e1ad13d1d45ed05585439c97bf3e52c0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "03271c29305a0ac3dde073cc218eea5b86710864ec9b9bea101ca8a5bebe16d3",
+      "sheet_sha256": "d9722936e38b52b8b3560cdea25652920f19f9b12b97e362f2a3d1022a71f9b7"
+    },
+    "locked241x4@31": {
+      "drawing_id_sha256": "bf23da0675bbbf1475704334913790aedfaaec5b5536d45489344b63fa42756a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8dfac584114d43f34d6d9d34d0c585a72bc30be464ffcf4f073f288ca3a66bb4",
+      "sheet_sha256": "660895fd932bd8427cc3b68d51d71e10289c32bcf9b9163aade94b80a093baa4"
+    },
+    "locked241x4@32": {
+      "drawing_id_sha256": "f45bb3fa2b53169dfad8744fa57947ff35c95e2a4b26fc5c48bb884cb47bdda7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c7bb305e10f5695e1f4cd1a5d193b1b21285d361e949f0f19a186dfcd96f992",
+      "sheet_sha256": "bf226d02dda1796f3a36c2be5e1c929a8fb06df64f478aff9ebc885edaac866f"
+    },
+    "locked241x4@33": {
+      "drawing_id_sha256": "7aea6c75e7199ef951e60f0f758d8d00f1cc852c89a6fb0f4fbfd366345551b2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7392e08f6d104907248b9d7bf83f17abde2e740ca7986fdeb99bb07a6908bda8",
+      "sheet_sha256": "246cafc7d10b69753043c438a3f11f9fe9d2a1651ca1e8c36395020c7fd1d539"
+    },
+    "locked241x5@17": {
+      "drawing_id_sha256": "40a2529cf5ad4686b2d7a0664c8fed53503c2c4c659d2d7e6b1e0d3db438cce6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "319bb03e81e1b599942d4a2de0b88fc6a7a2196e6b7241a08ebe96a5c33c0e60",
+      "page_bytes": 5244501,
+      "pdf_sha256": "b1fb76b27ca3b5eb92d42b3e2b0b3cbd5424d81b8f09715a479a57f2bd00a279",
+      "review_input": "mono",
+      "sheet_sha256": "a9d77026443f60f80eaa97c70d41bbff31aae9a36688cd70f31e531caeec98f2"
+    },
+    "locked241x5@18": {
+      "drawing_id_sha256": "1552f5c1080ca80d5026ac2da20372f4c2ef303745d4eafa0add63bfc461e50d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "48ca542fc5791dc9ddbb6ad82b504700bb962f49209f55fdbecc4883432689e5",
+      "sheet_sha256": "9d7bdbf51a85d745757b10ea2769d8d024da06ce5c6aaeb5e44ac3e8f97f9a8f"
+    },
+    "locked241x5@19": {
+      "drawing_id_sha256": "88a68562ab5b54c31a5fe7d8f422d030d2b53992504b03f0b92c35277c4f82f4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "beb44100e2eec13ba49c027d4f81999aef65665250d365797f039b4068df9ce2",
+      "sheet_sha256": "8c97251ae9397eef599db5574600f0a06ad8f4cafa0b6db6fbeb8a5976f0dcd4"
+    },
+    "locked241x5@20": {
+      "drawing_id_sha256": "68aecfd491f67a903cbaa78d4655cc551838edc8cc57412ec063fdd56f1a47e5",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "95b1ed4b7e4e548b1e7bb7f662ec611b684e7df1aa3643085e464de46d3e6eab",
+      "page_bytes": 7090559,
+      "pdf_sha256": "b2eb7bc57c45aadd1a2b8f746cf0d5bdd87c4be2424e15b0808c756d513c47bb",
+      "review_input": "mono",
+      "sheet_sha256": "fe7ca568209d75bb8f9e68066cab54d37083dc3e46e5e3fd58817417cca469ab"
+    },
+    "locked241x5@21": {
+      "drawing_id_sha256": "83f3e2e1aead4c0909e2258da5b7d02d2faf87c0ee8af7d622f81f4f44d35976",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "39e24b256fb3be93db40328ff2b8cd8607f0bd746ce6fd3c1e2366a789b47a65",
+      "sheet_sha256": "267fec8c6dbb4d9de7d19c92a8636e76a62ab24e598c118326f53dd392dcd84f"
+    },
+    "locked241x5@22": {
+      "drawing_id_sha256": "35514ddbc2c49e970d239e0398dd7054dcfe4419f874edf911e3b5dcac2f0e1b",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f8e8b7fc60235e304f3572d843941a68de2d0ea31537dfe1651962745ee44be0",
+      "sheet_sha256": "795e11b94ecfe3f8085de35ba006fcef28a7f87d867f1155b589dd0c2426396d"
+    },
+    "locked241x5@23": {
+      "drawing_id_sha256": "dbf79f2c72b5c4d302de85980e2d7fccea78ded90a55ac5a62d48735abc5f350",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "63b4e0f6216b664e4c83944669c12afb380837bec89905a4abe6225586a4017b",
+      "sheet_sha256": "5eb850a55b5a8898dedd4e7e46352fea4f90958fb5a7e96982a029d345967e12"
+    },
+    "locked241x5@24": {
+      "drawing_id_sha256": "998dcc096412dd1872aa7f833d447ef7c24740769119e999970209a62cd3d30b",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2816897bc2dc87db34033a71ce8282c282184c93f03d7bd0ee67cb3727c13494",
+      "sheet_sha256": "1f3577ed78379ca2d9ce6743ed06a31f2302a69e86683725551aba6b5b073267"
+    },
+    "locked241x5@25": {
+      "drawing_id_sha256": "497116f4df9b46024927206d73c50aa49b72fcf7834c240df40ff86ee0c7dc4f",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c8d5efe4ba5b1ac68e08e70871d01796e9666889faa95b96bc19f745fe223c2e",
+      "sheet_sha256": "6b0d1ba337035d4a2743cff788e5af021043bf29ed2c4e7490b4a1e4095a3991"
+    },
+    "locked241x5@26": {
+      "drawing_id_sha256": "c858815b2b56d5cad71e2a9e1acb053df9344a723b8d33d670f618b41a86a0c8",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f0e5f3a30339e72c2bc115c6d7c916031b59ad55bf8b2e243bbb64b41d4a6246",
+      "sheet_sha256": "544826e1b0133f49b11b660df9dfa0a7ca5e789d9a1aea7b11504588f40172bd"
+    },
+    "locked241x13@17": {
+      "drawing_id_sha256": "07cbc53d8b6bef61093317b272515f5118628c0688fd72d9ab1e930e2fb4fc77",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a21dce046ab508be7c7ad511905140c6e39264bb610280fe74bbf800dd8fac29",
+      "page_bytes": 9819397,
+      "pdf_sha256": "9341e93a6a69f6c4573d50db51b7648b1a40a889977ffa58b591b682ee62d88a",
+      "review_input": "mono",
+      "sheet_sha256": "ee24260ef8d3bc502fc3d3cda1f57dcd6baac1ab58d63592d34e69fa4fe97b79"
+    },
+    "locked241x13@18": {
+      "drawing_id_sha256": "2e72f14648d0b311f0f8a9b0297ad6879ef79df9b34b0557dee751e00071173d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffef8ca684004af2d788038c5059d31bc59f2e3b0904a3fe45faee3ba77f31c5",
+      "sheet_sha256": "a41452526ff3a3f2d60994cb32ef43cfd805498c475e58cdcc2d04d488218568"
+    },
+    "locked241x13@19": {
+      "drawing_id_sha256": "94b39d086ecc498b2e5699ca6def91f36a9b7f047e42db17225734b7222b5fa1",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b90caad1c2ecc3e9e9842ea197d517a1f147325cefd8229e2d1081b91908075a",
+      "sheet_sha256": "eb345a3365f069fc47cd69c31867a85d9cb69ecf459ee8f543233841c4746f54"
+    },
+    "locked241x13@20": {
+      "drawing_id_sha256": "71c10ead1129bcfdea61ae9bd1c00172325ba03147346389801bdb22c3f35bd0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bebbc877aeda5b4dec960b2a6844f6ba577fecdbac9b837a368b2a39656392bc",
+      "sheet_sha256": "3c2bd86721f51603946e8f6176a42b4d22ef308a81574b282760caef0c0e2a31"
+    },
+    "locked241x13@21": {
+      "drawing_id_sha256": "b4b8686534b3131d7cf79c584d83412d7f5b538808687bb7d716e3586ae5d28c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "03fcf84f728b367f91260a8871983c25be0db1656d4f6d3dd37d4e1ba8e0c9c0",
+      "sheet_sha256": "d31398282c6f31dbdea5fb26dd92dce56b059840f20ee4f6ddaea7a189d20bd3"
+    },
+    "locked241x13@22": {
+      "drawing_id_sha256": "c9bb3372d11bf19e99c2d132361d5bb4ff0da2502ba26c9906dc422b472d8ddf",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b72d21bd4654c5b4e020c9b1e5898f7f95a020fba4bbce5e69df2c23053e1cdd",
+      "sheet_sha256": "2f5f11fa14bbdaed980e4e4d32079e59383c3b5ac926cafea23042cdd5e4917f"
+    },
+    "locked241x13@23": {
+      "drawing_id_sha256": "f47c8c35facbf1d1e853b31bd147ac94572deb7be2735273759c404d5e9e050f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3f294001ac73762b6f53d57c3b3eb2e2640181552b62bfe626bb4996a331965d",
+      "sheet_sha256": "6d619ffcdb5455bb720f300f0520a8e576f1aa427c7d76e0cb4cb61f906a8c86"
+    },
+    "locked241x13@24": {
+      "drawing_id_sha256": "155f5c48bdf2ab7da3f49ec074d87e6635321c33e7da287461090ebbe47be80e",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bf5b4303e85d447d5d27b436dd8667823c72de2e2c4465b6c7d27ce3117f5a7f",
+      "sheet_sha256": "564d5fc60624561254ce02f7ae99bf21c5ee8b1843b134c756ecbbc1a40a3ffa"
+    },
+    "locked241x13@25": {
+      "drawing_id_sha256": "9f134e02d8f3bb24af5d9f30f8d02a289962d2917a69b1db40bddb9aba069e54",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d83e327b2686559ba9bd8bc022bdcfa71cebf5aa0b266345e73b5d989c89cd57",
+      "sheet_sha256": "691232e24f200c930addb19814357b26d10ba149d85b62eac0afdab6cea2bf44"
+    },
+    "locked241x13@26": {
+      "drawing_id_sha256": "9432ed37ed1ed2247b422723163df6b5d552b7224859c5f50a027f5afd037561",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c2697774f2d7abab3770041f69462bd5b64ba2e52f5c89d14f54be556d61817",
+      "sheet_sha256": "3394da9d66c7ef1c84ad46d37fc7a046c176fbc14e18712f8a16538820f5ce79"
+    },
+    "locked241x13@27": {
+      "drawing_id_sha256": "1fe9bf15d3947ff66904615ef35e7a7699d14532a7cbf58a9f6f330ed87a49cc",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9d44940b0d32ba0b7b139133567d274dfc04951b555c3d4577677ba3fc62ba92",
+      "sheet_sha256": "7ed848bd38e78f78d883d19b350821115d93d85cedc8f06805215d62b748b7cd"
+    },
+    "locked241x13@28": {
+      "drawing_id_sha256": "5b983c12b6c1fa29e356e90146ba2949ef9d0640a5e86c7a14502a5153a5891e",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d2719b939e05a8c8a8a46eee302e71f92d9074c088732e55c27e445384bcdcaf",
+      "sheet_sha256": "c58d18627817ec000d6e873f9459e3ca88859c201feb655e54474227bf1c8fc9"
+    },
+    "locked241x13@29": {
+      "drawing_id_sha256": "71c28434161c96d867fed87f86f4b2f8d74b74d15b8b61d6053f3109dd894c35",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "defbd18f2404f301b1b83f213ee13b5d1c4e6612352158c6ac07ce20e3b248dc",
+      "sheet_sha256": "c6787b0c4504d72a0827229c0b905690d4308a03c66cf1de7d4f5787c6315e06"
+    },
+    "locked241x13@30": {
+      "drawing_id_sha256": "94b7759d9d8ebbe05e5515cfa82f75bc3c0b67186d92dd2d89b7455d87af65d6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0f8f974fe3142d1e35e0ec9c338efe4846a449cd3684bd0867ba4fb5bde430a2",
+      "sheet_sha256": "07ba45b22410e780221472108b8741c7d6f9fcb41f3653a794f9e8ec8f36af1b"
+    },
+    "locked241x13@31": {
+      "drawing_id_sha256": "e345dd3f0610f91c44aff05846fc9918b0d1dae59d3873346b1091c63aaf8f9f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a5a0226fb6b54e1bde37e3ac74eb44ce883580e3358d20d91e422191f0258138",
+      "sheet_sha256": "caa7cedc9257c9221f3bf3be181980e3071fd1b908b84ad1548f82d720ee509c"
+    },
+    "locked241x13@32": {
+      "drawing_id_sha256": "9c04e963d55a88ba73f362451b89d556442703a9998cf875f1fc8c8fa27d115b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b951c9ea6e4a20393fa87ae41802dfa27406772cf1748cb8f3ca633ead5bdd6a",
+      "sheet_sha256": "b6fccb9802c4239992248f81c1663d118a3501dbc122ed1a50bc2ef1c3f7deeb"
+    },
+    "locked241x13@33": {
+      "drawing_id_sha256": "270ba5c375668835ce6177fc34396c60eba5586bfe005424b75b6a4ec7042eb8",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing plans and profiles. Score the printed Drawing Number and Revision cells. Exclude spot levels, scales and profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "81362aa90ec9e9029201f8f9c0924881ccd3c3e742854d1bf4479569db9701b3",
+      "sheet_sha256": "fa7fd32342656c6da152f008ae19a4ef11396ecc82889b7e4912e23fff6d9863"
+    }
+  }
+}

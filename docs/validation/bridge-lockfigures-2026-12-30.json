@@ -1,0 +1,747 @@
+{
+  "files": {
+    "locked286x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010025-000211-6-2_ES-Figure_2.2_PlanAndProfile.pdf",
+      "bytes": 15120498,
+      "total": 25,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "kind": "drawing",
+      "sha256": "ee99cf0ba8283777c95bee5a86523a016e9869db3508bbf8c0acebbb34c622ce",
+      "text_layer": true,
+      "group": "a303profiles",
+      "known_project": true
+    },
+    "TR010025-000163": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010025-000163-2-8-EngineeringSections_CrossSections.pdf",
+      "bytes": 11219099,
+      "total": 14,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "eaa195cdf550b90e0ee3726e3019b3489b4dd5db132aa12c2a2188f350138a82",
+      "text_layer": true,
+      "group": "a303sections",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked286x1@1": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b51dec6baf15ce8ac109787843e4f4819699fe0b9b3bd12f01be5769252ca20d",
+      "page_bytes": 5989243,
+      "pdf_sha256": "6b0f76e27da4ba34d85f12f1eb9a89867bac3410593f2987559587e1284c06c3",
+      "review_input": "mono",
+      "sheet_sha256": "60469d4f4052f92ea46da68e50b87524dd49e6c902bd4e8b7777b3fb32836706"
+    },
+    "locked286x1@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "137f63f777119332a44b5e431be8ce8afc25ca357816d45774f5de7a3410395d",
+      "sheet_sha256": "c91e361860cdea1461216d8a91aa3985886aea33172ce33e68394f337703788d"
+    },
+    "locked286x1@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4562f14efb292c9c271463903c34fdb507059bb394138ff6ac7e6e6a028da8e4",
+      "sheet_sha256": "4b8e1c10c277297dda9b158192347e1380fee5b947c34977b3c671f362a741bc"
+    },
+    "locked286x1@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "6450",
+          "centre": [
+            476,
+            599
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            785,
+            665
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "00dce36badffb79bdc9f05d7a97034c7f633f9f7ecc11a5cb801bcb383f59c22",
+      "sheet_sha256": "9f1db3d0bcf41b03b032a3a5df088e6291035e7425185a4998c000bbd7744bf0"
+    },
+    "locked286x1@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "6450",
+          "centre": [
+            667,
+            610
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            237,
+            635
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6ddbc99b6ea0e8ab5318c3e2ba36cfe91f4b86553d69afecf3b102afe341fe72",
+      "sheet_sha256": "70c808754d72919e3b06d4233a3c93867e2cae6e9a1d6a6fde9b31b36dfd7123"
+    },
+    "locked286x1@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            435,
+            614
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            694,
+            625
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            841,
+            642
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "acd9cdbc41bb1b80466a3d59f49b214abd427fe402c2243ff64ef568233290f8",
+      "sheet_sha256": "73f9d2bc917b148269c761e9da1014f0a194c62f810c519ff78db43e58704795"
+    },
+    "locked286x1@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            338,
+            594
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "470b8aa6fb800e37af73264aaecffe3c3b9c008b397eaf0be92898e8f28cdd3d",
+      "sheet_sha256": "2e76c3848fcbe022d93eceb6dde578990bc5c45ce025afd26cf26d6e2f900ffc"
+    },
+    "locked286x1@8": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8679e6d7fb09a4345efd9e5b44b5b86b574bf32eb6babca5b228ab24b99a0ec",
+      "sheet_sha256": "8160fb14c3cbae4240c4c8a89a8054102b985709a34da84b88b65a2b5ee46a17"
+    },
+    "locked286x1@9": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            557,
+            614
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "69dd3f39f7f18b2c4649febbb9bf1ba095354166b78babe6ccdef1fcddfa6824",
+      "sheet_sha256": "f8e6d40448feb5f309545c2b8a4da368bb35ae651f7c313bdd9f3ca66768a828"
+    },
+    "locked286x1@10": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            484,
+            589
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5350",
+          "centre": [
+            362,
+            591
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "78333ad864a755c106b57fc35efbf422de70ee44cea9f607141c55b342c76550",
+      "sheet_sha256": "a29349ea5c53f267781b3e566a8a261f9898e4059f1226c0a880e292dda94bd0"
+    },
+    "locked286x1@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "39604e15082fe74a832feb320f4604113033e26575f9b47e39a6e581388c7785",
+      "sheet_sha256": "c25518da5839d5cb88a82d078d5adb932d760eea181df8f87aff4b7f54e92cce"
+    },
+    "locked286x1@12": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1137fd7b7fc5895a872023a06c65bb67b027c8aa59ad1dbc7c13731d3b46a1bf",
+      "sheet_sha256": "56ae9231508b96e86bdc8a1d646eac24d6ab727c103d47968fa47207b9c058c5"
+    },
+    "locked286x1@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a728cc0c84577cde550e1cafd4b0f65b9faa0db34e360223ad6ff38c58d7027c",
+      "sheet_sha256": "72ed17359816d058afbe4426ae442b3d94fcde2dcfdcfda1e16e6f3dd14eeecc"
+    },
+    "locked286x1@14": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "60a8de94a91bd63287b836ad85f38ef782a7d8fa8560ef8145063c6f3eb24f6b",
+      "sheet_sha256": "683334dd0d7d33fbdaf9440a5e20e628d69034becdeede84b7c680af3fea1a74"
+    },
+    "locked286x1@15": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e3d7b2a605c6f6f2d49eef19c0dbebac03c0c6c530bcdb8d9dc3e3050fe5e22d",
+      "sheet_sha256": "9b6a1ef585c8eb113e4fb159ba2ed4c9b6d8e2d8bd0205f9d41641bd7123d2cb"
+    },
+    "locked286x1@16": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels. Sheet marked unused.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "08f86037e1b35cf607bf92866dc0643844733c077d0e9b1b688be897412828e6",
+      "sheet_sha256": "3a0a3205c665d2d06246a981a0349eee6ebcfad350d0d23dfb7dae71b76b4918"
+    },
+    "locked286x1@17": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "52a2d31dec91707c959226161b9eed3680af8a293d459d00209623c45956676e",
+      "sheet_sha256": "7f8c06b08e96ae2c4a3813d2a65babcc4b2d1c12448913564e65ab94fd8792c3"
+    },
+    "locked286x1@18": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "285c31aa3bdaf584709439c856c4afdd4f9cc0a445358ffa52d1d860ace0c2ca",
+      "sheet_sha256": "195cfe40ad67df58b4debb82013ec32d502836ada824f359a9c407d1ee091e59"
+    },
+    "locked286x1@19": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d763e44457898288e5b35d1d58d22086b3098a476e299e64bf8e83620935eec7",
+      "sheet_sha256": "cf2dbc6be4b4bc5b2a83bef2732e743138d883a957437abb7f04005792bb8e77"
+    },
+    "locked286x1@20": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "876926ef62a1bd5be9230d327041bf6480ac7fbd5ffc02aaca5f686210044847",
+      "sheet_sha256": "ded559dc859cf2bff316bcdf8c9fbde07b43e16ae4478f7753ef3a99750b916c"
+    },
+    "locked286x1@21": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e35ee8527f8d52a8685459930fe1830c3f61233fe5ad7ed040cff05bf5e57cdd",
+      "sheet_sha256": "49c3b0c88f1cd41f34f86748e7a2a9bbe689dbd28410688fc89e5c6352868fa4"
+    },
+    "locked286x1@22": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "709f695e25874a926d7329d6141864565ade76b64bea521037a091cb97209fad",
+      "sheet_sha256": "67af79c9af6936d1cb76edf01f96ba4c88cf1d7752a81afe261c7aa778135ac7"
+    },
+    "locked286x1@23": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ecaff3e32f69a487a56c082f0bdd56d60682fbc14bbadae7a69527fa45df937",
+      "sheet_sha256": "74d9f7ab6afaf2a630ec64e318a108614c3cddeeae3d17ce5186773d693c8d14"
+    },
+    "locked286x1@24": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c0c1e5d6fb93674c3b285ebeed43070f0aea088a3397047c5ab769ac3b1230b5",
+      "sheet_sha256": "316cd3fd61a8cfe115a7e96ac9c18bb6eada7826a2ccd7aeae6c0217dad6f172"
+    },
+    "locked286x1@25": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Figure 2.2. Application Document Number 2.7 is shared across sheets. No Drawing Number field. Score Rev and annotated headrooms. Exclude levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f44abb861200cca9c2775973ef62219d6ef5e2b4ace11afb36a9ddf9ccfc6042",
+      "sheet_sha256": "df0e2bdd270a6e5cd199650b7116c63cb4ba71da9bf96b76567ef6b7aa97c38c"
+    },
+    "TR010025-000163@2": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "596a2bf10b70edd9e06a1bf7fb9ee1d74428f6488ffdf8da2acf35ff1dedaca1",
+      "page_bytes": 5727771,
+      "pdf_sha256": "33a8df3a5c0f40581af4a82a91372d60323e95066998544d93498781d9cbb1af",
+      "review_input": "mono",
+      "sheet_sha256": "0f1128a0cb4645bde56b45504f53bee8117b6e0aab31166de0d8d9d5e276e3e7"
+    },
+    "TR010025-000163@3": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d09c684d4149a8b050b2762bd2ec811a0690277a586633ee8426adecb119699e",
+      "sheet_sha256": "7757a1ab16f8034f9d13055b1100906136ebd4a0a63d3c9545bdee8f3ff4c5ea"
+    },
+    "TR010025-000163@4": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9898d4790dd1cd016f9c879b7ea44a966b40c25f3f4ed27bd9e3b9c8a3758700",
+      "sheet_sha256": "1fc4c12b2ece7544247f0210daa083a1b85ad05ebeeb110f8256acc01a2619d4"
+    },
+    "TR010025-000163@5": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7f4f9dbbf7926858a1584a7c1fe7b13c7b88aa2d5b51afb022868e98a1139668",
+      "sheet_sha256": "10e3824badeec5c397378b13f7a96b5b6a45dea9bca2ce809f854e0f64e23681"
+    },
+    "TR010025-000163@6": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1eb51f734e1b094d1055c43b168c9530a188a62928b643d135be10d02d3f3d05",
+      "sheet_sha256": "0a830f3301fbb7371cc586cd58268b680b1f3b0fa7e4be65ab1888adc704fbe3"
+    },
+    "TR010025-000163@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "884b50f99d2cac39561a78484e297b9a883eaa9a841d5a0d6dd8441688695861",
+      "sheet_sha256": "fc836fcbc5f398ea38a3cfa634e3cab8bddea9f471b39ce25026eab32d8038c5"
+    },
+    "TR010025-000163@8": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fad472933f7c552d01719be52d76cbfbf096f63524426761e21ab872f42f6a85",
+      "sheet_sha256": "45aad256fcaf01f265dfa80ac01278ac724946425000fea3a421b34da48e95ef"
+    },
+    "TR010025-000163@9": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "db8d444ae3ef6b2e2b18ee3516ad10847c0c7909f045c9e0dccc536d76d4d0b9",
+      "sheet_sha256": "a6b5f1f1c3f1a141dc3348f702c868f68fda7a11aa3fd932c2bea909558234f8"
+    },
+    "TR010025-000163@10": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "732c333e6f3108df74107b283d366137cce028d1601b50dfc15a7f12deb95b9d",
+      "sheet_sha256": "afbc0e96a0a8e0cdd9cc3e27d4b6cb3f9a15dc81a94562cf3fdce1945138526e"
+    },
+    "TR010025-000163@11": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a60cdec976545f5ca74da03f5335f27e8df1c02b4a6f6801e8e7a5c4270b76b4",
+      "sheet_sha256": "ddcc4915191246e544d4f4803524815154ae45b456b8834e5364fe315478ea1f"
+    },
+    "TR010025-000163@12": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e35d75a4c3905fe254e74557549aa9c61e715a48b0b32ae00d047a97a804220a",
+      "sheet_sha256": "815b00319c66e7105a297b582d924f0df65dfe6a03282d85a141e2c0b52140ca"
+    },
+    "TR010025-000163@13": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6532473ab20e77bbcb2502985d17563ab46bf880d8cdeb36c3b08362ef1c82d7",
+      "sheet_sha256": "fd5fb2367e63baec7214f667b5f4e0c7edee777dc9b47f812ff2636703d7b0eb"
+    },
+    "TR010025-000163@14": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "1500",
+          "centre": [
+            453,
+            468
+          ]
+        }
+      ],
+      "note": "A303 Amesbury. Application Document Number 2.8 is shared across sheets. No Drawing Number field. Score Rev. Exclude levels, scales and arrows without numeric widths. Minimum cable clearance to river bed.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3ba41b1cd192f5b2eb8ec4f61be58bd9da43ce67f72af4d942653d1303ea5742",
+      "sheet_sha256": "0a6dc22d9fd652bf88d4b968352578ee5b7df6dddcd29716fa34543fe88d9ba3"
+    }
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "files": {
+    "TR010024-000102": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010024-000102-TR010024_APP_2.6%20-%20Engineering%20Drawings%20and%20Sections.pdf",
+      "bytes": 4802250,
+      "total": 17,
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17
+      ],
+      "kind": "drawing",
+      "sha256": "406d3af1a456e86ff6e1f9326eff74f0162bef18e98b4f7c54297a18f73b6c7e",
+      "text_layer": true,
+      "group": "a19",
+      "known_project": true
+    },
+    "locked301x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002556-HE615322-KIE-HAC-002_AL_SCHEM-DR-CH-101001.pdf",
+      "bytes": 3023126,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "af633d8db3d6a118a3dcba4e84b852a851ce4f0b9799cd0fd9ac8d7289e9031e",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002558-HE615323-JAC-HAC-03A_AL_SCHEM-DR-CH-201001.pdf",
+      "bytes": 1190664,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "e8d5275fe67f67271972949206376fefad49bb3c7d53e01727f009772e5af920",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002559-HE615323-JAC-HAC-03A_AL_SCHEM-DR-CH-201101.pdf",
+      "bytes": 1010297,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "942db5a7262a16ed710813eeb400c9e7d9a2a89d2025e453d880ac941b68ceac",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002565-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301002_P02.pdf",
+      "bytes": 1319100,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "82d9a34e8309babbee1f4ceee56face13da4fdc42467cc061dca507f47190d5d",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002570-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301011_P02.pdf",
+      "bytes": 1544914,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2e76afe1c6be2698e1a8b457678b287384a09b7f8f326a0e9cb36f446f48d929",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002571-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301012_P02.pdf",
+      "bytes": 1235406,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "51d29ca954530cadd69ab0a27ce600bae5860be3bed0d0645b4627b2533cae44",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x6": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002573-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301017_P01.pdf",
+      "bytes": 622606,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0bf0fb5766b9b90a058a3d45a45e8236c613241023ffe5b38455f23990d83c20",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x7": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002574-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301018_P02.pdf",
+      "bytes": 1299310,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "63d6d921ede5e23ce843aacd193fe143550d5aad813a37866165519fdc903433",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002576-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301020_P02.pdf",
+      "bytes": 1444180,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c0682f100244a54550e434b0388f0245c1b62cb500767770e5d0dc90101ccb82",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x9": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002577-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301021_P01.pdf",
+      "bytes": 896831,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c5554a1c0e1347851114ca5208a70f803cf0a982308cf23edcb167cb38cf2764",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x10": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002579-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301024_P01.pdf",
+      "bytes": 701126,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "98d720a6f6a9634d8d3afd282e59a5cb07317359ce2c6b45befe9637865adb31",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x11": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002580-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301101_P01.pdf",
+      "bytes": 635468,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5749774d4560d7eccfcb4186fb8f3a914ae13edd14d9bb1e2dbb54fa81e2629a",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x12": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002581-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301103_P01.pdf",
+      "bytes": 595170,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "efdde58e2445a22a12db82c8d23239032425738b3a80fc7787326faf0b16b402",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    },
+    "locked301x13": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002582-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301105_P02.pdf",
+      "bytes": 625665,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0b79b6fe869087075243986fdc1f3ee5d13f6e779f5eda255b03f1522ff67c24",
+      "text_layer": true,
+      "group": "a66issues",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR010024-000102@9": {
+      "drawing_id_sha256": "f1e96128af74d5cdd559b0730fd297b63a6d719a6f51007fe2999afa73342b51",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "922fba8a08dd9addc3342e4d94e264ccffa77360ebec97facf8ae8c348d4e02e",
+      "sheet_sha256": "ae563d4f9153f81c17a709bb140e3d92704891ccfb9d9099b95eae9749318f79"
+    },
+    "TR010024-000102@10": {
+      "drawing_id_sha256": "30bd79241d05670ac451974c6a95c61a4bf06962ddd86768aadd52722eaf34f7",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3abc726bd8cd556aeab0ee447feb9ac330ce88b99e587f34057695982fb31bce",
+      "sheet_sha256": "3b42e03a36c00b0b09bdb209c1bcdb805d2b7ab2487105d668153b1ee3026ca4"
+    },
+    "TR010024-000102@11": {
+      "drawing_id_sha256": "acd2d9110a05380c61107115ea94492d5abddbd0adf9322c547b695bb6e259a9",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e4c2ed649103e13eb1c6bbb499046f85cf422bddada323f9cc75e90e69fe9be0",
+      "sheet_sha256": "dfde02e070a384b37e087f0ba9f9c31c16518c6920868cb05efb563c3de9eb8c"
+    },
+    "TR010024-000102@12": {
+      "drawing_id_sha256": "10acea53e66af01a2fb1f7d606007346db15f52db28d81f8e0ac296b98db2956",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "42e6a463223f5d6095df73abb765be9499869a4d8eceacbd1cde799605a5330e",
+      "sheet_sha256": "e538df17d84062ce88f97fb021b88bcf4a76abb69cb5fb803bfcf3140b079df7"
+    },
+    "TR010024-000102@13": {
+      "drawing_id_sha256": "3faf3a4f986a58c331e794f7c07bc2e31a65f02a105b0b4603ab7c2b0f85bff8",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "70b3a551a48a8c01bc6b9aea2468b0ae27069939265cc9f70e254ee0f48ac0db",
+      "sheet_sha256": "3605b1883ef01d7f09c1d1575f254445881c23535fb621d781e725562312d6c5"
+    },
+    "TR010024-000102@16": {
+      "drawing_id_sha256": "f0e99af527944f9bb02e82b220c04df2ef9f7a1224d0ad0251655efd345f7073",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            720,
+            552
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "1800",
+          "centre": [
+            692,
+            594
+          ]
+        }
+      ],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Section D-D only. Clear width and equestrian parapet height in mm.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "63b82732c8d3ee69b83a35eddfea5a2cb19fc80bde9150ecbd55ce52c0d7d41a",
+      "sheet_sha256": "a55cec75677a15e4cd97896eac26d412dd36163d825d687b7095ac7bb80c7703"
+    },
+    "TR010024-000102@17": {
+      "drawing_id_sha256": "81aa850f0b993820823414f773dc119fd06f4bbc1ef7d72f65a2057264a4c4b1",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A19 Downhill Lane. Drawing Number and Rev cells. Ignore levels. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "34de52d77e5ac82988d06361c8d370be8bc6c1296eda305e411160dff4f9d7ab",
+      "sheet_sha256": "1348701cd644382c1c3c5f5d5de2bca78f69fc9fcb3d26d5101442d5c8bdad6f"
+    },
+    "locked301x0@1": {
+      "drawing_id_sha256": "cd2bec38302c9ccb66250fb6268b3ee041554722d3c134c038be02ba41a19748",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            485,
+            583
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            553,
+            594
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            653,
+            610
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bbca96dd6bad481e7e10391b04bb597c4a9f2475370e06510656cf12d384ccc8",
+      "sheet_sha256": "af633d8db3d6a118a3dcba4e84b852a851ce4f0b9799cd0fd9ac8d7289e9031e"
+    },
+    "locked301x1@1": {
+      "drawing_id_sha256": "af61231de16c91ba4d198c5b796ea2adecd5d7ac847ff66eadb0e4f1ffee0620",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            316,
+            557
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0be7bdfe5a54aaf669df7ee84edf432e5d6669c38b85cef69ac2652848a0c85f",
+      "sheet_sha256": "e8d5275fe67f67271972949206376fefad49bb3c7d53e01727f009772e5af920"
+    },
+    "locked301x2@1": {
+      "drawing_id_sha256": "f3ca105727e9d78d0b4f9ccb50fa805e36dd44e944945e450c678dea875a9f88",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c72df45acb0b4df2eda51c0f5f980ea0374855c81fc178b9b7b23fc764c3a1f6",
+      "sheet_sha256": "942db5a7262a16ed710813eeb400c9e7d9a2a89d2025e453d880ac941b68ceac"
+    },
+    "locked301x3@1": {
+      "drawing_id_sha256": "97469572a8b5446bfa9a17576d7dbc8af9498fe99dfcb62606735a20e2c6dfd3",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            690,
+            575
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables. Exclude both 5.7 m plus S formulae. The base term is not a fixed total.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "38ec4bffbadad08e28fba2c42f306c2143955e3945c927a956fe40350a462b93",
+      "sheet_sha256": "82d9a34e8309babbee1f4ceee56face13da4fdc42467cc061dca507f47190d5d"
+    },
+    "locked301x4@1": {
+      "drawing_id_sha256": "d86665d426310f687ed5ac87b16326ea9556e41df224292d0fc8faee34991ab6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8d82fd860b61d1ede5f452ef12f90e9d87c0006fe3d8634f44ba2be350880845",
+      "sheet_sha256": "2e76afe1c6be2698e1a8b457678b287384a09b7f8f326a0e9cb36f446f48d929"
+    },
+    "locked301x5@1": {
+      "drawing_id_sha256": "9d88f7fcd8d8b39fe719f098a70035aa9bdf304eba245935d025bc6e01d336a5",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            243,
+            658
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "85bae867188f201822481ad8375486f94d60cbbb20b087493dc1b3966d482ae5",
+      "sheet_sha256": "51d29ca954530cadd69ab0a27ce600bae5860be3bed0d0645b4627b2533cae44"
+    },
+    "locked301x6@1": {
+      "drawing_id_sha256": "b6b4237cd7e7870e1beba1381c6962a6d52b787c8ca9e77aa33c36e84aecb0e1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "51b581194243ef42411f0bca62f36d6c66fd6c451af70f827a29aa6baac55224",
+      "sheet_sha256": "0bf0fb5766b9b90a058a3d45a45e8236c613241023ffe5b38455f23990d83c20"
+    },
+    "locked301x7@1": {
+      "drawing_id_sha256": "b1d0073afd428d82aec4dc8653b896708636dc5c2f4f0e37593e801e64aaaff2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            522,
+            690
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables. Rev differs from the filename. Read the issue box.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3c2b167868fddfb131cbbc92343246fd7f2f6230e003b2e7b52ca3edbfb4b436",
+      "sheet_sha256": "63d6d921ede5e23ce843aacd193fe143550d5aad813a37866165519fdc903433"
+    },
+    "locked301x8@1": {
+      "drawing_id_sha256": "cd671604d1e9a95539d216c23278730defa25c547997705bdf485269465a89ea",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            330,
+            646
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5671d47ee5c7532cf15ecefa3f71b1814f408a7026d776a13ece7897b284885d",
+      "sheet_sha256": "c0682f100244a54550e434b0388f0245c1b62cb500767770e5d0dc90101ccb82"
+    },
+    "locked301x9@1": {
+      "drawing_id_sha256": "e7ef9a39f9a0ddcdd2fde86681dc3f0aef1561f96817626393a8f364ac895095",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b9ce307f8f1d6c2818aef0ab132c5b20b2a5a484d3274ffa658e1d60e5501f24",
+      "sheet_sha256": "c5554a1c0e1347851114ca5208a70f803cf0a982308cf23edcb167cb38cf2764"
+    },
+    "locked301x10@1": {
+      "drawing_id_sha256": "cbd0a71e4ca901ffe1dc774f3dc6ec615b5bb4f075bbe7f00c5447cf7cbf587e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            253,
+            127
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2f0fdf794b75bec1fe9dba39fd3dd816ef4e026b0b3f8653fa527862d696e5bb",
+      "sheet_sha256": "98d720a6f6a9634d8d3afd282e59a5cb07317359ce2c6b45befe9637865adb31"
+    },
+    "locked301x11@1": {
+      "drawing_id_sha256": "9db24b1154fb22b734e42d7f2dda2e072f2b255e9526eb0047a23098497009cd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            363,
+            636
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a087ebedf1b9d4326b05a5302aac29f24e7639646d9c57022f45ad7b904211bd",
+      "sheet_sha256": "5749774d4560d7eccfcb4186fb8f3a914ae13edd14d9bb1e2dbb54fa81e2629a"
+    },
+    "locked301x12@1": {
+      "drawing_id_sha256": "21a30e0952e4217ca0f789731e6fc85900388698719c3e8f2d29890bfe32c724",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c617c1bf05d09d8c0afc5c04db1e4993dedb0c1eedbfef14b354e4a677f99877",
+      "sheet_sha256": "efdde58e2445a22a12db82c8d23239032425738b3a80fc7787326faf0b16b402"
+    },
+    "locked301x13@1": {
+      "drawing_id_sha256": "f37c9e220580b6180aa5002f9d5b187493738ed5d1279de4a65f036147f6cb70",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            436,
+            519
+          ]
+        }
+      ],
+      "note": "A66. Printed Drawing Number and Rev. Score annotated numeric clearances and separation widths. Exclude profile tables.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dec85f4ec62bf5b63936a8f832a89f5a70a8b0afe29aea166b3d04b02f1ec97c",
+      "sheet_sha256": "0b79b6fe869087075243986fdc1f3ee5d13f6e779f5eda255b03f1522ff67c24"
+    }
+  }
+}

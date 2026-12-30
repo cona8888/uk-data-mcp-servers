@@ -54,6 +54,10 @@ HOSTS = {
     "lockroutes": {SOURCE},
     "locknewark": {SOURCE},
     "lockclearance": {SOURCE},
+    "locklinks": {SOURCE},
+    "lockprofiles": {SOURCE},
+    "lockfigures": {SOURCE},
+    "lockviaduct": {"www.transport.gov.scot"},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -93,6 +97,10 @@ LOCKS = {
     "lockroutes": "d32f687f8ef22bbc815d40f825e2817f2316642c03b9e9b53b0fafd1fabb1c10",
     "locknewark": "2289b50b4bdeb75b6f3aaec9daa3a6163a1b7aa7a8d1ce289510952121c8eb98",
     "lockclearance": "09419cf1ebd70af5059a44dd26fcc985ffffbfc8ecf4398660ad37b62c2d6bc4",
+    "locklinks": "a3243bded115ea77df4b7bff0f20a0daa35a24b618ee6a30a523622b110873c8",
+    "lockprofiles": "79397e9c2c1047dc7f3d08f2a6733e07993a87e38ebe29e27f0f9c4bd0a1d5ba",
+    "lockfigures": "a707e4a0cf79756824bdd80b3b0a3e9a60484793b980aded75bd268f2a6a92a3",
+    "lockviaduct": "f5601958e9b4c1e2335ba169873507e199fea36ebf1dead1266aa16d07e56ab6",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -135,7 +143,13 @@ SUPPLEMENTAL = (
     "lockroutes",
     "lockthames",
 )
-RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION, *SUPPLEMENTAL)
+PROSPECTIVE = (
+    "lockviaduct",
+    "lockfigures",
+    "lockprofiles",
+    "locklinks",
+)
+RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -173,7 +187,7 @@ def copies(case):
 
 def reference(case):
     require(case in LOCKS, "Unknown sheet set")
-    date = "2026-12-30" if case in (*EVALUATION, *SUPPLEMENTAL) else "2026-12-29"
+    date = "2026-12-30" if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE) else "2026-12-29"
     return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"
 
 
@@ -239,6 +253,11 @@ def check_selection():
                     require(
                         drawing is None and t["revision_sha256"] is None and not t["dimensions"],
                         "Status controls have no modern title or metric targets",
+                    )
+                elif case == "lockfigures":
+                    require(
+                        drawing is None and t["revision_sha256"] == nh.digest(b"P02"),
+                        "Shared A303 application references are not drawing numbers",
                     )
                 else:
                     values.append(drawing)
