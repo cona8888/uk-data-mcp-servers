@@ -10,6 +10,7 @@ in this test.
 [Check the evidence](bridge-sheet-protocol.md) ·
 [Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
 [Another 28 drawings](#another-28-drawings) ·
+[Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
 [Previous study](bridge-review.md)
@@ -227,6 +228,49 @@ The next 116 sheets gained 59 dimensions and lost six correct drawing
 numbers and two correct title pairs. All 247 dimensions in that round
 occurred on 14 Lower Thames Crossing sheets, including 45 on one sheet.
 The earlier A1 width test found no dimensions at all on its first pass.
+
+## Checking dimensions on the original PDF
+
+Use [Check bridge dimensions](../ASSET_ASSURANCE.md#check-bridge-dimensions)
+alongside **Read drawing**. On these 210 development pages, 75 carried
+selected dimensions. The [original PDF check](bridge-sheets/source-dimensions.json)
+located **268 of 381**. It found 172 positions the revised standard
+reader missed or labelled differently, on 49 pages. It missed 24 that
+the standard reader got right. Neither found the remaining 89.
+
+| Development pages | Selected | Previous standard | Revised standard | Original PDF check | Both revised checks correct |
+|---|---:|---:|---:|---:|---:|
+| A19, A66 and Lower Thames, 92 | 13 | 0 | 8 | 9 | 7 |
+| A303, 38 | 12 | 0 | 4 | 12 | 4 |
+| A83, 23 | 89 | 0 | 14 | 34 | 0 |
+| A38 and three other civil projects, 24 | 146 | 33 | 37 | 115 | 37 |
+| M25 junction 28, 8 | 60 | 22 | 33 | 52 | 31 |
+| M5 junction 10, 5 | 55 | 6 | 18 | 46 | 17 |
+| Other roads and land plans, 15 | 6 | 2 | 6 | 0 | 0 |
+| Status controls, 5 | 0 | — | — | — | — |
+| **All 210** | **381** | **63** | **120** | **268** | **96** |
+
+**Where the second reading helped.** On [Grove Bridge, PDF page 37](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010029-000694-TR010029_M25_%20j28_2.8%281%29_Engineering_drawings_and_sections%20.pdf#page=37)
+the standard reader found both span numbers but left the feature
+unassigned. The PDF check linked the two spans to the supports, retained
+the two freeboards as available and located the five selected widths.
+On [M5 page 20](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=20),
+it returned the three 20,000 mm spans and the width chain despite the
+earlier processing stop. It left three vertical minima for manual review.
+
+**Where it fell short.** The PDF check read only one of eight selected
+M5 clearances. It needs embedded text. It found none of the selected
+heights or lengths. Of the 172 additional matches, 147 were blanks in
+the standard check and 25 were at positions scored wrong. Two readers
+can share the same text or disagree about its meaning. A reviewer would
+need to decide which result to use. Groundwork does not automatically
+combine them or approve a drawing.
+
+I checked each of the 268 suggestions against the print. All matched
+one selected position, type and value. This is an internal check on
+examples used in development. Fifty-one suggestions involved translucent
+labels and nine came from pages containing hidden text elsewhere. No
+suggestion hit the six preselected exclusions. [How the checks were run](bridge-sheet-protocol.md#separate-original-pdf-dimension-check).
 
 ## Retesting familiar drawings
 

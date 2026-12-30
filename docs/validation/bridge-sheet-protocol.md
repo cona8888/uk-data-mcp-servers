@@ -369,6 +369,38 @@ and [001806](https://nsip-documents.planninginspectorate.gov.uk/published-docume
 The correction was made after observing a disagreement. It changes no
 saved grade or dimension. Page 18 has no number after the printed label.
 
+## Separate original PDF dimension check
+
+The [source reader](https://github.com/cona8888/uk-data-mcp-servers/tree/7ab785da04360e997b1689e37859822a14737e74)
+was developed using the original 210 pages in `prospective`, `regional`,
+`wording` and `further`. The standard MCP trials used their locked
+one-page inputs, some converted to TIFF. This comparison changes the
+reader and sometimes its input format. It records the second check
+separately. It leaves stops, title and status scores and decisions in
+the earlier trials untouched.
+
+* Read all 32 eligible pages via `check_bridge_dimensions` over MCP
+  stdio. For 178 pages from files over 9 MiB, use the same local
+  function Groundwork calls. Verify the original file hash, page count
+  and page number before scoring. Keep each stop as a miss. No call
+  stopped. A refusal to infer text or units still counts as a miss.
+* Keep the numeric token, unit basis, feature, printed label or short
+  description, positions, rotation and layer warnings. Check every
+  suggested number against the rendered page. This was a single review.
+* Apply the same position and exact value rule as the standard checks.
+  The [receipt](bridge-sheets/source-dimensions.json) lists each added
+  match as the page key, zero-based target index, zero-based suggestion
+  index and standard outcome. Check skipped labels and ignored text as
+  well as successes. The 268 suggestions include 121 values that use a
+  millimetre note and 147 with explicit units.
+
+Run `python scripts/check_printed_dimensions.py` for offline verification.
+For a fresh run use `python scripts/check_printed_dimensions.py --run result.json`
+with the verified source cache. Add `--fetch` to request missing originals.
+Use `--check result.json` to recalculate that result. The script checks
+the saved hashes, sample membership, conversion, scores and the two
+standard receipts. It cannot independently verify what the PDF shows.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers
