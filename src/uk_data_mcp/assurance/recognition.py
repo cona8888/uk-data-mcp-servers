@@ -230,6 +230,8 @@ def _glyphs(
     issues=None,
     search_spots=None,
     detail_areas=None,
+    profile_bands=None,
+    vertical_areas=None,
 ):
     import pypdfium2 as pdf
 
@@ -253,9 +255,21 @@ def _glyphs(
             ]
             if hidden:
                 issues.append("verify_image_text")
+                if profile_bands is not None:
+                    from . import profile_ink
+
+                    profile_bands.extend(
+                        profile_ink.areas(text, raw, hidden, bounds, rotation, transform)
+                    )
                 if search_spots is not None and len(hidden) == sum(not s.isspace() for s in raw):
                     from . import outlined_notes
 
+                    if vertical_areas is not None:
+                        from . import profile_vertical
+
+                        vertical_areas.extend(
+                            profile_vertical.areas(text, raw, bounds, rotation, transform)
+                        )
                     search_spots.extend(
                         outlined_notes.locations(text, raw, bounds, rotation, transform)
                     )
@@ -2790,6 +2804,31 @@ def scan(source, api, hints=None, notes=None):
             if not (printed_codes.fragment(v, words) and v["label"] == "Drawing number")
         ]
         warnings.append("check_ocr_number")
+    if (
+        isinstance(source, Image.Image)
+        and not incomplete
+        and not {"check_ocr_conflict", "check_drawing_references"}.intersection(warnings)
+        and not any(h.get("rotate_ccw") for h in hits)
+    ):
+        from . import serial_cells
+
+        for cell in serial_cells.read(source, api, words, hits, warnings):
+            if not _struck_serial(source, cell, 0):
+                hits[:] = [v for v in hits if v["key"] != cell["key"]]
+                hits.append(cell)
+        if not has("document_type") and (panel := stamps.suitability_description(words)):
+            x, y, c, b = panel["bbox"]
+            rect = (max(0, x - 22), max(0, y - 8), min(1000, c + 11), min(1000, b + 2))
+            mark = _repeated_mark(
+                source, api, rect, (5800, 7600), stamps.suitability_description, warnings
+            )
+            if mark and _same_hit(panel, mark) and not warnings:
+                hits.append(mark)
+                if not has("revision") and (
+                    issue := serial_cells.issue_below(source, api, words, mark)
+                ):
+                    if not _struck_serial(source, issue, 0):
+                        hits.append(issue)
     if len(words) > 5 and (
         not has("drawing_id")
         or any(
@@ -3064,11 +3103,14 @@ def scan(source, api, hints=None, notes=None):
                 break
     if not turn and has("document_type") and construction_history(words):
         warnings.append("check_construction_history")
+    if "check_drawing_references" in warnings:
+        hits = [h for h in hits if h["key"] not in {"drawing_id", "revision"}]
     weak = [
         h
         for h in hits
         if h["key"] == "drawing_id"
         and h["label"] != "Drawing number (divided title)"
+        and h["label"] != "Drawing number (printed cells)"
         and h["label"] != "Drawing number (location)"
         and (
             h["label"] == "Drawing number (components)"
@@ -3662,6 +3704,7 @@ def _dimensions(
     direct_paths=None,
     search_spots=(),
     detail_areas=(),
+    vertical_areas=(),
     outline_figures=(),
     plotted=(),
 ):
@@ -3834,7 +3877,7 @@ def _dimensions(
         except (ValueError, OverflowError):
             issues.append("ocr_detail_limit")
     if (
-        search_spots
+        (search_spots or vertical_areas)
         and api is not None
         and not plotted_notes
         and not turn
@@ -3842,10 +3885,12 @@ def _dimensions(
         and "check_dimension_units" not in issues
         and not getattr(api, "stopped", False)
     ):
-        from . import outlined_notes
+        from . import outlined_notes, profile_vertical
 
         try:
-            if not words:
+            if not words and vertical_areas:
+                results.extend(profile_vertical.read(source, api, vertical_areas, note, issues))
+            if not words and search_spots and "check_dimension_units" not in issues:
                 results.extend(outlined_notes.read(source, api, search_spots, note, issues))
         except ValueError:
             issues.append("ocr_detail_limit")
@@ -3871,6 +3916,17 @@ def _dimensions(
             issues.append("check_crowded_widths")
         results.extend(section_callouts.read(words, vertical_text, note, results, _turned_box))
         results.extend(route_notes.read(words, vertical_text, note, results, _turned_box))
+        if source is not None and not isinstance(source, Image.Image):
+            from . import profile_lines
+
+            try:
+                results.extend(
+                    profile_lines.read(
+                        source, words, vertical_text, note, results, transform, _turned_box
+                    )
+                )
+            except (ArithmeticError, ValueError, RuntimeError, OSError):
+                issues.append("check_dimension_unreadable")
         if source is not None and any(
             v["label"] == "Minimum internal bridge width" for v in results
         ):
@@ -4559,6 +4615,8 @@ class Reader:
         frame_figures = []
         search_spots = []
         detail_areas = []
+        profile_bands = []
+        vertical_areas = []
         film = False
         frame_checked = False
         illustration = False
@@ -4594,6 +4652,8 @@ class Reader:
                 issues,
                 None if text_only else search_spots,
                 detail_areas,
+                profile_bands if trace_letters and not text_only else None,
+                vertical_areas if not text_only else None,
             )
             if "verify_image_text" in issues and not glyphs_all and not text_only:
                 # An outlined drawing can have a wholly invisible search
@@ -5265,6 +5325,13 @@ class Reader:
             ):
                 hits = [v for v in hits if v["key"] not in {"drawing_id", "revision"}]
                 issues.append("check_drawing_references")
+        if sheet_words:
+            from . import sheet_reference
+
+            if sheet_reference.different_file(sheet_words):
+                issues.append("check_drawing_references")
+        if "check_drawing_references" in issues:
+            hits = [h for h in hits if h["key"] not in {"drawing_id", "revision"}]
         # A fallback OCR pass can reintroduce the sheet index after
         # layout extraction correctly left the revision cell empty.
         if any(h["key"] == "revision" and h["method"] == "ocr" for h in hits) and any(
@@ -5369,6 +5436,30 @@ class Reader:
             else:
                 title_sizes = []
                 if (
+                    profile_bands
+                    and not (raster or garbled or adjusted or overprint or turn or quote)
+                    and 10 <= len(separate_rows) <= 1600
+                    and {"CROSS", "SECTION"} <= {v.token for v in separate_rows}
+                    and not self.out_of_time()
+                    and (api is not None or self.remaining)
+                ):
+                    from . import profile_ink
+
+                    try:
+                        if api is None:
+                            self.remaining -= 1
+                            api = self.engine()
+                            ocr = self.version
+                        title_sizes.extend(
+                            profile_ink.read(source, api, separate_rows, profile_bands)
+                        )
+                        if title_sizes:
+                            issues.append("check_outline_evidence")
+                    except _TimeLimit:
+                        issues.append("ocr_detail_limit")
+                    except (ImportError, OSError, RuntimeError, ValueError, AttributeError):
+                        issues.append("check_outline_evidence")
+                if (
                     not raster
                     and not garbled
                     and not turn
@@ -5438,6 +5529,7 @@ class Reader:
                     vertical_text=vertical_text,
                     search_spots=search_spots,
                     detail_areas=detail_areas,
+                    vertical_areas=vertical_areas,
                     outline_figures=title_sizes,
                     plotted=plotted,
                 )

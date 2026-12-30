@@ -109,11 +109,12 @@ def _suitability(tail, code):
         if len(line) < 3:
             continue
         val = line[-1]
+        complete = [w.token for w in line[:-1]] == ["A", "APPROVED", "FOR", "STAGE", "COMPLETE"]
         if (
-            re.fullmatch(r"[A-Z]\d", line[0].text)
+            (re.fullmatch(r"[A-Z]\d", line[0].text) or complete)
             and re.fullmatch(r"[A-Z]\d{2}(?:\.\d{1,2})?", val.text)
             and abs(val.left - rev.left) < a.height * 0.7
-            and line[-2].right < rev.left - 2 * a.height
+            and line[-2].right < rev.left - (1 if complete else 2) * a.height
             and max(v.cy for v in line) - min(v.cy for v in line) < a.height * 0.4
         ):
             yield hit("revision", val, "Revision", "layout")
@@ -275,6 +276,28 @@ def _numbered_sheet(words, panel):
     return bool(match and 1 <= int(match[1]) <= int(match[2]) and int(match[2]) > 1)
 
 
+def different_file(words):
+    """A nearby CAD footer repeating the same reference with a different serial."""
+    refs = [w for w in words if w.left > 730 and w.top > 815 and w.text.lower().endswith(".dwg")]
+    if not 1 <= len(refs) <= 4:
+        return False
+    for ref in refs:
+        prefix, _, serial = ref.text[:-4].rpartition("-")
+        if prefix.count("-") < 4 or not re.fullmatch(r"\d{4,7}", serial):
+            continue
+        for word in words:
+            if (
+                word.text.startswith(prefix + "-")
+                and word.text != ref.text[:-4]
+                and re.fullmatch(r"\d{4,7}", word.text[len(prefix) + 1 :])
+                and 0 <= ref.top - word.bottom <= 3 * word.height
+                and word.left < ref.cx < word.right
+                and word.height > ref.height
+            ):
+                return True
+    return False
+
+
 def reconcile(page, words, hits, issues):
     """A set reference alone cannot identify the numbered sheet within it."""
     # Share the geometry and ink checks with the separately pinned archive
@@ -407,6 +430,49 @@ def _glyph_copies(glyphs, aspect):
         return seen[0]
 
 
+def _direction_title(tail, headings, origin, first, last, bottom):
+    """A two-line reference without a repeat footer needs the whole title grid."""
+    if [v.token for v in bottom] != "SECTION TYPE ID DIRECTION TYPE ROLE NUMBER".split():
+        return
+    top = sorted([*headings, origin], key=lambda w: w.cx)
+    h = origin.height
+    if (
+        [v.token for v in top] != ["PROJECT", "ORIGINATOR", "VOLUME"]
+        or abs(top[0].left - first[0].left) > h
+        or abs(top[-1].cx - first[-1].cx) > h
+        or any(abs(v.cx - col.cx) > h for v, col in zip(last, bottom[3:]))
+    ):
+        return
+    for drawing, _, revision in _rows(tail, "DRAWING", ["DRAWING", "NUMBER", "REVISION"]):
+        if not (
+            abs(drawing.left - top[0].left) < h
+            and 0.6 < (origin.cy - drawing.cy) / h < 2.1
+            and revision.left > bottom[-1].right
+        ):
+            continue
+        column = [
+            v for v in tail if v.left > bottom[-1].right and revision.bottom < v.cy < last[0].cy
+        ]
+        if len(column) != 4:
+            continue
+        issue = min(column, key=lambda v: v.cy)
+        stage = sorted((v for v in column if v is not issue), key=lambda v: v.cx)
+        if (
+            [v.token for v in stage] == ["PW", "STAGE", "CODE"]
+            and all(abs(v.cy - stage[0].cy) < h / 2 for v in stage)
+            and abs(stage[0].left - revision.left) < h
+            and origin.cy < issue.cy < first[0].cy + h * 0.5
+            and issue.bottom < stage[0].cy
+            and stage[0].left <= issue.cx <= stage[-1].right
+            and issue.height > h * 1.35
+            and re.fullmatch(r"(?:[A-Z]\d{2}|\d{1,2})", issue.text)
+        ):
+            yield hit(
+                "drawing_id", join(first + last, "-"), "Drawing number (components)", "layout"
+            )
+            yield hit("revision", issue, "Revision", "layout")
+
+
 def _native_tables(tail):
     """Number rows above and below component headings in a printed title."""
     from .title_block import hit, join
@@ -490,6 +556,8 @@ def _native_tables(tail):
                 yield hit(
                     "drawing_id", footers[0], "Drawing number checked against components", "layout"
                 )
+            elif not footers:
+                yield from _direction_title(tail, headings, w, first, last, bottom)
         elif (
             "LOCATION" in {v.token for v in bottom}
             and "PROJECT" in {v.token for v in headings}
@@ -594,6 +662,86 @@ def _other_tables(tail):
                     )
 
 
+def _identifier_table(tail):
+    """A continuous code directly below a component key. Retain all seven fields."""
+    columns = "PROJECT - ORIGINATOR - ZONE - LEVEL - FILE TYPE - ROLE - NUMBER REVISION"
+    for project, *_, number, revision in _rows(tail, "PROJECT", columns.split()):
+        h = project.height
+        heading = sorted(
+            (
+                v
+                for v in tail
+                if project.left - h < v.cx < number.right and 0.6 < (project.cy - v.cy) / h < 2.2
+            ),
+            key=lambda v: v.cx,
+        )
+        if [v.token for v in heading] != ["DRAWING", "IDENTIFIER"]:
+            continue
+        values = sorted(
+            (
+                v
+                for v in tail
+                if project.left - h < v.cx < revision.right + 2 * h
+                and 0.6 < (v.cy - project.cy) / h < 3.8
+            ),
+            key=lambda v: v.cx,
+        )
+        if len(values) != 2:
+            continue
+        code, issue = values
+        if (
+            abs(code.left - project.left) < h
+            and abs(code.right - number.right) < 4 * h
+            and code.right < revision.left
+            and abs(issue.cx - revision.cx) < h
+            and abs(issue.cy - code.cy) < h / 2
+            and min(v.height for v in values) > 1.3 * h
+            and re.fullmatch(
+                r"[A-Z0-9]{3,10}-[A-Z]{2,6}-[A-Z0-9]{2,6}-[A-Z0-9]{2}-[A-Z]{2}-[A-Z]{1,2}-\d{4,6}",
+                code.text,
+            )
+            and re.fullmatch(r"[A-Z]\d{2}", issue.text)
+        ):
+            yield hit("drawing_id", code, "Drawing identifier", "layout")
+            yield hit("revision", issue, "Revision", "layout")
+
+
+def _figure_table(tail):
+    """Some drawing-number boxes contain a printed figure identifier."""
+    for title in ("DRAWING NUMBER", "DRAWINGNUMBER"):
+        for row in lines(tail, tolerance=0.38):
+            n = len(title.split())
+            if len(row) < n + 3 or [v.token for v in row[-3 - n : -3]] != title.split():
+                continue
+            label = join(row[-3 - n : -3])
+            figure, number, rev = row[-3:]
+            h = label.height
+            if not (
+                figure.token == "FIGURE"
+                and rev.token == "REV"
+                and re.fullmatch(r"\d{1,3}(?:\.\d{1,3})?[a-zA-Z]?", number.text)
+                and 0 <= figure.left - label.right < h
+                and 0 <= number.left - figure.right < h / 2
+                and number.right < rev.left
+                and min(figure.height, number.height) > h * 1.3
+            ):
+                continue
+            status = sorted(
+                (
+                    v
+                    for v in tail
+                    if label.left - h < v.cx < rev.right and 2.1 < (label.cy - v.cy) / h < 3.1
+                ),
+                key=lambda v: v.cx,
+            )
+            if "".join(v.token for v in status) != "DRAWINGSTATUSFINAL":
+                continue
+            issues = [v for v in tail if abs(v.cx - rev.cx) < h and 0.4 < (v.cy - rev.cy) / h < 1.6]
+            if len(issues) == 1 and re.fullmatch(r"\d{1,2}|[A-Z]", issues[0].text):
+                yield hit("drawing_id", join([figure, number]), "Drawing number (figure)", "layout")
+                yield hit("revision", issues[0], "Rev", "layout")
+
+
 def missing_fields(words, glyphs, aspect, hits):
     """Never overrule an existing number or a conflicting issue."""
     if any(v["key"] == "drawing_id" for v in hits):
@@ -607,6 +755,10 @@ def missing_fields(words, glyphs, aspect, hits):
         options.extend(_native_tables(tail))
     if tokens & {"RHIF", "MODEL"}:
         options.extend(_other_tables(tail))
+    if {"IDENTIFIER", "PROJECT", "ZONE", "LEVEL", "REVISION"} <= tokens:
+        options.extend(_identifier_table(tail))
+    if {"FIGURE", "REV", "FINAL"} <= tokens:
+        options.extend(_figure_table(tail))
     if not options and tokens & {"ORIGINATOR", "OORRIIGGIINNAATTOORR"}:
         options = _glyph_copies(glyphs, aspect) or []
     if sum(v["key"] == "drawing_id" for v in options) != 1:

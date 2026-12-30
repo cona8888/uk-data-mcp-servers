@@ -209,6 +209,26 @@ def _caption(group, words, note):
     text = _text(group)
     if _UNCERTAIN.search(text.replace("CYCLEWAY/FOOTPATH", "").replace("FOOTPATH/CYCLEWAY", "")):
         return
+    if re.fullmatch(rf"{_MIN} HEADROOM(?: CLEARANCE)? = {_METRES}", text):
+        # Keep an equality literal. A continuation can turn a stated minimum
+        # into one term of a calculation or an alternative.
+        fig, first = group[-1], group[0]
+        h = fig.height
+        if not any(
+            w not in group
+            and first.left - 2 * h < w.cx < fig.right + 3 * h
+            and abs(w.cy - fig.cy) < 1.6 * h
+            and (
+                abs(w.cy - fig.cy) < 0.51 * h
+                or _UNCERTAIN.search(w.text.upper())
+                or re.fullmatch(
+                    r"[+−*/=-]|M|MM|CM|FT|IN|AOD|PLUS|LESS|ALLOWANCE", w.token or w.text
+                )
+            )
+            for w in words
+        ):
+            yield from _marked(group, words, note, "clearance", "Minimum headroom", fig)
+        return
     if re.fullmatch(rf"{_VALUE} {_MIN} CLEAR", text):
         # 'Clear' can also refer to headroom. Require the two adjacent
         # verge captions to establish the horizontal direction.
@@ -557,9 +577,19 @@ def _in_orientation(words, note, tokens, turn, vertical, restore):
     if len(rows) > 950:
         return
     if not turn:
+        if {"CONSTRUCTION", "PAVEMENT"} <= tokens or (
+            {"CONSTRUCTION", "SUBBASE"} <= tokens and tokens & {"HRA", "SMA"}
+        ):
+            from . import pavement_layers
+
+            yield from pavement_layers.read(rows, words)
         if {"COURSE", "THICK"} <= tokens:
             yield from _courses(rows, words)
         yield from widths.labelled_metres(words, tokens)
+        if tokens & {"SECTION", "SECTIONS"} and tokens & {"CARRIAGEWAY", "LANE"}:
+            from . import road_profiles
+
+            yield from road_profiles.read(words)
         if note:
             from . import deck_details
 
@@ -605,6 +635,7 @@ def read(words, vertical, note, existing, restore):
             "EMBANKMENT",
             "CUTTING",
             "PIER",
+            "PAVEMENT",
         }
     ):
         return

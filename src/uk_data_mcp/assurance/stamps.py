@@ -177,6 +177,50 @@ def stacked_title(words):
             return _title_mark(mark)
 
 
+def suitability_description(words):
+    """An explicit current suitability field. Never infer a record from A6 alone."""
+    if not 7 <= len(words) <= 320 or status_warnings(words):
+        return
+    if any(w.token in {"DRAFT", "PROPOSED", "SUPERSEDED"} for w in words):
+        return
+    labels = [
+        w
+        for w in words
+        if w.token == "SUITABILITY" and w.left > 760 and w.top > 830 and reliable(w, 82)
+    ]
+    if len(labels) != 1:
+        return
+    a = labels[0]
+    h = a.height
+    if not 2 < h < 9:
+        return
+    top = sorted(
+        (w for w in words if w.left >= a.left - 1 and abs(w.cy - a.cy) < 0.48 * h),
+        key=lambda w: w.left,
+    )
+    if [w.text.upper() for w in top] != ["SUITABILITY", "&", "DESCRIPTION"]:
+        return
+    row = sorted(
+        (w for w in words if w.cx >= a.left - 1.2 * h and 0.58 * h < w.cy - a.cy < 2.3 * h),
+        key=lambda w: w.left,
+    )
+    if [w.text.upper() for w in row] != ["A6", "-", "AS", "BUILT"]:
+        return
+    if (
+        not _explicit_pair(*row[2:])
+        or max(w.cy for w in row) - min(w.cy for w in row) > 0.47 * h
+        or not all(reliable(w, 70) for w in top + row)
+        or not (a.left <= row[0].cx <= a.right and top[2].left <= row[-1].cx <= top[2].right)
+        or any(not 0 <= b.left - a.right < 1.5 * h for a, b in zip(row, row[1:]))
+    ):
+        return
+    mark = join(row[2:])
+    return {
+        **hit("document_type", mark, "Suitability & description", "ocr", value="as-built"),
+        "source_text": mark.text,
+    }
+
+
 def classification(words):
     """Read a boxed classification with its paper and revision headings."""
     if len(words) > 180 or status_warnings(words):
