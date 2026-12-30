@@ -1,0 +1,203 @@
+{
+  "files": {
+    "TR040011-001592": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001592-_DOC_169557549%281%29_2.8.1%20to%202.8.10%20Engineering%20Sections%20Version%202.PDF",
+      "bytes": 6575816,
+      "total": 14,
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "sha256": "e69bc6cb16e8e0ccb180cb3f46c7366b27c041ffd300798f2804a4f8b8cb17cd",
+      "text_layer": true,
+      "group": "portishead",
+      "known_project": true
+    },
+    "TR040011-001593": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001593-_DOC_169557551%281%29_2.15%20to%202.17%20-%20Trinity%20Footbridge%20plans%20Version%202%20%281%29.PDF",
+      "bytes": 8491497,
+      "total": 6,
+      "pages": [
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "deabf0251e2ba0e87f295327e87ff35d6524550367593885d6ec4551c49f1d85",
+      "text_layer": true,
+      "group": "portishead",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR040011-001592@3": {
+      "drawing_id_sha256": "1553547c8301e8b58363d971f566d70c0fa51ee761826e9f1d21d93ac4105aea",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4630",
+          "centre": [
+            368,
+            222
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3625",
+          "centre": [
+            743,
+            235
+          ]
+        }
+      ],
+      "note": "Portishead branch line. Use the Drawing Number field and Revision. Select the boxed platform widths in metres. Exclude levels and offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7ec4478709b3ab2e913724778f70dde74e87ca40bae83408f5c95abf6b6a287f",
+      "sheet_sha256": "27d68afbb48d79e3ba66254a14144c7d57f9893a6f4da1a0747391a12dc74f53"
+    },
+    "TR040011-001592@4": {
+      "drawing_id_sha256": "568bf930a6013b2c5ce0ec4551c7272f40d08b2c3cdb7e17e251b3ab7438ed06",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3625",
+          "centre": [
+            275,
+            158
+          ]
+        }
+      ],
+      "note": "Portishead branch line. Use the Drawing Number field and Revision. Select the boxed platform widths in metres. Exclude levels and offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c88e92fd7fdd25a7265e79e25f9765db16624aea8dcb1451fe782788d17c3bba",
+      "sheet_sha256": "f03bbbc550dcd973d7515a0af07749b18aa4bae41d2204f05b82cb4ae1a805a6"
+    },
+    "TR040011-001592@5": {
+      "drawing_id_sha256": "4f4c0b681a86f56bc9bccb1dc82386abcb44fa29e15f35355d2eb64cfea69188",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3625",
+          "centre": [
+            366,
+            43
+          ]
+        }
+      ],
+      "note": "Portishead branch line. Use the Drawing Number field and Revision. Select the boxed platform widths in metres. Exclude levels and offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a656cdeae2612d39ee7c36b1d8d9cd9666a60518f482336c63ed88459f0105fc",
+      "sheet_sha256": "41cf9192969f83af4137a208f93e2e103406f97f9099af6ffd4acad754c1d3a7"
+    },
+    "TR040011-001592@6": {
+      "drawing_id_sha256": "4daa7770d6b886000a1c1a1de4ba8a019cedb7790ce61f2ad11a442b77b5459e",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead branch line. Use the Drawing Number field and Revision. Do not simplify the sleeper clearance plus waterproofing allowance, or the conditional headroom in the notes. A safety note mentions records for a nearby structure. It does not mark this drawing as built. No selected measures.",
+      "exclusions": [
+        {
+          "reason": "compound",
+          "centre": [
+            500,
+            193
+          ]
+        },
+        {
+          "reason": "compound",
+          "centre": [
+            909,
+            188
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ef4ba3f1e4a1df4117ced5677341bec65e9108992766b083e66458f507526329",
+      "sheet_sha256": "64a7a3f4c519fee7b93cfa4270d0f87caacfa45987dc9309502bc5fc6a67de4c"
+    },
+    "TR040011-001593@3": {
+      "drawing_id_sha256": "eb5d9d1caefa9b07f708a62f30469e1e25ef2c6d6e74a9e164be9b7ddf34473f",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            414,
+            167
+          ]
+        }
+      ],
+      "note": "Trinity footbridge. Use Drawing Number below Alternative Reference and its Revision. Score labelled 2.5 m footway widths only. Exclude track offsets, services, trees and map scale.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ece226fb8cd69ffe5bc51942ac58bd23081af8b1521d0fcc46c1f3b22e422ed3",
+      "sheet_sha256": "c5d94327c88d6b966c5cb8309e2e4cc9eee4b05af853bfd022f7860cbbd501fa"
+    },
+    "TR040011-001593@4": {
+      "drawing_id_sha256": "6b8ecad9779d619357aa1917a754247ec1c3bd36e3ddd73ae5a38bb36e36fdc6",
+      "revision_sha256": "6d9145c86bba9558be49abf9bcf942b4928bc3e1363a18efd0ac3b9f49c5ac74",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            534,
+            188
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            367,
+            232
+          ]
+        }
+      ],
+      "note": "Trinity footbridge. Use Drawing Number below Alternative Reference and its Revision. Score labelled 2.5 m footway widths only. Exclude track offsets, services, trees and map scale.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "c89909a5251b64000e3229ec7d63695b9a189f24b5a9ee824ebed96204f4e72a",
+      "sheet_sha256": "f090417c6e6ad0e9bde7869a4d589177297e8b9745e2d5ef0df16df4c7c92d2e"
+    }
+  }
+}

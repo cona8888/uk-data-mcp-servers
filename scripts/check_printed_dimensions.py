@@ -30,6 +30,7 @@ else:
 
 study, sheets, require = titles.study, titles.sheets, titles.require
 scan, page_reader = sheets.scan, titles.drawing_page
+FIRST_USE = {"source-trial": sheets.SOURCE_TRIAL}
 DEVELOPMENT = {
     "further": sheets.CROSS_CHECK,
     "prospective": sheets.PROSPECTIVE,
@@ -328,6 +329,7 @@ def verify(record, panels=DEVELOPMENT, *, source=study.STUDY):
 
 
 def checked(name="source-dimensions", panels=DEVELOPMENT, *, source=study.STUDY):
+    require(name in LOCKED, "No saved receipt for this panel yet")
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(titles.sha(data) == LOCKED[name], "Changed printed-dimension receipt")
     record = json.loads(data)
@@ -341,6 +343,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", type=Path, help="Read original PDFs and write a new file")
     mode.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--fresh", action="store_true", help="Use the 35 sheets reserved after both PDF checks"
+    )
     parser.add_argument("--cache", type=Path, default=sheets.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
@@ -348,8 +353,8 @@ def main():
         parser.error("--fetch requires --run")
     if args.run and args.run.exists():
         parser.error("Choose a new result file")
-    panels = DEVELOPMENT
-    default = "source-dimensions"
+    panels = FIRST_USE if args.fresh else DEVELOPMENT
+    default = "source-dimensions-fresh" if args.fresh else "source-dimensions"
     sheets.check_selection()
     if args.run:
         record = asyncio.run(run(args.cache, args.fetch, panels))

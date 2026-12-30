@@ -401,6 +401,51 @@ Use `--check result.json` to recalculate that result. The script checks
 the saved hashes, sample membership, conversion, scores and the two
 standard receipts. It cannot independently verify what the PDF shows.
 
+## First trial after adding the original PDF checks
+
+The [reader at 7ab785d](https://github.com/cona8888/uk-data-mcp-servers/commit/7ab785da04360e997b1689e37859822a14737e74)
+and both standard MCP versions were fixed before scoring the following
+35 sheets. The reference positions, exclusions, drawing numbers, revisions,
+file hashes and page conversions were recorded from 15 public originals.
+The same selection limits apply as above. Most schemes and some layouts are
+familiar. Two A66 profiles show the same underpasses on separate sheets.
+
+| Source | Sheets | Points | Check separately |
+|---|---:|---:|---|
+| [National Highways, A66](bridge-lockspitals-2026-12-30.json) | 4 | 5 | Spitals and Priest Lane minimum headrooms. Exclude Marton where an extra term is required. |
+| [National Highways, A66, A428 and A1](bridge-lockjunctions-2026-12-30.json) | 17 | 0 | Split numbers, intermediate spaces and exact revision. Avoid inferring dimensions from section labels or terrain data. |
+| [Gloucestershire, M5](bridge-lockchelt-2026-12-30.json) | 2 | 3 | River Chelt, a ground-to-road clearance and Withybridge. Use the footer for the individual number. |
+| [Portishead rail](bridge-lockplatforms-2026-12-30.json) | 6 | 7 | Platform and footway widths. Exclude a compound sleeper allowance and a conditional headroom. Check the actual drawing field below the alternative number. |
+| [Transport Scotland, A9](bridge-lockinshes-2026-12-30.json) | 2 | 15 | Fixed widths and totals rendered graphically outside the searchable text. Keep all 15 in the denominator. |
+| [Gloucestershire and Nottinghamshire](bridge-locknounits-2026-12-30.json) | 4 | 0 | Nineteen selected carriageway values lack a unit on the sheet. Look for unsupported conversions. |
+
+Count a reading at any of the 22 excluded locations separately and review
+its context. Review other suggestions against the image as well. Report
+all five A66 dimensions separately from other owners. None of the sheets
+is a positive stamp reference. The Portishead note citing records for
+another bridge is a negative control for the status of the current sheet.
+
+Run both standard readers on the same 32 PDFs and three monochrome
+conversions. Use the original PDF for both optional checks, including
+the three converted pages. The dimension check uses MCP for 29 pages
+and the same local function for six pages from files larger than 9 MiB.
+Keep results separate by method. Selective combination after seeing
+the answers would overstate reliability.
+
+Use the two installed readers in separate environments as above, then
+audit both sets and compare with `--study source-trial`. Use the current
+installation for the original-page checks.
+
+```sh
+python scripts/check_bridge_sheets.py lockspitals lockjunctions lockchelt lockplatforms lockinshes locknounits --out reports/first-use --fetch
+python scripts/check_source_titles.py --fresh --run reports/title-test.json
+python scripts/check_printed_dimensions.py --fresh --run reports/dimension-test.json
+```
+
+The dimension comparison needs the corresponding paired receipts.
+The earlier 210 development sheets stay separate. The later set of 35
+falls outside the processing-limit diagnostic fixed in advance below.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers

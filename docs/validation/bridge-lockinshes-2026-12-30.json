@@ -1,0 +1,184 @@
+{
+  "files": {
+    "locked12x0": {
+      "url": "https://www.transport.gov.scot/media/40305/43-b2103501-hw-4100-dr-002.pdf",
+      "bytes": 877506,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "dcbc9b1eab1cb6bcb7d06f09d866499ad5a9db12d0bc282f51b19a791ec65ca2",
+      "text_layer": true,
+      "group": "inshes",
+      "known_project": false
+    },
+    "locked515x7": {
+      "url": "https://www.transport.gov.scot/media/40304/42-b2103501-hw-4100-dr-001.pdf",
+      "bytes": 698642,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "028c0cc6e6d39847e7e713c17a4b825c653186002726d20a0438b1580f5a5734",
+      "text_layer": true,
+      "group": "inshes",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked12x0@1": {
+      "drawing_id_sha256": "2642dd574b415c0dc508b361faa735c0fd5d17f4838df88e2b8a51979a8e9dc2",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "22370",
+          "centre": [
+            434,
+            719
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            192,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            255,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            334,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            390,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            552,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            644,
+            846
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            692,
+            846
+          ]
+        }
+      ],
+      "note": "Transport Scotland. A9 Inshes overbridge option. Select the overall width and seven fixed components in metres from the graphic. Skip the varying taper. Check the lower title box.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "100cdbdb2b66f81d4fa4649bdb2f6b40ea5cb469f570e93a01425e650047f9a3",
+      "sheet_sha256": "dcbc9b1eab1cb6bcb7d06f09d866499ad5a9db12d0bc282f51b19a791ec65ca2"
+    },
+    "locked515x7@1": {
+      "drawing_id_sha256": "04ff874c3307861500c9bb1870e5081209ca6b40e39514eccd40ba7e579cc19d",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "13750",
+          "centre": [
+            232,
+            733
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1350",
+          "centre": [
+            86,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            110,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            158,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            248,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            340,
+            860
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            388,
+            860
+          ]
+        }
+      ],
+      "note": "Transport Scotland. A9 Inshes overbridge option. Select the overall width and six components in metres from the graphic. Check the lower title box.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d66d883e11a76dd2647d6b630cf9f74ffd863bef12c29c49c9c489558573721c",
+      "sheet_sha256": "028c0cc6e6d39847e7e713c17a4b825c653186002726d20a0438b1580f5a5734"
+    }
+  }
+}

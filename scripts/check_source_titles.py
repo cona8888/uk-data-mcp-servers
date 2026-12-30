@@ -215,7 +215,11 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--run", type=Path, help="Read the original PDFs into a new result file")
     action.add_argument("--check", type=Path)
-    parser.add_argument(
+    panels = parser.add_mutually_exclusive_group()
+    panels.add_argument(
+        "--fresh", action="store_true", help="Use the 35 sheets reserved after both PDF checks"
+    )
+    panels.add_argument(
         "--further", action="store_true", help="Use the 28 further sheets reserved after both fixes"
     )
     parser.add_argument(
@@ -234,12 +238,16 @@ def main():
         + ("-updated" if args.updated else "")
         + ("-further" if args.further else "")
     )
+    if args.fresh:
+        sheets.check_selection()
+        cases = sheets.SOURCE_TRIAL
+        name = "source-titles-fresh"
     path = args.check or study.STUDY / (name + ".json")
     record = run(args.cache, args.fetch, cases=cases) if args.run else study.read(path)
     summary = verify(
         record,
         earlier=not args.run and path.resolve() == FIRST.resolve(),
-        updated=args.updated or bool(args.run),
+        updated=args.updated or args.fresh or bool(args.run),
         cases=cases,
     )
     if args.run:

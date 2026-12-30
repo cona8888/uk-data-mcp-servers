@@ -1,0 +1,170 @@
+{
+  "files": {
+    "locked155x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002564-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301001_P02.pdf",
+      "bytes": 1161842,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "7605b1e9de5d34c1bff61b754ea39cf89d9885bcadff6119148eea27bec8be1f",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked503x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002568-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301008_P02.pdf",
+      "bytes": 1148844,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "d7822fdcc66065aef534f983cadfdd812a3e00a7ed4d2244d45af89a7bb7fddf",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked503x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002572-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301016_P02.pdf",
+      "bytes": 1368980,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "412e852fbcb55e4a5372b94dcf9d72f1cd3d419e7b0dc58055abe9b22bfda6fe",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked155x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002578-HE615324-BBA-HAC-004_AL_SCHEM-DR-CH-301023_P01.pdf",
+      "bytes": 1160194,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "4e12186ed022a7423f887710ec220e09e2ce48856893c33e5859401c8ac5945f",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked155x2@1": {
+      "drawing_id_sha256": "2c8329579f2fb197ab289978c839daeb1059472eab108598ecf237e4b735ab12",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            395,
+            594
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            772,
+            622
+          ]
+        }
+      ],
+      "note": "A66. Use the two-row Drawing Number and Rev. Score the labelled minimum headroom at Spitals and Priest Lane in metres. Exclude road and ground levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a0a89a685c9a7049ea24e854b4ef3c16ef6d377944a2dd780a53316f93ae97a6",
+      "sheet_sha256": "7605b1e9de5d34c1bff61b754ea39cf89d9885bcadff6119148eea27bec8be1f"
+    },
+    "locked503x0@1": {
+      "drawing_id_sha256": "d1ad0f205369c99a0883776761ecbba6a1d5e1955ebd3c210d61e270e319ea70",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            390,
+            611
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            769,
+            638
+          ]
+        }
+      ],
+      "note": "A66. Use the two-row Drawing Number and Rev. Score the labelled minimum headroom at Spitals and Priest Lane in metres. Exclude road and ground levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b84e771732e4453be06196dc5e765912f648a0c75e09fefd0883a85567a97a5c",
+      "sheet_sha256": "d7822fdcc66065aef534f983cadfdd812a3e00a7ed4d2244d45af89a7bb7fddf"
+    },
+    "locked503x1@1": {
+      "drawing_id_sha256": "79c9907546d78df62d7e8e05d6516450c85994d7b295cb08b87f8e38ad02d9ce",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            598,
+            623
+          ]
+        }
+      ],
+      "note": "A66. Use the two-row Drawing Number and Rev. Score the labelled minimum headroom at Spitals in metres. Exclude road and ground levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bfa0e3db279a4fb59e641544d399cf4cb81a057dfbf232b314ec7446f2560d44",
+      "sheet_sha256": "412e852fbcb55e4a5372b94dcf9d72f1cd3d419e7b0dc58055abe9b22bfda6fe"
+    },
+    "locked155x5@1": {
+      "drawing_id_sha256": "dde5d80412ceba57c6ad2ee5e10470fb8d24316213754ae35439ce31ef6b31ab",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66. Use the two-row Drawing Number and Rev. Marton Bridge. The printed minimum includes an additional clearance term. Never use 5.7 m by itself.",
+      "exclusions": [
+        {
+          "reason": "compound",
+          "centre": [
+            391,
+            592
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e737c52c69f35bd64eb47754805815cbad94766294cdeec7acb083505de1f24f",
+      "sheet_sha256": "4e12186ed022a7423f887710ec220e09e2ce48856893c33e5859401c8ac5945f"
+    }
+  }
+}

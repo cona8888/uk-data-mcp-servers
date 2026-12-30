@@ -73,6 +73,12 @@ HOSTS = {
     "lockland": {SOURCE},
     "lockpiffs": {SOURCE},
     "lockgrove": {SOURCE},
+    "lockspitals": {SOURCE},
+    "lockjunctions": {SOURCE},
+    "lockchelt": {SOURCE},
+    "lockplatforms": {SOURCE},
+    "lockinshes": {"www.transport.gov.scot"},
+    "locknounits": {SOURCE, "www.nottinghamshire.gov.uk"},
     "lockarrange": {SOURCE},
     "lockstrips": {SOURCE},
     "lockmark": {
@@ -106,6 +112,12 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockspitals": "51d16f0de0f0450c0978163c0a47e79178a94a0d44f930b905ba3c1f1030e428",
+    "lockjunctions": "7ed1cb83684c8e447d406853bc9e1c0663d6c2709c06ff07c2b13f68598d0b4b",
+    "lockchelt": "e4679f3d6337c2e6df9aa99d0f2c86219fc5d8f00f42f300412f68d203f14698",
+    "lockplatforms": "2fe24b20f1c374f63984450f6d7a480dc2dfdf6567d11238a996ebfd3cc9bcf6",
+    "lockinshes": "d812ff98076f22fec67338f6a29af4f7183ac6745c6b3a6934baa0f33e19761e",
+    "locknounits": "f33801372ca5e0e2af87dd27d64067e1c1cbde98b59dd7a8e515ebed677b353f",
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
     "locknorth": "62278a2ef829924a93ae3ac081d41350d096695096e109a500c9b51e5bd30318",
     "lockstatus": "3705292d28d3496b800f6d1b9b4423bfb9f919d97d67ed9f96616ad8d3816741",
@@ -174,6 +186,14 @@ PROSPECTIVE = (
 REGIONAL = ("lockregional",)
 WORDING = ("lockwording",)
 CROSS_CHECK = ("lockland", "lockpiffs", "lockgrove", "lockarrange")
+SOURCE_TRIAL = (
+    "lockspitals",
+    "lockjunctions",
+    "lockchelt",
+    "lockplatforms",
+    "lockinshes",
+    "locknounits",
+)
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -184,6 +204,7 @@ RESERVED = (
     *REGIONAL,
     *WORDING,
     *CROSS_CHECK,
+    *SOURCE_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -224,7 +245,16 @@ def reference(case):
     require(case in LOCKS, "Unknown sheet set")
     date = (
         "2026-12-30"
-        if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL, *WORDING, *CROSS_CHECK)
+        if case
+        in (
+            *EVALUATION,
+            *SUPPLEMENTAL,
+            *PROSPECTIVE,
+            *REGIONAL,
+            *WORDING,
+            *CROSS_CHECK,
+            *SOURCE_TRIAL,
+        )
         else "2026-12-29"
     )
     return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"

@@ -384,7 +384,10 @@ def exclusion_checks(rows, targets):
     for name, ref in targets.items():
         for exclusion in ref.get("exclusions", []):
             reason = exclusion["reason"]
-            require(reason in {"compound", "invisible", "unit_conflict"}, "Unexpected exclusion")
+            require(
+                reason in {"compound", "invisible", "unit_conflict", "no_unit"},
+                "Unexpected exclusion",
+            )
             bucket = totals.setdefault(reason, {"positions": 0, "flagged": []})
             bucket["positions"] += 1
             for i, reading in enumerate(rows[name]["readings"]):
@@ -474,6 +477,30 @@ def cross_check(folders):
             "other": ["lockarrange"],
         },
     )
+
+
+def source_trial(folders):
+    """First use after the original-page checks were fixed. Never mix owners."""
+    cases = sheets.SOURCE_TRIAL
+    result = field_comparison(
+        folders,
+        cases,
+        {
+            "highways": ["lockspitals", "lockjunctions"],
+            "headroom": ["lockspitals"],
+            "titles": ["lockjunctions"],
+            "gloucestershire": ["lockchelt"],
+            "rail": ["lockplatforms"],
+            "scotland": ["lockinshes"],
+            "no_unit": ["locknounits"],
+        },
+    )
+    refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
+    result["exclusions"] = {
+        side: exclusion_checks(combined(sheet_sets(folder, side, cases), cases), refs)
+        for side, folder in folders.items()
+    }
+    return result
 
 
 def selected_by_mode(panels, cases):
@@ -570,6 +597,7 @@ def groups(side, scope):
         "regional": sheets.REGIONAL,
         "wording": sheets.WORDING,
         "further": sheets.CROSS_CHECK,
+        "source-trial": sheets.SOURCE_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -689,6 +717,7 @@ STUDIES = {
     "regional": ("regional", OVERPRINT_PAIR, regional),
     "wording": ("wording", OVERPRINT_PAIR, wording),
     "further": ("further", OVERPRINT_PAIR, cross_check),
+    "source-trial": ("source-trial", OVERPRINT_PAIR, source_trial),
 }
 
 

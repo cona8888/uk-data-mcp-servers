@@ -1,0 +1,247 @@
+{
+  "files": {
+    "locked241x10": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001324-Gloucestershire%20County%20Council%20-%20Any%20further%20information%20requested%20by%20the%20ExA%20under%20Rule%2017%20of%20The%20Infrastructure%20Planning%20%28Examination%20Procedure%29%20Rules%202010%2011.pdf",
+      "bytes": 5291888,
+      "total": 15,
+      "pages": [
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "39dc1a21d3cee7cf05d3ac5819e3157c4f9c618cf58c8e947029b40a3fb5a74a",
+      "text_layer": true,
+      "group": "m5",
+      "known_project": true
+    },
+    "locked329x2": {
+      "url": "https://www.nottinghamshire.gov.uk/media/3764483/sd76-dual-carriageway.pdf",
+      "bytes": 329576,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ca9c8fb335b6be5e58c36eb7c578a03340688908a464030bc132352d4623ae79",
+      "text_layer": true,
+      "group": "nottinghamshire",
+      "known_project": true
+    },
+    "locked329x3": {
+      "url": "https://www.nottinghamshire.gov.uk/media/3764482/sd75-single-carrigeway.pdf",
+      "bytes": 322558,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "fe377742788cc22161ced2c2ad1dee38b561e53acf443585bf1a317eb48e9b63",
+      "text_layer": true,
+      "group": "nottinghamshire",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked241x10@10": {
+      "drawing_id_sha256": "843601db95e899f72dec34b0efac806b045632fc430f03ee5c998a0dc0efbb83",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M5 junction 10 landscape sections. Use ProjectWise footer and Rev cell. Check the selected carriageway widths for inappropriate conversions. No units in these notes or at the numbers.",
+      "exclusions": [
+        {
+          "reason": "no_unit",
+          "centre": [
+            309,
+            294
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            349,
+            343
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            443,
+            343
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            499,
+            321
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            334,
+            725
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            497,
+            726
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            369,
+            757
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            391,
+            792
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "635abfc1d79a8cadf0313751ea9f9920441c28b9b07167a2b7df1b1b0aa8c5c4",
+      "sheet_sha256": "a099f49aa15df5f3263e367dfb01a0d01c8fb6c23c07e81d1b787a380c849eb8"
+    },
+    "locked241x10@11": {
+      "drawing_id_sha256": "9b8a1d84797f820bf1ef797c02796b333f3e0658276fede220c2f95746178a12",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M5 junction 10 landscape sections. Use ProjectWise footer and Rev cell. Check the selected carriageway widths for inappropriate conversions. No units in these notes or at the numbers.",
+      "exclusions": [
+        {
+          "reason": "no_unit",
+          "centre": [
+            386,
+            247
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            488,
+            248
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            386,
+            573
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            471,
+            601
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            417,
+            838
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7c10ffc9d421686a17dc0e594c50780b54134c755f23057e78a248c1618d53cc",
+      "sheet_sha256": "4d85858a618fd0d929804cdd28f519a7f493cc7715f7e20855657c8bf0f15afb"
+    },
+    "locked329x2@1": {
+      "drawing_id_sha256": "d0aaac102e21826a6f2b9447916a7cb4f32609f257d848ebbf7449a719c679f6",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Nottinghamshire highway construction detail. Read the reference and Rev next to the section title. No local unit on the 7.30 figures. Do not import a unit from another document.",
+      "exclusions": [
+        {
+          "reason": "no_unit",
+          "centre": [
+            366,
+            153
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            610,
+            153
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            351,
+            521
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            595,
+            521
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "96d9f175b639859ce62e60ba595316fa60e60bae3eb3ab18fd8c53e4b355315c",
+      "sheet_sha256": "ca9c8fb335b6be5e58c36eb7c578a03340688908a464030bc132352d4623ae79"
+    },
+    "locked329x3@1": {
+      "drawing_id_sha256": "841abcd7b52de3902b6ace2f30b859112a37239af488820e685f9b8de3de47c4",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Nottinghamshire highway construction detail. Read the reference and Rev next to the section title. No local unit on the 7.30 figures. Do not import a unit from another document.",
+      "exclusions": [
+        {
+          "reason": "no_unit",
+          "centre": [
+            447,
+            84
+          ]
+        },
+        {
+          "reason": "no_unit",
+          "centre": [
+            449,
+            459
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "83d30e56b9dc0af59063a09ffb1080f73bb13e801aad0961e47ff380829dccd7",
+      "sheet_sha256": "fe377742788cc22161ced2c2ad1dee38b561e53acf443585bf1a317eb48e9b63"
+    }
+  }
+}

@@ -7,6 +7,38 @@ import pytest
 from scripts import check_printed_dimensions as report
 
 
+def test_first_use_inventory_keeps_unit_controls_and_transport_routes_separate():
+    report.sheets.check_selection()
+    (selection,) = report.FIRST_USE.values()
+    cases = set(selection)
+    assert cases.isdisjoint(k for part in report.DEVELOPMENT.values() for k in part)
+    specs = {k: report.sheets.manifest(k) for k in selection}
+    refs = report.study.combined({k: spec["targets"] for k, spec in specs.items()}, selection)
+    assert len(refs) == 35
+    assert sum(len(spec["files"]) for spec in specs.values()) == 15
+    assert sum(bool(t.get("review_input")) for t in refs.values()) == 3
+    assert not any(t["as_built"] or t["marks"] for t in refs.values())
+    assert Counter(p["kind"] for t in refs.values() for p in t["dimensions"]) == {
+        "width": 22,
+        "clearance": 8,
+    }
+    assert Counter(
+        report.transport(f)
+        for spec in specs.values()
+        for f in spec["files"].values()
+        for _ in f["pages"]
+    ) == {"local": 6, "stdio": 29}
+    rows = {k: {"readings": []} for k in refs}
+    key = "lockspitals/locked155x5@1"
+    rows[key]["readings"].append({"bbox": [389, 590, 393, 594]})
+    assert report.study.exclusion_checks(rows, refs) == {
+        "compound": {"positions": 3, "flagged": [[key, 0]]},
+        "no_unit": {"positions": 19, "flagged": []},
+    }
+    for side in report.study.OVERPRINT_PAIR:
+        assert report.study.groups(side, "source-trial") == {"source-trial": cases | {"review"}}
+
+
 def test_reader_comparison_keeps_the_two_results_separate():
     groups = report.checked()
     counts = Counter()

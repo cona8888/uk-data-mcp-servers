@@ -1,0 +1,317 @@
+{
+  "files": {
+    "locked189x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001542-NH-EX-7-30-ISH3-Post-Hearing-Submission-Appendix-B-Engineering-Cross-Sections-15167-2.pdf",
+      "bytes": 7376839,
+      "total": 19,
+      "pages": [
+        5,
+        7,
+        9,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19
+      ],
+      "kind": "drawing",
+      "sha256": "ff9f5ae78abad1cabb96e46c2df03525a01a179a7900f76f1b6492f030aaadfb",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked414x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000212-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_5-2_Consultation_Report_Appendix_M_Part_1_2.pdf",
+      "bytes": 36408758,
+      "total": 26,
+      "pages": [
+        10,
+        17,
+        22,
+        24
+      ],
+      "kind": "drawing",
+      "sha256": "c786c7c4be75d4bd85aca9da7cdf878c3f907eff0dd1ed0105d4118f20c00630",
+      "text_layer": true,
+      "group": "a428",
+      "known_project": true
+    },
+    "locked510x65": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000998-7.8.3%20Appendix%20GEN.3%20Junction%20Drawings%20WQ%20GEN.1.33.pdf",
+      "bytes": 2278290,
+      "total": 7,
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "sha256": "2fe6ad2d2c50d8e90345bdaf6040227d57f2ed91ef5664033f901d80a1a7c7c4",
+      "text_layer": true,
+      "group": "a1",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked189x5@5": {
+      "drawing_id_sha256": "2718aab1b75eba0727b62891760dbf5f43a4f00ea9d3760313f4a1150857debd",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4798c23d6f21e4b070d310be28b9b45fc6dda8618b75b6db4f32ee2e1226bf0c",
+      "page_bytes": 3333991,
+      "pdf_sha256": "db40d4ff99f1584ceea9a22c70fa1d18772fca40a7ac844482ef91df87474bbc",
+      "review_input": "mono",
+      "sheet_sha256": "25bcdca8ccb3c67552b4c6a8bc902ecb41124024b02904346a173d3f9913206f"
+    },
+    "locked189x5@7": {
+      "drawing_id_sha256": "cb52e465cbdd8a0c23f40e65bd4071709f06854a75c139b5c42776d694f3b08e",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7ceb6691396661ce67d1677c93769322d09f467196210892b4ac2804f63b191",
+      "sheet_sha256": "67113778d732466edcd57259a800381eb95c1e2736662ed3c417f04bc7422da4"
+    },
+    "locked189x5@9": {
+      "drawing_id_sha256": "74b7334ada01060e8092dbc148f2005852e823b5b7e595cff8645dc43a84cdda",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffcf91f87b30dcd3e82397dee66ad02863402cb51a8c3ee73438ff240276c354",
+      "sheet_sha256": "f382b2968874e35d079b803b228de44f149ff4a50a73ff92479da1629aca3379"
+    },
+    "locked189x5@10": {
+      "drawing_id_sha256": "af6c0b2cabb99c31d41c20b2abcc30dd2d413c4e2b924126a521cf5fdce88151",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a4a1933d337111dbdd75447ba7de68dc7a8cf14f5e964c87f0a266c956d4d057",
+      "sheet_sha256": "ecb2ee87c72b1eb351b25e0e4ba0a565bc17d30927672f62920e78ce1a4aba42"
+    },
+    "locked189x5@12": {
+      "drawing_id_sha256": "e5f4847db50caa25d80644d715c8395f68d7bf0b5caaaaf2f5eafd8f1806829f",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4132e8ee3f2605952172f2ca1ffd3d0d8f87fc529c44a040f623515107327a54",
+      "sheet_sha256": "47ab3a9aa366001b5995372e1a422d8fecef342793114b18a4a9082a0ac096ad"
+    },
+    "locked189x5@13": {
+      "drawing_id_sha256": "f8332a8c1a3ad410d65823e3df3d4d63317832c378aba67d41b1984667cfe0ba",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a33053e40f02fd9fc1528e80c3c4b3798d2cc02a92198cd80ee8cfab56753781",
+      "sheet_sha256": "28f4a7b8a648a161f5b16b28ad90b5c4e3ce1fb62f42258b68f69971c41a54b5"
+    },
+    "locked189x5@15": {
+      "drawing_id_sha256": "3d5b6e80412e99b5b8ed6a2ba0c245d3b389dfd26a99984da5a2b7028c84431b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4e20c261b68e4d9fb0241dd822bd56f62e12ec74843d0a0158009f50f1dfe0b6",
+      "sheet_sha256": "50aa16f722f1e5d3eec4045513f06b3705df981f317fe9e9d9edb06054ea0254"
+    },
+    "locked189x5@17": {
+      "drawing_id_sha256": "eda5e48cfe1ae4b850d136d50ca8eb3e59738cf3a4123203c1cf595827a6183d",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a99ecd648e78acc96c6941d1db4e264545cf773c479f369f23bca95fa3c7d242",
+      "sheet_sha256": "353dc956d9b6d3d6fb130580cfbc18851353aa0559a0472abc50aac2f7174592"
+    },
+    "locked189x5@19": {
+      "drawing_id_sha256": "0dcb06c9609cad6469d11255e54df1b4b975efa2558fac3e0a910a518aa335e9",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Temple Sowerby to Appleby. Use the title panel below the scale and the Revision cell. No selected measures. Do not infer widths from arrows, earthworks or station values.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "17a6942096c8c9af171a6869f888f163945c1515bdfec53708d79f454b32513f",
+      "sheet_sha256": "7a2e40c7e79e4215b27e0b551b45aeafc9102633b589d54aebc25feb6d68444b"
+    },
+    "locked414x5@10": {
+      "drawing_id_sha256": "7ddd68fd4998336bca086a6e4ee15ae3f64568c56da8a8a36bc5c9e52e47f4ca",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 consultation plan. Two lines in Drawing Number with Rev beside. No selected dimensions. Exclude scale bars and map labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "77d5e956f15f30f6dde56989e241c59afe9af44d05b2b59a4fe934c0052c27d6",
+      "sheet_sha256": "fc200cd460496c0963187fa13d58fbe86ff12befa17a799f99c5340484a177c8"
+    },
+    "locked414x5@17": {
+      "drawing_id_sha256": "7372b8ef9075997d7bc6d3a6b3fb5bd1e598ecc8dcf70701379d774c7b677f5f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 consultation plan. Two lines in Drawing Number with Rev beside. No selected dimensions. Exclude scale bars and map labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5e81bff26b69072e177868d545808153508355b53f2a63bde6986338737f9408",
+      "sheet_sha256": "6a1a85cb02958cb6bfef24e97c35abfb187e71ee5deba73ef15a481e13b2b657"
+    },
+    "locked414x5@22": {
+      "drawing_id_sha256": "5d9a7b809a53386e24ec2ff53c9ccf0cdb057636db4e787ee3095fc09a88baf0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 consultation plan. Two lines in Drawing Number with Rev beside. No selected dimensions. Exclude scale bars and map labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1e5471b688abb6e755a7e8bfe8f1671e5f891ac4b0c3550fba070920de9beb71",
+      "sheet_sha256": "8180ec8a4bb74b79afc05a23b6a16dcfd534bb5936e7a46d57cf263cb0f63d73"
+    },
+    "locked414x5@24": {
+      "drawing_id_sha256": "4030f049a5a037cea90dcabb8099b5578cf70487d0f372220734430a4a2a9cb8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428 consultation plan. Two lines in Drawing Number with Rev beside. No selected dimensions. Exclude scale bars and map labels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "04c40dd1185cd513e0e1ae4c42565bec16e4821f16988d288f576d1df8dbdbc2",
+      "sheet_sha256": "26c15ddeb7a453ef1bf6fd44a141de2ab4408f0ce9b7613c32500df7c1c785cf"
+    },
+    "locked510x65@3": {
+      "drawing_id_sha256": "32298bece82dd3d1cdafa7a8de37f6dbbe9b64aaffde1ff0022455ed603cc582",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Charlton Mires junction option. Use exact case and the space within the drawing number. Working progress. No selected dimensions. The 5 m reference describes the terrain grid.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0a8c60f24cb28acade5681c3902818347c6b047f0650ecf39febf3a807d07296",
+      "sheet_sha256": "ab087856491a3aa3f58db3d5e74b6da462174055ad411c34530f78dac58ef25e"
+    },
+    "locked510x65@4": {
+      "drawing_id_sha256": "0b2a54875a83c665c3d92a1292f856ba59ed3ca8ef9e55aa5e37367512e48f3c",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Charlton Mires junction option. Use exact case and the space within the drawing number. Working progress. No selected dimensions. The 5 m reference describes the terrain grid.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6f70811a1a4d3fac1601647b5db891464ac13d00345a613c6f93866efafac633",
+      "sheet_sha256": "84e50ccdfc65303dcd82f72a48bcafae8a97985bd7afa50ebbe0bc390b34d37a"
+    },
+    "locked510x65@5": {
+      "drawing_id_sha256": "119468fa98a5e82a26cdce8b4c9238970a37006544e82253bfe88b3fab4b0b60",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Charlton Mires junction option. Use exact case and the space within the drawing number. Working progress. No selected dimensions. The 5 m reference describes the terrain grid.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "21e118a17dbc0de26747af17d203f5bf2ecc2d2b28d16924a51f337c580dc85a",
+      "sheet_sha256": "3d44b54cef30e13bca3a02a43c7c1ce4794bc56274aa540dc0fa59c8bbf98e92"
+    },
+    "locked510x65@6": {
+      "drawing_id_sha256": "2bf51eae5fb161922e0da0efedf5ede737914833f95242a46bbdadc962444bc7",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A1 Charlton Mires junction option. Use exact case and the space within the drawing number. Working progress. No selected dimensions. The 5 m reference describes the terrain grid.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "772ab8244a416bb276e53c7d56b254f7c5d2a136ccbb5b08b89a7071d5727b59",
+      "sheet_sha256": "81b5e1553168acea1c5a81fd83a2fe95eab824ee45c55b5763a5a219c31691cd"
+    }
+  }
+}

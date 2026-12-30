@@ -1,0 +1,82 @@
+{
+  "files": {
+    "locked241x9": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001322-Gloucestershire%20County%20Council%20-%20Any%20further%20information%20requested%20by%20the%20ExA%20under%20Rule%2017%20of%20The%20Infrastructure%20Planning%20%28Examination%20Procedure%29%20Rules%202010%209.pdf",
+      "bytes": 32155232,
+      "total": 26,
+      "pages": [
+        14,
+        15
+      ],
+      "kind": "drawing",
+      "sha256": "eadcd82ca15389120266130f5f739c33002c0988b5e8a17f83b2a75d6a9ce699",
+      "text_layer": true,
+      "group": "m5",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked241x9@14": {
+      "drawing_id_sha256": "636b6251d7e95a10f0f4fb2d7de83f3b95e0ad5d4982aa201d995c0009a36fda",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "2800",
+          "centre": [
+            437,
+            633
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2860",
+          "centre": [
+            235,
+            647
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Read the complete ProjectWise number under the border and the Rev box. Select River Chelt headroom and the absolute minimum clearance from existing ground to finished road level. The latter is not a bridge opening. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79f99e0e399969d590b4d171637270b949111721a8b2d1d8ecc160ab73085d94",
+      "page_bytes": 3848193,
+      "pdf_sha256": "8fcefb081b841c18b9806dbe3671173a43f75523377171c0c1a21ce9a7cd3866",
+      "review_input": "mono",
+      "sheet_sha256": "c9bfd80d8deaa93a32a0a13a63bcb9927a39d7826d609f357ef3ed3a8181a788"
+    },
+    "locked241x9@15": {
+      "drawing_id_sha256": "8ffc7b22f77b2c8aa94f8c99fb1432b764466cdfe9ce2964f25fb7c314e4041d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4000",
+          "centre": [
+            168,
+            611
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Read the complete ProjectWise number under the border and the Rev box. Select the headroom at the new Withybridge underpass. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e6f727eb157406513133e0fb7d351d42177044321d65ce7955e8d67b9bd8fac1",
+      "page_bytes": 3907912,
+      "pdf_sha256": "0563ca688730c2da2bd68030745bb5baf2449b8c3471ea66e1eb5410788d7dbc",
+      "review_input": "mono",
+      "sheet_sha256": "44e20ddcbf2824417378df02cfaa1d56bcd96f5e45b05e5c16023632ca435459"
+    }
+  }
+}
