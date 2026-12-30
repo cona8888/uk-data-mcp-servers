@@ -1,0 +1,1817 @@
+{
+  "files": {
+    "locked155x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001833-NH-EX-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%200405%20Temple%20Sowerby%20to%20Appleby%20%28Rev%202%29.pdf",
+      "bytes": 33685373,
+      "total": 27,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "kind": "drawing",
+      "sha256": "cc50fbb7673c52494a3dbc3df14e784778609a9251476283954a6a720e23e233",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked155x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-000529-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2008%20Cross%20Lanes%20to%20Rokeby.pdf",
+      "bytes": 9606273,
+      "total": 10,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "7afc3ee4a81daebeb298cf97a5d1cbe1e158c71f62289610cc26339ecdb7ce98",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked155x6": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-002053-NH-EX-5-17-Engineering-Section-Drawings-Plan-and-Profiles-Scheme-06-Appleby-to-Brough-Rev-3-16634-5.pdf",
+      "bytes": 27176536,
+      "total": 18,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "kind": "drawing",
+      "sha256": "40c9c6733f97f616a9e96d8f88c31e6c3dd0a57b761312a239f38d3e793a4755",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked158x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001831-NH-EX-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%200102%20M6%20Junction%2040%20to%20Kemplay%20Bank%20%28Rev%202%29.pdf",
+      "bytes": 18957619,
+      "total": 8,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "5356c30df5170c58e7abbbbe7f8e876069e123973fcf707649a6d2c5c2903ffe",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked158x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001832-NH-EX-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2003%20Penrith%20to%20Temple%20Sowerby%20%28Rev%202%29.pdf",
+      "bytes": 8128469,
+      "total": 7,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "7e40b3bec6c3aa4a2384d1baa317beaad86498712bb588789404869f87d0c162",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked158x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001835-NH-EX-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2007%20Bowes%20Bypass%20%28Rev2%29.pdf",
+      "bytes": 12067793,
+      "total": 11,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "b040c96fc1e02cba29cf596b0da19779cfbe5058e480ae3164e4670264da686c",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    },
+    "locked158x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-000531-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2011%20A1%28M%29%20Junction%2053%20Scotch%20Corner.pdf",
+      "bytes": 1545282,
+      "total": 2,
+      "pages": [
+        2
+      ],
+      "kind": "drawing",
+      "sha256": "b15adb4dbfee2bd7ea0f26c7753f9a52db507cc38ca4f5bc52e7c644c0ed0595",
+      "text_layer": true,
+      "group": "a66",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked155x0@2": {
+      "drawing_id_sha256": "fa50c102417e31b702709a9eac1ffc45aa368649868ffe197f2e11380a49bdda",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ecd007dcb96df501dcf6a97cfa80e1ade7ff70d09c72aa7a3d005d4d47005c72",
+      "page_bytes": 3167206,
+      "pdf_sha256": "e7b77f39013aa8204346cf857054361ad65b4a4b5064d5a9eaa63c7360444387",
+      "review_input": "mono",
+      "sheet_sha256": "451617048ee36d18046a94a241ce8f0a46190c1f083d02d26139f1d025e06f1b"
+    },
+    "locked155x0@3": {
+      "drawing_id_sha256": "ec2dd8aecbefe7041d2306f048312342077b381f709f88212ba32fa8ba7ee3bd",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            763,
+            606
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            395,
+            587
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f4669d67560b1b265aa9d944b17d2ff00aeba9f88b4b7081259f0fc718412a7c",
+      "sheet_sha256": "1e91fc98d1294b115edf84d4c3b2b78fb5f27423ba22e8dcba2479d04831222e"
+    },
+    "locked155x0@4": {
+      "drawing_id_sha256": "375ba1048d2bd894bf34dfae358b37455751e963f60118691305e544b290ca90",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            632,
+            571
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages. Exclude the printed base value with additional S clearance.",
+      "exclusions": [
+        {
+          "centre": [
+            325,
+            601
+          ],
+          "reason": "compound"
+        },
+        {
+          "centre": [
+            736,
+            576
+          ],
+          "reason": "compound"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7bb219b46f31960eb4867eb50e753b40f9a5b5c3f5971dbf072cec22c98ea606",
+      "sheet_sha256": "bd2e5e089faa56a412dbafe3aaf0dcdf91ccef02d67bbc12ac0f8de0e778219a"
+    },
+    "locked155x0@5": {
+      "drawing_id_sha256": "064fa26ba992f2ee39161c1041e0eb57eb6671dd6007949449d87c2b92bf2f69",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            567,
+            583
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8208e6842e6b5e82420e335004a4799d6cdfa83ff5a008ed64feb79644ec58ab",
+      "sheet_sha256": "52aef004eb71258ccaa6b7135ef1258b0462a39a3341473c8c787b48f1707540"
+    },
+    "locked155x0@6": {
+      "drawing_id_sha256": "308204563ca556b104878416ba3e773bd84978475245c3489ad57655962f47f0",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dc506dcf11a6074d1765ba9b9b162f58d293222c68ee8d8e01fe08d4903a7cfa",
+      "sheet_sha256": "960d73c04caf17fe41b0c2fa905d1453f64e1600838a959a95a8b3b243e935cc"
+    },
+    "locked155x0@7": {
+      "drawing_id_sha256": "62265a1f6e4afde9de4e285bbe68f9b811cfa41156b770f4179b97974386876e",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            222,
+            655
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "09e94f6eace72e28a09013a1de44603b5e530fa92c6571e65319b5d4d3e8d8a1",
+      "sheet_sha256": "665d635af9fd5bb744a3c2067778d2141dff998b3b105e494d282cea0275136a"
+    },
+    "locked155x0@8": {
+      "drawing_id_sha256": "4fcbc69fcd629d1f5f226c87aa39d9ef60bd5a9295b54b41ccb076f7de4492e4",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            253,
+            627
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            658,
+            585
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fd4c1235d6272a68e95e1b4b5f030c60dd1011a0c51edca0b07f6cbe00cb927e",
+      "sheet_sha256": "8544a7098199489d617453d3e98fb9d68db16b4a7d2591aed8ab4da44269e499"
+    },
+    "locked155x0@9": {
+      "drawing_id_sha256": "d1aba2a6e85c31f0b635ef8395fd765be02f84aad8207b866953f915a6951417",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "22d11792f5785709a87ef15ede3bd8903c7e3146563f55921bc8e7ff4e7ea2e3",
+      "sheet_sha256": "d5d52f5973a5b88726335c7ee0acf28cf989fd44f985b1772700bee5ed04f5eb"
+    },
+    "locked155x0@10": {
+      "drawing_id_sha256": "19a08ee570934c1c2a2bb584637a1b9dc3ca4a3fa27e2dec4dc5c257a871e318",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            390,
+            606
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            758,
+            622
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2ab4f0f57e7294ae0b05df2e23eaae642bdeefa15604cfe8915d2cc714b2ed18",
+      "sheet_sha256": "5f5da6e988ef2e5f4c2e01c95e360a1167cf14017fb53b34800f68e2614cfe7e"
+    },
+    "locked155x0@11": {
+      "drawing_id_sha256": "c81780a13a1b4798e66ad14eb413c55617900d10b67b10b87db6c1ce55e1ce3c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            638,
+            601
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages. Exclude the printed base value with additional S clearance.",
+      "exclusions": [
+        {
+          "centre": [
+            323,
+            630
+          ],
+          "reason": "compound"
+        },
+        {
+          "centre": [
+            742,
+            607
+          ],
+          "reason": "compound"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d94d37b598b6080a5a231729298fe643084b088fdc4b8258202e21bd75c51867",
+      "sheet_sha256": "7f2f63ccdb1bd6a16e2a55d5f6109a705729b9cc0fe653117a2ba133d7905cd1"
+    },
+    "locked155x0@12": {
+      "drawing_id_sha256": "79ec9b8da96cd0bb5eecc37c89ea04005102864d9606ad259932b86254846618",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            557,
+            595
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b630cabc428d585e186fa12d5e40971b551fe02ee9351540b583b2e310df9009",
+      "sheet_sha256": "0717f3460491d2376b9faf0e07ff924cac0a100ddf01513ba852842764f9ab09"
+    },
+    "locked155x0@13": {
+      "drawing_id_sha256": "be14bba62f7df569b507177ab3283682edda0ce60a70fef5ed4d65d5d5498434",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "12515d6af4dd41d38e46443a8c68d91951816a23f261d467071f8d46b7569487",
+      "sheet_sha256": "ab67e29415a64889e110f6dd39d3881a551a311f4c4d66e41036a4553f7d3bf1"
+    },
+    "locked155x0@14": {
+      "drawing_id_sha256": "aa8517c28dc2db5f7048fce6d371305072844e555df9067a50eb88eea8196092",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            248,
+            654
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "06d606f4af6c5076f068e32e8dd6b3ec9b51e9004a7ac08c22d2ca5b39886e15",
+      "sheet_sha256": "7ab66b51daeb9fc6155aac5aad05fd0989459ae37debb7e1ded23dcf40200801"
+    },
+    "locked155x0@15": {
+      "drawing_id_sha256": "461fd702464e4c0e4f51ec1143ea0e4fd0c567cdaacdfa2b6ef881609bc2deeb",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            665,
+            590
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            246,
+            635
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "73e6147478e6f54b8a7d573ae2c77fc30e6c3720d90c39c72a8d3b8eeb2e512f",
+      "sheet_sha256": "015a7c1e3fd1d8b80004e490757ea80d8f322e179cdfa8e055bc0efff7fb02d0"
+    },
+    "locked155x0@16": {
+      "drawing_id_sha256": "96989698f12e7df27093ef7c9f22e5af8c8e5a44edba1acfdd4959fb88e14dbc",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "67b0a549054e17e4ebe6540a505b1a4dddd6d445dc6c6a57ad1ca74f22adac66",
+      "sheet_sha256": "cf7e32ce14d2de4c086f28f61d25c1c72a5c9b3893b8f097e6c0b07c3954af7e"
+    },
+    "locked155x0@17": {
+      "drawing_id_sha256": "7e4851b4461f14c70eaf32188b97b5a65df3805ca25c351b68c33f6d47c3739e",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c03117e5fdae2b31f3a7c9e8eb60a103adb6fe507bcfe4f9442c54976d82683f",
+      "page_bytes": 3201087,
+      "pdf_sha256": "6d0f7b97edeeabacc2e2a27bb3c9cc43ce4f370ae9fe02580a6ccc9b22bd499a",
+      "review_input": "mono",
+      "sheet_sha256": "7add1b3b2f9eb070ef3eaed6c9c0755b9c94ceab48097dc9414e1164069f6356"
+    },
+    "locked155x0@18": {
+      "drawing_id_sha256": "640d5d83467e81a92dc8a1c1679cff155c07bcbef4b5c3d83f516c7b512561fa",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4300",
+          "centre": [
+            592,
+            624
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ddf1c2e18a60dce1abf3ce13d9650e835c7059e9fbe46e9187ec6bb57414975",
+      "sheet_sha256": "3dadf4b3d5aedcd0aa004397b2fa127a657956fbf62aaab4de2e8969607b8701"
+    },
+    "locked155x0@19": {
+      "drawing_id_sha256": "6bbd03fff9b99f1fff1dbe4b709afe7a06312c51903b2645f3fecb0cc2a6bc1a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "da6f60941dcb3706aef95fac685f27cebf786b4c834429a66be319cf29616e2f",
+      "sheet_sha256": "84a96266374e1cef6bf9643666c32e0365acef76640b9c73296aa959e991faf7"
+    },
+    "locked155x0@20": {
+      "drawing_id_sha256": "dfcaab0fc264309ab0a4fc5ef11b27975963ba4cd464312f2dd51776d9d70355",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            588,
+            656
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fd1df1224fb9cffd73a3f26382cb63b2789bb638707ea2992cca11b1900e74ae",
+      "sheet_sha256": "be85ec6335b170fb82913b3de1533adc835880cae6aaaea21167e0d823937ca6"
+    },
+    "locked155x0@21": {
+      "drawing_id_sha256": "a2ce91d64f4e30f59fc7ca26262b90dd7d3e06c6c780e4f670cd424d13612019",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a5a7a9c414ea92922dd7f4d1b08a1d68f7ac944b44ce2d242e2dd6fa55b92c76",
+      "sheet_sha256": "0821bca6612d24e8bf38c29f5f30066a935ec2c8f885971859237cd6ea17bcf3"
+    },
+    "locked155x0@22": {
+      "drawing_id_sha256": "1a263c1b4e4e048ce3bfcccbdcc54fd6518c77df54d1f11c0f19f49c0dc8348d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            332,
+            640
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ad7fe533aaaf3cd7aeaf3b4f105d737f7701d4c0f521f3a4351be166e24d9eac",
+      "sheet_sha256": "71baa2737815e0b33f126a3bf8249d39612974bbc85717f4c874e8d6f1a2a38a"
+    },
+    "locked155x0@23": {
+      "drawing_id_sha256": "002e920d2ccb197a1125ae48a43f6c4f0b8afe4e46e9f1457aba5017cf27fe12",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Ignore a non-visible headroom label in the text layer.",
+      "exclusions": [
+        {
+          "centre": [
+            253,
+            614
+          ],
+          "reason": "invisible"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d7b1c7b11fdbcd6838fd7c2d2479b510f3cd404c92d8b6248b48c1054c6624e2",
+      "sheet_sha256": "b602b947f157bae4c1c2751a80c38d845c7ead4a14a5afe2d2655a4c90e12b14"
+    },
+    "locked155x0@24": {
+      "drawing_id_sha256": "45005338797e22cad4675cce69ba09577765b4b5b24c8e725604ac719403a347",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Exclude the printed base value with additional S clearance.",
+      "exclusions": [
+        {
+          "centre": [
+            521,
+            604
+          ],
+          "reason": "compound"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ae3857f4a2310531be9e798aacdc8b912537f89a84207b0f8902e1c666e7bbfe",
+      "sheet_sha256": "0c33acdb4e5a75eb04765e64e54446f980677cbc37c1296333dd47de75ee8ea9"
+    },
+    "locked155x0@25": {
+      "drawing_id_sha256": "14edf758cc992886c5747610d48c31147021430fb8dad841c48dc41aa786f948",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Exclude the printed base value with additional S clearance.",
+      "exclusions": [
+        {
+          "centre": [
+            367,
+            599
+          ],
+          "reason": "compound"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0bd57643efdf8359d736aeab37e32003934f6f17138aed9a7197da3d2700b295",
+      "sheet_sha256": "cab99f8cf864de01a572339ce531adb6aa9d70847a9b93c2f2588a05e595afc7"
+    },
+    "locked155x0@26": {
+      "drawing_id_sha256": "342b00a9cc5ff982a0c48556c61c5d55c7089ccbfc70c2e45ff6596455342f67",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4650",
+          "centre": [
+            247,
+            127
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fa0d03746eb04ed8b3cf75780d05163e1114f589f43db91a260078da2d1a2899",
+      "sheet_sha256": "1d8d1e891515e1e03774ec8d5a6a2be7c24c81d1017653152fb757d1286c3a9f"
+    },
+    "locked155x0@27": {
+      "drawing_id_sha256": "8eb3e87463ae6c4addd5d151c2fea7c1da02f3b3026e351ca38ad90f44c5229a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0917be4448727460ce5ff441d69f9c4308bcbe3300f013ca1e2c18a50197bd79",
+      "sheet_sha256": "c925f5ffbd1424a600986a72185d59b3feb74129dd833c12909c12be18201ae3"
+    },
+    "locked155x1@2": {
+      "drawing_id_sha256": "374cfb3f492da92e5793271e57e5f946b678429cd2a9ab6909cb7bef0a639f11",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1895f6f1d15c6498c1893309249d3f44774a7545e89ab4cb78501e6cf15c9497",
+      "sheet_sha256": "04b31df45713a9e5b510b5a378de12b9aa7d8e359edc9131130fc23697a090ea"
+    },
+    "locked155x1@3": {
+      "drawing_id_sha256": "923be86d2688aa01e5688b1453c171cdb49e56f8094725f3fca6760e447cae9d",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            390,
+            560
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fc95908f29303725361363a35ffbb72951d4c7a51aecc631a6416855bbcdf4ed",
+      "sheet_sha256": "31423b0406f84040c67f074fe41c09d420950901223312dcf5306c6b3b99dd24"
+    },
+    "locked155x1@4": {
+      "drawing_id_sha256": "a53a627ca1829d90c79298469642eadc82e44043166b3443d491be5ba4ee2ac8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            697,
+            563
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c8c81fb7c07b497ae9aadec2062b46e0713b77605aa6f2ea9745ef6c3bf0e18b",
+      "sheet_sha256": "5aa8056f599a067c8e091eb48660018bdf5c1f291b1f93008a7e76b411e39bd9"
+    },
+    "locked155x1@5": {
+      "drawing_id_sha256": "8a1270a188a4f5a89e4f3a0f454fda682822b1c1220184fcff7a07ff6320ace6",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1f3b27db61d37209812bdb6ca4d7eec643db61640394d379c2782c1c94c43b74",
+      "sheet_sha256": "eee92e013e4fee2fc530064e19defaf8b687e91e5e0f280eaf57ed7574703784"
+    },
+    "locked155x1@6": {
+      "drawing_id_sha256": "5a5273afd398ed5aabf24e522a983c5c66cd3e38e4de97a52bf178795678be79",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9360bd3b3ca0d49bb0f07d4bb979911970ba72b7328554853df793fa675a085a",
+      "sheet_sha256": "2295a494d0d7710517025304bdedb40ecb1fd3d69e6e314e0f8793458f4ca942"
+    },
+    "locked155x1@7": {
+      "drawing_id_sha256": "bc8ec161c0df46b2dfce803639fc8196a24c57631d56e8fe112b95cb5d2096c0",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            474,
+            605
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e94f9f48169682ee8e9873f521089c58109abc70ee5c5cab629b03a9119af703",
+      "sheet_sha256": "4a27003adcad6997cb1f0605c4ed4026b4f439ece7f9c80b451638c0d0868b50"
+    },
+    "locked155x1@8": {
+      "drawing_id_sha256": "11a03a44757e5ff77fb05b9d7979262c39ef7371e325cec697b568172dc2a430",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "927a611347fb48b32f6879c0de588e10d4425e30d2c125f204656f9d508f12aa",
+      "sheet_sha256": "df050ac6aeb8e9baacfe9338211d42d6bf9b000402014d49f426996530967d10"
+    },
+    "locked155x1@9": {
+      "drawing_id_sha256": "b46d82e646f2cfffbeddb7e19682cfe7e56c530a2d64679745319ac8841ae3f3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            336,
+            559
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "53a514a8af124bb7f1a07af47e42f2d9a1b1fd80b922f8beb272ec4e5996971e",
+      "sheet_sha256": "512fc39f02c8558ad75cf821055e87b9a942eb056c9a2733564658736d5d655f"
+    },
+    "locked155x1@10": {
+      "drawing_id_sha256": "918fc224fed8310fe3109cea39e6a019e054b5e76901bc8843e66768eacc65ef",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "50b9e97fb560d2672f05918605d17bf4475c3dd62d125716941011a067e947c2",
+      "sheet_sha256": "e2a9d93ccb2583b30179268f3f4e0234f36b55d761a6dc0d377e6a771a81fc02"
+    },
+    "locked155x6@2": {
+      "drawing_id_sha256": "f6fa6ada61b4941b6128bb6989c9184664ec94728f2601583407727ba0fdcdeb",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ea6e647ae649aa680d31a7af9f9e1d38b18545e6334db6c0494ab257101412da",
+      "sheet_sha256": "6e76262d2ccde6a04cbe5c79ac9ca79024958d964aa3135c3e815b13b369f2ce"
+    },
+    "locked155x6@3": {
+      "drawing_id_sha256": "c9ca436c5d7eebc90192b935ceafd877c55f8e81bd4640a35b8774b69c283e50",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            404,
+            636
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "042e900b94bb0a1cc61a1a692fa2c167aa938536f477fa18e19862f057d6c6e8",
+      "sheet_sha256": "d5bd8fa81c3f47f1bd554252095d181b202a4f3a8e7147dc902c92409819a49e"
+    },
+    "locked155x6@4": {
+      "drawing_id_sha256": "5e80001fd2dca9c942d655f58135552635fcd2eb33dafde87b3961e8381b2140",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            577,
+            623
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "50bd0ee8a4426d45f134dcfa3e45ec2efafc70d729ebf0f89ee8be2bf8634100",
+      "sheet_sha256": "05043f0dfe403a05f8fe6dc08791839a2639cb356b287852886db87a18de743b"
+    },
+    "locked155x6@5": {
+      "drawing_id_sha256": "61911583a3311e6fc57f5e016bb91cb386b50764435a6b22da8f45ca6eaf4fb6",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4794b37ee74d85ad900c5aa3dc287b6056388a7eefec9d0d1c28071e60923845",
+      "sheet_sha256": "abda8d7c94b1c5b5b7a2a93b0f1a87c32b6c1d2e07ba9514f7b6289d74065709"
+    },
+    "locked155x6@6": {
+      "drawing_id_sha256": "fe8b0efce3087f69b81f4cd049482c39eb41999dee7d9a15c7c71a6ca3b9d8ce",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            579,
+            619
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3800",
+          "centre": [
+            707,
+            641
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c75844640004dde95e51a936c3022d2d1e0997ed17b5610bc0f41960f9f165b2",
+      "sheet_sha256": "e037c5fd63622847eb031124bb3ae30c528ce9ef7d6060eb193f847ee26c898f"
+    },
+    "locked155x6@7": {
+      "drawing_id_sha256": "859a664337e4ac87abf5da04eb48f53aa09c6fad9242ee86bf5d0fb36b307fbb",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            634,
+            579
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4c5550888c5bca89b55677af45035ae5c7e230d73f8f40169d9144dba7b7d2a2",
+      "sheet_sha256": "6593ab84a5d20f8c205027dec5b92d272535e3ab777f421f89638a381d67ed99"
+    },
+    "locked155x6@8": {
+      "drawing_id_sha256": "7ad08db5511c1fb15cccc5d134793597580804da0c68dce97e0fe1f1ca5cd156",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "41e0a84b985342b4e153048687e7fefbd81485bc76b5d680681c912540c9fe44",
+      "sheet_sha256": "1dbdadafb2a626b68d07de146626eaa27a0f74a91a8cde4a9db17d1abcec51a4"
+    },
+    "locked155x6@9": {
+      "drawing_id_sha256": "2a0505dedab74622379c9236cc9d05c20ccc54327d08dfe0dc671e0a34f04e2d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            582,
+            563
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "87216b6b4c5393047442b60e3e4ff691fcca5f12b66187629349addbed7c9b3f",
+      "sheet_sha256": "e414a5ffb82b5a2ea62e5d9e3fabcf52681ad4dcd5ac9f7f1a43965acf97dffe"
+    },
+    "locked155x6@10": {
+      "drawing_id_sha256": "35a4639c3fc5f2c7ca4d061876c28212e1f719807655cd3019597401dc83238c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5e434c7fc504d3683a8efb3f99381c001468242875854530e72401b623209efc",
+      "sheet_sha256": "19f488e1d16a0f9ad94c35eee8c4e3775e6495a9a56f786afc32f178d60499b0"
+    },
+    "locked155x6@11": {
+      "drawing_id_sha256": "41c94b403cb1c0cbbc8c7b41444871fc7b9d415c515a2d2f51fdb843532bb826",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5cbc973c0396d62e142be5f9fab68764e1e9cc6460b84478ec53bb3449cc3a7c",
+      "sheet_sha256": "49af701da55c06bd24b513179998e15b2792b381e80fe755589428a003fe126f"
+    },
+    "locked155x6@12": {
+      "drawing_id_sha256": "338f07d8d5af25160f58a23479817158759ab060952c14c6e3f5c17e133a6aa7",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "51c3f99636b7107846f88d03e5d8ea28a4f4cbae67ee4d5218df3e013b123d6d",
+      "sheet_sha256": "cebbb6609005dd6d5c444bdb966590081b0cc2a445b2d5a2e2c23f89e6ff77e3"
+    },
+    "locked155x6@13": {
+      "drawing_id_sha256": "0d0f507b7d62e619e25e736faabc10f31b032de9f895038029201adf7a263174",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "953e665956552b00a6ac2b626c015e94d104988486a1edbdbe8e55f063965c16",
+      "sheet_sha256": "b846ede29c20bd720b737a1b26a797cec23c18ac8f9e020e9a100b267db7e1a8"
+    },
+    "locked155x6@14": {
+      "drawing_id_sha256": "31ff9f7e479899429502dafb197b49cd46c3fe83ce9490a3efc71d7e5de1b7ff",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            493,
+            636
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1a8b848b327276807fa85b4f97c18cbb6ab9714d49a581fea52166c5fe87ab5c",
+      "sheet_sha256": "8c38fe55ab8ea7d2f8a4872dd866de931f5174cfc6bf477f39b83d5a317ba4fa"
+    },
+    "locked155x6@15": {
+      "drawing_id_sha256": "e8ba573ac133e5a3484b799b415acf3e1c99cc720381d3ced68a6a61eb07863f",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "840ecdde40946ab30f437198767d8f09d48fd92289633f0ef179f25a4d2e85b1",
+      "sheet_sha256": "7b51b8a0d72a8f94308092f94b0c2381f40c9c60e3111ccca5b5ce038b63a624"
+    },
+    "locked155x6@16": {
+      "drawing_id_sha256": "da227ab57eb7c39dda7051da21cdc47d97534693eae118fa06659369141ddcd6",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "232b504a411799b18555afb8990a0838a92baf65eb494050e4d5ab270d73b8a2",
+      "sheet_sha256": "7d7a79c2c9234166db53d4d1b3a01372ba8e29b27d6bfd1986c00452fcd95021"
+    },
+    "locked155x6@17": {
+      "drawing_id_sha256": "11c0489f0b1e4195fd55b95e96dfa6c85b673b797c04c41c04077a889ee75eb3",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "19131f9a6e9b5809e1a50d268bc2052656914e43d947e1ace20e1c99fa5545b9",
+      "sheet_sha256": "bfb3c1e0b4fe4b913cfb5edfdef80e217bf9624e1089b148688701cd30c29fa1"
+    },
+    "locked155x6@18": {
+      "drawing_id_sha256": "ae90a1925bac47fcde07b8f7bd59639d87e526fb658700015c164e6cdc584180",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fa38167057990710c3b9c8c0a66c2acb58dd4916f07f01b08ecd17c1636ab98e",
+      "sheet_sha256": "a837d842a78b5443a872ecd036f0863fb77184528e2cf4660f899bb41117c26e"
+    },
+    "locked158x0@2": {
+      "drawing_id_sha256": "1a2971748b174d69f77dc32807a6195025fba8b3b4bda771a177630ea663fa83",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1cd7a8f96d64c1c5f40627fb7b8975efab91d621efb666515b481a5d80bba46f",
+      "page_bytes": 5948695,
+      "pdf_sha256": "0a1a6a892816be74cd4ca29ff0ddef6508294f83854027d8c4d7bb00446ab448",
+      "review_input": "mono",
+      "sheet_sha256": "3cf939a235408450798258b33999cb29054e1c5f547cb3b04bc6498ee3fe77e6"
+    },
+    "locked158x0@3": {
+      "drawing_id_sha256": "f1241c756265223cbcb2f025565d96d01893789a29490ba5be6422f384c20d5a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1950aae035251af4de56823ae118b2a4af47c70f21a0e457029ec4c8c6a5e92b",
+      "page_bytes": 5104707,
+      "pdf_sha256": "c1cc218bff922c25f3514cf1ee5b2edabc74aeb3c95eff8eed4dbb9ea836e2ae",
+      "review_input": "mono",
+      "sheet_sha256": "9682f2c6f392a0cde28eecfc32ee2fe0a821565180f3d80c4bdd68baf5876752"
+    },
+    "locked158x0@4": {
+      "drawing_id_sha256": "093df3838456e65480cd30466c58d790c454d9e6af9aa144d184ee66b4f854b9",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            479,
+            583
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            547,
+            594
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            647,
+            610
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f7053c7bee3bffe915b4d2302bc73e12444e9493f833e0ac667aa419c8398ef7",
+      "sheet_sha256": "1db8b264b5840e2d022a5c8bdf0edb9a1bda6fccd1a5d35c71509ca756d10669"
+    },
+    "locked158x0@5": {
+      "drawing_id_sha256": "5f031636396d0b57f62aa636e4486940518c43677e1871184bb5e1eb5c51e187",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "945119165c0a0789bc3d489a426be8732409c167e4d81227e8746623008c54be",
+      "sheet_sha256": "749b2675971880d7d651ea14aafb769592b2fc779dffad4b05defb73751c8474"
+    },
+    "locked158x0@6": {
+      "drawing_id_sha256": "205435dc1698fffd95b935e35d8bc0ae278f65eb01031371408ccd13a380eba4",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "95cba643b35b1bdb8b3b9e429c5fe72825ff9a3e06ddb4aced40f43c1236dd11",
+      "page_bytes": 4631051,
+      "pdf_sha256": "3f59b1a886074901d5d84451d64f1b8f4a57884f1ff3bb41f12f920020d79c47",
+      "review_input": "mono",
+      "sheet_sha256": "14d5d8558abd9c88ef11861f6b6708003e68a05218e048ec598bc9a450db2e97"
+    },
+    "locked158x0@7": {
+      "drawing_id_sha256": "40ef529c207aca9b7782b0f7a78491ed61f049e59d81dc3a56f01c34fb2cf4ea",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f6b8441a19f08894679b1b89e80d865f26978263ece7122c3e238640d7d37587",
+      "sheet_sha256": "3cf3ae76c1f55749618fda2aac031631c52574f7fe417b7e90d71991863f91a9"
+    },
+    "locked158x0@8": {
+      "drawing_id_sha256": "244e0827376a88f401ef28a9e741068069641fe6e9c5e2c6c1655028b2de6a1c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "efd44c413991bdbde99cf4613b99f159b9733c9b53e88f34574581da53ecf0fc",
+      "sheet_sha256": "901fe24853ec7f2afcc50951c1cbb78b0c49c9504e7054fee995b7649c8fb6a4"
+    },
+    "locked158x1@2": {
+      "drawing_id_sha256": "b8617710f7387455a4a1dfde51ebdacd4ad86fe98c6c0718cccdcd0c2160f901",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "29489579d9c002f6b8c75f0878c0565eab5016471cc9831362deff5958dd43f0",
+      "sheet_sha256": "1027d67af0a53008eef0c59ce187c248f6057074df3a0c8fae794aae25831b9b"
+    },
+    "locked158x1@3": {
+      "drawing_id_sha256": "35649dee8bb5911606d0c15890ed0126caf86a6ef0e2b0185893bf5b32f503e3",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            315,
+            559
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "688f0e3d406ab2722c8bb14eedbfe13545b35c01b3243cb246b0307fb48039dd",
+      "sheet_sha256": "491a0affd847ddc12d8c802451a3756fda2c07c15dd1ea7e989b99199a1c0f0a"
+    },
+    "locked158x1@4": {
+      "drawing_id_sha256": "1d4a4ff30aaee11ba789c034298d90b4c5e3a1c04d33f8d4c1363c483169ec37",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            510,
+            632
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d2641e90895fd1759b2bd97f0e9863fb9ae8f2ecf29fb37ffc943f0a2c1efc0c",
+      "sheet_sha256": "49d9ee4fa3c0938580370e4378e4753dfddca2b280c81a6516e5768ae5103e9c"
+    },
+    "locked158x1@5": {
+      "drawing_id_sha256": "cc051de3276c1b30caa5c1c23cc179af443e743812fdf73f95f4cd5cab589876",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            474,
+            577
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "305c982f47e4439920f002e212d81c0c95594b4579bb7b832291c7e03c5d3220",
+      "sheet_sha256": "030142717625870f3e64630269c6f59e97ff998c5527868409b6b4242976c8dc"
+    },
+    "locked158x1@6": {
+      "drawing_id_sha256": "88f417b6e41bf70609cdad0d08bbe0abcd3bf63f7d5d0e3e33369e84d17d6b3d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d4a65e8616f289ecfb1bd88f94c42851231ab06c9e4e8d80afe27e811ff4463e",
+      "sheet_sha256": "b468028da5cd93cee14065bde7b5247dfbfac07b5c66cadb16edc93caeaf9680"
+    },
+    "locked158x1@7": {
+      "drawing_id_sha256": "40bc8075f4a6aae21b72a02e8c853dbf5e4f593509c37eb4b6ad87383792efda",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c05588279432fae6db485c0ce45dcab433322edd4abec8b6bd2babc73077a600",
+      "sheet_sha256": "3c8b28f81c748a577b89bf6409043c0796565d435c0b898d55ae23b4c4538a54"
+    },
+    "locked158x2@2": {
+      "drawing_id_sha256": "c5ed31d199c36541ad31f281714750db12208092ef8f50fd888bc0ed80b89a40",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "48323167497e1aabaabaaa0b580240c3fd381fd4b14a79e2b1b4d1bae8425cdb",
+      "sheet_sha256": "15f07b87e793dee6aceaa36874c173a3b5dad11a7a93e361d5fb508b29f3dc7c"
+    },
+    "locked158x2@3": {
+      "drawing_id_sha256": "d17a722fce7ef67f66e3ab14247441d4de46debc0902832bf332e64edf0e5be4",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            469,
+            597
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages. Count overlapping versions of the same callout once.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "734307883fc33177e548ab0a06547b5e4642a3e13d120c7eedd8030b7d90885f",
+      "sheet_sha256": "6e4440d35e0b826ae10142036673446372c30ff908c9ab151dd39fe794f76583"
+    },
+    "locked158x2@4": {
+      "drawing_id_sha256": "2e81e6de100eec52d57e88f8fcaf2a914e1c1f2365bead229f74e595e08dd5bc",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            270,
+            554
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4800",
+          "centre": [
+            161,
+            567
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4000",
+          "centre": [
+            613,
+            598
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0d3287ef1887e7e6942c54e56aae33fe992e44189748c4a059bb45631ea80b0c",
+      "sheet_sha256": "6cf7823ecfa1efde4cde481201aad134af5787879b8327d2dda51efc135e39bf"
+    },
+    "locked158x2@5": {
+      "drawing_id_sha256": "0259ba08f3b537ccae265aa159695a45efe5a1ae486b22bbb1aa0b69da348c63",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            472,
+            595
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ae51d1e216e64dd43de96dde5666de506868db96a3d0ab34d46f6ba4e411b702",
+      "sheet_sha256": "56cdc7520a60403ee17a5937d2229e63970042afebec02f54da5f89c858de5f4"
+    },
+    "locked158x2@6": {
+      "drawing_id_sha256": "4f4a68505bca5f657176222981d070152415fb411510fa31b9d6c2f75caa1818",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            477,
+            576
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffe8c0ecb5febc66eef6593fded069badeaa6d052f11e35d951f3cd817744814",
+      "sheet_sha256": "0a8fbc00b96723ab27882b4c1aa958c7894bf37759e130f571b5758592d119ec"
+    },
+    "locked158x2@7": {
+      "drawing_id_sha256": "1d46619495b4cb890f4dda4c12791e3f8347202c893499307fc8d5b9b8753f0a",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            255,
+            554
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4800",
+          "centre": [
+            145,
+            557
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4000",
+          "centre": [
+            603,
+            589
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5b431577947454a7dab8aa48ed5d9de788ff29a88e421becc768516bf13a009b",
+      "sheet_sha256": "b55dd610b053ad30fe09842a4a169c8fd68f8258b7bfb9fd78bb8a029dad4ff8"
+    },
+    "locked158x2@8": {
+      "drawing_id_sha256": "e9c03338fe45a652fec04a3955c7f17ffa38fee6432882c6d9dd95f8e6ae2c85",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            412,
+            601
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "96fbc0c06a1b6ac2eaed0d6e2316892dbb9327bb8f1a407e293551fbb48505ca",
+      "sheet_sha256": "34194f47c0551ef4de1700b7d454fb97e5853cdd803553d000afc69b69296a8b"
+    },
+    "locked158x2@9": {
+      "drawing_id_sha256": "524ad943c6de81d0c6bafd6ae756092e4ceb646d6a5183ad1769dd992ac2a7aa",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "4800",
+          "centre": [
+            252,
+            307
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4800",
+          "centre": [
+            293,
+            650
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bb1aa300c1c479f989395a8caa9ed87aab09bb1a9103cd40118b959d75880c98",
+      "sheet_sha256": "d7e22e947cfbc47f2b5936617abed098c8e1d8770432c70bf7057cf279603658"
+    },
+    "locked158x2@10": {
+      "drawing_id_sha256": "da634d82690b5f859917602e0f5f56f4afe511e90d084d4758b7790a63a44830",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            538,
+            592
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            328,
+            571
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5f305981bf55ef15dc4460f6855d7f2e961f28118666d4f0fd4d28d68cb183fd",
+      "sheet_sha256": "94b646a2d03edf1c5ca0bdd724e1705845e1f30fed35805dff8dc65e02d3dc83"
+    },
+    "locked158x2@11": {
+      "drawing_id_sha256": "0f1af7fabc1e18216817754ae6663bd69a9075d23edbe699ed84111d2fcdadc6",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            511,
+            339
+          ]
+        }
+      ],
+      "note": "A66 plan or profile. Score each printed minimum headroom, excluding levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "39d671b3fc09fe0857d2f0737131fe83f78a9afa9d7a0979f2a2d8ba37f9cac2",
+      "sheet_sha256": "d2e1b91dd71a5bc5e74443f45cde39054185053482be3af687c75a5247c297e4"
+    },
+    "locked158x3@2": {
+      "drawing_id_sha256": "a9f730bf265d87540806b5c75b9a7d0ed8a89c3a65b77b4ee0525cb19347334c",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 plan or profile. No headroom selected. Exclude levels, gradients and chainages.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c11cefad32ff9b278594052bee94f0c5d96dd075db23ffcdcdc986c227b216e",
+      "sheet_sha256": "0b3e69e41ccbacc48a4c806f98aab76fe4e651963fb27e00e0c97d335a8c5946"
+    }
+  }
+}

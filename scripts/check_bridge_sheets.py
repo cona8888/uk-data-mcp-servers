@@ -47,6 +47,8 @@ HOSTS = {
     "shared": {SOURCE},
     "railway": {"nationalhighways.disclosurelog.co.uk"},
     "ferry": {"dot.alaska.gov"},
+    "lockeast": {SOURCE},
+    "locknorth": {SOURCE},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -79,6 +81,8 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
+    "locknorth": "62278a2ef829924a93ae3ac081d41350d096695096e109a500c9b51e5bd30318",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -110,7 +114,11 @@ SCHEMES = ("locklong", "lockroad", "lockroute")
 FOLLOW_UP = (*SCHEMES, "lockcivil")
 TRANSFER = ("lockcrossing", "locktitle", "lockdetail")
 EXTRA = ("lockstrips", "lockmark")
-RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA)
+EVALUATION = (
+    "locknorth",
+    "lockeast",
+)
+RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -148,7 +156,8 @@ def copies(case):
 
 def reference(case):
     require(case in LOCKS, "Unknown sheet set")
-    return reserve.bridge.compare.PUBLIC / f"bridge-{case}-2026-12-29.json"
+    date = "2026-12-30" if case in EVALUATION else "2026-12-29"
+    return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"
 
 
 def manifest(case):
@@ -248,7 +257,7 @@ async def run(case, cache, fetch=False):
     check_selection()
     require(
         runner.installed()
-        in {"microfilm", "sheets", "sections", "profiles", "elevations", "spans"},
+        in {"microfilm", "sheets", "sections", "profiles", "elevations", "spans", "corridors"},
         "Use one of the paired readers",
     )
     version = reserve.identity()

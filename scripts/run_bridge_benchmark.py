@@ -58,6 +58,9 @@ def installed():
     if digest == reserve.update.SPANS_READER:
         reserve.update.identity(spans=True)
         return "spans"
+    if digest == reserve.update.CORRIDORS_READER:
+        reserve.update.identity(corridors=True)
+        return "corridors"
     if digest == reserve.update.ELEVATIONS_READER:
         reserve.update.identity(elevations=True)
         return "elevations"
@@ -93,7 +96,7 @@ def installed():
 
 def jobs(side, suites):
     """Return output stem, program, extra arguments, and cache scope, in run order."""
-    if side in {"sheets", "sections", "profiles", "elevations", "spans"}:
+    if side in {"sheets", "sections", "profiles", "elevations", "spans", "corridors"}:
         # Exercise precisely the same historical panels and copies. Keep
         # filenames and version flags distinct from the preceding release.
         for stem, program, args, scope in jobs("microfilm", suites):
@@ -297,7 +300,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.SPANS
+            reserve.update.CORRIDORS
+            if side == "corridors"
+            else reserve.update.SPANS
             if side == "spans"
             else reserve.update.ELEVATIONS
             if side == "elevations"
@@ -348,6 +353,7 @@ def main():
                 "profiles",
                 "elevations",
                 "spans",
+                "corridors",
             ):
                 reserve.update.identity(
                     release=side == "release",
@@ -360,6 +366,7 @@ def main():
                     profiles=side == "profiles",
                     elevations=side == "elevations",
                     spans=side == "spans",
+                    corridors=side == "corridors",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")

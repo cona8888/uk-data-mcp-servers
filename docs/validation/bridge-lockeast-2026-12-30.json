@@ -1,0 +1,1463 @@
+{
+  "files": {
+    "locked189x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-000460-2-11_ENGINEERING_SECTION.pdf",
+      "bytes": 5948534,
+      "total": 8,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "ad8c2d12e63862fc47db33ae066d337ac396d27ed28a089d6a3b630f56f88db6",
+      "text_layer": true,
+      "group": "a12",
+      "known_project": true
+    },
+    "locked189x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-003116-2.11%20Highways%20Engineering%20Sections%20Drawings%20Part%201%20-%20TRACKED.pdf",
+      "bytes": 43633192,
+      "total": 31,
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "drawing",
+      "sha256": "63f66d647de527700e57736a813a30f21987598eb84d908e9be75cedeb69cdb1",
+      "text_layer": true,
+      "group": "a12",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked189x3@3": {
+      "drawing_id_sha256": "55086a8a366b9cfc8da3909b4326129a7367ffdcf352ace5aacaa81760bcf272",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            428,
+            868
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            462,
+            868
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            406,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            371,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            336,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            314,
+            869
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            484,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            519,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            554,
+            847
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            576,
+            868
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            607,
+            847
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b4ff8d8b913e6eaef7477d9cd4f8b51f2b3e71e2987c240dbbbfd01a1ee288d0",
+      "sheet_sha256": "0f046a7963b865fff287d02bdd4ea7f3515bbeb64a0da6ce87dcaf935f484159"
+    },
+    "locked189x3@4": {
+      "drawing_id_sha256": "e24ae4da3c4ef49c30ca3b3e044f5a674d107cde34e626c26057ea9f6862772d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            510,
+            285
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            624,
+            284
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            522,
+            301
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            588,
+            307
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            496,
+            301
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6500",
+          "centre": [
+            151,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            173,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            188,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            210,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            224,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            234,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            352,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            365,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            379,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            422,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            401,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            435,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            461,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            471,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            515,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            493,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            528,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            542,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            668,
+            744
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            606,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            629,
+            743
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            617,
+            760
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            648,
+            760
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79ec9463e33ab2554511f4119893dbcd5f1e0086ede30610e95b0253ed6cf2d9",
+      "sheet_sha256": "bfa37a0c2649b42bb4107d5ec4dda322209728b39967e5584b33518b20a752ea"
+    },
+    "locked189x3@5": {
+      "drawing_id_sha256": "894fdc1343e97839298241fbc7a0fef3c5c510292ab16b5762327dab147d9168",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            345,
+            771
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            253,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            288,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            323,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            409,
+            771
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            523,
+            771
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            541,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            432,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            467,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            502,
+            749
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            231,
+            770
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "639c9a436de56657e5c84bf327acaa98bec35d0a5688b1e39659611d1c9ef45b",
+      "sheet_sha256": "8c36888c4438d530e4e68b35a4a330ba75ec186f0c44e3ca06b25959b615297a"
+    },
+    "locked189x3@6": {
+      "drawing_id_sha256": "b32f7e951119ae6320ed7278556485c6668aee3990c0b15c2cce67ecaee98181",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            501,
+            901
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            493,
+            914
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            482,
+            901
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            465,
+            901
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            454,
+            914
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            446,
+            901
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            466,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            487,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            504,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            533,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            551,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            570,
+            260
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            475,
+            274
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            595,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            641,
+            612
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            583,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            566,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            548,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            650,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            669,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            687,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            537,
+            612
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            335,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            698,
+            612
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            343,
+            598
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            354,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            372,
+            585
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            383,
+            598
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            393,
+            585
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8da8c68874d3c2810430e0a004db294e03a722fb06eab036b9c7e109d94cfc48",
+      "sheet_sha256": "3df0f08d8ef0d1bb6861dd56faee34b45dc01a806a84ba111f89529a33283673"
+    },
+    "locked189x3@7": {
+      "drawing_id_sha256": "a06c52de3042c55cde99db1bee24d05c57bb764f955d5fdce2717d8179b4ce9e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            430,
+            707
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            467,
+            707
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            417,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            395,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            373,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            359,
+            706
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            480,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            502,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            524,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            538,
+            706
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            551,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            349,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            681,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            701,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            132,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            213,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            164,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            186,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            647,
+            708
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            659,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            670,
+            708
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            155,
+            706
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            201,
+            707
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            117,
+            707
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            719,
+            691
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            131,
+            707
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d5bed1bc2bf65d1be313471cce878180dd943728357bbe2285db1b478f680543",
+      "sheet_sha256": "44a59b46ce35eade28eb2493ff3240cdd8a8b0dc99b8814a6fdb747ba30be017"
+    },
+    "locked189x3@8": {
+      "drawing_id_sha256": "bc1815322951ec4bab7b6b245ed2e94f71e00cca58dec487f8171fe5953e6bf5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            552,
+            425
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            585,
+            426
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            542,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            596,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            524,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            507,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            495,
+            425
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            485,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            613,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            631,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            640,
+            426
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            652,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            322,
+            427
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            350,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            387,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            378,
+            426
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            367,
+            403
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            360,
+            783
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            390,
+            783
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            398,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            416,
+            791
+          ]
+        }
+      ],
+      "note": "A12 Chelmsford to A120 typical cross-section. All printed fixed widths in the dimension chains. The drawing note gives metres. Exclude chainages, the key plan and variable widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c5de4d1edb79540026731545b123cc5254a478a952cccab9b5b7b369f188db9c",
+      "sheet_sha256": "5e973d86ac2a64f5a7ec9eb3ffe71d154f740caedba424f58cad376b01f61e01"
+    },
+    "locked189x4@12": {
+      "drawing_id_sha256": "ea5ff2cfcc30b786b05f9b27a7c46c820987fd30d0d69333e9a97adb400681a9",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "673f017c3e612586633f674e9cd6baf2507be0f0bb2672cfa2ee2b7790838655",
+      "page_bytes": 22486033,
+      "pdf_sha256": "8901fef99e429af0ccbd4d24a9a273f8018f54187a7b3bf9ed656de4d10b4e34",
+      "review_input": "mono",
+      "sheet_sha256": "76e94fa423e248e3aa2b8e879d8184a13a5aee431ad6359f28f0f1b7161c65ea"
+    },
+    "locked189x4@13": {
+      "drawing_id_sha256": "c47f9414428b363da07b35b2a0fdfb7c81d82451a7d06a660d867d3bf17fc724",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c89d223425654b43322a5169f8189ffb760836b7dbc0f54f6c5fb177a68340a4",
+      "sheet_sha256": "0ab56c3b4b123ce4f50b90d6322056877e1d5c8bcd162025db61151143a6ce50"
+    },
+    "locked189x4@14": {
+      "drawing_id_sha256": "5a5b0049c95edbb9de20bee705af9bba2faf4fe9b3bff2b5a6bed7f6c72f3764",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f157285540015bd34fa7d0a755c65fc5f0d6623316e77ea732da4e8d690ce3e1",
+      "sheet_sha256": "8ccfb6b3e2fc40d06ca8bdda8de87abf00279eb4f66c5489768902335e890c6a"
+    },
+    "locked189x4@15": {
+      "drawing_id_sha256": "1ae28f61bdf4ddb8f7986fcc11d11af388ab17d126983b1a0b8c6ed0467b29d1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c057de88d221ef2c560337bcd032d310de6268ff4ac1e760f171c8475c64ad65",
+      "sheet_sha256": "b1227b4762a5253e072d9fc80fd436c9cf58be3912fa02d397b8b9387d591cae"
+    },
+    "locked189x4@16": {
+      "drawing_id_sha256": "ceedf64cd0122dfd6471dd06c1386f82a1e552249338d458c1e5cde0655f5fed",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "884c4ee0db4cf88e4ff59287e2caea6755f2459602ed28b675bdb3bb1c4d8407",
+      "sheet_sha256": "91234fdd58db84497f12b48cbe9e334aaa8e031b5c9b924d784a24a8e12c65f0"
+    },
+    "locked189x4@17": {
+      "drawing_id_sha256": "2cf2c4d006a8a0f6f8431c0524bd2f3b84b8cf94a55f45d1851544e8f583fef9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f32aaae19de33ef2d20d0a57b504e7f97dbd38fd480f0c1b46ecece005cf172d",
+      "sheet_sha256": "6575c0d54ebfbdbf23b3ce2b807ac8cc2fb6e5116167885d606994f3152c1c59"
+    },
+    "locked189x4@18": {
+      "drawing_id_sha256": "ddab395a44d7181362cc6c33b3aae06ed0e8ed19a76fbdc16b10cac4a9024a2e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "99d007614fbafd41ab39af34f6fc60697433bbab1285299943d88ce4b7a93f13",
+      "sheet_sha256": "ed70c6dc4ac6210019397e80d84e7039a793b8a5f5ed782834fa5fb97f4a8763"
+    },
+    "locked189x4@19": {
+      "drawing_id_sha256": "246c46d12d513109376a7cc2eba48a82b49fd9cfe4cf665930028b5e4e2200a1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "22686006369930d48b79eebb7ee38a351fbb2d9be9992472ff17f4c2cf9b9a82",
+      "sheet_sha256": "74cbb8f1e5bd264aa5ed3f1ab3b97aa484fdabc8b12806e54de1c59938ef0ecd"
+    },
+    "locked189x4@20": {
+      "drawing_id_sha256": "a07ce61f0b89852b9e8cd6cbc83a6285c60c4ec85ec1ef52638868f036d7ff3f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7bebeb761695a8cabf8f60e52ec69de6a620ec5eb616161d0fbfa295af92a35",
+      "sheet_sha256": "b105fa26e31baa4126ed4d7ee0843e9bf49fa51d9e0522f5e24f004585a34410"
+    },
+    "locked189x4@21": {
+      "drawing_id_sha256": "55b0a07e8cc3922c3f2a8e742412d691693f5d036f1922fa6853c6a9e90ed73b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b63279a4310848abf6eee9241bfc2bfcaa1aacac7505c97f1f1b65b17cce3348",
+      "sheet_sha256": "8f1db50f696d87d366ce3ed67f56a6540da8e42af383a544051698446c4b6712"
+    },
+    "locked189x4@22": {
+      "drawing_id_sha256": "7f4c7185ddf25b11e44043fddd808aeff78d6560f54e629cc3176a59bfc151b2",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a8949ea78408d9e97cdcf7ab19084b1a37e094616ad794e86a575ebbc5496332",
+      "sheet_sha256": "b648069bb9478aa42f301c03f0df88a6e5484790fa87fdd75674d11b978adae3"
+    },
+    "locked189x4@23": {
+      "drawing_id_sha256": "d06f2abbdfc621b3f5f7a45771bef61c0123a879c20a0ef06180f4a47c5d3f27",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6e6cff6e6026f1602b3709bf4de3a2eba1507322fd782988604a87d3cddb268a",
+      "sheet_sha256": "10aa48e9392dfeee8cd2b115e3c957fd9eadf7b2b80b895be152bd5f0e3ff6ff"
+    },
+    "locked189x4@24": {
+      "drawing_id_sha256": "0f91d4442b2724cf8bc33d243d0e43178f91879f8ff58e8e748fe78ceab03739",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "01fb883874c65728dacb069ef123dadf7fc57fb618d599d138603c3a886fb2e2",
+      "sheet_sha256": "f59d6307d5aef264fba97d22e523b3c937f48455cefc1b9c64432bd3373a17b9"
+    },
+    "locked189x4@25": {
+      "drawing_id_sha256": "c1d2c96f6845ce5d64e9dbc4f6a50290be19124ccb9438ec51d64f585f54ca83",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8f2ce2fc8b258e0615911de7368e63d161c5aee215fd7721c7116629e7f3e2a9",
+      "sheet_sha256": "cb0cb45dedeb064ca92e6ff5e0f6f60f5299bccadf7ecea004ac8f2fe739d99f"
+    },
+    "locked189x4@26": {
+      "drawing_id_sha256": "c01c1cf9c96411034bd419c400ea2bdf0151df005d1cb00fea22805b13b6efe9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1deed6912936a6e20016d50034559f1e608ede3c9c81a836909aa71110b32210",
+      "sheet_sha256": "abaf5f681d82f3e28ad01932846a760fc7421abd1ba05ce4da74afcc56e56996"
+    },
+    "locked189x4@27": {
+      "drawing_id_sha256": "3188c67621106d8ec6ec4c59f66823f3c5e4b6050f77f1ab0abca623a2744057",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "98b6255444d1084ef9a98d20967fe7b52e0b80d54ceb03fb6411e94b83d9ae7d",
+      "sheet_sha256": "86d0a4417f1f932c3758432ed9a3250e91ae4f7c7d347d35469a60d168a3918f"
+    },
+    "locked189x4@28": {
+      "drawing_id_sha256": "7ad648cc14ed70604a48e3ea876f37e9c90766ad65b5dc02d83d26c609df03a6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "73e6e6da8001b017d4c0a3000acf029e2bfa8c4e8308fa05c8a7ae7bb5824663",
+      "sheet_sha256": "3ab48ba32977c4b0bb5a3a3520a4259060694cee24fbd02d175e4cdf57f65831"
+    },
+    "locked189x4@29": {
+      "drawing_id_sha256": "1aea08eccb3f19cea00731c641ccac49b4cab412197b608a9593565c469cddfa",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8608f970811f31efeaac17f0f6bdc20aaddaf230e396f413ad14e70e79ca39f1",
+      "sheet_sha256": "07d84f468acbb966513d552515464e1ddb14b38c8e29592966275d0a4b58acb7"
+    },
+    "locked189x4@30": {
+      "drawing_id_sha256": "0b4fa3ea5e32d24bf657ebe876b3d902120e75f76b4a02a78efa7d47f6609c9a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5b097b7f1c2c481e44a942ee073f2182578576531af5468b1d697f5316e92e8f",
+      "sheet_sha256": "00f870afddd29147fc2932bf91e4f0d0fd1199f4b4949c1aeef0c61c825b96e6"
+    },
+    "locked189x4@31": {
+      "drawing_id_sha256": "ddb7d7a405fb4744e154e0da61540e8b2bf77dd9ffa8495e537206db015edb1c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A12 Chelmsford to A120 key plan or mainline profile. Assess title and status. No dimensions selected from mapping, chainages, levels or gradients.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d972cb628104f32820598e3df871644dc4b3df11053fb0108d5b53bd13f6ebfa",
+      "sheet_sha256": "fddd277688cbf452f9dc989153d37c6bab55b63f1e7120d4f8ad374b376da460"
+    }
+  }
+}
