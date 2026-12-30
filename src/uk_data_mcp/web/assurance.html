@@ -92,7 +92,8 @@
               <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
                 <p class="quiet" id="bridge-help">Use one sheet. The bridge check compares printed figures. The archive check looks for stamps, footers and diagrams inside reports. Allow up to 90 seconds for all three readings.</p>
               <button type="button" id="title-read" aria-describedby="title-help">Check PDF title</button>
-              <p class="quiet" id="title-help">Page too large or a revision letter missing? Choose the original PDF and enter a page number. This separate check reads embedded title text, even on pages over 3 MiB. Scans may have no text.</p>
+              <button type="button" id="figures-read" aria-describedby="title-help">Check bridge dimensions</button>
+              <p class="quiet" id="title-help">Choose the original PDF and enter one page number. Check the title or look for printed spans, widths and clearance notes, even on pages over 3 MiB. These separate checks need embedded text. For scans, use Read drawing.</p>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
           </section>
@@ -108,6 +109,7 @@
       </aside>
       <div id="results" tabindex="-1">
         <section id="title-results" class="panel" role="status" aria-live="polite" hidden></section>
+        <section id="figures-results" class="panel" role="status" aria-live="polite" hidden></section>
         <div id="message" role="status" aria-live="polite" class="panel" hidden></div>
         <section id="bridge" class="panel" aria-labelledby="bridge-heading" hidden>
           <h2 id="bridge-heading">Bridge scan cross-check</h2>

@@ -37,6 +37,10 @@ REQUIRED = (
     "uk_data_mcp/civil_server.py",
     "uk_data_mcp/_page_worker.py",
     "uk_data_mcp/drawing_page.py",
+    "uk_data_mcp/title_review.py",
+    "uk_data_mcp/_bridge_layout.py",
+    "uk_data_mcp/printed_dimensions.py",
+    "uk_data_mcp/bridge_dimensions.py",
     "uk_data_mcp/drawing_checks.py",
     *(
         f"uk_data_mcp/bridge_check/{module}.py"

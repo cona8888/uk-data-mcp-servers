@@ -9,6 +9,7 @@
   const MiB = 1024 * 1024;
   let selected = "substation", stage = "first", generation = 0, lastRequest = null, active = false;
   let zoomSource = null, overview = null, drag = null;
+  let pdfPin = null;
   const canvas = get("zoom-canvas"), edges = ["zoom-left", "zoom-top", "zoom-right", "zoom-bottom"];
   let evidenceLink = null;
   const words = value => String(value ?? "unknown").replaceAll("_", " ");
@@ -33,8 +34,11 @@
   }
   function resetView() {
     generation++;
-    get("title-results").replaceChildren();
-    get("title-results").hidden = true;
+    pdfPin = null;
+    for (const id of ["title-results","figures-results"]) {
+      get(id).replaceChildren();
+      get(id).hidden = true;
+    }
     clearBridge();
     lastRequest = null;
     zoomSource = null;
@@ -52,7 +56,7 @@
   function busy(value) {
     active = value;
     for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions", "bridge-read",
-      "archive-read", "title-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
+      "archive-read", "title-read", "figures-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
@@ -759,9 +763,7 @@
   // Require a unique correspondence in both directions on the verified page.
   // Coincident numbers can have very different meanings. Do not join on value
   // or choose the closest of two plausible figures in a dimension chain.
-  function conflicts(doc) {
-    const result = new Map();
-    if (!zoomSource?.sha || zoomSource.sha !== doc.sha256 || zoomSource.example) return result;
+  function corresponding(figures) {
     const main = zoomSource.references || [];
     function overlaps(a, b) {
       if (![a,b].every(v => Array.isArray(v) && v.length === 4 &&
@@ -773,10 +775,16 @@
       }
       return true;
     }
-    const pairs = doc.dimensions.map(d => main.filter(m => overlaps(m.bbox,d.bbox)));
-    for (const [i, found] of pairs.entries()) {
-      if (found.length !== 1 || pairs.some((others,j) => j !== i && others.includes(found[0]))) continue;
-      const other = found[0];
+    const pairs = figures.map(d => main.filter(m => overlaps(m.bbox,d.bbox)));
+    return pairs.map((found,i) => found.length === 1 &&
+      !pairs.some((others,j) => j !== i && others.includes(found[0])) ? found[0] : null);
+  }
+  function conflicts(doc) {
+    const result = new Map();
+    if (!zoomSource?.sha || zoomSource.sha !== doc.sha256 || zoomSource.example) return result;
+    const pairs = corresponding(doc.dimensions);
+    for (const [i, other] of pairs.entries()) {
+      if (!other) continue;
       const number = doc.dimensions[i].value_mm;
       if (Number(number) !== Number(other.value)) {
         const text = "Readings differ here. Read drawing returned " + other.value +
@@ -948,37 +956,85 @@
     box.append(make("p",result.warning,"edit"),fingerprint);
     panel.append(box);
   }
-  async function checkTitle() {
+  function displayFigures(panel, result) {
+    const source = result.source_document, items = result.figures;
+    const where = ([x,y]) => x/10 + "% across · " + y/10 + "% down";
+    const ready = Boolean(zoomSource?.sha && zoomSource.references &&
+      zoomSource.body.page === source.page && zoomSource.body.digest === source.sha256);
+    const matches = ready ? corresponding(items) : [];
+    panel.replaceChildren(make("h2","Bridge dimension suggestions"),
+      make("p","Source PDF page " + source.page + " of " + source.pages + " · embedded text only"),
+      make("p",result.warning,"edit"));
+    if (!items.length) {
+      const message = {
+        uncertain_text:"The text layer is too dense or uncertain.",
+        uncertain_units:"Check the sheet units and any exceptions.",
+        no_text:"No embedded text was found. Try Read drawing with OCR.",
+        ambiguous:"The readings are crowded or ambiguous."
+      }[result.outcome] || "No supported span, section width or clearance note was found.";
+      panel.append(make("p",message + " Inspect the original drawing.","exception"));
+    } else {
+      const note = items.find(v => v.unit_note)?.unit_note;
+      const intro = make("div",undefined,"source");
+      intro.append(make("strong",items.length + (items.length === 1 ? " figure" : " figures") +
+        " to verify from the top left"));
+      if (note) intro.append(make("p","Sheet note · " + note.raw), make("small",where(note.bbox)));
+      panel.append(intro);
+      for (const [i, item] of items.entries()) {
+        const block = make("div",undefined,"source");
+        const amount = item.unit_basis === "sheet_note" ? item.raw + " mm" : item.raw;
+        block.append(row(make("strong",item.label),make("span",amount,"flag")));
+        block.append(make("small",join([where(item.bbox),
+          item.unit_basis === "sheet_note" ? "Unit from sheet note" : "Printed unit",
+          item.translucent_text ? "Translucent text · verify the visible layer" : "",
+          item.mixed_text ? "Hidden text elsewhere on page · verify the complete visible note" : "",
+          item.text_rotation === 180 ? "Inverted text" : item.text_rotation ? "Vertical text" : ""])));
+        if (matches[i] && Number(item.value_mm) !== Number(matches[i].value)) {
+          block.append(make("p","Read drawing returned " + matches[i].value +
+            " mm here. Check both values and units on the original.","exception"));
+        }
+        if (ready) block.append(locator({page:1,bbox:item.bbox},item.label + " · " + amount));
+        panel.append(block);
+      }
+    }
+    panel.append(make("p","Source SHA-256 " + source.sha256,"hash"));
+  }
+  async function checkSource(action) {
     if (active || get("mode").value !== "extract") return;
-    const id = generation, panel = get("title-results");
+    const id = generation, panel = get(action + "-results"), title = action === "title";
+    const subject = title ? "PDF title" : "Bridge dimensions";
     busy(true);
     panel.hidden = false;
-    panel.replaceChildren(make("h2","Checking PDF title…"));
+    panel.replaceChildren(make("h2","Checking " + (title ? "PDF title" : "bridge dimensions") + "…"));
     try {
       if (!get("source-page").value) throw new Error("Enter one PDF page number, counting covers.");
       const payload = await localInputs("extract");
       if (id !== generation) return;
-      const prior = zoomSource?.body;
+      const prior = zoomSource?.body || pdfPin;
       if (prior && (prior.file !== payload.file || prior.page !== payload.page)) {
         throw new Error("Select the original PDF and page again.");
       }
       if (prior?.digest) payload.digest = prior.digest;
-      const result = await (await post("title", payload)).json();
+      const result = await (await post(action, payload)).json();
       if (id !== generation) return;
       const src = result.source_document;
-      if (result.kind !== "source_title_review" || result.review_required !== true ||
+      const kind = title ? "source_title_review" : "source_dimension_review";
+      if (result.kind !== kind || result.review_required !== true ||
           src?.page !== payload.page || !src.sha256 || (payload.digest && payload.digest !== src.sha256)) {
         throw new Error("Could not verify the PDF page. Choose the original file again.");
       }
       if (prior) prior.digest = src.sha256;
-      displayTitle(panel, result, zoomSource?.fields);
+      pdfPin = {...payload,digest:src.sha256};
+      if (title) displayTitle(panel, result, zoomSource?.fields);
+      else displayFigures(panel, result);
     } catch (e) {
-      if (id === generation) panel.replaceChildren(make("h2","PDF title unavailable"),make("p",e.message,"exception"));
+      if (id === generation) panel.replaceChildren(make("h2",subject + " unavailable"),make("p",e.message,"exception"));
     } finally {
       busy(false);
     }
   }
-  get("title-read").addEventListener("click",checkTitle);
+  get("title-read").addEventListener("click",()=>checkSource("title"));
+  get("figures-read").addEventListener("click",()=>checkSource("figures"));
   get("archive-read").addEventListener("click",()=>archiveCheck());
   async function archiveCheck() {
     const source = zoomSource, panel = get("archive-results");

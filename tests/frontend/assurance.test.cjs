@@ -30,7 +30,7 @@ function response(body) {
   };
 }
 const reviewDigest = "c".repeat(64);
-async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null, titleResult=null) {
+async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null, titleResult=null, figuresResult=null) {
   const requests = [], downloads = [], faults = [];
   const reviewHeaders = {get:key=>key==="X-Dimensions-SHA256" ? digest : null};
   class Element {
@@ -79,12 +79,13 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null,
          unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
     const archive = archiveResult || {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
       footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
-    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive|title)$/);
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive|title|figures)$/);
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
       if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
       if (isolated[2] === "title") return {ok:true,json:async()=>titleResult};
+      if (isolated[2] === "figures") return {ok:true,json:async()=>figuresResult};
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
       return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:isolated[2]==="archive"?archive:fields),limitations:["Check"], source_document:{
@@ -147,6 +148,79 @@ test("PDF title check can follow an oversized sheet without making an export",as
   await n["source-page"].emit("input");
   assert.equal(panel.hidden,true);
   assert.equal(panel.textContent,"");
+});
+
+test("Original PDF checks bind to the same page and never create a CSV or show stale values",async()=>{
+  const src={page:3,pages:18,sha256:"source-fingerprint"};
+  const figures={kind:"source_dimension_review",review_required:true,source_document:src,
+    warning:"Check the original and issue",figures:[
+      {label:"Minimum freeboard",raw:"740",bbox:[120,253,133,295],value_mm:"740",
+        unit_basis:"sheet_note",text_rotation:270,unit_note:{raw,bbox:[620,921,780,928]}},
+      {label:"Minimum clearance envelope",raw:"5.7m",bbox:[400,660,420,669],value_mm:"5700",
+        unit_basis:"value",text_rotation:0}
+    ]};
+  const title={kind:"source_title_review",review_required:true,source_document:{...src},fields:{}};
+  const {n,mode,requests,downloads,faults}=await harness(drawing,reviewDigest,null,title,figures);
+  await mode("extract");
+  const pdf={size:35*1024*1024};
+  n.pdf.files=[pdf];
+  const panel=n["figures-results"];
+  await n["figures-read"].click();
+  assert.match(panel.textContent,/Enter one PDF page/);
+  n["source-page"].value="3";
+  await n["figures-read"].click();
+  assert.equal(requests.at(-1).url,"/api/assurance/page/3/figures");
+  assert.equal(requests.at(-1).body,pdf);
+  assert.match(panel.textContent,/Source PDF page 3 of 18/);
+  assert.match(panel.textContent,/Minimum freeboard.*740 mm.*12% across.*Vertical text/);
+  assert.match(panel.textContent,/Minimum clearance envelope.*5.7m.*Printed unit/);
+  assert.ok(panel.textContent.includes(raw));
+  assert.doesNotMatch(panel.textContent,/Locate on sheet/);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(downloads.length,0);
+  await n["title-read"].click();
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],src.sha256);
+  src.sha256="changed";
+  await n["figures-read"].click();
+  assert.match(panel.textContent,/Could not verify/);
+  assert.doesNotMatch(panel.textContent,/freeboard/);
+  faults.push("The dimension check timed out.");
+  await n["figures-read"].click();
+  assert.match(panel.textContent,/timed out/);
+  await n["source-page"].emit("input");
+  assert.equal(panel.hidden,true);
+  assert.equal(panel.textContent,"");
+  assert.equal(n["title-results"].hidden,true);
+});
+
+test("Printed dimensions highlight only unique disagreements on the pinned sheet",async()=>{
+  const bbox=[120,253,133,295];
+  const value={label:"Minimum freeboard",raw:"740mm",value_mm:"740",bbox,unit_basis:"value"};
+  const standard={kind:"unassigned",method:"layout",raw:"7400mm",page:1,value_mm:"7400",bbox,unit_basis:"printed_suffix"};
+  const doc={kind:"source_dimension_review",review_required:true,
+    source_document:{page:3,pages:64,sha256:"source-fingerprint"},figures:[value],warning:"Check"};
+  const {n,mode,requests}=await harness({...drawing,dimensions:[standard]},reviewDigest,null,null,doc);
+  await mode("extract");
+  n.pdf.files=[{size:22*1024*1024}];
+  n["source-page"].value="3";
+  await n.single.emit("submit");
+  const earlier=n.sources.textContent;
+  await n["figures-read"].click();
+  const panel=n["figures-results"];
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.match(panel.textContent,/Read drawing returned 7400 mm/);
+  assert.match(panel.textContent,/Locate on sheet/);
+  assert.equal(n.sources.textContent,earlier);
+  assert.equal(n["dimension-export"].hidden,false);
+  doc.figures=[value,value];
+  await n["figures-read"].click();
+  assert.doesNotMatch(panel.textContent,/Read drawing returned/);
+  doc.figures=[];
+  doc.outcome="uncertain_units";
+  await n["figures-read"].click();
+  assert.match(panel.textContent,/Check the sheet units/);
+  assert.doesNotMatch(panel.textContent,/freeboard/);
+  assert.equal(n.sources.textContent,earlier);
 });
 
 test("PDF title disagreement preserves the standard reading and binds to the same source",async()=>{

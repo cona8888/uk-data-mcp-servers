@@ -143,6 +143,48 @@ From the repository root, use the local Python example with your saved PDF.
 
     python examples/read_drawing.py "plan.pdf" --source-page 17 --title-text
 
+### Check bridge dimensions
+
+Select the **original PDF**, enter **One PDF page** and choose
+**Check bridge dimensions**. Try [M25 junction 28, PDF page 37](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010029-000694-TR010029_M25_%20j28_2.8%281%29_Engineering_drawings_and_sections%20.pdf#page=37).
+Count the cover. The lower elevation has three supports and two printed
+intervals. Find **18,400 mm** between the west abutment and the pier,
+then **32,500 mm** between the pier and the east abutment. Verify the
+millimetre note at the bottom left. The separate **600 mm** and **420 mm**
+figures are available freeboard at different positions.
+
+Read the labelled view, arrows and qualifiers together. An interval
+between supports can differ from the clear opening. A minimum clearance
+envelope can describe a proposal. Check the issue and any as-built
+records or survey before relying on the printed values.
+
+* The check uses embedded PDF text. Scans, ambiguous units, some dense
+  pages and lone unlabelled figures may give no results. Use **Read
+  drawing** for OCR. Empty results leave the dimensions unknown.
+* Use the position from the top left to find the print. If **Read
+  drawing** succeeded first, use **Locate on sheet**. A warning flags
+  different values that uniquely overlap. Confirm the figures by eye
+  even when there is no warning. Both checks may use the same PDF text.
+* A printed total can confirm a row of widths. Groundwork never reports
+  a calculated or scaled dimension. Suggestions stay outside the standard
+  CSV and handback decision.
+* Check any grey overlaid labels against the visible issue. On pages
+  with hidden text, the check only considers explicitly unit-labelled
+  clearances and separation widths away from hidden characters. It flags
+  these results with `mixed_text`. A separate layer or image could still
+  obscure visible print.
+
+Groundwork and the local example accept an unencrypted PDF up to 48 MiB
+and 500 pages. To read one page from the repository root, use
+
+    python examples/read_drawing.py "m25.pdf" --source-page 37 --dimension-text
+
+With an authorised local MCP client, call `check_bridge_dimensions` with
+`pdf_base64` and `page`. Keep the whole input PDF within 9 MiB before base64
+encoding. Use the workspace for larger files. Each result refers to the
+supplied file by its SHA-256 fingerprint. A page exported to a new PDF
+has a new fingerprint and page number.
+
 ### Check several pages in sequence
 
 From the repository root, run the following example with a local copy of

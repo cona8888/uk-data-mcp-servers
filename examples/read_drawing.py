@@ -23,6 +23,7 @@ from uk_data_mcp.drawing_checks import paired_figures
 from uk_data_mcp.drawing_page import (
     MAX_PAGES,
     MAX_SOURCE,
+    check_pdf_figures,
     check_pdf_title,
     isolate_page,
     page_dimensions_csv,
@@ -387,6 +388,26 @@ def display_title(check):
     print(check["warning"])
 
 
+def display_figures(check):
+    source = check["source_document"]
+    print(f"Source PDF page {source['page']} of {source['pages']}   SHA-256 {source['sha256']}")
+    print("Bridge dimension suggestions   Embedded text only")
+    if not check["figures"]:
+        print(f"No figures to suggest ({check['outcome']}). Inspect the original.")
+    for item in check["figures"]:
+        x, y = item["bbox"][:2]
+        basis = "sheet note" if item["unit_basis"] == "sheet_note" else "printed unit"
+        print(
+            f"{item['label']}  {item['raw']}  ({item['value_mm']} mm, {basis})   "
+            f"{x / 10:g}% across, {y / 10:g}% down"
+        )
+        if item.get("translucent_text"):
+            print("  Translucent text. Check the visible layer.")
+        if item.get("mixed_text"):
+            print("  Hidden text elsewhere on page. Verify the complete visible note.")
+    print(check["warning"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
@@ -394,6 +415,11 @@ def main():
     inputs.add_argument("--sample", choices=("layout", "scan", "faded"), default="faded")
     parser.add_argument("--csv", type=Path, help="New CSV file for checking printed dimensions")
     checks = parser.add_mutually_exclusive_group()
+    checks.add_argument(
+        "--dimension-text",
+        action="store_true",
+        help="Check printed bridge dimensions on --source-page without copying the page",
+    )
     checks.add_argument(
         "--title-text",
         action="store_true",
@@ -429,7 +455,7 @@ def main():
         "--source-page",
         type=int,
         help=f"Isolate a page from a local PDF (up to {MAX_SOURCE // 1024**2} MiB, "
-        f"{MAX_PAGES} pages). Count covers. The chosen sheet must fit in 3 MiB.",
+        f"{MAX_PAGES} pages). Count covers. The 3 MiB sheet limit excludes text-only checks.",
     )
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), help="Turn box clockwise")
     args = parser.parse_args()
@@ -444,6 +470,7 @@ def main():
             or args.compare
             or args.archive
             or args.title_text
+            or args.dimension_text
         ):
             parser.error("Run extra checks separately. Each page with dimensions gets its own CSV.")
         if len(set(args.pages)) != len(args.pages) or not all(
@@ -461,7 +488,11 @@ def main():
         return
     if args.title_text and args.source_page is None:
         parser.error("Use --title-text with a PDF and --source-page.")
-    if (args.bridge or args.compare or args.archive or args.title_text) and (args.box or args.csv):
+    if args.dimension_text and args.source_page is None:
+        parser.error("Use --dimension-text with a PDF and --source-page.")
+    if (args.bridge or args.compare or args.archive or args.title_text or args.dimension_text) and (
+        args.box or args.csv
+    ):
         parser.error("Run extra checks separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
@@ -491,6 +522,9 @@ def main():
                 raise ValueError("Choose one local PDF.")
             with args.file.open("rb") as f:
                 pdf = f.read(MAX_SOURCE + 1)
+            if args.dimension_text:
+                display_figures(check_pdf_figures(pdf, args.source_page))
+                return
             if args.title_text:
                 display_title(check_pdf_title(pdf, args.source_page))
                 return

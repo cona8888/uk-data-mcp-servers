@@ -67,14 +67,15 @@ def reference(raw, report):
 
 
 def check_tool_list(tools):
-    """Check the advertised registry and the four read-only drawing and assurance tools."""
+    """Check the advertised registry and the read-only drawing and assurance tools."""
     names = [tool.name for tool in tools]
     if len(set(names)) != len(names) or len(set(NAMES)) != len(NAMES):
         raise AssertionError("Duplicate civil tool name")
     if set(names) != set(NAMES):
         raise AssertionError("Civil tool list differs from the registered names")
     required = {
-        "asset_assurance", "extract_asset_drawing", "check_bridge_scan", "check_archive_marks"
+        "asset_assurance", "extract_asset_drawing", "check_bridge_scan", "check_archive_marks",
+        "check_bridge_dimensions",
     }
     if not required.issubset(names):
         raise AssertionError("Missing civil document tool")

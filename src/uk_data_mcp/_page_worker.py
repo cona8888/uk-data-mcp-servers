@@ -31,12 +31,14 @@ def geometry(document, index):
         return page_geometry(page)
 
 
-def copy_page(data, number, *, title_only=False):
+def copy_page(data, number, *, title_only=False, figures_only=False):
     import pypdf
     import pypdfium2 as pdfium
 
     from .assurance.drawing import MAX_PDF
 
+    if title_only and figures_only:
+        raise PageError("invalid")
     if not data.startswith(b"%PDF-") or len(data) > MAX_SOURCE:
         raise PageError("invalid")
     source = pypdf.PdfReader(io.BytesIO(data), strict=True)
@@ -53,7 +55,7 @@ def copy_page(data, number, *, title_only=False):
             if len(source.pages) != count:
                 raise PageError("invalid")
         except pypdf.errors.PdfReadError:
-            if not title_only or count != 1:
+            if not (title_only or figures_only) or count != 1:
                 raise
             # The existing bridge check verifies that the only conflict is
             # between two known opening panes on the root catalogue. Never
@@ -63,8 +65,11 @@ def copy_page(data, number, *, title_only=False):
             _preflight(data, flags)
             if flags != ["check_pdf_view"]:
                 raise PageError("invalid") from None
-        if title_only:
-            from .title_review import read_cells
+        if title_only or figures_only:
+            if figures_only:
+                from .printed_dimensions import read_page
+            else:
+                from .title_review import read_cells as read_page
 
             if pdfium.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
                 raise PageError("encrypted")
@@ -72,7 +77,7 @@ def copy_page(data, number, *, title_only=False):
                 # Inspect geometry and text on the same open page. Opening
                 # a dense CAD page twice can exhaust the worker time limit.
                 page_geometry(page)
-                result = read_cells(page)
+                result = read_page(page)
                 if flags:
                     result["check_pdf_view"] = True
                 return count, json.dumps(result, allow_nan=False).encode("ascii")
@@ -94,10 +99,13 @@ def main():
     _limits()
     logging.disable(logging.CRITICAL)
     try:
+        if sys.argv[2:] not in ([], ["title"], ["figures"]):
+            raise PageError("invalid")
         count, sheet = copy_page(
             sys.stdin.buffer.read(MAX_SOURCE + 1),
             int(sys.argv[1]),
             title_only=sys.argv[2:] == ["title"],
+            figures_only=sys.argv[2:] == ["figures"],
         )
     except PageError as exc:
         sys.stdout.buffer.write(str(exc).encode("ascii"))

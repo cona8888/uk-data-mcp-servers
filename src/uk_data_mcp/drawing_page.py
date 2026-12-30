@@ -15,7 +15,7 @@ from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
 from ._page_worker import MAX_PAGES, MAX_SOURCE
-from .assurance.drawing import MAX_PDF
+from .assurance.drawing import MAX_PDF, MAX_WORKERS
 from .assurance.exports import dimensions_csv
 from .assurance.focus import validate
 from .json_safety import loads_json
@@ -32,10 +32,14 @@ MESSAGES = {
 }
 
 
-def _isolate(data, number, *, title_only=False):
+def _isolate(data, number, *, title_only=False, figures_only=False):
     args = [sys.executable, "-I", "-B", "-m", "uk_data_mcp._page_worker", str(number)]
+    if title_only and figures_only:
+        raise ValueError("Choose one source check.")
     if title_only:
         args.append("title")
+    if figures_only:
+        args.append("figures")
     try:
         result = subprocess.run(
             args,
@@ -47,6 +51,8 @@ def _isolate(data, number, *, title_only=False):
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except subprocess.TimeoutExpired:
+        if figures_only:
+            raise ValueError("The dimension check timed out. Check the original PDF.") from None
         if title_only:
             raise ValueError("The title check timed out. Check the original PDF.") from None
         raise ValueError("Isolating the page timed out. Try a smaller PDF.") from None
@@ -55,8 +61,8 @@ def _isolate(data, number, *, title_only=False):
     header, _, sheet = result.stdout.partition(b"\n")
     if not (0 < len(header) <= 3 and header.isdigit() and number <= int(header) <= MAX_PAGES):
         raise ValueError(MESSAGES.get(header, INVALID))
-    if title_only:
-        if not sheet.startswith(b"{") or len(sheet) > 2048:
+    if title_only or figures_only:
+        if not sheet.startswith(b"{") or len(sheet) > (49152 if figures_only else 2048):
             raise ValueError(INVALID)
     elif not sheet.startswith(b"%PDF-") or len(sheet) > MAX_PDF:
         raise ValueError(INVALID)
@@ -110,6 +116,39 @@ def check_pdf_title(data: bytes | bytearray, number: int, checkpoint: str | None
         "source_document": {"page": number, "pages": count, "sha256": digest},
         "warning": warning,
         "fields": details["fields"],
+        "outcome": details["outcome"],
+        "check_pdf_view": details.get("check_pdf_view", False),
+    }
+
+
+def check_pdf_figures(data: bytes | bytearray, number: int, checkpoint: str | None = None):
+    """Check one original page locally without copying, rasterising or changing a decision."""
+    digest = _source_digest(data, number, checkpoint)
+    if not MAX_WORKERS.acquire(blocking=False):
+        raise ValueError("Two extraction jobs are active. Retry after one finishes.")
+    try:
+        count, summary = _isolate(data, number, figures_only=True)
+    finally:
+        MAX_WORKERS.release()
+    details = json.loads(summary)
+    warning = (
+        "Embedded text can differ from visible print. Check units, arrows, supports, "
+        "qualifiers and issue on the original. A proposed span, minimum or envelope "
+        "cannot establish an as-built or safe clearance. No register or export was changed."
+    )
+    if details.get("check_pdf_view"):
+        warning = "This PDF has conflicting opening panes. Check the visible layers. " + warning
+    return {
+        "kind": "source_dimension_review",
+        "status": "partial",
+        "review_required": True,
+        "source_document": {"page": number, "pages": count, "sha256": digest},
+        "provenance": (
+            "One page of a supplied PDF. Check permission to use the source. "
+            "Positions in thousandths from displayed top left. No measurements from scale."
+        ),
+        "warning": warning,
+        "figures": details["figures"],
         "outcome": details["outcome"],
         "check_pdf_view": details.get("check_pdf_view", False),
     }
@@ -177,7 +216,7 @@ def _export(result, source):
     )
 
 
-async def read_page(request, *, title_only=False):
+async def read_page(request, *, title_only=False, figures_only=False):
     """Validate a streamed PDF and bind the isolated sheet to its source digest."""
     page = request.path_params["page"]
     if not page.isascii() or not page.isdigit() or len(page) > 3 or not 1 <= int(page) <= MAX_PAGES:
@@ -191,14 +230,19 @@ async def read_page(request, *, title_only=False):
             if len(data) + len(chunk) > MAX_SOURCE:
                 raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
             data.extend(chunk)
+    if len(request.headers.getlist("x-document-sha256")) > 1:
+        raise ValueError("Supply one source PDF fingerprint.")
     checkpoint = request.headers.get("x-document-sha256")
-    reader = check_pdf_title if title_only else isolate_page
+    reader = check_pdf_title if title_only else check_pdf_figures if figures_only else isolate_page
     return await asyncio.to_thread(reader, data, number, checkpoint)
 
 
 async def inspect_page(request, call_tool):
     action = request.path_params["action"]
-    if action not in {"extract", "selection", "dimensions", "title"} or request.query_params:
+    if (
+        action not in {"extract", "selection", "dimensions", "title", "figures"}
+        or request.query_params
+    ):
         raise ValueError("Single pages can only be inspected or exported for review.")
     region = request.headers.get("x-drawing-selection")
     params = {"include_previews": action != "dimensions"}
@@ -215,6 +259,8 @@ async def inspect_page(request, call_tool):
 
     if action == "title":
         return JSONResponse(await read_page(request, title_only=True))
+    if action == "figures":
+        return JSONResponse(await read_page(request, figures_only=True))
     sheet, source = await read_page(request)
     params["pdf_base64"] = base64.b64encode(sheet).decode("ascii")
     async with asyncio.timeout(55):

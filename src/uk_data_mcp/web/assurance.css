@@ -112,7 +112,10 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 .locate-reading{margin:0 0 12px}
 .preview-contrast[aria-pressed=true]{background:var(--dark);color:var(--white)}
 .preview-contrast[aria-pressed=true]::before{content:"✓ ";font-weight:700}
-.source .hash{font:12px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.source .hash,#figures-results .hash{font:12px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#figures-results .source .row{justify-content:space-between;align-items:baseline}
+#figures-results .source strong{font-size:15px}
+#figures-results .source .flag{color:var(--ink);background:#ecf1f2;font-size:14px;font-variant-numeric:tabular-nums}
 .downloads{gap:10px;flex-wrap:wrap;margin-top:16px}
 #export-message:not(:empty){font-size:13px;margin-top:12px}
 #message h2{margin-bottom:9px}
