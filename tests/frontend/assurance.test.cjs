@@ -199,7 +199,7 @@ test("Automatic comparison skips PDF-only calls on a raw scan and never runs on 
 test("visible widths stay on the selected sheet and outside the CSV",async()=>{
   const widths = {kind:"printed_width_review",review_required:true,sha256:"abc",
     source_document:{page:5,pages:8,sha256:"source-fingerprint"},
-    issues:["check_revision_prefix","check_variable_width"],
+    issues:["check_revision_prefix","check_variable_width","check_partial_extent"],
     title:{drawing_id:raw,revision:"0",bbox:[802,940,933,973],revision_bbox:[933,940,964,973]},
     dimensions:[{label:"Section width",printed:"2.50m",value_mm:"2500",bbox:[187,620,213,643],
       context_bbox:[131,612,246,651],chain_bbox:[131,612,683,651]}],
@@ -218,6 +218,7 @@ test("visible widths stay on the selected sheet and outside the CSV",async()=>{
   assert.match(panel.textContent,/Read drawing returned P01/);
   assert.match(panel.textContent,/2\.50m \(2500 mm\)/);
   assert.match(panel.textContent,/No value has been calculated/);
+  assert.match(panel.textContent,/cover less than the overall arrow/);
   assert.match(panel.textContent,/missing letter/);
   const crops=panel.children.flatMap(c=>c.children||[]).filter(c=>c.tag==="img");
   assert.deepEqual(crops.map(c=>c.src),["data:image/png;base64,iVBORw0KGgo1234"]);

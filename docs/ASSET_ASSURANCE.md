@@ -226,12 +226,20 @@ It can also suggest a drawing number and revision from adjacent cells.
    check the space within **Section B** and the printed revision **0**.
    A digit can lose a prefix in a scan. Confirm the issue in the register.
 
+4. On the [A96 alternatives, PDF page 7](https://www.transport.gov.scot/media/45299/view-appendix-e-part-5.pdf#page=7),
+   check that the **26.1 m** minimum belongs to the upper section.
+   The lower **20.95 m** covers only the part between the boundary
+   fences. Follow its witness lines to the 7.25, 9.70 and 4.00 m widths.
+5. On the [A96 junction, PDF page 16](https://www.transport.gov.scot/media/45338/view-appendix-k.pdf#page=16),
+   the **47 m** arrow extends beyond the labelled components. Groundwork
+   flags this difference. Check what the arrow includes on the source.
+
 These examples helped develop the check. Other layouts can give no
-suggestions. It uses visible print only. Three OCR treatments may make
-the same mistake. Each figure needs printed units. A fixed section needs
-a printed overall width equal to the sum of its components. A variable
-section needs a larger printed total than the fixed items. Groundwork
-never calculates the missing value or assigns a lane from its position.
+suggestions. Several OCR readings can share the same mistake. Each
+returned figure needs printed units. A fixed chain must add up to the
+printed total. A variable chain needs a larger total than its fixed parts.
+Read widths with a partial extent separately. Groundwork never calculates
+a missing value or assigns a lane from its position.
 
 Use **Read drawing** first to see disagreements on the same sheet.
 The width suggestions stay outside the standard CSV and handback checks.

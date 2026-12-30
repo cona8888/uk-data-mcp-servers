@@ -129,12 +129,15 @@ def _title(panel, engine, issues):
 
 
 def run(data, preview=False, started=None):
+    from pypdf.errors import LimitReachedError
+
+    from . import _width_render
+    from ._open_sections import sections
     from ._width_cells import inspect
     from .assurance import recognition as ocr
     from .assurance._pdf_worker import RasterLimit
     from .assurance.focus import _preview
     from .assurance.ruled_scans import Panel
-    from .bridge_check import raster
     from .bridge_check._worker import _evidence
 
     reader = ocr.Reader(started=started)
@@ -145,13 +148,15 @@ def run(data, preview=False, started=None):
     issues = []
     info = {"engine": reader.version, "issues": issues, "title": None, "dimensions": []}
     try:
-        image = raster.render(data, issues)
-    except RasterLimit:
+        image = _width_render.render(data, issues)
+    except (RasterLimit, LimitReachedError):
         return {"problem": "check_render_limit"}
     panel = Panel(image, (0, 0, *image.size), lambda *args: ocr.tess_words(engine, *args))
     try:
         info["title"] = _title(panel, engine, issues)
         info["dimensions"].extend(inspect(panel, issues))
+        if not info["dimensions"]:
+            info["dimensions"].extend(sections(panel, issues))
     except ocr._TimeLimit:
         issues.append("ocr_time_limit")
     except (ValueError, IndexError, OverflowError):
@@ -160,6 +165,11 @@ def run(data, preview=False, started=None):
         issues.append("check_title_manually")
     if not info["dimensions"]:
         issues.append("check_dimensions_manually")
+    if "check_partial_extent" in issues:
+        info["extent_note"] = (
+            "The labelled components cover less than the overall arrow. Check the end points "
+            "and any intervening features. No missing width has been inferred."
+        )
     if preview:
         info["overview"] = _preview(image, True)
         details = [{"bbox": f["context_bbox"]} for f in info["dimensions"]]

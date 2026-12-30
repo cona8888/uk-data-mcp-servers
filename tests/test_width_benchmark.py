@@ -92,3 +92,24 @@ def test_new_readings_remain_separate_from_known_sheets_and_revisions():
     assert (n["pairs"], n["widths"], n["render_limit"]) == (24, 41, 6)
     assert not (n["reported"] or n["correct_pair"] or n["wrong_pair"])
     assert n["partial"] == 21
+
+
+def test_open_section_retest_preserves_the_first_misses_and_the_incomplete_extent():
+    first, _ = w.checked_record(w.FRESH)
+    later, results = w.checked_record(w.FRESH, retest=True)
+    assert first["reader"] != later["reader"]
+    counts = sum((Counter(r) for r in results.values()), Counter())
+    assert counts["reported"] == counts["correct"] == 40
+    assert counts["widths"] == 41 and counts["unresolved"] == 1
+    assert not (counts["outside"] or counts["correct_pair"] or counts["wrong_pair"])
+    assert (counts["render_limit"], counts["partial"]) == (5, 22)
+    assert counts["check_partial_extent"] == counts["check_cad_strips"] == 1
+    for case, rows in first["sets"].items():
+        for key, row in rows.items():
+            assert row["sha256"] == later["sets"][case][key]["sha256"]
+    with pytest.raises(ValueError, match="reader"):
+        w.verify(first, w.FRESH)
+    row = later["sets"]["lockopen"]["locked556x1@16"]
+    total, *parts = row["figures"]
+    assert total["value_mm"] == "47000" and sum(int(i["value_mm"]) for i in parts) == 44300
+    assert all("extent_bbox" in it and "chain_bbox" not in it for it in row["figures"])

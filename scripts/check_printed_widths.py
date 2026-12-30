@@ -14,7 +14,15 @@ from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
-from uk_data_mcp import _label_worker, _width_cells, civil_server, visible_labels
+from uk_data_mcp import (
+    _divided_sections,
+    _label_worker,
+    _open_sections,
+    _width_cells,
+    _width_render,
+    civil_server,
+    visible_labels,
+)
 
 if __package__:
     from . import check_printed_dimensions as ps
@@ -33,6 +41,9 @@ SAVED = {
     KNOWN: ("printed-widths", "a62c20582dc961f3f75dfe438fc38fbe408e518add2b7055312c994d3f0046d1"),
 }
 HIGHWAY_SHEETS = "4d79457da69522bc241fb111831da07cf9ed8bff0745cde0add1494d31a95e0f"
+RETESTS = {
+    FRESH: ("open-sections", "562494f114231c16d1f8c81e3960b3a4fda1fe2ab7eb4f10a20dd0d1a2c66067"),
+}
 ISSUES = {
     "check_title_manually",
     "check_dimensions_manually",
@@ -42,6 +53,7 @@ ISSUES = {
     "check_reduced_scan",
     "check_variable_width",
     "check_dimension_sum",
+    "check_partial_extent",
     "ocr_time_limit",
     "check_cad_strips",
     "check_reduced_mask",
@@ -50,14 +62,33 @@ ISSUES = {
 FIELDS = ("drawing_id", "revision")
 
 
-def identity():
-    return {
+def identity(*, original=False):
+    hashes = {
         **sheets.reserve.identity(),
         **{
             m.__name__: sha(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n"))
-            for m in (_width_cells, _label_worker, visible_labels, civil_server)
+            for m in (
+                _width_cells,
+                _label_worker,
+                _width_render,
+                _open_sections,
+                _divided_sections,
+                visible_labels,
+                civil_server,
+            )
         },
     }
+    if original:
+        # First runs were sealed before adding RGB strips and open sections.
+        for module in (_width_render, _open_sections, _divided_sections):
+            del hashes[module.__name__]
+        hashes[visible_labels.__name__] = (
+            "6245916b10fcc169cdfcd75c970ff56b8bd7ca9f73eeb938577f68be731fbea4"
+        )
+        hashes[_label_worker.__name__] = (
+            "2ddabec2ff8e0cc87e84b75ce10c0c760173b3c291a3b3d6f129e664cd505607"
+        )
+    return hashes
 
 
 def reduce_row(sheet, res):
@@ -129,10 +160,13 @@ def check_figures(items):
         "context_bbox",
     }
     chains = defaultdict(list)
+    extents = defaultdict(list)
     for it in items:
         chain = "chain_bbox" in it
+        partial = "extent_bbox" in it
+        extra = {"chain_bbox", "variable"} if chain else {"extent_bbox"} if partial else set()
         require(
-            it.keys() == (fields | {"chain_bbox", "variable"} if chain else fields)
+            it.keys() == fields | extra
             and it["kind"] == "width"
             and it["method"] == "ocr"
             and it["unit_basis"] == "value"
@@ -149,19 +183,46 @@ def check_figures(items):
             ps.box(it["chain_bbox"])
             require(type(it["variable"]) is bool, "Variable section flag required")
             chains[tuple(it["chain_bbox"])].append(it)
+        elif partial:
+            ps.box(it["extent_bbox"])
+            extents[tuple(it["extent_bbox"])].append(it)
         else:
-            require(_width_cells.LABEL.fullmatch(it["label"].upper()), "Unknown width label")
+            require(
+                _width_cells.LABEL.fullmatch(it["label"].upper())
+                or (
+                    it["label"] == "Width outside boundary fences"
+                    and any(i["label"] == _open_sections.AVAILABLE for i in items)
+                ),
+                "Unknown width label",
+            )
     require(len({tuple(it["bbox"]) for it in items}) == len(items), "Duplicated position")
     for group in chains.values():
         total, *parts = group
         v = total["variable"]
         a, b = int(total["value_mm"]), sum(int(p["value_mm"]) for p in parts)
         require(
-            total["label"] == "Overall width"
+            (
+                total["label"] == "Overall width"
+                or (not v and total["label"] in {_open_sections.MINIMUM, _open_sections.AVAILABLE})
+            )
             and len(parts) >= 3
             and all(p["label"] == "Section width" and p["variable"] == v for p in parts)
             and (b < a if v else b == a),
             "Unverified dimension chain",
+        )
+    for group in extents.values():
+        total, *parts = group
+        require(
+            total["label"] == "Overall width"
+            and len(parts) >= 11
+            and len(parts) % 2
+            and all(
+                p["label"] == "Section width" and _open_sections.PART.fullmatch(p["printed"])
+                for p in parts
+            )
+            and _divided_sections._mirror(parts)
+            and sum(int(p["value_mm"]) for p in parts) < int(total["value_mm"]),
+            "Unverified partial extent",
         )
 
 
@@ -194,6 +255,7 @@ def check_row(row):
         and set(flags) <= ISSUES
         and ("check_dimensions_manually" in flags) == (not row["figures"])
         and ("check_title_manually" in flags) == (title is None)
+        and ("check_partial_extent" in flags) == any("extent_bbox" in it for it in row["figures"])
         and ("check_variable_width" in flags) == any(it.get("variable") for it in row["figures"]),
         "Missing or invalid review flag",
     )
@@ -234,10 +296,10 @@ def metrics(case, rows):
     return dict(+totals)
 
 
-def verify(record, cases=KNOWN):
+def verify(record, cases=KNOWN, *, original=False):
     require(
         record.keys() == {"reader", "packages", "sets"}
-        and record["reader"] == identity()
+        and record["reader"] == identity(original=original)
         and record["packages"].keys() == set(PACKAGES)
         and all(re.fullmatch(r"[0-9.]+", v) for v in record["packages"].values())
         and record["sets"].keys() == set(cases)
@@ -247,13 +309,14 @@ def verify(record, cases=KNOWN):
     return {k: metrics(k, record["sets"][k]) for k in cases}
 
 
-def checked_record(cases=KNOWN, source=ps.study.STUDY):
-    require(cases in SAVED, "Panel has not been replayed yet")
-    name, digest = SAVED[cases]
+def checked_record(cases=KNOWN, source=ps.study.STUDY, *, retest=False):
+    archive = RETESTS if retest else SAVED
+    require(cases in archive, "Panel has not been replayed yet")
+    name, digest = archive[cases]
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(sha(data) == digest, "Changed visual receipt")
     record = json.loads(data)
-    return record, verify(record, cases)
+    return record, verify(record, cases, original=not retest)
 
 
 def checked(cases=KNOWN, source=ps.study.STUDY):
@@ -265,6 +328,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--run", type=Path, help="Run local MCP and write a new receipt")
     mode.add_argument("--check", type=Path, help="Score a local result with the installed reader")
+    mode.add_argument("--retest", action="store_true", help="Score the saved open section retest")
     parser.add_argument("--fresh", action="store_true", help="Use the 27 later sheets")
     parser.add_argument("--cache", type=Path, default=sheets.nh.ROOT / "data/raw")
     parser.add_argument("--fetch", action="store_true")
@@ -284,7 +348,7 @@ def main():
     elif args.check:
         scores = verify(json.loads(args.check.read_bytes()), cases)
     else:
-        scores = checked(cases)
+        scores = checked_record(cases, retest=args.retest)[1]
     for key, counts in scores.items():
         print(key, counts)
 

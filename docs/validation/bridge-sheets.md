@@ -239,6 +239,26 @@ the same tool had matched 19 of 288 selected widths and 11 of 214 title
 pairs. Those 19 widths were confined to the earlier A9 and Portishead
 examples. They give no estimate of success on new layouts.
 
+### Rereading the two A96 figures
+
+The [second visible width check](bridge-sheets/open-sections.json) matched
+**40 of 41** after development on these same 27 sheets. Every gain came
+from two Transport Scotland illustrations. This is evidence of a fix on
+two layouts. It does not estimate performance on unseen National Highways
+drawings. The Bracknell minimum was missed, five pages still reached
+render limits and no title pairs were returned.
+
+* [Cross sections, page 7](https://www.transport.gov.scot/media/45299/view-appendix-e-part-5.pdf#page=7).
+  The upper 12 components sum to the printed **26.1 m** minimum.
+  The lower **20.95 m** refers only to the three widths between fences.
+  Adding the other three components to that subtotal would change its
+  meaning. Both captions and all 18 component positions matched.
+* [Junction, page 16](https://www.transport.gov.scot/media/45338/view-appendix-k.pdf#page=16).
+  The 19 printed components sum to **44.3 m**. The overall arrow reads
+  **47 m**. Groundwork reports all 20 labels and warns that the components
+  cover less than the full extent. Check the witness lines and structures
+  against the drawing. No feature has been assigned the difference.
+
 ### Two issues of the same drawing
 
 The [separate issue check](bridge-sheets/additional-issues.json) compares

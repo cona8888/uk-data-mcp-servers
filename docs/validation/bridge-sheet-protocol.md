@@ -501,6 +501,7 @@ number of dimensions even when there are few independent drawings.
 ```sh
 python scripts/check_printed_widths.py
 python scripts/check_printed_widths.py --fresh
+python scripts/check_printed_widths.py --fresh --retest
 python scripts/check_source_titles.py --width-trial
 python scripts/check_printed_dimensions.py --width-trial
 python scripts/compare_bridge_sheets.py --study width-trial
@@ -515,6 +516,26 @@ with the paired commands above. For the extra A63 revision and M6
 diagnostics, run `python -c "from scripts.compare_bridge_sheets import issue_checks; print(list(issue_checks()))"`
 to verify both sets of digests and results. These controls are separate
 from the 27-sheet trial.
+
+### Open section retest
+
+The [first run](bridge-sheets/printed-widths-fresh.json) stays fixed.
+The [retest](bridge-sheets/open-sections.json) uses the same sheet hashes.
+After the first run we added a separate path for flat, short RGB strips
+in the optional OCR worker. Check the PDF instructions and the objects
+sent to the renderer separately. Limit the special case to 2,048 images,
+six million pixels and 1.5 MB of image streams. Check each row length
+and predictor before rendering. Leave the ordinary limits unchanged.
+
+For open sections, locate the printed witnesses and captions. Require
+the mark for the decimal and three matching reads of each component.
+Check closed groups against the labelled totals. A numeral without
+units can only corroborate the digits. For a divided section with two
+flanking roads, require the overall arrow, contextual road labels,
+individually read units and agreement between the mirrored readings.
+Never substitute a reading from the other side. The `extent_bbox`
+identifies a common view only. It is distinct from an additive
+`chain_bbox`. Preserve the `check_partial_extent` warning.
 
 ## Check sensitivity to processing limits
 

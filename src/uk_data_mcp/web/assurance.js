@@ -100,6 +100,7 @@
     check_title_manually: "No complete drawing and revision pair. Check both on the sheet.",
     check_frame_limit: "The frame search stopped early. Inspect the remaining cells by eye.",
     check_variable_width: "Part of the section varies. No value has been calculated for it.",
+    check_partial_extent: "The labelled components cover less than the overall arrow. Read each width separately. Check the end points and intervening details. No missing width has been inferred.",
     check_revision_prefix: "The issue contains only a digit. Check the left edge for a missing letter.",
     check_detail_limit: "The detail search is incomplete. Review the remaining cross-sections directly.",
     check_crop_limit: "Some close-ups are unavailable. Check the original at full resolution.",
@@ -1008,7 +1009,8 @@
     panel.replaceChildren(make("h2","Printed widths and title"),
       make("p",where + " · local OCR · " + count + (count === 1 ? " width" : " widths")),
       make("p","Check each crop against the drawing and current issue. These suggestions stay outside the CSV and handback checks.","edit"));
-    for (const issue of result.issues) panel.append(make("p",guidance[issue] || label(issue),"quiet"));
+    for (const issue of result.issues) panel.append(make("p",guidance[issue] || label(issue),
+      issue === "check_partial_extent" ? "exception" : "quiet"));
     function evidence(name, value, box, extra) {
       const block = make("div",undefined,"title-reading");
       block.append(row(make("strong",name),make("span",value,"flag")));
