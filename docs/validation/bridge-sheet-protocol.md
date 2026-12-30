@@ -142,6 +142,34 @@ adjudication or a random sample of assets.
   A worker time warning can occur on a returned, incomplete page. Do not
   treat it as a completed inspection of the whole sheet.
 
+## Replays of the earlier benchmark
+
+Each run uses 5,693 inputs with a separate extraction and mismatch check.
+There are 1,965 original inputs, 1,374 monochrome copies, 1,175 faded
+copies, 1,175 degraded copies and four copier controls. This is a
+processing count. It includes repeat views and supporting material.
+The comparable field scores below use the **961 original drawings**
+in the [earlier benchmark](bridge-protocol.md). The 18 River Coquet sheets
+are part of that set. The 202 legacy checks are reported separately.
+
+| Reader | Exact dimensions / 1,631 | Correct pairs / 660 | Located stamps / 125 | Inputs affected by stops / 5,693 | Inputs with a time limit / 5,693 |
+|---|---:|---:|---:|---:|---:|
+| Baseline, `4ce27e6` | 1,005 | 455 | 60 | 0 | 39 |
+| [Intermediate sections reader](bridge-sheets/benchmark-sections.json), `a02cd70` | 1,258 | 496 | 58 | 0 | 457 |
+
+The intermediate reader recovered the three Coquet stamps but lost
+five other stamp locations. It gained 70 title pairs and lost 29. It
+returned a partial answer on pages where the OCR budget ran out. These
+remain in all applicable denominators. The runs shared a Windows host
+with other readers. CPU load, page complexity and the order of work
+affect these limits. A time limit can truncate a search even when both
+calls finish.
+
+Rebuild this comparison offline with
+`python scripts/compare_bridge_sheets.py --study benchmark-sections`.
+The compressed files contain observations, grades and checksums.
+Keep `main`, `earlier` and `review` together for each named reader.
+
 ## Sources and processing
 
 Use the links in the viewer or the `files` entries of each manifest.

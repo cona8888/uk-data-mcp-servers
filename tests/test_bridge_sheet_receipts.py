@@ -22,6 +22,22 @@ def test_nearby_readings_say_why_a_location_failed():
     assert list(explain([dict(figure, value_mm="80")], [ref])) == ["wrong_value"]
 
 
+def test_full_replay_retains_partial_responses_and_lost_stamp_locations():
+    result = report.compute("benchmark-sections")
+    assert [side["inputs"] for side in result["all"]["calls"]] == [5693, 5693]
+    assert [side["time_limited"] for side in result["all"]["calls"]] == [39, 457]
+    assert [side["affected_inputs"] for side in result["all"]["calls"]] == [0, 0]
+    original = result["direct_originals"]
+    assert (original["sheets"], original["targets"]) == (961, 1631)
+    assert [item["dimensions"]["correct"] for item in original["observations"]] == [1005, 1258]
+    assert (original["stamps_gained"], original["stamps_lost"]) == (3, 5)
+    assert result["coquet"]["stamps_gained"] == 3
+    assert result["coquet"]["stamps_lost"] == 0
+    assert result["legacy"]["sheets"] == 202
+    assert result["readings"]["sections"]["summary"]["original"]["unclear"] == 1
+    assert set(result["changed_queries"]) == {"stoke-deck"}
+
+
 def test_regional_units_are_separate_from_highway_results():
     result = report.compute("regional")
     report_data = result["comparisons"]["overprints"]["regional"]

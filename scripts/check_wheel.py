@@ -205,6 +205,12 @@ def check_source_distribution():
             "docs/validation/bridge-sheets/wording-microfilm.json.gz",
             "docs/validation/bridge-sheets/wording-overprints.json.gz",
             "docs/validation/bridge-sheets/further.json",
+            "docs/validation/bridge-sheets/benchmark-sections.json",
+            *(
+                f"docs/validation/bridge-sheets/{batch}-{reader}.json.gz"
+                for batch in ("main", "earlier", "review")
+                for reader in ("microfilm", "sections")
+            ),
             "docs/validation/bridge-sheets/further-microfilm.json.gz",
             "docs/validation/bridge-sheets/further-overprints.json.gz",
             "docs/validation/bridge-lockgrove-2026-12-30.json",
