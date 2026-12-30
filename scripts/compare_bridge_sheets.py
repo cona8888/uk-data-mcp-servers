@@ -385,7 +385,7 @@ def exclusion_checks(rows, targets):
         for exclusion in ref.get("exclusions", []):
             reason = exclusion["reason"]
             require(
-                reason in {"compound", "invisible", "unit_conflict", "no_unit"},
+                reason in {"compound", "invisible", "unit_conflict", "no_unit", "unclear"},
                 "Unexpected exclusion",
             )
             bucket = totals.setdefault(reason, {"positions": 0, "flagged": []})

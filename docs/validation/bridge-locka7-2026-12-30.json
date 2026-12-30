@@ -1,0 +1,52 @@
+{
+  "files": {
+    "locked292x2": {
+      "url": "https://www.transport.gov.scot/media/47087/figure-419-a7-north-typical-cross-sections.pdf",
+      "bytes": 643449,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "85b1a0dfe731bcc65c95163d0c01ebd0a2660b292361f25664123b74ce9a1bf1",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked292x2@1": {
+      "drawing_id_sha256": "177c6dc2e0eca9248c44b6746c43cb328eaf1d4246f0554313d306138d74f962",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            898
+          ]
+        }
+      ],
+      "note": "A7 north. Use the seven fields and Rev. Select the explicit 1 m hard strip on the right at chainage 200. Exclude the two-item note at chainage 150, scale marks, offsets, levels and arrow lines with no numeric widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "533395b6ef8f59399e38a8a4caa2ffaabc2c0555cf7077fb992133be9a3dad1c",
+      "sheet_sha256": "85b1a0dfe731bcc65c95163d0c01ebd0a2660b292361f25664123b74ce9a1bf1",
+      "exclusions": [
+        {
+          "centre": [
+            430,
+            753
+          ],
+          "reason": "compound"
+        }
+      ]
+    }
+  }
+}

@@ -42,6 +42,10 @@ SAVED = {
 }
 HIGHWAY_SHEETS = "4d79457da69522bc241fb111831da07cf9ed8bff0745cde0add1494d31a95e0f"
 RETESTS = {
+    KNOWN: (
+        "open-sections-known",
+        "3754653b427f62617faf9a391ccbdabc5d3ce968e0064876dd938097f68ef252",
+    ),
     FRESH: ("open-sections", "562494f114231c16d1f8c81e3960b3a4fda1fe2ab7eb4f10a20dd0d1a2c66067"),
 }
 ISSUES = {

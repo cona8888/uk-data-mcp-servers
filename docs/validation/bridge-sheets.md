@@ -489,6 +489,33 @@ The [repeat on the earlier 182 pages](bridge-sheets/source-titles-updated.json)
 returned exactly the same field digests, positions and omissions as the
 previous version. Neither retest had a processing stop.
 
+### What changed on a second look at the title grids?
+
+On a [replay of 272 original pages](bridge-sheets/grid-titles.json)
+the separate PDF check recovered **nine more complete pairs**. Eight
+were on A46 plans and one was on the M54. Previously the check had
+returned neither field on these pages. It now reads both rows of
+labelled cells and checks the adjacent revision before joining them.
+All 263 other pages gave identical results, including their locations.
+
+| Original PDF check | Earlier | With labelled grids |
+|---|---:|---:|
+| Exact number out of 231 | 44 | 53 |
+| Exact revision out of 264 | 104 | 113 |
+| Exact pair out of 225 | 44 | 53 |
+| Pairs differing from the locked reference | 2 | 2 |
+| Incomplete pairs | 179 | 170 |
+
+Applying the two M5 footer corrections separately gives 46 and 55
+exact pairs with no wrong pairs. On the 16 National Highways sheets
+in the 27-sheet test alone the PDF check went from 2 to 11 complete
+pairs. These are retests. The standard MCP scores above stay fixed.
+
+The [width replay on 261 earlier sheets](bridge-sheets/open-sections-known.json)
+still returned 19 of 288 widths and 11 of 214 title pairs. The
+only change was the reason given for declining M5 page 20. The tool
+now reports a render limit. All 14 limited sheets remain in the sample.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families

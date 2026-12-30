@@ -1,0 +1,191 @@
+{
+  "files": {
+    "locked633x3": {
+      "url": "https://www.transport.gov.scot/media/47098/figure-430-rail-bridge-general-arrangement-sheet-1-of-2.pdf",
+      "bytes": 386565,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "62a068138a2b08c6f471857084327f54929db5985516d5f0ac141d02a5a03ffe",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "locked633x4": {
+      "url": "https://www.transport.gov.scot/media/47100/figure-432-subway-01-general-arrangement.pdf",
+      "bytes": 351022,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "651ac95cc2703b3f4ec0e4e6c1c40c390ca89d81f929157960a279738e27fa98",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "locked633x5": {
+      "url": "https://www.transport.gov.scot/media/47101/figure-433-subway-02-general-arrangement.pdf",
+      "bytes": 346427,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ab708005f6119be067d2c098451299183e7f9bbd871a709431fb0d477eb7536b",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "locked633x6": {
+      "url": "https://www.transport.gov.scot/media/47102/figure-434-subway-03-general-arrangement.pdf",
+      "bytes": 357913,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5101d8d66e41b16311b720d2e8788274dfd3cb9ccb3cd9089ecd87e7b26b75bf",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "locked633x7": {
+      "url": "https://www.transport.gov.scot/media/47103/figure-435-subway-04-general-arrangement.pdf",
+      "bytes": 347413,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "f19dd9e7b8e09b1f0afb2d8b03c7633de00210b62fd8f01b1f7b0c7162d4eaaa",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    },
+    "locked634x0": {
+      "url": "https://www.transport.gov.scot/media/47104/figure-436-subway-05-general-arrangement.pdf",
+      "bytes": 353192,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "7cf5b721de73c9d5b4a394f01b1e5e41dc43679beb9ae0e3b06e3dfc5ad70054",
+      "text_layer": true,
+      "group": "sheriffhall",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked633x3@1": {
+      "drawing_id_sha256": "41e32f77770de9f288553f16b104e72403fc0667a5ef2d1a33bb09e10a384b83",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "32895",
+          "centre": [
+            240,
+            288
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "26010",
+          "centre": [
+            674,
+            288
+          ]
+        }
+      ],
+      "note": "Rail bridge sheet 1. Select two horizontal lengths along the rail section at each end of the existing structure. Note 3 supplies millimetres. Exclude the wingwall, the unknown dimension of the existing structure and circular detail references.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "646104e56ac73f3631b377f34e7cddd790224646b203bc8751efc9d96e5d1e82",
+      "sheet_sha256": "62a068138a2b08c6f471857084327f54929db5985516d5f0ac141d02a5a03ffe"
+    },
+    "locked633x4@1": {
+      "drawing_id_sha256": "5cb458c3acf1eceef7b45e33cc74c576c8b576255ae6789d0990711359ee8f23",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Subway drawing. Use the complete number and revision. Do not convert the subway number, slopes, scale bar or section references into dimensions. No numerical opening widths on the plotted arrows.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "efbd77a6e1037e3db930443d6a25769a10f8641af82cf5b4af09917d113979cb",
+      "sheet_sha256": "651ac95cc2703b3f4ec0e4e6c1c40c390ca89d81f929157960a279738e27fa98"
+    },
+    "locked633x5@1": {
+      "drawing_id_sha256": "fa8bf719a22542f3cb6293ec07e8bd7d7245b2d973fef967e367bb7db36dc238",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Subway drawing. Use the complete number and revision. Do not convert the subway number, slopes, scale bar or section references into dimensions. No numerical opening widths on the plotted arrows.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9157c8880634d38f0fad855bb7b05c1954a2d7eeefb2fcb830febca5b774134b",
+      "sheet_sha256": "ab708005f6119be067d2c098451299183e7f9bbd871a709431fb0d477eb7536b"
+    },
+    "locked633x6@1": {
+      "drawing_id_sha256": "fd2e0736e01c0b431510bdfe9ba35eb7b1f317012849bfd67dc822c3c30f0c09",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Subway drawing. Use the complete number and revision. Do not convert the subway number, slopes, scale bar or section references into dimensions. No numerical opening widths on the plotted arrows.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "aab75c9e90b455504fe0b985a13ab6aa615983c16433c42102939725243a3fc8",
+      "sheet_sha256": "5101d8d66e41b16311b720d2e8788274dfd3cb9ccb3cd9089ecd87e7b26b75bf"
+    },
+    "locked633x7@1": {
+      "drawing_id_sha256": "93235305b3149c350f7563b62750bddb1dae5a7bdf0283680e3ebaa4812301d8",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Subway drawing. Use the complete number and revision. Do not convert the subway number, slopes, scale bar or section references into dimensions. No numerical opening widths on the plotted arrows.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1476ac67c92562d411aaa0ce25d8864d3370b584a3e309fb6bee161bcc3d6627",
+      "sheet_sha256": "f19dd9e7b8e09b1f0afb2d8b03c7633de00210b62fd8f01b1f7b0c7162d4eaaa"
+    },
+    "locked634x0@1": {
+      "drawing_id_sha256": "e19096968bfcb50e4b3821f29ca109f9ed0c6121296b6866f36112092348325e",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Subway drawing. Use the complete number and revision. Do not convert the subway number, slopes, scale bar or section references into dimensions. No numerical opening widths on the plotted arrows.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f2a6e19ad4a041487b4bd2393164c17632fb634cf68e3eb916b083b12d73c573",
+      "sheet_sha256": "7cf5b721de73c9d5b4a394f01b1e5e41dc43679beb9ae0e3b06e3dfc5ad70054"
+    }
+  }
+}

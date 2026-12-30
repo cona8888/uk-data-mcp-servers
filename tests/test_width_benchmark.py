@@ -94,6 +94,23 @@ def test_new_readings_remain_separate_from_known_sheets_and_revisions():
     assert n["partial"] == 21
 
 
+def test_open_section_replay_changes_only_the_m5_limit_description():
+    first, _ = w.checked_record()
+    later, results = w.checked_record(retest=True)
+    counts = sum(map(Counter, results.values()), Counter())
+    assert (counts["sheets"], counts["partial"], counts["render_limit"]) == (261, 247, 14)
+    assert counts["reported"] == counts["correct"] == 19
+    assert (counts["correct_pair"], counts["pairs"], counts["widths"]) == (11, 214, 288)
+    changes = {}
+    for case, rows in first["sets"].items():
+        for key, row in rows.items():
+            new = later["sets"][case][key]
+            if new != row:
+                changes[key] = row["outcome"], new["outcome"]
+                assert new == {**row, "outcome": "render_limit"}
+    assert changes == {"TR010063-001118@20": ("unreadable", "render_limit")}
+
+
 def test_open_section_retest_preserves_the_first_misses_and_the_incomplete_extent():
     first, _ = w.checked_record(w.FRESH)
     later, results = w.checked_record(w.FRESH, retest=True)

@@ -1,8 +1,24 @@
 """Recheck source-only suggestions without opening provider files."""
 
+from collections import Counter
+
 import pytest
 
 from scripts import check_source_titles as source
+
+
+def test_grid_replay_checks_every_sheet_and_keeps_the_two_footer_disagreements(tmp_path):
+    records = source.grid_records()
+    counts = sum((Counter(d) for x in records.values() for d in x["summary"].values()), Counter())
+    assert (counts["pages"], counts["check_original"], counts["stopped"]) == (272, 113, 0)
+    assert (counts["pair_correct"], counts["pair_wrong"], counts["pair_incomplete"]) == (53, 2, 170)
+    assert counts["drawing_id_correct"] == 53 and counts["revision_correct"] == 113
+    assert not counts["revision_wrong"]
+    assert counts["component_cells"] == 14
+    path = source.study.STUDY / "grid-titles.json"
+    (tmp_path / path.name).write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="Changed grid retest"):
+        source.grid_records(source=tmp_path)
 
 
 def test_title_display_verifies_saved_locations_as_well_as_scores(tmp_path):

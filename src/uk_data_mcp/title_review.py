@@ -398,11 +398,127 @@ def _component_pair(words, anchor, label):
         }
 
 
+def _consent_reference(words, anchor):
+    """An application caption has to identify itself and its distinct set code."""
+    if anchor.cy >= 870:
+        return False
+    row = sorted(
+        (w for w in words if w.left >= anchor.left - 55 and abs(w.cy - anchor.cy) < 1),
+        key=lambda w: w.left,
+    )
+    if " ".join(w.text for w in row).upper() != "DEVELOPMENT CONSENT ORDER DRAWING NUMBER":
+        return False
+    below = [w for w in words if w.left >= row[0].left - 2 and 2 < w.cy - anchor.cy <= 18]
+    return (
+        len(below) == 1
+        and re.fullmatch(r"TR[0-9]{6}/APP/[0-9]+(?:\.[0-9]+)+", below[0].text)
+        and _alone(words, below[0])
+    )
+
+
+def _labelled_grid(words, drawings, labels):
+    """Check a two-row highways number and its separate right-hand issue column."""
+    if not 1 <= len(drawings) <= 2 or len(words) > 900:
+        return
+    anchor = max(drawings, key=lambda w: w.cy)
+    if not (anchor.cy > 880 and anchor.left > 710 and 2 <= anchor.height <= 10):
+        return
+    if any(not _consent_reference(words, w) for w in drawings if w is not anchor):
+        return
+    revisions = [w for kind, w in labels if kind == "revision" and w.cy >= anchor.cy - 2]
+    if len(revisions) != 1 or sheet_reference.different_file(words):
+        return
+    rev = revisions[0]
+    if rev.left < anchor.right + 35 or rev.cy > anchor.cy + 36:
+        return
+    area = [w for w in words if w.cx > anchor.left - 3 and anchor.cy - 2 <= w.cy < anchor.cy + 52]
+    left = [w for w in area if w.cx < rev.left - 1]
+    right = [w for w in area if w.cx >= rev.left - 1]
+    rows = tb.lines(left, tolerance=0.35)
+    if len(rows) != 5:
+        return
+    label, upper, first, last, lower = rows
+    if [w.token for w in label] != ["DRAWING", "NUMBER"] or any(w.right >= rev.left for w in left):
+        return
+    high = [w for w in upper if w.text != "|"]
+    low = [w for w in lower if w.text != "|"]
+    if [w.text.upper() for w in high] not in (
+        ["HIGHWAYS", "ENGLAND", "PIN", "ORIGINATOR", "VOLUME"],
+        ["HE", "PIN", "ORIGINATOR", "VOLUME"],
+    ) or [w.text.upper() for w in low] != ["LOCATION", "TYPE", "ROLE", "NUMBER"]:
+        return
+    if len(first) != 3 or len(last) != 4:
+        return
+    parts = first + last
+    patterns = (
+        r"HE[0-9]{6}",
+        r"[A-Z0-9]{2,6}",
+        r"[A-Z0-9_]{2,12}",
+        r"[A-Z0-9][A-Z0-9_]{1,20}",
+        r"DR",
+        r"[A-Z]{1,3}",
+        r"[0-9]{4,7}",
+    )
+    headings = [high[0], *high[-2:], *low]
+    if not all(
+        re.fullmatch(pattern, part.text)
+        and 0.7 < part.height / parts[0].height < 1.35
+        and abs(part.left - heading.left) <= max(6, 1.6 * heading.height)
+        and 0.4 * heading.height < abs(part.cy - heading.cy) < 3.3 * heading.height
+        for part, heading, pattern in zip(parts, headings, patterns, strict=True)
+    ):
+        return
+    if any(a.right >= b.left for row in (first, last) for a, b in zip(row, row[1:])):
+        return
+    code = tb.join(parts, "-")
+    if not tb.drawing_number(code.text):
+        return
+    column = tb.lines(right, tolerance=0.35)
+    if abs(rev.cy - anchor.cy) < 1.5:
+        # Issue aligned with the drawing heading, spanning both value rows.
+        if len(column) != 2 or column[0] != [rev]:
+            return
+        issue = column[-1]
+        if len(issue) != 1 or not code.top < issue[0].cy < code.bottom:
+            return
+    else:
+        # Where the project reference appears above Revision it must repeat
+        # the first code verbatim. Never take it for the full identifier.
+        if not (
+            len(column) == 4
+            and [w.token for w in column[0]] == ["PROJECT", "REF", "NO"]
+            and len(column[1]) == 1
+            and column[1][0].text == first[0].text
+            and column[2] == [rev]
+            and len(column[-1]) == 1
+            and abs(column[0][0].cy - anchor.cy) < 1.5
+            and column[-1][0].cy > rev.bottom
+            and abs(column[-1][0].cy - last[0].cy) < last[0].height
+        ):
+            return
+        issue = column[-1]
+    value = issue[0]
+    if not (
+        re.fullmatch(r"[A-Z][0-9]{2}", value.text)
+        and value.left >= rev.left - 2
+        and value.left < rev.right + 3
+        and 0.7 < value.height / parts[0].height < 1.35
+        and _alone(words, value)
+    ):
+        return
+    return {
+        "drawing_id": {"value": code.text, "bbox": tb.bbox(code), "source": "component_cells"},
+        "revision": {"value": value.text, "bbox": tb.bbox(value)},
+    }
+
+
 def cells(words):
     """Keep a shared application reference out of the drawing-number field."""
     labels = _labels(words)
     drawings = [w for k, w in labels if k == "drawing_id"]
     applications = [w for k, w in labels if k == "application"]
+    if drawings and not applications and (grid := _labelled_grid(words, drawings, labels)):
+        return grid
     results = {}
     if len(drawings) == 1:
         anchor = drawings[0]

@@ -60,6 +60,12 @@ HOSTS = {
     "locknewplans": {SOURCE},
     "lockstation": {SOURCE},
     "lockopen": {"www.transport.gov.scot"},
+    "lockclass": {SOURCE},
+    "lockappendix": {SOURCE},
+    "locka5": {"www.pacni.gov.uk"},
+    "locka7": {"www.transport.gov.scot"},
+    "locksubways": {"www.transport.gov.scot"},
+    "lockrural": {"www.transport.gov.scot"},
     "locklimits": {
         "next.shropshire.gov.uk",
         "www.bracknell-forest.gov.uk",
@@ -128,6 +134,12 @@ LOCKS = {
     "lockopen": "39f94854eae499ebc8ae9aef9b85fb19b1b28f980ab0ff649499d14d5350b217",
     "locklimits": "f6cd88c33968a5ea741b08fb0e8bca3c01c124b283596ba3062c9fbb224957b9",
     "lockstation": "7daa47588992fce4ff2a361e40ef80165b2029ec06d088696d2fc7ed4faf7e4f",
+    "lockclass": "29b4a95ac268ed63453a8ceeb99139ca8393f43e8616a73ba75d8d6f5d771a1d",
+    "lockappendix": "d23f83686f80a78482c14e7d1ff8eba00f71a5de38d1eea1fb3162b50d6de1da",
+    "locka5": "2cadd1e9c17659d1da32e71f10a57af3cf648213c40f79f35f61f490b8271164",
+    "locka7": "97307050946f0081b47fdfcc1f3b6192943625261077531f28992a46b3c5a092",
+    "locksubways": "28527702e9144d92827d58d444bc3750eb8997f0f40beafcd41d228040054964",
+    "lockrural": "991902d483cf88fe61ceb9e6ffd327d3cd62b8833848f2448a4300c2adb838ab",
     "locknewplans": "3f0e7c78fe3111e7de2a8702e74b1ea30efa9e42d4fa978cf8e88f5e700bea96",
     "locknounits": "f33801372ca5e0e2af87dd27d64067e1c1cbde98b59dd7a8e515ebed677b353f",
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
@@ -207,6 +219,7 @@ SOURCE_TRIAL = (
     "locknounits",
 )
 WIDTH_TRIAL = ("locknewplans", "lockstation", "locklimits", "lockopen")
+GRID_TRIAL = ("lockclass", "lockappendix", "locka5", "locka7", "locksubways", "lockrural")
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -219,6 +232,7 @@ RESERVED = (
     *CROSS_CHECK,
     *SOURCE_TRIAL,
     *WIDTH_TRIAL,
+    *GRID_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -269,6 +283,7 @@ def reference(case):
             *CROSS_CHECK,
             *SOURCE_TRIAL,
             *WIDTH_TRIAL,
+            *GRID_TRIAL,
         )
         else "2026-12-29"
     )
@@ -352,11 +367,11 @@ def check_selection():
                         drawing is None and t["revision_sha256"] is None and not t["dimensions"],
                         "Status controls have no modern title or metric targets",
                     )
-                elif case == "lockopen":
+                elif case in {"lockopen", "lockrural"}:
                     require(
                         drawing is None
                         and t["revision_sha256"] is None
-                        and len(t["dimensions"]) == 20,
+                        and len(t["dimensions"]) == (20 if case == "lockopen" else 11),
                         "A96 illustration with report fields only",
                     )
                 elif case == "lockfigures":

@@ -1,0 +1,139 @@
+{
+  "files": {
+    "locked584x4": {
+      "url": "https://www.pacni.gov.uk/files/pacni/media-files/Drawing%203.pdf",
+      "bytes": 1076478,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "9379c18209cbffa4aba552792cd17e81808aee3a03fae0968bca36fad9322e6d",
+      "text_layer": true,
+      "group": "a5wtc",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked584x4@1": {
+      "drawing_id_sha256": "542846e0f9db78a76e623c1243bba4bbdc7efc52a5e28f312ffb2fc5f369e6c8",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            122,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            167,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            273,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            379,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            423,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            468,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            574,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            680,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            726,
+            465
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            226,
+            488
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            320,
+            488
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            528,
+            488
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            621,
+            488
+          ]
+        }
+      ],
+      "note": "A5 Western Transport Corridor. Draft. Use the printed Drawing No, with a space. The revision cell only contains a dash. Select all 13 printed metric widths. The three 2.5 m widths are minima. The four lane widths repeat parts of the two carriageways. Exclude earthworks marked Varies.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ac95d053a69e61fdd75583a772dbfc7dbeefc8b138d4f66870e670b0e9eb9472",
+      "sheet_sha256": "9379c18209cbffa4aba552792cd17e81808aee3a03fae0968bca36fad9322e6d"
+    }
+  }
+}

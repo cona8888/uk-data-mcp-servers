@@ -537,6 +537,48 @@ Never substitute a reading from the other side. The `extent_bbox`
 identifies a common view only. It is distinct from an additive
 `chain_bbox`. Preserve the `check_partial_extent` warning.
 
+Repeat the earlier 261 sheets separately with
+`python scripts/check_printed_widths.py --retest`. Compare each row with
+the first run. A render limit and an unreadable file both earn no credit.
+
+## Labelled title grids and 30 further sheets
+
+Run `python scripts/check_source_titles.py --grid` to verify the
+[272-page retest](bridge-sheets/grid-titles.json). This is a separate
+check on original PDF text. A number can come from seven parts only
+when both rows of headings agree with their values and the issue is
+in a distinct cell. Where a project reference appears above the issue,
+it must match the first part. Keep a development consent set reference
+separate. Check the whole joined number, including leading zeroes.
+
+The following six manifests were locked after that retest and the
+open section retest. Each lists public sources, page numbers, input
+hashes, reference hashes, measurements and exclusions. Use the same
+30 pages with the two standard readers and keep the three optional
+checks separate. There are 29 numbers, 28 revisions, 28 complete
+pairs and no positive as-built marks.
+
+* [M54 classification plans](bridge-lockclass-2026-12-30.json) and
+  [environmental appendix](bridge-lockappendix-2026-12-30.json)
+  supply 21 National Highways pages. Two use pinned monochrome TIFFs
+  in the standard test. Six have no text layer. Score titles and false
+  marks. No measurement was selected on these sheets.
+* [A5 draft](bridge-locka5-2026-12-30.json) has 13 widths. Three are
+  minima. Four lanes duplicate parts of the two carriageways. The dash
+  is a blank issue. [A7 North](bridge-locka7-2026-12-30.json) has one
+  explicit width and a separate excluded two-strip note.
+* [Sheriffhall](bridge-locksubways-2026-12-30.json) has two rail bridge
+  lengths in millimetres and five subway drawings with unnumbered arrows.
+* [A96 rural section](bridge-lockrural-2026-12-30.json) has eleven
+  legible widths and no individual drawing number or revision. Check
+  suggestions on the two blurred figures separately without grading
+  either as a known value.
+
+Report the 25 width positions separately from the two lengths.
+Never add a lane width to its parent carriageway. This group tests
+transfer to other sheets and includes familiar schemes. It cannot
+estimate recognition on an independent sample of contracts.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers

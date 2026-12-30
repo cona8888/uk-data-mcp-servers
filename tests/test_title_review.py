@@ -198,6 +198,94 @@ def test_pair_from_components_requires_a_full_grid_and_distinct_issue():
     assert not cells(words + [Word("P02", 949, 921, 966, 928)])
 
 
+def highways_grid(*, project=False):
+    words = [Word("Drawing", 800, 892, 813, 897), Word("Number", 814, 892, 827, 897)]
+    if project:
+        words.extend(
+            [
+                Word("Project", 944, 892, 956, 897),
+                Word("Ref", 957, 892, 964, 897),
+                Word("No.", 965, 892, 971, 897),
+                Word("HE123456", 944, 900, 969, 907),
+                Word("Revision", 944, 911, 965, 916),
+                Word("P04", 948, 920, 958, 927),
+            ]
+        )
+    else:
+        words.extend([Word("Rev", 947, 892, 957, 897), Word("P04", 950, 912, 965, 919)])
+    for x, h in zip([800, 812, 850, 890], ["HE", "PIN", "Originator", "Volume"], strict=True):
+        words.append(Word(h, x, 900, x + 10, 905))
+    for x, h in zip([800, 852, 870, 890], ["Location", "Type", "Role", "Number"], strict=True):
+        words.append(Word(h, x, 935, x + 10, 940))
+    for y, xs, values in [
+        (908, [800, 850, 890], ["HE123456", "ABC", "HGN"]),
+        (920, [800, 852, 870, 890], ["BZ_04", "DR", "CH", "0031"]),
+    ]:
+        for x, v in zip(xs, values, strict=True):
+            words.append(Word(v, x, y, x + 12, y + 8))
+    return words
+
+
+@pytest.mark.parametrize("project", [True, False])
+def test_seven_part_grid_checks_each_heading_and_the_complete_issue(project):
+    words = highways_grid(project=project)
+    fields = cells(words)
+    assert fields["drawing_id"] == {
+        "value": "HE123456-ABC-HGN-BZ_04-DR-CH-0031",
+        "bbox": [800, 908, 902, 928],
+        "source": "component_cells",
+    }
+    assert fields["revision"]["value"] == "P04"
+    for extra in [
+        Word("P07", 950, 930, 965, 937),
+        Word("Rev", 913, 900, 921, 905),
+        Word("CH", 871, 920, 883, 928),
+        Word("DrawingNo", 820, 831, 846, 836),
+    ]:
+        assert "drawing_id" not in cells([*words, extra])
+    assert "drawing_id" not in cells(words[:-1])
+    if project:
+        words[5] = Word("HE123459", 944, 900, 969, 907)
+        assert "drawing_id" not in cells(words)
+
+
+@pytest.mark.parametrize(
+    "old,new,shift",
+    [
+        ("PIN", "Plan", 0),
+        ("Volume", "Phase", 0),
+        ("HGN", "HGN", 12),
+        ("DR", "SK", 0),
+        ("0031", "031", 0),
+        ("0031", "0031 ", 0),
+        ("P04", "P4", 0),
+        ("P04", "P04", 15),
+    ],
+)
+def test_grid_withholds_partly_aligned_or_ambiguous_number(old, new, shift):
+    words = [
+        Word(new, w.left + shift, w.top, w.right + shift, w.bottom) if w.text == old else w
+        for w in highways_grid()
+    ]
+    assert "drawing_id" not in cells(words)
+
+
+def test_second_number_requires_a_distinct_application_caption_and_set_reference():
+    words = highways_grid() + [
+        Word("Development", 808, 814, 827, 819),
+        Word("Consent", 829, 814, 841, 819),
+        Word("Order", 842, 814, 851, 819),
+        Word("Drawing", 853, 814, 868, 819),
+        Word("Number", 869, 814, 883, 819),
+    ]
+    assert not cells(words)
+    assert not cells(words + [Word("HE123456", 810, 823, 855, 831)])
+    words.append(Word("TR012345/APP/2.1", 810, 823, 855, 831))
+    assert cells(words)["drawing_id"]["value"] == "HE123456-ABC-HGN-BZ_04-DR-CH-0031"
+    assert not cells(words + [Word("P04", 880, 823, 895, 831)])
+    assert not cells([w for w in words if w.text != "Order"])
+
+
 def test_survey_points_and_shared_caption_glyphs_never_erase_decimal_or_issue_conflicts():
     from uk_data_mcp.title_review import _away_from_title, _caption_ligature
 

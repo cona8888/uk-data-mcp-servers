@@ -1,0 +1,139 @@
+{
+  "files": {
+    "locked637x1": {
+      "url": "https://www.transport.gov.scot/media/2231/a96-dualling-inverness-to-aberdeen-stage-1-report.pdf",
+      "bytes": 3771019,
+      "total": 247,
+      "pages": [
+        87
+      ],
+      "kind": "drawing",
+      "sha256": "009c7722972189e3907f1973c661f41d755e175c7956ea613978180a31d1993e",
+      "text_layer": true,
+      "group": "a96rural",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked637x1@87": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            349,
+            516
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            392,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            436,
+            494
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            532,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            592,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            636,
+            494
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            732,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            417,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            478,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            616,
+            517
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            678,
+            517
+          ]
+        }
+      ],
+      "note": "A96 Stage 1 report figure 4.2.1. The caption gives metres. Use the eleven legible plotted widths in the rural dual carriageway section. Treat the central reserve and right verge as too blurred to grade. The four lanes are components of the two carriageway totals. Exclude numerical recommendations in the report prose. No drawing number or issue box.",
+      "size": [
+        2970,
+        4200
+      ],
+      "text_layer": true,
+      "render_sha256": "dec125442f0884117684b0e3c06bdaa536dbfa75ed06746669948647ed1490e1",
+      "sheet_sha256": "95a77a859ffe27a3d28106fe4939d32f5cd215ba793569692844c9ac7a87f780",
+      "exclusions": [
+        {
+          "centre": [
+            560,
+            502
+          ],
+          "reason": "unclear"
+        },
+        {
+          "centre": [
+            748,
+            516
+          ],
+          "reason": "unclear"
+        }
+      ]
+    }
+  }
+}

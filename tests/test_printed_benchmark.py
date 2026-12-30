@@ -7,6 +7,30 @@ import pytest
 from scripts import check_printed_dimensions as report
 
 
+def test_grid_inventory_separates_legible_widths_from_lengths_and_unclear_labels():
+    report.sheets.check_selection()
+    cases = report.sheets.GRID_TRIAL
+    specs = {case: report.sheets.manifest(case) for case in cases}
+    refs = report.study.combined({k: s["targets"] for k, s in specs.items()}, cases)
+    assert len(refs) == 30 and sum(len(s["files"]) for s in specs.values()) == 11
+    assert sum(bool(t.get("review_input")) for t in refs.values()) == 2
+    assert sum(not t["text_layer"] for t in refs.values()) == 6
+    assert not any(t["as_built"] or t["marks"] for t in refs.values())
+    assert sum(bool(t["drawing_id_sha256"]) for t in refs.values()) == 29
+    assert sum(bool(t["revision_sha256"]) for t in refs.values()) == 28
+    assert Counter(d["kind"] for t in refs.values() for d in t["dimensions"]) == {
+        "width": 25,
+        "length": 2,
+    }
+    rows = {k: {"readings": []} for k in refs}
+    key = "lockrural/locked637x1@87"
+    rows[key]["readings"].append({"bbox": [558, 500, 563, 505]})
+    assert report.study.exclusion_checks(rows, refs) == {
+        "compound": {"positions": 1, "flagged": []},
+        "unclear": {"positions": 2, "flagged": [[key, 0]]},
+    }
+
+
 def test_first_use_inventory_keeps_unit_controls_and_transport_routes_separate():
     report.sheets.check_selection()
     (selection,) = report.FIRST_USE.values()

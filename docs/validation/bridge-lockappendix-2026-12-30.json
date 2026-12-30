@@ -1,0 +1,187 @@
+{
+  "files": {
+    "locked619x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-000314-TR010054%20M54%206.3%20Environmental%20Statement%20Appendix%2013.2.pdf",
+      "bytes": 19685345,
+      "total": 44,
+      "pages": [
+        9,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "kind": "drawing",
+      "sha256": "e0c244bb0bb385050ac4c6d287964db383762f855e849809b61134ae1b897a29",
+      "text_layer": true,
+      "group": "m54",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked619x3@9": {
+      "drawing_id_sha256": "e6c895ef70e253ab4a4f428d3281e6bff460647a19021572e36d3ca3bdeb5493",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f9c55ad0eada0582cc39222980875f9ae3ce6c80917f509eb361c027b48a31d4",
+      "page_bytes": 3649242,
+      "pdf_sha256": "ced747ec2bc9358a86a8759a69d5b03737d23875c1eb3c1a6092bb3eee7d5227",
+      "review_input": "mono",
+      "sheet_sha256": "6c8a12a11dd75bb7f0037fbea1f4766caf431520bf8a6f439a2eedc4691e86e5"
+    },
+    "locked619x3@35": {
+      "drawing_id_sha256": "7fb9b6d68fe14d4f95d30a361a72a901c904527584f4fbb5b61c6c8c19b0ada9",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d0a5992b6d4688876505e95deb9ba66b388da4d2205948406f010afab3407f6a",
+      "sheet_sha256": "10ca69757e7143d8bf1d8e879e9a28dd7d996985f147949eecf7e73443a4e807"
+    },
+    "locked619x3@37": {
+      "drawing_id_sha256": "71e663b1ba39af9b49fa23b7476ca3d5634542ac4bde21c2f1d48d0511ae317d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "434ee93e8c12ed54bed7fa7d8dddda475505a03f52cf03de980affe206cee3cd",
+      "sheet_sha256": "d98cfea7fbcdec41e9fa1b38817ea705c63d306f26f4bf634a5c386524707ff9"
+    },
+    "locked619x3@38": {
+      "drawing_id_sha256": "1de5e123414d4c063b500d6da5166fdc985572753ae594e0a069b5299c4afe67",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "ce0795c81c28a5e6171a44ae3e9e4f431fe447a7d937738e4ea9294d02c2dfdc",
+      "sheet_sha256": "919574f220c5542d278eb4f6540e75574758c82cd29809d1cbd29018b2119d84"
+    },
+    "locked619x3@39": {
+      "drawing_id_sha256": "9369c9d22e7c09350783c46612e9ea6b7672f05e61e946716421347c40e511ef",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "672624bb087f5ee3941ac5ca78e7b6ebbe715d4faacd50a3d2b81ca6532d3422",
+      "sheet_sha256": "fc760c39fd6fa6d46687c74a7b44faa8689d9b2b9b4b630032e7d438edb06a93"
+    },
+    "locked619x3@40": {
+      "drawing_id_sha256": "ed08eac39232e351259414bf31d07acf400a6b9531a67715b993d022b457e56f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "74a5fd1fca8596d2ce98b36cc147a577df737b4324e69ab15f0499c7bc4f0e92",
+      "sheet_sha256": "cbeaca02a8458e64280aac52f5b2297c1a51267ed1a5a1dc3d5361b7cd7a6c13"
+    },
+    "locked619x3@41": {
+      "drawing_id_sha256": "c27340c7587683ad547ceceeab2296a5a8d3951e2f6cb41f543f3416ed1d1d58",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "ed3bbe069a8aeef4375f61256b3b8ce14b2ff2435476c9bfb5be777323c4cf04",
+      "sheet_sha256": "49d009ebc170e19840e195ce05f981918f6719996562db8002975e2235db6fc5"
+    },
+    "locked619x3@42": {
+      "drawing_id_sha256": "d66d7d495c32f67f46c4d2751206d71eceb8946cd46af899cf8c98fc283da293",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "db691629f979116ab7385bfb6b579b6dc9e64d8fdd637b12dc5dd4b338c46d14",
+      "sheet_sha256": "1c3d39306359b4b8d29f7dec12d178d2d88acd1a3099ec361a8638edd3c9c2c7"
+    },
+    "locked619x3@43": {
+      "drawing_id_sha256": "f62d2692c6c342c172316a4e165ff3d4bf6c5157e8103f42fcbcc5db6f436e8d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "0ad405bad5ca9b3c3fac262cff63d6d08650376f5979d1d13d1a828c5c17d9c0",
+      "sheet_sha256": "2c77f9b853343bb20cf5a192b37acaf8180ec6051f6246ed701e76412a5345ee"
+    },
+    "locked619x3@44": {
+      "drawing_id_sha256": "0337ab05c2dc9945ab8f62a61c21e4fa65675f2d56b663c742df14d2de46fd57",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 environmental statement appendix. Check the full number and revision in the title block. Exclude investigation point numbers, reduced levels, map references and scale bars. No dimension targets.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "539c529caadd46b82b3346865656120921962c4acc046f697bed99a129db39dd",
+      "sheet_sha256": "00064299d426b8935d00ef0df515fd4d34991de98cb0cd5be39b6e139a275ca8"
+    }
+  }
+}

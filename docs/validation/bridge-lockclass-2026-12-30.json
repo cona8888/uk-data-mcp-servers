@@ -1,0 +1,197 @@
+{
+  "files": {
+    "locked620x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-000117-TR010054%20M54%202.9%20Classification%20Of%20Roads%20Plans.pdf",
+      "bytes": 21074192,
+      "total": 14,
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "af69cdcf4996cd1d2c4d20c1232d928c9f5d596a57b40bdbfd8572ba24beaf97",
+      "text_layer": true,
+      "group": "m54",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked620x2@4": {
+      "drawing_id_sha256": "f452690eae1b07989df65f3d87d34a5bf621f08dede13344f20df7d193bf86b6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4c1d236b28d0df5404581cf22b6486355ccf1279be74cde7d3c46327acf53f4d",
+      "page_bytes": 15944559,
+      "pdf_sha256": "2fff6e36b01db83acb4e12dd40fccd56e59676733e17efde84f1b1171df5e350",
+      "review_input": "mono",
+      "sheet_sha256": "2d8424dd46b29f2428ee9cf682fb70f4d385591478a2d080e70efd0e737673db"
+    },
+    "locked620x2@5": {
+      "drawing_id_sha256": "a4ccd9dc8c248c8e4236ea6bb214c9fe67ea016527a7cdba26b114f45b5f27c5",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cf32b2cc6a3fd6f8cd5f67722faea8caaf429272e65080c9c8f31b50a891a93e",
+      "sheet_sha256": "ee84daf40870fdff2f987e766e73b7a95d1cf72e48aa38e4d56c12d6290fe118"
+    },
+    "locked620x2@6": {
+      "drawing_id_sha256": "5cf8e2c4cf0695f4466721cc587650df3ac573432ac256594bd1b31dbf971dad",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "705cdd929d166de3a1768c1cb1d5fa4f1b815a75c5899b5238d32a7a21d646ba",
+      "sheet_sha256": "3260e5e59cad5a0fd646a72733dcf395168eaa58eb8302833f0425e22033e49b"
+    },
+    "locked620x2@7": {
+      "drawing_id_sha256": "2fce4babc5c506ba26679fb6804133400f7a27e74b7e808b2e64e80cc77bfd69",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "797a549f0f420853def14b260ee5dfd898503309723c692fc1d45875418dca38",
+      "sheet_sha256": "19ef9badf65e2fd8e687ea09ea19d90d5c367f44135787f55e932b347511496e"
+    },
+    "locked620x2@8": {
+      "drawing_id_sha256": "dba0a8d48881232d2bf9fe803dc27809d9e94d87b39eb8b4d95606e9581ec7dd",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "75d540f9255abdfb8772de8623acca4a4b02be80cc6ed59b56c8a09eb0669981",
+      "sheet_sha256": "697daa1f82a6d64eed0be74814a8a1f28c6801fc4e738d8c0aef6f2a83dcc89a"
+    },
+    "locked620x2@9": {
+      "drawing_id_sha256": "ac708a93981ddba759ab3fdc659869981055ce2d6b7dbf36a8e61e91e9d395b0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "df8526819014ffc607d29c89495d72a0bb6f4cfd4e1984ade98f513bf6888c78",
+      "sheet_sha256": "4cab6736747164c5dead69d9075a2a09f1d582c489d4e69509e57680b1667766"
+    },
+    "locked620x2@10": {
+      "drawing_id_sha256": "cbf1df3888ea2ac0c13425b735f4feaa5055ba03c1152a7aca559dd16abbc09a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "65fbf25b466cdc10489fdd51623470022a50b4927c730369fd61899af44e00f1",
+      "sheet_sha256": "01be9af878c6de01fb62d5568fe323b51448ffdf13b4f805b1997480e02319ae"
+    },
+    "locked620x2@11": {
+      "drawing_id_sha256": "ff77dc0242d2d09880df6bc692489ad1aacd17daa4549fb72863041cbcdbdc12",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2e1a8057f3121578f5edadbd9ab23798b3641810e5d8f3ef0e64e5415116b59f",
+      "sheet_sha256": "fb83a8df47480fa42a6a992e2ce28618b36626fb19bf7dad3be6e5ac08505b86"
+    },
+    "locked620x2@12": {
+      "drawing_id_sha256": "253fe42ecefcb82456016d1b210b50333e77dfdd9ee878b8884400a2fbe0237a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3c1934b1920c7f408df2572c1d15f59c0c462e4f2f6afa8ad905db4e73d56f19",
+      "sheet_sha256": "79a7bb716157ad01b149bf621255e6255b0fe467ecbb8ee95d188f2ba0457724"
+    },
+    "locked620x2@13": {
+      "drawing_id_sha256": "5f1576a4d0517280bbd8a0ab14dddbe5574a6c36bfb1a9c3f02c43e1506b5b6b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "842d5f3521294550b9bcd2f938bf69335b731d6f6d8f3c8bf15cfa063ea8ea75",
+      "sheet_sha256": "47f1336932dc16c5768045ddedf68457d3dafc3e635861024878bdab2d86bb13"
+    },
+    "locked620x2@14": {
+      "drawing_id_sha256": "c4726013575552a452eb266996647ef70e0d3a7b1f02455a1ff38fe8de9f556b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 classification of roads. Check all seven fields and Rev in the lower panel. Exclude the development consent reference, road labels and scale marks. No dimension targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f27d770b078194dc17a12d0b59dc930fc1450a15aa154c07e956215b17215dd8",
+      "sheet_sha256": "bb02be490a184ad9fcfcb56d3d555ac02d0334e77f8e7267aae3f439ec84632f"
+    }
+  }
+}

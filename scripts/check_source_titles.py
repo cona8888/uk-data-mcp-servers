@@ -55,10 +55,11 @@ PUBLISHED = {
     ),
 }
 CORRECTION = "0dfb505242d9079ac2458c1a70c3c77b2d1ffdc514327a8306d858afb6fa4fb0"
+GRID = "7dfdcc0ee4d2c4f18633cf1b32623d607f91b4a271cd44e48860f26d636ecd62"
 
 
-def reader():
-    return {
+def reader(*, archived=False):
+    hashes = {
         module.__name__: sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
         for module in (
             _page_worker,
@@ -71,6 +72,12 @@ def reader():
             title_block,
         )
     }
+    # Saved title and dimension studies predate the labelled grid reader.
+    if archived:
+        hashes[title_review.__name__] = (
+            "83223542ccb6fab2d1100fb60dafea101999137c8171c4195efbcbf0050c5864"
+        )
+    return hashes
 
 
 def trial(data, info, page):
@@ -196,10 +203,11 @@ def m5_review(source=study.STUDY):
     return review["pages"]
 
 
-def verify(record, *, earlier=False, updated=False, cases=CASES, review=False):
-    expected = reader() if updated else EARLIER if earlier else RESERVED
+def verify(record, *, earlier=False, updated=False, cases=CASES, review=False, live=False):
+    expected = reader(archived=not live) if updated else EARLIER if earlier else RESERVED
     require(
         not (earlier and (updated or cases != CASES))
+        and (updated or not live)
         and set(record) in ({"reader", "sets"}, {"reader", "sets", "summary"})
         and record["reader"] == expected
         and set(record["sets"]) == set(cases),
@@ -241,11 +249,53 @@ def checked_record(name, *, source=study.STUDY):
     return record
 
 
+def grid_records(*, source=study.STUDY):
+    """Re-score the same pages with the labelled grid check. Keep old receipts separate."""
+    raw = (source / "grid-titles.json").read_bytes().replace(b"\r\n", b"\n")
+    require(sha(raw) == GRID, "Changed grid retest")
+    data = json.loads(raw)
+    require(
+        data.keys() == {"reader", "records"} and data["records"].keys() == PUBLISHED.keys(),
+        "Changed title panels",
+    )
+    records = {}
+    changes = set()
+    for name, group in data["records"].items():
+        require(group.keys() == {"sets", "summary"}, "Changed panel")
+        record = records[name] = {**group, "reader": data["reader"]}
+        cases = PUBLISHED[name][1]
+        require(
+            verify(record, updated=True, live=True, cases=cases) == group["summary"],
+            "Changed grid scores",
+        )
+        earlier = checked_record(name, source=source)
+        for case, rows in group["sets"].items():
+            refs = sheets.manifest(case)["targets"]
+            for key, row in rows.items():
+                previous = earlier["sets"][case][key]
+                if row == previous:
+                    continue
+                require(
+                    case == "locknewplans"
+                    and previous == {"outcome": "no_clear_cells", "fields": {}}
+                    and classify(row, refs[key], updated=True).get("pair") == "correct"
+                    and row["fields"]["drawing_id"].get("source") == "component_cells",
+                    "Unexpected change on a replayed page",
+                )
+                changes.add(key)
+    require(
+        changes == {"locked546x54@4", *(f"locked546x60@{i}" for i in range(6, 14))},
+        "Changed grid coverage",
+    )
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--run", type=Path, help="Read the original PDFs into a new result file")
     action.add_argument("--check", type=Path)
+    action.add_argument("--grid", action="store_true", help="Verify all 272 grid retests")
     panels = parser.add_mutually_exclusive_group()
     panels.add_argument(
         "--width-trial",
@@ -266,6 +316,12 @@ def main():
     args = parser.parse_args()
     if args.fetch and not args.run:
         parser.error("--fetch requires --run")
+    if args.grid:
+        if args.updated or args.fresh or args.further or args.width_trial:
+            parser.error("--grid checks all four saved panels")
+        for panel, result in grid_records().items():
+            print(panel, dict(sum(map(Counter, result["summary"].values()), Counter())))
+        return
     if args.run and args.run.exists():
         parser.error("Choose a new output file")
     cases = sheets.CROSS_CHECK if args.further else CASES
@@ -283,6 +339,7 @@ def main():
         cases = sheets.WIDTH_TRIAL
         name = "source-titles-width-trial"
     path = args.check or study.STUDY / (name + ".json")
+    live = bool(args.run or (args.check and (args.updated or args.fresh or args.width_trial)))
     if args.run:
         record = run(args.cache, args.fetch, cases=cases)
     elif name in PUBLISHED and not args.check:
@@ -294,6 +351,7 @@ def main():
         earlier=not args.run and path.resolve() == FIRST.resolve(),
         updated=args.updated or args.fresh or args.width_trial or bool(args.run),
         cases=cases,
+        live=live,
     )
     if args.run:
         with args.run.open("x", encoding="utf-8", newline="\n") as f:
@@ -304,7 +362,9 @@ def main():
     for case, counts in summary.items():
         print(case, counts)
     if args.further:
-        reviewed = verify(record, updated=args.updated or bool(args.run), cases=cases, review=True)
+        reviewed = verify(
+            record, updated=args.updated or bool(args.run), cases=cases, review=True, live=live
+        )
         print("Separate M5 footer review", reviewed["lockpiffs_pdf"])
 
 
