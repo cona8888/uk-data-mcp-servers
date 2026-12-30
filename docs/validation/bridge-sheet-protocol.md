@@ -368,3 +368,36 @@ from page 16 and were each one too low. The printed endings are
 and [001806](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=20).
 The correction was made after observing a disagreement. It changes no
 saved grade or dimension. Page 18 has no number after the printed label.
+
+## Check sensitivity to processing limits
+
+Keep every first attempt. Select the same pages for both pinned readers
+before looking at the isolated repeats. The selection frame covers 5,693
+replay inputs plus the 182 and 28 first-use inputs for the revised reader.
+Count copies as inputs, even when they came from the same sheet.
+
+* Include every extraction or assurance stop on **either** side.
+* Also include inputs where either side flagged an OCR or document time
+  limit in the original 16 drawings and support files, structures, the
+  27 and 28 sheet trials and all 210 additional sheets. A partial result
+  can hit a time limit and still return a useful reading.
+* Include `ext-s10-4@11` from the independent set because an intermediate
+  build stopped on it. Count each selected input once. Reasons can overlap.
+
+After the main jobs finish, start one MCP server per page with no other
+benchmark running. Leave the time limits unchanged. Record both gains and
+losses against the corresponding first run. These are targeted checks.
+They cannot estimate how often any page would fail in routine use.
+
+```sh
+python scripts/bridge_sheet_repeats.py --list
+../gw-old/bin/python scripts/bridge_sheet_repeats.py --run repeats
+../gw-new/bin/python scripts/bridge_sheet_repeats.py --run repeats
+```
+
+Review every returned value against the print, including positions
+outside the target list. Use the same review format as the main study,
+one file per reader named `microfilm-review.json` and `overprints-review.json`.
+Save these beside the two repeat files. To create a new comparison, use
+`python scripts/bridge_sheet_repeats.py --compare repeats --out comparison.json`.
+The default command verifies the saved comparison offline.
