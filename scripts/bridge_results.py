@@ -408,7 +408,7 @@ def suite(group, file, ref):
     return group
 
 
-def collect(rows, reviews, *, latest=False):
+def collect(rows, reviews, *, latest=False, paired_only=False):
     """Keep overlapping material separate. Expose only the actual tested input types."""
     titles = (
         MICROFILM
@@ -421,6 +421,8 @@ def collect(rows, reviews, *, latest=False):
         if latest
         else SUITES
     )
+    if paired_only:
+        titles = {key: item for key, item in titles.items() if not key.startswith("serial_")}
     data = {k: [] for k in titles}
     extra = ("lines", "extension", "reserve", "holdout21", "proof", "figures")
     if "late" in rows:

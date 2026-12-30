@@ -1,0 +1,137 @@
+# Can Groundwork read the right drawing and dimension?
+
+**Use the reader to point to a detail. Check the original before using it.**
+On 92 new National Highways sheets, the revised reader got both the
+drawing number and revision right on **84 sheets**, up from **80**.
+It found **eight of 13** selected dimensions, up from **none**. The eight
+were all A66 clearances. The reader missed every selected width and height
+in this test.
+
+[Check the evidence](bridge-sheet-protocol.md) ·
+[Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
+[First tests by round](#first-tests-by-round) ·
+[Previous study](bridge-review.md)
+
+## New National Highways drawings
+
+The first comparison used the [previous reader](https://github.com/cona8888/uk-data-mcp-servers/tree/4ce27e6f24c7f517313db627ae854c059b5b951e)
+and the [revised reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
+on the same bytes. The 20 files cover A19 Downhill Lane, the A66 and
+Lower Thames Crossing. All 92 drawing numbers were new to these trials.
+The schemes were familiar. The [locked comparison](bridge-sheets/prospective.json)
+also contains two separate tests on the A303 and A83.
+
+| Check | Earlier | Revised | What to check next |
+|---|---:|---:|---|
+| Correct drawing number | 88/92 | 91/92 | One A66 number still missing |
+| Correct revision | 81/92 | 85/92 | Read the entire printed cell |
+| Both fields correct | 80/92 | 84/92 | Four gains, no correct pair lost |
+| Wrong pairs among complete answers | 3/83 | 6/90 | More complete answers also produced more wrong answers |
+| Exact dimensions | 0/13 | 8/13 | Only ten sheets had selected dimensions |
+| False as-built calls | 0/92 | 0/92 | No positive example in these 92 |
+| Pages with a time limit | 0/92 | 4/92 | A returned page can still be incomplete |
+| Stopped extraction or mismatch check | 0/92 | 0/92 | Both versions raised all 92 mismatch queries |
+
+### Where the mistakes occurred
+
+* **Titles.** On the 85 PDF inputs, the revised reader got all 85 revisions
+  and 84 complete pairs right. Seven oversized pages were supplied to
+  both readers as single monochrome TIFFs. The revised reader got all seven
+  drawing numbers, six wrong revisions and one blank revision. Across all
+  92 sheets the wrong revision count rose from five to six. A missing
+  number or issue can conceal an incorrect companion field.
+* **Clearances.** Eight of nine matched on six sheets. The five
+  missed targets in the 13-point test were one 5.7 m clearance, two separation
+  widths and a [3,500 mm clear width and 1,800 mm parapet height on A19 page 16](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010024-000102-TR010024_APP_2.6%20-%20Engineering%20Drawings%20and%20Sections.pdf#page=16).
+  Two separate expressions containing *S* are outside the totals. A base
+  term cannot establish a total clearance.
+* **Units and source.** The revised reader returned eight numbers in this
+  panel. All eight agreed with print, location, feature and units. All
+  came from PDF layout. This test provides no evidence of an OCR gain
+  on dimensions.
+
+Open the [A2/M2 key plan on PDF page 17](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005845-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20C%20%28A2%20M2%20and%20A2%20mainline%20plan%20and%20profiles%29_v2.0_clean.pdf#page=17).
+The issue box reads **P02**. A separate OCR check of the converted page
+returned **02**. On [another key plan](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005759-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20A%20%28A122%20LTC%20plan%20and%20profiles%29_v6.0_clean.pdf#page=17)
+it returned **05** for **P05**. Groundwork now flags digits-only OCR
+revisions for a prefix check. Choose **Locate on sheet** to check the
+left and right edges of the revision cell. The warning leaves the
+candidate and benchmark scores intact. Confirm the current issue against
+the owner’s register.
+
+## Other new sheets
+
+These controls use different drawing conventions. None adds positive
+stamp evidence to the 92-sheet comparison.
+
+| Separate test | Sheets | Correct pairs, earlier → revised | Exact dimensions, earlier → revised |
+|---|---:|---:|---:|
+| A303 application figures | 38 | No individual drawing number | 0 → 4 of 12 |
+| Transport Scotland A83 | 23 | 12 → 12 of 23 | 0 → 14 of 89 |
+| Four other UK projects | 24 | 1 → 1 of 20 | 33 → 37 of 146 |
+
+**A303.** Both versions left all 38 drawing numbers blank, as expected
+for these shared application references. Both missed all 38 printed P02
+revisions. Both also returned an unassigned 115.9 m map level on
+[page 16](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010025-000211-6-2_ES-Figure_2.2_PlanAndProfile.pdf#page=16).
+That figure is outside the targets and unsuitable as a structural dimension.
+The four exact matches were clearances on four pages.
+
+**A83.** All 14 exact matches were widths on just three pages. Both readers
+also located 26 correct values without the required feature label, including
+23 spans. Those 26 earn no credit. Forty-nine targets had no nearby
+reading. These [design options](https://www.transport.gov.scot/media/53674/5-of-5-volume-2-engineering-drawings-dmrb-stage-2-a83-access-to-argyll-and-bute.pdf)
+include repeated details.
+
+**Four other projects.** In this [separate test](bridge-sheets/regional.json)
+there was no known project overlap. Only one drawing number matched
+on 24 sheets. Eighteen of 20 eligible revisions matched with both readers.
+The revised reader returned 46 readings, including nine outside the
+chosen points. The print supported all 46. Four pages reached a raster
+limit. The following rows account for all 146 targets.
+
+| Project | Sheets | Earlier | Revised | Review point |
+|---|---:|---:|---:|---|
+| [A38, South Gloucestershire](https://consultations.southglos.gov.uk/gf2.ti/f/1480802/158654981.1/PDF/-/Engineering%20drawings.pdf#page=12) | 18 | 32/117 | 36/117 | All four gains were here. Check the conflicting 4.15 mm label on page 12. |
+| [Wellsway, Bath](https://www.bathnes.gov.uk/sites/default/files/Wellsway%20Bus%20Lane%202%20-%20bus%20improvements%2C%20WWC%20improvements%2C%20Wellsway.pdf) | 1 | 1/4 | 1/4 | Keep the kerb upstand separate from lane width. |
+| [Shifnal, Shropshire](https://www.shropshire.gov.uk/media/19960/a0621-harrow-estates-plc-appendices-5-to-7.pdf#page=123) | 1 | — | — | Five bare numbers conflict with a general units note. |
+| [Narrow Water Bridge](https://www.daera-ni.gov.uk/sites/default/files/consultations/daera/9.%20Environmental%20Statement%20Volume%203%20Part%201.PDF#page=11) | 4 | 0/25 | 0/25 | Check widths, lengths and clearance on pages 11–14 manually. |
+
+Neither reader returned a figure at any of the six positions with
+contradictory units. These six exclusions were specified before the runs.
+All 177 new sheets returned a partial extraction on the revised reader.
+Every unrelated handback was challenged. A mismatch query does not tell
+the owner which individual fields are accurate.
+
+## First tests by round
+
+Each row compares the same baseline with the version frozen for that
+round. It shows how performance varied before those sheets informed any
+later changes. **Read across each row.** Different rows have different
+readers and case mixes. The totals cannot be pooled into a release
+accuracy rate. A dash means there were no eligible targets.
+
+| Sheets | Revised reader for that round | Exact dimensions, earlier → revised | Correct title pairs, earlier → revised |
+|---|---|---:|---:|
+| [Initial UK 77](bridge-sheets/first.json) | `cfecfea` | 94 → 103 of 592 | 40 → 40 of 74 |
+| [Next UK 100](bridge-sheets/first.json) | `a02cd70` | 62 → 67 of 365 | 71 → 69 of 93 |
+| [National Highways 132](bridge-sheets/follow.json) | `1edb3c6` | 27 → 73 of 201 | 108 → 112 of 132 |
+| [Other UK civil 9](bridge-sheets/follow.json) | `1edb3c6` | 9 → 4 of 48 | 4 → 4 of 8 |
+| [National Highways 65](bridge-sheets/transfer.json) | `7847725` | 0 → 1 of 24 | 35 → 50 of 65 |
+| [Other UK details 13](bridge-sheets/transfer.json) | `7847725` | 16 → 16 of 112 | 3 → 3 of 12 |
+| [A1 width sheets 63](bridge-sheets/extra.json) | `7847725` | 0 → 0 of 390 | 0 → 27 of 63 |
+| [A12 and A66, 102 sheets](bridge-sheets/unseen.json) | `5b9791c` | 86 → 128 of 176 | 25 → 38 of 102 |
+| [Four schemes, 116 sheets](bridge-sheets/heldout.json) | `96fece8` | 134 → 193 of 247 | 31 → 101 of 116 |
+| [Further A66 profiles, 12 sheets](bridge-sheets/heldout.json) | `96fece8` | 0 → 6 of 7 | 0 → 9 of 12 |
+| [A19, A66 and A122, 92 sheets](bridge-sheets/prospective.json) | `86bfd5a` | 0 → 8 of 13 | 80 → 84 of 92 |
+
+The 100-sheet round gained 12 dimension matches and lost seven.
+The 102-sheet round gained 42 but lost three correct drawing numbers.
+The next 116 sheets gained 59 dimensions and lost six correct drawing
+numbers and two correct title pairs. All 247 dimensions in that round
+occurred on 14 Lower Thames Crossing sheets, including 45 on one sheet.
+The earlier A1 width test found no dimensions at all on its first pass.
+
+Each sample was selected for a purpose, with repeated drawing families
+and one reference review. A larger and independently labelled sample of
+previously unseen contracts would be needed to estimate typical performance.

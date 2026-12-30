@@ -12,6 +12,7 @@ import gzip
 import json
 import zlib
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -180,7 +181,7 @@ def replay(folder, side):
         rows,
         legacy,
         {
-            "owner": u.owner(u.load_owner(folder)),
+            "owner": u.owner(u.load_owner(folder), record_link_failure=side == "corridors"),
             "repeated_stops": u.repeat_diagnostic(read(folder / "stops.json"), version),
             "reviewed_labels": u.sensitivity(
                 {
@@ -383,7 +384,7 @@ def exclusion_checks(rows, targets):
     for name, ref in targets.items():
         for exclusion in ref.get("exclusions", []):
             reason = exclusion["reason"]
-            require(reason in {"compound", "invisible"}, "Unexpected exclusion")
+            require(reason in {"compound", "invisible", "unit_conflict"}, "Unexpected exclusion")
             bucket = totals.setdefault(reason, {"positions": 0, "flagged": []})
             bucket["positions"] += 1
             for i, reading in enumerate(rows[name]["readings"]):
@@ -426,6 +427,34 @@ def supplemental(folders):
             "a66_headroom": ["lockclearance"],
         },
     )
+
+
+def prospective(folders):
+    """First use of the frozen reader on unseen sheets from familiar schemes."""
+    return field_comparison(
+        folders,
+        sheets.PROSPECTIVE,
+        {
+            "highways": ["locklinks", "lockprofiles"],
+            "profile_titles": ["lockprofiles"],
+            "links": ["locklinks"],
+            "application_figures": ["lockfigures"],
+            "transport_scotland": ["lockviaduct"],
+        },
+    )
+
+
+def regional(folders):
+    """Look for unsafe assertions at preselected contradictory unit labels."""
+    cases = sheets.REGIONAL
+    (case,) = cases
+    result = field_comparison(folders, cases, {"regional": cases})
+    refs = sheets.manifest(case)["targets"]
+    result["exclusions"] = {
+        side: exclusion_checks(sheet_sets(folder, side, cases)[case], refs)
+        for side, folder in folders.items()
+    }
+    return result
 
 
 def selected_by_mode(panels, cases):
@@ -518,6 +547,8 @@ def groups(side, scope):
         "extra": sheets.EXTRA,
         "evaluation": sheets.EVALUATION,
         "supplemental": sheets.SUPPLEMENTAL,
+        "prospective": sheets.PROSPECTIVE,
+        "regional": sheets.REGIONAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -561,18 +592,28 @@ def restore(root, side, scope, folder, checksums):
 
 def run(source, name, scope, sides, evaluate, *, folders=None):
     """Recalculate a checked-in result or write a separate study from new runs."""
-    sheets.check_selection()
     require(len(set(sides)) == len(sides), "Repeated reader")
     versions = {k: VERSIONS[k] for k in sides}
     path = source / f"{name}.json"
     if folders is not None:
+        sheets.check_selection()
         require(tuple(folders) == sides, "Different readers or reader order")
         report = evaluate(folders)
         checksums = {k: store(source, k, scope, folders[k]) for k in sides}
         data = {"readers": versions, "receipts": checksums, "results": report}
         c.save(path, data)
         return report
-    doc = read(path)
+    with checked_study(source, name) as (result, _folders):
+        return result
+
+
+@contextmanager
+def checked_study(source, name):
+    """Expose a study's rows for display only after rechecking inputs and scores."""
+    sheets.check_selection()
+    scope, sides, evaluate = STUDIES[name]
+    versions = {k: VERSIONS[k] for k in sides}
+    doc = read(source / f"{name}.json")
     require(
         doc.keys() == {"readers", "receipts", "results"}
         and doc["readers"] == versions
@@ -584,8 +625,8 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
         for key in sides:
             restore(source, key, scope, folders[key], doc["receipts"][key])
         result = evaluate(folders)
-    require(c.compact(result) == c.compact(doc["results"]), "Different scores")
-    return result
+        require(c.compact(result) == c.compact(doc["results"]), "Different scores")
+        yield result, folders
 
 
 FINAL_PAIR = ("microfilm", "spans")
@@ -623,6 +664,8 @@ STUDIES = {
     "benchmark-overprints": ("benchmark", OVERPRINT_PAIR, benchmark),
     "unseen-overprints": ("evaluation", OVERPRINT_PAIR, evaluation),
     "heldout-overprints": ("supplemental", OVERPRINT_PAIR, supplemental),
+    "prospective": ("prospective", OVERPRINT_PAIR, prospective),
+    "regional": ("regional", OVERPRINT_PAIR, regional),
 }
 
 

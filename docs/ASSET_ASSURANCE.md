@@ -7,8 +7,8 @@ specified attachments and drafts questions for the next reviewer.
 **The two training examples use fictional records.** No asset owner participated
 in these reviews. Groundwork suggests drawing numbers, revisions, record
 marks and printed dimensions. Evidence quality varies by sheet. See the
-[illustrated comparison](validation/groundwork-bridge-reliability-2026-12-27.pdf)
-or [detailed checks on unseen drawings](validation/bridge-review.md).
+[latest checks on unseen drawings](validation/bridge-sheets.md)
+or [earlier illustrated comparison](validation/groundwork-bridge-reliability-2026-12-27.pdf).
 Check each candidate against the original, even when extraction reports `ok`.
 
 ## Try both examples
@@ -48,6 +48,11 @@ You can also select one authorised PDF or single-page TIFF and click
    A code may wrap onto another line. Inspect the area outside the highlight.
 2. Match the current revision cell to the revision history and owner’s
    register. Check supersession, approval and unticked status options by eye.
+   Choose **Locate on sheet** to inspect the edges of the highlighted cell.
+   If OCR reads digits alone, check for a missing letter. On a
+   [Lower Thames Crossing sheet](validation/bridge-sheets.md#where-the-mistakes-occurred)
+   OCR returned `02` for `P02`. Groundwork flags this risk without adding
+   a guessed prefix.
 3. Check the endpoints, units, detail and measurement basis. A vehicle
    width, a pipe diameter and a foundation width can share one sheet.
    **Download dimensions CSV** re-reads that file locally. Each row includes
@@ -96,8 +101,11 @@ For a faded microfilm example, try page 227 of the
 [River Coquet report](validation/bridge-review.md#river-coquet).
 Look for the **AS CONSTRUCTED** mark and compare the suffix on
 `534/C/71ZA` with the original. The print suggests three thicknesses
-(50, 40 and 60 mm) and a 175 mm kerb height. Follow the leaders to
-their details before using them. The revision remains open.
+(50, 40 and 60 mm) and a 175 mm kerb height. The revised reader found
+all four numbers. The box for 175 mm missed the reference point by
+one thousandth of the sheet width beyond the allowed margin. Only the
+three thicknesses earned credit. Follow the leaders to their details
+before using them. The revision remains open.
 
 Single-page inspection accepts unencrypted PDFs up to 48 MiB and 500 pages if the
 isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the

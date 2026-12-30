@@ -1,5 +1,8 @@
 # Reproducing the bridge drawing checks
 
+For the later National Highways trials and the current reader, use the
+[new drawing study protocol](bridge-sheet-protocol.md).
+
 [Findings](bridge-review.md) · [Try Eighton Lodge](../ASSET_ASSURANCE.md#check-a-bridge-report) · [Scoring rules](scan-protocol.md#what-counts)
 
 ## Check the results without the drawings

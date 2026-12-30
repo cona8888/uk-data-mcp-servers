@@ -307,29 +307,36 @@ def audit_rows(rows, review):
     return p.verify_figure_review(rows, review)
 
 
-def width_warnings(actual, expected):
+def width_warnings(actual, expected, *, record_link_failure=False):
     """Require the same decisions and challenges. Report extra warnings on the scanned input."""
     baseline = expected["tests"]["original_as_issued"]
     measured = actual["tests"]["original_as_issued"]
     before = Counter(baseline["queries"])
     after = Counter(measured["queries"])
+    # An attachment can fail its own check and break the return's survey
+    # link. Only the paired diagnostic may report this specific regression.
+    # Preserve both warnings in the receipt. No decision or edit may change.
+    link = record_link_failure and after == before + Counter(["evidence_mismatch", "survey_link"])
     full = dict(expected["tests"], original_as_issued={**baseline, "queries": measured["queries"]})
     require(
         actual == {**expected, "tests": full}
         and before <= after
-        and set(after)
-        <= {
-            "document_mismatch",
-            "measurement_unresolved",
-            "evidence_mismatch",
-            "revision_mismatch",
-        },
+        and (
+            link
+            or set(after)
+            <= {
+                "document_mismatch",
+                "measurement_unresolved",
+                "evidence_mismatch",
+                "revision_mismatch",
+            }
+        ),
         "Changed width decision, challenge or transcribed control",
     )
     return dict(after - before)
 
 
-def owner(control):
+def owner(control, *, record_link_failure=False):
     """Preserve all 43 decisions, check all 64 substitutions and count changed warnings."""
     previous = p.receipt("public-highways-scan", p.FINAL)
     expected = p.receipt("width-scan", p.FINAL)
@@ -337,7 +344,9 @@ def owner(control):
     report = control["national"]
     data = report["rows"]
     require(set(control) == {"national", "width", "large"}, "Missing owner check")
-    width_extra = width_warnings(control["width"], expected)
+    width_extra = width_warnings(
+        control["width"], expected, record_link_failure=record_link_failure
+    )
     require(
         report == {**previous, "rows": data}
         and data.keys() == previous["rows"].keys()

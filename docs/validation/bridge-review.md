@@ -1,5 +1,8 @@
 # Reading historical bridge drawings with Groundwork
 
+This is the earlier study. See the [latest results on new drawings](bridge-sheets.md)
+for the revised reader and a separate comparison by input format.
+
 **Use the reader to find a detail, then check it on the original.**
 On 74 previously unused UK drawings, the revised reader found **96 of
 262** selected dimensions, up from **2**. All 96 matches came from PDF

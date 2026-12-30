@@ -90,6 +90,8 @@
       <option value="scan">No PDF text</option>
       <option value="text">Some PDF text</option>
       <option value="scanned">Identified scans, including embedded scans</option>
+      <option value="converted">Oversized pages supplied as TIFF</option>
+      <option value="pdfInput">PDF input</option>
       <option value="highways">National Highways</option>
       <option value="fresh">Previously unused files</option>
       <option value="independent">No known overlap</option>
@@ -109,6 +111,9 @@
     <label>Show in list<select id="filter">
       <option value="all">All results</option>
       <option value="gained">New correct title pairs</option>
+      <option value="pairLoss">Previously correct title pairs lost</option>
+      <option value="idLoss">Previously correct drawing numbers lost</option>
+      <option value="revisionMiss">Missed or wrong revisions</option>
       <option value="wrong">Wrong title fields</option>
       <option value="status">Missed as-built wording</option>
       <option value="lost">Newly missed wording</option>
@@ -117,6 +122,9 @@
       <option value="hint">Stamp hints only</option>
       <option value="dimension">Returned dimensions</option>
       <option value="miss">Missed dimensions</option>
+      <option value="figureWrong">Failed value or feature match</option>
+      <option value="labelNeeded">Right value, missing feature</option>
+      <option value="valueWrong">Different numeric value at target</option>
       <option value="stop">Either reader stopped</option>
       <option value="timeLimit">OCR or document time limit</option>
       <option value="guard">Raster or rendering limit</option>
@@ -124,6 +132,7 @@
       <option value="figureGain">New correct dimensions</option>
       <option value="figureLoss">Previously correct dimensions lost</option>
       <option value="figureCheck">Figure review exceptions</option>
+      <option value="excluded">Excluded positions to check</option>
       <option value="unassigned">Figure needs a feature label</option>
       <option value="history">Revision history hints</option>
     </select></label>
@@ -158,6 +167,7 @@ const words = {
 };
 const selected = (sheet, scope) => ({
   all:true, scan:!sheet.text, scanned:!!sheet.scanned, text:sheet.text, highways:sheet.highways,
+  converted:!!sheet.converted, pdfInput:sheet.format==="PDF" && !sheet.converted,
   fresh:!sheet.prior, independent:!sheet.prior && !sheet.overlap,
   marked:sheet.stamp, targets:sheet.targets.length > 0
 })[scope];
@@ -167,14 +177,21 @@ const match = (sheet, run, focus) => {
   const a = run.before, b = run.after;
   return ({
     all:true, gained:b.score.pair==="correct" && a.score.pair!=="correct",
+    pairLoss:a.score.pair==="correct" && b.score.pair!=="correct",
+    idLoss:a.score.drawing_id==="correct" && b.score.drawing_id!=="correct",
+    revisionMiss:["unresolved","wrong","spurious"].includes(b.score.revision),
     wrong:!sheet.figureOnly && (off(b.score.drawing_id) || off(b.score.revision)),
     status:sheet.positive && b.score.as_built!=="correct",
     lost:a.score.as_built==="correct" && b.score.as_built!=="correct",
     false:!sheet.figureOnly && b.score.as_built==="spurious", stamp:sheet.stamp && !b.stamp, hint:b.hint,
     dimension:run.figures.length>0, miss:b.targets.some(t=>t!=="correct"),
+    figureWrong:b.targets.includes("wrong"),
+    labelNeeded:b.nearby?.includes("needs_label"),
+    valueWrong:b.nearby?.includes("wrong_value"),
     figureGain:b.targets.some((t,i)=>t==="correct" && a.targets[i]!=="correct"),
     figureLoss:a.targets.some((t,i)=>t==="correct" && b.targets[i]!=="correct"),
     figureCheck:Object.keys(run.exceptions||{}).length>0,
+    excluded:!!sheet.exclusions?.length,
     unassigned:run.figures.some(f=>f.kind==="unassigned"),
     timeLimit:b.issues.some(issue=>["ocr_time_limit","document_time_limit"].includes(issue)),
     guard:b.issues.some(issue=>["check_render_limit","pdf_raster_limit","tiff_raster_limit"].includes(issue)),
@@ -199,12 +216,17 @@ function summary(rows, kind, side) {
   return {
     pair:[good(pair.map(r=>r.score.pair)),pair.length],
     ids:[good(runs.map(r=>r.score.drawing_id)),runs.filter(r=>eligible(r.score.drawing_id)).length],
+    revisions:[good(runs.map(r=>r.score.revision)),runs.filter(r=>eligible(r.score.revision)).length],
     wording:[good(runs.map(r=>r.score.as_built)),rows.filter(x=>x.positive).length],
     stamps:[runs.filter(r=>r.stamp).length,rows.filter(x=>x.stamp).length],
     dimensions:[good(dimensions),dimensions.length],
     wrong:full.filter(r=>r.score.pair==="wrong").length,
     complete:full.length,
     wrongIds:runs.filter(r=>off(r.score.drawing_id)).length,
+    wrongRevisions:runs.filter(r=>off(r.score.revision)).length,
+    wrongFigures:dimensions.filter(t=>t==="wrong").length,
+    missingLabels:runs.flatMap(r=>r.nearby||[]).filter(t=>t==="needs_label").length,
+    wrongValues:runs.flatMap(r=>r.nearby||[]).filter(t=>t==="wrong_value").length,
     limits:runs.filter(r=>r.issues.some(i=>["ocr_time_limit","document_time_limit"].includes(i))).length,
     falseCalls:runs.filter(r=>r.score.as_built==="spurious").length,
     negatives:rows.filter(x=>!x.positive).length,
@@ -272,6 +294,8 @@ function details(s, run, kind) {
   note.append(source,el("p",s.key+" · "+src(s)+(s.prior?" · Earlier file":" · New file"),"muted"));
   if (!s.figureOnly) note.append(el("p",s.positive?"Reference includes record wording.":"Reference contains no qualifying record wording."));
   if (s.note) note.append(el("p",s.note));
+  if (s.exclusions?.length) note.append(el("h3","Excluded from dimension totals"),bulletList(
+    s.exclusions.map(e=>e.reason.replaceAll("_"," ")+" · "+position(e.centre))));
   if (s.converted) note.append(el("p","Both readers used one monochrome TIFF prepared from the oversized PDF page. No second copy was scored.","warning"));
   if (s.dispute) note.append(el("p",s.dispute,"warning"));
   if (s.history) note.append(el("p","An amendment row can describe earlier work. A hint does not establish the current issue."));
@@ -285,9 +309,15 @@ function details(s, run, kind) {
   cols.append(compareTable(s,run),note);
   detail.append(cols);
   if (s.targets.length) {
+    const explain = (r,i) => {
+      const label=words[r.targets[i]];
+      if (r.targets[i]!=="wrong") return label;
+      return ({needs_label:"Value matches, feature missing",different_kind:"Value matches, feature differs",
+        wrong_value:"Different number",ambiguous:"Failed match, nearby readings overlap"})[r.nearby?.[i]] || label;
+    };
     detail.append(el("h3","Selected figures on original · before → after"),
       bulletList(s.targets.map((t,i)=>measure(t)+" · "+position(t.centre)+" · "+
-        words[run.before.targets[i]]+" → "+words[b.targets[i]])));
+        explain(run.before,i)+" → "+explain(b,i))));
   }
   function readings(title, figures, outside, exceptions) {
     if (!figures?.length) return;
@@ -328,7 +358,11 @@ function entry(s, kind) {
     cell("Extraction",r.stopped?"Stopped":"Returned",r.stopped);
     cell("Limits",r.issues.some(v=>v.includes("limit"))?"Check":"None");
   } else {
-    cell("Title pair",pair,off(r.score.pair));
+    if (!r.score.pair && eligible(r.score.revision)) {
+      cell("Revision",words[r.score.revision],off(r.score.revision));
+    } else {
+      cell("Title pair",pair,off(r.score.pair));
+    }
     cell("As-built",r.stopped?"Stopped":words[r.score.as_built],off(r.score.as_built) || r.stopped);
     cell("Stamp",s.stamp?flag(r):"No target");
   }
@@ -355,17 +389,43 @@ function show() {
   if (!data[sample].some(s=>s.runs[copy.value])) copy.value = "original";
   const kind = copy.value;
   const candidates = data[sample].filter(s=>s.runs[kind]), choice = get("scope");
-  for (const o of choice.options) o.disabled = !candidates.some(s=>selected(s,o.value));
-  if (!candidates.some(s=>selected(s,choice.value))) choice.value = "all";
+  for (const o of choice.options) {
+    const working=kind==="original" || !["converted","pdfInput"].includes(o.value);
+    o.disabled = !working || !candidates.some(s=>selected(s,o.value));
+    if (o.disabled && choice.value===o.value) choice.value="all";
+  }
   const rows = candidates.filter(s=>selected(s,choice.value));
+  const filter=get("filter");
+  for (const option of filter.options) {
+    if (["labelNeeded","valueWrong"].includes(option.value)) {
+      option.disabled=!candidates.some(s=>s.runs[kind].after.nearby);
+      if (option.disabled && filter.value===option.value) filter.value="all";
+    }
+  }
   const a = summary(rows,kind,"before"), b = summary(rows,kind,"after");
   get("total").textContent = plural(rows.length,"sheet")+" from "+plural(new Set(rows.map(s=>s.file)).size,"file");
   get("basis").textContent = (candidates[0].basis || notes[sample])+(kind==="original"?"":" These TIFF copies have no text layer. The source filter describes the original.");
+  const converted=rows.filter(s=>s.converted).length;
+  if (converted && kind==="original") {
+    get("basis").textContent+=" Both readers received monochrome TIFFs for "+plural(converted,"oversized page")+". The text filter describes the source PDF.";
+  }
   const figuresOnly = rows.every(s=>s.figureOnly);
-  const titleScore = a.pair[1] || !a.ids[1] ? metric("Correct title pairs",a.pair,b.pair) :
-    metric("Drawing numbers",a.ids,b.ids);
+  const titleScore = a.pair[1] ? metric("Correct title pairs",a.pair,b.pair) :
+    a.ids[1] ? metric("Drawing numbers",a.ids,b.ids) : metric("Correct revisions",a.revisions,b.revisions);
   get("counts").replaceChildren(titleScore,metric("As-built wording",a.wording,b.wording),
     metric("Stamps located",a.stamps,b.stamps),metric("Exact figures",a.dimensions,b.dimensions));
+  if (candidates[0].study && !a.wording[1] && !a.stamps[1] && (a.pair[1] || a.revisions[1])) {
+    const runsFor=side=>rows.map(s=>s.runs[kind][side]);
+    const safe=side=>[runsFor(side).filter(r=>!r.stopped && r.score.as_built==="negative").length,rows.length];
+    const blanks=side=>[runsFor(side).filter(r=>!r.stopped && r.score.drawing_id==="blank").length,rows.length];
+    const tiles=[titleScore];
+    if (a.ids[1] && a.pair[1]) tiles.push(metric("Drawing numbers",a.ids,b.ids));
+    if (!a.ids[1]) tiles.push(metric("ID left blank",blanks("before"),blanks("after")));
+    if (a.revisions[1] && (a.pair[1] || a.ids[1])) tiles.push(metric("Correct revisions",a.revisions,b.revisions));
+    if (tiles.length<3 || !a.dimensions[1]) tiles.push(metric("No false as-built call",safe("before"),safe("after")));
+    if (a.dimensions[1]) tiles.push(metric("Exact figures",a.dimensions,b.dimensions));
+    get("counts").replaceChildren(...tiles);
+  }
   if (figuresOnly) {
     const at = side=>rows.flatMap(s=>s.targets.map((t,i)=>[t,s.runs[kind][side].targets[i]]))
       .filter(([t])=>t.kind!=="unassigned").map(([,score])=>score);
@@ -380,6 +440,11 @@ function show() {
   const info = (label,x)=>label+(figuresOnly?"":" · "+(x.complete?x.wrong+" of "+x.complete+" complete pairs wrong":"No complete pairs")+
     " · "+(x.negatives?x.falseCalls+" false as-built calls on "+x.negatives+" negatives":"No negative controls"))+
     (!figuresOnly && x.ids[1]?" · Drawing numbers "+x.ids[0]+" / "+x.ids[1]+" correct, "+x.wrongIds+" wrong or unexpected":"")+
+    (!figuresOnly && !x.ids[1] && x.wrongIds?" · Unexpected drawing numbers "+x.wrongIds:"")+
+    (!figuresOnly && x.revisions[1]?" · Revisions "+x.revisions[0]+" / "+x.revisions[1]+" correct, "+x.wrongRevisions+" wrong or unexpected":"")+
+    (x.dimensions[1]?" · "+x.wrongFigures+" failed value or feature matches":"")+
+    (x.missingLabels?" · Right number without feature "+x.missingLabels:"")+
+    (x.wrongValues?" · Different number at a unique location "+x.wrongValues:"")+
     " · "+plural(x.stops,"extraction stop")+" · "+plural(x.assurance,"assurance stop")+
     (x.limits?" · "+plural(x.limits,"page")+" with time limits":"");
   get("errors").replaceChildren(el("p",info("Before",a),"muted"),el("p",info("After",b),"muted"));

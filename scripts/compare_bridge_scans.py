@@ -314,33 +314,40 @@ def totals(rows):
     return result
 
 
+def nearby_reasons(readings, targets):
+    """Explain a point only when it has a unique reading and vice versa.
+
+    These diagnostic codes never replace the scored result. Two nearby
+    points can compete for the same reading in the strict location test.
+    """
+    options = [
+        [i for i, f in enumerate(readings) if scan.contains(f["bbox"], target["centre"])]
+        for target in targets
+    ]
+    uses = Counter(i for hits in options for i in hits)
+    for hits, target in zip(options, targets, strict=True):
+        if not hits:
+            yield "missing"
+        elif len(hits) > 1 or uses[hits[0]] > 1:
+            yield "ambiguous"
+        else:
+            item = readings[hits[0]]
+            if item["value_mm"] != target["value_mm"]:
+                yield "wrong_value"
+            elif item["kind"] == target["kind"]:
+                yield "same_kind"
+            elif item["kind"] == "unassigned":
+                yield "needs_label"
+            else:
+                yield "different_kind"
+
+
 def location_checks(rows, refs):
     """Check how much the type requirement and the three-unit margin affect the result."""
-    no_margin = previous.centre_check(rows, refs)
     figures = Counter()
     for k, row in rows.items():
-        readings = row["readings"]
-        options = [
-            [i for i, f in enumerate(readings) if scan.contains(f["bbox"], target["centre"])]
-            for target in refs[k]["dimensions"]
-        ]
-        uses = Counter(i for hits in options for i in hits)
-        for hits, target in zip(options, refs[k]["dimensions"], strict=True):
-            if not hits:
-                figures["missing"] += 1
-            elif len(hits) > 1 or uses[hits[0]] > 1:
-                figures["ambiguous"] += 1
-            else:
-                item = readings[hits[0]]
-                if item["value_mm"] != target["value_mm"]:
-                    figures["wrong_value"] += 1
-                elif item["kind"] == target["kind"]:
-                    figures["same_kind"] += 1
-                elif item["kind"] == "unassigned":
-                    figures["needs_label"] += 1
-                else:
-                    figures["different_kind"] += 1
-    return {"no_margin": no_margin, "unique_nearby": dict(figures)}
+        figures.update(nearby_reasons(row["readings"], refs[k]["dimensions"]))
+    return {"no_margin": previous.centre_check(rows, refs), "unique_nearby": dict(figures)}
 
 
 def metrics(a, b, refs, *, checked_points=False):

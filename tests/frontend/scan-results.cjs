@@ -39,6 +39,7 @@ function check(count, text) {
   if (text) assert.ok(nodes.counts.textContent.includes(text),text);
 }
 const bridges = nodes.sample.value==="structures";
+const sheets = nodes.sample.value==="prospective";
 const latest = nodes.sample.options.some(o=>o.value==="reserve");
 if (nodes.reader) {
   check(32);
@@ -136,7 +137,76 @@ if (nodes.reader) {
   assert.ok(nodes.copy.options.find(o=>o.value==="degraded").disabled);
   change("reader","archive");
 }
-if (latest) {
+if (sheets) {
+  check(92,"8 / 13");
+  assert.match(nodes.counts.textContent,/Correct revisions/);
+  assert.match(nodes.basis.textContent,/13 selected figures/);
+  change("scope","converted");
+  check(7,"0 / 7");
+  assert.match(nodes.errors.textContent,/Revisions 0 \/ 7 correct, 6 wrong/);
+  change("filter","wrong");
+  check(6);
+  change("filter","all");
+  change("scope","pdfInput");
+  check(85,"84 / 85");
+  change("scope","targets");
+  check(10);
+  change("scope","all");
+  change("sample","figures303");
+  check(38,"38 / 38");
+  assert.match(nodes.counts.textContent,/ID left blank/);
+  assert.match(nodes.counts.textContent,/Correct revisions.*0 \/ 38/);
+  change("filter","revisionMiss");
+  check(38);
+  change("filter","all");
+  change("sample","a83");
+  check(23,"14 / 89");
+  const totals=nodes.counts.textContent;
+  assert.match(nodes.errors.textContent,/Right number without feature 26/);
+  change("filter","labelNeeded");
+  check(14);
+  const record=nodes.rows.children[0];
+  record.open=true;
+  record.handlers.toggle();
+  assert.match(record.textContent,/Value matches, feature missing/);
+  change("filter","valueWrong");
+  check(0);
+  assert.equal(nodes.counts.textContent,totals);
+  change("filter","all");
+  change("sample","regional");
+  check(24,"37 / 146");
+  change("filter","excluded");
+  check(2);
+  const unit=nodes.rows.children[0];
+  unit.open=true;
+  unit.handlers.toggle();
+  assert.match(unit.textContent,/Excluded from dimension totals.*unit conflict/);
+  change("filter","all");
+  change("sample","roads");
+  check(102);
+  if (nodes.sample.options.some(o=>o.value==="coquet")) {
+    change("sample","coquet");
+    check(18,"18 / 18");
+    assert.match(nodes.counts.textContent,/15 \/ 18.*18 \/ 18/);
+    change("filter","miss");
+    assert.match(nodes.shown.textContent,/of 18 sheets/);
+    change("filter","all");
+    change("copy","degraded");
+    check(18,"18 / 18");
+    change("sample","prospective");
+    assert.equal(nodes.copy.value,"original");
+    change("sample","highways");
+    check(16);
+  } else {
+    change("sample","thames");
+    check(116,"193 / 247");
+    change("filter","pairLoss");
+    check(2);
+    change("filter","idLoss");
+    check(6);
+    change("filter","all");
+  }
+} else if (latest) {
   check(32);
   assert.match(nodes.errors.textContent,/Revision history hints 20 \/ 20/);
   change("sample","highways");
@@ -293,12 +363,16 @@ for (const sample of nodes.sample.options) {
       dispute ||= content.includes("The locked reference reads 0");
       assert.ok(!/undefined|NaN|[Oo]bject Object/.test(content));
     }
-    for(const f of nodes.filter.options) change("filter",f.value);
+    for(const f of nodes.filter.options) if (!f.disabled) change("filter",f.value);
     change("filter","all");
   }
 }
 }
-if (bridges) {
+if (sheets) {
+  assert.ok(earlier);
+  assert.match(html,/Previous version 4ce27e6/);
+  assert.doesNotMatch(html,/scan-protocol\.md|aa021b4|67caa30/);
+} else if (bridges) {
   assert.ok(earlier && dispute);
   assert.match(html,nodes.reader?/Reader 4ce27e6 · Previous 3250815 · Earlier 1814e4f · Archive ad161d8/:latest?/Reader ad161d8/:/Reader 21d4b23/);
   assert.doesNotMatch(html,/scan-protocol\.md|aa021b4/);

@@ -60,6 +60,41 @@ def test_public_results_filters_and_sheet_details(tmp_path):
     subprocess.run([node, str(check), str(output)], check=True, timeout=25)
 
 
+def test_first_test_viewer_checks_each_round_and_publisher_link(tmp_path):
+    from scripts import bridge_sheet_results as page
+
+    document = page.render(first=True)
+    assert document.count("</script>") == 2
+    assert "<img" not in document and "preview_png" not in document and "innerHTML" not in document
+    assert "bridge-sheet-protocol.md" in document
+    data = json.loads(document.split('id="data">')[1].split("</script>")[0])
+    assert len(data["prospective"]) == 92
+    assert len(data["links"]) == 21
+    assert len(data["regional"]) == 24
+    assert "coquet" not in data
+    for _, _, initial, groups in page.ROUNDS:
+        for key, _, cases, _ in groups:
+            version = page.short_version("sheets" if key == "early" else initial)
+            expected = {
+                f"{file}@{number}": f"{source['url']}#page={number}"
+                for case in cases
+                for file, source in page.sheets.manifest(case)["files"].items()
+                for number in source["pages"]
+            }
+            assert len(data[key]) == len(expected)
+            assert {row["key"]: row["url"] for row in data[key]} == expected
+            assert all(
+                row["basis"].startswith("First test") and version in row["basis"]
+                for row in data[key]
+            )
+    node = shutil.which("node")
+    if node:
+        output = tmp_path / "first.html"
+        output.write_text(document, encoding="utf-8")
+        check = Path(__file__).parent / "frontend" / "scan-results.cjs"
+        subprocess.run([node, str(check), str(output)], check=True, timeout=60)
+
+
 def test_bridge_report_reconstructs_original_and_serial_results(tmp_path):
     from scripts import bridge_results as bridges
 

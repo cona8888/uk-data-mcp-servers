@@ -40,7 +40,8 @@ to compare printed values and highlight disagreements. See the
 [worked A1 example](docs/ASSET_ASSURANCE.md#check-a-bridge-report)
 or [check several pages in sequence](docs/ASSET_ASSURANCE.md#check-several-pages-in-sequence).
 Groundwork never measures from scale.
-See [what the reader found and missed on public drawings](docs/validation/bridge-review.md).
+See [what the reader found and missed on 92 new National Highways sheets](docs/validation/bridge-sheets.md)
+or [compare individual sheets offline](docs/validation/bridge-sheet-protocol.md#start-with-the-saved-evidence).
 
 ## What you can do
 

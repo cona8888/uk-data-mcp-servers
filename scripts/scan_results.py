@@ -133,6 +133,9 @@ def render(
     *,
     titles=None,
     bridge_reader=None,
+    baseline="67caa30",
+    guide="bridge-protocol.md",
+    report="bridge-review.md",
     archive=None,
     archive_titles=None,
     archive_reader=None,
@@ -191,13 +194,18 @@ def render(
             for k, v in titles.items()
         )
         template = template[:first] + options + template[last:]
-        template = template.replace("scan-protocol.md", "bridge-protocol.md")
-        template = template.replace("scan-review.md", "bridge-review.md")
+        template = template.replace("scan-protocol.md", html.escape(guide))
+        template = template.replace("scan-review.md", html.escape(report))
         template = template.replace("Previously unused files", "New files for this study")
         template = template.replace("No known overlap", "No known scheme overlap")
         template = template.replace(
             "Previous version ea73a96 · Reader aa021b4",
-            ("Previous version 67caa30 · Reader " + html.escape(bridge_reader))
+            (
+                "Previous version "
+                + html.escape(baseline)
+                + " · Reader "
+                + html.escape(bridge_reader)
+            )
             if bridge_reader
             else "Previous version 67caa30 · Reader 21d4b23 · Trial af41a95",
         )

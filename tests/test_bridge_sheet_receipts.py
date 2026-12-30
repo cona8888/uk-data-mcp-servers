@@ -2,10 +2,96 @@
 
 import gzip
 import json
+from copy import deepcopy
 
 import pytest
 
 from scripts import compare_bridge_sheets as report
+
+
+def test_nearby_readings_say_why_a_location_failed():
+    figure = {"bbox": [10, 10, 20, 20], "kind": "width", "value_mm": "800"}
+    ref = {"centre": [12, 12], "kind": "width", "value_mm": "800"}
+    explain = report.c.nearby_reasons
+    assert list(explain([figure], [ref])) == ["same_kind"]
+    assert list(explain([figure], [ref, ref])) == ["ambiguous", "ambiguous"]
+    assert list(explain([figure, figure], [ref])) == ["ambiguous"]
+    assert list(explain([], [ref])) == ["missing"]
+    assert list(explain([dict(figure, kind="unassigned")], [ref])) == ["needs_label"]
+    assert list(explain([dict(figure, kind="height")], [ref])) == ["different_kind"]
+    assert list(explain([dict(figure, value_mm="80")], [ref])) == ["wrong_value"]
+
+
+def test_regional_units_are_separate_from_highway_results():
+    result = report.compute("regional")
+    report_data = result["comparisons"]["overprints"]["regional"]
+    assert (report_data["sheets"], report_data["targets"]) == (24, 146)
+    assert [v["dimensions"]["correct"] for v in report_data["observations"]] == [33, 37]
+    assert report_data["by_file"]["lockregional/civil10"]["correct"] == [0, 0]
+    assert result["readings"]["overprints"]["lockregional"]["off_panel"] == 9
+    for checks in result["exclusions"].values():
+        assert checks == {"unit_conflict": {"positions": 6, "flagged": []}}
+    point = {"centre": [4, 3], "reason": "unit_conflict"}
+    dummy = {"page": {"readings": [{"bbox": [1, 1, 10, 9]}]}}
+    assert report.exclusion_checks(dummy, {"page": {"exclusions": [point]}}) == {
+        "unit_conflict": {"positions": 1, "flagged": [["page", 0]]}
+    }
+
+
+def test_first_release_drawings_and_controls_stay_distinct():
+    groups = report.compute("prospective")["comparisons"]["overprints"]
+    road = groups["highways"]
+    assert (road["sheets"], road["target_pages"], road["targets"]) == (92, 10, 13)
+    assert [road["pair"][k] for k in ("before", "after", "lost")] == [80, 84, 0]
+    # A wrong revision can sit beside a blank number. Distinguish wrong
+    # fields from wrong pairs where both cells were filled.
+    assert road["revision"]["wrong"] == [5, 6]
+    assert [r["complete_pairs"] for r in road["observations"]] == [83, 90]
+    assert [r["complete_wrong_pairs"] for r in road["observations"]] == [3, 6]
+    pdf, converted = (road["strata"][k] for k in ("pdf", "converted"))
+    assert (pdf["sheets"], pdf["revision"]["after"], pdf["pair"]["after"]) == (85, 85, 84)
+    assert converted["revision"]["wrong"] == [5, 6]
+    assert converted["pair"]["after"] == converted["revision"]["after"] == 0
+    assert converted["sheets"] == converted["drawing_id"]["after"] == 7
+    assert [c["time_limited"] for c in road["calls"]] == [0, 4]
+    assert [c["challenged"] for c in road["calls"]] == [92, 92]
+    assert [r["dimensions"].get("correct", 0) for r in road["observations"]] == [0, 8]
+    assert road["as_built"]["eligible"] == 0
+    assert road["as_built"]["spurious"] == [0, 0]
+    assert groups["links"]["pair"]["after"] == 20
+    assert groups["profile_titles"]["targets"] == 0
+    a303 = groups["application_figures"]
+    assert a303["drawing_id"]["eligible"] == 0
+    assert a303["revision"]["eligible"] == 38
+    assert a303["revision"]["after"] == 0
+    assert a303["observations"][1]["dimensions"] == {"correct": 4, "unresolved": 8}
+    a83 = groups["transport_scotland"]["observations"][1]
+    assert a83["dimensions"] == {"correct": 14, "wrong": 26, "unresolved": 49}
+    assert a83["unique_nearby"] == {"same_kind": 14, "needs_label": 26, "missing": 49}
+
+
+def test_log_link_failure_without_relaxing_the_owner_decision():
+    expected = report.p.receipt("width-scan", report.p.FINAL)
+    changed = deepcopy(expected)
+    test = changed["tests"]["original_as_issued"]
+    test["queries"].append("survey_link")
+    with pytest.raises(ValueError):
+        report.u.width_warnings(changed, expected, record_link_failure=True)
+    test["queries"].append("evidence_mismatch")
+    with pytest.raises(ValueError):
+        report.u.width_warnings(changed, expected)
+    assert report.u.width_warnings(changed, expected, record_link_failure=True) == {
+        "evidence_mismatch": 1,
+        "survey_link": 1,
+    }
+    for field, value in [("register_updated", True), ("decision", "owner_review"), ("delta_mm", 0)]:
+        bad = deepcopy(changed)
+        bad["tests"]["original_as_issued"][field] = value
+        with pytest.raises(ValueError):
+            report.u.width_warnings(bad, expected, record_link_failure=True)
+    test["queries"].remove("measurement_unresolved")
+    with pytest.raises(ValueError):
+        report.u.width_warnings(changed, expected, record_link_failure=True)
 
 
 def test_fresh_widths_and_title_revisions_before_further_tuning():

@@ -1,0 +1,255 @@
+# Reproducing the Groundwork drawing study
+
+[Results](bridge-sheets.md) · [Check a drawing](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
+[Earlier benchmark](bridge-protocol.md) · [Scoring definitions](scan-protocol.md#what-counts)
+
+## Start with the saved evidence
+
+Use the current checkout with Python 3.11 or newer. From the repository root, run
+
+```sh
+python -m pip install .
+python scripts/compare_bridge_sheets.py --study prospective
+python scripts/compare_bridge_sheets.py --study regional
+python scripts/bridge_sheet_results.py --first --out output/first-tests.html
+```
+
+After installation the commands run offline without OCR. Open
+`output/first-tests.html` in a browser. The viewer checks the saved
+receipts before displaying a result. No original page images or private
+files are embedded. Only the links to the publishers and this guide
+require an internet connection.
+
+1. Choose **National Highways**. Select **Selected dimensions** under
+   **Source sheets** to see the ten pages with selected points. Expand an
+   entry and compare the before and after positions with the publisher’s PDF.
+2. Switch to **Oversized pages supplied as TIFF**. Choose **Wrong title fields**
+   under **Show in list**. Six of the seven revisions need particular
+   attention. Switch back to **All results** and **All sheets**.
+3. Choose **Transport Scotland · A83**. Filter for **Right value, missing
+   feature**. Expand one of the 14 pages to see the difference between a
+   value-only suggestion and a labelled span or width.
+4. Choose **Four other UK projects** and **Excluded positions to check**.
+   Two sheets have conflicting unit evidence. A point shown here is
+   excluded from the accuracy totals.
+
+The set, input and source selectors change the denominators. The list
+filter hides rows only. Positions are given from the top left of the
+displayed page. Enter the original **PDF** page number, counting the cover.
+Some publisher links open at the beginning or download a file.
+
+## Which results can be compared?
+
+All rows use the [previous reader](https://github.com/cona8888/uk-data-mcp-servers/tree/4ce27e6f24c7f517313db627ae854c059b5b951e)
+(`microfilm`) as the baseline. The [current reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
+is `overprints`. It was frozen before selecting the last 153 sheets and the
+24 further regional sheets. Earlier rounds used the reader identified
+below. The first pass after locking a sample is kept even where a later
+reader recovered many more fields.
+
+| Study name | First reader used against baseline | Cases and scope |
+|---|---|---|
+| [first](bridge-sheets/first.json) | `sheets` on 77, then `sections` on 100 | First UK 77, next UK 100. Separate M25, railway and overseas controls plus Coquet copies. |
+| [follow](bridge-sheets/follow.json) | `profiles` | `locklong lockroad lockroute` cover 132 scheme drawings. Nine other UK sheets in `lockcivil`. |
+| [transfer](bridge-sheets/transfer.json) | `spans` | `lockcrossing locktitle` cover 65 road drawings. Thirteen other UK details in `lockdetail`. |
+| [extra](bridge-sheets/extra.json) | `spans` | `lockstrips` covers 63 A1 width sheets. Nine separate UK status controls in `lockmark`. |
+| [unseen](bridge-sheets/unseen.json) | `corridors` | `lockeast locknorth` cover 102 A12 and A66 sheets. Five other UK controls in `lockstatus`. |
+| [heldout](bridge-sheets/heldout.json) | `carriageways` | `lockthames lockroutes locknewark` cover 116 highway sheets. Twelve further A66 profiles in `lockclearance`. |
+| [prospective](bridge-sheets/prospective.json) | `overprints` | [A19 and A66](bridge-locklinks-2026-12-30.json), [Lower Thames](bridge-lockprofiles-2026-12-30.json), [A303](bridge-lockfigures-2026-12-30.json) and [A83](bridge-lockviaduct-2026-12-30.json) |
+| [regional](bridge-sheets/regional.json) | `overprints` | [A38, Wellsway, Shifnal and Narrow Water](bridge-lockregional-2026-12-30.json) |
+
+For the 78-sheet transfer round the [labels](https://github.com/cona8888/uk-data-mcp-servers/commit/18fd9776dc59b3c58ef65bd9e2f86b48086d91a7)
+preceded a [span-label correction](https://github.com/cona8888/uk-data-mcp-servers/commit/78477258e685861323681978f509b98d37d528ed)
+made before either paired run. Treat it as a development-stage check.
+The [A1 and status checks](https://github.com/cona8888/uk-data-mcp-servers/commit/1a97a53f6a1aa504acac4bad737f846ce543c016)
+followed that correction. For the final comparison see the exact locks for
+[153 sheets](https://github.com/cona8888/uk-data-mcp-servers/commit/54440a5b6b389edca5d1beb58a75a5a76f239fda)
+and [24 more](https://github.com/cona8888/uk-data-mcp-servers/commit/a83670414044032c75b28d03b3cbd066f9fe9b42).
+
+**What unseen means here.** The reader had no scored run on that sheet in
+this study before its first trial. A reviewer inspected the public PDFs
+to identify positions and title references. The [runner](../../scripts/check_bridge_sheets.py)
+checks file, page, rendered-page and drawing-number digests against the
+earlier inventory where these exist. The M25 repeated number, historic
+railway and overseas controls and shared A303 application references
+are explicitly separated. Related schemes, common title templates,
+parallel editions and repeated details remain. In particular some A66
+issues show similar views. The same reviewer selected the examples and
+checked the results. This is a convenience sample without independent
+adjudication or a random sample of assets.
+
+## What earns credit?
+
+* **Drawing number and revision.** Each must match the locked reference
+  exactly, including letters, separators and leading zeros. A pair
+  requires both on one sheet. Blank reference fields are excluded and
+  unexpected values counted separately. A wrong field with its companion
+  missing is an error on the eligible sheet. The separate complete-pair
+  error rate considers only sheets on which both values were supplied.
+  The score files retain grades, evidence methods and reference digests.
+  Checking a disputed transcription needs the original and a new run.
+* **Status.** Score visible record wording separately from finding the
+  stamp at its reference location. A hint, tick-box option or revision
+  history pointer alone earns no stamp credit. Check qualifications and
+  whether the mark applies to the issue being used. A negative control
+  tests false calls and cannot establish the ability to detect a stamp.
+* **Dimensions.** A selected point needs one available nearby box, the
+  exact millimetre value and its reference feature. An unassigned reading
+  can match only a point deliberately labelled unassigned. Missing,
+  ambiguous and wrong matches all stay in the denominator. No dimensions
+  are taken from scale. The field manifest records inclusions and exclusions
+  per page. Identical numbers at different printed locations are distinct
+  observations. A second plot of the same figure in the same place counts once.
+* **Location.** References and boxes use thousandths of page width and
+  height, measured from the top left. The fixed margin is three units per
+  axis. Match in reference order and consume a unique nearby reading
+  once. Multiple candidates with an exact match are ambiguous. With none
+  exact the result is wrong. The separate `unique_nearby` check requires
+  a one-to-one match in both directions and explains missing labels,
+  alternate features and number errors. `no_margin` drops the positional
+  allowance and also uses mutually unique matches. Neither changes a grade.
+* **Review of returned figures.** The support check includes extra
+  readings outside the chosen points. It asks whether the print supports
+  the number, unit, location and level of description returned. A genuine
+  unassigned number can pass this check and fail the target test. A
+  nearby correct number still needs a feature label. A reading of a map
+  level can fail as an engineering dimension even if the digits are right.
+  Every reading in the new sets is checked against the annotations or the
+  source, reusing identical checks for identical input and reading digests.
+  Count these separately from review of the earlier benchmark panels.
+* **Assurance.** Each page is also substituted for an issued drawing in
+  an unrelated fictional handback. A completed check must return a
+  mismatch query, no proposed edit or register change and no technical
+  acceptance. Count an interrupted input once if either call stops.
+  A worker time warning can occur on a returned, incomplete page. Do not
+  treat it as a completed inspection of the whole sheet.
+
+## Sources and processing
+
+Use the links in the viewer or the `files` entries of each manifest.
+The Planning Inspectorate hosts National Highways and predecessor scheme
+documents. Other issuers include Transport Scotland, local authorities,
+DfI and DAERA. The [earlier protocol](bridge-protocol.md) lists the
+original archive sources and their attribution. The public files remain
+subject to the rights and conditions of their respective publishers.
+The repository licence covers the software. No permission to redistribute
+the original drawings or use them for construction is implied. The
+comparison publishes reference points, hashes and scores, without
+republishing the original files, image crops or title transcriptions.
+
+The test runner checks each source digest and isolates each selected
+page. If the resulting PDF exceeds 3 MiB, a predeclared single
+monochrome TIFF can be used instead. In the 92-sheet panel all seven
+substitutions were from Lower Thames Crossing. Two further substitutions
+occurred in the separate A303 panel. Both readers received the identical
+working bytes. A PDF with selectable text can still contain scans,
+overprinted letters, masked words or an obsolete text layer. Always
+check the visible issue.
+
+The [Coquet copies](bridge-coquet-2026-12-29.json) repeat pages 217–234
+from the [A1 ground investigation report](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000672-Environmental%20Statement%20Appendix%2011.2%20-%20Ground%20Investigation%20Report%20Part%20A.pdf#page=217).
+The original references span [15 pages](bridge-trial-2026-12-28.json)
+and [three later pages](bridge-film-2026-12-28.json). Each stress copy is
+a full-page rendering with a 4,200-pixel long side. The first is black
+and white. The second maps ink to 245 and paper to 255. The third uses
+a 0.65-pixel blur, 1.5° clockwise rotation and six levels from 230 to
+255. The scoring points rotate with the expanded sheet. These are
+repeated measurements of one contract.
+
+## Run the local MCP
+
+Use two clean virtual environments with the current scripts and one
+installed reader in each. This replay used Windows, Python 3.12.14,
+MCP 2.3.0, pypdf 7.4.2, pypdfium2 5.16.0, Pillow 12.3.0, NumPy 2.5.5,
+tesserocr 2.13.0, Tesseract 5.5.4 and tessdata-fast-eng 1.0.0.
+Native engines, PDF serialisation, CPU load and time budgets can affect
+outcomes. The runner checks the reader, support code and English model.
+
+From the checkout, use these POSIX paths, or substitute
+`..\gw-old\Scripts\python.exe` and `..\gw-new\Scripts\python.exe` on Windows.
+
+```sh
+python -m venv ../gw-old
+python -m venv ../gw-new
+../gw-old/bin/python -m pip install --only-binary=tesserocr "uk-data-mcp-servers[ocr] @ git+https://github.com/cona8888/uk-data-mcp-servers.git@4ce27e6f24c7f517313db627ae854c059b5b951e"
+../gw-new/bin/python -m pip install --only-binary=tesserocr "uk-data-mcp-servers[ocr] @ git+https://github.com/cona8888/uk-data-mcp-servers.git@86bfd5a7b4de7fcbeb855c4db3a18213689c5da9"
+```
+
+Start with the 21 A19 and A66 sheets, about 20 MiB of sources.
+The second reader reuses the verified cache. Use a fresh directory for
+each version and repeat. `--fetch` permits downloading missing publisher
+files into the ignored `data/raw` cache. Omit it for local files only.
+Downloads can be withdrawn. Investigate a failed fingerprint check before
+considering a new edition.
+
+```sh
+../gw-old/bin/python scripts/check_bridge_sheets.py locklinks --fetch --out reports/before
+../gw-new/bin/python scripts/check_bridge_sheets.py locklinks --out reports/revised
+```
+
+For the full prospective and regional checks add the remaining panels.
+Together the five cases need about 251 MiB of originals.
+
+```sh
+../gw-old/bin/python scripts/check_bridge_sheets.py lockprofiles lockfigures lockviaduct lockregional --fetch --out reports/before
+../gw-new/bin/python scripts/check_bridge_sheets.py lockprofiles lockfigures lockviaduct lockregional --out reports/revised
+```
+
+The three Coquet stresses can also be run by name with
+`coquet_mono coquet_faded coquet_degraded`. Use
+`python scripts/check_bridge_sheets.py --help` for all remaining names.
+For the earlier benchmark, run the same commands under each installed
+reader, choosing separate result folders. The short owner test is
+included in the larger suite. Use a new directory for a short test.
+
+```sh
+../gw-new/bin/python scripts/run_bridge_benchmark.py --suites owner --list --out reports/owner
+../gw-new/bin/python scripts/run_bridge_benchmark.py --suites owner --fetch --out reports/owner
+../gw-new/bin/python scripts/run_bridge_benchmark.py --suites final --fetch --out reports/all-new
+../gw-new/bin/python scripts/run_bridge_benchmark.py --suites stops --fetch --out reports/all-new
+```
+
+The full suite has 94 outputs and the historical stop diagnostic adds
+one. It can take several days and several GiB. `--resume` skips existing
+outputs. Check them with the comparator afterwards. Each output processes
+its sheets serially over the local civil MCP. The reported runs included
+multiple concurrent jobs on one Windows host. To investigate a warning,
+read the page separately and retain both attempts.
+
+## Verify a new comparison
+
+The [comparator](../../scripts/compare_bridge_sheets.py) can check the
+stored input sets, locked references, evidence eligibility, point scores,
+title-pair logic, drawing queries, audit coverage and aggregate counts.
+It cannot establish the correctness of a visual judgement, the issued
+status or the dimensions on site. A changed reader, missing panel or
+different bytes require a new experiment.
+
+The published `*.json` file for each study names the reader commits and
+the digests of the [compressed receipts](bridge-sheets/). Each archive
+holds canonical JSON with a fixed list of members. Readers can share an
+identical baseline receipt. The viewer reconstructs the scores from
+those records. No file paths from an archive are extracted.
+
+A new paired comparison needs a visual audit for that study in each
+reader folder, saved as `review.json`. Include only cases returning
+readings, and every page in those cases with at least one reading.
+The `inputs` field is `fingerprint({key: row["sha256"] for key, row in rows.items()})`
+for the complete case. Each `pages[key]` contains
+`sha256 = fingerprint(row["readings"])`, `observations = len(row["readings"])`
+and an `exceptions` object keyed by the zero-based reading index as a
+string. Use `number`, `unit`, `kind`, `location` or `unclear` for exceptions.
+An empty object asserts that the reviewer checked and supported every
+reading on that page. Use the [fingerprint function](../../scripts/compare_bridge_scans.py)
+for consistent encoding. Save the audit for each separate study before
+switching between panels.
+
+```sh
+python scripts/compare_bridge_sheets.py --study prospective --folders reports/before reports/revised --source reports/new-comparison
+python scripts/compare_bridge_sheets.py --study prospective --source reports/new-comparison
+```
+
+Use a separate output path so that new runs never replace a locked result.
+For `regional` supply the corresponding regional audits. Review the
+originals to investigate apparent disagreements. Separately record any
+correction to the reference and keep the closed trial intact.
