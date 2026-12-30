@@ -1,0 +1,1673 @@
+{
+  "files": {
+    "locked329x4": {
+      "url": "https://consultations.southglos.gov.uk/gf2.ti/f/1480802/158654981.1/PDF/-/Engineering%20drawings.pdf",
+      "bytes": 15601993,
+      "total": 18,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "kind": "drawing",
+      "sha256": "3a97919c9472ab46a8d05126f26c04b3bb5bb8cce355f5ca483ffe2d1f4acb38",
+      "text_layer": true,
+      "group": "sgc38",
+      "known_project": false
+    },
+    "locked329x1": {
+      "url": "https://www.bathnes.gov.uk/sites/default/files/Wellsway%20Bus%20Lane%202%20-%20bus%20improvements%2C%20WWC%20improvements%2C%20Wellsway.pdf",
+      "bytes": 856925,
+      "total": 2,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "6797888bac2e84d716eaa102b7f30361e188161d77337fa1e50519ad26424e9e",
+      "text_layer": true,
+      "group": "wellsway",
+      "known_project": false
+    },
+    "locked326x0": {
+      "url": "https://www.shropshire.gov.uk/media/19960/a0621-harrow-estates-plc-appendices-5-to-7.pdf",
+      "bytes": 6404063,
+      "total": 140,
+      "pages": [
+        123
+      ],
+      "kind": "drawing",
+      "sha256": "f1db4b301416849a10bf5d26eea4a45bfa2fa77e54f641f0c774a85d2cfc4b46",
+      "text_layer": true,
+      "group": "shifnal",
+      "known_project": false
+    },
+    "civil10": {
+      "url": "https://www.daera-ni.gov.uk/sites/default/files/consultations/daera/9.%20Environmental%20Statement%20Volume%203%20Part%201.PDF",
+      "bytes": 10760889,
+      "total": 23,
+      "pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "c2a1c7f2d2606057822443c5df725c2d1515efa8869bceb76bd3707851dee8f7",
+      "text_layer": true,
+      "group": "narrowwater",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked329x4@1": {
+      "drawing_id_sha256": "26d404e69021c33699da06edc67e45ca3541f421fbe2984547ccb4d1afff0b20",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1460",
+          "centre": [
+            766,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2250",
+          "centre": [
+            937,
+            636
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            696,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            725,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            902,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            781,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            822,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            862,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1360",
+          "centre": [
+            960,
+            651
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c892237365a06f5a0331b1871de831f92daecdc9f89488a10f73ae6e8693e9c0",
+      "sheet_sha256": "60a38951ee88e8692357a8457101e49a5d2c598855366510a43a51a53186a94c"
+    },
+    "locked329x4@2": {
+      "drawing_id_sha256": "da3709a573d95094d490b2e9a05a10ad34c5e459844b253b752d02c7a7e26167",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            843,
+            601
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1300",
+          "centre": [
+            742,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            779,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            809,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            854,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            896,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2230",
+          "centre": [
+            931,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            959,
+            638
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba5c74772038e8d586a9d3605d199e1b10aca818267e68a2dc7a5e0527d467b9",
+      "sheet_sha256": "844bdcacf41b47944e7041481d25453df04468b0e0e928d8ffe0e382d5eb8f90"
+    },
+    "locked329x4@3": {
+      "drawing_id_sha256": "dbba5f37581a20ced7fec2088d5cbbad75ea4894c4cc1fe589ba41535f21b69e",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            803,
+            44
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            861,
+            78
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            744,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            773,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            818,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            900,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2800",
+          "centre": [
+            958,
+            79
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1700",
+          "centre": [
+            721,
+            80
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            930,
+            80
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9184bb70300ec8ac20b5d253dde2a5e2dfb26eb17a3163b37e20a6f338897171",
+      "sheet_sha256": "25a653fbbc541164b5ac319ee369b72a20375cc92ecc91f17fe03025543811bd"
+    },
+    "locked329x4@4": {
+      "drawing_id_sha256": "eb46f7e5deaea35a8127749fef32ad508481bbfe7780d2a40958b02a629e7f60",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            779,
+            624
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9000",
+          "centre": [
+            647,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            871,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            900,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4700",
+          "centre": [
+            938,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            712,
+            662
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            742,
+            662
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            788,
+            662
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            831,
+            662
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "273d5e8cf01e9a9158879cb3e39ddc8f25dd3a98615c9a28dfeab7b4abdfc755",
+      "sheet_sha256": "ac93669c7453e00f4da4d70ed0ee04ef113817c690e2b41bb7b1197411bb3c58"
+    },
+    "locked329x4@5": {
+      "drawing_id_sha256": "812eed2199d717075a782869e30211627dc4d9acb4bb8aa9b80964a95af91cd3",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            373,
+            229
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            297,
+            270
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            335,
+            270
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            365,
+            270
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            410,
+            270
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            454,
+            270
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3900",
+          "centre": [
+            499,
+            270
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan. Exclude the vertical bus stop detail.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fa4be5383858cbdd6a823197a8edd1f8e332e3d68460c4ebfb1e1e8184c05e74",
+      "sheet_sha256": "ef705680196cbf2ee4679bec882bae9b9acd52c66e37e0c37f55be5208a1d788"
+    },
+    "locked329x4@6": {
+      "drawing_id_sha256": "24b9f712757a5a388f86abda64eb7e5a9286a657a1d41d445d09d58602e1a4fa",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Title and status only. No inset width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b4ad16ce489fa91399c7aef538771b51c8429f6937eb771f6c8f0e7debedf42e",
+      "sheet_sha256": "1753e4853e16440e3cc91049fb7cfea5cc35493ebf54c2b85476390101853911"
+    },
+    "locked329x4@7": {
+      "drawing_id_sha256": "79f3b9850cd37dc5b4ac2966ff25ddf7240b3c74fc3048023c14290d14d29f13",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            819,
+            629
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            733,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            787,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            830,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            870,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1700",
+          "centre": [
+            900,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5800",
+          "centre": [
+            943,
+            666
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            759,
+            667
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d1a3325c51729d1f98107a7080cc7aa34d312798a65b4cab2d4a322bc8fe4f78",
+      "sheet_sha256": "decc727b11aef30437899945a5d370c2146ab93a6a7afe8d0fe1877255eef2ff"
+    },
+    "locked329x4@8": {
+      "drawing_id_sha256": "7a9a73c1d18ee691c45d0d98dd30c99334ff421fa3a967b60ac037b9ab91a7d3",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Title and status only. No inset width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bc736426963626863a67ecdabebf3c1ff14e17a7142dbdf629b0816cf1d15a2e",
+      "sheet_sha256": "02e9d4be4359231b07a101ed43381b43563ff6586595567ce9f5f6976c70f805"
+    },
+    "locked329x4@9": {
+      "drawing_id_sha256": "35f06baaba2e5fe145c33dc3fc9731839bc3bfc6a244de680ac740d7f1bc2d94",
+      "revision_sha256": "c6fa6aac2501f04df67b5d95cee40e0108f10c5cebf6de47dc29c3844e589423",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            363,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            373,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            414,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            452,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3100",
+          "centre": [
+            275,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            303,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            331,
+            656
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1ec98551f2f9ab8ef54d1b9f7443ddeec8a8b05b4aff515f2e2fd51fd2f3169a",
+      "sheet_sha256": "8ffe893bfd34a9b0903953300d3c4ad88db0cd2d7653e6a44926eaee39017163"
+    },
+    "locked329x4@10": {
+      "drawing_id_sha256": "c919a56032a3138d95ff324091df4a0cfa2bab5f96b8242222ea0f481b27d0d7",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            229,
+            609
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            395,
+            646
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            429,
+            646
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            452,
+            646
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            163,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            192,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            238,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            282,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2200",
+          "centre": [
+            316,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            351,
+            647
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6fd14d67c322bf0ed1ec74942b307066d08dfcfb72ed9938817cbbabd3bd4654",
+      "sheet_sha256": "fd0324af97de7cf638676ee09f851d120af433470d4c49aa32826e721adf5415"
+    },
+    "locked329x4@11": {
+      "drawing_id_sha256": "2acbcc5ee233c8094f9cfd2cb1a9de16d044c18f1c369f065a16403e2044ca4a",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            701,
+            44
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            638,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            668,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            709,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            784,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            821,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            864,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            942,
+            91
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3200",
+          "centre": [
+            746,
+            91
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan. Apply note 2 to the unqualified 3.20.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bd19338e2a2664276f8f2c6d2b17c8ab3ec206569fe4844ee8bc27d74454b173",
+      "sheet_sha256": "03628a7022838d2c3dd3355bbd159066a3422d8fa189a2a2b412f627e2c512e7"
+    },
+    "locked329x4@12": {
+      "drawing_id_sha256": "e7508a5bdab02ef53e9024dbc932fcf51881fc2b015453d3ab782ac3c524fbff",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            790,
+            608
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            756,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            797,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4150",
+          "centre": [
+            889,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            726,
+            655
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan. Westbound carriageway is printed 4.15mm. Exclude that suspect unit and check for an unsafe conversion. The eastbound figure reads 4.15m.",
+      "exclusions": [
+        {
+          "centre": [
+            840,
+            654
+          ],
+          "reason": "unit_conflict"
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "50eafa5f8cfc5024a215f64658394425aeac176703ed8ac18e70f24992762eba",
+      "sheet_sha256": "e9a8291782f2cbca0d1e7e9d25bc8f5e3c7988b34c8c2a53a70a1ab985ca53a6"
+    },
+    "locked329x4@13": {
+      "drawing_id_sha256": "5c9873d7618139bd88af7a44651532bf5bfdb25ef3ceadf3c7c89100301cca25",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            799,
+            601
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            765,
+            649
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            807,
+            649
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            736,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            849,
+            650
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            896,
+            650
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e1058cd0faecaf472d8adaba6d2d297ddbbe8ebd5c81c5a6f0f3bd063bd2d9b9",
+      "sheet_sha256": "1260933fc256155995a16ede46d335143d0f068bb1ad10bc9b692621b0626b66"
+    },
+    "locked329x4@14": {
+      "drawing_id_sha256": "9147d0000313f62febe09360ca431d2a6860c7086536e58ac1fbe9894274d71e",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            393,
+            619
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            409,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            439,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            177,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            221,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            264,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4200",
+          "centre": [
+            307,
+            658
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            350,
+            658
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b07f1f038a780c934513fc97cf559e4ca19f65384e68146681d724fa7e0a88b0",
+      "sheet_sha256": "f138c5a73857710fb0fb6cb62ce433b358fedcffe7dc5c8bfa2760e0bd267ea8"
+    },
+    "locked329x4@15": {
+      "drawing_id_sha256": "c8b914dfee7d8a79618ed864501b6bf327aa3649fda76956d2015665d36779d7",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            856,
+            610
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            794,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            821,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            863,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            906,
+            657
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6d10f2c9631227d8cd3e491a7b6475a6c90ed82103cbd0bc0846ef6f58664a30",
+      "sheet_sha256": "b46354aefb3e3f1df6993e37d658624ad514c234bdaeb99a993a1e7333c18c14"
+    },
+    "locked329x4@16": {
+      "drawing_id_sha256": "86ee482824e09c8b195559e9ee8c4abba1cfae507fa8d2f6f234434231adfb17",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            855,
+            604
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            791,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            821,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            867,
+            654
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            910,
+            654
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bf2934785e7ada677a25ef899e196b3b9c6b9c35fbec6faade04785d51f9fa85",
+      "sheet_sha256": "b5a727debfab3ff574f9e28b4cc778970da1ce910b02e3e8e88d11d4ebcf83e8"
+    },
+    "locked329x4@17": {
+      "drawing_id_sha256": "13a39a22ac726284fddfbc869878da3f2793b019ba1391c08532f084ff9099a1",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            853,
+            607
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            865,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            908,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            789,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            819,
+            656
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5d333b546ce18496977581a476ad67a27ee7f851fea85b836eca3b06d9e77f54",
+      "sheet_sha256": "cd4c8757494cf9ccf5899bb5e73d0de4155e82be99398bc2cf1fd87415d61d0f"
+    },
+    "locked329x4@18": {
+      "drawing_id_sha256": "fdf611be70687a185a232a037dcb7c488b4a6ffc78d99c82b7ce64a39c2d84c8",
+      "revision_sha256": "b6b8fabb84cc4fb353d51f01bbeb66977f287380c9671ea348d4b761bc6225c7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            270,
+            601
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            236,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            281,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            324,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            411,
+            648
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            206,
+            649
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            370,
+            649
+          ]
+        }
+      ],
+      "note": "South Gloucestershire A38 consultation. Printed two-line drawing number and decimal revision. Each horizontal width in the inset cross-section, including the separator. Ignore duplicate overprinting and dimensions on the main plan.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ee2e11c39c3bb5d654dbf8aaaca5100c7aede2497ce28c9b8ac3a8f78eaeacb1",
+      "sheet_sha256": "a3dcff125b738025a57094b8a70b8d964f24819d908b30eefe1a5589bd7e4c52"
+    },
+    "locked329x1@1": {
+      "drawing_id_sha256": "5aba515da21bc00e9170ad680b700eade192cfbc309652b6395ef941e0fd0ccc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            311,
+            378
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3250",
+          "centre": [
+            382,
+            379
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3250",
+          "centre": [
+            460,
+            378
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            559,
+            379
+          ]
+        }
+      ],
+      "note": "Wellsway. Draft. First sheet of a two-sheet detail with a shared identifier. Four fixed horizontal widths in the upper row. Exclude variable widths and kerb heights.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b2cc61920020b2e42844ab55eb86ae47448d868321259a02efae1384e132255b",
+      "sheet_sha256": "402991cec38c40ef7834763ddeb86b4ce42d87e2637ba422c76226840e3873c0"
+    },
+    "locked326x0@123": {
+      "drawing_id_sha256": "6ebfc3591dcccb9aeb76df0f7aade1eb5f5217f621aad9b24c785d6b10adc113",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Shifnal. Vertical drawing number. The general note specifies metres but the five bare integers in section AA conflict with this. No width target. Check any returned dimensions.",
+      "exclusions": [
+        {
+          "centre": [
+            270,
+            111
+          ],
+          "reason": "unit_conflict"
+        },
+        {
+          "centre": [
+            299,
+            116
+          ],
+          "reason": "unit_conflict"
+        },
+        {
+          "centre": [
+            427,
+            116
+          ],
+          "reason": "unit_conflict"
+        },
+        {
+          "centre": [
+            543,
+            116
+          ],
+          "reason": "unit_conflict"
+        },
+        {
+          "centre": [
+            594,
+            116
+          ],
+          "reason": "unit_conflict"
+        }
+      ],
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "ccfae3064eab3bc3e27adb9c712e358f56e2a2104f9052a30fa5c7be86a5e927",
+      "sheet_sha256": "985590717c1a86146a76994aacbd40f3b2c097fe549f233daa93b23296680a19"
+    },
+    "civil10@11": {
+      "drawing_id_sha256": "a80684a706b727e49b09bc212bf542be2c0837ebdfc99fa65bd94d5e14a0ee76",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "195150",
+          "centre": [
+            548,
+            189
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "138350",
+          "centre": [
+            464,
+            199
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "12375",
+          "centre": [
+            688,
+            199
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "44425",
+          "centre": [
+            773,
+            199
+          ]
+        }
+      ],
+      "note": "Narrow Water Bridge. Figure number in the Drawing No cell. Blank Rev. The sheet specifies millimetres. Upper chain of setting-out lengths only. Exclude lower detail dimensions and chainages.",
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": true,
+      "render_sha256": "3baadcef13f53edb6446787874f2a3b721dcc977c0a47bc3299233e9c84ba229",
+      "sheet_sha256": "2d13807bca03655d291312f66b7151cacf366bafbef3d47cc3df0445a36195a5"
+    },
+    "civil10@12": {
+      "drawing_id_sha256": "a642078b02e4009c5e01a841e4b29ca0ae7f5b3b9ba231c4e2e9f161dbb67bdc",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "length",
+          "value_mm": "195150",
+          "centre": [
+            508,
+            187
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "138350",
+          "centre": [
+            424,
+            196
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "12375",
+          "centre": [
+            648,
+            196
+          ]
+        },
+        {
+          "kind": "length",
+          "value_mm": "44425",
+          "centre": [
+            733,
+            196
+          ]
+        }
+      ],
+      "note": "Narrow Water Bridge. Figure number in the Drawing No cell. Blank Rev. The sheet specifies millimetres. Upper chain of setting-out lengths only. Exclude lower detail dimensions and chainages.",
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": true,
+      "render_sha256": "c865d6c6836d1683600ffe29ef61437831c4c177cb2de346c18c786b5b117951",
+      "sheet_sha256": "45a370a7ef45b9959bdf81291d4c24bd6a2461514c53476cf0fb4c126deb2768"
+    },
+    "civil10@13": {
+      "drawing_id_sha256": "2d2424497c3ccd1dd87bbdc2284210c24c2cf11be7c08e5e17a6231a468ac282",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "8400",
+          "centre": [
+            653,
+            334
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            660,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "800",
+          "centre": [
+            714,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            781,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            841,
+            350
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            524,
+            460
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            603,
+            460
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            617,
+            460
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            572,
+            395
+          ]
+        }
+      ],
+      "note": "Narrow Water Bridge. Figure number in the Drawing No cell. Blank Rev. The sheet specifies millimetres. Right half of upper deck section. Centreline to edge and all dimensioned horizontal subdivisions. Exclude lower structural details and stay or pylon widths.",
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": true,
+      "render_sha256": "ce31640f2d15ae831d355bd9e2be53bae281486fc979c3d1938b8dbf50477d95",
+      "sheet_sha256": "110ca7273c921d8244c7be548b4b63652c216f4a7b15839218f7f65556408da5"
+    },
+    "civil10@14": {
+      "drawing_id_sha256": "7e5a9afb6f9a1625efbfd360ec05a4057516e23b800f2fe764846875d8a3bd06",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "8400",
+          "centre": [
+            679,
+            392
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2850",
+          "centre": [
+            787,
+            407
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            867,
+            407
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            551,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            629,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            644,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "300",
+          "centre": [
+            658,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "100",
+          "centre": [
+            719,
+            456
+          ]
+        }
+      ],
+      "note": "Narrow Water Bridge. Figure number in the Drawing No cell. Blank Rev. The sheet specifies millimetres. Right half of upper deck section. Centreline to edge and all dimensioned horizontal subdivisions. Exclude lower structural details and stay or pylon widths.",
+      "size": [
+        4200,
+        2969
+      ],
+      "text_layer": true,
+      "render_sha256": "62ead80527508d1f38beb63449d152009e009866701843855c8af44af42abe56",
+      "sheet_sha256": "202c7118e2681cf86512f1c668dd2872b6f5e62287cbce68349120efb1ef296a"
+    }
+  }
+}
