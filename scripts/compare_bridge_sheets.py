@@ -73,6 +73,11 @@ VERSIONS = {
         "reader_commit": u.u.OPENINGS,
         "reader_sha256": u.u.OPENINGS_READER,
     },
+    "captions": {
+        **film.MICROFILM,
+        "reader_commit": u.u.CAPTIONS,
+        "reader_sha256": u.u.CAPTIONS_READER,
+    },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
 MAX_JSON = 12 * 1024 * 1024
@@ -784,6 +789,7 @@ CORRIDOR_PAIR = ("microfilm", "corridors")
 CARRIAGEWAY_PAIR = ("microfilm", "carriageways")
 OVERPRINT_PAIR = ("microfilm", "overprints")
 OPENING_PAIR = ("microfilm", "openings")
+CAPTION_PAIR = ("microfilm", "captions")
 RETESTS = ("microfilm", "profiles", "elevations", "spans")
 # The reader order also determines the CLI directory order.
 STUDIES = {
@@ -838,6 +844,22 @@ STUDIES = {
     "width-trial-openings": ("width-trial", OPENING_PAIR, width_trial),
     "grid-trial-openings": ("grid-trial", OPENING_PAIR, grid_trial),
     "structure-trial-openings": ("structure-trial", OPENING_PAIR, structure_trial),
+    "retests-captions": ("trials", CAPTION_PAIR, field_retests),
+    "follow-captions": ("follow", CAPTION_PAIR, follow_up),
+    "transfer-captions": ("transfer", CAPTION_PAIR, transfer),
+    "extra-captions": ("extra", CAPTION_PAIR, additional),
+    "benchmark-captions": ("benchmark", CAPTION_PAIR, benchmark),
+    "unseen-captions": ("evaluation", CAPTION_PAIR, evaluation),
+    "heldout-captions": ("supplemental", CAPTION_PAIR, supplemental),
+    "prospective-captions": ("prospective", CAPTION_PAIR, prospective),
+    "regional-captions": ("regional", CAPTION_PAIR, regional),
+    "wording-captions": ("wording", CAPTION_PAIR, wording),
+    "further-captions": ("further", CAPTION_PAIR, cross_check),
+    "source-trial-captions": ("source-trial", CAPTION_PAIR, source_trial),
+    "width-trial-captions": ("width-trial", CAPTION_PAIR, width_trial),
+    "grid-trial-captions": ("grid-trial", CAPTION_PAIR, grid_trial),
+    "structure-trial-captions": ("structure-trial", CAPTION_PAIR, structure_trial),
+    "opening-trial-captions": ("opening-trial", CAPTION_PAIR, opening_trial),
     "opening-trial": ("opening-trial", ("microfilm", "overprints", "openings"), opening_trial),
 }
 

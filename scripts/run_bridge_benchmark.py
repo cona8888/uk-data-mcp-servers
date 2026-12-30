@@ -70,6 +70,9 @@ def installed():
     if digest == reserve.update.OPENINGS_READER:
         reserve.update.identity(openings=True)
         return "openings"
+    if digest == reserve.update.CAPTIONS_READER:
+        reserve.update.identity(captions=True)
+        return "captions"
     if digest == reserve.update.ELEVATIONS_READER:
         reserve.update.identity(elevations=True)
         return "elevations"
@@ -115,6 +118,7 @@ def jobs(side, suites):
         "carriageways",
         "overprints",
         "openings",
+        "captions",
     }:
         # Exercise precisely the same historical panels and copies. Keep
         # filenames and version flags distinct from the preceding release.
@@ -319,7 +323,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.OPENINGS
+            reserve.update.CAPTIONS
+            if side == "captions"
+            else reserve.update.OPENINGS
             if side == "openings"
             else reserve.update.OVERPRINTS
             if side == "overprints"
@@ -382,6 +388,7 @@ def main():
                 "carriageways",
                 "overprints",
                 "openings",
+                "captions",
             ):
                 reserve.update.identity(
                     release=side == "release",
@@ -398,6 +405,7 @@ def main():
                     carriageways=side == "carriageways",
                     overprints=side == "overprints",
                     openings=side == "openings",
+                    captions=side == "captions",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")

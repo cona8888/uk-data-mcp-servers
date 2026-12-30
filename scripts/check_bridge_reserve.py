@@ -176,6 +176,8 @@ def identity():
         return update.identity(overprints=True)
     if signature == update.OPENINGS_READER:
         return update.identity(openings=True)
+    if signature == update.CAPTIONS_READER:
+        return update.identity(captions=True)
     if signature == update.ELEVATIONS_READER:
         return update.identity(elevations=True)
     if signature == update.PROFILES_READER:
@@ -222,6 +224,7 @@ async def run(case, cache, fetch=False):
                 update.CARRIAGEWAYS_READER,
                 update.OVERPRINTS_READER,
                 update.OPENINGS_READER,
+                update.CAPTIONS_READER,
                 BASELINE,
             },
             "Use the pre-study, full replay or archive reader for the holdout",
@@ -240,6 +243,7 @@ async def run(case, cache, fetch=False):
                 update.CARRIAGEWAYS_READER,
                 update.OVERPRINTS_READER,
                 update.OPENINGS_READER,
+                update.CAPTIONS_READER,
                 BASELINE,
             },
             "Use the pre-study, microfilm or sheet reader for the film sample",
@@ -259,6 +263,7 @@ async def run(case, cache, fetch=False):
                 update.CARRIAGEWAYS_READER,
                 update.OVERPRINTS_READER,
                 update.OPENINGS_READER,
+                update.CAPTIONS_READER,
                 BASELINE,
             },
             "Use the pre-study, historic drawings or microfilm reader for the trial",
@@ -279,6 +284,7 @@ async def run(case, cache, fetch=False):
                 update.CARRIAGEWAYS_READER,
                 update.OVERPRINTS_READER,
                 update.OPENINGS_READER,
+                update.CAPTIONS_READER,
                 BASELINE,
             },
             "Use the pre-study, faint scan, historic drawings or microfilm reader for these sheets",
@@ -300,6 +306,7 @@ async def run(case, cache, fetch=False):
                 update.CARRIAGEWAYS_READER,
                 update.OVERPRINTS_READER,
                 update.OPENINGS_READER,
+                update.CAPTIONS_READER,
                 BASELINE,
             },
             "Use the pre-study or archive reader for the last sample",

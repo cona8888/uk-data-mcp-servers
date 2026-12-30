@@ -444,6 +444,7 @@ async def run(case, cache, fetch=False):
             "carriageways",
             "overprints",
             "openings",
+            "captions",
         },
         "Use one of the paired readers",
     )

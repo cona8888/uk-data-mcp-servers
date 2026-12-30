@@ -10,6 +10,20 @@ import pytest
 from scripts import compare_bridge_sheets as report
 
 
+def test_caption_replays_keep_prior_samples_and_use_the_new_identity():
+    assert report.VERSIONS["openings"] != report.VERSIONS["captions"]
+    pairs = {
+        k.removesuffix("-openings"): v for k, v in report.STUDIES.items() if k.endswith("-openings")
+    }
+    pairs["opening-trial"] = report.STUDIES["opening-trial"]
+    for key, (scope, _, method) in pairs.items():
+        assert report.STUDIES[key + "-captions"] == (scope, ("microfilm", "captions"), method)
+        assert report.groups("captions", scope) == {
+            k: {name.replace("-openings", "-captions") for name in names}
+            for k, names in report.groups("openings", scope).items()
+        }
+
+
 def test_arundel_and_consultation_references_are_separate():
     report.sheets.check_selection()
     arun, bores = (report.sheets.manifest(k) for k in report.sheets.OPENING_TRIAL)
