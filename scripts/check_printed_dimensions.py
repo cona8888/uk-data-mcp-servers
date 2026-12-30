@@ -20,8 +20,15 @@ from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
-from uk_data_mcp import _bridge_layout, bridge_dimensions, civil_server, printed_dimensions
-from uk_data_mcp.assurance import dimensions, drawing, section_callouts
+from uk_data_mcp import (
+    _bridge_layout,
+    _double_plot,
+    _typical_sections,
+    bridge_dimensions,
+    civil_server,
+    printed_dimensions,
+)
+from uk_data_mcp.assurance import dimensions, drawing, road_sections, section_callouts
 
 if __package__:
     from . import check_source_titles as titles
@@ -59,7 +66,7 @@ SCHEMA = {
     "raw",
     "printed_unit",
 }
-OPTIONS = {"mixed_text", "translucent_text"}
+OPTIONS = {"mixed_text", "translucent_text", "duplicate_print"}
 LOCKED = {
     "grid-dimensions": "2f09e98c6721f79513e979d44992cb03ef06163285d9255d57c63a9facc74e1c",
     "structure-dimensions": "26261f706004d5b2d6f3f0ac74b7012e12a3d5263c96e8b42b9f77bbe5639bcb",
@@ -69,9 +76,12 @@ LOCKED = {
 }
 
 
-def reader(*, archived=False, grid=False):
-    return {
-        **titles.reader(archived=archived, grid=grid),
+def reader(*, archived=False, grid=False, captions=False):
+    additions = (
+        () if archived or grid or captions else (_typical_sections, _double_plot, road_sections)
+    )
+    hashes = {
+        **titles.reader(archived=archived, grid=grid, captions=captions),
         **{
             module.__name__: titles.sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
             for module in (
@@ -82,9 +92,15 @@ def reader(*, archived=False, grid=False):
                 dimensions,
                 drawing,
                 section_callouts,
+                *additions,
             )
         },
     }
+    if not additions:
+        hashes[bridge_dimensions.__name__] = (
+            "9b07a9ce0eb1e42cdcf5ccc0a92e0d7c7138a0b5b9abb7dd47a9a76e989fbc5a"
+        )
+    return hashes
 
 
 def box(b):
@@ -116,7 +132,16 @@ def check_figure(item):
         box(item[key])
     if basis == "sheet_note":
         box(item["note_bbox"])
-        require(unit == "mm" and not OPTIONS.intersection(item), "Unsupported unit note")
+        require(not {"mixed_text", "translucent_text"}.intersection(item), "Unsupported unit note")
+        if unit == "m":
+            require(
+                item["kind"] == "width"
+                and item["text_rotation"] == 0
+                and re.fullmatch(r"(Lane [1-5]|Hard strip) width", item["label"]),
+                "Unsupported metre note",
+            )
+    if "duplicate_print" in item:
+        require(unit == "m" and basis == "sheet_note", "Unexpected repeated print")
     match = re.fullmatch(r"(\d{1,6}(?:[.]\d{1,3})?)(mm|m)?", item["raw"], re.I | re.ASCII)
     require(
         match
@@ -158,6 +183,11 @@ async def trial(client, data, info, page):
             result = page_reader.check_pdf_figures(data, page, info["sha256"])
         except ValueError:
             return failed
+    return reduce_row(result, info, page)
+
+
+def reduce_row(result, info, page):
+    """Check page provenance before retaining printed positions for scoring."""
     require(
         result["kind"] == "source_dimension_review"
         and result["review_required"] is True
@@ -168,7 +198,7 @@ async def trial(client, data, info, page):
         "Unverified check",
     )
     return {
-        "via": via,
+        "via": transport(info),
         "outcome": result["outcome"],
         **({"check_pdf_view": True} if result.get("check_pdf_view") else {}),
         "figures": [reduce_figure(it) for it in result["figures"]],
@@ -261,7 +291,11 @@ def metrics(rows, refs, earlier, revised):
         counts["suggestions"] += len(items)
         counts["check_pdf_view"] += bool(row.get("check_pdf_view"))
         for flag in OPTIONS:
-            counts[flag] += sum(bool(v.get(flag)) for v in items)
+            # Sealed trials predate the repeated-print annotation. Preserve
+            # their exact counters unless this reader actually flagged one.
+            occurrences = sum(bool(v.get(flag)) for v in items)
+            if occurrences or flag != "duplicate_print":
+                counts[flag] += occurrences
         for x in ref.get("exclusions", []):
             counts["exclusions"] += 1
             for i, v in enumerate(items):

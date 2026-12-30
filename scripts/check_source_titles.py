@@ -12,7 +12,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from uk_data_mcp import _archive_worker, _page_worker, drawing_page, title_review
+from uk_data_mcp import _archive_worker, _page_worker, _source_grid, drawing_page, title_review
 from uk_data_mcp.assurance import component_grid, recognition, sheet_reference, title_block
 
 if __package__:
@@ -69,7 +69,7 @@ TRIAL_HASHES = {
 }
 
 
-def reader(*, archived=False, grid=False, opening=False):
+def reader(*, archived=False, grid=False, opening=False, captions=False):
     hashes = {
         module.__name__: sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
         for module in (
@@ -84,6 +84,18 @@ def reader(*, archived=False, grid=False, opening=False):
         )
     }
     # Reconstruct only the recorded, sealed versions for saved receipts.
+    if archived or grid or opening or captions:
+        hashes[_page_worker.__name__] = (
+            "fdfcfda2b92d728a174f39d5fe17f1e4aa84279c679fc78ebee50ca5320f76d0"
+        )
+    else:
+        hashes[_source_grid.__name__] = sha(
+            Path(_source_grid.__file__).read_bytes().replace(b"\r\n", b"\n")
+        )
+    if opening or captions:
+        hashes[title_review.__name__] = (
+            "80efe945ec68f7673b19e15304f15ec38167d304f013646237ac84cac75d6792"
+        )
     if opening:
         hashes[recognition.__name__] = (
             "17b9978d078a5b36e89a085b2911c283d9d7a0a0b97bcd4c5ffe659f2d3dcc37"
@@ -116,6 +128,11 @@ def trial(data, info, page):
         result = drawing_page.check_pdf_title(data, page, info["sha256"])
     except ValueError:
         return {"outcome": "stopped", "fields": {}}
+    return reduce_title(result, info, page)
+
+
+def reduce_title(result, info, page):
+    """Only hashed identifiers, locations and outcomes can leave the review."""
     require(
         result["kind"] == "source_title_review"
         and result["review_required"] is True

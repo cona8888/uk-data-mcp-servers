@@ -67,7 +67,7 @@ def copy_page(data, number, *, title_only=False, figures_only=False):
                 raise PageError("invalid") from None
         if title_only or figures_only:
             if figures_only:
-                from .printed_dimensions import read_page
+                from ._typical_sections import read_page
             else:
                 from .title_review import read_cells as read_page
 

@@ -11,6 +11,7 @@ import math
 import re
 from contextlib import closing
 
+from . import _source_grid
 from .assurance import component_grid, sheet_reference
 from .assurance import title_block as tb
 from .assurance.recognition import MAX_GLYPHS, transform
@@ -25,6 +26,7 @@ def _corner(page):
         return None
     bounds, rotation = page.get_bbox(), page.get_rotation()
     glyphs, points, clusters = [], [], set()
+    hidden_above = False
     previous = None
     with closing(page.get_textpage()) as text:
         count = text.count_chars()
@@ -39,6 +41,12 @@ def _corner(page):
             if x < 600 or y < 740 or b > 1001 or r > 1001:
                 continue
             obj = pdf.raw.FPDFText_GetTextObject(text, i)
+            # Hidden map labels outside the complete title block can be
+            # remote from the printed table. Allow only a full, independently
+            # labelled pair below a large clear margin on such a page.
+            if obj and pdf.raw.FPDFTextObj_GetTextRenderMode(obj) == 3 and b < 830 and y < b:
+                hidden_above = True
+                continue
             if (
                 not obj
                 or pdf.raw.FPDFTextObj_GetTextRenderMode(obj) not in (0, 2)
@@ -75,6 +83,12 @@ def _corner(page):
     # individual glyphs on and beside the returned cells. Two overlapping
     # spot levels elsewhere on the map should not veto a clear title block.
     fields = cells(words)
+    if hidden_above and not (
+        fields.get("drawing_id", {}).get("source") == "component_cells"
+        and "revision" in fields
+        and all(item["bbox"][1] > 885 for item in fields.values())
+    ):
+        return None
     if "drawing_id" not in fields and (panel := _application_panel(words)):
         # Some providers put a set reference in the number box. Use only a
         # completely labelled, separately printed identifier for a numbered
@@ -102,7 +116,12 @@ def _corner(page):
                 continue
             for item in fields.values():
                 x, y, r, b = item["bbox"]
+                # A joined component box spans both rows and the intervening
+                # gap. Base its margin on the adjacent glyphs, so clashes in
+                # a separate scale box above the headings cannot veto it.
                 padding = b - y
+                if item.get("source") == "component_cells":
+                    padding = min(padding, max(padding / 2, left.height, right.height))
                 if (
                     left.right >= x - padding
                     and left.left <= r + padding
@@ -570,6 +589,8 @@ def cells(words):
     drawings = [w for k, w in labels if k == "drawing_id"]
     applications = [w for k, w in labels if k == "application"]
     if drawings and not applications and (grid := _labelled_grid(words, drawings, labels)):
+        return grid
+    if drawings and not applications and (grid := _source_grid.read(words, drawings, labels)):
         return grid
     results = {}
     if len(drawings) == 1:

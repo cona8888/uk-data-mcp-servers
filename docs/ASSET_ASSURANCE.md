@@ -145,6 +145,21 @@ From the repository root, use the local Python example with your saved PDF.
 
 ### Check bridge dimensions
 
+**Try a road section.** Save the [A27 plans](https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-preferred-route-announcement/supporting_documents/Scheme%20Assessment%20Report%20Appendix%20DG.pdf#page=2)
+locally. Select the PDF, enter page **2**, tick **Compare titles and
+dimensions automatically** and choose **Read drawing**. Check the
+separate PDF result for revision **C01** and the number ending
+`C1_O5_VC_A1-DR-CH-00001`. Below the profile, read across the two
+carriageways. Each shows a 1 m hard strip, two 3.65 m lanes and a
+second 1 m strip. Check that **3.65 m** is shown as **3,650 mm**.
+The minimum verge and reserve widths have different labels and are
+excluded. On page **6**, the PDF plots the same text twice. Check
+each flagged figure once against the visible drawing.
+
+These are consultation options. Their titles and widths do not
+establish current conditions. Use the PDF results for visual checks.
+Only the standard readings go into the dimensions CSV.
+
 Select the **original PDF**, enter **One PDF page** and choose
 **Check bridge dimensions**. Try [M25 junction 28, PDF page 37](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010029-000694-TR010029_M25_%20j28_2.8%281%29_Engineering_drawings_and_sections%20.pdf#page=37).
 Count the cover. The lower elevation has three supports and two printed
@@ -184,6 +199,38 @@ With an authorised local MCP client, call `check_bridge_dimensions` with
 encoding. Use the workspace for larger files. Each result refers to the
 supplied file by its SHA-256 fingerprint. A page exported to a new PDF
 has a new fingerprint and page number.
+
+Set `include_title` to `true` to request both checks from the same
+file. Use the result's `figures` list and `title_review.fields`
+separately. If the second check is unavailable, retained figures still
+need review. With the default `false`, the response contains only
+the dimension check. For a submitted single-page PDF, send page 1.
+
+```python
+import base64
+from pathlib import Path
+
+page = Path("authorised-section.pdf").read_bytes()
+reply = await client.call_tool("check_bridge_dimensions", {
+    "pdf_base64": base64.b64encode(page).decode("ascii"),
+    "page": 1,
+    "include_title": True,
+})
+data = reply.structured_content
+if data.get("status") == "error":
+    raise ValueError(data["error"]["message"])
+print(data["source_document"], data["title_review"]["fields"])
+for figure in data["figures"]:
+    print(figure["label"], figure["value_mm"], "mm", figure["bbox"])
+    if "unit_note" in figure:
+        print(figure["unit_note"]["raw"], figure["unit_note"]["bbox"])
+    if figure.get("duplicate_print"):
+        print("Repeated print. Check the visible drawing.")
+```
+
+This example assumes an open async MCP client connected to the local
+civil server. Keep the page and drawing reference together when following
+up a disagreement with the owner.
 
 ### Compare titles and dimensions in one run
 

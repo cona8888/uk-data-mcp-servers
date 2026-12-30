@@ -761,6 +761,46 @@ each of those two runs. One M25 pair was correct despite a timeout,
 and one A66 pair was missing without one. Titles, dimensions and
 processing limits need separate counts.
 
+### Checking the same 32 plans on the original PDFs
+
+The [separate source check](bridge-sheets/section-sources.json) was
+developed on these plans after the first test. It uses embedded text,
+including on the ten oversized pages supplied as images to the standard
+reader. No OCR or scale measurement is involved.
+
+| Check | Previous source reader | Revised source reader | Revised via MCP on individual PDFs |
+|---|---:|---:|---:|
+| Exact number and revision | 0/32 | 32/32 | 32/32 |
+| Exact A30 widths | 0/16 | 16/16 | 16/16 |
+| Exact A27 widths | 0/100 | 100/100 | 100/100 |
+| Extra suggestions | 0 | 0 | 0 |
+| Stopped checks | 0 | 0 | 0 |
+
+**Why did the score change?** Three number layouts spread the
+identifier over two rows. The check now tests the project, originator,
+volume, location, type, role and serial against the appropriate headings.
+If a location has separate codes, the complete number below the frame
+must confirm the separators. It keeps the issue separate from the design
+stage, suitability code and sheet count.
+
+On the road sections, the reader now accepts a general dimensions note
+in metres with or without the word “in”. It requires opposing carriageways,
+numbered lanes, a central reserve, the complete caption and an unambiguous
+row of values. A print ruler in millimetres can appear at the sheet edge.
+It cannot supply the units for a road width. Eight A27 values on one page
+have identical overprinted text. The check compares the glyphs, fonts,
+positions and colour and flags those readings for inspection.
+
+**Limits.** The 116 positions contain just two values, 1 m and 3.65 m,
+on 15 related drawings. These are repeat results on known layouts.
+The five original files exceed the 9 MiB MCP limit. Groundwork checked
+them locally. A second run sent the 32 individual PDF pages through
+`check_bridge_dimensions` with `include_title` enabled. The page
+fingerprints, drawing fields, figure locations, labels and values were
+checked against their own inputs. The two routes gave the same
+suggestions. They use the same reader, so agreement is a transport check.
+Neither route checks for an as-built stamp.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families

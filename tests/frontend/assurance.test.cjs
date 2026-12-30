@@ -276,7 +276,7 @@ test("Original PDF checks bind to the same page and never create a CSV or show s
   const figures={kind:"source_dimension_review",review_required:true,source_document:src,
     warning:"Check the original and issue",figures:[
       {label:"Minimum freeboard",raw:"740",bbox:[120,253,133,295],value_mm:"740",
-        unit_basis:"sheet_note",text_rotation:270,unit_note:{raw,bbox:[620,921,780,928]}},
+        unit_basis:"sheet_note",printed_unit:"mm",text_rotation:270,unit_note:{raw,bbox:[620,921,780,928]}},
       {label:"Minimum clearance envelope",raw:"5.7m",bbox:[400,660,420,669],value_mm:"5700",
         unit_basis:"value",text_rotation:0}
     ]};
@@ -296,6 +296,16 @@ test("Original PDF checks bind to the same page and never create a CSV or show s
   assert.match(panel.textContent,/Minimum freeboard.*740 mm.*12% across.*Vertical text/);
   assert.match(panel.textContent,/Minimum clearance envelope.*5.7m.*Printed unit/);
   assert.ok(panel.textContent.includes(raw));
+  const original = figures.figures;
+  figures.figures = [
+    {label:"Lane 2 width",raw:"3.65",bbox:[305,872,311,876],value_mm:"3650",
+      printed_unit:"m",unit_basis:"sheet_note",duplicate_print:true,text_rotation:0,
+      unit_note:{unit:"m",raw:"All dimensions are metres unless otherwise stated.",bbox:[10,700,121,706]}}
+  ];
+  await n["figures-read"].click();
+  assert.match(panel.textContent,/Lane 2 width.*3\.65 m.*Unit from sheet note.*3650 mm.*Repeated print/);
+  assert.doesNotMatch(panel.textContent,/3\.65 mm/);
+  figures.figures = original;
   assert.doesNotMatch(panel.textContent,/Locate on sheet/);
   assert.equal(n["dimension-export"].hidden,true);
   assert.equal(downloads.length,0);

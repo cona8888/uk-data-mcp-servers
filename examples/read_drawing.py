@@ -414,10 +414,15 @@ def display_figures(check):
     for item in check["figures"]:
         x, y = item["bbox"][:2]
         basis = "sheet note" if item["unit_basis"] == "sheet_note" else "printed unit"
+        figure = item["raw"]
+        if item["unit_basis"] == "sheet_note" and item.get("printed_unit") == "m":
+            figure += " m"
         print(
-            f"{item['label']}  {item['raw']}  ({item['value_mm']} mm, {basis})   "
+            f"{item['label']}  {figure}  ({item['value_mm']} mm, {basis})   "
             f"{x / 10:g}% across, {y / 10:g}% down"
         )
+        if item.get("duplicate_print"):
+            print("  Repeated print. Check both copies against the visible section.")
         if item.get("translucent_text"):
             print("  Translucent text. Check the visible layer.")
         if item.get("mixed_text"):

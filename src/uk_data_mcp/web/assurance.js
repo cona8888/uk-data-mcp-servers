@@ -1140,10 +1140,14 @@
       panel.append(intro);
       for (const [i, item] of items.entries()) {
         const block = make("div",undefined,"source");
-        const amount = item.unit_basis === "sheet_note" ? item.raw + " mm" : item.raw;
+        const amount = item.unit_basis === "sheet_note"
+          ? item.raw + " " + (item.printed_unit || item.unit_note?.unit || "· check unit")
+          : item.raw;
         block.append(row(make("strong",item.label),make("span",amount,"flag")));
         block.append(make("small",join([where(item.bbox),
           item.unit_basis === "sheet_note" ? "Unit from sheet note" : "Printed unit",
+          item.printed_unit === "m" ? item.value_mm + " mm" : "",
+          item.duplicate_print ? "Repeated print · check both layers against the original" : "",
           item.translucent_text ? "Translucent text · verify the visible layer" : "",
           item.mixed_text ? "Hidden text elsewhere on page · verify the complete visible note" : "",
           item.text_rotation === 180 ? "Inverted text" : item.text_rotation ? "Vertical text" : ""])));
