@@ -11,6 +11,7 @@ import argparse
 import gzip
 import json
 import zlib
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -35,6 +36,21 @@ VERSIONS = {
         **film.MICROFILM,
         "reader_commit": u.u.SECTIONS,
         "reader_sha256": u.u.SECTIONS_READER,
+    },
+    "profiles": {
+        **film.MICROFILM,
+        "reader_commit": u.u.PROFILES,
+        "reader_sha256": u.u.PROFILES_READER,
+    },
+    "elevations": {
+        **film.MICROFILM,
+        "reader_commit": u.u.ELEVATIONS,
+        "reader_sha256": u.u.ELEVATIONS_READER,
+    },
+    "spans": {
+        **film.MICROFILM,
+        "reader_commit": u.u.SPANS,
+        "reader_sha256": u.u.SPANS_READER,
     },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
@@ -251,7 +267,7 @@ def verify_sets(folder, side, cases):
 
 def first_trials(folders):
     """The 77 sheets and the next 100 each had a fixed first pass before tuning."""
-    require(folders.keys() == VERSIONS.keys(), "Missing installation")
+    require(folders.keys() == {"microfilm", "sheets", "sections"}, "Missing installation")
     early = sheets.DEVELOPMENT
     all_cases = (*sheets.CASES, *sheets.COQUET)
     runs = {}
@@ -269,6 +285,123 @@ def first_trials(folders):
     }
 
 
+def strata(a, b, cases):
+    """Check identical inputs within each group before counting gains and losses."""
+    x, y = combined(a, cases), combined(b, cases)
+    refs = {}
+    buckets = {}
+    for case in cases:
+        spec = sheets.manifest(case)
+        for name, target in spec["targets"].items():
+            key = case + "/" + name
+            refs[key] = target
+            info = spec["files"][name.partition("@")[0]]
+            for label in (
+                "known_project" if info["known_project"] else "other_project",
+                "converted" if target.get("review_input") else "pdf",
+                "target_page" if target["dimensions"] else "no_targets",
+            ):
+                buckets.setdefault(label, []).append(key)
+    p.paired(x, y)
+    require(x.keys() == refs.keys(), "Missing field sheet")
+    return {
+        label: measures(subset(x, keys), subset(y, keys), subset(refs, keys))
+        for label, keys in buckets.items()
+    }
+
+
+def field_comparison(folders, cases, parts):
+    """Preserve the first reader assessment even if the same set was later retested."""
+    baseline, *others = folders
+    rows, reviews = {}, {}
+    for side, folder in folders.items():
+        rows[side], reviews[side] = verify_sets(folder, side, cases)
+    result = {}
+    for side in others:
+        old, new = rows[baseline], rows[side]
+        result[side] = {key: fields(old, new, cohort) for key, cohort in parts.items()}
+        for key, cohort in parts.items():
+            if set(cohort).isdisjoint((*sheets.CONTROLS, *sheets.COQUET)):
+                result[side][key]["strata"] = strata(old, new, cohort)
+    return {"comparisons": result, "readings": reviews}
+
+
+def field_retests(folders):
+    return field_comparison(
+        folders,
+        (*sheets.CASES, *sheets.COQUET),
+        {
+            "development_77": sheets.DEVELOPMENT,
+            "next_100": sheets.NEW,
+            **{key: [key] for key in (*sheets.CONTROLS, *sheets.COQUET)},
+        },
+    )
+
+
+def follow_up(folders):
+    return field_comparison(
+        folders,
+        sheets.FOLLOW_UP,
+        {"schemes": sheets.SCHEMES, "other_uk": ["lockcivil"]},
+    )
+
+
+def transfer(folders):
+    return field_comparison(
+        folders,
+        sheets.TRANSFER,
+        {"schemes": ["lockcrossing", "locktitle"], "other_uk": ["lockdetail"]},
+    )
+
+
+def additional(folders):
+    return field_comparison(
+        folders,
+        sheets.EXTRA,
+        {"a1_widths": ["lockstrips"], "uk_status": ["lockmark"]},
+    )
+
+
+def selected_by_mode(panels, cases):
+    return {
+        name: rows
+        for name, rows in panels.items()
+        if name in cases and name.split("_")[-1] not in (*scan.RENDERS, "copier")
+    }
+
+
+def project_readings(panels, review):
+    """Count disagreements separately from readings lacking selected targets."""
+    report = reviewed(panels, review)
+    base = selected_by_mode(panels, panels)
+    summary = {}
+    for group, chosen in (("original", base.keys()), ("copies", panels.keys() - base.keys())):
+        outcomes = Counter()
+        for name in chosen:
+            result = report.get(name)
+            if result:
+                outcomes.update({k: result[k] for k in ("readings", "supported", "off_panel")})
+                outcomes.update(result["exceptions"])
+        summary[group] = dict(outcomes)
+    return {"summary": summary, "cases": report}
+
+
+def input_groups(a, b):
+    """Separate original calls, transformed copies and the copier controls."""
+    result = {}
+    for label in ("original", *scan.RENDERS, "copier"):
+        cases = []
+        for case in a:
+            mode = case.split("_")[-1]
+            if mode not in (*scan.RENDERS, "copier"):
+                mode = "original"
+            if mode == label:
+                cases.append(case)
+        x, y = combined(a, cases), combined(b, cases)
+        result[label] = outcomes(x, y)
+    return result
+
+
 def benchmark(folders):
     before, after = folders
     runs = {k: replay(folder, k) for k, folder in folders.items()}
@@ -282,7 +415,7 @@ def benchmark(folders):
             groups = u.stats(case, a[case], b[case])["groups"]
             stats[case] = {k: groups[k] for k in ("all", "uk", "us") if k in groups}
     figures = {
-        key: reviewed(subset(runs[key][0], film.AUDITED), read(folder / "review.json"))
+        key: project_readings(subset(runs[key][0], film.AUDITED), read(folder / "review.json"))
         for key, folder in folders.items()
     }
     prior, current = [u.load_owner(folder)["national"]["rows"] for folder in folders.values()]
@@ -293,6 +426,11 @@ def benchmark(folders):
     }
     return {
         "all": outcomes(combined(a, a), combined(b, b)),
+        "by_input": input_groups(a, b),
+        "direct_originals": p.compare(
+            combined(a, selected_by_mode(a, film.DIRECT)),
+            combined(b, selected_by_mode(b, film.DIRECT)),
+        ),
         "coquet": original_coquet(a, b),
         "panels": stats,
         "legacy": p.compare(la, lb),
@@ -308,6 +446,9 @@ def groups(side, scope):
         cases = inventory(side)
         earlier = {s for s in cases if s.endswith("-" + side)}
         return {"earlier": earlier, "main": cases - earlier, "review": {"review"}}
+    panels = {"follow": sheets.FOLLOW_UP, "transfer": sheets.TRANSFER, "extra": sheets.EXTRA}
+    if scope in panels:
+        return {scope: {*panels[scope], "review"}}
     require(scope == "trials", "Unexpected study")
     cases = sheets.DEVELOPMENT if side == "sheets" else (*sheets.CASES, *sheets.COQUET)
     return {"trials": {*cases, "review"}}
@@ -319,7 +460,18 @@ def store(root, side, scope, folder):
     result = {}
     for name, stems in groups(side, scope).items():
         records = {stem: read(folder / f"{stem}.json") for stem in stems}
-        result[name] = pack(root / f"{name}-{side}.json.gz", records)
+        path = root / f"{name}-{side}.json.gz"
+        if path.exists():
+            # Different comparisons can share an identical baseline. Never
+            # overwrite a prior trial or silently borrow a different run.
+            token = digest(path.read_bytes())
+            require(
+                c.compact(unpack(path, token, stems)) == c.compact(records),
+                f"Different runs under {path.name}",
+            )
+            result[name] = token
+        else:
+            result[name] = pack(path, records)
     return result
 
 
@@ -350,7 +502,9 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
         return report
     doc = read(path)
     require(
-        doc["readers"] == versions and doc["receipts"].keys() == versions.keys(),
+        doc.keys() == {"readers", "receipts", "results"}
+        and doc["readers"] == versions
+        and doc["receipts"].keys() == versions.keys(),
         "Unexpected reader version",
     )
     with TemporaryDirectory() as scratch:
@@ -362,26 +516,69 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
     return result
 
 
+FINAL_PAIR = ("microfilm", "spans")
+RETESTS = ("microfilm", "profiles", "elevations", "spans")
+# The reader order also determines the CLI directory order.
+STUDIES = {
+    "first": ("trials", ("microfilm", "sheets", "sections"), first_trials),
+    "retests": ("trials", RETESTS, field_retests),
+    "follow": ("follow", RETESTS, follow_up),
+    "transfer": ("transfer", FINAL_PAIR, transfer),
+    "extra": ("extra", FINAL_PAIR, additional),
+    "benchmark": ("benchmark", FINAL_PAIR, benchmark),
+    "benchmark-sections": ("benchmark", ("microfilm", "sections"), benchmark),
+    "benchmark-profiles": ("benchmark", ("microfilm", "profiles"), benchmark),
+}
+
+
+def compute(name, source=STUDY, *, folders=None):
+    """Reproduce a single study. Keep the intermediate readers out of the final scores."""
+    scope, sides, evaluate = STUDIES[name]
+    return run(source, name, scope, sides, evaluate, folders=folders)
+
+
 def trials(source=STUDY, folders=None):
-    return run(
-        source,
-        "first",
-        "trials",
-        ("microfilm", "sheets", "sections"),
-        first_trials,
-        folders=folders,
-    )
+    return compute("first", source, folders=folders)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=STUDY)
+    parser.add_argument("--study", choices=list(STUDIES))
+    parser.add_argument(
+        "--folders",
+        nargs="+",
+        type=Path,
+        help="Rebuild the selected study in a separate directory, in reader order",
+    )
     args = parser.parse_args()
-    result = trials(args.source)
-    for key in ("first_77", "development_77", "next_100"):
-        data = result[key]
-        a, b = (o["dimensions"].get("correct", 0) for o in data["observations"])
-        print(f"{key}   {a} -> {b} of {data['targets']} exact dimension matches")
+    if args.folders and (not args.study or args.source.resolve() == STUDY.resolve()):
+        parser.error("Select one study and a separate output directory for new runs.")
+    for name, (scope, sides, _) in STUDIES.items():
+        if args.study and name != args.study:
+            continue
+        folders = None
+        if args.folders:
+            if len(args.folders) != len(sides):
+                parser.error("Supply folders for " + ", ".join(sides))
+            folders = dict(zip(sides, args.folders, strict=True))
+        result = compute(name, args.source, folders=folders)
+        if scope == "benchmark":
+            tables = {"direct_originals": result["direct_originals"], "coquet": result["coquet"]}
+        elif name == "first":
+            tables = {k: result[k] for k in ("first_77", "development_77", "next_100")}
+        else:
+            tables = result["comparisons"][sides[-1]]
+        for key, data in tables.items():
+            a, b = (o["dimensions"].get("correct", 0) for o in data["observations"])
+            print(
+                f"{name} {key}   {data['sheets']} sheets   "
+                f"numbers {data['drawing_id']['before']} -> {data['drawing_id']['after']} "
+                f"of {data['drawing_id']['eligible']}   "
+                f"stamps {data['observations'][0]['stamp_hits']} -> "
+                f"{data['observations'][1]['stamp_hits']} of {data['stamp_pages']}   "
+                f"dimensions {a} -> {b} of {data['targets']}"
+            )
 
 
 if __name__ == "__main__":
