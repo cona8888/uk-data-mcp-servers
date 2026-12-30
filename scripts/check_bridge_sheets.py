@@ -49,6 +49,7 @@ HOSTS = {
     "ferry": {"dot.alaska.gov"},
     "lockeast": {SOURCE},
     "locknorth": {SOURCE},
+    "lockstatus": {"foi.tfl.gov.uk", "gloucester.gov.uk", "planning.redcar-cleveland.gov.uk"},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -83,6 +84,7 @@ HOSTS = {
 LOCKS = {
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
     "locknorth": "62278a2ef829924a93ae3ac081d41350d096695096e109a500c9b51e5bd30318",
+    "lockstatus": "3705292d28d3496b800f6d1b9b4423bfb9f919d97d67ed9f96616ad8d3816741",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -115,6 +117,7 @@ FOLLOW_UP = (*SCHEMES, "lockcivil")
 TRANSFER = ("lockcrossing", "locktitle", "lockdetail")
 EXTRA = ("lockstrips", "lockmark")
 EVALUATION = (
+    "lockstatus",
     "locknorth",
     "lockeast",
 )

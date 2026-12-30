@@ -1,0 +1,212 @@
+{
+  "files": {
+    "route24": {
+      "url": "https://foi.tfl.gov.uk/FOI-3602-2425/STPJ274-TFL-010-26_01-DRG-TR-00002.pdf",
+      "bytes": 291575,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "def5912ea19987765a397724bcaaa09e368d46a1a637b9a9fb4dc464fba64739",
+      "text_layer": true,
+      "group": "tfl",
+      "known_project": true
+    },
+    "locked202x0": {
+      "url": "https://foi.tfl.gov.uk/FOI-2520-2526/STPJ274-TFL-010-27_XX-DRG-TR-00001.pdf",
+      "bytes": 454863,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "57fe9dbf2da2c6be8bb2a7e57c66963c7a629f8e166ab2a685d893af4dcc44dd",
+      "text_layer": true,
+      "group": "tfl",
+      "known_project": true
+    },
+    "locked202x1": {
+      "url": "https://foi.tfl.gov.uk/FOI-2520-2526/STPJ274-TFL-010-27_10-DRG-TR-00008.pdf",
+      "bytes": 332547,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "a7466418aa3c66f435edbb25fc97ef56dfa91cad83699f4b0bddf1dbcfd66254",
+      "text_layer": true,
+      "group": "tfl",
+      "known_project": true
+    },
+    "asbuilt38x29": {
+      "url": "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=QD1569-03-03+Engineering+Layout+Sheet+2+Rev+U.pdf&imageId=33101&isPlan=True&module=PLA&planId=23101&recordNumber=83079",
+      "bytes": 2221806,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "87de48d498dc275fb35402da98397626291f053ac5027036376237741b26eafc",
+      "text_layer": true,
+      "group": "roadlayout",
+      "known_project": false
+    },
+    "public36x16": {
+      "url": "https://gloucester.gov.uk/media/wn0hapku/33-paygrove-lane-2200708ful-amended-plan.pdf",
+      "bytes": 134790,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "6e570bf1ea910e7beebf4cc846e1fa828cc6fc0477d2c149e40d9d4b72c59268",
+      "text_layer": true,
+      "group": "planning",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "route24@1": {
+      "drawing_id_sha256": "aaf243060597d9826ecdbff64bd5afc9ec5135be430c40cee5c1aa7bd050e391",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            902,
+            944
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            731,
+            919
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            750,
+            941
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A London transport drawing with an explicit current status, a matching revision entry and a matching title. Score the status at sheet level once.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "74cc933da3a3ed2c74f456ed9840c442af9025298d9f04e520dacfad557f63ed",
+      "sheet_sha256": "def5912ea19987765a397724bcaaa09e368d46a1a637b9a9fb4dc464fba64739"
+    },
+    "locked202x0@1": {
+      "drawing_id_sha256": "a7e0736ac6d7e0bbfa649f881cd6223196981b826caa4fb1dceb10e2b2be39ec",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            902,
+            944
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            731,
+            919
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            750,
+            941
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A London transport drawing with an explicit current status, a matching revision entry and a matching title. Score the status at sheet level once.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5bbdc7e758b4efe6fe8646b8a02f51323949207c6581f2da88977acf2428cb78",
+      "sheet_sha256": "57fe9dbf2da2c6be8bb2a7e57c66963c7a629f8e166ab2a685d893af4dcc44dd"
+    },
+    "locked202x1@1": {
+      "drawing_id_sha256": "6cdd84941a78a4f47d85e734c0f33a0b1e60d737c9c9acf8dc3c2e2d44ae6a7e",
+      "revision_sha256": "374f7d67063c59c5c15f532b667026e29d4b2b28ed58d6faa32ec2abb690ad71",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            902,
+            944
+          ]
+        },
+        {
+          "kind": "revision",
+          "centre": [
+            731,
+            919
+          ]
+        },
+        {
+          "kind": "title",
+          "centre": [
+            750,
+            941
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "A London transport drawing with an explicit current status, a matching revision entry and a matching title. Score the status at sheet level once.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "387b95c7f29780a57c1b8893e6a05e8a0a1aaed051e4b01dbf9e93701c641b5b",
+      "sheet_sha256": "a7466418aa3c66f435edbb25fc97ef56dfa91cad83699f4b0bddf1dbcfd66254"
+    },
+    "asbuilt38x29@1": {
+      "drawing_id_sha256": "d3598fd2663d313fe623cf191658902b2e81ffe1c8992d0587a5a7b13fedf521",
+      "revision_sha256": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The note asks for records at completion. It does not identify the drawing as a record of completed work. Use the drawing number and revision at the foot of the sheet.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "2027c820c84826d91ef9ebe2f39134a82077a6cab397e0482c3844c0b19b0e16",
+      "sheet_sha256": "87de48d498dc275fb35402da98397626291f053ac5027036376237741b26eafc"
+    },
+    "public36x16@1": {
+      "drawing_id_sha256": "7a82488ef7307c11b84d21e2e7e9b7232250d851dce351a3000f838ad316c7fa",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "The as-built option is empty and planning is checked. Use the drawing field and its trailing issue, excluding the separate job number.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a48a3dc84daa5b01f2258e7473f26287358747138567f0cd4f6e3e425482e148",
+      "sheet_sha256": "6e570bf1ea910e7beebf4cc846e1fa828cc6fc0477d2c149e40d9d4b72c59268"
+    }
+  }
+}
