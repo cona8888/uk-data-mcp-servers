@@ -156,17 +156,21 @@ are part of that set. The 202 legacy checks are reported separately.
 |---|---:|---:|---:|---:|---:|
 | Baseline, `4ce27e6` | 1,005 | 455 | 60 | 0 | 39 |
 | [Intermediate sections reader](bridge-sheets/benchmark-sections.json), `a02cd70` | 1,258 | 496 | 58 | 0 | 457 |
+| [Intermediate span reader](bridge-sheets/benchmark.json), `7847725` | 1,295 | 508 | 58 | 1 | 401 |
 
-The intermediate reader recovered the three Coquet stamps but lost
-five other stamp locations. It gained 70 title pairs and lost 29. It
-returned a partial answer on pages where the OCR budget ran out. These
+Both intermediate readers recovered the three Coquet stamps but lost
+five other stamp locations. Each gained 70 title pairs. The sections
+reader lost 29 and the span reader lost 17. The span reader returned a
+partial extraction on `ext-s10-4@11` but its mismatch check stopped.
+The first attempt stays in the comparison. Pages with time limits
 remain in all applicable denominators. The runs shared a Windows host
 with other readers. CPU load, page complexity and the order of work
 affect these limits. A time limit can truncate a search even when both
 calls finish.
 
-Rebuild this comparison offline with
-`python scripts/compare_bridge_sheets.py --study benchmark-sections`.
+Rebuild the comparisons offline with
+`python scripts/compare_bridge_sheets.py --study benchmark-sections`
+and `python scripts/compare_bridge_sheets.py --study benchmark`.
 The compressed files contain observations, grades and checksums.
 Keep `main`, `earlier` and `review` together for each named reader.
 

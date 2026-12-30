@@ -38,6 +38,21 @@ def test_full_replay_retains_partial_responses_and_lost_stamp_locations():
     assert set(result["changed_queries"]) == {"stoke-deck"}
 
 
+def test_intermediate_span_run_records_the_failed_mismatch_check():
+    result = report.compute("benchmark")
+    earlier, later = result["all"]["calls"]
+    assert earlier["inputs"] == later["inputs"] == 5693
+    assert (later["extraction_stops"], later["assurance_stops"]) == (0, 1)
+    assert (earlier["time_limited"], later["time_limited"]) == (39, 401)
+    assert result["by_input"]["original"]["stops"] == {"neither": 1964, "new_stop": 1}
+    original = result["direct_originals"]
+    assert [r["dimensions"]["correct"] for r in original["observations"]] == [1005, 1295]
+    assert original["pair"]["after"] == 508 and original["pair"]["lost"] == 17
+    assert (original["stamps_gained"], original["stamps_lost"]) == (3, 5)
+    assert result["coquet"]["stamps_gained"] == 3
+    assert result["readings"]["spans"]["summary"]["original"]["unclear"] == 1
+
+
 def test_regional_units_are_separate_from_highway_results():
     result = report.compute("regional")
     report_data = result["comparisons"]["overprints"]["regional"]
