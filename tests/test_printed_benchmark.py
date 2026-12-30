@@ -31,6 +31,29 @@ def test_grid_inventory_separates_legible_widths_from_lengths_and_unclear_labels
     }
 
 
+def test_thickthorn_selection_counts_individual_labels_and_missing_glyphs():
+    (case,) = report.sheets.STRUCTURE_TRIAL
+    report.sheets.check_selection()
+    spec = report.sheets.manifest(case)
+    (file,) = spec["files"].values()
+    assert file["known_project"] and file["pages"] == list(range(29, 36))
+    refs = spec["targets"]
+    assert len(refs) == len({r["drawing_id_sha256"] for r in refs.values()}) == 7
+    assert all(r["revision_sha256"] and not r["as_built"] for r in refs.values())
+    assert Counter(d["kind"] for r in refs.values() for d in r["dimensions"]) == {
+        "width": 58,
+        "thickness": 12,
+        "clearance": 10,
+        "height": 2,
+        "span": 1,
+    }
+    rows = {k: {"readings": []} for k in refs}
+    rows["654x13@34"]["readings"].append({"bbox": [230, 823, 236, 826]})
+    assert report.study.exclusion_checks(rows, refs) == {
+        "invisible": {"positions": 8, "flagged": [["654x13@34", 0]]}
+    }
+
+
 def test_first_use_inventory_keeps_unit_controls_and_transport_routes_separate():
     report.sheets.check_selection()
     (selection,) = report.FIRST_USE.values()

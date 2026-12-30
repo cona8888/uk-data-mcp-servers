@@ -1,0 +1,865 @@
+{
+  "files": {
+    "654x13": {
+      "url": "https://nationalhighways.citizenspace.com/he/a47-a11-thickthorn-junction-improvement/results/schemeassessmentreportappendix2018part2.pdf",
+      "bytes": 14442109,
+      "total": 35,
+      "pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "kind": "drawing",
+      "sha256": "461de39094f09df8bd7bd0409e476f1cd20dbf0333fb3d88aef352337af3f17f",
+      "text_layer": true,
+      "group": "thickthorn",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "654x13@29": {
+      "drawing_id_sha256": "338ffc625eed1c07feac3c3b2027b1bd7c8187fcc4a3b9371c64e964a7e94744",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            240,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            260,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            289,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            308,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            466,
+            452
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            484,
+            453
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            513,
+            453
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            531,
+            452
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            569,
+            452
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            588,
+            453
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            617,
+            453
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            62,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            110,
+            692
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            285,
+            689
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            333,
+            689
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5000",
+          "centre": [
+            169,
+            786
+          ]
+        },
+        {
+          "kind": "height",
+          "value_mm": "5000",
+          "centre": [
+            391,
+            783
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2940",
+          "centre": [
+            282,
+            775
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "500",
+          "centre": [
+            43,
+            760
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "500",
+          "centre": [
+            265,
+            761
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "450",
+          "centre": [
+            156,
+            735
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "450",
+          "centre": [
+            379,
+            732
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use the 11 strip and lane widths over the underpass in A, the four half widths in B and C, both outside heights, both wall and roof thicknesses and the explicit minimum headroom in C. The two heights are overall, not free openings. Exclude levels, offset parts and longitudinal dimensions. Four of the latter have a missing glyph.",
+      "exclusions": [
+        {
+          "reason": "invisible",
+          "centre": [
+            278,
+            427
+          ]
+        },
+        {
+          "reason": "invisible",
+          "centre": [
+            625,
+            430
+          ]
+        },
+        {
+          "reason": "invisible",
+          "centre": [
+            193,
+            547
+          ]
+        },
+        {
+          "reason": "invisible",
+          "centre": [
+            406,
+            549
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "21d528a6e965d4ffa068510a73aaf28986bfd37c7617dea78ca2a429f9704282",
+      "sheet_sha256": "6db097a1c86072d7e2746af0d7e1fa1b98860d31f208c8c09344ded7838adcef"
+    },
+    "654x13@30": {
+      "drawing_id_sha256": "ec589e28cdb10247c29c1b30d6860d9f7b4e2a91d6ffe66f3e284180b79eac83",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            229,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            271,
+            515
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            327,
+            515
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            375,
+            522
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            282,
+            583
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "140",
+          "centre": [
+            303,
+            717
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            447,
+            519
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            373,
+            796
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use both minimum headrooms in sections A and B. In A take the two raised verges and two lanes. Keep any hard strip included in the printed lane value. Select the facing and minimum surfacing thicknesses. Exclude the overall opening, slab depths, levels, scale bars and longitudinal dimensions. One longitudinal figure has a missing glyph.",
+      "exclusions": [
+        {
+          "reason": "invisible",
+          "centre": [
+            420,
+            687
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6c17887c9325a044f158b66f6be310b4d2824bac69bfe239c94f0d1b668d6922",
+      "sheet_sha256": "6edb96698738f7536e1cce5657a0ad1e91119bbbe2afc9a4e8caf537e3010ea5"
+    },
+    "654x13@31": {
+      "drawing_id_sha256": "691a7a1de4d8439b5c8d3e6f39fe59957ad30a1f65f239a3176c84fabf5b2413",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            208,
+            524
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            251,
+            512
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            306,
+            512
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            355,
+            519
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            262,
+            580
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "140",
+          "centre": [
+            513,
+            701
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            411,
+            516
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            405,
+            795
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use both minimum headrooms in sections A and B. In A take the two raised verges and two lanes. Keep any hard strip included in the printed lane value. Select the facing and minimum surfacing thicknesses. Exclude the overall opening, slab depths, levels, scale bars and longitudinal dimensions. One longitudinal figure has a missing glyph.",
+      "exclusions": [
+        {
+          "reason": "invisible",
+          "centre": [
+            400,
+            667
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "07b4f396421b9b59d2de853eae64909feb56fe1c1b27f198fa1e91309aaecf75",
+      "sheet_sha256": "5b2122951abe22858ed32ccae74085dd860b65953afb162a9685bbfeddffb9e9"
+    },
+    "654x13@32": {
+      "drawing_id_sha256": "0d029c65030e279e1bf18c37c24eb4829459cf958de2c7009af1e7e62d12b303",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            229,
+            527
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            271,
+            512
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            327,
+            512
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            375,
+            519
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            282,
+            580
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "140",
+          "centre": [
+            531,
+            692
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            452,
+            516
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            470,
+            788
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use both minimum headrooms in sections A and B. In A take the two raised verges and two lanes. Keep any hard strip included in the printed lane value. Select the facing and minimum surfacing thicknesses. Exclude the overall opening, slab depths, levels, scale bars and longitudinal dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a919bdc06e951a1b97fc0a963efff16d8a5e06f9f943c29d4415bc0d1292a2d8",
+      "sheet_sha256": "72809c41edbbc5b9cc23ceaebe1e901459edb05e1ee556359ce12932b6ee1a51"
+    },
+    "654x13@33": {
+      "drawing_id_sha256": "b725952d07286c879c524db981eb15377cfd8e40f5e396f1912158829c1088a4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4500",
+          "centre": [
+            235,
+            510
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            279,
+            526
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            315,
+            526
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            348,
+            516
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "100",
+          "centre": [
+            267,
+            575
+          ]
+        },
+        {
+          "kind": "thickness",
+          "value_mm": "140",
+          "centre": [
+            561,
+            703
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            407,
+            516
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            384,
+            799
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use both minimum headrooms in sections A and B. In A take the two raised verges and two lanes. Keep any hard strip included in the printed lane value. Select the facing and minimum surfacing thicknesses. Exclude the overall opening, slab depths, levels, scale bars and longitudinal dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4f813fa7973731589839a0ad4721aa579fefb2d363c932a28ffdd26cc7af7bca",
+      "sheet_sha256": "e0881e78ae2686c544481a68444933bad03a58325cd5000e64300a9b7d7202d8"
+    },
+    "654x13@34": {
+      "drawing_id_sha256": "73179c8a8043e4a1a40955a2a26ff3a546b3585a6b2082e5c23e8a00c4328ddf",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "25410",
+          "centre": [
+            389,
+            424
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            270,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            298,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            341,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            368,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            389,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            410,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            438,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            481,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            509,
+            442
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            128,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            161,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            181,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            209,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            253,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            296,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            367,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2350",
+          "centre": [
+            387,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            407,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            434,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            478,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            534,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            555,
+            617
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            587,
+            617
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "13900",
+          "centre": [
+            234,
+            817
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "4720",
+          "centre": [
+            270,
+            825
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Compare the existing overall width and the two component chains separately. Omit the variable slip road. No inference of an overall width from the component chains. Also use square span and vertical clearance in B. Exclude approximate extensions and skew span. The skew span and left extension contain missing glyphs.",
+      "exclusions": [
+        {
+          "reason": "invisible",
+          "centre": [
+            232,
+            824
+          ]
+        },
+        {
+          "reason": "invisible",
+          "centre": [
+            188,
+            592
+          ]
+        }
+      ],
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7691be25ea49044d0ba15a21d5d0fdb157a8ff25975afb77be9561ca3c88cebc",
+      "sheet_sha256": "54e27cb7cb0d617ae30322d67edb3354c4f5cab889050d5f4cb2d2c924e2e23c"
+    },
+    "654x13@35": {
+      "drawing_id_sha256": "389aab39c712d48eb1f43cdca75f2e02c0558c4ae7c188aaa004ae804a77c1a2",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "36650",
+          "centre": [
+            286,
+            649
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "24100",
+          "centre": [
+            311,
+            710
+          ]
+        }
+      ],
+      "note": "A47 and A11 Thickthorn. Earlier design for information. Note 3 specifies millimetres. Use the widened and existing square widths across the north abutment in elevation A-A only. They refer to different states. Exclude plan chain lengths, foundation details, levels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ef48ec05732a9ba0ac258f1acb182c99f656965abcf22e9efc152ce2f9a8821c",
+      "sheet_sha256": "791e6142ab3defd7f7ae9ba36aa588c21db1309199bc8caa3167f373f6eb4566"
+    }
+  }
+}

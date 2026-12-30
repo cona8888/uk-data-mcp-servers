@@ -579,6 +579,26 @@ Never add a lane width to its parent carriageway. This group tests
 transfer to other sheets and includes familiar schemes. It cannot
 estimate recognition on an independent sample of contracts.
 
+## Additional National Highways structure sheets
+
+Reserve [seven more A47/A11 drawings](bridge-lockthick-2026-12-30.json)
+from the [2018 Thickthorn assessment appendix](https://nationalhighways.citizenspace.com/he/a47-a11-thickthorn-junction-improvement/results/schemeassessmentreportappendix2018part2.pdf#page=29).
+Use PDF pages 29–35, including both sheets for structure 23-S6.
+These are earlier designs issued for information. The scheme is familiar.
+The file, identifiers and rendered pages differ from the earlier test.
+Count the seven title pairs and test for false record marks. Score
+**83 selected positions** in their own group. These include 58 widths,
+12 thicknesses, ten clearances, two overall heights and a square span.
+Minimum headrooms appear in more than one section. These positions
+are correlated, even when the labels have different locations.
+
+Note 3 specifies millimetres. Keep overall and component widths,
+existing and proposed states, clearances and structural heights
+distinct. In eight places a digit is missing in the rendered view.
+For example the final digit of the skew span on page 34 appears
+as an empty box. Check responses at the eight excluded positions
+separately. A text-layer value there cannot earn credit.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers

@@ -66,6 +66,7 @@ HOSTS = {
     "locka7": {"www.transport.gov.scot"},
     "locksubways": {"www.transport.gov.scot"},
     "lockrural": {"www.transport.gov.scot"},
+    "lockthick": {"nationalhighways.citizenspace.com"},
     "locklimits": {
         "next.shropshire.gov.uk",
         "www.bracknell-forest.gov.uk",
@@ -140,6 +141,7 @@ LOCKS = {
     "locka7": "97307050946f0081b47fdfcc1f3b6192943625261077531f28992a46b3c5a092",
     "locksubways": "28527702e9144d92827d58d444bc3750eb8997f0f40beafcd41d228040054964",
     "lockrural": "991902d483cf88fe61ceb9e6ffd327d3cd62b8833848f2448a4300c2adb838ab",
+    "lockthick": "26496ba5700afa0a331d9a953e905248aec29643dc09616113fa4e722518c272",
     "locknewplans": "3f0e7c78fe3111e7de2a8702e74b1ea30efa9e42d4fa978cf8e88f5e700bea96",
     "locknounits": "f33801372ca5e0e2af87dd27d64067e1c1cbde98b59dd7a8e515ebed677b353f",
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
@@ -220,6 +222,7 @@ SOURCE_TRIAL = (
 )
 WIDTH_TRIAL = ("locknewplans", "lockstation", "locklimits", "lockopen")
 GRID_TRIAL = ("lockclass", "lockappendix", "locka5", "locka7", "locksubways", "lockrural")
+STRUCTURE_TRIAL = ("lockthick",)
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -233,6 +236,7 @@ RESERVED = (
     *SOURCE_TRIAL,
     *WIDTH_TRIAL,
     *GRID_TRIAL,
+    *STRUCTURE_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -284,6 +288,7 @@ def reference(case):
             *SOURCE_TRIAL,
             *WIDTH_TRIAL,
             *GRID_TRIAL,
+            *STRUCTURE_TRIAL,
         )
         else "2026-12-29"
     )
