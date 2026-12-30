@@ -50,12 +50,19 @@ def component_pair(glyphs, aspect):
     from .title_block import recognise, words_from_glyphs
 
     votes = []
-    for spacing in (0.16, 0.08):
+    for spacing in (0.16, 0.12, 0.08):
+        if spacing == 0.12 and votes:
+            continue
         words = words_from_glyphs(glyphs, aspect, spacing=spacing)
         if not {"ORIGINATOR", "SUITABILITY", "VOLUME", "REVISION"} <= {w.token for w in words}:
             return []
         hits = recognise(words, "layout")
         issue_fields(words, hits)
+        # A hyphen can touch the type and role at default spacing. Retry
+        # only when no field was found and the full heading grid is present.
+        # Never override a partial, ambiguous or contradictory result.
+        if not hits and spacing == 0.16 and _joined_role(words):
+            continue
         if (
             len(hits) != 2
             or {v["key"] for v in hits} != {"drawing_id", "revision"}
@@ -64,7 +71,40 @@ def component_pair(glyphs, aspect):
         ):
             return []
         votes.append(hits)
-    return votes[0] if votes[0] == votes[1] else []
+    return votes[0] if len(votes) == 2 and votes[0] == votes[1] else []
+
+
+def _joined_role(words):
+    """Match a hyphenated group over distinct Type and Role headings."""
+    rows = [
+        line
+        for line in lines(words, tolerance=0.36)
+        if [w.token or w.text for w in line]
+        == ["LOCATION", "|", "TYPE", "|", "ROLE", "|", "NUMBER"]
+    ]
+    if len(rows) != 1:
+        return False
+    location, start, kind, _, role, end, serial = rows[0]
+    h = location.height
+    groups = [
+        v
+        for v in words
+        if location.left - h < v.cx < serial.right + h and h < location.cy - v.cy < 3 * h
+    ]
+    if len(groups) != 3:
+        return False
+    area, pair, number = sorted(groups, key=lambda v: v.cx)
+    return (
+        re.fullmatch(r"[A-Z]\d{1,4}", area.text)
+        and re.fullmatch(r"-DR-[A-Z]{1,2}-", pair.text)
+        and re.fullmatch(r"\d{4,6}", number.text)
+        and abs(area.cx - location.cx) < h / 2
+        and abs(start.cx - pair.left) < h / 2
+        and pair.left < kind.cx < role.cx < pair.right
+        and abs(end.cx - pair.right) < h / 2
+        and abs(number.cx - serial.cx) < h / 2
+        and max(w.cy for w in groups) - min(w.cy for w in groups) < h / 3
+    )
 
 
 def _rows(tail, label, cells):
@@ -168,7 +208,10 @@ def _suitability(tail, code):
         if len(line) < 3:
             continue
         val = line[-1]
-        complete = [w.token for w in line[:-1]] == ["A", "APPROVED", "FOR", "STAGE", "COMPLETE"]
+        complete = [w.token for w in line[:-1]] in (
+            ["A", "APPROVED", "FOR", "STAGE", "COMPLETE"],
+            ["S1", "FIT", "FOR", "COORDINATION"],
+        )
         if (
             (re.fullmatch(r"[A-Z]\d", line[0].text) or complete)
             and re.fullmatch(r"[A-Z]\d{2}(?:\.\d{1,2})?", val.text)

@@ -86,6 +86,9 @@ def _local_columns(words, labels):
     """Retain the full caption when a road component is split across rows."""
     columns = list(labels)
     for word in words:
+        if word.text.lower() == "cycle/footpath" and 1.5 <= word.height <= 18:
+            columns.append((word, word))
+            continue
         if word.token not in {"LANE", "HATCHING", "FOOTWAY"}:
             continue
         if not 1.5 <= word.height <= 18:
@@ -147,9 +150,150 @@ def _side_components(pairs):
             verges = [n.cx - fig.cx for n, v in nearby if v.token == "VERGE"]
             if verges and min(verges) < 0 < max(verges):
                 yield fig
+        if label.token == "CYCLEFOOTPATH" and fig.text.endswith("m"):
+            # The path above a verge needs a neighbouring carriageway too.
+            if (
+                any(
+                    v.token == "VERGE" and 0 < n.cy - fig.cy < 3 * h and abs(n.cx - fig.cx) < h
+                    for n, v in pairs
+                )
+                and len({v.token for _, v in nearby if re.fullmatch(r"LANE\d", v.token)}) >= 2
+            ):
+                yield fig
 
 
-def _widths_below(words, labels, note, varying_verge, candidate):
+def excludes_width(word):
+    """Return whether a neighbouring token qualifies or breaks a dimension."""
+    return (
+        _BLOCK.search(word.text.strip("()."))
+        or word.token in {"NOTE", "SEE", "TO"}
+        or word.text in {"+", "-", "–", "*"}
+    )
+
+
+def _junction_labels(rows, words):
+    """Complete junction captions above a metre figure on a cross-section.
+
+    A road name by itself, an orphan 'lane' or an arbitrary work reference
+    cannot supply the caption. Stacked words share one vertical axis.
+    """
+    references = [
+        join(row)
+        for row in rows
+        if len(row) == 3 and re.fullmatch(r"\(Work No\. \d{1,3}[A-Z]?\)", join(row).text, re.I)
+    ]
+    if (
+        len(references) > 64
+        or sum(v.token in {"ISLAND", "REGION", "BOUND", "TRANSITION"} for v in words) > 96
+    ):
+        return
+    for row in rows:
+        if not 1 <= len(row) <= 16:
+            continue
+        phrase = join(row)
+        if len(row) == 2 and re.fullmatch(
+            r"Diverging lane|Existing [AMB]\d{1,4}", phrase.text, re.I
+        ):
+            if not 0 <= row[1].left - row[0].right < row[0].height * 0.75:
+                continue
+            # An optional Work No. occupies the next row on some sheets.
+            yield row[0], phrase
+            if row[0].token == "EXISTING":
+                for sub in references:
+                    if (
+                        abs(sub.cx - phrase.cx) < 0.35 * phrase.height
+                        and 0.72 < (sub.cy - phrase.cy) / phrase.height < 1.36
+                        and 0.8 < sub.height / phrase.height < 1.24
+                    ):
+                        yield row[0], join([phrase, sub])
+        for word in row:
+            if word.token in {"PROW", "SEPARATION"} and word.text.isalpha():
+                yield word, word
+            if (
+                word.token not in {"ISLAND", "REGION", "BOUND", "TRANSITION"}
+                or not 1.5 < word.height < 18
+            ):
+                continue
+            above = sorted(
+                (
+                    w
+                    for w in words
+                    if abs(w.cx - word.cx) < 0.43 * word.height
+                    and 0.72 < (word.cy - w.cy) / word.height < 2.72
+                    and 0.8 < w.height / word.height < 1.24
+                ),
+                key=lambda w: w.cy,
+            )
+            if len(above) not in (1, 2):
+                continue
+            group = [*above, word]
+            if any(not 0.72 < (b.cy - a.cy) / word.height < 1.36 for a, b in zip(group, group[1:])):
+                continue
+            caption = join(group)
+            if re.fullmatch(
+                r"Ghost island|Diverge nose region|(?:East|West|North|South) Bound|"
+                r"Hardstrip-Hardshoulder transition",
+                caption.text,
+                re.I,
+            ):
+                yield word, caption
+
+
+def _junction_widths(pairs, junctions):
+    """Confirm each extra feature independently against the neighbouring lanes."""
+    for fig, label in pairs:
+        if label not in junctions or not fig.text.endswith("m"):
+            continue
+        h = fig.height
+        near = [
+            (q, v.token)
+            for q, v in pairs
+            if q != fig
+            and q.text.endswith("m")
+            and abs(q.cx - fig.cx) < 34 * h
+            and 0.78 < q.height / h < 1.28
+        ]
+        if label.token == "HARDSTRIPHARDSHOULDERTRANSITION":
+            row = [
+                (q, name)
+                for q, name in near
+                if 2.5 < (q.cy - fig.cy) / h < 5.5 and abs(q.cx - fig.cx) < 10 * h
+            ]
+        else:
+            row = [(q, name) for q, name in near if abs(q.cy - fig.cy) < 0.42 * h]
+        lanes = [(q, name) for q, name in row if re.fullmatch(r"LANE\d?", name)]
+        names = {name for _, name in row}
+        if label.token in {"GHOSTISLAND", "DIVERGENOSEREGION", "SEPARATION"}:
+            # Require a captioned lane immediately to either side.
+            left = [q for q, name in lanes if 1.3 < (fig.cx - q.cx) / h < 6]
+            right = [q for q, name in lanes if 1.3 < (q.cx - fig.cx) / h < 6]
+            if left and right and "VERGE" in names:
+                yield fig
+                yield max(left, key=lambda w: w.cx)
+                yield min(right, key=lambda w: w.cx)
+        elif label.token.startswith("EXISTING") or label.token == "DIVERGINGLANE":
+            if (
+                "VERGE" in names
+                and len({name for _, name in lanes if name != "LANE"}) >= 2
+                and any(q.cx < fig.cx for q, _ in row)
+                and any(q.cx > fig.cx for q, _ in row)
+            ):
+                yield fig
+        else:
+            dirs = [
+                name for q, name in row if name.endswith("BOUND") and abs(q.cx - fig.cx) < 10 * h
+            ]
+            if label.token.endswith("BOUND"):
+                dirs.append(label.token)
+            if (
+                len(dirs) == 2
+                and set(dirs) in ({"EASTBOUND", "WESTBOUND"}, {"NORTHBOUND", "SOUTHBOUND"})
+                and "VERGE" in names
+            ):
+                yield fig
+
+
+def _widths_below(rows, words, labels, note, varying_verge, candidate):
     """Read a series of widths *below* their captions in a road section."""
     values = [
         w
@@ -169,6 +313,18 @@ def _widths_below(words, labels, note, varying_verge, candidate):
         if sum(w.token in {"LANE", "HATCHING", "FOOTWAY"} for w in words) > 180:
             return
         labels = _local_columns(words, labels)
+    junctions = set()
+    if (
+        note
+        and {"LANE", "VERGE", "CROSS"} <= tokens
+        and tokens & {"SECTION", "SECTIONS"}
+        and tokens & {"ISLAND", "REGION", "SEPARATION", "BOUND", "PROW", "DIVERGING", "EXISTING"}
+        and len(words) <= 2600
+    ):
+        extra = list(_junction_labels(rows, words))
+        if len(extra) <= 64:
+            labels = [*labels, *extra]
+            junctions = {v for _, v in extra}
     pairs = []
     for fig in values:
         h = fig.height
@@ -178,7 +334,9 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             for first, label in labels
             if 0.75 < first.height / h < 1.35
             and abs(label.cx - fig.cx) <= 0.42 * h
-            and 0.28 < (fig.cy - label.bottom) / h < (1.8 if explicit else 9)
+            and 0.28
+            < (fig.cy - label.bottom) / h
+            < (0.9 if label in junctions else 1.8 if explicit else 9)
             and label.token != "CARRIAGEWAY"
         ]
         if staggered:
@@ -205,12 +363,8 @@ def _widths_below(words, labels, note, varying_verge, candidate):
                 (abs(w.cx - fig.cx) < 0.8 * h and label.bottom < w.cy < fig.cy - 0.4 * h)
                 or (
                     abs(w.cx - fig.cx) < 2 * h
-                    and label.top - h < w.cy < fig.bottom + h
-                    and (
-                        _BLOCK.search(w.text.strip("()."))
-                        or w.token in {"NOTE", "SEE", "TO"}
-                        or w.text in {"+", "-", "–", "*"}
-                    )
+                    and label.top - h <= w.cy <= fig.bottom + h
+                    and excludes_width(w)
                 )
                 or (
                     abs(w.cy - fig.cy) < 0.55 * h
@@ -222,6 +376,7 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             continue
         pairs.append((fig, label))
     anchors = list(_side_components(pairs)) if staggered else []
+    junction_values = set(_junction_widths(pairs, junctions)) if junctions else set()
     paths = []
     for fig, label in pairs:
         if label.token in {
@@ -259,33 +414,45 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             anchors.append(fig)
     for fig, label in sorted(pairs, key=lambda pair: (pair[0].cy // 2, pair[0].cx)):
         explicit = fig.text.endswith("m")
-        if not any(
-            a == fig
-            or (
-                label.token == "VERGE"
-                and abs(a.cx - fig.cx) < 75 * fig.height
-                and abs(a.cy - fig.cy) < fig.height * 0.4
-                and a.text.endswith("m") == explicit
+        if label.token == "CYCLEFOOTPATH" and fig not in anchors:
+            continue
+        if label in junctions and fig not in junction_values:
+            continue
+        if (
+            fig not in junction_values
+            and not any(
+                a == fig
+                or (
+                    label.token == "VERGE"
+                    and abs(a.cx - fig.cx) < 75 * fig.height
+                    and abs(a.cy - fig.cy) < fig.height * 0.4
+                    and a.text.endswith("m") == explicit
+                )
+                for a in paths
             )
-            for a in paths
-        ) and not any(
-            a.text.endswith("m") == explicit
-            and abs(a.cx - fig.cx) < 16 * fig.height
-            and abs(a.cy - fig.cy)
-            < (
-                5.8
-                if staggered and label.token in {"HARDSHOULDER", "ROADHATCHING"}
-                else 4.6
-                if staggered
-                else 4
+            and not any(
+                a.text.endswith("m") == explicit
+                and abs(a.cx - fig.cx) < 16 * fig.height
+                and abs(a.cy - fig.cy)
+                < (
+                    5.8
+                    if staggered and label.token in {"HARDSHOULDER", "ROADHATCHING"}
+                    else 4.6
+                    if staggered
+                    else 4
+                )
+                * fig.height
+                for a in anchors
             )
-            * fig.height
-            for a in anchors
         ):
             continue
         title = (
             "Shared cycleway/footway"
             if label.token == "SHAREDCYCLEWAYFOOTWAY"
+            else "PRoW"
+            if label.token == "PROW"
+            else label.text
+            if label.token.startswith("EXISTING")
             else label.text.title()
         )
         item = candidate(
@@ -306,17 +473,21 @@ def _widths_below(words, labels, note, varying_verge, candidate):
             }
 
 
-def road_widths(rows, note, candidate):
-    """Read dimension strings over aligned lane captions, excluding qualified sizes."""
-    if note and (
-        note["unit"] != "m"
-        or note["method"] != "layout"
-        or not re.fullmatch(
+def general_metres(note):
+    return (
+        note["unit"] == "m"
+        and note["method"] == "layout"
+        and re.fullmatch(
             r"all dimensions (?:are )?(?:shown |given )?in (?:metres|meters|m)[.,]?",
             note["raw"],
             re.I,
         )
-    ):
+    )
+
+
+def road_widths(rows, note, candidate):
+    """Read dimension strings over aligned lane captions, excluding qualified sizes."""
+    if note and not general_metres(note):
         note = None
     words = [w for row in rows for w in row]
     if len(words) > 5000:
@@ -329,7 +500,7 @@ def road_widths(rows, note, candidate):
         re.search(r"\bverge widths?.*\bvar(?:y|ies|iable)\b", " ".join(w.text for w in row), re.I)
         for row in rows
     )
-    yield from _widths_below(words, labels, note, varying_verge, candidate)
+    yield from _widths_below(rows, words, labels, note, varying_verge, candidate)
     if not note:
         return
     values = [w for w in words if _SIZE.fullmatch(w.text) and 1.5 <= w.height <= 18]

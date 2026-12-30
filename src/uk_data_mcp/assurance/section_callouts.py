@@ -74,6 +74,104 @@ def overprinted_units(words, glyphs):
     return [edits.get(w, w) for w in words] if edits else words
 
 
+def overprinted_widths(words, glyphs):
+    """Read a group of identical, twice-plotted road section annotations.
+
+    Keep this pass separate from all other text and unit parsing. For example,
+    a literal 11 mm annotation must never turn into a one-metre hard strip.
+    An extra digit, shifted layer or missing copy invalidates a whole word.
+    """
+    tokens = {w.token for w in words}
+    if (
+        not {"LLAANNEE", "VVEERRGGEE", "HHAARRDDSSTTRRIIPP"} <= tokens
+        or not {"SECTION", "SECTIONS"} & tokens
+        or len(glyphs) > 24000
+        or len(words) > 2600
+    ):
+        return []
+    from .sections import excludes_width, general_metres, road_widths
+    from .title_block import bbox
+
+    notes = dim.unit_notes(words, "layout")
+    if not notes or not all(general_metres(n) for n in notes):
+        return []
+    counts = Counter(glyphs)
+    doubled = {
+        w: w.text[::2]
+        for w in words
+        if 1.5 <= w.height <= 18
+        and 2 <= len(w.text) <= 42
+        and w.text == "".join(c * 2 for c in w.text[::2])
+    }
+    lanes = [w for w, s in doubled.items() if s.upper() == "LANE"]
+    if not 2 <= len(lanes) <= 64 or len(doubled) > 300:
+        return []
+    # Index horizontal characters by row. Include single letters and any
+    # other material in a word's box when checking for conflicting layers.
+    bands = {}
+    for char in counts:
+        bands.setdefault(int(char.cy // 8), []).append(char)
+    changes = {}
+    for w, value in doubled.items():
+        if not re.fullmatch(
+            r"(?:\d{1,2}(?:\.\d{1,3})?m|[1-9]|verge|lane|hardstrip|hard|shoulder|cycle/footpath)",
+            value,
+            re.I,
+        ):
+            continue
+        if value.isdigit() and not any(
+            abs(lane.cy - w.cy) < 0.4 * w.height and 0 <= w.left - lane.right < w.height
+            for lane in lanes
+        ):
+            continue
+        letters = sorted(
+            (
+                c
+                for row in range(int(w.top // 8), int(w.bottom // 8) + 1)
+                for c in bands.get(row, ())
+                if w.left <= c.cx <= w.right and w.top <= c.cy <= w.bottom
+            ),
+            key=lambda c: c.cx,
+        )
+        if (
+            len(letters) == len(value)
+            and all(counts[c] == 2 for c in letters)
+            and "".join(c.text for c in letters) == value
+            and all(a.cx < b.cx for a, b in zip(letters, letters[1:]))
+            and letters[0].left == w.left
+            and letters[-1].right == w.right
+        ):
+            changes[w] = replace(w, text=value)
+    if not {"LANE", "VERGE", "HARDSTRIP"} <= {w.token for w in changes.values()}:
+        return []
+    # A duplicated "min" or "varies" must still veto the nearby width.
+    # Only replace unverified words for exclusion, never to supply a figure
+    # or caption. Preserve every other neighbouring token.
+    checked = []
+    for w in words:
+        if w in doubled and excludes_width(short := replace(w, text=doubled[w])):
+            checked.append(short)
+        else:
+            checked.append(changes.get(w, w))
+    rows = list(dim._segments(checked))
+    numeric = {tuple(bbox(w)) for w in changes.values() if w.text.endswith("m")}
+    captions = {tuple(bbox(w)) for w in changes.values() if w.text.isalpha()}
+    found = []
+    for item in road_widths(rows, notes[0], dim._candidate):
+        if tuple(item["bbox"]) not in numeric or item["unit_basis"] != "value":
+            continue
+        # Require the complete caption, including a lane index or a second
+        # word on a separate line, to have the same two copies.
+        box = tuple(item["label_bbox"])
+        if box not in captions:
+            x, y, r, b = box
+            parts = [w for w in words if x <= w.cx <= r and y <= w.cy <= b]
+            if not parts or not all(w in changes for w in parts) or tuple(bbox(join(parts))) != box:
+                continue
+        found.append(item)
+    return found if len(found) >= 4 else []
+
+
 def profile_words(words, glyphs):
     """Separate joined or exactly overprinted captions in the visible layer.
 

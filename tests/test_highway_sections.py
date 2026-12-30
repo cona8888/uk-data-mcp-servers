@@ -5,11 +5,13 @@ from dataclasses import replace
 import pytest
 from PIL import Image, ImageDraw
 from test_bridge_fields import centred
+from test_dimensions import line
 
 from uk_data_mcp.assurance import (
     component_grid,
     dimensions,
     raster_sections,
+    recognition,
     route_notes,
     section_callouts,
     sections,
@@ -103,6 +105,10 @@ def test_centre_aligned_revision_requires_a_complete_suitability_row():
     assert not issue(grid[:-1] + [centred("C04", 954, 913, 4)])
     assert not issue(grid[:-2] + [centred("Complete?", 899, 913, 4), centred("A6", 950, 913, 4)])
     assert not issue(grid[:3] + grid[4:])
+    preliminary = grid[:4] + row("S1 Fit for Co-ordination P03", [822, 842, 858, 882, 950], 913)
+    assert issue(preliminary) == ["P03"]
+    for i in range(4, len(preliminary)):
+        assert not issue(preliminary[:i] + preliminary[i + 1 :])
 
 
 def test_separate_verge_labels_require_space_between_ink_runs():
@@ -155,6 +161,225 @@ def test_four_line_path_caption_is_not_just_a_footway():
     assert {v["label"] for v in entries} == {"Shared cycleway/footway width", "Verge width"}
     assert not road_values(words[:-1])
     assert not road_values(words[:3] + words[4:])
+
+
+def plotted_widths():
+    entries = line("ALL DIMENSIONS ARE IN METRES", y=80)
+    entries.append(centred("SECTIONS", 200, 115))
+    chars = []
+    for label, x in [
+        ("Verge", 142),
+        ("Hardstrip", 170),
+        ("Lane 1", 202),
+        ("Lane 2", 230),
+        ("Verge", 260),
+    ]:
+        value = "3.66m" if label.startswith("Lane") else "1m" if label == "Hardstrip" else "2m"
+        for word in (centred(label, x, 205), centred(value, x, 213)):
+            start = word.left
+            for part in word.text.split():
+                letters = glyphs(part, start, word.cy, 2)
+                chars.extend(letters)
+                entries.append(
+                    Word(
+                        "".join(c.text for c in letters),
+                        start,
+                        word.top,
+                        letters[-1].right,
+                        word.bottom,
+                    )
+                )
+                start = letters[-1].right + 3
+    return entries, chars
+
+
+def test_twice_printed_lane_and_width_need_both_copies():
+    words, chars = plotted_widths()
+    read = section_callouts.overprinted_widths
+    actual = read(words, chars)
+    assert [v["value_mm"] for v in actual] == ["2000", "1000", "3660", "3660", "2000"]
+    assert all(v["review_required"] and v["unit_basis"] == "value" for v in actual)
+    assert {v["label"] for v in actual} == {
+        "Verge width",
+        "Hardstrip width",
+        "Lane 1 width",
+        "Lane 2 width",
+    }
+    assert not read(words[1:], chars)
+    assert not read(words + line("ALL DIMENSIONS IN MM", y=55), chars)
+    assert not read([w for w in words if w.token != "SECTIONS"], chars)
+    # A literal 11mm, a shifted duplicate or an extra character inside a
+    # twice-plotted hard strip must never become 1m.
+    clean = [c for c in chars if abs(c.cx - 170) > 4 or c.cy != 213]
+    regular = glyphs("11mm", 164, 213)
+    i = next(i for i, c in enumerate(chars) if c.cy == 213 and abs(c.cx - 170) < 4)
+    for broken in [
+        clean + regular,
+        clean,
+        chars + [replace(chars[i], text="9")],
+        [*chars[:i], replace(chars[i], left=chars[i].left - 0.25), *chars[i + 1 :]],
+    ]:
+        assert all(v["label"] != "Hardstrip width" for v in read(words, broken))
+    for token in ("MIN", "mmaaxx", "±", "TTOO", "NNoomm.."):
+        assert all(
+            v["label"] != "Hardstrip width" for v in read(words + [centred(token, 181, 213)], chars)
+        )
+
+
+def test_path_requires_the_verge_below_and_two_distinct_lanes():
+    words = [centred("SECTION", 200, 105), centred("HARDSTRIP", 155, 125)]
+    words.extend([centred("Cycle/footpath", 150, 170), centred("3.50m", 150, 178)])
+    words.extend([centred("Verge", 148, 187), centred("2.00m", 148, 195)])
+    for index, x in [("1", 170), ("2", 198)]:
+        words.extend(
+            [centred("Lane", x - 3, 201), centred(index, x + 7.5, 201), centred("2.00m", x, 209)]
+        )
+
+    def path(items):
+        return [q["value_mm"] for q in road_values(items) if q["label"] == "Cycle/Footpath width"]
+
+    assert path(words) == ["3500"]
+    assert not path(words[:-3])
+    assert not path(words[:4] + words[6:])
+    assert not path([replace(w, text="1") if w.text == "2" else w for w in words])
+
+
+@pytest.mark.parametrize("caption", ["Ghost island", "Diverge nose region", "Separation"])
+def test_junction_width_needs_neighbouring_lanes_and_verge(caption):
+    words = [centred(t, 90 + n * 46, 100) for n, t in enumerate(("CROSS", "SECTION", "HARDSTRIP"))]
+    words.extend([centred("Verge", 88, 190), centred("4.0m", 88, 198)])
+    words.extend(centred(w, 146, 190 - i * 8) for i, w in enumerate(reversed(caption.split())))
+    words.append(centred("1.80m", 146, 198))
+    for x in (118, 174):
+        words.extend([centred("Lane", x, 190), centred("3.65m", x, 198)])
+
+    def island(items, unit="m"):
+        return [
+            q["value_mm"]
+            for q in road_values(items, unit)
+            if q["label"] == caption.title() + " width"
+        ]
+
+    assert island(words) == ["1800"]
+    assert not island(words[:-2])
+    assert not island(words[1:])
+    assert not island(words, "mm")
+    assert not island(words[:3] + words[5:])
+    assert not island(words + [centred("MIN", 146, 207)])
+    assert not island(words + [centred("2.05m", 146, 198)])
+
+
+def test_existing_road_section_keeps_work_reference_and_needs_numbered_lanes():
+    words = [centred("CROSS", 82, 120), centred("SECTION", 145, 120)]
+    words.extend([centred("Verge", 89, 201), centred("5m", 89, 209)])
+    for index, x in [("1", 122), ("2", 252)]:
+        words.extend(
+            [centred("Lane", x - 3, 201), centred(index, x + 7.5, 201), centred("3.65m", x, 209)]
+        )
+    words.extend([centred("Existing", 181, 193), centred("A82", 200.5, 193)])
+    words.extend([centred("(Work", 174, 201), centred("No.", 189, 201), centred("3A)", 201, 201)])
+    words.append(centred("24.90m", 188, 209))
+
+    def road(items):
+        return [q["label"] for q in road_values(items) if q["value_mm"] == "24900"]
+
+    assert road(words) == ["Existing A82 (Work No. 3A) width"]
+    assert not road(words[:5] + words[8:])
+    assert not road([w for w in words if w.text != "3A)"])
+    assert not road([w for w in words if w.text != "Existing"])
+
+
+def test_joined_role_requires_all_headings_dashes_and_two_consistent_votes(monkeypatch):
+    table = [
+        centred(t, x, 937, 5)
+        for t, x in zip(
+            "Location | Type | Role | Number".split(),
+            (877, 916, 924, 933, 942, 950, 966),
+            strict=True,
+        )
+    ]
+    table.extend(
+        [
+            centred("R05", 877, 927, 9),
+            centred("-DR-AC-", 933, 927, 10),
+            centred("402190", 966, 927, 8),
+        ]
+    )
+    table.extend(
+        centred(t, x, 902, 5)
+        for x, t in enumerate(("Volume", "Originator", "Revision", "Suitability"), 834)
+    )
+    assert sheet_reference._joined_role(table)
+    for i in range(10):
+        assert not sheet_reference._joined_role(table[:i] + table[i + 1 :])
+    assert not sheet_reference._joined_role(table + [centred("X", 948, 927)])
+    assert not sheet_reference._joined_role(
+        [replace(w, text="-DRAC-") if w.text == "-DR-AC-" else w for w in table]
+    )
+    calls = []
+
+    def spacing(chars, aspect, *, spacing):
+        calls.append(spacing)
+        return table
+
+    monkeypatch.setattr(title_block, "words_from_glyphs", spacing)
+    monkeypatch.setattr(sheet_reference, "issue_fields", lambda *_: None)
+    values = [
+        hit(
+            "drawing_id",
+            table[9],
+            "Drawing number (components)",
+            "layout",
+            value="ABC-XYZ-R05-DR-AC-402190",
+        ),
+        hit("revision", table[7], "Revision", "layout", value="P01"),
+    ]
+
+    def query(*results):
+        it = iter(results)
+        monkeypatch.setattr(title_block, "recognise", lambda *_: next(it))
+        calls.clear()
+        return sheet_reference.component_pair([], 1)
+
+    assert query([], values, values) == values
+    assert calls == [0.16, 0.12, 0.08]
+    assert not query(values[:1])
+    assert not query([], values, [values[0], {**values[1], "value": "P02"}])
+    assert not query([], [], values)
+
+
+def test_minimum_at_end_of_mixed_stream_excludes_every_other_nearby_character(monkeypatch):
+    import pypdfium2 as pdf
+
+    class Text:
+        def __init__(self, header, last):
+            self.raw = "X " + header + " " + last
+            self.boxes = [(0, 0, 2, 6), None]
+            for label, y in ((header, 720), (last, 712)):
+                self.boxes.extend((240 + i * 3, y, 243 + i * 3, y + 6) for i in range(len(label)))
+                self.boxes.append(None)
+
+        def get_charbox(self, i, loose):
+            return self.boxes[i]
+
+    monkeypatch.setattr(pdf.raw, "FPDFText_GetTextObject", lambda page, i: i + 1)
+    monkeypatch.setattr(pdf.raw, "FPDFTextObj_GetTextRenderMode", lambda j: 3 if j == 1 else 0)
+    monkeypatch.setattr(pdf.raw, "FPDFText_GetCharAngle", lambda page, i: 0)
+
+    text = Text("River Road Overbridge", "Minimum Headroom Clearance = 6.45m")
+
+    def read(page, hidden=None):
+        return recognition._isolated_minimum(
+            page, page.raw, hidden or {0}, (0, 0, 1000, 1000), 0, 1
+        )
+
+    printed = read(text)
+    assert "".join(w.text for w in printed).endswith("MinimumHeadroomClearance=6.45m")
+    assert not read(text, {0, len(text.raw) - 2})
+    assert not read(Text("Not River Road Bridge", "Minimum Headroom = 6.45m"))
+    assert not read(Text("River Road Bridge", "Minimum Headroom = 6.45m + 0.1m"))
+    text.boxes[0] = (230, 712, 233, 718)
+    assert not read(text)
 
 
 def test_two_votes_can_veto_a_cell_and_never_supply_a_letter(monkeypatch):

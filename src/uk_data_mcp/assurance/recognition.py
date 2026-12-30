@@ -219,6 +219,83 @@ def _profile_line(text, line, hidden, bounds, rotation):
     return True
 
 
+def _isolated_minimum(text, raw, hidden, bounds, rotation, aspect):
+    """Keep a complete, painted bridge caption at the end of a mixed PDF run.
+
+    Some plotters put *all* the title fields and a distant bridge callout
+    on one PDFium line. Only restore a self-contained two-line block to the
+    horizontal dimension stream. No drawing number or issue can use it.
+    """
+    import pypdfium2 as pdf
+
+    if len(raw) > 12000 or len(hidden) > 256:
+        return []
+    m = re.search(
+        r"\b(Minimum Headroom(?: Clearance)? = [1-9]\d?\.\d{1,3}m) *\Z",
+        raw.rstrip("\r\n"),
+        re.I,
+    )
+    if not m:
+        return []
+    start = max(raw.rfind("\n", 0, m.start()), raw.rfind("\r", 0, m.start())) + 1
+    if not any(start <= j < m.start() for j in hidden):
+        return []
+    if any(j >= m.start() for j in hidden):
+        return []
+
+    def letter(i):
+        return Word(raw[i], *transform(text.get_charbox(i, loose=True), bounds, rotation))
+
+    run = [letter(i) for i in range(*m.span(1)) if not raw[i].isspace()]
+    first = run[0]
+    h = first.height
+    if not 2 < h < 14 or any(
+        abs(c.cy - first.cy) > 0.14 * h or a.cx >= c.cx or c.left - a.right > 0.7 * h
+        for a, c in zip(run, run[1:])
+    ):
+        return []
+    heading = []
+    for i, char in enumerate(raw):
+        if char.isspace():
+            continue
+        c = letter(i)
+        if (
+            max(c.left - run[-1].right, first.left - c.right) > 5 * h
+            or abs(c.cy - first.cy) > 3.5 * h
+        ):
+            continue
+        obj = pdf.raw.FPDFText_GetTextObject(text, i)
+        a = pdf.raw.FPDFText_GetCharAngle(text, i)
+        if (
+            i < start
+            or i in hidden
+            or not obj
+            or pdf.raw.FPDFTextObj_GetTextRenderMode(obj) not in (0, 1, 2)
+            or not math.isfinite(a)
+            or abs(math.remainder(math.degrees(a) + rotation, 360)) > 1
+            or not 0.85 < c.height / h < 1.15
+            or not (0 < c.left < c.right < 1000 and 0 < c.top < c.bottom < 1000)
+        ):
+            return []
+        if i < m.start():
+            heading.append(c)
+    if (
+        not 7 <= len(heading) <= 48
+        or abs(heading[0].left - first.left) > h / 3
+        or any(not 0.9 < (first.cy - c.cy) / h < 1.65 for c in heading)
+        or any(a.cx >= c.cx or c.left - a.right > 0.7 * h for a, c in zip(heading, heading[1:]))
+    ):
+        return []
+    caption = " ".join(v.text for v in words_from_glyphs(heading, aspect))
+    if re.search(
+        r"\b(?:not|no|draft|approx\w*|var\w*|subject|add|less|omit|superseded)\b", caption, re.I
+    ):
+        return []
+    if not re.fullmatch(r"(?:[a-z'-]+ ){1,5}(?:over|under|foot)?bridge", caption, re.I):
+        return []
+    return heading + run
+
+
 def _glyphs(
     page,
     watermarks=None,
@@ -307,6 +384,14 @@ def _glyphs(
                 # In a mixed run, removing only a digit or a negative prefix
                 # could create a different number or status. Suppress that row.
                 remove = set(hidden)
+                if horizontal is not None:
+                    try:
+                        w, h = page.get_size()
+                        horizontal.extend(
+                            _isolated_minimum(text, raw, remove, bounds, rotation, h / w)
+                        )
+                    except pdf.PdfiumError:
+                        pass
                 for line in re.finditer(r"[^\n\r]+", raw):
                     if any(i in remove for i in range(line.start(), line.end())):
                         try:
@@ -3767,6 +3852,7 @@ def _dimensions(
     vertical_areas=(),
     outline_figures=(),
     plotted=(),
+    repeated_widths=(),
 ):
     """Keep visual annotations independent of the fields used to compare records."""
     if turn:
@@ -3917,6 +4003,8 @@ def _dimensions(
         note = None
         issues.append("check_dimension_units")
     results = list(dim.labelled(words, "layout", note))
+    if not turn and note and note["unit"] == "m":
+        results.extend(repeated_widths)
     results.extend(profile)
     results.extend(outline_figures)
     results.extend(
@@ -4221,6 +4309,10 @@ def _dimensions(
     # A long table of one type or an unlabelled line cannot raise the limit.
     limit = dim.MAX_PER_PAGE
     if len(results) > limit and not turn and words:
+        # A section may have multiple separate, doubly printed chains.
+        # Each item needs an explicit unit, caption and identical glyph boxes.
+        if len(repeated_widths) > limit and note and note["unit"] == "m":
+            limit = dim.MAX_SECTION_FIGURES
         width_boxes = {
             tuple(q["bbox"])
             for q in results
@@ -4674,6 +4766,7 @@ class Reader:
         disputes = []
         frame_figures = []
         scanned_sections = []
+        repeated_widths = []
         search_spots = []
         detail_areas = []
         profile_bands = []
@@ -4783,7 +4876,7 @@ class Reader:
             )
             dimension_words = (
                 sheet_words
-                if len(horizontal) == len(glyphs_all)
+                if len(horizontal) == len(glyphs_all) and "verify_image_text" not in issues
                 else words_from_glyphs(horizontal, aspect)
             )
             if any(re.search(r"\d\d\.\.\d\d|\bOOvveerr", v.text) for v in dimension_words):
@@ -4797,6 +4890,8 @@ class Reader:
 
                 separate_rows = section_callouts.overprinted_units(separate_rows, horizontal)
                 separate_rows = section_callouts.profile_words(separate_rows, horizontal)
+                if "verify_image_text" not in issues and not overprint:
+                    repeated_widths = section_callouts.overprinted_widths(separate_rows, horizontal)
                 for direction, chars in upright.items():
                     if 8 <= len(chars) <= 5000:
                         vertical_text[direction] = words_from_glyphs(chars, 1 / aspect)
@@ -5540,6 +5635,7 @@ class Reader:
                     direct_paths=source if not garbled else None,
                     outline_figures=outline_figures,
                     plotted=plotted,
+                    repeated_widths=repeated_widths,
                 )
             else:
                 title_sizes = []
@@ -5640,6 +5736,7 @@ class Reader:
                     vertical_areas=vertical_areas,
                     outline_figures=title_sizes,
                     plotted=plotted,
+                    repeated_widths=repeated_widths,
                 )
         except Exception:
             issues.append("check_dimension_unreadable")
