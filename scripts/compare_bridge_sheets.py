@@ -462,6 +462,20 @@ def wording(folders):
     return field_comparison(folders, sheets.WORDING, {"wording": sheets.WORDING})
 
 
+def cross_check(folders):
+    """Keep a repeated number, blank footer and individual drawing numbers distinct."""
+    return field_comparison(
+        folders,
+        sheets.CROSS_CHECK,
+        {
+            "land": ["lockland"],
+            "m5": ["lockpiffs"],
+            "m25": ["lockgrove"],
+            "other": ["lockarrange"],
+        },
+    )
+
+
 def selected_by_mode(panels, cases):
     return {
         name: rows
@@ -555,6 +569,7 @@ def groups(side, scope):
         "prospective": sheets.PROSPECTIVE,
         "regional": sheets.REGIONAL,
         "wording": sheets.WORDING,
+        "further": sheets.CROSS_CHECK,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -673,6 +688,7 @@ STUDIES = {
     "prospective": ("prospective", OVERPRINT_PAIR, prospective),
     "regional": ("regional", OVERPRINT_PAIR, regional),
     "wording": ("wording", OVERPRINT_PAIR, wording),
+    "further": ("further", OVERPRINT_PAIR, cross_check),
 }
 
 

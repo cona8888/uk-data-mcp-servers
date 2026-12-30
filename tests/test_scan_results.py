@@ -71,6 +71,12 @@ def test_first_test_viewer_checks_each_round_and_publisher_link(tmp_path):
     assert len(data["prospective"]) == 92
     assert len(data["links"]) == 21
     assert len(data["regional"]) == 24
+    assert len(data["grove"]) == 8 and all(x["highways"] for x in data["grove"])
+    assert len(data["piffs"]) == 5 and not any(x["highways"] for x in data["piffs"])
+    assert "001805" in data["piffs"][-2]["note"]
+    assert "001806" in data["piffs"][-1]["note"]
+    assert len(data["land"]) == 10 and not any(x["targets"] for x in data["land"])
+    assert sum(x["converted"] for x in data["arrange"]) == 2
     assert "coquet" not in data
     for _, _, initial, groups in page.ROUNDS:
         for key, _, cases, _ in groups:

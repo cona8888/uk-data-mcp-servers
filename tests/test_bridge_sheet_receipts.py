@@ -38,6 +38,36 @@ def test_regional_units_are_separate_from_highway_results():
     }
 
 
+def test_further_panels_keep_the_shared_number_and_the_interrupted_sheet():
+    comparison = report.compute("further")
+    groups = comparison["comparisons"]["overprints"]
+    assert sum(g["sheets"] for g in groups.values()) == 28
+    assert sum(g["targets"] for g in groups.values()) == 121
+    assert groups["land"]["pair"]["after"] == 10
+    assert groups["other"]["pair"]["after"] == 5
+    assert groups["other"]["strata"]["converted"]["pair"]["after"] == 2
+    assert groups["other"]["observations"][1]["dimensions"] == {"correct": 6}
+    m25, m5 = groups["m25"], groups["m5"]
+    assert m25["pair"]["before"] == m25["pair"]["after"] == 8
+    assert m25["observations"][1]["unique_nearby"] == {
+        "same_kind": 33,
+        "needs_label": 5,
+        "missing": 22,
+    }
+    assert m25["observations"][1]["by_kind"]["clearance"] == {"unresolved": 10}
+    assert [q["dimensions"]["correct"] for q in m25["observations"]] == [22, 33]
+    assert [q["dimensions"]["correct"] for q in m5["observations"]] == [6, 18]
+    assert [q["affected_inputs"] for q in m5["calls"]] == [1, 1]
+    assert m5["drawing_id"]["wrong"] == [1, 1]
+    assert m5["drawing_id"]["eligible"] == 4
+    assert m5["revision"]["after"] == 4
+    for side, n in zip(report.OVERPRINT_PAIR, (58, 76), strict=True):
+        reviews = comparison["readings"][side]
+        assert sum(q["supported"] for q in reviews.values()) == n
+        assert sum(q["off_panel"] for q in reviews.values()) == 14
+        assert not any(q["exceptions"] for q in reviews.values())
+
+
 def test_first_release_drawings_and_controls_stay_distinct():
     groups = report.compute("prospective")["comparisons"]["overprints"]
     road = groups["highways"]

@@ -189,6 +189,27 @@ if (sheets) {
   check(1);
   assert.match(nodes.rows.textContent,/Hill Farm/);
   change("filter","all");
+  change("sample","grove");
+  check(8,"33 / 60");
+  assert.match(nodes.basis.textContent,/cannot identify/);
+  change("filter","labelNeeded");
+  check(2);
+  change("filter","valueWrong");
+  check(0);
+  change("filter","all");
+  change("sample","piffs");
+  check(5,"18 / 55");
+  change("filter","stop");
+  check(1);
+  const stopped=nodes.rows.children[0];
+  stopped.open=true;
+  stopped.handlers.toggle();
+  assert.match(stopped.textContent,/001806/);
+  change("filter","all");
+  change("sample","land");
+  check(10,"10 / 10");
+  change("sample","arrange");
+  check(5,"6 / 6");
   change("sample","roads");
   check(102);
   if (nodes.sample.options.some(o=>o.value==="coquet")) {

@@ -12,6 +12,7 @@ python -m pip install .
 python scripts/compare_bridge_sheets.py --study prospective
 python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
+python scripts/compare_bridge_sheets.py --study further
 python scripts/check_source_titles.py
 python scripts/check_source_titles.py --further
 python scripts/check_source_titles.py --updated
@@ -40,6 +41,10 @@ require an internet connection.
    excluded from the accuracy totals.
 5. Choose **Record wording and controls** and filter for **Missed as-built
    wording**. Check the dated title strip on the Hill Farm drawing.
+6. Choose **M25 bridges and gantries**. Filter for **Right value, missing
+   feature** to see the five unassigned span values on two pages. Reset the
+   filter and choose **M5 junction 10**. Filter for **Either reader stopped**
+   to see the bridge drawing where both workers stopped.
 
 The set, input and source selectors change the denominators. The list
 filter hides rows only. Positions are given from the top left of the
@@ -51,7 +56,7 @@ Some publisher links open at the beginning or download a file.
 All rows use the [previous reader](https://github.com/cona8888/uk-data-mcp-servers/tree/4ce27e6f24c7f517313db627ae854c059b5b951e)
 (`microfilm`) as the baseline. The [current reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
 is `overprints`. It was frozen before selecting the 153 sheets, the
-24 regional sheets and five wording checks. Earlier rounds used the reader identified
+24 regional sheets, five wording checks and 28 further drawings. Earlier rounds used the reader identified
 below. The first pass after locking a sample is kept even where a later
 reader recovered many more fields.
 
@@ -66,6 +71,7 @@ reader recovered many more fields.
 | [prospective](bridge-sheets/prospective.json) | `overprints` | [A19 and A66](bridge-locklinks-2026-12-30.json), [Lower Thames](bridge-lockprofiles-2026-12-30.json), [A303](bridge-lockfigures-2026-12-30.json) and [A83](bridge-lockviaduct-2026-12-30.json) |
 | [regional](bridge-sheets/regional.json) | `overprints` | [A38, Wellsway, Shifnal and Narrow Water](bridge-lockregional-2026-12-30.json) |
 | [wording](bridge-sheets/wording.json) | `overprints` | [Two solar park layouts and three negative controls](bridge-lockwording-2026-12-30.json) |
+| [further](bridge-sheets/further.json) | `overprints` | [M25, M5, Lower Thames land plans and three other road schemes](#four-further-groups-reserved-for-a-title-and-dimension-check) |
 
 For the 78-sheet transfer round the [labels](https://github.com/cona8888/uk-data-mcp-servers/commit/18fd9776dc59b3c58ef65bd9e2f86b48086d91a7)
 preceded a [span-label correction](https://github.com/cona8888/uk-data-mcp-servers/commit/78477258e685861323681978f509b98d37d528ed)
@@ -208,7 +214,9 @@ Together the five cases need about 251 MiB of originals.
 ```
 
 For the separate status exercise use `lockwording` in each environment.
-Use `--fetch` on the first run for those five files. The three Coquet
+Use `--fetch` on the first run for those five files. For the 28 further
+drawings use `lockland lockpiffs lockgrove lockarrange` in both environments.
+The three Coquet
 stresses can also be run by name with
 `coquet_mono coquet_faded coquet_degraded`. Use
 `python scripts/check_bridge_sheets.py --help` for all remaining names.
@@ -270,10 +278,10 @@ correction to the reference and keep the closed trial intact.
 
 ## Four further groups reserved for a title and dimension check
 
-The automatic reader is frozen at `86bfd5a` and the separate original-text
-check at `55cc971`. Compare the same baseline and revised automatic readers
-on the identical working sheets, then test the title check on the source
-PDFs separately. All are published planning documents from familiar
+The [four sets](https://github.com/cona8888/uk-data-mcp-servers/commit/d3efb01c9ad5797ca69244d51402bee18ac739c9)
+were fixed after the automatic reader at `86bfd5a` and the separate original-text
+check at `55cc971`. Both automatic readers used identical working sheets.
+The title check used the original PDFs. All are published planning documents from familiar
 schemes. The four groups have no positive record mark and serve different
 purposes. Do not combine them with the earlier first tests.
 

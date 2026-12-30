@@ -12,10 +12,12 @@ from pathlib import Path
 
 if __package__:
     from . import bridge_results as archive
+    from . import check_source_titles as titles
     from . import compare_bridge_sheets as report
     from . import scan_results as view
 else:
     import bridge_results as archive
+    import check_source_titles as titles
     import compare_bridge_sheets as report
     import scan_results as view
 
@@ -85,6 +87,37 @@ ROUNDS = (
                 "Record wording and controls",
                 sheets.WORDING,
                 "A separate box and a dated title strip on two solar park plans. Three controls refer to a blank option, a future record or absent data. Only the separate box is a stamp target.",
+            ),
+        ),
+    ),
+    (
+        "further",
+        "further",
+        CURRENT,
+        (
+            (
+                "grove",
+                "M25 bridges and gantries",
+                ("lockgrove",),
+                "All eight sheets repeat one Drawing Number. A correct transcription cannot identify a particular structure. Compare the title, sheet number and revision.",
+            ),
+            (
+                "piffs",
+                "M5 junction 10",
+                ("lockpiffs",),
+                "Gloucestershire County Council drawings. Check the separate ProjectWise number below the frame. The River Chelt footer is blank. The locked numbers on pages 19 and 20 each end one too low. See the separate footer review.",
+            ),
+            (
+                "land",
+                "Lower Thames land plans",
+                ("lockland",),
+                "Ten land plans from two volumes. The issue sits above the title. No dimensions selected.",
+            ),
+            (
+                "arrange",
+                "Other road plans and sections",
+                ("lockarrange",),
+                "Two Walsgrave sheets exceed the single-page limit and use monochrome copies. All selected widths are on one A428 section.",
             ),
         ),
     ),
@@ -241,6 +274,9 @@ ROUNDS = (
 )
 
 ROADS = {
+    "lockland",
+    "lockgrove",
+    "lockarrange",
     *sheets.SCHEMES,
     "lockprofiles",
     "locklinks",
@@ -270,6 +306,10 @@ PROJECTS = {
     "castle_street",
 }
 LABELS = {
+    "land": "Lower Thames Crossing land plans",
+    "m5": "M5 junction 10",
+    "m25": "M25 junction 28",
+    "gershwin": "A12 Gershwin Boulevard Bridge",
     "new_stone": "New Stone solar park",
     "hill_farm": "Hill Farm solar park",
     "skelton": "Skelton engineering strategy",
@@ -338,6 +378,10 @@ def sheet(case, spec, key, rows, reviews, side, basis):
     code, _, page = key.partition("@")
     file, ref = spec["files"][code], spec["targets"][key]
     scheme = file["group"]
+    note = ref["note"]
+    if case == "lockpiffs" and page in {"19", "20"}:
+        corrected = titles.m5_review()[key]["printed_suffix"]
+        note += f" Reference correction after scoring. The printed number ends in {corrected}. The original grade is retained."
     return {
         "key": key,
         "file": code,
@@ -352,7 +396,7 @@ def sheet(case, spec, key, rows, reviews, side, basis):
         "highways": case in ROADS or scheme in PROJECTS,
         "positive": ref["as_built"],
         "stamp": any(mark["kind"] in ("stamp", "watermark") for mark in ref["marks"]),
-        "note": ref["note"],
+        "note": note,
         "exclusions": ref.get("exclusions", []),
         "marks": ref["marks"],
         "targets": ref["dimensions"],
@@ -499,6 +543,10 @@ def render(source=report.STUDY, *, first=False):
             "a83",
             "regional",
             "wording",
+            "grove",
+            "piffs",
+            "land",
+            "arrange",
             "coquet",
             "highways",
             "structures",

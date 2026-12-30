@@ -9,6 +9,7 @@ in this test.
 
 [Check the evidence](bridge-sheet-protocol.md) ·
 [Use Groundwork](../ASSET_ASSURANCE.md#inspect-a-drawing) ·
+[Another 28 drawings](#another-28-drawings) ·
 [First tests by round](#first-tests-by-round) ·
 [Previous study](bridge-review.md)
 
@@ -88,6 +89,48 @@ conflicting PDF opening settings. The [first run](bridge-sheets/source-titles-fi
 is retained. The second run recovered three revisions and flagged all
 13 files for a layer check, leaving their fields unresolved. There were
 no processing stops on the second run.
+
+## Another 28 drawings
+
+The same two automatic readers then saw [28 further drawings](bridge-sheets/further.json)
+from eight files. These pages were [reserved before testing](https://github.com/cona8888/uk-data-mcp-servers/commit/d3efb01c9ad5797ca69244d51402bee18ac739c9).
+On the 23 National Highways sheets, exact dimensions rose from **24 to
+39 of 66**. Only nine pages carried targets. The remaining five drawings
+are from Gloucestershire County Council. Each group tests a different
+question and stays separate from the 92-sheet results.
+
+| Automatic check | Sheets | Exact dimensions, earlier → revised | Correct title pairs, earlier → revised |
+|---|---:|---:|---:|
+| [M25 junction 28](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010029-000694-TR010029_M25_%20j28_2.8%281%29_Engineering_drawings_and_sections%20.pdf#page=35) | 8 | 22 → 33 of 60 | 8 → 8 of 8, shared number |
+| Lower Thames Crossing land plans | 10 | No targets | 10 → 10 of 10 |
+| [A428 section](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000214-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_5-2_Consultation_Report_Appendix_M_Part_1_4.pdf#page=21), A12 and Walsgrave | 5 | 2 → 6 of 6 | 3 → 5 of 5 |
+| [M5 junction 10](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=16) | 5 | 6 → 18 of 55 | 0 → 0 of 4 against original reference |
+
+* **M25.** The revised reader found 31 of 40 widths and two of nine spans.
+  It missed all ten clearances and the height. On pages 37 and 39 it
+  located five more numbers but could not say they were spans. These are
+  five incorrect results under the strict test. The other 22 positions
+  lacked a reading. All eight title boxes repeat the same number and
+  issue. Check the name of the structure and sheet number as well.
+* **A428.** The new matches were four 1 m hard strips. Both versions
+  located both 7.3 m carriageways. All six positions are on a single
+  sheet. OCR recovered both title pairs on the [two oversized Walsgrave drawings](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010066-000224-2.6%20General%20Arrangement.pdf#page=8)
+  supplied as monochrome copies.
+* **M5.** The revised reader found 17 of 38 widths, one of eight
+  clearances and none of the nine spans. Both extraction and mismatch
+  checks stopped on page 20 with both readers. All 15 positions on
+  that sheet remain in the denominator. The revised reader left the blank
+  River Chelt number empty. The baseline supplied a number there.
+  Two reference errors affect the M5 title comparison. See the
+  [separate footer review](#after-inspecting-the-missed-layouts).
+  The automatic receipts store grades rather than the raw title values,
+  so these first attempts cannot be rescored from the grades alone.
+
+The printed value, units and position supported all 58 earlier and 76
+revised suggestions, including 14 outside the selected positions in each
+run. All were read from PDF text. Five revised suggestions lacked the
+required span label, and no off-target suggestion earns credit. Neither
+reader made a false record call on these 28 negative controls.
 
 ## Other new sheets
 
