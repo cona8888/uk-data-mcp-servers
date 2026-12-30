@@ -13,6 +13,7 @@ in this test.
 [35 new sheets](#35-new-sheets) ·
 [27 more sheets](#27-more-sheets) ·
 [M54 and Thickthorn](#m54-and-thickthorn) ·
+[A27 and Lower Thames Crossing](#a27-and-lower-thames-crossing) ·
 [Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
@@ -561,6 +562,68 @@ The [width replay on 261 earlier sheets](bridge-sheets/open-sections-known.json)
 still returned 19 of 288 widths and 11 of 214 title pairs. The
 only change was the reason given for declining M5 page 20. The tool
 now reports a render limit. All 14 limited sheets remain in the sample.
+
+## A27 and Lower Thames Crossing
+
+**Check the layout before relying on a batch of measurements.** On seven
+new A27 drawings the reader located and labelled 44 of 77 measurements.
+On six Thames illustrations it found 22 of 97. All 22 came from the same
+page. Neither document tests recognition of a positive as-built stamp.
+
+The [opening reader](https://github.com/cona8888/uk-data-mcp-servers/tree/8a230fe203430fa9aebbffe294fa1ee593027fe6)
+was frozen before the [new references](https://github.com/cona8888/uk-data-mcp-servers/commit/4305adb382a399378c10dc43504a9a2dc5ed5786)
+were scored. The projects were familiar. Source, page and rendering
+checks excluded duplicates, including two other map books that shared
+pages with earlier reports. Each selected A27 number was new. The
+Thames pages have no drawing numbers. Similar geometry and the same
+5.03 m clearances appear in earlier material, so treat this series as a
+test of how well the reader handles a different presentation.
+
+| First test | Earlier | Intermediate | Opening reader |
+|---|---:|---:|---:|
+| A27 drawing number and revision | 7/7 | 7/7 | 7/7 |
+| A27 widths | 30/63 | 34/63 | 34/63 |
+| A27 spans | 4/8 | 5/8 | 5/8 |
+| A27 clearances | 4/5 | 5/5 | 5/5 |
+| A27 internal height | 0/1 | 0/1 | 0/1 |
+| Thames widths | 22/95 | 22/95 | 22/95 |
+| Thames tunnel clearances | 0/2 | 0/2 | 0/2 |
+| False as-built calls | 0/13 | 0/13 | 0/13 |
+
+On [Arundel pages 3–9](https://nationalhighways.citizenspace.com/he/a27-arundel-bypass/supporting_documents/Technical%20Appraisal%20Report_Appendices_HO.pdf#page=3),
+the opening reader matched 11, 11, 0, 2, 2, 10 and 8 points respectively.
+Four of the six gains were correct numbers that acquired a feature
+label. Three widths on pages 5–7 still had the correct digits without
+a feature label. These count as wrong. The other 30 points had no match.
+The [first-run evidence](bridge-sheets/opening-trial.json) also checks
+all 87 returned A27 figures against the print, including 40 outside
+the target list. All were supported as transcribed. That does not give
+a meaning to an unassigned dimension.
+
+On [Thames pages 26–31](https://nationalhighways.citizenspace.com/ltc/community-impacts-consultation-2021/supporting_documents/Map%20book%203%20%20Engineering%20plans.pdf#page=26),
+all three readers left the drawing number and revision blank. The map
+on page 28 triggered the render limit. All 13 pages remain in the score.
+The drawings are for information or consultation. Check the current
+record, actual clearance and site conditions separately.
+
+### Recovery on familiar layouts
+
+On the [Thickthorn retest](bridge-sheets/structure-trial-openings.json)
+the opening reader matched 83 of 83 selected figures, up from zero.
+These comprise 58 widths, 12 thicknesses, ten clearances, two heights
+and a span. The reader returned nothing at eight positions with missing
+glyphs. It now checks the complete units statement, the local section
+labels and the dimension lines. The seven drawings informed those
+rules, so this is a regression test.
+
+The [separate PDF title check](bridge-sheets/paired-titles.json) changed
+ten of 322 results. It recovered four A1 drawing numbers that contain
+a space and six Thickthorn number and revision pairs. The grid check
+matched 73 of 267 eligible pairs and the paired check matched 83.
+Both disagreed with the locked M5 key twice. Applying the
+[footer review](bridge-sheets/m5-footer-check.json) separately gives
+75 and 85 correct pairs. The PDF title check alone missed every A27
+pair. Use the standard drawing reader first.
 
 ## Scope
 

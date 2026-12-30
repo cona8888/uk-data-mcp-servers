@@ -512,6 +512,58 @@ def _labelled_grid(words, drawings, labels):
     }
 
 
+def _paired_fields(words, anchor, label):
+    """Two complete values on one baseline under adjacent title headings."""
+    h = anchor.height
+    if not (
+        anchor.token == "DRAWINGNUMBER"
+        and anchor.top > 810
+        and 2.5 < h < 11
+        and 0.8 < label.height / h < 1.25
+        and abs(anchor.cy - label.cy) < 0.35 * h
+        and not sheet_reference.different_file(words)
+    ):
+        return
+    row = sorted(
+        (
+            w
+            for w in words
+            if w.right > anchor.left - 1.5 * h
+            and w.left < label.right + 3.5 * h
+            and 0.55 * h < w.cy - anchor.cy < 4.3 * h
+        ),
+        key=lambda w: w.left,
+    )
+    if len(row) == 3:
+        # A space after the section name belongs to the identifier.
+        if pair := sheet_reference.section_reference(words):
+            return {v["key"]: v for v in pair}
+    if len(row) != 2:
+        return
+    code, issue = row
+    # A value a little farther from its heading can be recovered only if
+    # the opposite column confirms the alignment. Never extend a search
+    # down the page for an isolated, missing revision.
+    if (
+        re.fullmatch(r"[A-Z]{2,5}\d{4,8}(?:-[A-Z0-9_]{1,14}){5}-\d{3,7}", code.text)
+        and tb.drawing_number(code.text)
+        and re.fullmatch(r"[A-Z]\d{2}", issue.text)
+        and tb.revision(issue.text)
+        and 1.25 * h < code.cy - anchor.cy < 3.65 * h
+        and 1.25 * h < issue.cy - label.cy < 3.65 * h
+        and abs(issue.cy - code.cy) < 0.2 * h
+        and abs(code.left - anchor.left) < h
+        and code.right + h < label.left
+        and abs(issue.left - label.left) < 1.25 * h
+        and abs(issue.height - code.height) < 0.25 * h
+        and all(0.85 * h < w.height < 2 * h and _alone(words, w) for w in row)
+    ):
+        return {
+            "drawing_id": tb.hit("drawing_id", code, "Drawing number", "layout"),
+            "revision": tb.hit("revision", issue, "Revision", "layout"),
+        }
+
+
 def cells(words):
     """Keep a shared application reference out of the drawing-number field."""
     labels = _labels(words)
@@ -545,6 +597,13 @@ def cells(words):
             )
         if revision:
             results["revision"] = revision
+        if drawings and not applications and len(results) < 2:
+            pair = _paired_fields(words, anchor, label)
+            if pair and all(
+                (v["value"], v["bbox"]) == (pair[k]["value"], pair[k]["bbox"])
+                for k, v in results.items()
+            ):
+                results = pair
     return {k: {"value": v["value"], "bbox": v["bbox"]} for k, v in results.items()}
 
 

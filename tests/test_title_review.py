@@ -17,6 +17,43 @@ def read(data):
     return json.loads(copy_page(data, 1, title_only=True)[1])
 
 
+def test_a_separate_issue_row_needs_two_aligned_complete_values():
+    heads = [
+        Word("Drawing", 860, 950, 871, 954),
+        Word("Number", 873, 950, 887, 954),
+        Word("Rev", 966, 949.5, 972, 953.5),
+    ]
+    number = Word("AB123456-XZY-STR-XX-DR-CH-00042", 860, 962.5, 944, 968)
+    issue = Word("P08", 970, 962.4, 980, 968)
+    assert {k: v["value"] for k, v in cells([*heads, number, issue]).items()} == {
+        "drawing_id": number.text,
+        "revision": issue.text,
+    }
+    assert not cells([*heads, issue])
+    assert not cells([*heads, number])
+    assert not cells([*heads, number, issue, Word("P07", 966, 959, 975, 962)])
+    assert not cells([*heads, number, Word("P08", 970, 964, 980, 969)])
+    assert not cells([*heads, number, Word("08", 970, 962.4, 980, 968)])
+
+
+def test_a_section_name_can_contain_a_space_in_the_pdf_title():
+    words = [
+        Word("Drawing", 841, 918, 858, 924),
+        Word("Number", 860, 918, 877, 924),
+        Word("Rev", 969, 918, 979, 924),
+        Word("HE123456-ABC-GEN-Section", 841, 934, 903, 942),
+        Word("C-WD-C-101", 905, 934, 952, 942),
+        Word("0", 970, 934, 973, 942),
+    ]
+    title = cells(words)
+    assert title["drawing_id"] == {
+        "value": "HE123456-ABC-GEN-Section C-WD-C-101",
+        "bbox": [841, 934, 952, 942],
+    }
+    assert "drawing_id" not in cells(words[:-1])
+    assert "drawing_id" not in cells([*words, Word("/", 903, 934, 905, 942)])
+
+
 def revise_stream(change):
     source = PdfReader(io.BytesIO(sheet("ROAD-999")))
     page = source.pages[0]

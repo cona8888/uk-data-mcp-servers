@@ -13,6 +13,9 @@ python scripts/compare_bridge_sheets.py --study prospective
 python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
 python scripts/compare_bridge_sheets.py --study further
+python scripts/compare_bridge_sheets.py --study opening-trial
+python scripts/compare_bridge_sheets.py --study structure-trial-openings
+python scripts/check_source_titles.py --paired
 python scripts/check_source_titles.py
 python scripts/check_source_titles.py --further
 python scripts/check_source_titles.py --updated
@@ -54,11 +57,23 @@ Some publisher links open at the beginning or download a file.
 ## Which results can be compared?
 
 All rows use the [previous reader](https://github.com/cona8888/uk-data-mcp-servers/tree/4ce27e6f24c7f517313db627ae854c059b5b951e)
-(`microfilm`) as the baseline. The [current reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
+(`microfilm`) as the baseline. The [intermediate reader](https://github.com/cona8888/uk-data-mcp-servers/tree/86bfd5a7b4de7fcbeb855c4db3a18213689c5da9)
 is `overprints`. It was frozen before selecting the 153 sheets, the
 24 regional sheets, five wording checks and 28 further drawings. Earlier rounds used the reader identified
 below. The first pass after locking a sample is kept even where a later
 reader recovered many more fields.
+
+The [opening reader](https://github.com/cona8888/uk-data-mcp-servers/tree/8a230fe203430fa9aebbffe294fa1ee593027fe6)
+(`openings`) also uses the shared printed-section and PDF layout code.
+Its reader fingerprint covers both modules. For `opening-trial` run
+`scripts/check_bridge_sheets.py lockarun lockbores --fetch --out PATH`
+with each of the three installed readers in turn. Use a separate directory
+per reader. The order for comparison is microfilm, overprints, openings.
+The [A27 key](bridge-lockarun-2026-12-30.json) and
+[consultation key](bridge-lockbores-2026-12-30.json) include the selection
+rules on each page. The title-only comparison reuses 309 earlier grid
+results and adds the same 13 pages for both readers. Its full PDF inputs
+are separate from those supplied to the standard MCP.
 
 | Study name | First reader used against baseline | Cases and scope |
 |---|---|---|

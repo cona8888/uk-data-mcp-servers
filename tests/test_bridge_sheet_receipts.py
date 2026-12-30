@@ -35,6 +35,21 @@ def test_arundel_and_consultation_references_are_separate():
         assert report.groups(side, scope) == {scope: {"lockarun", "lockbores", "review"}}
 
 
+def test_arundel_rechecks_measurements_and_blank_control_fields():
+    data = report.compute("opening-trial")
+    for side in ("overprints", "openings"):
+        groups = data["comparisons"][side]
+        a, t = groups["arundel"], groups["consultation"]
+        assert [o["dimensions"]["correct"] for o in a["observations"]] == [38, 44]
+        assert a["dimension_changes"]["lost"] == 0
+        assert a["pair"]["before"] == a["pair"]["after"] == 7
+        assert [o["dimensions"]["correct"] for o in t["observations"]] == [22, 22]
+        for key in ("drawing_id", "revision", "as_built"):
+            assert t[key]["eligible"] == 0 and t[key]["spurious"] == [0, 0]
+        assert data["readings"][side]["lockbores"]["pages"] == 1
+        assert data["readings"][side]["lockarun"]["supported"] == 87
+
+
 def test_nearby_readings_say_why_a_location_failed():
     figure = {"bbox": [10, 10, 20, 20], "kind": "width", "value_mm": "800"}
     ref = {"centre": [12, 12], "kind": "width", "value_mm": "800"}

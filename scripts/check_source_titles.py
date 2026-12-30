@@ -330,12 +330,61 @@ def trial_records(name, *, source=study.STUDY):
     return tuple(results)
 
 
+PAIRED = "d695a0e170711b21d1119ebc437f315415fa9b00f0147307170c65a3551ef50d"
+
+
+def paired_records(*, source=study.STUDY):
+    """Check the same title cells in all 322 PDFs, including blank controls."""
+    raw = (source / "paired-titles.json").read_bytes().replace(b"\r\n", b"\n")
+    require(sha(raw) == PAIRED, "Changed paired title evidence")
+    data = json.loads(raw)
+    require(data.keys() == {"grid", "revised"}, "Unexpected readers")
+    earlier = {
+        k: v for group in grid_records(source=source).values() for k, v in group["sets"].items()
+    }
+    for name in TRIALS:
+        earlier.update(trial_records(name, source=source)[1]["sets"])
+    require(len(earlier) == 27, "Changed original title trials")
+    for name, cases in (
+        ("grid", sheets.OPENING_TRIAL),
+        ("revised", (*earlier, *sheets.OPENING_TRIAL)),
+    ):
+        record = data[name]
+        summary = verify(record, updated=True, live=True, grid=name == "grid", cases=cases)
+        require(summary == record["summary"], "Paired title scores differ")
+    earlier.update(data["grid"]["sets"])
+    records = {
+        "grid": {"reader": data["grid"]["reader"], "sets": earlier},
+        "revised": data["revised"],
+    }
+    records["grid"]["summary"] = verify(
+        records["grid"], updated=True, live=True, grid=True, cases=tuple(earlier)
+    )
+    changed = Counter()
+    for case, rows in earlier.items():
+        targets = sheets.manifest(case)["targets"]
+        for key, before in rows.items():
+            after = records["revised"]["sets"][case][key]
+            if before != after:
+                require(
+                    classify(before, targets[key], updated=True).get("pair") == "incomplete"
+                    and classify(after, targets[key], updated=True).get("pair") == "correct",
+                    "Expected a newly completed title block",
+                )
+                changed[case] += 1
+    require(changed == {"lockjunctions": 4, "lockthick": 6}, "Unexpected paired title changes")
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--run", type=Path, help="Read the original PDFs into a new result file")
     action.add_argument("--check", type=Path)
     action.add_argument("--grid", action="store_true", help="Verify all 272 grid retests")
+    action.add_argument(
+        "--paired", action="store_true", help="Verify paired title fields on 322 pages"
+    )
     panels = parser.add_mutually_exclusive_group()
     panels.add_argument("--trial", choices=TRIALS, help="Check both versions on new drawings")
     panels.add_argument(
@@ -357,6 +406,13 @@ def main():
     args = parser.parse_args()
     if args.fetch and not args.run:
         parser.error("--fetch requires --run")
+    if args.paired:
+        if args.updated or args.fresh or args.further or args.width_trial or args.trial:
+            parser.error("--paired checks every panel")
+        sheets.check_selection()
+        for name, record in paired_records().items():
+            print(name, dict(sum(map(Counter, record["summary"].values()), Counter())))
+        return
     if args.grid:
         if args.updated or args.fresh or args.further or args.width_trial or args.trial:
             parser.error("--grid checks all four saved panels")

@@ -7,6 +7,19 @@ import pytest
 from scripts import check_source_titles as source
 
 
+def test_paired_titles_preserve_every_prior_value_and_the_raw_key(tmp_path):
+    records = source.paired_records()
+    for k, complete, missing in (("grid", 73, 192), ("revised", 83, 182)):
+        q = sum(map(Counter, records[k]["summary"].values()), Counter())
+        assert (q["pages"], q["pair_correct"], q["pair_incomplete"]) == (322, complete, missing)
+        assert q["pair_wrong"] == q["drawing_id_wrong"] == 2
+        assert not q["revision_wrong"] and not q["stopped"]
+        assert q["drawing_id_blank"] == 48 and q["revision_blank"] == 16
+    (tmp_path / "paired-titles.json").write_bytes(b"{}\n")
+    with pytest.raises(ValueError, match="Changed paired title evidence"):
+        source.paired_records(source=tmp_path)
+
+
 def test_grid_replay_checks_every_sheet_and_keeps_the_two_footer_disagreements(tmp_path):
     records = source.grid_records()
     counts = sum((Counter(d) for x in records.values() for d in x["summary"].values()), Counter())
