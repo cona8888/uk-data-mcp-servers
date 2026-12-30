@@ -64,6 +64,9 @@ def installed():
     if digest == reserve.update.CARRIAGEWAYS_READER:
         reserve.update.identity(carriageways=True)
         return "carriageways"
+    if digest == reserve.update.OVERPRINTS_READER:
+        reserve.update.identity(overprints=True)
+        return "overprints"
     if digest == reserve.update.ELEVATIONS_READER:
         reserve.update.identity(elevations=True)
         return "elevations"
@@ -107,6 +110,7 @@ def jobs(side, suites):
         "spans",
         "corridors",
         "carriageways",
+        "overprints",
     }:
         # Exercise precisely the same historical panels and copies. Keep
         # filenames and version flags distinct from the preceding release.
@@ -311,7 +315,9 @@ def main():
     try:
         side = installed()
         sha = (
-            reserve.update.CARRIAGEWAYS
+            reserve.update.OVERPRINTS
+            if side == "overprints"
+            else reserve.update.CARRIAGEWAYS
             if side == "carriageways"
             else reserve.update.CORRIDORS
             if side == "corridors"
@@ -368,6 +374,7 @@ def main():
                 "spans",
                 "corridors",
                 "carriageways",
+                "overprints",
             ):
                 reserve.update.identity(
                     release=side == "release",
@@ -382,6 +389,7 @@ def main():
                     spans=side == "spans",
                     corridors=side == "corridors",
                     carriageways=side == "carriageways",
+                    overprints=side == "overprints",
                 )
             else:
                 require(bridge.reader_hash() == compare.READERS[side], "Reader changed during run")

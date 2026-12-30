@@ -283,6 +283,7 @@ async def run(case, cache, fetch=False):
             "spans",
             "corridors",
             "carriageways",
+            "overprints",
         },
         "Use one of the paired readers",
     )

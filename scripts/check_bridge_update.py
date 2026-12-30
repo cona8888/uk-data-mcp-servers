@@ -47,6 +47,8 @@ SPANS_READER = "b43034aefd5a910541d0b6c3d83f4f9c859e832d557e00e794124e6e54063d84
 CORRIDORS_READER = "01175cc858e131117fb5dbd61de03f13bb3e829dc1e2811e520d4571ae415b1e"
 CARRIAGEWAYS = "96fece8aee7417ebb9a9e88eb34ac0786812095c"
 CARRIAGEWAYS_READER = "a4729ad56adad13169536f2c4de7c4cc6e2ee82da611f8a61cd9bba2e38a1dc9"
+OVERPRINTS = "86bfd5a7b4de7fcbeb855c4db3a18213689c5da9"
+OVERPRINTS_READER = "7ec9627d40f0a9b8b98517ea78a89b56849b66eb55457cb1fe9d4da9211776ad"
 FOOTER = "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d"
 STANDARD = ("lines", "lines_mono", "extension", "extension_mono")
 HISTORY = (*scan.HIGHWAY_SETS, *scan.STRUCTURE_SETS, "stamps", "supplement", "transfer")
@@ -67,6 +69,7 @@ def identity(
     spans=False,
     corridors=False,
     carriageways=False,
+    overprints=False,
 ):
     """The automatic path now shares the line and cell readers with the cross-check."""
     expected, revision = (RELEASE_READER, RELEASE) if release else (READER, REVISION)
@@ -85,6 +88,7 @@ def identity(
                 spans,
                 corridors,
                 carriageways,
+                overprints,
             )
         )
         <= 1,
@@ -98,7 +102,16 @@ def identity(
         expected, revision = HISTORICAL_READER, HISTORICAL
     if microfilm:
         expected, revision = MICROFILM_READER, MICROFILM
-    if sheets or sections or profiles or elevations or spans or corridors or carriageways:
+    if (
+        sheets
+        or sections
+        or profiles
+        or elevations
+        or spans
+        or corridors
+        or carriageways
+        or overprints
+    ):
         from uk_data_mcp import _archive_worker
 
         expected, revision = (SECTIONS_READER, SECTIONS) if sections else (SHEETS_READER, SHEETS)
@@ -112,6 +125,8 @@ def identity(
             expected, revision = CORRIDORS_READER, CORRIDORS
         if carriageways:
             expected, revision = CARRIAGEWAYS_READER, CARRIAGEWAYS
+        if overprints:
+            expected, revision = OVERPRINTS_READER, OVERPRINTS
         content = Path(_archive_worker.__file__).read_bytes().replace(b"\r\n", b"\n")
         require(scan.nh.digest(content) == FOOTER, "Changed sheet footer reader")
     support = (
@@ -127,6 +142,7 @@ def identity(
         or spans
         or corridors
         or carriageways
+        or overprints
         else SUPPORT
     )
     require(bridge.reader_hash() == expected, "Use the pinned automatic reader")
@@ -151,6 +167,7 @@ async def run(
     spans=False,
     corridors=False,
     carriageways=False,
+    overprints=False,
 ):
     require(case in CASES, "Unknown reader check")
     selected = dict(
@@ -166,6 +183,7 @@ async def run(
         spans=spans,
         corridors=corridors,
         carriageways=carriageways,
+        overprints=overprints,
     )
     version = identity(**selected)
     if case in STANDARD:
@@ -197,6 +215,11 @@ def main():
     stage.add_argument("--sheets", action="store_true", help="Require the sheet and section reader")
     stage.add_argument("--spans", action="store_true", help="Require the span label reader")
     stage.add_argument("--corridors", action="store_true", help="Require the road section reader")
+    stage.add_argument(
+        "--overprints",
+        action="store_true",
+        help="Require the overprinted section and component reader",
+    )
     stage.add_argument(
         "--carriageways", action="store_true", help="Require the traffic and scanned section reader"
     )
@@ -239,6 +262,7 @@ def main():
                 spans=options.spans,
                 corridors=options.corridors,
                 carriageways=options.carriageways,
+                overprints=options.overprints,
             )
         )
         with (options.out / f"{case}.json").open("x", encoding="utf-8", newline="\n") as out:

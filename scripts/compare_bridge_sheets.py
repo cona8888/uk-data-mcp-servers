@@ -62,6 +62,11 @@ VERSIONS = {
         "reader_commit": u.u.CARRIAGEWAYS,
         "reader_sha256": u.u.CARRIAGEWAYS_READER,
     },
+    "overprints": {
+        **film.MICROFILM,
+        "reader_commit": u.u.OVERPRINTS,
+        "reader_sha256": u.u.OVERPRINTS_READER,
+    },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
 MAX_JSON = 12 * 1024 * 1024
@@ -586,6 +591,7 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
 FINAL_PAIR = ("microfilm", "spans")
 CORRIDOR_PAIR = ("microfilm", "corridors")
 CARRIAGEWAY_PAIR = ("microfilm", "carriageways")
+OVERPRINT_PAIR = ("microfilm", "overprints")
 RETESTS = ("microfilm", "profiles", "elevations", "spans")
 # The reader order also determines the CLI directory order.
 STUDIES = {
@@ -610,6 +616,13 @@ STUDIES = {
     "benchmark-carriageways": ("benchmark", CARRIAGEWAY_PAIR, benchmark),
     "retested-unseen": ("evaluation", CARRIAGEWAY_PAIR, evaluation),
     "heldout": ("supplemental", CARRIAGEWAY_PAIR, supplemental),
+    "retests-overprints": ("trials", OVERPRINT_PAIR, field_retests),
+    "follow-overprints": ("follow", OVERPRINT_PAIR, follow_up),
+    "transfer-overprints": ("transfer", OVERPRINT_PAIR, transfer),
+    "extra-overprints": ("extra", OVERPRINT_PAIR, additional),
+    "benchmark-overprints": ("benchmark", OVERPRINT_PAIR, benchmark),
+    "unseen-overprints": ("evaluation", OVERPRINT_PAIR, evaluation),
+    "heldout-overprints": ("supplemental", OVERPRINT_PAIR, supplemental),
 }
 
 
