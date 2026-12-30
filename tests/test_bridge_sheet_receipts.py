@@ -24,6 +24,33 @@ def test_caption_replays_keep_prior_samples_and_use_the_new_identity():
         }
 
 
+def test_consultation_holdout_separates_profiles_and_issues():
+    report.sheets.check_selection()
+    cases = report.sheets.SECTION_TRIAL
+    specs = [report.sheets.manifest(case) for case in cases]
+    assert [len(s["targets"]) for s in specs] == [3, 15, 54]
+    rows = [r for s in specs for r in s["targets"].values()]
+    assert len({r["drawing_id_sha256"] for r in rows}) == 72
+    assert all(r["revision_sha256"] and not r["as_built"] for r in rows)
+    assert sum(r.get("review_input") == "mono" for r in rows) == 7
+    assert not any(r["dimensions"] for r in rows[3:])
+    targets = [pt for r in rows for pt in r["dimensions"]]
+    assert Counter(t["kind"] for t in targets) == {"width": 83, "clearance": 2}
+    assert Counter(t.get("qualifier") for t in targets) == {
+        None: 73,
+        "minimum": 6,
+        "if applicable": 2,
+        "where applicable": 4,
+    }
+    scope, sides, _ = report.STUDIES["section-trial"]
+    assert sides == ("microfilm", "captions")
+    assert report.groups("captions", scope) == {scope: {*cases, "review"}}
+    controls = report.sheets.manifest("lockissuesheets")["targets"]
+    assert {row["matched_page"] for row in controls.values()} == {"locked779x0@8", "locked779x0@12"}
+    assert all(len(r["dimensions"]) == 8 for r in controls.values())
+    assert "lockissuesheets" not in report.sheets.RESERVED
+
+
 def test_unseen_design_options_are_repeated_sections():
     report.sheets.check_selection()
     cases = report.sheets.CAPTION_TRIAL

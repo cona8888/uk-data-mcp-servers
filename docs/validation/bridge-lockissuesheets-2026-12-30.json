@@ -1,0 +1,181 @@
+{
+  "files": {
+    "locked802x0": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-further-consultation/supporting_documents/Local_roads_study_appendices_HE551523WSPGENSWIRPTR00020_Appendices_0.1.pdf",
+      "bytes": 24701517,
+      "total": 34,
+      "pages": [
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "5274754d0f699d4efdbfca6ba9638bb2d02d700d7e77b327ef2b05271b81dcbb",
+      "text_layer": true,
+      "group": "same_number",
+      "known_project": true,
+      "repeat": true
+    }
+  },
+  "targets": {
+    "locked802x0@6": {
+      "drawing_id_sha256": "cc5ce2c659787c95b16a5663af84ee6180d0bd0d2434b1f76e052a2fceb69391",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            339,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "Earlier A27 alternative drawing, matched on number to locked779x0@8. Read the revision from the Rev cell. Four lanes and four hard strips in metres. Exclude from first-use pages.",
+      "matched_page": "locked779x0@8",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "e828ad99cd19cb2059d28b133174d512b22eb168a6fa9102bd0bc01b26e2a458"
+    },
+    "locked802x0@7": {
+      "drawing_id_sha256": "0dda9511e2344230ca3bf1f4b814c3a5127dba6891cf2bbf29b5ea1205215d2e",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            298,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            314,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            338,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            354,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            378,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            393,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            418,
+            870
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            433,
+            870
+          ]
+        }
+      ],
+      "note": "Earlier A27 alternative drawing, matched on number to locked779x0@12. Read the revision from the Rev cell. Four lanes and four hard strips in metres. Exclude from first-use pages.",
+      "matched_page": "locked779x0@12",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "8cc3cc4793df7ed29c7f836e98643c0db30263149ae2851ee1f047dbb5106fbc"
+    }
+  }
+}

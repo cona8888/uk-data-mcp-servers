@@ -1,0 +1,846 @@
+{
+  "files": {
+    "locked802x3": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%202%20%20Route%20Development%20Report%20Volume%202%20%20M6%20Junction%2040%20Penrith%20plans%20and%20profiles.pdf",
+      "bytes": 436882,
+      "total": 3,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "kind": "drawing",
+      "sha256": "76822ded2df362e9dbb1a6c5eb3e8ab4f93859a69718a1c879762dc921e5e0f8",
+      "text_layer": true,
+      "group": "sections",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked802x3@1": {
+      "drawing_id_sha256": "925682d9187e33cda1119f459c27d75d38864122c19e9fc8abeb73a6d6c57bfc",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            351,
+            218
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            379,
+            218
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            401,
+            218
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            450,
+            218
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            471,
+            218
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            500,
+            218
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            297,
+            249
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            341,
+            249
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            390,
+            249
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            425,
+            249
+          ],
+          "feature": "central reserve"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            460,
+            249
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            510,
+            249
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            550,
+            249
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            352,
+            547
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            381,
+            547
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            402,
+            547
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            451,
+            547
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            473,
+            547
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            501,
+            547
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            298,
+            578
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            342,
+            578
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            392,
+            578
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            427,
+            578
+          ],
+          "feature": "central reserve"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            462,
+            578
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            511,
+            578
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            552,
+            578
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            168,
+            728
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            207,
+            728
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            248,
+            728
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            287,
+            728
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            171,
+            749
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            200,
+            749
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            258,
+            749
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            286,
+            749
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            573,
+            750
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            611,
+            750
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            652,
+            750
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            691,
+            750
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            573,
+            771
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            603,
+            771
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            661,
+            771
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            693,
+            771
+          ],
+          "feature": "verge"
+        }
+      ],
+      "note": "M6 junction 40 typical sections. Read the lower right drawing number in two rows with the revision below. Select labelled road and access widths, including maintenance access and central reserves. Exclude cut-off drains, unlabelled offsets and variable widths without values. Include the two structures and two main line sections. Figures are in metres, including two prints of 1.0 m with a space on each structure.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "575589006c2acf048cfda649624d51d95faaa8f02fd3e95715bb956c885bb6bc",
+      "sheet_sha256": "2519df02d220c2251f21e177362560c199f1b42daaab480a8e573837e46b5e70"
+    },
+    "locked802x3@2": {
+      "drawing_id_sha256": "90aed93210c0cef7132f431d540c97f5c542fbeb699734bdd5748e739cae515e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            604,
+            187
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            672,
+            188
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            217,
+            195
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            285,
+            196
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            210,
+            569
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            253,
+            569
+          ],
+          "feature": "lane"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            310,
+            569
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            161,
+            630
+          ],
+          "feature": "central reserve"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            231,
+            630
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            313,
+            630
+          ],
+          "feature": "hardstrip"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            412,
+            630
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            548,
+            642
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            580,
+            395
+          ],
+          "feature": "verge",
+          "qualifier": "if applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            639,
+            396
+          ],
+          "feature": "verge",
+          "qualifier": "if applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            626,
+            231
+          ],
+          "feature": "carriageway",
+          "qualifier": "minimum"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            239,
+            240
+          ],
+          "feature": "carriageway",
+          "qualifier": "minimum"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            605,
+            606
+          ],
+          "feature": "carriageway",
+          "qualifier": "minimum"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            627,
+            788
+          ],
+          "feature": "carriageway",
+          "qualifier": "minimum"
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            225,
+            889
+          ],
+          "feature": "carriageway",
+          "qualifier": "minimum"
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            253,
+            815
+          ],
+          "feature": "headroom"
+        }
+      ],
+      "note": "M6 junction 40 typical sections. Read the lower right drawing number in two rows with the revision below. Select labelled road and access widths, including maintenance access and central reserves. Exclude cut-off drains, unlabelled offsets and variable widths without values. Include 5.3 m vertical clearance. Preserve five minima and two conditional verge widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "836ed750c30aef1a5f1e62750879662b72934c412017d1628f77ccd9c29a528c",
+      "sheet_sha256": "c7429d78d4cc4670d7296940c6b7d4c7d222e02ffff1e644bc56487bbaa16e0e"
+    },
+    "locked802x3@3": {
+      "drawing_id_sha256": "156583384aedeb0bba9ccc5472019e4084b8012f0f85c4522104d12a42a108c4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            212,
+            249
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            262,
+            250
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            312,
+            248
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            149,
+            272
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            377,
+            272
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            217,
+            571
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            266,
+            572
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            296,
+            571
+          ],
+          "feature": "verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            153,
+            595
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            381,
+            594
+          ],
+          "feature": "maintenance access"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            579,
+            117
+          ],
+          "feature": "hardstrip",
+          "qualifier": "where applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            725,
+            117
+          ],
+          "feature": "hardstrip",
+          "qualifier": "where applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            582,
+            427
+          ],
+          "feature": "hardstrip",
+          "qualifier": "where applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            728,
+            427
+          ],
+          "feature": "hardstrip",
+          "qualifier": "where applicable"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            655,
+            117
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            659,
+            426
+          ],
+          "feature": "carriageway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            600,
+            228
+          ],
+          "feature": "hard verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            603,
+            537
+          ],
+          "feature": "hard verge"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            744,
+            228
+          ],
+          "feature": "footway"
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            227,
+            753
+          ],
+          "feature": "access"
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3700",
+          "centre": [
+            399,
+            845
+          ],
+          "feature": "headroom"
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            544,
+            866
+          ],
+          "feature": "surface"
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            703,
+            850
+          ],
+          "feature": "surface",
+          "qualifier": "minimum"
+        }
+      ],
+      "note": "M6 junction 40 typical sections. Read the lower right drawing number in two rows with the revision below. Select labelled road and access widths, including maintenance access and central reserves. Exclude cut-off drains, unlabelled offsets and variable widths without values. Include 3.7 m vertical clearance. Preserve four conditional hardstrips and the minimum surface width. Exclude the asterisked variable width.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cb6903da6bfcb5db55ed044547847ec273dee3d65e7f9e23c8ade3ab8806c700",
+      "sheet_sha256": "2708734fca2255363af105558bc78df1df03417eafb8fcaf00c36f63d6ad1c8c"
+    }
+  }
+}

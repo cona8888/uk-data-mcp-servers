@@ -1,0 +1,957 @@
+{
+  "files": {
+    "locked815x10": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%203%20%20Route%20Development%20Report%20Volume%202%20%20M6%20Junction%2040%20to%20Kemplay%20Bank%20plans%20and%20profiles.pdf",
+      "bytes": 3718289,
+      "total": 2,
+      "pages": [
+        1,
+        2
+      ],
+      "kind": "drawing",
+      "sha256": "8d6bf649ff6994b62ee0ece850f1961e7502c95b3826c60bffb7716a40cd2f78",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked815x11": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%208%20%20Route%20Development%20Report%20Volume%202%20%20Bowes%20Bypass%20plans%20and%20profiles.pdf",
+      "bytes": 3065898,
+      "total": 3,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "kind": "drawing",
+      "sha256": "c5f6af231b1a8f60f1de23723cb7964be93cf320dedc42e6eb3f28c8aa6a6f4b",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked815x12": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%209%20%20Route%20Development%20Report%20Volume%202%20%20Cross%20Lanes%20to%20Rokeby%20plans%20and%20profiles.pdf",
+      "bytes": 8567073,
+      "total": 9,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "938994452a403ac9dbf1219a8e76eb3da804bc545902a2d960e6ab4a98a62305",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked819x8": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%204%20%20Route%20Development%20Report%20Volume%202%20%20Penrith%20to%20Temple%20Sowerby%20plans%20and%20profiles.pdf",
+      "bytes": 5507565,
+      "total": 4,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "56bb231e9479e178b071d577e97a7ab1a7663507be1a348619f8033bff1af10e",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked819x9": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/A66NTP%20Preliminary%20Design%20Consultation%20Sept%202021%20Part%207%20%20Route%20Development%20Report%20Volume%202%20%20Appleby%20to%20Brough%20plans%20and%20profiles.pdf",
+      "bytes": 26935026,
+      "total": 16,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "aff99197e737a62bdb8cc947b2d93e7c36d7a9420ebefcc1a677b78da5993c1c",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked819x10": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/Part%205%20%20A66NTP%20Route%20Development%20Report%20Volume%202%20%20Temple%20Sowerby%20to%20Appleby%201%20plans%20and%20profiles.pdf",
+      "bytes": 28464354,
+      "total": 13,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "9ddaff70413a4543b9874e96b793714ffedaddcb07e0770e8cb18ee53c2c8dc7",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    },
+    "locked819x11": {
+      "url": "https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/supporting_documents/Part%206%20%20A66NTP%20Route%20Development%20Report%20Volume%202%20%20Temple%20Sowerby%20to%20Appleby%202%20plans%20and%20profiles.pdf",
+      "bytes": 15487556,
+      "total": 7,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "813e59e4d74d05f266074df99f1ba8062ae86bd491735a400cc7be389c77fae5",
+      "text_layer": true,
+      "group": "profiles",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked815x10@1": {
+      "drawing_id_sha256": "ee652cc5c555a6fd961ef7bfd1790b6e795a1c5dc5a650a192612ec88b4eeb82",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ac1e477fb63460f8ce325596bf23ed2aa6d7a9f111244ab787196a0aaf4aa85a",
+      "sheet_sha256": "21d3a61b31ab6db8d8973c042236574c14121e07f78c6de1d53be6dac3e78f8a"
+    },
+    "locked815x10@2": {
+      "drawing_id_sha256": "635ef312c86a4c58ff397b282b6037def013bc5e98761cbcd4e2c11f09ac37c4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "65707ae2ce9d22a4c9be0d8857b8609a482278112781662a8ebced740a5d4215",
+      "sheet_sha256": "1a785a95003f6982e8724c26ee395505bee69b938468cab9d4ae99c04abef3c1"
+    },
+    "locked815x11@1": {
+      "drawing_id_sha256": "cc75617bb3703e5a9baae7717a51e0e5c4a295db1a43dbfd6e49c49213ea8286",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f04a2b991ca1b9b8bb4db4b197fa6d6f217c2198ba614d3348a5bfafa6fda5e4",
+      "sheet_sha256": "9e67a92464e4f3bb20182964772a8081155117a8c04b573aee10417de6ebc107"
+    },
+    "locked815x11@2": {
+      "drawing_id_sha256": "24fde053b81f7fd516fadd71460295ca49baf10ad7afb82e9d0928bc8b1f65a9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e2ca3016b82d78ae9a61bfc3e1d5074e5c54f9b8cee7258efd67872242213a01",
+      "sheet_sha256": "214cccb5bc630dd0a1146a498fe0418155f396ad9865e442e0c4ccacb3f89021"
+    },
+    "locked815x11@3": {
+      "drawing_id_sha256": "d22e8829796d379a8aee0b80117a979ce36c99f196ce496405c23dd83c4b9c8e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8cdc575b1cc81a44c75856eead71701daf2bac5969994e4c21844d9148c0b7a2",
+      "sheet_sha256": "8651f1764ae38b91d2cd78167b7f62e2fff11436f4eac0f868553246148dd115"
+    },
+    "locked815x12@1": {
+      "drawing_id_sha256": "0186fdef151ba1e485e309189d1781a28e027930a42e1db0ce90387d2e5dd5c4",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7021801e6935fa678567ab6029f1799cb70dc33467d40395bb6f36d1282344cb",
+      "sheet_sha256": "457a401a2b4e17dd582eface81b34a2cdd61313ef5bd4c73f6cfed1f501d36e3"
+    },
+    "locked815x12@2": {
+      "drawing_id_sha256": "6f3f5ba410ead7ed28be321c461bef9b004c8463e940d1c053c1ce93074cadbb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4f6213e46edc9a2a922cf8d3767c2e25986e508de0d08b7a98e99fd9e0c2cb6e",
+      "sheet_sha256": "9cc8589e97639636aacc3c6623d0a7b2e15c720e464991d55638549c1395f1d9"
+    },
+    "locked815x12@3": {
+      "drawing_id_sha256": "1d7a4853a30d57af9c998ffa2078f89bfa2a167e1dae669ed9056813be488529",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "15641409bd390e94ebc0f801c51fdcac7634bd61742c2432dd0a776b928341d5",
+      "sheet_sha256": "7c6c8c3c94b619136d01ee02106c54c8624dd52494f9e6e750d012c3ca4213d0"
+    },
+    "locked815x12@4": {
+      "drawing_id_sha256": "99ce820dcb655d9934e9ff6ede5da53162600b8da18037ca30c7eca74df89289",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5b6d5ffcbd537046faf835b76ff1b664714355d4353c4326b76f63e7ac47da9b",
+      "sheet_sha256": "86c2b1937a710b13e2f8bc04e9e60b00a0112f6c9344c0aa7222d89320fcb5f6"
+    },
+    "locked815x12@5": {
+      "drawing_id_sha256": "6b165994f39e836a18b674efdd434e587335e3d957385176d297c9f8e18a4a1e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b8bf2b52d0ca8d3cf369395148050342310cfdaacf307f6e6bc614da74079f90",
+      "sheet_sha256": "ce0e6604f975dddd10ab1ea5ec7db7c332e06ffb6d2e6c35efdfdcd20f46497e"
+    },
+    "locked815x12@6": {
+      "drawing_id_sha256": "25808105716e25d4b9b436d6ccf12ac5b62a17d2ed15bce73a5f8c239b7320e3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fe5d5a0d007a6669484acf6efa88e78ffd8b602ca1850ffd5e41eb0ee1fb32ac",
+      "sheet_sha256": "47d5c2f0203d59a8a4865443f33d3009d3e6d573aa7f1aef385bf73fd0a3bd2b"
+    },
+    "locked815x12@7": {
+      "drawing_id_sha256": "a4a2fba1e8ad7746f6e0bccf41dda0ff5f78565c961aaddc9de717505be8e229",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8b4bc7172fc15be855b511b15e54575ae748bf0ab291dd389f76cffa236143a8",
+      "sheet_sha256": "36a3d60ca3f865d869db4f0a8a570f2da0d812f41c8842948a190d24ac8f3b26"
+    },
+    "locked815x12@8": {
+      "drawing_id_sha256": "95646104a5e4a2b2e7c6da8db7916a84928a8716a144fdc64835cfacfd8d5cfe",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "974390a6ecb7b9ddb3a1b953354bd40268ca889868b87b4acc10b69ba9bfaede",
+      "sheet_sha256": "e79f88eab469d0667afa4a739886a88639805ce77885c73003ec0ecd20be66db"
+    },
+    "locked815x12@9": {
+      "drawing_id_sha256": "eb8abab67b67587cb2727cc495bd5f0578c3306c81392e9be1b8c6afea234d85",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "82acf773e7380ea3c949b6fe6ec75b9aafcb6c39faa38b1b8fc683ef294c521e",
+      "sheet_sha256": "811ffeb9eaeea4396089711c27def05276917f8139e0a395f628d9269b0d1c85"
+    },
+    "locked819x8@1": {
+      "drawing_id_sha256": "26e9422f560799d88e09735ae8beb52478df1932aa316283b18d56ee830d1c7a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6790a345c41697bea9fbe3268243d271e7cf0c08bc80fcaa83aefd01351dab07",
+      "sheet_sha256": "355975647ee24edf4be83a944bd55e3ccc359ad2af0c95b640ed15dd5188b234"
+    },
+    "locked819x8@2": {
+      "drawing_id_sha256": "ad95b2cf88bda54578cf313bcaec93fc0f20a0bd12b30f1036113db85fa364d6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ca033531501f811117755b53bbf71a6fef7db6348c758afd2f48d4f98cbb2893",
+      "sheet_sha256": "3e464b185c84bc2f75831ce38a90ed35f18f83ba7ca4210639a7415e31b4f367"
+    },
+    "locked819x8@3": {
+      "drawing_id_sha256": "c04143a96c93029cc6449c3ede474c99b19d09af3bc499cdba1714336e8b9855",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "36e6cc2fd6cca7eb44b2433472c26ecf49e2d27e46e4ea2b9f47971add598deb",
+      "sheet_sha256": "e4845ec10872367f0ef3ccbe154c526fcc9429f3dd4776701f27d5264fd7440b"
+    },
+    "locked819x8@4": {
+      "drawing_id_sha256": "34f642b62bdaef1ca0d4fe724ab723836888a52188ba488aaabc39e664db1233",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e6ff7b6148229fba2386699fcd8bf86ec530e94889aed67a6773df37160c612c",
+      "sheet_sha256": "5453daf771b00247197938a61cecf4abed8fa08bd83210b1feff0e83d1e90396"
+    },
+    "locked819x9@1": {
+      "drawing_id_sha256": "330866427ba7f83ad04b6c34eb5409f1fbb3e4aed6059d5be4da018e23e798ec",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6db1c1212ba7b652c7b2542c8e6354ff024dc66c0e76e21c86be1c5831d51184",
+      "sheet_sha256": "28e67d2cae39b8fc7502fb02aaa85fd589b18354f860bb17092ac9e24b284293"
+    },
+    "locked819x9@2": {
+      "drawing_id_sha256": "d44916f55ac5a477229592952f20a5145f8068003bcab74a8030ac9cfcf2aac9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8c5d73e96c2e1bdae556c6dc95c8abe0b108ef1b9d9c0f860f015c280f1093c2",
+      "sheet_sha256": "89afada0cc470fcce039ef170bc2fcc9e5228182a19357875154206599ac0dea"
+    },
+    "locked819x9@3": {
+      "drawing_id_sha256": "08c266cfd2f6534c114bd8a6e88c850c4d2d495d1265905d68da86553f7604e2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "27f1b06eec959c35b977781f5d176eba104123c283cba329a28250f7efd1e023",
+      "sheet_sha256": "cabe2680cf4eeb312e586e370b4938075fc24fd34ac12a1d945c76911bb238c4"
+    },
+    "locked819x9@4": {
+      "drawing_id_sha256": "5f26e1172e022688d0b5129253d1eef7f03ba851aa8e8c7f31a9865c4ca125dd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e7e8fdf5311f7c4a6fa2710ac8c77579e0d512b5819a579a32d27127781e336b",
+      "sheet_sha256": "6290b3c286bcf791a3e8f62ed87072e8badd4c719f7bd444f3c52c3ad2766683"
+    },
+    "locked819x9@5": {
+      "drawing_id_sha256": "b4554f1e19733ef018b185abdd2ccccbb8de17f01a327d57ec5f924871680d83",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0ec46f046346b58a776d19817ef6c3be0abb95a353bc05e08834d0891fedfbc0",
+      "sheet_sha256": "6cf2eb0b1307defa74177c2e2e507d903ea8e2efeb591264eafb327b0d2d8d53"
+    },
+    "locked819x9@6": {
+      "drawing_id_sha256": "8a470ed864c9e7826e821de8d39d0fbfd3bc64aba0df722e23c2ef3a81e8ca17",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6ad738f34515c531ca858abcc994f0bcdb9c5fd933a87bdb9042fc4c00267535",
+      "sheet_sha256": "c12b0459549672dfcdc9546e519e622c00fba6aaa2663e879b99fd8f36f27cd6"
+    },
+    "locked819x9@7": {
+      "drawing_id_sha256": "870076bed374e260270723370e890d769ef730becd8933e1f4bbad3e103b36d5",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "290d38429940b4932789b9a0a40ce23b073ae2454e6896a5b81f0e19e172b110",
+      "sheet_sha256": "eb68d611d573c459a992a4a42417662078839dccdc7639bb43f6ab9444edfc3c"
+    },
+    "locked819x9@8": {
+      "drawing_id_sha256": "0adab48ca2af696792cb6b453fb1d58343d76b1e3862cd88c5268521a4467bd3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "41df0e0511c0eeb7973a52783005b939aa5997446d73c7ea205db7a0910f756e",
+      "sheet_sha256": "dd8de888545d60eeacac551426cf60ba4cb0bcf52d867e677e5065a7c0e394a7"
+    },
+    "locked819x9@9": {
+      "drawing_id_sha256": "bccde80e7fbacd84846a4d816d12993f5e8d34e8f2079cfb3308fb8baf63286a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e87e7f35c560457cce58b2a128972abfa0bae16b4a8798f257d7bd8f8c138a7d",
+      "sheet_sha256": "6b6ff9a2aee8c5640e6979b18f0bafcc117a965afd2baf207d9e41cf00e677cd"
+    },
+    "locked819x9@10": {
+      "drawing_id_sha256": "8878248fe87617bae5b7bf66a1ac6039c9d9c8e1d3c96ace5d419dd7338baf90",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a25d369d3e197c963acaf1697ecc908ddfa3f362bda6d4ecc862db4a61105330",
+      "sheet_sha256": "0eab18daac00b51c873d11f2b449e51945b7bd8c5b9c9bc09a91db8bd4265094"
+    },
+    "locked819x9@11": {
+      "drawing_id_sha256": "bf2a909f08b722692f4528febedf3ddc028283edc1352a9b685c6540426ca3ef",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1d4c86a054855d013055c8cf6dff2d7e15134d6a7e722845401bfc71fd4b142c",
+      "sheet_sha256": "fe9618f680718d3416a69eb123259da3d1023c19351a0da9547ee3b5819a28fd"
+    },
+    "locked819x9@12": {
+      "drawing_id_sha256": "e6b0c48f361140d641f51da5fada40c00968fb47fc9e44cd36c18ea6038e78ce",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c25214e63b35fbd9784afba2cc4bcebeecf8a94d1a3a24f7f049269feb164c94",
+      "sheet_sha256": "6190fab14685501e15eddfd63b23d96c9c7061eb526445674f53439fa64574df"
+    },
+    "locked819x9@13": {
+      "drawing_id_sha256": "f21340cc3d3ac4f8927b10847cd2c3aca0026d601eab813e96440c4968ccfd74",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d6a2829281934e31c277969b2eca5b51cce4d54673aadb624c1e76b88a0f8591",
+      "sheet_sha256": "08cbd6a7db9927b615ea8df049faab8db3d351527ff73130400476b37fbcbc74"
+    },
+    "locked819x9@14": {
+      "drawing_id_sha256": "ff415722426086240a472098b384655a856aa428bbcccfed106a906a439d9e8e",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "55ee2f8a18348016d4e69d37b11bb29d82a31f426ed3766a1f1481e4212b2512",
+      "sheet_sha256": "a1c1c5a13af0914f9d41eb89694f5a03e4425a7b7c493c83ccd90f5a7ec1de04"
+    },
+    "locked819x9@15": {
+      "drawing_id_sha256": "cb57ee51a66e0b241b6cf40a1774294c0ee78fcb43d2b32617f4179afebbfbf9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d2278fa235fca72208d7169b80fe81c454a9a0221e96ae4f4811b7599de0dcae",
+      "sheet_sha256": "121ed74f4dff83877e2888effcaf01185ac345d538e092d237f33ae884758920"
+    },
+    "locked819x9@16": {
+      "drawing_id_sha256": "87dc4f0a3050c8dae31474f5c2dc4220698eaf3045e7289be4ab7a6786e0e90c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6cd88c629ba81985e058f81b58ba72e9914b615d4a57ad8b1b5900e0b5b65276",
+      "sheet_sha256": "72c6234105e88e46c1108e6da68205052ee880b9da56f596bb075ebd7693abc2"
+    },
+    "locked819x10@1": {
+      "drawing_id_sha256": "cf3bfc228e57cbffd8bf921a06043065e74a1546ee2e5e53624cf02aa0b7283a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ffdad942886a72449e621b8803eb3bba3dc7eb111c12e1aa5599e2a1f2c14d13",
+      "sheet_sha256": "77809dfef7f73e877472c1b49751764ffbae7ea24b766126d47f71ef61f332d5"
+    },
+    "locked819x10@2": {
+      "drawing_id_sha256": "b38812b16f025dab0c6ae9496fd192e8c8520198c6c1f8384f292a303abf25ab",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8ae315011b1084793f965549a9e7247c857b41a2b6645f3674a26204f987f46",
+      "sheet_sha256": "758f22b578af0a7a8091cdbd350feccb7d3ed6587cfb212d041b3a4fb1e484c7"
+    },
+    "locked819x10@3": {
+      "drawing_id_sha256": "04bf03f2499692b60edeb19beb6cfa4cf6691a3f2e9be1e993a28bfebea7e5b8",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "676a4bf36bef6763b57d958c79e582a46c4c6c0cb7d08092b539b33cb668c1ab",
+      "sheet_sha256": "791e989d82bd5382cb0fdd5874199994d27a3834cedfd227f04033c0c4c019f2"
+    },
+    "locked819x10@4": {
+      "drawing_id_sha256": "c789f13480a09ab7e60b4ed847bb6f8a0572384d23f6b890f1f6b38add581fdb",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "861598326c94b9d21e640350b3f1be8beb069e73f30a218c23d19f4b2cc6ecde",
+      "sheet_sha256": "50f6a8dbadf0272e4f6c100aba4a7e53f6649944557133887add0f51e65d0c12"
+    },
+    "locked819x10@5": {
+      "drawing_id_sha256": "886116dfe3919b1a4653f9cf97de5b2825ccbd7c758b54126909326165c2be13",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d8617363cd8c934a2dc7f6e01ed3151d4e1f4cccdf0f7201b177ec0ba1d1a99c",
+      "sheet_sha256": "8221eb20742ce2c13a1becc3ee82e1c0339a88899b34a94615d31effd68bd834"
+    },
+    "locked819x10@6": {
+      "drawing_id_sha256": "6269af575b942131f4168856b0f5cd8eebcf014402633ba2d6fc50878e0d8f83",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0a3c12f146b0b26e4d7328f4d823171f11a7256c08a11470fd1e2286addaadfc",
+      "sheet_sha256": "0091785dbb29af67ee43911e9b2a9d26a65a3c4e38c8a76d292133ce63c07364"
+    },
+    "locked819x10@7": {
+      "drawing_id_sha256": "05085d1974a795d6e690309360581ea610041afd65387ff5be7a8e713e8aa3a6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d9e5556f1c1f53b58cdf71748a06f9ddb7a138ba3422ca96d3be08dc69893a35",
+      "sheet_sha256": "31e047d83d58be99dce58579ef6dbc77a00f593945ca9bb6b3e2a8fd32134fb4"
+    },
+    "locked819x10@8": {
+      "drawing_id_sha256": "227702cc08331451fc1f4668030a9519937e1d8f033e963dff4cc98d2e684a5e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3a774cd9d6f9c3388747f06a16ed2102e896dd50ab2f81f4dd55f938685282fb",
+      "sheet_sha256": "63aea340e83ac6b55f04d18edbccae297da1140982fc109f350c7e690ab4f299"
+    },
+    "locked819x10@9": {
+      "drawing_id_sha256": "e6a6a7e212d48b68ec572bae2d969ad0e166f1a636b29f7fc07f10dafd13c8e4",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b6e9acee95bdc9c294cc5d7f6b70ba7ebba3818b626b8ec56616c634e751dbb8",
+      "sheet_sha256": "57e5183a212e2ac829fd5b912388a5a09268d1feff43c64fc062950464b7a454"
+    },
+    "locked819x10@10": {
+      "drawing_id_sha256": "d7f5ea55e87159d7147ce779725289961943030ab930c38819cbb2c620b200f1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a480cace7d78698492013d0b83b4f12143e15cb8366180be8678b5d40db19e77",
+      "sheet_sha256": "c2a28ac941e94263b6c30d7acec95de16190fa19b8d767d6196bc5d7f41c198a"
+    },
+    "locked819x10@11": {
+      "drawing_id_sha256": "a3a6c56a9b6caf72f68fd4376102bacde4a9926d4719f9a68baf32e11a7dea0b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8df0ccb9816b4e5066e0871da05f8a5aa8d205275841a173cb76c4ad7c1a1b3a",
+      "sheet_sha256": "47ecae8a40711ae9f9e5b19749c702af1689c746aa1b6df247c440c9c4cb0f41"
+    },
+    "locked819x10@12": {
+      "drawing_id_sha256": "b8712d2c743da225926d08c57fbadb5d9c19b35aea355dab6b5406c43211b6b8",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "69a0971595541730794a15327ec708fdab4ea85e9c41d7b4179a9beee76eb349",
+      "sheet_sha256": "d0b4cb574ce8d3b2fe30d1a6c05a453eade04ad9fe41d696b2359eddf07a8b1c"
+    },
+    "locked819x10@13": {
+      "drawing_id_sha256": "b92e5cb1a49256d0aafaf383128022bb19defb52a1b579eef9109d8e928ba42f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "606a306773d8faa64d5055a89f83141c18564a9b9e8a5457feb7c7838be8a763",
+      "page_bytes": 4342302,
+      "pdf_sha256": "7cea677c6b2bbb82b0ba024a468d9b902816a5a9f524d5f833dc1aa5efa48619",
+      "review_input": "mono",
+      "sheet_sha256": "1bcf8e138b152fbac617849f40d5b27adf510cca1fcb5baa2cb69b6170cb2af6"
+    },
+    "locked819x11@1": {
+      "drawing_id_sha256": "17c7e23dbc548aa94c72d5cfded541365b20e93ffe788b599177a8de122a704e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "90545a38f4156355d6ff2187f1bd1fe76e5fbef3e9cf0eb89bcd6ccba600da6b",
+      "sheet_sha256": "6e29214d9dc13ad3becd3552e716d96c12a0a61f0dd7982ee4e735f1a851cebd"
+    },
+    "locked819x11@2": {
+      "drawing_id_sha256": "1d74576b1750c167e2d1b461a9ce5f60676dc970e621c8878c7d5a4d6c4a0317",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "33374bb8c851300d67313dc0cc3d104ee254c8c067342e398c73003b0fe74c96",
+      "sheet_sha256": "591b00735175cd5e7b303f3ddb1c4e18df9094115323b6e07ac599fb302a416d"
+    },
+    "locked819x11@3": {
+      "drawing_id_sha256": "f9441ef1cc8dcc567fe35f72550cb4e270210dd67d1b14148925db708a6449fd",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1146c6e8aa48945facdf55cb67fabea3371e4825fc30dc1807ce3158fe4685be",
+      "sheet_sha256": "f8c88d5d5b4aa0e52cf8f9acbaeb9a6b194d232157ee9882fe880bf69e1aac6f"
+    },
+    "locked819x11@4": {
+      "drawing_id_sha256": "c02a0bd2d331011e7ed34dc37e1c4e6a421352d8b610625b5775cf54ac88ecee",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2d0f3db75c12359f42354f27e2ea7a3ccd101108ceae093d8bc68d5e1b1efd9b",
+      "sheet_sha256": "afa1a8bca54dc2bf9b43136a63625a6392f05b227c1d81168b7b7cfff95fa8b3"
+    },
+    "locked819x11@5": {
+      "drawing_id_sha256": "9f060a9aa74ae20d479855cc62f04c275339e35c7f6ff14751a20ce54f52218d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b4bd958d83f23e76f17711789486ff74ac7aef2f6a2db43224be213fd1077a75",
+      "sheet_sha256": "0f14308b24e73e32ed5d30e9ced1f91723e6fc25bbcdea081b497be38fd2753f"
+    },
+    "locked819x11@6": {
+      "drawing_id_sha256": "1645e691ae5e3a924d66a6f1192ba63b6fd29d0dca49d85b85ae5644b1707491",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "818ead65bbe300bc827dc430c349552ed27f6c782cf4e91978e7d5d90aebc56e",
+      "sheet_sha256": "0af1e97768a41b675aa88fdb5bd4e7614ef16481cee89fb296a871d11e7ab42d"
+    },
+    "locked819x11@7": {
+      "drawing_id_sha256": "7fc638f9a793f2cc65cee42aaac264d10f93013cb9abae36635e9cbe8b2c707a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 alignment and profile. Read the seven drawing number fields and the Revision cell below. No width targets. Chainages, road levels, curve radii and lengths are outside scope. Related layouts and options are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "068a32ca5d51439aafb4211f2b1c930fc8782cec4ac767c5dbd804390d2b801b",
+      "sheet_sha256": "ae13987f0bf4818efc9d5890c2b36b8f0942c6e5575f5628aa0c56a6c4f3268a"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import base64
 import gzip
 import io
 import json
+import re
 import sys
 from collections import Counter
 from importlib.metadata import version
@@ -28,6 +29,8 @@ else:
 sheets, titles, require = dims.sheets, dims.titles, dims.require
 STUDY = dims.study.STUDY
 ORIGINAL = sheets.CAPTION_TRIAL
+HOLDOUT = sheets.SECTION_TRIAL
+REVISIONS = sheets.SOURCE_CONTROLS
 EARLIER = (
     *sheets.OPENING_TRIAL,
     *sheets.STRUCTURE_TRIAL,
@@ -143,6 +146,9 @@ async def run_pages(cache, fetch=False, cases=ORIGINAL):
                 for n in spec["files"][key]["pages"]:
                     page = f"{key}@{n}"
                     ref = spec["targets"][page]
+                    if oversized(ref):
+                        print(case, page, "over MCP size limit", flush=True)
+                        continue
                     raw = single(doc, n, ref) if spec["files"][key]["total"] > 1 else doc
                     rows[page] = await combined(client, raw)
                     print(
@@ -214,6 +220,33 @@ def grades(row, ref, doc, *, page_only=False):
     return title, calls
 
 
+def oversized(ref):
+    """A TIFF surrogate is never silently substituted for a native PDF."""
+    return ref.get("page_bytes", 0) > dims.drawing.MAX_TOTAL
+
+
+def context_grade(ref, figure):
+    """In addition to the fixed point test, require the named feature and its constraint."""
+    if figure is None:
+        return "unresolved"
+    text = re.sub(r"[^a-z0-9]+", " ", figure["label"].lower()).strip()
+    text = text.replace("hard strip", "hardstrip")
+    if not re.search(rf"\b{re.escape(ref['feature'])}\b", text):
+        return "other_feature"
+    if ref["feature"] == "verge" and "hard verge" in text:
+        return "other_feature"
+    qualification = ref.get("qualifier")
+    constraints = {
+        "minimum": r"\bmin(?:imum)?\b",
+        "if applicable": r"\bif applicable\b",
+        "where applicable": r"\bwhere applicable\b",
+    }
+    present = {name for name, pattern in constraints.items() if re.search(pattern, text)}
+    if present != ({qualification} if qualification else set()):
+        return "wrong_constraint"
+    return "correct"
+
+
 def scores(record, side, cases, *, page_only=False):
     require(
         set(record) == {"reader", "sets"}
@@ -227,8 +260,13 @@ def scores(record, side, cases, *, page_only=False):
     for case in cases:
         spec = sheets.manifest(case)
         rows = record["sets"][case]
-        require(rows.keys() == spec["targets"].keys(), "Changed sample")
+        excluded = {k for k, ref in spec["targets"].items() if page_only and oversized(ref)}
+        require(rows.keys() == spec["targets"].keys() - excluded, "Changed sample")
+        if excluded:
+            counts["over_limit"] += len(excluded)
         for k, ref in spec["targets"].items():
+            if k in excluded:
+                continue
             doc = spec["files"][k.split("@")[0]]
             row = rows[k]
             title, calls = grades(row, ref, doc, page_only=page_only)
@@ -253,6 +291,11 @@ def scores(record, side, cases, *, page_only=False):
                 counts[key + "_" + grade] += 1
             for grade, _ in calls:
                 counts["dimension_" + grade] += 1
+            for point, (_, index) in zip(ref["dimensions"], calls, strict=True):
+                if "feature" in point:
+                    grade = context_grade(point, entries[index] if index is not None else None)
+                    prefix = "qualified" if point.get("qualifier") else "fixed"
+                    counts[prefix + "_" + grade] += 1
     return dict(counts), outcomes
 
 
@@ -273,7 +316,7 @@ def compare(records, cases, *, with_pages=False):
     for case in cases:
         for k, after in records["after"]["sets"][case].items():
             original = records["before"]["sets"][case][k]
-            if with_pages:
+            if with_pages and k in records["individual"]["sets"][case]:
                 single = records["individual"]["sets"][case][k]
                 changes["different_titles"] += single["title"] != after["title"]
                 # A split page can legitimately lose original opening preferences.
@@ -326,7 +369,10 @@ def checked(name, source=STUDY):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run", type=Path, help="Replay the installed reader into a new JSON file")
-    p.add_argument("--earlier", action="store_true", help="Use the 322 previous pages")
+    samples = p.add_mutually_exclusive_group()
+    samples.add_argument("--earlier", action="store_true", help="Use the 322 previous pages")
+    samples.add_argument("--holdout", action="store_true", help="Use the 72 new road sheets")
+    samples.add_argument("--revisions", action="store_true", help="Use two A27 revision controls")
     p.add_argument(
         "--individual", action="store_true", help="Use single-page PDFs and include_title"
     )
@@ -336,16 +382,20 @@ def main():
     )
     args = p.parse_args()
     if args.run:
-        if (args.individual and args.earlier) or args.run.exists():
-            p.error("Use a new destination. Single-page MCP tests cover the 32 plans.")
+        if (args.individual and (args.earlier or args.revisions)) or args.run.exists():
+            p.error("Use a new destination. Single-page tests cover the plans and holdout.")
         cases = EARLIER if args.earlier else ORIGINAL
+        if args.holdout:
+            cases = HOLDOUT
+        if args.revisions:
+            cases = REVISIONS
         runner = run_pages if args.individual else run_originals
         result = asyncio.run(runner(args.cache, args.fetch, cases))
         print(scores(result, "after", cases, page_only=args.individual)[0])
         with args.run.open("xb") as out:
             out.write(encode(result))
     else:
-        if args.fetch or args.individual or args.earlier:
+        if args.fetch or args.individual or args.earlier or args.holdout or args.revisions:
             p.error("Supply --run for a live trial")
         for name in LOCKS:
             print(name, checked(name)[1])

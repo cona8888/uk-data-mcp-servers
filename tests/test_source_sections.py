@@ -287,6 +287,36 @@ def test_extra_check_cannot_replace_or_discard_verified_figures(monkeypatch, err
     assert "private" not in str(result)
 
 
+@pytest.mark.parametrize(
+    ("feature", "constraint", "label", "grade"),
+    [
+        ("lane", "", "Lane 2 width", "correct"),
+        ("verge", "", "Hard verge width", "other_feature"),
+        ("verge", "if applicable", "Verge width", "wrong_constraint"),
+        ("verge", "if applicable", "Verge (if applicable) width", "correct"),
+        ("carriageway", "minimum", "Carriageway width (min.)", "correct"),
+        ("carriageway", "minimum", "Carriageway width", "wrong_constraint"),
+        ("hardstrip", "where applicable", "Hard strip width (where applicable)", "correct"),
+        ("hardstrip", "", "Hard strip width (where applicable)", "wrong_constraint"),
+        ("surface", "minimum", "Minimum clearance", "other_feature"),
+    ],
+)
+def test_qualification_grade_is_separate_from_point_matching(feature, constraint, label, grade):
+    point = {"feature": feature, "qualifier": constraint}
+    assert results.context_grade(point, {"label": label}) == grade
+    assert results.context_grade(point, None) == "unresolved"
+
+
+def test_only_one_native_page_exceeds_the_request_limit():
+    refs = {
+        k: r
+        for case in results.HOLDOUT
+        for k, r in results.sheets.manifest(case)["targets"].items()
+    }
+    assert [k for k, r in refs.items() if results.oversized(r)] == ["locked815x4@1"]
+    assert not results.oversized({"page_bytes": 9 * 1024**2})
+
+
 def test_development_receipts_keep_all_three_counts_and_methods():
     records, scores = results.checked("section-sources")
     assert scores["before"]["dimension_unresolved"] == 116

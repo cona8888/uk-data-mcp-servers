@@ -29,6 +29,10 @@ nh = scan.nh
 CACHE = "bridge-field-20261229"
 SOURCE = "nsip-documents.planninginspectorate.gov.uk"
 HOSTS = {
+    "lockissuesheets": {"nationalhighways.citizenspace.com"},
+    "lockcarriageways": {"nationalhighways.citizenspace.com"},
+    "lockalignments": {"nationalhighways.citizenspace.com"},
+    "lockchainage": {"nationalhighways.citizenspace.com"},
     "lockalternatives": {"nationalhighways.citizenspace.com"},
     "lockoptions": {"nationalhighways.citizenspace.com"},
     "field": {SOURCE, "councildecisions.bury.gov.uk", "planningregister.cherwell.gov.uk"},
@@ -131,6 +135,10 @@ HOSTS = {
     },
 }
 LOCKS = {
+    "lockissuesheets": "1cb01cdf4fcf22dbd0d86747e8af14dc0d66136e068d6aabc56f77333abb0a1e",
+    "lockcarriageways": "af152bf4c7a92725ef644240ea6408386de91dd8d4a21ac26efa4c52be0de6d7",
+    "lockalignments": "1444067c20fe12955dd3a8a8e542c97b92f10dd6b9c9d31d6a3f7f2e2d6284ba",
+    "lockchainage": "397a70144c28bbc0c09f4b785c9eb8e2a25724f47f11d18ed5e62d1d898e9c30",
     "lockalternatives": "e643f003e7032ca946cd9fee0819d8e01264db5e2f61d12bdd2ac4abe9796630",
     "lockoptions": "1badb22633927ff45bf7b15c6704fd79f64ff76ef0cb4fd0172994e5be5d72bc",
     "lockspitals": "51d16f0de0f0450c0978163c0a47e79178a94a0d44f930b905ba3c1f1030e428",
@@ -233,6 +241,8 @@ GRID_TRIAL = ("lockclass", "lockappendix", "locka5", "locka7", "locksubways", "l
 STRUCTURE_TRIAL = ("lockthick",)
 OPENING_TRIAL = ("lockarun", "lockbores")
 CAPTION_TRIAL = ("lockalternatives", "lockoptions")
+SECTION_TRIAL = ("lockcarriageways", "lockalignments", "lockchainage")
+SOURCE_CONTROLS = ("lockissuesheets",)
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -249,6 +259,7 @@ RESERVED = (
     *STRUCTURE_TRIAL,
     *OPENING_TRIAL,
     *CAPTION_TRIAL,
+    *SECTION_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -303,6 +314,8 @@ def reference(case):
             *STRUCTURE_TRIAL,
             *OPENING_TRIAL,
             *CAPTION_TRIAL,
+            *SECTION_TRIAL,
+            *SOURCE_CONTROLS,
         )
         else "2026-12-29"
     )
@@ -317,7 +330,10 @@ def manifest(case):
 
 def check_selection():
     """Check original files and pages. Keep known or absent numbers in separate controls."""
-    require(set(CASES + RESERVED) == LOCKS.keys() == HOSTS.keys(), "Incomplete manifest lock")
+    require(
+        set(CASES + RESERVED + SOURCE_CONTROLS) == LOCKS.keys() == HOSTS.keys(),
+        "Incomplete manifest lock",
+    )
     seen = set()
     past = {
         *(m for m, _ in scoring.p.GROUPS.values()),
@@ -338,7 +354,7 @@ def check_selection():
             if t.get("drawing_id"):
                 seen.add(nh.digest(t["drawing_id"].encode()))
     inventory = set()
-    for case in (*CASES, *RESERVED):
+    for case in (*CASES, *RESERVED, *SOURCE_CONTROLS):
         spec = manifest(case)
         names = set()
         for k, info in spec["files"].items():
@@ -362,6 +378,23 @@ def check_selection():
                 t = spec["targets"][key]
                 values = [t["render_sha256"]]
                 drawing = t["drawing_id_sha256"]
+                if case in SOURCE_CONTROLS:
+                    # This control is checked inside the original document. It
+                    # deliberately repeats a number, with a different issue.
+                    known = manifest("lockoptions")["targets"][t["matched_page"]]
+                    require(
+                        info.get("repeat") is True
+                        and drawing == known["drawing_id_sha256"]
+                        and drawing in seen
+                        and t["revision_sha256"] == nh.digest(b"P05")
+                        and known["revision_sha256"] == nh.digest(b"C01")
+                        and t["render_sha256"] not in seen
+                        and t["render_sha256"]
+                        and "sheet_sha256" not in t,
+                        "Unexpected A27 revision control",
+                    )
+                    seen.add(t["render_sha256"])
+                    continue
                 if case == "shared":
                     require(
                         drawing == nh.digest(b"TR010030/APP/2.9") and drawing in seen,

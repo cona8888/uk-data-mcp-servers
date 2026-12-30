@@ -14,6 +14,8 @@ python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
 python scripts/compare_bridge_sheets.py --study further
 python scripts/compare_bridge_sheets.py --study opening-trial
+python scripts/compare_bridge_sheets.py --study caption-trial
+python scripts/check_source_sections.py
 python scripts/compare_bridge_sheets.py --study structure-trial-openings
 python scripts/check_source_titles.py --paired
 python scripts/check_source_titles.py
@@ -53,6 +55,57 @@ The set, input and source selectors change the denominators. The list
 filter hides rows only. Positions are given from the top left of the
 displayed page. Enter the original **PDF** page number, counting the cover.
 Some publisher links open at the beginning or download a file.
+
+## National Highways consultation sheets
+
+Two tests use the same printed targets. In the standard test compare
+`microfilm` (4ce27e6) and `captions` (74664ab) on the same extracted pages.
+For the optional PDF checks compare 74664ab with
+[850bdca](https://github.com/cona8888/uk-data-mcp-servers/commit/850bdca0bc62b6adef56ed6a7625de70a401d422)
+on the original files. These tests have different starting points and input
+limits. Report their denominators separately. Treat the previous 32 drawings
+as development examples for this PDF change.
+
+The new sample uses 23 files from the [A66 design consultation](https://nationalhighways.citizenspace.com/he/a66-northern-trans-pennine-design-consultation/),
+[A27 general arrangements](https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/)
+and [A30 preferred route](https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/).
+It contains 72 new numbers on familiar schemes, with repeated title layouts
+and alternative designs. All 72 have a number and issue. None has a positive
+as-built reference. The sheets test false alarms only for that field.
+Keep all seven monochrome inputs in the standard scores. Allow the original
+PDF test to use the local reader above the MCP limit. Run the additional
+single-page MCP check on the 71 native PDFs at or below 9 MiB. Record
+`locked815x4@1` as over the limit. Do not replace it with a scan.
+
+* `lockcarriageways` contains three typical sections from the M6 junction 40 file.
+  Check 83 widths and two vertical clearances. Use the same kind, converted
+  value and position rule as earlier. For the supplementary PDF check also
+  report the feature and qualification on 73 fixed and 12 qualified points.
+  A matching number without a printed minimum or condition fails that second
+  test. Omit unlabelled offsets, drain widths and a variable width with a
+  footnote. Each point is a printed occurrence, so the 85 points are strongly
+  correlated.
+* `lockalignments` covers 15 A30 and A27 plans. `lockchainage` covers 54 A66
+  plan and profile sheets. Both test title recognition. Review any other
+  suggestions separately. Chainage, radius, length and level do not establish
+  width or headroom.
+* Keep two [A27 earlier issues](https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-further-consultation/supporting_documents/Local_roads_study_appendices_HE551523WSPGENSWIRPTR00020_Appendices_0.1.pdf#page=6)
+  outside the holdout. Their P05 issues repeat numbers from two previously
+  checked C01 sheets. Splitting the PDF reached the parser's array limit.
+  Use pages 6 and 7 in the complete original for this revision control.
+
+Use a fresh output directory in each environment. Run the first command
+with each standard reader. Run the remaining commands with the PDF reader
+at 850bdca. Add `--fetch` to retrieve missing originals.
+
+```sh
+python scripts/check_bridge_sheets.py lockcarriageways lockalignments lockchainage --out reports/sections
+python scripts/check_source_sections.py --run reports/plans.json
+python scripts/check_source_sections.py --earlier --run reports/previous.json
+python scripts/check_source_sections.py --holdout --run reports/consultation.json
+python scripts/check_source_sections.py --holdout --individual --run reports/single.json
+python scripts/check_source_sections.py --revisions --run reports/issues.json
+```
 
 ## Which results can be compared?
 

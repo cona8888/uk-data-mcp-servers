@@ -1,0 +1,444 @@
+{
+  "files": {
+    "locked811x1": {
+      "url": "https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/results/preferred-route-section-a.pdf",
+      "bytes": 3158104,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "a2e8e4c760d12780c3be50bd2227ad2a93541abfe4e5258b5423a7ade9b95551",
+      "text_layer": true,
+      "group": "preferred",
+      "known_project": true
+    },
+    "locked815x0": {
+      "url": "https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/results/a30-preferred-route-section-b.pdf",
+      "bytes": 2670708,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1b01747e819b85c05300b82d0b79758e8b106194ca81b5ffa62e400072681508",
+      "text_layer": true,
+      "group": "preferred",
+      "known_project": true
+    },
+    "locked815x1": {
+      "url": "https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/results/a30-preferred-route-section-c.pdf",
+      "bytes": 1996154,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "88232098aaf7f350152741441e8c852405d3db7a564fafc633296bf0fd2ab060",
+      "text_layer": true,
+      "group": "preferred",
+      "known_project": true
+    },
+    "locked815x2": {
+      "url": "https://nationalhighways.citizenspace.com/he/a30-chiverton-to-carland-cross-improvement-scheme/results/a30-preferred-route-section-d.pdf",
+      "bytes": 3960148,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1e4f656e65bb8bef7c31451b8c8f5ea329c3ccf0a70619ed755b56456ae523d9",
+      "text_layer": true,
+      "group": "preferred",
+      "known_project": true
+    },
+    "locked815x4": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0130Layout.pdf",
+      "bytes": 13122958,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "1282ada942532034886b552a45d6420c471b61a120cb51ae5b7bf16ab67b9f8f",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked815x5": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0131Layout.pdf",
+      "bytes": 3066245,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c96309704fcd09561e8da721256fdd49443a0ad529ba84e7058dcfc30636b94f",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked815x6": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0132Layout.pdf",
+      "bytes": 2767253,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c6e4f130ea804463aaecf2d928f9869a86e2930e1f7c0df134e317d363b375b4",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x0": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0133Layout.pdf",
+      "bytes": 1915507,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "eee247e1bf30056258cc2f9ae633a209a43a75149075dbf16cdd3543e7e9554e",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x1": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0134Layout.pdf",
+      "bytes": 1565556,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "fb98da7703e893ff91f1a25a7dbaad9def650476e280ac0e494b28615c8c9feb",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x2": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0135Layout.pdf",
+      "bytes": 2167216,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c6780c497981476af621ef453b43ba1acb8c138cbfe7311578d2123d845fd581",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x3": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0136Layout.pdf",
+      "bytes": 1991761,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "421f79999c79ae197bf31e294ca83d878542e2f03854dcf32c57c20a48dfc89a",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x4": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0137Layout.pdf",
+      "bytes": 5082932,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "77db47c5eb48559824243ad6e4d43d10a994487669dadc32edcbc5c8545b73f6",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x5": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0138Layout.pdf",
+      "bytes": 3647980,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "edef33eeabae0641f87b68e44def5f3af54bffe84532e4a0efd43937da62a843",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x6": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0139Layout.pdf",
+      "bytes": 4026174,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "bd63b721f02c04a790255e02accc962de07254e542299b4c3afa7c16b5d9a978",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    },
+    "locked819x7": {
+      "url": "https://nationalhighways.citizenspace.com/he/a27-arundel-bypass-statutory-consultation-january/supporting_documents/HE551523BAMHGNZZDRCH0140Layout%2022.pdf",
+      "bytes": 2795187,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "ca37b11e36b4f497ded231effa17a12ffff7eb7584168b70084d4db7b8dfaf38",
+      "text_layer": true,
+      "group": "alignment",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked811x1@1": {
+      "drawing_id_sha256": "e3f78b86d25d3425583f64bafe67f2e64bf3341b9c240c644fdec4be694368a3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A30 preferred route. Read the full drawing number and issue in the title block. No selected section dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8afde7e558558e7f16d88f8a0850c7d9e7d38028ae45a6d91514b2bb766632ed",
+      "page_bytes": 3158104,
+      "pdf_sha256": "a2e8e4c760d12780c3be50bd2227ad2a93541abfe4e5258b5423a7ade9b95551",
+      "review_input": "mono",
+      "sheet_sha256": "75b7309e79d7be8c91009c22d718d1c696a076e43ce91a6ea5ccd1554162d871"
+    },
+    "locked815x0@1": {
+      "drawing_id_sha256": "ceb430e19e4f5866d769cd8f3dbd8c12db05e1ec63bbc2d9ea1fa4d8c87cdfa0",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A30 preferred route. Read the full drawing number and issue in the title block. No selected section dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "427eb42569c1982b426220df38c0bca66bb7b824258ab8cd9666aecb392b7ff6",
+      "sheet_sha256": "1b01747e819b85c05300b82d0b79758e8b106194ca81b5ffa62e400072681508"
+    },
+    "locked815x1@1": {
+      "drawing_id_sha256": "3e062c284a3cfe0eeb17091702ee6430ad704943f68304daef2cb7bdb784bc3f",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A30 preferred route. Read the full drawing number and issue in the title block. No selected section dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1d418cda99cb3e0e66570ebc975c9e93e29f30eaf6ca468f3a05df2cc78c3ffe",
+      "sheet_sha256": "88232098aaf7f350152741441e8c852405d3db7a564fafc633296bf0fd2ab060"
+    },
+    "locked815x2@1": {
+      "drawing_id_sha256": "90cf20d5ff91e9250926d44d37e114b7d77b06912532a60cd9b9526b5b17bce3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A30 preferred route. Read the full drawing number and issue in the title block. No selected section dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eb063222b8deaf79e158651eeb4233f31e455f3fcc993cc703d403addfb69311",
+      "page_bytes": 3960148,
+      "pdf_sha256": "1e4f656e65bb8bef7c31451b8c8f5ea329c3ccf0a70619ed755b56456ae523d9",
+      "review_input": "mono",
+      "sheet_sha256": "4d77dc58e510fc587cbbc3ce71b13fb9818dac9a8b41abbaeca1d297a2a0adac"
+    },
+    "locked815x4@1": {
+      "drawing_id_sha256": "132dbb3c3dd318141f25697e81ffa824a8620114d3c42a6d48d4d03807a7b86b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3f34ad9119a9d936a6de505a4f06799325fe8033d31868ccbbbc8ddb21edbc07",
+      "page_bytes": 13122958,
+      "pdf_sha256": "1282ada942532034886b552a45d6420c471b61a120cb51ae5b7bf16ab67b9f8f",
+      "review_input": "mono",
+      "sheet_sha256": "79945b2cbd2d217e8fd3391295e59fe0a8b284060ba67b1429ae94e35550216d"
+    },
+    "locked815x5@1": {
+      "drawing_id_sha256": "50eea491aa0fd65f63f1c51f46c6891a57fd0fdac73f61790642071dc64fe5d6",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "539e661fe69fd4063909f17a5a7aaac71466323ab4c463eaed67fcf4c951a006",
+      "sheet_sha256": "c96309704fcd09561e8da721256fdd49443a0ad529ba84e7058dcfc30636b94f"
+    },
+    "locked815x6@1": {
+      "drawing_id_sha256": "ac4b864663a316858d2d2d6ff5def7be543262e8d82b103c9471058b41c51959",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "309c6ca27ed65e10e83e46e24c77b2853d8f9d1b5c5da9b08d3dc9c0ec48b371",
+      "sheet_sha256": "c6e4f130ea804463aaecf2d928f9869a86e2930e1f7c0df134e317d363b375b4"
+    },
+    "locked819x0@1": {
+      "drawing_id_sha256": "90019303a37e109b2d25cbdbcc2400b3f2f7f2e6275f81177c2975383a8c7865",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b77f8cf24ddbe1fc732edd7fe05da17816467206359c8e8fb1990e930ac889ce",
+      "sheet_sha256": "eee247e1bf30056258cc2f9ae633a209a43a75149075dbf16cdd3543e7e9554e"
+    },
+    "locked819x1@1": {
+      "drawing_id_sha256": "8172c098899f1844c06d647d90701ad53c5592807dfe64f9b8a0feb27384df90",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "85060af6b65ac10ff7396e5df9dec3b0b8d2187455de3a29e73238c4225d7707",
+      "sheet_sha256": "fb98da7703e893ff91f1a25a7dbaad9def650476e280ac0e494b28615c8c9feb"
+    },
+    "locked819x2@1": {
+      "drawing_id_sha256": "464f57f56465623705f941fa37190c1e7d89d3a19834a57791aa3e579098dfce",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "677211f139417f2826d1792915e1da18846cc4114549d769ef745add67ba7038",
+      "sheet_sha256": "c6780c497981476af621ef453b43ba1acb8c138cbfe7311578d2123d845fd581"
+    },
+    "locked819x3@1": {
+      "drawing_id_sha256": "696cee244bf00d47a30302a4c73ca7d8ac377fcc1debf6c829d23e350567b10b",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f1a721d21b137db886d004ddef8a026b4367012426ef75d3499ccc9722bbd7e6",
+      "sheet_sha256": "421f79999c79ae197bf31e294ca83d878542e2f03854dcf32c57c20a48dfc89a"
+    },
+    "locked819x4@1": {
+      "drawing_id_sha256": "d38cb8c4e396e35140937e6aaf4265d56872f793f4fde01ba1da63951d043e81",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fff3d82da791522ccfd2276cd4f204a5c0ca45e8128e42a4bd86ec9c18bbeb58",
+      "page_bytes": 5082932,
+      "pdf_sha256": "77db47c5eb48559824243ad6e4d43d10a994487669dadc32edcbc5c8545b73f6",
+      "review_input": "mono",
+      "sheet_sha256": "eaaf6993084b61c97c3a092ade0a8e27824e043eeeb46c9b389ce01cb0ea276e"
+    },
+    "locked819x5@1": {
+      "drawing_id_sha256": "62d5915bda4c1f620c453fde92e16c35618aea88baa0a20584849710cbe3c6ed",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ee7b16ebb1da076169eade028b1692069af1e45437f7bf0db590fe6e142b8db",
+      "page_bytes": 3647980,
+      "pdf_sha256": "edef33eeabae0641f87b68e44def5f3af54bffe84532e4a0efd43937da62a843",
+      "review_input": "mono",
+      "sheet_sha256": "d80e7c14be571550ba95b080bd762275560585730433445dd4a2d63fb2fb6781"
+    },
+    "locked819x6@1": {
+      "drawing_id_sha256": "7bcbb506d0abe485fc98122b5e83d0002784daa1482815fa8f9e9e7d3603d222",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9f17e363f6fd8a8d4d9c75664e181f2128e1f104859f53d8d512d79be18aeb49",
+      "page_bytes": 4026174,
+      "pdf_sha256": "bd63b721f02c04a790255e02accc962de07254e542299b4c3afa7c16b5d9a978",
+      "review_input": "mono",
+      "sheet_sha256": "031205de402991a6534726048565e14fe6c7cc82c6c289f5585e8d333d25327e"
+    },
+    "locked819x7@1": {
+      "drawing_id_sha256": "c54990c2272954f7a7999adfb5b28b0cd3e149a90449b021cf6dacdf782138e0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A27 general arrangement. Read the two rows in the drawing number box and the Rev cell at right. No selected section dimensions. Repeated layouts are correlated.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2f1f28cac4b52b6df403b0645ed3fa6a08cfd9084a4338abea42c7f9864091a0",
+      "sheet_sha256": "ca37b11e36b4f497ded231effa17a12ffff7eb7584168b70084d4db7b8dfaf38"
+    }
+  }
+}

@@ -605,6 +605,19 @@ def caption_trial(folders):
     )
 
 
+def section_trial(folders):
+    """Typical sections, general arrangements and profiles share no drawing numbers."""
+    return field_comparison(
+        folders,
+        sheets.SECTION_TRIAL,
+        {
+            "typical_sections": ["lockcarriageways"],
+            "general_arrangements": ["lockalignments"],
+            "profiles": ["lockchainage"],
+        },
+    )
+
+
 def check_exclusions(folders, cases, result):
     refs = combined({case: sheets.manifest(case)["targets"] for case in cases}, cases)
     result["exclusions"] = {
@@ -714,6 +727,7 @@ def groups(side, scope):
         "structure-trial": sheets.STRUCTURE_TRIAL,
         "opening-trial": sheets.OPENING_TRIAL,
         "caption-trial": sheets.CAPTION_TRIAL,
+        "section-trial": sheets.SECTION_TRIAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -870,6 +884,7 @@ STUDIES = {
     "grid-trial-captions": ("grid-trial", CAPTION_PAIR, grid_trial),
     "structure-trial-captions": ("structure-trial", CAPTION_PAIR, structure_trial),
     "opening-trial-captions": ("opening-trial", CAPTION_PAIR, opening_trial),
+    "section-trial": ("section-trial", CAPTION_PAIR, section_trial),
     "opening-trial": ("opening-trial", ("microfilm", "overprints", "openings"), opening_trial),
     "caption-trial": (
         "caption-trial",
