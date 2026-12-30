@@ -408,6 +408,21 @@ def evaluation(folders):
     return result
 
 
+def supplemental(folders):
+    """Keep the final width and title selection separate from the later headroom check."""
+    return field_comparison(
+        folders,
+        sheets.SUPPLEMENTAL,
+        {
+            "highways": ["lockthames", "lockroutes", "locknewark"],
+            "ltc_widths": ["lockthames"],
+            "route_titles": ["lockroutes"],
+            "newark_titles": ["locknewark"],
+            "a66_headroom": ["lockclearance"],
+        },
+    )
+
+
 def selected_by_mode(panels, cases):
     return {
         name: rows
@@ -497,6 +512,7 @@ def groups(side, scope):
         "transfer": sheets.TRANSFER,
         "extra": sheets.EXTRA,
         "evaluation": sheets.EVALUATION,
+        "supplemental": sheets.SUPPLEMENTAL,
     }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
@@ -593,6 +609,7 @@ STUDIES = {
     "extra-carriageways": ("extra", CARRIAGEWAY_PAIR, additional),
     "benchmark-carriageways": ("benchmark", CARRIAGEWAY_PAIR, benchmark),
     "retested-unseen": ("evaluation", CARRIAGEWAY_PAIR, evaluation),
+    "heldout": ("supplemental", CARRIAGEWAY_PAIR, supplemental),
 }
 
 

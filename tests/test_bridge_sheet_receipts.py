@@ -8,6 +8,31 @@ import pytest
 from scripts import compare_bridge_sheets as report
 
 
+def test_fresh_widths_and_title_revisions_before_further_tuning():
+    results = report.compute("heldout")
+    groups = results["comparisons"]["carriageways"]
+    main = groups["highways"]
+    assert (main["sheets"], main["target_pages"], main["targets"]) == (116, 14, 247)
+    assert [o["dimensions"] for o in main["observations"]] == [
+        {"correct": 134, "unresolved": 113},
+        {"correct": 193, "unresolved": 54},
+    ]
+    assert main["dimension_changes"]["gained"] == 59
+    assert main["dimension_changes"]["lost"] == 0
+    assert main["pair"]["after"] == 101
+    assert main["pair"]["lost"] == 2
+    assert main["drawing_id"]["lost"] == 6
+    assert main["as_built"]["eligible"] == 0
+    assert main["as_built"]["spurious"] == [0, 0]
+    assert groups["a66_headroom"]["sheets"] == 12
+    assert groups["a66_headroom"]["observations"][1]["dimensions"] == {
+        "correct": 6,
+        "unresolved": 1,
+    }
+    assert groups["a66_headroom"]["drawing_id"]["lost"] == 3
+    assert results["readings"]["carriageways"]["lockthames"]["off_panel"] == 5
+
+
 def test_initial_highway_evaluation_stays_separate_from_retests():
     results = report.compute("unseen")
     panels = results["comparisons"]["corridors"]
