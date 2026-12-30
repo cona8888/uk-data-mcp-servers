@@ -75,7 +75,7 @@ def check_tool_list(tools):
         raise AssertionError("Civil tool list differs from the registered names")
     required = {
         "asset_assurance", "extract_asset_drawing", "check_bridge_scan", "check_archive_marks",
-        "check_bridge_dimensions",
+        "check_bridge_dimensions", "check_printed_widths",
     }
     if not required.issubset(names):
         raise AssertionError("Missing civil document tool")

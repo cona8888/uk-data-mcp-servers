@@ -304,11 +304,24 @@ def metrics(rows, refs, earlier, revised):
     }
 
 
-def verify(record, panels=DEVELOPMENT, *, source=study.STUDY):
+def verify(record, panels=DEVELOPMENT, *, source=study.STUDY, saved=False):
     cases = [k for group in panels.values() for k in group]
+    stamp = reader()
+    if saved:
+        # These two hash-locked receipts predate registration of check_printed_widths.
+        # Pin both gateways. The PDF check and all shared reader hashes must still
+        # match exactly. Never re-label a live run as using the earlier gateway.
+        require(
+            stamp["uk_data_mcp.civil_server"]
+            == "750492f385279b16e8ba6f48cba295714c4e2ee988a98b81cc6181bf89d56b36",
+            "Changed civil gateway",
+        )
+        stamp["uk_data_mcp.civil_server"] = (
+            "3695f7dbcff8d88c21802a23a3a2d29601a050f966af0bf7c2640eebb3ccedbd"
+        )
     require(
         record.keys() in ({"reader", "packages", "sets"}, {"reader", "packages", "sets", "summary"})
-        and record["reader"] == reader()
+        and record["reader"] == stamp
         and record["packages"].keys() == {"pypdf", "mcp", "pypdfium2"}
         and all(re.fullmatch(r"[0-9.]+", v) for v in record["packages"].values())
         and len(cases) == len(set(cases))
@@ -337,7 +350,7 @@ def checked_record(name="source-dimensions", panels=DEVELOPMENT, *, source=study
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(titles.sha(data) == LOCKED[name], "Changed printed-dimension receipt")
     record = json.loads(data)
-    summary = verify(record, panels, source=source)
+    summary = verify(record, panels, source=source, saved=True)
     require(record["summary"] == summary, "Changed scores")
     return record
 
@@ -371,8 +384,9 @@ def main():
             json.dump({**record, "summary": summary}, f, sort_keys=True, indent=2)
             f.write("\n")
     elif args.check:
-        record = study.read(args.check)
-        summary = verify(record, panels)
+        data = args.check.read_bytes().replace(b"\r\n", b"\n")
+        record = json.loads(data)
+        summary = verify(record, panels, saved=titles.sha(data) == LOCKED[default])
         require(record["summary"] == summary, "Changed scores")
     else:
         summary = checked(default, panels)

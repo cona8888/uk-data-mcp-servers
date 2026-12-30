@@ -41,6 +41,9 @@ REQUIRED = (
     "uk_data_mcp/_bridge_layout.py",
     "uk_data_mcp/printed_dimensions.py",
     "uk_data_mcp/bridge_dimensions.py",
+    "uk_data_mcp/visible_labels.py",
+    "uk_data_mcp/_width_cells.py",
+    "uk_data_mcp/_label_worker.py",
     "uk_data_mcp/drawing_checks.py",
     *(
         f"uk_data_mcp/bridge_check/{module}.py"
@@ -196,6 +199,12 @@ def check_source_distribution():
             "scripts/check_bridge_sheets.py",
             "scripts/check_source_titles.py",
             "scripts/check_printed_dimensions.py",
+            "scripts/check_printed_widths.py",
+            "docs/validation/bridge-sheets/printed-widths.json",
+            "docs/validation/bridge-lockopen-2026-12-30.json",
+            "docs/validation/bridge-locklimits-2026-12-30.json",
+            "docs/validation/bridge-lockstation-2026-12-30.json",
+            "docs/validation/bridge-locknewplans-2026-12-30.json",
             "docs/validation/bridge-sheets/source-trial.json",
             "docs/validation/bridge-sheets/source-trial-overprints.json.gz",
             "docs/validation/bridge-sheets/source-trial-microfilm.json.gz",

@@ -30,7 +30,7 @@ function response(body) {
   };
 }
 const reviewDigest = "c".repeat(64);
-async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null, titleResult=null, figuresResult=null) {
+async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null, titleResult=null, figuresResult=null, widths=null) {
   const requests = [], downloads = [], faults = [];
   const reviewHeaders = {get:key=>key==="X-Dimensions-SHA256" ? digest : null};
   class Element {
@@ -79,19 +79,20 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null,
          unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
     const archive = archiveResult || {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
       footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
-    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive|title|figures)$/);
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive|title|figures|widths)$/);
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
       if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
       if (isolated[2] === "title") return {ok:true,json:async()=>titleResult};
       if (isolated[2] === "figures") return {ok:true,json:async()=>figuresResult};
+      if (isolated[2] === "widths") return {ok:true,json:async()=>widths};
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
       return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:isolated[2]==="archive"?archive:fields),limitations:["Check"], source_document:{
         page:Number(isolated[1]),pages:64,sha256:"source-fingerprint"}}),blob:async()=>file("export")};
     }
-    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge|archive)$/);
+    assert.match(url,/^\/api\/assurance\/(review|extract|selection|report|queries|evidence|dimensions|bridge|archive|widths)$/);
     assert.equal(options.method,"POST");
     const body=JSON.parse(options.body);
     if (url.endsWith("/dimensions")) assert.equal(options.headers["X-Dimensions-SHA256"],reviewDigest);
@@ -100,6 +101,7 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null,
     if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
     if (url.endsWith("bridge")) return {ok:true,json:async()=>cross};
     if (url.endsWith("archive")) return {ok:true,json:async()=>archive};
+    if (url.endsWith("widths")) return {ok:true,json:async()=>widths};
     if (url.endsWith("selection")) {
       return {ok:true,json:async()=>({...body.selection,page_count:2,sha256:"abc",preview_png:"png",enhanced_png:"high",
         readings:[{text:raw,passes:["Contrast"]},{text:"1.80",passes:["Basic contrast"]}],
@@ -118,6 +120,49 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null,
   const mode=async name=>{nodes.mode.value=name;await nodes.mode.emit("change");};
   return {n:nodes,requests,downloads,mode,faults};
 }
+
+test("visible widths stay on the selected sheet and outside the CSV",async()=>{
+  const widths = {kind:"printed_width_review",review_required:true,sha256:"abc",
+    source_document:{page:5,pages:8,sha256:"source-fingerprint"},
+    issues:["check_revision_prefix","check_variable_width"],
+    title:{drawing_id:raw,revision:"0",bbox:[802,940,933,973],revision_bbox:[933,940,964,973]},
+    dimensions:[{label:"Section width",printed:"2.50m",value_mm:"2500",bbox:[187,620,213,643],
+      context_bbox:[131,612,246,651],chain_bbox:[131,612,683,651]}],
+    crops:{"131,612,246,651,0":"iVBORw0KGgo1234","802,940,933,973,0":raw}};
+  const main={...drawing,fields:{revision:{value:"P01",state:"candidate",occurrences:[{page:1,raw:"P01",line:1}]}}};
+  const {n,mode,requests,downloads}=await harness(main,reviewDigest,null,null,null,widths);
+  await mode("extract");
+  const panel=n["widths-results"], pdf=file("source");
+  n.pdf.files=[pdf]; n["source-page"].value="5";
+  await n.single.emit("submit");
+  await n["widths-read"].click();
+  assert.equal(requests.at(-1).url,"/api/assurance/page/5/widths");
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.equal(panel.hidden,false);
+  assert.ok(panel.textContent.includes(raw));
+  assert.match(panel.textContent,/Read drawing returned P01/);
+  assert.match(panel.textContent,/2\.50m \(2500 mm\)/);
+  assert.match(panel.textContent,/No value has been calculated/);
+  assert.match(panel.textContent,/missing letter/);
+  const crops=panel.children.flatMap(c=>c.children||[]).filter(c=>c.tag==="img");
+  assert.deepEqual(crops.map(c=>c.src),["data:image/png;base64,iVBORw0KGgo1234"]);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(downloads.length,0);
+  widths.sha256="different";
+  await n["widths-read"].click();
+  assert.match(panel.textContent,/Could not verify/);
+  assert.doesNotMatch(panel.textContent,/2500/);
+  await n["source-page"].emit("input");
+  assert.equal(panel.hidden,true);
+  n["source-page"].value="";
+  delete widths.source_document;
+  await n["widths-read"].click();
+  assert.equal(requests.at(-1).url,"/api/assurance/widths");
+  assert.match(panel.textContent,/Single sheet/);
+  await n.clear.click();
+  assert.equal(panel.textContent,"");
+  assert.equal(panel.hidden,true);
+});
 
 test("PDF title check can follow an oversized sheet without making an export",async()=>{
   const title = {kind:"source_title_review",review_required:true,warning:"Inspect the original",fields:{

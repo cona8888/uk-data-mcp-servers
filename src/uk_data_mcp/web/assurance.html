@@ -89,11 +89,15 @@
                   Look for archive marks and small drawings
                 </label>
               <button type="submit" class="primary">Read drawing</button>
+              <p class="quiet" id="bridge-help">The bridge check looks for dimension lines. The archive check looks for stamps and small drawings. Allow up to 90 seconds for all three readings.</p>
+              <h3>Check visible print</h3>
               <button type="button" id="bridge-read" aria-describedby="bridge-help">Cross-check bridge scan</button>
-                <p class="quiet" id="bridge-help">Use one sheet. The bridge check compares printed figures. The archive check looks for stamps, footers and diagrams inside reports. Allow up to 90 seconds for all three readings.</p>
+              <button type="button" id="widths-read" aria-describedby="widths-help">Check printed widths</button>
+              <p class="quiet" id="widths-help">Use OCR on one upright sheet for boxed widths, road sections and ruled titles. Check the crops against the original.</p>
+              <h3>Check embedded PDF text</h3>
               <button type="button" id="title-read" aria-describedby="title-help">Check PDF title</button>
               <button type="button" id="figures-read" aria-describedby="title-help">Check bridge dimensions</button>
-              <p class="quiet" id="title-help">Choose the original PDF and enter one page number. Check the title or look for printed spans, widths and clearance notes, even on pages over 3 MiB. These separate checks need embedded text. For scans, use Read drawing.</p>
+              <p class="quiet" id="title-help">Enter one page number to check the title, spans, widths and clearance notes. Works on PDF pages over 3 MiB.</p>
             </form>
             <p class="quiet">Check the number, revision, as-built mark and dimensions on the original. A highlighted figure may refer to a different part of the asset.</p>
           </section>
@@ -108,6 +112,7 @@
         </details>
       </aside>
       <div id="results" tabindex="-1">
+          <section id="widths-results" class="panel" role="status" aria-live="polite" hidden></section>
         <section id="title-results" class="panel" role="status" aria-live="polite" hidden></section>
         <section id="figures-results" class="panel" role="status" aria-live="polite" hidden></section>
         <div id="message" role="status" aria-live="polite" class="panel" hidden></div>

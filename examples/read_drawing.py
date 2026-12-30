@@ -44,7 +44,7 @@ def source(path, sample):
     return data
 
 
-async def extract(data, selection=None, *, bridge=False, archive=False):
+async def extract(data, selection=None, *, bridge=False, archive=False, widths=False):
     server = StdioServerParameters(
         command=sys.executable, args=["-m", "uk_data_mcp.civil_server", "serve"]
     )
@@ -55,9 +55,11 @@ async def extract(data, selection=None, *, bridge=False, archive=False):
         tool = "check_bridge_scan" if bridge else "extract_asset_drawing"
         if archive:
             tool = "check_archive_marks"
+        if widths:
+            tool = "check_printed_widths"
         reply = await client.call_tool(tool, arguments)
         doc = reply.structured_content
-        if (bridge or archive) and doc and doc.get("status") == "error":
+        if (bridge or archive or widths) and doc and doc.get("status") == "error":
             raise ValueError(doc["error"]["message"])
         if reply.is_error or not doc or doc.get("status") not in {"ok", "partial"}:
             raise ValueError("Extraction failed. Check file type, size and readability.")
@@ -65,6 +67,10 @@ async def extract(data, selection=None, *, bridge=False, archive=False):
             doc.get("kind") != "archive_marks" or doc.get("review_required") is not True
         ):
             raise ValueError("Cannot verify the archive check.")
+        if widths and (
+            doc.get("kind") != "printed_width_review" or doc.get("review_required") is not True
+        ):
+            raise ValueError("Cannot verify the printed width check.")
         if doc["sha256"] != hashlib.sha256(data).hexdigest():
             raise ValueError("The file fingerprint changed. Check the source.")
         return doc
@@ -176,6 +182,17 @@ def show(doc):
     print(f"Read status  {doc['status']}    SHA-256  {doc['sha256']}")
     if doc.get("kind") == "archive_marks":
         show_archive(doc)
+        return
+    if doc.get("kind") == "printed_width_review":
+        print("Visible print only. Check against the original and current issue.")
+        print("Positions in thousandths from top left. Never add totals to components.")
+        if title := doc["title"]:
+            print(f"Number  {ascii(title['drawing_id'])}  {title['bbox']}")
+            print(f"Revision  {ascii(title['revision'])}  {title['revision_bbox']}")
+        for item in doc["dimensions"]:
+            print(f"{item['label']}  {item['printed']}  {item['value_mm']} mm  {item['bbox']}")
+        if doc["issues"]:
+            print("Review flags   " + ", ".join(doc["issues"]))
         return
     if doc.get("kind") == "bridge_scan_review":
         print("Bridge cross-check. All figures are unassigned. Verify units on the original.")
@@ -429,6 +446,9 @@ def main():
         "--bridge", action="store_true", help="Separate OCR of dimension lines and title cells"
     )
     checks.add_argument(
+        "--widths", action="store_true", help="OCR of boxed widths, road sections and ruled titles"
+    )
+    checks.add_argument(
         "--archive",
         action="store_true",
         help="Check footers, faded stamps and small report drawings",
@@ -469,6 +489,7 @@ def main():
             or args.bridge
             or args.compare
             or args.archive
+            or args.widths
             or args.title_text
             or args.dimension_text
         ):
@@ -490,9 +511,14 @@ def main():
         parser.error("Use --title-text with a PDF and --source-page.")
     if args.dimension_text and args.source_page is None:
         parser.error("Use --dimension-text with a PDF and --source-page.")
-    if (args.bridge or args.compare or args.archive or args.title_text or args.dimension_text) and (
-        args.box or args.csv
-    ):
+    if (
+        args.bridge
+        or args.compare
+        or args.archive
+        or args.widths
+        or args.title_text
+        or args.dimension_text
+    ) and (args.box or args.csv):
         parser.error("Run extra checks separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
@@ -538,6 +564,8 @@ def main():
             return
         if args.archive:
             task = extract(data, archive=True)
+        elif args.widths:
+            task = extract(data, widths=True)
         elif args.bridge:
             task = extract(data, bridge=True)
         else:

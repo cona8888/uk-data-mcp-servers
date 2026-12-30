@@ -1,0 +1,116 @@
+{
+  "files": {
+    "locked548x64": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001595-_DOC_169557550%281%29_2.11%20to%202.14%20Portishead%20Station%20Plans%20Version%202.PDF",
+      "bytes": 4508814,
+      "total": 7,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "df59ee5bc5fcf896609feb87e85cedd941d5a5cd866072a0ad4724283052f55d",
+      "text_layer": true,
+      "group": "portishead",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked548x64@3": {
+      "drawing_id_sha256": "5167a96d47a23dd80f005bc0c87a0ca0d6fcc2539950516b895bec0a6f55ece8",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead station drawings. Use Drawing Number and Revision. Reject Alternative Reference. No standalone dimensions selected. Exclude room sizes, levels and the two-axis clearance envelope.",
+      "exclusions": [
+        {
+          "centre": [
+            139,
+            640
+          ],
+          "reason": "compound"
+        },
+        {
+          "centre": [
+            145,
+            640
+          ],
+          "reason": "compound"
+        }
+      ],
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "cf7ab2f186d9fe859e211252d8c565f0858dcbb9272fa7a2aa89540f4045badb",
+      "sheet_sha256": "40072de82bd19c545cb0077c55b027afb52f6e1915134c38b5a7ff7eb6ca7c72"
+    },
+    "locked548x64@4": {
+      "drawing_id_sha256": "a8ed58d9d13c15dd2b5bfe1b11c6be09c920b43887e82527cd7487b005d41bef",
+      "revision_sha256": "6d9145c86bba9558be49abf9bcf942b4928bc3e1363a18efd0ac3b9f49c5ac74",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead station drawings. Use Drawing Number and Revision. Reject Alternative Reference. No standalone dimensions selected. Exclude room sizes, levels and the two-axis clearance envelope.",
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": true,
+      "render_sha256": "24133b4c0a9165c735ae77e3a8542edfad2cc7b59738b66406f1496b4275d105",
+      "sheet_sha256": "0f4f4d7871b6e6aab6ffb31c63b4ec5afcf67dfb4929377fa8ea595930e32c9f"
+    },
+    "locked548x64@5": {
+      "drawing_id_sha256": "aaac2bdead012aecb024a84e504a5eb52ddc75c6199ff1fcb0999556290818be",
+      "revision_sha256": "e98ed8057af14fe0a3b3899dd1bb049470a22373e84adc596dea6edb03a270dc",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead station drawings. Use Drawing Number and Revision. Reject Alternative Reference. No standalone dimensions selected. Exclude room sizes, levels and the two-axis clearance envelope.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "aec4f11daa620b09d70c18970a3dc44dbd1fbaf745e8e572c4fcd67b5c423c3d",
+      "sheet_sha256": "32abacf9391ab3eb927873347b558db6ed639fb2d7812a204e88e553eba02197"
+    },
+    "locked548x64@6": {
+      "drawing_id_sha256": "4baa71600637c1760441b7ce6d275888c95c57bdb22df4849f1e3109d1cd790f",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead station drawings. Use Drawing Number and Revision. Reject Alternative Reference. No standalone dimensions selected. Exclude room sizes, levels and the two-axis clearance envelope.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "07dc358e03b2f0ff4a05dd0f6e8645f3de498cefb47f7942f7886d08bc4bb9b9",
+      "sheet_sha256": "a2b3bb8c4341c6cb1c36b494cb63864c189b876534ebdb2fa2ec907ca51963c8"
+    },
+    "locked548x64@7": {
+      "drawing_id_sha256": "b98d007396d023d580c8f4dba67ef054869ed20d8a6130e43f507f739c41be6b",
+      "revision_sha256": "b23280c959e5c753fbbff7854a72ed8124d2b0ae9e8fca6b23b346722da23e44",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Portishead station drawings. Use Drawing Number and Revision. Reject Alternative Reference. No standalone dimensions selected. Exclude room sizes, levels and the two-axis clearance envelope.",
+      "scan": true,
+      "size": [
+        4200,
+        2971
+      ],
+      "text_layer": false,
+      "render_sha256": "7a154406a3bd4e4a062f8ae5228669781453eecaedb0a6171a6e56371bdf0e94",
+      "sheet_sha256": "7fb0a20508413bd56844b5ff8999f3e1737e44e9fe86693c2b9ab556b578eb21"
+    }
+  }
+}

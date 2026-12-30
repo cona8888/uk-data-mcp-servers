@@ -151,7 +151,11 @@ dd{margin:2px 0 0;font-weight:600;font-size:14px}
 #zoom-readings strong{display:block;font-size:17px;white-space:pre-wrap}
 #zoom-readings .reading{border-top:1px solid var(--line);padding:10px 0}
 #zoom-status.error{color:#903722;font-weight:600}
-#bridge-read{margin-top:8px}
+#single h3{margin:16px 0 4px;font-size:15px}
+#bridge-read,#widths-read,#title-read,#figures-read{margin-top:6px;width:100%}
+#widths-results .title-reading{overflow-wrap:anywhere}
+#widths-results .title-reading img{max-height:140px;object-fit:contain;object-position:left}
+#widths-results .flag{white-space:normal}
 #bridge-canvas{display:block;width:100%;height:auto;outline:1px solid var(--line);margin-top:16px}
 #bridge-readings .row{border-top:1px solid var(--line);padding:10px 0}
 #bridge-readings strong,#bridge-summary{overflow-wrap:anywhere}

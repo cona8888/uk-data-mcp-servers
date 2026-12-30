@@ -185,6 +185,40 @@ encoding. Use the workspace for larger files. Each result refers to the
 supplied file by its SHA-256 fingerprint. A page exported to a new PDF
 has a new fingerprint and page number.
 
+### Check printed widths
+
+Use **Inspect a drawing → Check printed widths** when the figures are
+visible but cannot be selected as text. This local OCR check needs
+the `[ocr]` extra and one upright sheet within the 3 MiB working limit.
+It can also suggest a drawing number and revision from adjacent cells.
+
+1. Open the [A9 Inshes section](https://www.transport.gov.scot/media/40305/43-b2103501-hw-4100-dr-002.pdf#page=1).
+   Select the PDF, enter page **1** and choose **Check printed widths**.
+   Find the **22.37 m** total and the two separate **3.65 m** components.
+   The variable part stays unknown. Never add the total to the components.
+2. Try [Portishead sections, PDF page 3](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR040011-001592-_DOC_169557549%281%29_2.8.1%20to%202.8.10%20Engineering%20Sections%20Version%202.PDF#page=3).
+   The two boxed platform widths read **4.630 m** and **3.625 m**. Compare
+   each crop with the original, including the units and adjacent notes.
+3. On the [A1 junction sheet, PDF page 3](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000998-7.8.3%20Appendix%20GEN.3%20Junction%20Drawings%20WQ%20GEN.1.33.pdf#page=3),
+   check the space within **Section B** and the printed revision **0**.
+   A digit can lose a prefix in a scan. Confirm the issue in the register.
+
+These examples helped develop the check. Other layouts can give no
+suggestions. It uses visible print only. Three OCR treatments may make
+the same mistake. Each figure needs printed units. A fixed section needs
+a printed overall width equal to the sum of its components. A variable
+section needs a larger printed total than the fixed items. Groundwork
+never calculates the missing value or assigns a lane from its position.
+
+Use **Read drawing** first to see disagreements on the same sheet.
+The width suggestions stay outside the standard CSV and handback checks.
+Run the same check from a local MCP client with `check_printed_widths`,
+or use the example script on an authorised copy of the first PDF.
+
+```bash
+python examples/read_drawing.py inshes.pdf --source-page 1 --widths
+```
+
 ### Check several pages in sequence
 
 From the repository root, run the following example with a local copy of

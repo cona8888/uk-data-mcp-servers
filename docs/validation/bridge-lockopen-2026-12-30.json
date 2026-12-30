@@ -1,0 +1,384 @@
+{
+  "files": {
+    "locked548x4": {
+      "url": "https://www.transport.gov.scot/media/45299/view-appendix-e-part-5.pdf",
+      "bytes": 6775792,
+      "total": 10,
+      "pages": [
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "c0fc5caf943079a5752540592759262cbc2f9888c534588e03a7fd42a5e9d803",
+      "text_layer": true,
+      "group": "inverurie",
+      "known_project": false
+    },
+    "locked556x1": {
+      "url": "https://www.transport.gov.scot/media/45338/view-appendix-k.pdf",
+      "bytes": 1228183,
+      "total": 20,
+      "pages": [
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "a0bbf20aaf15368b73a4f797ef3c42c5eb459a72b8ba495894754d2059c22f92",
+      "text_layer": true,
+      "group": "inverurie",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked548x4@7": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            237,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            260,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            291,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            348,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            383,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1250",
+          "centre": [
+            399,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1250",
+          "centre": [
+            419,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            436,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            466,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            524,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            557,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            588,
+            430
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26100",
+          "centre": [
+            505,
+            547
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            224,
+            638
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            274,
+            637
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7250",
+          "centre": [
+            348,
+            651
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9700",
+          "centre": [
+            477,
+            669
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            566,
+            670
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2700",
+          "centre": [
+            622,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "20950",
+          "centre": [
+            594,
+            825
+          ]
+        }
+      ],
+      "note": "Transport Scotland. Presentation page with an inset showing placeholders for the drawing number and revision. Select all 12 widths and the 26.1 m minimum in the upper section. Select all six widths and the 20.95 m between boundary fences in the lower section. Exclude unitless totals on the arrows.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "d7fb5bb97dc33064d3cdd0c512425ed8fcb8948b29fa8743ea7f4f0793482e2d",
+      "sheet_sha256": "ddfaf70c3b1569685c559d58a53a41363cff742dffd022cd6a06aa8a0b6c9889"
+    },
+    "locked556x1@16": {
+      "drawing_id_sha256": null,
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            120,
+            502
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2300",
+          "centre": [
+            164,
+            502
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            216,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            272,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            309,
+            405
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            322,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            361,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            428,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            465,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            499,
+            434
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            529,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            568,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            633,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            674,
+            433
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "600",
+          "centre": [
+            689,
+            405
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            726,
+            502
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            782,
+            502
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2300",
+          "centre": [
+            837,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            875,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "47000",
+          "centre": [
+            500,
+            589
+          ]
+        }
+      ],
+      "note": "Transport Scotland. Figure 7 in a report. The footer identifies the report and not the drawing. Select 19 component widths and the 47 m overall width in the junction section. Exclude the report code, date and page number.",
+      "size": [
+        4200,
+        2973
+      ],
+      "text_layer": true,
+      "render_sha256": "80b1e04124d4e0c8d791310d1a5d9f0934c90106c1e1a45d8ed480d93938f908",
+      "sheet_sha256": "b8f3f63cae5fdcb6a8bd6717debe8a548e21cb2b2b4a7010de320d7648a90a4d"
+    }
+  }
+}

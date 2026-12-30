@@ -1,0 +1,127 @@
+{
+  "files": {
+    "locked548x2": {
+      "url": "https://www.transport.gov.scot/media/40287/25-b2103501-hw-2200-dr-001.pdf",
+      "bytes": 1688016,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "20e958fce55f9bfb88eaf6455c46830b9d6acb9830a7ac805ca13d561f7b2771",
+      "text_layer": true,
+      "group": "inshes",
+      "known_project": true
+    },
+    "locked548x3": {
+      "url": "https://www.transport.gov.scot/media/40300/38-b2103501-hw-3200-dr-002.pdf",
+      "bytes": 1435061,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "5bb2d63391f694ba56b64cffe6755fc3abde18fd56b2394a4e9dbd1a04b13444",
+      "text_layer": true,
+      "group": "inshes",
+      "known_project": true
+    },
+    "locked548x0": {
+      "url": "https://next.shropshire.gov.uk/media/lfghl4jp/sd-1100-11-footway-type-1.pdf",
+      "bytes": 18430,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "7b892622c8f4856706a6eafc9a08d02b439135351bb3762fa2e04724dc8f7622",
+      "text_layer": true,
+      "group": "shropshire",
+      "known_project": false
+    },
+    "locked548x1": {
+      "url": "https://www.bracknell-forest.gov.uk/sites/default/files/2021-08/footways-and-paved-areas-concrete-flags-and-stone-paving.pdf",
+      "bytes": 1785976,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "0397720b8105b26059cc9f793542580e922b78d6d81f9794a5bc9d247f257399",
+      "text_layer": true,
+      "group": "bracknell",
+      "known_project": false
+    }
+  },
+  "targets": {
+    "locked548x2@1": {
+      "drawing_id_sha256": "769c4487aa32eb595be871dcc9e08e2e7c3b8948fb306f0c117f0a0cfe2c17c2",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Transport Scotland. Read the printed drawing number and one-digit revision. The table below a longitudinal profile shows levels and chainage. No widths selected.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a1fba213a65c6e878ef1a02968e20b8bbd10a50ac00d98f33e3428144f859226",
+      "sheet_sha256": "20e958fce55f9bfb88eaf6455c46830b9d6acb9830a7ac805ca13d561f7b2771"
+    },
+    "locked548x3@1": {
+      "drawing_id_sha256": "7e2a324a35f058f318b281dcc43f6e5079bcf9aaf101114e256505a31cf67963",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Transport Scotland. Read the printed drawing number and one-digit revision. The table below a longitudinal profile shows levels and chainage. No widths selected.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "88325212290eba7b2aded934f7357432d6bb6fc1e9513ab56046376b2fc71171",
+      "sheet_sha256": "5bb2d63391f694ba56b64cffe6755fc3abde18fd56b2394a4e9dbd1a04b13444"
+    },
+    "locked548x0@1": {
+      "drawing_id_sha256": "af39bb1c00c81c3c4af63f11dcf08a0da6e3c0385987356270535bfa70525402",
+      "revision_sha256": null,
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Shropshire. Use Drawing Number. The version contains a dash only. Neither the specified nor the measured footway width has a printed numerical value. Exclude the depth dimension.",
+      "size": [
+        4200,
+        2968
+      ],
+      "text_layer": true,
+      "render_sha256": "0f843983c2f5eeac55395a82377302a1f5941a1bbe2e9a648149d402b128d6f6",
+      "sheet_sha256": "7b892622c8f4856706a6eafc9a08d02b439135351bb3762fa2e04724dc8f7622"
+    },
+    "locked548x1@1": {
+      "drawing_id_sha256": "b50476bedda89119124f23ef461da23aa22357419e7d1eaa34d9faec9d35abca",
+      "revision_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            376,
+            234
+          ]
+        }
+      ],
+      "note": "Bracknell Forest. Use the full Drawing No. and latest issue in the revision table. Score the 2,000 mm minimum footway width. Note 1 supplies the units. Exclude layer depths and gradients.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "ca12cb2a6df9d0e53ffe6ecbd5338f972624398e5282e40aa1ff2858e31328e9",
+      "sheet_sha256": "0397720b8105b26059cc9f793542580e922b78d6d81f9794a5bc9d247f257399"
+    }
+  }
+}

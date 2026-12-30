@@ -57,6 +57,14 @@ HOSTS = {
     "locklinks": {SOURCE},
     "lockprofiles": {SOURCE},
     "lockfigures": {SOURCE},
+    "locknewplans": {SOURCE},
+    "lockstation": {SOURCE},
+    "lockopen": {"www.transport.gov.scot"},
+    "locklimits": {
+        "next.shropshire.gov.uk",
+        "www.bracknell-forest.gov.uk",
+        "www.transport.gov.scot",
+    },
     "lockviaduct": {"www.transport.gov.scot"},
     "lockregional": {
         "consultations.southglos.gov.uk",
@@ -117,6 +125,10 @@ LOCKS = {
     "lockchelt": "e4679f3d6337c2e6df9aa99d0f2c86219fc5d8f00f42f300412f68d203f14698",
     "lockplatforms": "2fe24b20f1c374f63984450f6d7a480dc2dfdf6567d11238a996ebfd3cc9bcf6",
     "lockinshes": "d812ff98076f22fec67338f6a29af4f7183ac6745c6b3a6934baa0f33e19761e",
+    "lockopen": "39f94854eae499ebc8ae9aef9b85fb19b1b28f980ab0ff649499d14d5350b217",
+    "locklimits": "f6cd88c33968a5ea741b08fb0e8bca3c01c124b283596ba3062c9fbb224957b9",
+    "lockstation": "7daa47588992fce4ff2a361e40ef80165b2029ec06d088696d2fc7ed4faf7e4f",
+    "locknewplans": "3f0e7c78fe3111e7de2a8702e74b1ea30efa9e42d4fa978cf8e88f5e700bea96",
     "locknounits": "f33801372ca5e0e2af87dd27d64067e1c1cbde98b59dd7a8e515ebed677b353f",
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
     "locknorth": "62278a2ef829924a93ae3ac081d41350d096695096e109a500c9b51e5bd30318",
@@ -194,6 +206,7 @@ SOURCE_TRIAL = (
     "lockinshes",
     "locknounits",
 )
+WIDTH_TRIAL = ("locknewplans", "lockstation", "locklimits", "lockopen")
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -205,6 +218,7 @@ RESERVED = (
     *WORDING,
     *CROSS_CHECK,
     *SOURCE_TRIAL,
+    *WIDTH_TRIAL,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -254,6 +268,7 @@ def reference(case):
             *WORDING,
             *CROSS_CHECK,
             *SOURCE_TRIAL,
+            *WIDTH_TRIAL,
         )
         else "2026-12-29"
     )
@@ -336,6 +351,13 @@ def check_selection():
                     require(
                         drawing is None and t["revision_sha256"] is None and not t["dimensions"],
                         "Status controls have no modern title or metric targets",
+                    )
+                elif case == "lockopen":
+                    require(
+                        drawing is None
+                        and t["revision_sha256"] is None
+                        and len(t["dimensions"]) == 20,
+                        "A96 illustration with report fields only",
                     )
                 elif case == "lockfigures":
                     require(

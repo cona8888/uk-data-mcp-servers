@@ -21,6 +21,7 @@ from .assurance.web import routes as assurance_routes
 from .bridge_check.web import routes as bridge_routes
 from .drawing_page import with_review_check
 from .json_safety import loads_json
+from .visible_labels import routes as width_routes
 
 INPUT_FIELDS = {
     "latitude",
@@ -179,6 +180,7 @@ def create_app(run_study: Callable[[dict], Awaitable[dict]] | None = None) -> St
         routes=[
             Route("/", static_asset),
             *bridge_routes(_json_body),
+            *width_routes(_json_body),
             *archive_routes(_json_body),
             *(with_review_check(r) for r in assurance_routes(_json_body)),
             Route("/app.js", static_asset),

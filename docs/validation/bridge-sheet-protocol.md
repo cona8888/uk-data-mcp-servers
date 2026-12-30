@@ -454,6 +454,59 @@ remain separate even where they agree.
 The earlier 210 development sheets stay separate. The later set of 35
 falls outside the processing-limit diagnostic fixed in advance below.
 
+## Visual width check and a separate 27-sheet trial
+
+The optional `check_printed_widths` tool reads only visible pixels.
+It looks for boxed labels, ruled cross sections and paired title cells.
+This is a separate reading. A title pair needs both the exact number
+and the exact issue. A width must match its kind, printed value in mm
+and reference position under the same three-thousandth tolerance as the
+standard reader. Count extra suggestions outside the targets separately.
+Never combine the best readings from multiple tools into a success rate.
+
+The 261 development sheets include the 16 National Highways drawings,
+the 210 additional sheets and the previous 35-sheet trial. Only 19 of
+288 selected widths and 11 of 214 eligible title pairs were recovered.
+All came from the previous 35 sheets. The 19 widths comprise 15 on two
+A9 sheets and four on rail drawings. No other widths or title pairs were
+returned. Thirteen sheets reached render limits and the M5 PDF on page 20
+hit a decompression limit. Keep all 14 in the totals. On 19 other sheets
+the frame search was incomplete. A partial reading cannot rule out a
+further dimension, conflict or exception.
+
+Freeze four more groups before running any of the three readers on
+these pages. Compare the same baseline and revised standard readers
+as in the previous trial. Report the optional pixel check on its own.
+These are new sheets, with some familiar schemes and drawing templates.
+
+* `locknewplans` has 16 National Highways sheets from the A46, M54 and
+  Lower Thames Crossing. Thirteen use the declared raster conversion.
+  Test the number and issue, including split fields. No width targets.
+* `lockstation` has five Portishead rail sheets. Score the marked
+  drawing number and issue, excluding alternative references. Do not
+  interpret compound clearance notes as individual width labels.
+* `locklimits` includes two Scottish profiles, a Shropshire standard
+  detail with a dash in the revision field and a Bracknell Forest
+  detail with one minimum footway width.
+* `lockopen` has two A96 illustrations with 20 selected widths each.
+  No drawing pair is eligible. Placeholders and a report footer do
+  not identify a drawing issue.
+
+Across these 27 sheets, 24 have eligible title pairs. None is a positive
+as-built example. All 41 selected widths are on three sheets outside
+National Highways. Report those separately and keep the original
+negative controls. A scheme with repeated layouts can dominate the
+number of dimensions even when there are few independent drawings.
+
+```sh
+python scripts/check_printed_widths.py
+python scripts/check_printed_widths.py --run result.json --fresh
+python scripts/check_printed_widths.py --check result.json --fresh
+```
+
+Use `--fetch` only for an authorised source download. The default
+verification uses the saved, hash-locked public evidence offline.
+
 ## Check sensitivity to processing limits
 
 Keep every first attempt. Select the same pages for both pinned readers

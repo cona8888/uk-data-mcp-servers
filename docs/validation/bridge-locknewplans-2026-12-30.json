@@ -1,0 +1,361 @@
+{
+  "files": {
+    "locked546x60": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010065-001175-2.5%20General%20Arrangement%20Plans_CLEAN.pdf",
+      "bytes": 41314401,
+      "total": 13,
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "e39711db2606b684ef778d0c2ab0d47c87837e4dce186be47ad6b576e8d91e6e",
+      "text_layer": true,
+      "group": "a46",
+      "known_project": true
+    },
+    "locked546x54": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010054-001007-TR010054_M54_2-5_General.pdf",
+      "bytes": 28272014,
+      "total": 14,
+      "pages": [
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "b7cb373bf671b0a7ff8e27170442fdfd19bbcd03043bbfb0ca193bfce293bee2",
+      "text_layer": true,
+      "group": "m54",
+      "known_project": true
+    },
+    "locked546x12": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-004393-National%20Highways%20-%20Other-%209.123%20Whitecroft%20Care%20Home%20Cross-sections.pdf",
+      "bytes": 8962708,
+      "total": 8,
+      "pages": [
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "e37f72b658a9ffdac2c6c90500d91a882cb3d02952eb96be78106c6b25d03193",
+      "text_layer": true,
+      "group": "ltc",
+      "known_project": true
+    },
+    "locked546x14": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-003232-National%20Highways%20-%20Other-%209.59%20Enhanced%20Cross%20Sections%20%28Part%202%20of%202%29.pdf",
+      "bytes": 44578750,
+      "total": 7,
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "42a04c4f43c796630700a51ef9a8c103099cb654717cac00647d4b951510a913",
+      "text_layer": true,
+      "group": "ltc",
+      "known_project": true
+    },
+    "locked546x15": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-003230-National%20Highways%20-%20Other-%209.58%20Engineering%20Cross%20Sections.pdf",
+      "bytes": 22566919,
+      "total": 26,
+      "pages": [
+        8,
+        12,
+        23
+      ],
+      "kind": "drawing",
+      "sha256": "bf4c4417e4049d7e604418916d51c139a860f9e091990bc617a1e6259e0a8f7f",
+      "text_layer": true,
+      "group": "ltc",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked546x60@6": {
+      "drawing_id_sha256": "75f6a99f0deefbe7df351e20a0da55217b3ff3e72e601a29665948fae5b2b7c5",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0903f350277e314c7e1af45e50d90bf872044a22e1767c57b92ea91a89a7e523",
+      "page_bytes": 4892308,
+      "pdf_sha256": "293671df2ff024fa4100e691fbf2313173d28d799bdee5d0e952c9887da1b83e",
+      "review_input": "mono",
+      "sheet_sha256": "33258679703735cd6d377ae6e66c90952c2ab9a103b60d9003d7ba357e37f21a"
+    },
+    "locked546x60@7": {
+      "drawing_id_sha256": "ab26e4c7ccd14e9fde693b3acb51e5eaffd6fa12caeed92557f718b5873f2247",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b090478cad888ba59de4466477eb658a1ac81ff78d577b3f2bbc4c524082b80f",
+      "page_bytes": 4964901,
+      "pdf_sha256": "3c61a19b75c1f158949f2aba908fe4839e99a85dd00c1b8716d55b7384ebacef",
+      "review_input": "mono",
+      "sheet_sha256": "d4bfec9086c07b4d75d17e36c0a4fbd493f91eeefb83c55b70ab84bcc4a79d06"
+    },
+    "locked546x60@8": {
+      "drawing_id_sha256": "caa2b6838524ebd3c12d0975d9fc213fd32c8ad3d9e04d485536c271b1c9476a",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d3e6cd35df2ef2c44247d535e5543c24384af873533616471d0fe421669b5698",
+      "page_bytes": 6660483,
+      "pdf_sha256": "4efe46c2c126e884de5b56db18dbcbfa9c774c6acf2741ba4453961fad34b22d",
+      "review_input": "mono",
+      "sheet_sha256": "a4e4668df7f7d0e1a38e90970579623cc184548f99697aea64a77463f912c904"
+    },
+    "locked546x60@9": {
+      "drawing_id_sha256": "806e7b79c3adf5511efd208e764c5b8efbc6153f2e7e774a9105a115c1bdb71b",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4d28c7fb3048dba5e69cd8f7e6d4898fe7b2ffe578f9814e15e4f218c67368ee",
+      "page_bytes": 5767722,
+      "pdf_sha256": "c21a09848c0cb6c4b2d08955bcc52d14ee01a2792e896ad1da0fe5b4c26da2ed",
+      "review_input": "mono",
+      "sheet_sha256": "d44688507c3a4b3a630941c3c8acd1e8b8dcf673bdfe1124d5c8e3da6107b6cd"
+    },
+    "locked546x60@10": {
+      "drawing_id_sha256": "85ee1e9602d1227372f5bef04922c36551264a3ae5989b0a8287df71612289b5",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "34641924909418f79796f2ba7753deafff0f3a8a539d7da5cc94efe6deb4680b",
+      "page_bytes": 5440332,
+      "pdf_sha256": "57fa28a5ca856c6b45ee16ee003dc55039551166e0eb9e9a1ded73885bcbc7d5",
+      "review_input": "mono",
+      "sheet_sha256": "c9596e6a4091f716ec19d2529de08a3f925ae780e3d8578fe6b885f5f637964f"
+    },
+    "locked546x60@11": {
+      "drawing_id_sha256": "881428177f1a6aca2f1b1ba96449f9726d1bb113e97afc295bf30e1dd0f80b16",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cf347504e9fab4c1d4aabc12b1fc0d09ffe4cb5f65387079314623e7a17b6018",
+      "page_bytes": 7038743,
+      "pdf_sha256": "ed19d1770f1684f28c151715d377e841e53d1327b1278748abdcf7e6e69db4df",
+      "review_input": "mono",
+      "sheet_sha256": "c7783636f9b25d934d34d79f7cd0954bc1fb1337c5170d1c04023de43371ce65"
+    },
+    "locked546x60@12": {
+      "drawing_id_sha256": "015d66ada7bb50adf68b496977e037958d9eae52b19fb6d5f0a5fd3c67997ca3",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8cc7f5787a94e9a7dbb3e7dbb10da9d1ab812ab48cd10e9847e700a38af7c3b0",
+      "page_bytes": 4251837,
+      "pdf_sha256": "06d9586927366b4aab7612282cf0e8bd895d22997543ce79551dc2c710ea456a",
+      "review_input": "mono",
+      "sheet_sha256": "78faf7202ab4c48cbd1e5a306723d2106764d7f3c4dd3aef8e2d5cf32ea3ca67"
+    },
+    "locked546x60@13": {
+      "drawing_id_sha256": "26b68af13726d0061a9dc0ff584c904f4e495057ec76e94afd4d70a18438e943",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A46 Newark Bypass. Combine the two labelled rows in Drawing Number. Use Revision below Project Ref. Exclude scale distances and map symbols. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1abe755075e324d98a3cd283f01687150624cb440d96b62a98889dae19e469ae",
+      "page_bytes": 3583315,
+      "pdf_sha256": "0a5908095703ca8650d4358a468f5eda2b47aa524fdafae00494ec2897e5c50f",
+      "review_input": "mono",
+      "sheet_sha256": "6cb7d7332d6eb20a9e4b586eecd6f95214c0fca8267dc34aaadea725406a72be"
+    },
+    "locked546x54@4": {
+      "drawing_id_sha256": "b9c3bf1e19058450eba4d57d801b1287eebc64e1b53e832951eae9506b672839",
+      "revision_sha256": "d85d7239e5042c92472ba52d95bece445cd9f556efa0704cbe3934f5453b73e8",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "M54 general arrangement key plan. Read both lines of the number and the complete Rev cell. Exclude alignment parameters. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "38102b2efff5654afcb6da4a8576ba9731aae4135a889623ee5172edfb7e587e",
+      "page_bytes": 16487617,
+      "pdf_sha256": "42addff03d3d71ab6a0711dee1f983b1281b5d4ad843ac56d25fc71a8ff6b2e9",
+      "review_input": "mono",
+      "sheet_sha256": "59bff2af66306f1d3775c58a36f287720c33ea52c07ed7c58f8c1806bd1c1854"
+    },
+    "locked546x12@6": {
+      "drawing_id_sha256": "760e4e3c9a4adcb601d77da2e5f78752d1da96fa27661944356aee0eb2902422",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Use Drawing number and revision by paper size. Exclude scale bars, map levels and approximate distances. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5e26c9263549fbbacb0f256f9d5f2e537d75ac33817fbb96257d763e6cb9b8e8",
+      "page_bytes": 3970760,
+      "pdf_sha256": "ae163dfe48083faf43980e077dfc0b0ee7f272653fa2c7134d15204c94d47f83",
+      "review_input": "mono",
+      "sheet_sha256": "210cd30490ba80a75d04bf105f06a744379c96b1d53513819eaee3ef35a78521"
+    },
+    "locked546x12@7": {
+      "drawing_id_sha256": "b98b73419d4d85a47017e0335b42b92dc6ea54d95b05d449c1a932320c00ba67",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Use Drawing number and revision by paper size. Exclude scale bars, map levels and approximate distances. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "72f59077860c7f54acc2b41edfe7efe74a69ae9a41834f0573ac604e04de4424",
+      "page_bytes": 4348169,
+      "pdf_sha256": "c3336d108b4666d95bfd04ceaf890e1a3bc9d5ee4a720da72b76f42334dc7667",
+      "review_input": "mono",
+      "sheet_sha256": "02f4caa01b3d8dc39784be949397742adb00084ee96f8296d869a20ad9727a50"
+    },
+    "locked546x14@4": {
+      "drawing_id_sha256": "1105820544898da61dc5d84d16375ee6302a27ec381975f21d377788c7bd7318",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Use Drawing number and revision by paper size. Exclude scale bars, map levels and approximate distances. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "572c80bca6cfc510e574281c259d62edd0aef44b3e439b8ccc27a722c1532671",
+      "page_bytes": 4798512,
+      "pdf_sha256": "73dee64131fcfb50d11aed26dac6f1c5c0735b58693312ec56d201f06636307f",
+      "review_input": "mono",
+      "sheet_sha256": "10ba0aaaa910744f152dd19fdc9234d5db953b188c3404f8e5279ab671b4188f"
+    },
+    "locked546x14@5": {
+      "drawing_id_sha256": "d8e5f9fd7162e335a58a8d5b0f7563c6710d163ad8d80c5e484457828e86f2e3",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. Use Drawing number and revision by paper size. Exclude scale bars, map levels and approximate distances. No target dimensions. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "75e6675b96def2d234b44d55ca9afbd43e4b694ac76892f5354a51ffd29ed958",
+      "page_bytes": 3995866,
+      "pdf_sha256": "5a22ae065aca493de25cbf767beb22bc400f97a454494e86546d9fe860d9a3d9",
+      "review_input": "mono",
+      "sheet_sha256": "78ae03220e27e9b8675b7a5951e2b1b4722d4413e42d835c7f1a57b0abf199ec"
+    },
+    "locked546x15@8": {
+      "drawing_id_sha256": "63f0e5a1a02a946145a50b32d08f409dd55d3f47e00dca7371a7550b495c5f53",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. One cross-section sheet per distinct printed number. Shared with other pages of the pack. Check the title and section letter as well as the reference. No target dimensions. Exclude ground and finished levels.",
+      "size": [
+        4200,
+        1243
+      ],
+      "text_layer": true,
+      "render_sha256": "98d349dcb8e7e6730aaf09d7560e359899930574a5a46f158828b0c660f34e84",
+      "sheet_sha256": "008f7ee339661bc1230078f351e4959df7d250920ba6bef432f5e565c3e23717"
+    },
+    "locked546x15@12": {
+      "drawing_id_sha256": "0519c862d22760120a8661244e6340caac05c8b150e5cb3c819f0bfc1612ca44",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. One cross-section sheet per distinct printed number. Shared with other pages of the pack. Check the title and section letter as well as the reference. No target dimensions. Exclude ground and finished levels.",
+      "size": [
+        4200,
+        1243
+      ],
+      "text_layer": true,
+      "render_sha256": "a2fe51c08db8351ddf8f0c420340bfacbb40043bf53261093c92f3dfff026426",
+      "sheet_sha256": "d3b15fd7ae42bdf85f68e3976f62d38c0d4439255d734c192f3fdad78aa1f454"
+    },
+    "locked546x15@23": {
+      "drawing_id_sha256": "76afdd93ffd26b25db70d901d979b57a1609615d4ba25312613f4135f9b75b50",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing. One cross-section sheet per distinct printed number. Shared with other pages of the pack. Check the title and section letter as well as the reference. No target dimensions. Exclude ground and finished levels.",
+      "size": [
+        4200,
+        1243
+      ],
+      "text_layer": true,
+      "render_sha256": "5fdc6033ae5feb2e2de966d2019149a734d3e3af97d60c36fb68083b02aeb6b6",
+      "sheet_sha256": "668f60cfcf8aa7c22d9923224310f36a18134a64ca545d04e8668f177fe3f044"
+    }
+  }
+}

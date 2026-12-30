@@ -35,7 +35,7 @@
   function resetView() {
     generation++;
     pdfPin = null;
-    for (const id of ["title-results","figures-results"]) {
+    for (const id of ["title-results","figures-results","widths-results"]) {
       get(id).replaceChildren();
       get(id).hidden = true;
     }
@@ -56,7 +56,7 @@
   function busy(value) {
     active = value;
     for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions", "bridge-read",
-      "archive-read", "title-read", "figures-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
+      "archive-read", "title-read", "figures-read", "widths-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
@@ -98,6 +98,9 @@
     check_dimension_unit: "No repeated millimetre note for some figures. Check the units manually.",
     check_title_cells: "Some title cells were unreadable.",
     check_title_manually: "No complete drawing and revision pair. Check both on the sheet.",
+    check_frame_limit: "The frame search stopped early. Inspect the remaining cells by eye.",
+    check_variable_width: "Part of the section varies. No value has been calculated for it.",
+    check_revision_prefix: "The issue contains only a digit. Check the left edge for a missing letter.",
     check_detail_limit: "The detail search is incomplete. Review the remaining cross-sections directly.",
     check_crop_limit: "Some close-ups are unavailable. Check the original at full resolution.",
     check_dimensions_manually: "No figure met the reading checks. Inspect the drawing manually.",
@@ -925,6 +928,86 @@
     }
   }
   get("bridge-read").addEventListener("click",()=>crossCheck());
+
+  function displayWidths(panel, result, original) {
+    const source = result.source_document, title = result.title;
+    const ready = original?.sha === result.sha256 && original?.references;
+    const matches = ready ? corresponding(result.dimensions) : [];
+    const where = source ? "Source page " + source.page + " of " + source.pages : "Single sheet";
+    const count = result.dimensions.length;
+    panel.replaceChildren(make("h2","Printed widths and title"),
+      make("p",where + " · local OCR · " + count + (count === 1 ? " width" : " widths")),
+      make("p","Check each crop against the drawing and current issue. These suggestions stay outside the CSV and handback checks.","edit"));
+    for (const issue of result.issues) panel.append(make("p",guidance[issue] || label(issue),"quiet"));
+    function evidence(name, value, box, extra) {
+      const block = make("div",undefined,"title-reading");
+      block.append(row(make("strong",name),make("span",value,"flag")));
+      block.append(make("small",box[0]/10 + "% across · " + box[1]/10 + "% down"));
+      const pixels = result.crops?.[[...box,0].join(",")];
+      if (typeof pixels === "string" && /^iVBORw0KGgo[A-Za-z0-9+/]{1,74000}={0,2}$/.test(pixels)) {
+        const image = make("img");
+        image.alt = name + " on the working sheet. Check adjacent notes and the original print.";
+        image.src = "data:image/png;base64," + pixels;
+        block.append(image);
+      }
+      if (extra) block.append(make("p",extra,"exception"));
+      if (ready) block.append(locator({page:1,bbox:box},name + " · " + value));
+      panel.append(block);
+    }
+    if (title) {
+      for (const [key,name,box] of [["drawing_id","Drawing number",title.bbox],
+          ["revision","Revision",title.revision_bbox]]) {
+        const field = original?.fields?.[key];
+        const warning = field?.state === "candidate" && title[key] !== field.value ?
+          "Read drawing returned " + field.value + ". Verify both values against the register." : "";
+        evidence(name,title[key],box,warning);
+      }
+    }
+    if (result.dimensions.some(item=>item.chain_bbox)) {
+      panel.append(make("p","Read the overall width separately from the components. Verify each component’s position on the section before giving it a name.","edit"));
+    }
+    for (const [i,item] of result.dimensions.entries()) {
+      const earlier = matches[i];
+      const warning = earlier && Number(earlier.value) !== Number(item.value_mm) ?
+        "Read drawing returned " + earlier.value + " mm here. Verify both figures and units." : "";
+      evidence(item.label,item.printed + " (" + item.value_mm + " mm)",item.context_bbox,warning);
+    }
+    if (source) panel.append(make("p","Source SHA-256 " + source.sha256,"hash"));
+    panel.append(make("p","Sheet SHA-256 " + result.sha256,"hash"));
+  }
+
+  async function checkWidths() {
+    if (active || get("mode").value !== "extract") return;
+    const id = generation, panel = get("widths-results");
+    const prior = zoomSource?.example ? null : zoomSource;
+    busy(true);
+    panel.hidden = false;
+    panel.replaceChildren(make("h2","Checking printed widths…"));
+    try {
+      const body = await localInputs("extract");
+      if (id !== generation) return;
+      const known = prior?.body || pdfPin;
+      if (known && (known.file !== body.file || known.page !== body.page ||
+        known.pdf_base64 !== body.pdf_base64)) {
+        throw new Error("Choose the original file and page again.");
+      }
+      if (known?.digest) body.digest = known.digest;
+      const result = await (await post("widths",body)).json();
+      if (id !== generation) return;
+      if (result.kind !== "printed_width_review" || result.review_required !== true ||
+        !matchesSheet(prior || {body},result) || !!result.source_document !== !!body.file) {
+        throw new Error("Could not verify the sheet. Choose the original again.");
+      }
+      if (prior) rememberSheet(prior,result);
+      if (body.file) pdfPin = {...body,digest:result.source_document.sha256};
+      displayWidths(panel,result,prior);
+    } catch (e) {
+      if (id === generation) panel.replaceChildren(make("h2","Printed widths unavailable"),make("p",e.message,"exception"));
+    } finally {
+      busy(false);
+    }
+  }
+  get("widths-read").addEventListener("click",checkWidths);
 
   function displayTitle(panel, result, standard) {
     const source = result.source_document, fields = result.fields;

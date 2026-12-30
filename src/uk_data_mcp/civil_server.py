@@ -12,7 +12,7 @@ from typing import Literal
 
 import httpx
 
-from . import archive_review, bridge_dimensions, public_server
+from . import archive_review, bridge_dimensions, public_server, visible_labels
 from . import civil_housing as housing
 from . import civil_tables as tables
 from .assurance import tools as assurance
@@ -27,7 +27,7 @@ from .utility_handoff import utility_handoff as handoff
 
 GROUND = ('list_sources', 'source_details', *TOOLS, 'site_context', 'desk_study')
 CIVIL = ('civil_coverage', 'area_census', 'road_collisions', 'civil_area_context', 'corridor_screen', 'utility_handoff')
-DOCUMENT_TOOLS = (*assurance.TOOLS, bridge_check.TOOL, archive_review.TOOL, bridge_dimensions.TOOL)
+DOCUMENT_TOOLS = (*assurance.TOOLS, bridge_check.TOOL, archive_review.TOOL, bridge_dimensions.TOOL, visible_labels.TOOL)
 NAMES = (*GROUND, *public_server.TOOL_NAMES, *CIVIL, *DOCUMENT_TOOLS)
 HPI_AREAS = {'E08000025': 'birmingham', 'E08000035': 'leeds', 'W06000015': 'cardiff'}
 
@@ -80,6 +80,8 @@ async def invoke(http, name, args):
             return await asyncio.to_thread(archive_review.invoke, args)
         if name == bridge_dimensions.TOOL:
             return await asyncio.to_thread(bridge_dimensions.invoke, args)
+        if name == visible_labels.TOOL:
+            return await asyncio.to_thread(visible_labels.invoke, args)
         if name in assurance.TOOLS:
             return await asyncio.to_thread(assurance.run, name, args)
         if name in public_server.TOOL_NAMES:
@@ -115,6 +117,7 @@ def create_server(http=None):
     bridge_check.register(server)
     archive_review.register(server)
     bridge_dimensions.register(server)
+    visible_labels.register(server)
 
     @server.tool(name='civil_coverage', annotations=READ_ONLY)
     def coverage(query: str = '', nation: Literal['England','Scotland','Wales','Northern Ireland'] | None = None):
