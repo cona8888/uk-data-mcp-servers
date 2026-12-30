@@ -1,0 +1,543 @@
+{
+  "files": {
+    "TR010063-001118": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf",
+      "bytes": 40883265,
+      "total": 24,
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "drawing",
+      "sha256": "63c73f2b592d77888334e9f3f61fb59cd895d78be7b3b257ee1045a9c46ef38d",
+      "text_layer": true,
+      "group": "m5",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "TR010063-001118@16": {
+      "drawing_id_sha256": "dfc985d317aad7d2626f8ba8fae32f52657c5644e87d0d225916d216b4870b6e",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "40400",
+          "centre": [
+            349,
+            733
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            339,
+            840
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Use the ProjectWise drawing number below the frame. TR010063/APP/10.33 is shared. Use the Rev cell. Dimensions in millimetres. New Piffs Elm. Pile centre span and minimum clearance.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4974692db51da203028abf1744aa42177063baaf61dcd4ce657e30129fe8bc3b",
+      "sheet_sha256": "45e6bc6c0efb7ad249002edb1e10ceab1ea6af1559a2dc74d52d2d84330329bc"
+    },
+    "TR010063-001118@17": {
+      "drawing_id_sha256": "d9e8e1e17846860cf227a1001c5c216527c42bcd949f07831641e24906cafce3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "22500",
+          "centre": [
+            359,
+            133
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "22500",
+          "centre": [
+            417,
+            631
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            156,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            185,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            215,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            257,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            310,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "12000",
+          "centre": [
+            470,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            643,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            679,
+            655
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Use the ProjectWise drawing number below the frame. TR010063/APP/10.33 is shared. Use the Rev cell. Dimensions in millimetres. New Piffs Elm. Overall widths at both positions and the complete deck width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "76c3b90c2c4d3ba33ad383d6cb03b80d56bc66c00b6376e796022586ead6777f",
+      "sheet_sha256": "4e87ab07fab79006907957817428b56f625b91d12257275cc9230eea01e8adf0"
+    },
+    "TR010063-001118@18": {
+      "drawing_id_sha256": null,
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "26500",
+          "centre": [
+            334,
+            175
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "26500",
+          "centre": [
+            238,
+            661
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2800",
+          "centre": [
+            167,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4000",
+          "centre": [
+            295,
+            735
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "18800",
+          "centre": [
+            641,
+            634
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            568,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            578,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            588,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            602,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            620,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            659,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            702,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            713,
+            656
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. The ProjectWise number below the frame is blank here. Leave the individual ID unresolved. TR010063/APP/10.33 is shared. Use the Rev cell. Dimensions in millimetres. River Chelt. Span in plan and elevation, minimum vertical opening, minimum path width, overall width and deck width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "eeb7a4b9b37cc8e46c78458378340c4a6f8f86a0720fe7902e3b4dd1863d3258",
+      "sheet_sha256": "4741ed2be32137fd102c07a8359799751897d679e6eef85cb76112636a82b688"
+    },
+    "TR010063-001118@19": {
+      "drawing_id_sha256": "c745a0c78acf913ab62f7aaee593986c65dcc4c499b5c687c76f0836461f18af",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "18800",
+          "centre": [
+            381,
+            747
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            272,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            287,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            302,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            322,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            349,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            408,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            472,
+            767
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            490,
+            767
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            236,
+            161
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            360,
+            161
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            484,
+            161
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2370",
+          "centre": [
+            254,
+            637
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2040",
+          "centre": [
+            420,
+            638
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "1945",
+          "centre": [
+            471,
+            638
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Use the ProjectWise drawing number below the frame. TR010063/APP/10.33 is shared. Use the Rev cell. Dimensions in millimetres. Flood alleviation bridge 1. Three spans, three vertical minima, overall width and deck width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d47e060668e6fecc85293d5f98d47b54b8a15169080e102e396a23fcc229ff52",
+      "sheet_sha256": "0a0f38a3e60cde0cf7d16ff4cbda0b13c782b06be5ea8eb41d7bddda511d0fbe"
+    },
+    "TR010063-001118@20": {
+      "drawing_id_sha256": "45c57bf070e68874bd6fa21a1fd0a0f31eef8d049ead9e9894c20612c3664326",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "18800",
+          "centre": [
+            415,
+            741
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            306,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            321,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            336,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            357,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            383,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "8300",
+          "centre": [
+            442,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            506,
+            761
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "500",
+          "centre": [
+            524,
+            761
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            235,
+            171
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            359,
+            171
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "20000",
+          "centre": [
+            482,
+            171
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2500",
+          "centre": [
+            291,
+            615
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2410",
+          "centre": [
+            408,
+            616
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "2350",
+          "centre": [
+            547,
+            616
+          ]
+        }
+      ],
+      "note": "M5 junction 10. Gloucestershire. Use the ProjectWise drawing number below the frame. TR010063/APP/10.33 is shared. Use the Rev cell. Dimensions in millimetres. Flood alleviation bridge 2. Three spans, three vertical minima, overall width and deck width chain.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b15f657aefb0bb045b7dcdf7bc5ed24a43908a0940f20cd43691538f29baee92",
+      "sheet_sha256": "3d5797dd37f1d4e4a222dd5024b52e1604ee1b17b6eddb564d310320b87597bc"
+    }
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "files": {
+    "TR010029-000694": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010029-000694-TR010029_M25_%20j28_2.8%281%29_Engineering_drawings_and_sections%20.pdf",
+      "bytes": 48517495,
+      "total": 45,
+      "pages": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "kind": "drawing",
+      "sha256": "67dacd746af6d58a2bb46f471c72570cde7f3049c0f1374c4c0b93fd8cd9fc90",
+      "text_layer": true,
+      "group": "m25",
+      "known_project": true,
+      "shared_id": true
+    }
+  },
+  "targets": {
+    "TR010029-000694@35": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "height",
+          "value_mm": "1150",
+          "centre": [
+            102,
+            561
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5345",
+          "centre": [
+            682,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            223,
+            570
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            254,
+            570
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7900",
+          "centre": [
+            329,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            425,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            472,
+            572
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4100",
+          "centre": [
+            697,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            747,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            820,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            877,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            901,
+            726
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Alder Wood. Pedestrian parapet height, 5345 minimum and the two chains of five named widths. Exclude edge details, square and skew totals.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e906c904ddc3cff0a355bac4653b2975ee07965332f7138940a826051b0ce06a",
+      "sheet_sha256": "2863171166a3ca6a1db64f1e05d6249029fa2edfaa9cad94e39c480280e98866"
+    },
+    "TR010029-000694@36": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            196,
+            494
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27000",
+          "centre": [
+            402,
+            494
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3800",
+          "centre": [
+            134,
+            603
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            573,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            602,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            665,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            713,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            735,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            816,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            835,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            877,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            910,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            924,
+            498
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Duck Wood. Two elevation spans, minimum freeboard and two five-part width chains. Exclude edge details.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "888d7001bd3c07aeb88933a27e5feca9dabe98d87bdd1247aaa9be36ee2748f3",
+      "sheet_sha256": "efb1150f459b819cbaf7618e2b99d982a5c02b112c3b0ccd3db5baa2f7ac7a9a"
+    },
+    "TR010029-000694@37": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "18400",
+          "centre": [
+            151,
+            555
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "32500",
+          "centre": [
+            358,
+            555
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "420",
+          "centre": [
+            426,
+            653
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "600",
+          "centre": [
+            262,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            587,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            629,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            727,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            853,
+            406
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1500",
+          "centre": [
+            910,
+            406
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Grove. Two elevation spans, five-part width chain and two labelled freeboard clearances.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "85ef0e3c47195f1c7bdf2d58ad8774ab4317d0905caa1c20c3ddf3903a09ef59",
+      "sheet_sha256": "653223c0b9653ebfe068d84d95417f1ba84a52c612388fb7bb77dcefe569db78"
+    },
+    "TR010029-000694@38": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            168,
+            689
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            159,
+            647
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            792,
+            599
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            132,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            158,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            185,
+            703
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            738,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            792,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            845,
+            726
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            447,
+            607
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7900",
+          "centre": [
+            514,
+            607
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            567,
+            607
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Grove Farm. Minimum clearance, opening width and track with both verges in elevation and section. Three fixed roadway widths. Exclude variable verges, skew totals and vertical depth in section.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a821f30123782c938c400a9fa3cb2f28be22711bc3643b14b1747f2e63ca5b52",
+      "sheet_sha256": "2aa5850206a8ae8efaf21186847f19e5e9bfdcb0ecfefe7605853715961776f9"
+    },
+    "TR010029-000694@39": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "span",
+          "value_mm": "27500",
+          "centre": [
+            132,
+            543
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "40500",
+          "centre": [
+            292,
+            543
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "27500",
+          "centre": [
+            450,
+            543
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "5300",
+          "centre": [
+            228,
+            623
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            619,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            670,
+            503
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9300",
+          "centre": [
+            837,
+            510
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2600",
+          "centre": [
+            913,
+            510
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Maylands. Three elevation spans, minimum clearance and both carriageways and footways. Exclude other widths.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "97ce57c4465fe295fc54671ef384bd7eca7a14a14d69029f39d8c5a65804c94b",
+      "sheet_sha256": "9eb187cf09bc777ef033ce445150a41290ee4e09661eedff23a5397240083d76"
+    },
+    "TR010029-000694@40": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            220,
+            581
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Cantilever gantry. Minimum clearance only. Exclude panel geometry and footing.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e1706129303ae893187503c0fb1a912df1b602f3c96fbbbc05759f4fb9e99331",
+      "sheet_sha256": "d2417842e84ee54fc5d7b3e0dbb86b6b0d9449fe4d96b516e79a4812a869ce14"
+    },
+    "TR010029-000694@41": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            260,
+            596
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "62250",
+          "centre": [
+            434,
+            479
+          ]
+        },
+        {
+          "kind": "span",
+          "value_mm": "62250",
+          "centre": [
+            894,
+            879
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Portal gantry. Minimum clearance and centre span, including the repeated span in the title.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "481563b508860b68a268cd25a167030f4a3312a6f831d00d4ac6ecabea5f8a77",
+      "sheet_sha256": "95ad6d70ab7e792f70b1a8f319057f3cce42c314ca02fb5007fa4ec176aaed0d"
+    },
+    "TR010029-000694@42": {
+      "drawing_id_sha256": "3ac37db6c4b759c68ac4010f05968b02623c777af93aead65a571d578409422b",
+      "revision_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            190,
+            648
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "6075",
+          "centre": [
+            618,
+            665
+          ]
+        }
+      ],
+      "note": "M25 junction 28. The Drawing Number cell reads TR10029/APP/2.8 on all eight sheets. Preserve the spelling. It cannot identify an individual drawing. Read Rev 0. Use millimetres unless marked. Portal gantry. Minimum clearance envelope and labelled headroom clearance. Keep them separate.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2c190d4e98a3158054dcdaab2fa476fcefa4c270152ed4465206795540d925e8",
+      "sheet_sha256": "d595528b58b932dff477edfd8dde476c8c93f8b2d1d48135b36b69de8db7eaec"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "files": {
+    "locked414x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005682-National%20Highways%20-%20Other-%202.2%20Land%20Plans%20Volume%20B%20%28sheets%201%20to%2020%29_v8.0_tracked%20changes.pdf",
+      "bytes": 14884326,
+      "total": 32,
+      "pages": [
+        12,
+        18,
+        24,
+        30
+      ],
+      "kind": "drawing",
+      "sha256": "fa275935a38c95607b83a8803a55daa44a449b64d36bc0881b1a7392f8c25bd2",
+      "text_layer": true,
+      "group": "land",
+      "known_project": true
+    },
+    "locked414x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005684-National%20Highways%20-%20Other-%202.2%20Land%20Plans%20Volume%20C%20%28sheets%2021%20to%2049%29_v8.0_tracked%20changes.pdf",
+      "bytes": 20131094,
+      "total": 41,
+      "pages": [
+        12,
+        18,
+        24,
+        30,
+        36,
+        40
+      ],
+      "kind": "drawing",
+      "sha256": "2856e7657d49c174e9612aede4173f84d755c2b844e63e076197e2dcf0567edb",
+      "text_layer": true,
+      "group": "land",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked414x2@12": {
+      "drawing_id_sha256": "92d1caa5e7b25cdb302b316f8dc602cacac2da1bd845c0adb866fa41f387ca6c",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1e4487e2558eb55db0d8cf2d008ea4b9e678977a47b402866c02709385d97275",
+      "sheet_sha256": "4c713f0795376b7671729eeed936f6dbf0e63de05d76f16cdb181575b3481f8f"
+    },
+    "locked414x2@18": {
+      "drawing_id_sha256": "48dfad922a340be8e5f0a8e0d92075ef13ccb96cb483ad8c620f6828f77eb7ad",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6135c7966fe744f74b08899247ac5354907d2551447c5e942d082628e4c4b4de",
+      "sheet_sha256": "1519a22fc730c35b5d58903a032d763722c95a92195f8c27070ae8ec2a127090"
+    },
+    "locked414x2@24": {
+      "drawing_id_sha256": "eb5d375583b928b40a304bbf78010d87ba1c4a1de3c4467c2fc90130a40d1e1a",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8c6e95d86fd5ff70fa165e8a0bfa193652f5e3b406906a0b6b70974aa99617b9",
+      "sheet_sha256": "1da3d678f8480cf85f4aabd1569bd4a9e3902be72b923f7e231bc41d5d5601d2"
+    },
+    "locked414x2@30": {
+      "drawing_id_sha256": "d314fea12eb5e3567e23a8c3019ba9cedfc1a1f06b186b351c4735042a04374a",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "011096e4230efbd4dc0343fd7a3132dddf2d2a78bb4b6338a64fd10e3fa3fcdc",
+      "sheet_sha256": "ec01ce4af22340a2db9c3a3c00d5248b9e4b7c02d2a8c6a7de8388be119f02a6"
+    },
+    "locked414x0@12": {
+      "drawing_id_sha256": "bbf795ea65301f643d37e2417ca1d932486312705fcd79c5b5cdb61d4f98c925",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c7e616840cff3a474f3d6b130ac7daa5c9f20c8fdf361e35c4d8ab20dcb53eaf",
+      "sheet_sha256": "185c4fc21956f1c93abfc115cd5c81092d85f6b11766fae6e7604cf2b3b905bf"
+    },
+    "locked414x0@18": {
+      "drawing_id_sha256": "07096849df9e9fa9eccbee269c4d7009f3e90355d819c5a34581f12dabfb194b",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5cea504f6bd09cfd69a576fa74db3daf5f398eeed9caf3acb71af1e3bc481bf1",
+      "sheet_sha256": "16fadf1b63b8cc8f5c58ad00f73224360e63ec70c754df397bc3adc86478fcd5"
+    },
+    "locked414x0@24": {
+      "drawing_id_sha256": "929e2a280808375b5fee150399df17f5ed5edcc9e540351ad6e58ecb591d7890",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "18fc93ed4daf0b3f167873591f7cca8693716e61c6bdb45f7f5435eab1d7f8ba",
+      "sheet_sha256": "e8dd3906a72f9aa72b0111e3ea3c6f5a992d53b745d066ed9d4c2a4be92a56b3"
+    },
+    "locked414x0@30": {
+      "drawing_id_sha256": "dac1f14bb6b0eaeb011c4b315d75d80d5de73b262649159ea5c3fe4e72afb1ef",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4a1fc0fbb0fd3a7283deabcff4b23dade10ca1753201b1a96a26327f7b8dd148",
+      "sheet_sha256": "69715ea837c4593437b084bfcf9a08a2888f1c99bae6bcb38d6212449a337ddb"
+    },
+    "locked414x0@36": {
+      "drawing_id_sha256": "f0743c885575a9ea9f7cb47cee743e4e2fd24df9e2808a32e853570f6b053d68",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b70ecf70b37906709ff216e663eaacd0f912809626a007e50c4c6375c016ba6f",
+      "sheet_sha256": "5f93b9ccaea2e977ebac181223df09c53160c551c34b825642a6d16b6612f387"
+    },
+    "locked414x0@40": {
+      "drawing_id_sha256": "23f4e94ec615911a198255beebf7ee4e30afdc16646e98f30d599cf9d90f48d9",
+      "revision_sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Lower Thames Crossing land plans. Use the Drawing Number and the Revision beside Original Size. No dimensions selected. Exclude land references, map labels and scales.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "78662642e56b451785e77b35e9ebceeecd3a6239ba30450730ffbd5263939b8f",
+      "sheet_sha256": "8cf1412545330dd963c36f9949c3f5b88449e3716f1323002c24e6e08c0295fa"
+    }
+  }
+}

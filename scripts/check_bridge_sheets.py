@@ -70,6 +70,10 @@ HOSTS = {
         "planning.welhat.gov.uk",
         "planningregister.cherwell.gov.uk",
     },
+    "lockland": {SOURCE},
+    "lockpiffs": {SOURCE},
+    "lockgrove": {SOURCE},
+    "lockarrange": {SOURCE},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -115,6 +119,10 @@ LOCKS = {
     "lockviaduct": "f5601958e9b4c1e2335ba169873507e199fea36ebf1dead1266aa16d07e56ab6",
     "lockregional": "e808a420edab8597bef28be3b16892225ca008eeb770e327f946fb0240d642ac",
     "lockwording": "d207d1dd699a7f8f0c04cadf54e89c2f05484abe6983b504d421e2384890ef9d",
+    "lockland": "a3d5d0436936490cdaa53d22067a44086ed69a44c57d967d978a65eb617f0895",
+    "lockpiffs": "20eb39a9864229eda1d8fbc6eca7cf79815861bb1d02c7259bfc2d96e8227091",
+    "lockgrove": "bf2fe1218e5bf4a91a2a7b36579ac94d2bd756aca88ed53e9a8c3c1c168873ac",
+    "lockarrange": "2ddcc7c7b64edfe50d3cc8ede6f34549825e49261913c37dd17a49fa6a2b74c0",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -165,6 +173,7 @@ PROSPECTIVE = (
 )
 REGIONAL = ("lockregional",)
 WORDING = ("lockwording",)
+CROSS_CHECK = ("lockland", "lockpiffs", "lockgrove", "lockarrange")
 RESERVED = (
     *FOLLOW_UP,
     *TRANSFER,
@@ -174,6 +183,7 @@ RESERVED = (
     *PROSPECTIVE,
     *REGIONAL,
     *WORDING,
+    *CROSS_CHECK,
 )
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
@@ -214,7 +224,7 @@ def reference(case):
     require(case in LOCKS, "Unknown sheet set")
     date = (
         "2026-12-30"
-        if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL, *WORDING)
+        if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL, *WORDING, *CROSS_CHECK)
         else "2026-12-29"
     )
     return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"
@@ -259,7 +269,7 @@ def check_selection():
                 and url.netloc in HOSTS[case]
                 and not url.fragment
                 and info["sha256"] not in seen
-                and bool(info.get("shared_id")) == (case == "shared"),
+                and bool(info.get("shared_id")) == (case in {"shared", "lockgrove"}),
                 f"Repeated or unexpected source for {k}",
             )
             seen.add(info["sha256"])
@@ -277,6 +287,20 @@ def check_selection():
                     require(
                         drawing == nh.digest(b"TR010030/APP/2.9") and drawing in seen,
                         "Expected the same printed M25 reference on every sheet",
+                    )
+                elif case == "lockgrove":
+                    # This is printed in the Drawing Number cell on all eight
+                    # sections. It cannot uniquely identify an asset or issue.
+                    require(
+                        drawing == nh.digest(b"TR10029/APP/2.8")
+                        and t["revision_sha256"] == nh.digest(b"0"),
+                        "Changed M25 drawing field",
+                    )
+                    seen.add(drawing)
+                elif case == "lockpiffs" and drawing is None:
+                    require(
+                        key == "TR010063-001118@18" and t["revision_sha256"] == nh.digest(b"C01"),
+                        "Unexpected blank ProjectWise identifier",
                     )
                 elif case in ("railway", "ferry"):
                     require(

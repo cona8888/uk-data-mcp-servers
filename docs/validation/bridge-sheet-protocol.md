@@ -265,6 +265,27 @@ For `regional` supply the corresponding regional audits. Review the
 originals to investigate apparent disagreements. Separately record any
 correction to the reference and keep the closed trial intact.
 
+## Four further groups reserved for a title and dimension check
+
+The automatic reader is frozen at `86bfd5a` and the separate original-text
+check at `55cc971`. Compare the same baseline and revised automatic readers
+on the identical working sheets, then test the title check on the source
+PDFs separately. All are published planning documents from familiar
+schemes. The four groups have no positive record mark and serve different
+purposes. Do not combine them with the earlier first tests.
+
+| Group | Sheets | Selected positions | What to check |
+|---|---:|---:|---|
+| [Lower Thames Crossing land plans](bridge-lockland-2026-12-30.json) | 10 | 0 | First sheet, then every sixth in each volume, plus the last in volume C. Check the raised issue and lower number. |
+| [M5 junction 10, Gloucestershire](bridge-lockpiffs-2026-12-30.json) | 5 | 55 | Separate ProjectWise numbers below the frame, including one blank field. Score spans, openings and deck widths. |
+| [M25 junction 28](bridge-lockgrove-2026-12-30.json) | 8 | 60 | Eight sheets share one printed Drawing Number. Score exact transcription, never unique identification. Keep minimum clearance and headroom separate. |
+| [Other road plans and sections](bridge-lockarrange-2026-12-30.json) | 5 | 6 | Three Walsgrave, one A12 and one A428 sheet. All six width points are on the A428. The two oversized Walsgrave inputs use the pinned monochrome copies for the MCP comparison. |
+
+Review every emitted figure, including those outside the selected positions.
+Retain missing, stopped and time-limited results. Do not substitute the
+source check for a failed automatic answer. A duplicated M3 plan and
+earlier issues of previously tested key plans were excluded during selection.
+
 ## Check labelled PDF text separately
 
 The [source-title check](../../scripts/check_source_titles.py) uses the

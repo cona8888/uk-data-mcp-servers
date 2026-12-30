@@ -1,0 +1,189 @@
+{
+  "files": {
+    "locked11x10": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010066-000224-2.6%20General%20Arrangement.pdf",
+      "bytes": 19713262,
+      "total": 11,
+      "pages": [
+        8,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "8d2ca488cc6dd544152768e47a39035cd3ea61e118cce3bcede407df4a11a37d",
+      "text_layer": true,
+      "group": "walsgrave",
+      "known_project": true
+    },
+    "TR010066-000416": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010066-000416-8.15%20Additional%20Cross%20Sections%20through%20the%20Existing%20Walsgrave%20Junction.pdf",
+      "bytes": 3540834,
+      "total": 5,
+      "pages": [
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "c4a1ef87da5b620940fd608018660dc670dbc5554b9d551847b37ddcacc0b8d2",
+      "text_layer": true,
+      "group": "walsgrave",
+      "known_project": true
+    },
+    "TR010060-002094": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010060-002094-9-26-Technical-Note-Gershwin-Boulevard-Bridge-with-Figures-14903-1.pdf",
+      "bytes": 11211451,
+      "total": 42,
+      "pages": [
+        11
+      ],
+      "kind": "drawing",
+      "sha256": "8c8c5f8422112a7c69f1ad54a682b1f9791f5ec51588b79309c7dae06e05f112",
+      "text_layer": true,
+      "group": "gershwin",
+      "known_project": true
+    },
+    "locked414x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000214-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_5-2_Consultation_Report_Appendix_M_Part_1_4.pdf",
+      "bytes": 30232727,
+      "total": 22,
+      "pages": [
+        21
+      ],
+      "kind": "drawing",
+      "sha256": "2fc8ea5c317a9115cf3dd767442c7f23f4399d766c40772a12ee043f43cdc0e9",
+      "text_layer": true,
+      "group": "a428",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked11x10@8": {
+      "drawing_id_sha256": "d18336022ca65bfa9e23065c6b8ea695bd747482b91aac1920bfbf0ab04c0813",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Walsgrave. Printed number and revision. Do not infer widths from the outline. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "4d09e1016bcb76428d46a45620bb8d1553bc229345157d0f2708742bc2e1c08d",
+      "page_bytes": 4042360,
+      "pdf_sha256": "08d89f361eba374a3c92a8ee05d5d53d64ade91f8a1a7c3f7828384a767edac2",
+      "review_input": "mono",
+      "sheet_sha256": "6c185e148b98a47095b4b53a072163e0ec319e83eb2875a253e3d46da9f70804"
+    },
+    "locked11x10@10": {
+      "drawing_id_sha256": "8e7048cb19efd6b08729196add86304cfae837948b3f703601ab64026a78578d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Walsgrave. Printed number and revision. Do not infer widths from the outline. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3020095fc2952eb201326c1349959b66d7fa228c0ddb382596d4d02fd7e9b5da",
+      "page_bytes": 4285589,
+      "pdf_sha256": "5ccc6715be737ad749999797092fcfa9bf79e2564113d4b08998177cdca61961",
+      "review_input": "mono",
+      "sheet_sha256": "ef7b5c23b577605d72d20ae73d6c9a3f599a625e3c0759fa65506a8245ec635a"
+    },
+    "TR010066-000416@5": {
+      "drawing_id_sha256": "b9561971d74839e4d3acfff9b942b375ffaf921e265d7a6fa03c020b83e30e09",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Walsgrave. Printed number and revision. Do not infer widths from the outline.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0a78b13226b2c66794f5b84b61a08f358e05bc427e86678f67d760abc2592b9e",
+      "sheet_sha256": "652ab4cb4e4139b650a16d7d3bd2f109f87745ed65424f9062e257261a9bde65"
+    },
+    "TR010060-002094@11": {
+      "drawing_id_sha256": "6b7429b0404402b62453aaffa47352ebbfa327f2772af3ebc10bdf0d030c878e",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Gershwin Boulevard Bridge. Viewpoints plan. Check the number and Rev printed along the lower edge. Exclude map labels.",
+      "size": [
+        4200,
+        2973
+      ],
+      "text_layer": true,
+      "render_sha256": "28596a1f3f6417abf2cb2a49e6567b02454e657d8196427289dec02f9ea4e40f",
+      "sheet_sha256": "0f4042a3fe2c981013a6f5bd9fda042f4b2e152b030e874d007976ccfaba0e33"
+    },
+    "locked414x3@21": {
+      "drawing_id_sha256": "7c04b0c82d9819e956345c73fbc9c145e5f807d9601882fe12f866afcafe220b",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            222,
+            439
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            410,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            482,
+            448
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            675,
+            440
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            306,
+            456
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7300",
+          "centre": [
+            587,
+            456
+          ]
+        }
+      ],
+      "note": "A428 consultation drawing. Typical section. Score both 7.3 m carriageways and the four hard strips in metres. Exclude the variable reserve with stated minimum and variable verges. Read the two-row drawing number.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0fa49d06cdf032d34870e7097cd1b1a144e902891e92f3aafb494ab05c8d306a",
+      "sheet_sha256": "1e801d9a7396b302b75d24a711633615da2f93622548a2806707a1cc8ca422b1"
+    }
+  }
+}
