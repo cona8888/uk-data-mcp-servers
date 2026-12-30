@@ -19,6 +19,74 @@ def test_first_source_pass_on_further_drawings_keeps_the_abstentions():
         source.verify(record)
 
 
+def test_footer_review_only_changes_two_individual_reference_numbers(tmp_path):
+    rows = source.m5_review()
+    assert {k: v["printed_suffix"] for k, v in rows.items()} == {
+        "TR010063-001118@19": "001805",
+        "TR010063-001118@20": "001806",
+    }
+    (tmp_path / "m5-footer-check.json").write_text("{}")
+    with pytest.raises(ValueError, match="Changed M5 corrections"):
+        source.m5_review(tmp_path)
+    record = source.study.read(source.study.STUDY / "source-titles-further.json")
+    assert source.verify(record, cases=source.sheets.CROSS_CHECK, review=True) == record["summary"]
+
+
+def test_footer_position_and_source_tag_are_required_together():
+    ref = {"drawing_id_sha256": source.sha(b"ABC-123"), "revision_sha256": None}
+    field = {"bbox": [128, 978, 205, 983], "sha256": ref["drawing_id_sha256"]}
+    row = {"fields": {"drawing_id": field}, "outcome": "check_original"}
+    with pytest.raises(ValueError, match="located title"):
+        source.classify(row, ref, updated=True)
+    field["source"] = "projectwise_footer"
+    assert source.classify(row, ref, updated=True)["drawing_id"] == "correct"
+    with pytest.raises(ValueError, match="located title"):
+        source.classify(row, ref)
+    field["bbox"][1] = 907
+    with pytest.raises(ValueError, match="located title"):
+        source.classify(row, ref, updated=True)
+    field["source"] = "unknown"
+    field["bbox"] = [810, 934, 912, 945]
+    with pytest.raises(ValueError, match="located title"):
+        source.classify(row, ref, updated=True)
+
+
+def test_updated_retest_matches_every_saved_field_and_abstention_on_the_earlier_182():
+    record = source.study.read(source.study.STUDY / "source-titles-updated.json")
+    assert record["summary"] == source.verify(record, updated=True)
+    assert record["sets"] == source.study.read(source.SAVED)["sets"]
+    with pytest.raises(ValueError, match="Wrong trial"):
+        source.verify(record)
+    del record["reader"]["uk_data_mcp._archive_worker"]
+    with pytest.raises(ValueError, match="Wrong trial"):
+        source.verify(record, updated=True)
+
+
+def test_updated_source_suggestions_preserve_locked_and_separately_reviewed_grades():
+    record = source.study.read(source.study.STUDY / "source-titles-updated-further.json")
+    cases = source.sheets.CROSS_CHECK
+    scores = source.verify(record, updated=True, cases=cases)
+    assert record["summary"] == scores
+    assert sum(v["revision_correct"] for v in scores.values()) == 28
+    assert sum(v.get("pair_correct", 0) for v in scores.values()) == 17
+    assert scores["lockgrove_pdf"]["drawing_id_unresolved"] == 8
+    assert scores["lockarrange_pdf"]["component_cells"] == 1
+    assert scores["lockpiffs_pdf"]["pair_wrong"] == 2
+    assert scores["lockpiffs_pdf"]["projectwise_footer"] == 4
+    check = source.verify(record, updated=True, cases=cases, review=True)
+    assert check.pop("lockpiffs_pdf") == {
+        "pages": 5,
+        "check_original": 5,
+        "revision_correct": 5,
+        "drawing_id_correct": 4,
+        "drawing_id_blank": 1,
+        "pair_correct": 4,
+        "projectwise_footer": 4,
+    }
+    assert check == {k: v for k, v in scores.items() if k != "lockpiffs_pdf"}
+    assert record["summary"] == source.verify(record, updated=True, cases=cases)
+
+
 @pytest.mark.parametrize("earlier", [True, False])
 def test_source_check_remains_separate_and_all_pages_counted(earlier):
     record = source.study.read(source.FIRST if earlier else source.SAVED)

@@ -92,6 +92,16 @@ def check_pdf_title(data: bytes | bytearray, number: int, checkpoint: str | None
         "PDF text can differ from the visible sheet. Check the number and full revision "
         "on the original and in the owner’s register. No status or dimensions were checked."
     )
+    source = details["fields"].get("drawing_id", {}).get("source")
+    if source == "projectwise_footer":
+        warning = (
+            "The title box contains a set reference. The suggested number comes from the "
+            "ProjectWise footer. Confirm the sheet and issue with the owner. " + warning
+        )
+    elif source == "component_cells":
+        warning = "The number joins seven title cells. Check each part and separator. " + warning
+    elif "drawing_id" not in details["fields"]:
+        warning = "A shared application reference cannot identify a sheet. " + warning
     if details.get("check_pdf_view"):
         warning = "This PDF has conflicting opening panes. Check the visible layers. " + warning
     return {

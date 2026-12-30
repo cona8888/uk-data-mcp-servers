@@ -12,7 +12,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from uk_data_mcp import _page_worker, drawing_page, title_review
+from uk_data_mcp import _archive_worker, _page_worker, drawing_page, title_review
+from uk_data_mcp.assurance import component_grid, recognition, sheet_reference, title_block
 
 if __package__:
     from . import compare_bridge_sheets as study
@@ -23,6 +24,11 @@ sheets, require = study.sheets, study.require
 sha = sheets.nh.digest
 SAVED = study.STUDY / "source-titles.json"
 FIRST = study.STUDY / "source-titles-first.json"
+RESERVED = {
+    "uk_data_mcp._page_worker": "744cc7af2612de4e390f34c49c602c9ed6d819b4595056faea90c0a15e26c7b6",
+    "uk_data_mcp.drawing_page": "75e16104cb5f145fe5f15d83f53feb0d62efc79c8ee72fa698c38ee6525f8a40",
+    "uk_data_mcp.title_review": "c7f8dd2efc898a0574ab6d59113b4846c27f7e48151417934c35ff89aaed5155",
+}
 EARLIER = {
     "uk_data_mcp._page_worker": "d65ea2d4b3fdbcfb3f45ece1618ae6b62543795a0f10a456b17142b4e42428f5",
     "uk_data_mcp.drawing_page": "0d98858f7872d477bcd927409601bcf7905012fee50c0b61552596fa9440a7f5",
@@ -30,12 +36,22 @@ EARLIER = {
 }
 CASES = (*sheets.PROSPECTIVE, *sheets.REGIONAL, *sheets.WORDING)
 KEYS = ("drawing_id", "revision")
+CORRECTION = "0dfb505242d9079ac2458c1a70c3c77b2d1ffdc514327a8306d858afb6fa4fb0"
 
 
 def reader():
     return {
         module.__name__: sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
-        for module in (_page_worker, drawing_page, title_review)
+        for module in (
+            _page_worker,
+            drawing_page,
+            title_review,
+            _archive_worker,
+            component_grid,
+            recognition,
+            sheet_reference,
+            title_block,
+        )
     }
 
 
@@ -55,7 +71,11 @@ def trial(data, info, page):
         "outcome": result["outcome"],
         **({"check_pdf_view": True} if result.get("check_pdf_view") else {}),
         "fields": {
-            key: {"sha256": sha(item["value"].encode("utf-8")), "bbox": item["bbox"]}
+            key: {
+                "sha256": sha(item["value"].encode("utf-8")),
+                "bbox": item["bbox"],
+                **({"source": item["source"]} if "source" in item else {}),
+            }
             for key, item in result["fields"].items()
         },
     }
@@ -84,7 +104,7 @@ def run(cache, fetch, *, cases=CASES):
     return {"reader": version, "sets": results}
 
 
-def classify(row, ref):
+def classify(row, ref, *, updated=False):
     fields = row["fields"]
     require(
         (
@@ -111,12 +131,21 @@ def classify(row, ref):
             continue
         item = fields[key]
         x, y, r, b = item["bbox"]
+        source = item.get("source")
         require(
-            set(item) == {"bbox", "sha256"}
+            (
+                set(item) == {"bbox", "sha256"}
+                or (
+                    updated
+                    and key == "drawing_id"
+                    and set(item) == {"bbox", "sha256", "source"}
+                    and source in {"projectwise_footer", "component_cells"}
+                )
+            )
             and re.fullmatch("[0-9a-f]{64}", item["sha256"])
             and all(type(v) is int for v in item["bbox"])
-            and 600 <= x < r <= 1000
-            and 740 <= y < b <= 1000,
+            and (0 if source == "projectwise_footer" else 600) <= x < r <= 1000
+            and (940 if source == "projectwise_footer" else 740) <= y < b <= 1000,
             "Invalid located title",
         )
         scores[key] = "correct" if item["sha256"] == target else "wrong" if target else "spurious"
@@ -131,15 +160,40 @@ def classify(row, ref):
     return scores
 
 
-def verify(record, *, earlier=False, cases=CASES):
+def m5_review(source=study.STUDY):
+    """The locked values remain in place. Check a separate re-reading of the footers."""
+    raw = (source / "m5-footer-check.json").read_bytes().replace(b"\r\n", b"\n")
+    require(sha(raw) == CORRECTION, "Changed M5 corrections")
+    review = json.loads(raw)
+    spec = sheets.manifest("lockpiffs")
+    for key, item in review["pages"].items():
+        ref = spec["targets"][key]
+        require(
+            spec["files"][key.partition("@")[0]]["sha256"] == review["source_sha256"]
+            and item["sheet_sha256"] == ref["sheet_sha256"]
+            and item["original"] == ref["drawing_id_sha256"]
+            and item["reviewed"] != item["original"],
+            "M5 correction does not match original sheet",
+        )
+    return review["pages"]
+
+
+def verify(record, *, earlier=False, updated=False, cases=CASES, review=False):
+    expected = reader() if updated else EARLIER if earlier else RESERVED
     require(
-        record["reader"] == (EARLIER if earlier else reader())
+        not (earlier and (updated or cases != CASES))
+        and set(record) in ({"reader", "sets"}, {"reader", "sets", "summary"})
+        and record["reader"] == expected
         and set(record["sets"]) == set(cases),
         "Wrong trial",
     )
+    require(not review or cases == sheets.CROSS_CHECK, "Wrong correction panel")
     results = {}
     for case in cases:
         targets = sheets.manifest(case)["targets"]
+        if review and case == "lockpiffs":
+            for key, item in m5_review().items():
+                targets[key] = {**targets[key], "drawing_id_sha256": item["reviewed"]}
         rows = record["sets"][case]
         require(rows.keys() == targets.keys(), "Missing or additional title check")
         for key, ref in targets.items():
@@ -149,8 +203,10 @@ def verify(record, *, earlier=False, cases=CASES):
             entry[rows[key]["outcome"]] += 1
             if rows[key].get("check_pdf_view"):
                 entry["check_pdf_view"] += 1
-            for field, score in classify(rows[key], ref).items():
+            for field, score in classify(rows[key], ref, updated=updated).items():
                 entry[f"{field}_{score}"] += 1
+            if source := rows[key]["fields"].get("drawing_id", {}).get("source"):
+                entry[source] += 1
     return {k: dict(v) for k, v in sorted(results.items())}
 
 
@@ -162,6 +218,9 @@ def main():
     parser.add_argument(
         "--further", action="store_true", help="Use the 28 further sheets reserved after both fixes"
     )
+    parser.add_argument(
+        "--updated", action="store_true", help="Verify the later retest with the installed reader"
+    )
     parser.add_argument("--cache", type=Path, default=Path("data/raw"))
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
@@ -170,10 +229,18 @@ def main():
     if args.run and args.run.exists():
         parser.error("Choose a new output file")
     cases = sheets.CROSS_CHECK if args.further else CASES
-    path = args.check or (study.STUDY / "source-titles-further.json" if args.further else SAVED)
+    name = (
+        "source-titles"
+        + ("-updated" if args.updated else "")
+        + ("-further" if args.further else "")
+    )
+    path = args.check or study.STUDY / (name + ".json")
     record = run(args.cache, args.fetch, cases=cases) if args.run else study.read(path)
     summary = verify(
-        record, earlier=not args.run and path.resolve() == FIRST.resolve(), cases=cases
+        record,
+        earlier=not args.run and path.resolve() == FIRST.resolve(),
+        updated=args.updated or bool(args.run),
+        cases=cases,
     )
     if args.run:
         with args.run.open("x", encoding="utf-8", newline="\n") as f:
@@ -183,6 +250,9 @@ def main():
         require(record["summary"] == summary, "Source title scores differ")
     for case, counts in summary.items():
         print(case, counts)
+    if args.further:
+        reviewed = verify(record, updated=args.updated or bool(args.run), cases=cases, review=True)
+        print("Separate M5 footer review", reviewed["lockpiffs_pdf"])
 
 
 if __name__ == "__main__":

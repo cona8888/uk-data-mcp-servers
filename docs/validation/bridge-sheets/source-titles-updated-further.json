@@ -1,0 +1,632 @@
+{
+  "reader": {
+    "uk_data_mcp._archive_worker": "6fefa05da9274ab599b72298fa3b4f6059158113bfd5371653251f005a25c55d",
+    "uk_data_mcp._page_worker": "6bbfba6b6d217bd3e0feee26c71a3de4272fa69f42223307e9b8e34141316409",
+    "uk_data_mcp.assurance.component_grid": "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339",
+    "uk_data_mcp.assurance.recognition": "595d0349b6b3d2da8cb23693cffae4d5a5b818bb8910358bb9cfd6fbd674a1a7",
+    "uk_data_mcp.assurance.sheet_reference": "0af34620f502f2c933f000fa2f3b010dd89bc74e2b1d53303459b7064201cfb6",
+    "uk_data_mcp.assurance.title_block": "fa46821f470ed6cfbcaf88b8b08a7b00acf6f5f1af8c83fb36623405807f474d",
+    "uk_data_mcp.drawing_page": "18a1d48ab79a1427b543a493d567ae8198c617e3acafbf31f640741176741ef3",
+    "uk_data_mcp.title_review": "83223542ccb6fab2d1100fb60dafea101999137c8171c4195efbcbf0050c5864"
+  },
+  "sets": {
+    "lockarrange": {
+      "TR010060-002094@11": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              824,
+              927,
+              937,
+              935
+            ],
+            "sha256": "6b7429b0404402b62453aaffa47352ebbfa327f2772af3ebc10bdf0d030c878e"
+          },
+          "revision": {
+            "bbox": [
+              955,
+              909,
+              964,
+              915
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010066-000416@5": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              826,
+              960,
+              951,
+              968
+            ],
+            "sha256": "b9561971d74839e4d3acfff9b942b375ffaf921e265d7a6fa03c020b83e30e09"
+          },
+          "revision": {
+            "bbox": [
+              948,
+              935,
+              960,
+              944
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked11x10@10": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              825,
+              959,
+              953,
+              969
+            ],
+            "sha256": "8e7048cb19efd6b08729196add86304cfae837948b3f703601ab64026a78578d"
+          },
+          "revision": {
+            "bbox": [
+              948,
+              934,
+              960,
+              943
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked11x10@8": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              825,
+              959,
+              953,
+              969
+            ],
+            "sha256": "d18336022ca65bfa9e23065c6b8ea695bd747482b91aac1920bfbf0ab04c0813"
+          },
+          "revision": {
+            "bbox": [
+              948,
+              934,
+              960,
+              943
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x3@21": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              871,
+              953,
+              963,
+              975
+            ],
+            "sha256": "7c04b0c82d9819e956345c73fbc9c145e5f807d9601882fe12f866afcafe220b",
+            "source": "component_cells"
+          },
+          "revision": {
+            "bbox": [
+              972,
+              955,
+              984,
+              966
+            ],
+            "sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "lockgrove": {
+      "TR010029-000694@35": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@36": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@37": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@38": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@39": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@40": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@41": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010029-000694@42": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              936,
+              969,
+              945
+            ],
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "lockland": {
+      "locked414x0@12": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "bbf795ea65301f643d37e2417ca1d932486312705fcd79c5b5cdb61d4f98c925"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x0@18": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "07096849df9e9fa9eccbee269c4d7009f3e90355d819c5a34581f12dabfb194b"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x0@24": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "929e2a280808375b5fee150399df17f5ed5edcc9e540351ad6e58ecb591d7890"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x0@30": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "dac1f14bb6b0eaeb011c4b315d75d80d5de73b262649159ea5c3fe4e72afb1ef"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x0@36": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "f0743c885575a9ea9f7cb47cee743e4e2fd24df9e2808a32e853570f6b053d68"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x0@40": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "23f4e94ec615911a198255beebf7ee4e30afdc16646e98f30d599cf9d90f48d9"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x2@12": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "92d1caa5e7b25cdb302b316f8dc602cacac2da1bd845c0adb866fa41f387ca6c"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x2@18": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "48dfad922a340be8e5f0a8e0d92075ef13ccb96cb483ad8c620f6828f77eb7ad"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x2@24": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "eb5d375583b928b40a304bbf78010d87ba1c4a1de3c4467c2fc90130a40d1e1a"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "locked414x2@30": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              852,
+              960,
+              971,
+              968
+            ],
+            "sha256": "d314fea12eb5e3567e23a8c3019ba9cedfc1a1f06b186b351c4735042a04374a"
+          },
+          "revision": {
+            "bbox": [
+              968,
+              888,
+              975,
+              895
+            ],
+            "sha256": "33b1c1e2dc1ff0bc08aec6513d0e0bfae1f08c754e631bb3af4d0fd92070e82d"
+          }
+        },
+        "outcome": "check_original"
+      }
+    },
+    "lockpiffs": {
+      "TR010063-001118@16": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              128,
+              977,
+              206,
+              983
+            ],
+            "sha256": "dfc985d317aad7d2626f8ba8fae32f52657c5644e87d0d225916d216b4870b6e",
+            "source": "projectwise_footer"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              963,
+              979,
+              972
+            ],
+            "sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010063-001118@17": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              128,
+              977,
+              206,
+              983
+            ],
+            "sha256": "d9e8e1e17846860cf227a1001c5c216527c42bcd949f07831641e24906cafce3",
+            "source": "projectwise_footer"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              963,
+              979,
+              972
+            ],
+            "sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010063-001118@18": {
+        "fields": {
+          "revision": {
+            "bbox": [
+              966,
+              961,
+              978,
+              972
+            ],
+            "sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010063-001118@19": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              128,
+              977,
+              206,
+              983
+            ],
+            "sha256": "45c57bf070e68874bd6fa21a1fd0a0f31eef8d049ead9e9894c20612c3664326",
+            "source": "projectwise_footer"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              961,
+              978,
+              972
+            ],
+            "sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60"
+          }
+        },
+        "outcome": "check_original"
+      },
+      "TR010063-001118@20": {
+        "fields": {
+          "drawing_id": {
+            "bbox": [
+              129,
+              977,
+              207,
+              982
+            ],
+            "sha256": "aeb2f0d2db757b3ca4529267de3e3399baf0767f8d4614e1ac5e5fef132b122f",
+            "source": "projectwise_footer"
+          },
+          "revision": {
+            "bbox": [
+              966,
+              961,
+              978,
+              972
+            ],
+            "sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60"
+          }
+        },
+        "outcome": "check_original"
+      }
+    }
+  },
+  "summary": {
+    "lockarrange_oversize": {
+      "check_original": 2,
+      "drawing_id_correct": 2,
+      "pages": 2,
+      "pair_correct": 2,
+      "revision_correct": 2
+    },
+    "lockarrange_pdf": {
+      "check_original": 3,
+      "component_cells": 1,
+      "drawing_id_correct": 3,
+      "pages": 3,
+      "pair_correct": 3,
+      "revision_correct": 3
+    },
+    "lockgrove_pdf": {
+      "check_original": 8,
+      "drawing_id_unresolved": 8,
+      "pages": 8,
+      "pair_incomplete": 8,
+      "revision_correct": 8
+    },
+    "lockland_pdf": {
+      "check_original": 10,
+      "drawing_id_correct": 10,
+      "pages": 10,
+      "pair_correct": 10,
+      "revision_correct": 10
+    },
+    "lockpiffs_pdf": {
+      "check_original": 5,
+      "drawing_id_blank": 1,
+      "drawing_id_correct": 2,
+      "drawing_id_wrong": 2,
+      "pages": 5,
+      "pair_correct": 2,
+      "pair_wrong": 2,
+      "projectwise_footer": 4,
+      "revision_correct": 5
+    }
+  }
+}

@@ -194,6 +194,31 @@ number in its footer. These were the first attempts with the version in
 `55cc971`, using original PDFs even for the two oversized Walsgrave
 sheets. The automatic drawing reader has its own test on these pages.
 
+### After inspecting the missed layouts
+
+The [same-page retest](bridge-sheets/source-titles-updated-further.json)
+recovered all **28 revisions**. These are development results. They do
+not measure how often the changes will work on a different project.
+
+| Group | Pages | Correct number and revision | What to verify |
+|---|---:|---:|---|
+| Lower Thames Crossing land plans | 10 | 10/10 | The number follows the label, with the issue higher up beside the paper size. |
+| Walsgrave, A12 and A428 | 5 | 5/5 | Two Walsgrave originals exceeded the working-page limit. A428 uses seven component cells. |
+| M25 junction 28 | 8 | 0/8 | The tool withheld the shared application number on all eight. The reference scores its transcription even though it cannot distinguish the sheets. |
+| M5 junction 10 | 5 | 2/4 locked, 4/4 after reference review | The tool left the blank River Chelt footer empty. |
+
+**Why two M5 results?** The reference numbers for PDF pages 19 and 20
+were assigned in sequence. The [printed footers](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=19)
+skip a number. The reader returned the printed endings **001805** and
+**001806**. The locked result is **17 correct pairs, two wrong and eight
+incomplete**. The [separate correction](bridge-sheets/m5-footer-check.json)
+gives **19 correct pairs and eight incomplete** out of 27. Neither count
+includes the blank footer. Always check the sheet title and the register.
+
+The [repeat on the earlier 182 pages](bridge-sheets/source-titles-updated.json)
+returned exactly the same field digests, positions and omissions as the
+previous version. Neither retest had a processing stop.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families

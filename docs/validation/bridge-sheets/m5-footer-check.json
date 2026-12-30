@@ -1,0 +1,31 @@
+{
+  "source_sha256": "63c73f2b592d77888334e9f3f61fb59cd895d78be7b3b257ee1045a9c46ef38d",
+  "reference_commit": "d3efb01c9ad5797ca69244d51402bee18ac739c9",
+  "review": "The original identifiers were assigned sequentially. The printed ProjectWise footers on the flood alleviation bridge sheets skip a number in this PDF. Retain the original grades and use this correction for a separate sensitivity check only.",
+  "pages": {
+    "TR010063-001118@19": {
+      "sheet_sha256": "0a0f38a3e60cde0cf7d16ff4cbda0b13c782b06be5ea8eb41d7bddda511d0fbe",
+      "original": "c745a0c78acf913ab62f7aaee593986c65dcc4c499b5c687c76f0836461f18af",
+      "reviewed": "45c57bf070e68874bd6fa21a1fd0a0f31eef8d049ead9e9894c20612c3664326",
+      "bbox": [
+        128,
+        977,
+        206,
+        983
+      ],
+      "printed_suffix": "001805"
+    },
+    "TR010063-001118@20": {
+      "sheet_sha256": "3d5797dd37f1d4e4a222dd5024b52e1604ee1b17b6eddb564d310320b87597bc",
+      "original": "45c57bf070e68874bd6fa21a1fd0a0f31eef8d049ead9e9894c20612c3664326",
+      "reviewed": "aeb2f0d2db757b3ca4529267de3e3399baf0767f8d4614e1ac5e5fef132b122f",
+      "bbox": [
+        129,
+        977,
+        207,
+        982
+      ],
+      "printed_suffix": "001806"
+    }
+  }
+}

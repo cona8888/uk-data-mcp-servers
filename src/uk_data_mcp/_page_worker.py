@@ -7,6 +7,7 @@ import json
 import logging
 import math
 import sys
+from contextlib import closing
 
 from .assurance._pdf_worker import _limits
 
@@ -18,15 +19,16 @@ class PageError(Exception):
     """A short code only. Never print exception text or the source PDF."""
 
 
+def page_geometry(page):
+    width, height = page.get_size()
+    if not all(math.isfinite(v) and v > 0 for v in (width, height)):
+        raise PageError("invalid")
+    return width, height, page.get_rotation()
+
+
 def geometry(document, index):
-    page = document[index]
-    try:
-        width, height = page.get_size()
-        if not all(math.isfinite(v) and v > 0 for v in (width, height)):
-            raise PageError("invalid")
-        return width, height, page.get_rotation()
-    finally:
-        page.close()
+    with closing(document[index]) as page:
+        return page_geometry(page)
 
 
 def copy_page(data, number, *, title_only=False):
@@ -46,7 +48,6 @@ def copy_page(data, number, *, title_only=False):
             raise PageError("limit")
         if not 1 <= number <= count:
             raise PageError("range")
-        original = geometry(document, number - 1)
         flags = []
         try:
             if len(source.pages) != count:
@@ -63,17 +64,19 @@ def copy_page(data, number, *, title_only=False):
             if flags != ["check_pdf_view"]:
                 raise PageError("invalid") from None
         if title_only:
-            from contextlib import closing
-
             from .title_review import read_cells
 
             if pdfium.raw.FPDF_GetSecurityHandlerRevision(document) != -1:
                 raise PageError("encrypted")
             with closing(document[number - 1]) as page:
+                # Inspect geometry and text on the same open page. Opening
+                # a dense CAD page twice can exhaust the worker time limit.
+                page_geometry(page)
                 result = read_cells(page)
                 if flags:
                     result["check_pdf_view"] = True
                 return count, json.dumps(result, allow_nan=False).encode("ascii")
+        original = geometry(document, number - 1)
     writer = pypdf.PdfWriter()
     writer.add_page(source.pages[number - 1])
     stream = io.BytesIO()

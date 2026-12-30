@@ -14,6 +14,8 @@ python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
 python scripts/check_source_titles.py
 python scripts/check_source_titles.py --further
+python scripts/check_source_titles.py --updated
+python scripts/check_source_titles.py --updated --further
 python scripts/check_source_titles.py --check docs/validation/bridge-sheets/source-titles-first.json
 python scripts/bridge_sheet_results.py --first --out output/first-tests.html
 ```
@@ -298,6 +300,16 @@ checks for overlap around candidate cells and reuses the one-page
 catalogue check for conflicting opening panes. It reads the original bytes
 and warns the user. Other duplicate-key failures stay blocked.
 
+The later retest adds adjacent multipart codes, a complete two-row
+drawing number and revision headings beside scale and status. It keeps
+an application reference out of the individual number field. Only on a
+numbered sheet with a set reference does it consider a separately labelled
+ProjectWise footer. It requires the full label, adjacent dark text and a
+single number. A footer or assembled number carries its evidence source
+and a warning. The worker checks page geometry and embedded text in one
+opening under the existing 20-second deadline. One earlier development
+attempt opened the page twice and stopped on M5 page 20.
+
 Each record stores the source key and page, field digests and positions in
 thousandths from the displayed top left. The manifest provides the source
 digest. The comparison uses exact UTF-8 text including punctuation and
@@ -308,7 +320,15 @@ or stamp claim follows from embedded text.
 To rerun the latest check on the pinned originals, use
 
     python scripts/check_source_titles.py --run title-check.json --fetch
-    python scripts/check_source_titles.py --check title-check.json
+    python scripts/check_source_titles.py --updated --check title-check.json
 
 Omit the fetch option if the files are already in the local cache.
 The comparator verifies the saved scores without opening the originals.
+Add `--further` to both commands to test the additional 28 sheets. The
+command prints a second M5 comparison using the [footer review](bridge-sheets/m5-footer-check.json).
+The original M5 labels on pages 19 and 20 assumed consecutive numbering
+from page 16 and were each one too low. The printed endings are
+[001805](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=19)
+and [001806](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=20).
+The correction was made after observing a disagreement. It changes no
+saved grade or dimension. Page 18 has no number after the printed label.

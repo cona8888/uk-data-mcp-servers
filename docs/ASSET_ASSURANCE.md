@@ -120,7 +120,19 @@ For example, on [this Lower Thames Crossing key plan](https://nsip-documents.pla
 enter **17** and look beside **Original Size** for **P02**. Confirm the
 prefix and leading zero by eye. Keep each reading when the two differ.
 
-The separate check reads embedded text from the bottom right. It accepts
+The separate check reads embedded text from the bottom right. Some issues
+sit in a row marked **Sheet Size**, **Scale**, **Status** and **Revision**.
+Check the issue against **Revision**. A suitability code such as S2 belongs
+in a different cell. When a drawing number spans seven fields, compare
+each part and each separator.
+
+If several sheets show one application reference, use the sheet title,
+number and issue to locate the right page. On [M5 junction 10, page 19](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010063-001118-TR010063_10.33_engineering_drawings_and_sections.pdf#page=19)
+check the number ending **001805** beside **ProjectWise** below the frame.
+On page 18 this line is blank. Never derive a missing number from the page
+order or copy a nearby drawing number.
+
+The tool accepts
 the same 48 MiB and 500-page source limits even if one page exceeds
 3 MiB. A photo, TIFF, outlined lettering or hidden text layer may give
 no suggestions. Text can be covered by other marks. Check the displayed
