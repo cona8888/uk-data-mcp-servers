@@ -14,6 +14,7 @@ in this test.
 [27 more sheets](#27-more-sheets) ·
 [M54 and Thickthorn](#m54-and-thickthorn) ·
 [A27 and Lower Thames Crossing](#a27-and-lower-thames-crossing) ·
+[32 unseen plans](#32-unseen-plans) ·
 [Original PDF dimensions](#checking-dimensions-on-the-original-pdf) ·
 [Coquet copies](#coquet-copies) ·
 [First tests by round](#first-tests-by-round) ·
@@ -705,11 +706,23 @@ matched. All 41 selected widths in the earlier width trial still went
 unread by the standard reader. The separate A96 visible width results
 above do not count towards these totals.
 
-### Next drawing sample
+On [another 28 repeat sheets](bridge-sheets/further-captions.json)
+the reader matched 54 of 60 selected M25 positions, all six on the other
+five National Highways sections and 35 of 55 on the M5. The page 19
+number still disagrees with the original M5 reference. See the
+[footer review](bridge-sheets/m5-footer-check.json) before interpreting
+that grade. On [24 regional sheets](bridge-sheets/regional-captions.json)
+it matched 115 of 146 selected dimensions but only one of 20 complete
+title pairs. In the [wording check](bridge-sheets/wording-captions.json)
+it recognised one of the two record marks. Neither version called a false
+positive there.
 
-The next test uses five earlier National Highways consultation documents.
-The reference sheets and scoring points were fixed after freezing the
-reader and before running the four versions. None of the 32 drawing
+## 32 unseen plans
+
+The next test used five earlier National Highways consultation documents.
+We fixed the [reference sheets and scoring points](https://github.com/cona8888/uk-data-mcp-servers/commit/80f020bb513cc95f87c704ec6be194c3d4a2cfff)
+after freezing the reader and before running the four versions.
+None of the 32 drawing
 numbers, isolated sheets or rendered page fingerprints is in the previous
 sets. The same typical section appears on multiple plans. Treat it as a
 test of repeated layouts with small variations.
@@ -727,6 +740,26 @@ sections. [The A27 options](bridge-lockoptions-2026-12-30.json) use
 native PDFs. Both sets select lanes and hard strips in metres. Exclude
 minimum verge and reserve dimensions, slopes, chainages and levels. All
 32 sheets are negative controls for as-built detection.
+
+**First test of the automatic reader.** All four [standard MCP runs](bridge-sheets/caption-trial.json)
+returned **25 correct pairs, seven missing pairs and no dimensions**.
+None of the 116 selected widths was recovered. The repeated losses on
+the A27 show how the result on the earlier 13 familiar drawings can
+overstate performance on another drawing format.
+
+| Group | Complete pairs correct | Widths matched | Input for the standard reader |
+|---|---:|---:|---|
+| A30 | 2/7 | 0/16 | Two PDFs and five monochrome pages |
+| M25 | 3/3 | No targets | Three monochrome pages |
+| A66 | 7/9 | No targets | Seven PDFs and two monochrome pages |
+| A27 | 13/13 | 0/100 | Thirteen PDFs |
+
+Each run raised all 32 deliberate mismatch queries with no stopped
+checks or false as-built calls. The earlier and latest readers each
+reached seven OCR time limits. Four pages lacked a rendered view in
+each of those two runs. One M25 pair was correct despite a timeout,
+and one A66 pair was missing without one. Titles, dimensions and
+processing limits need separate counts.
 
 ## Scope
 
