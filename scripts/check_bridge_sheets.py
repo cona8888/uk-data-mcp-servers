@@ -53,6 +53,7 @@ HOSTS = {
     "lockthames": {SOURCE},
     "lockroutes": {SOURCE},
     "locknewark": {SOURCE},
+    "lockclearance": {SOURCE},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -91,6 +92,7 @@ LOCKS = {
     "lockthames": "dd91fd319b746169f1f3a3896ee51800a9702de52f56a03d4135ab952fe327e4",
     "lockroutes": "d32f687f8ef22bbc815d40f825e2817f2316642c03b9e9b53b0fafd1fabb1c10",
     "locknewark": "2289b50b4bdeb75b6f3aaec9daa3a6163a1b7aa7a8d1ce289510952121c8eb98",
+    "lockclearance": "09419cf1ebd70af5059a44dd26fcc985ffffbfc8ecf4398660ad37b62c2d6bc4",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -128,6 +130,7 @@ EVALUATION = (
     "lockeast",
 )
 SUPPLEMENTAL = (
+    "lockclearance",
     "locknewark",
     "lockroutes",
     "lockthames",

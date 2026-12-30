@@ -1,0 +1,275 @@
+{
+  "files": {
+    "locked263x7": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001836-NH-EX-5.17%20Engineering%20Section%20Drawings%20Plan%20and%20Profiles%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev2%29.pdf",
+      "bytes": 22935577,
+      "total": 13,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "kind": "drawing",
+      "sha256": "b94cfec9f2d72c6040adeb7d106a9967cc36a5cc3dd95c8575c6b7f0bedde497",
+      "text_layer": true,
+      "group": "a66profile",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked263x7@2": {
+      "drawing_id_sha256": "2c567d046375a6f57026e44369bef566d3b5bb1efec90a110d47a7f2a452ba75",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "35cadb9088c78d54e2a602edbb71b736a5963a9a30c038c96b05878bbf72e870",
+      "page_bytes": 3399343,
+      "pdf_sha256": "5e2b6c3c9ead3c2066c1ccc7aaf1090f5ada53b61989f1e3edad37eb7414352c",
+      "review_input": "mono",
+      "sheet_sha256": "d20ca267ed5d48a4a9297357ce894a8f264d052d29c0aff3a08229ed16137530"
+    },
+    "locked263x7@3": {
+      "drawing_id_sha256": "e68bacea2e9d577d00848cde24c6e8e4ade855b8392e88bbed4178185dac38b9",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            750,
+            580
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "76df4a9ff0cd8cfc863a1af55b14f7858a037932c07fd7ebd17311f66b33a151",
+      "sheet_sha256": "092510e50c77d86b74b6699914fec237b9fadbda5acbbf3ddbcb03312f32fcd9"
+    },
+    "locked263x7@4": {
+      "drawing_id_sha256": "588785b467c79d5e141386a45b728d5b69a277590fc355798cd03f2f6f79cd3d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            661,
+            606
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f0bc4f2f1ec579c2f4678950aa7028ee910ad3eaaa2abebc064edc2815648a86",
+      "sheet_sha256": "866826bceab0ec5b55a8f0acae71f0f9b3957cb1bedbf1de9fbe7978600d2a7b"
+    },
+    "locked263x7@5": {
+      "drawing_id_sha256": "bbc8efd743e39ba5875b1f327fc855f3cd24c7ea38676bbf383c04bacde8ccd2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "5700",
+          "centre": [
+            704,
+            619
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "995f2497608fc3c6cd9ffa41852e7c373169afbc6e792ed48f846c3c976547b2",
+      "sheet_sha256": "10d8e5153468a90b40be01e4a9eaef5423be5a0ddf1459b949cd739b82cd308a"
+    },
+    "locked263x7@6": {
+      "drawing_id_sha256": "dc0cd9aa351cfc7e49f0a0654a0352b91f1964ef24dd20e9af22fccd3154cea3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5055d41b399ac1ea197911a5b7fbee7df9255f33283b6ca41068b28b738a87d2",
+      "sheet_sha256": "94dc1e01488d2e73b96f2250ef9b490fa9d91ce6a7f817f989dd0056ce8e90f1"
+    },
+    "locked263x7@7": {
+      "drawing_id_sha256": "06b13b6facaba318f4aaf3f9369e16afb8a2d11df23e79027bbbd9507fd96bbf",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "3700",
+          "centre": [
+            326,
+            617
+          ]
+        },
+        {
+          "kind": "clearance",
+          "value_mm": "3700",
+          "centre": [
+            676,
+            616
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "21982a427dbb94bcd210e0e60fccdbd008d075b52a719885f59154c46b97e9e6",
+      "sheet_sha256": "3ff94f13d7eccce200889fb8ef928fdc5272ef8439d7f75291e3cf77fd58d7d8"
+    },
+    "locked263x7@8": {
+      "drawing_id_sha256": "4b2a6f6ce4bad56445ab489f3371529688ff32e2e28ec6ef29868fd159c44fd1",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2b316ce2867adcd3b38dceeab108c8b16b611124d1c411e33c806b6b6354d6e4",
+      "sheet_sha256": "6d72f2f013fd5c2320fe9211b1586d89144d1987e6311f91cd541ca6a028112c"
+    },
+    "locked263x7@9": {
+      "drawing_id_sha256": "2c7f5821dcbbfc82f2f6f5c5df3c65b06ab6e0fec5e51a032a53fe3c5211daea",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "781d15aa6ed684f078589d9e11ea15b6c742659ed10ebefb0b8d9dba3f945ce0",
+      "sheet_sha256": "41842ba746bca69a67b5ca0cc6b4fe3edc565cc862f8e61147a7c5d6389d6a90"
+    },
+    "locked263x7@10": {
+      "drawing_id_sha256": "c2562f07c11b4d79024ffc0d6c6667de8e0261de56d054ea8c5680dd091d6ae5",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b20baf55a322b3521eb118ce3687e42fed55200e01790b07a48076cfd5a48824",
+      "sheet_sha256": "6174a398ec317ff865d12e04a1a13b30e820af77a7c9b82fdead81ee168bcfd7"
+    },
+    "locked263x7@11": {
+      "drawing_id_sha256": "c15f3c8443b8a76608e226adf407706b323f6db2a0331b8e02036715332d9cd1",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "731810569e68b347f5f00eac8a456414645982cfcdbb694333c1baa63ecda6ef",
+      "sheet_sha256": "5c0ac151de083ac0e44db242819894c5176c656de4a9849f4d9ceace21636378"
+    },
+    "locked263x7@12": {
+      "drawing_id_sha256": "32477c47340bafdf8cb76cb60f4dd7d32469f8adef55ec191f24ef6b05e1d35c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7000",
+          "centre": [
+            576,
+            644
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1ce5689de735aa452c936324cad9b7fd453d411a01a76face3b43d4f356c218d",
+      "sheet_sha256": "9a007494479ad98b075fe4522cd82d74606fda503f2875d947141d119972e062"
+    },
+    "locked263x7@13": {
+      "drawing_id_sha256": "541c185ba3ef05f2db57e20ab6e013abd58291296ae5ab7fd8ed84ac50a6e942",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "clearance",
+          "value_mm": "7000",
+          "centre": [
+            249,
+            599
+          ]
+        }
+      ],
+      "note": "A66 Stephen Bank to Carkin Moor. Read only explicit Minimum Headroom or Minimum Headroom Clearance callouts. Exclude gradients, chainages and levels.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "88bdfa63e1f43f4f0cdc32345d048000369923e06464403c6190d8280bab92c8",
+      "sheet_sha256": "810bfe303896ccf7aca76848e3ee361063d60cd115b13df7de8fee88c4b2ec81"
+    }
+  }
+}
