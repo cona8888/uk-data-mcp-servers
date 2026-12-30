@@ -70,8 +70,12 @@ class Layer:
         return True
 
 
-def read(page):
-    """Block hidden glyphs and limit work on maps and dense CAD sheets."""
+def read(page, *, status_panel=False):
+    """Block hidden glyphs and limit work on maps and dense CAD sheets.
+
+    The optional right-hand strip is for status checks only. Its results
+    cannot support any inference about units or quantities elsewhere.
+    """
     import pypdfium2 as pdf
 
     width, height = page.get_size()
@@ -97,6 +101,8 @@ def read(page):
             if not all(math.isfinite(v) for v in (x, y, r, b, angle)):
                 return None
             word = tb.Word(char, x, y, r, b)
+            if status_panel and (word.right < 710 or word.bottom < 210):
+                continue
             turn = round(angle / 90) * 90 % 360
             if mode == 3:
                 if not 0 < r - x < 80 or not 0 < b - y < 80:

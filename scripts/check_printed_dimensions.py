@@ -69,9 +69,9 @@ LOCKED = {
 }
 
 
-def reader(*, archived=False):
+def reader(*, archived=False, grid=False):
     return {
-        **titles.reader(archived=archived),
+        **titles.reader(archived=archived, grid=grid),
         **{
             module.__name__: titles.sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
             for module in (
@@ -311,7 +311,13 @@ def metrics(rows, refs, earlier, revised):
 
 def verify(record, panels=DEVELOPMENT, *, source=study.STUDY, saved=False):
     cases = [k for group in panels.values() for k in group]
-    stamp = reader(archived=saved and panels not in TRIALS.values())
+    stamp = reader(
+        archived=saved and panels not in TRIALS.values(), grid=saved and panels in TRIALS.values()
+    )
+    if saved:
+        stamp["uk_data_mcp._bridge_layout"] = (
+            "ffebbd6a5f911dee278cac250b156c44e266ef5f7c065d4810583aba8c8a569a"
+        )
     if saved and panels in (DEVELOPMENT, FIRST_USE):
         # These two hash-locked receipts predate registration of check_printed_widths.
         # Pin both gateways. The PDF check and all shared reader hashes must still

@@ -82,9 +82,13 @@ ISSUES = {
 FIELDS = ("drawing_id", "revision")
 
 
-def identity(*, original=False):
+def identity(*, original=False, saved=False):
     hashes = {
-        **sheets.reserve.identity(),
+        **(
+            {k: v for k, v in ps.study.VERSIONS["overprints"].items() if k != "transport"}
+            if original or saved
+            else sheets.reserve.identity()
+        ),
         **{
             m.__name__: sha(Path(m.__file__).read_bytes().replace(b"\r\n", b"\n"))
             for m in (
@@ -316,10 +320,10 @@ def metrics(case, rows):
     return dict(+totals)
 
 
-def verify(record, cases=KNOWN, *, original=False):
+def verify(record, cases=KNOWN, *, original=False, saved=False):
     require(
         record.keys() == {"reader", "packages", "sets"}
-        and record["reader"] == identity(original=original)
+        and record["reader"] == identity(original=original, saved=saved)
         and record["packages"].keys() == set(PACKAGES)
         and all(re.fullmatch(r"[0-9.]+", v) for v in record["packages"].values())
         and record["sets"].keys() == set(cases)
@@ -336,7 +340,7 @@ def checked_record(cases=KNOWN, source=ps.study.STUDY, *, retest=False):
     data = (source / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
     require(sha(data) == digest, "Changed visual receipt")
     record = json.loads(data)
-    return record, verify(record, cases, original=not retest)
+    return record, verify(record, cases, original=not retest, saved=True)
 
 
 def checked(cases=KNOWN, source=ps.study.STUDY):

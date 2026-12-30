@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, replace
 
-from .ruled_scans import Panel, _trim, _values, bands, profile
+from .ruled_scans import Panel, _trim, _values, bands, profile, rules
 from .title_block import drawing_number, hit, join, reliable, revision
 
 
@@ -700,6 +700,136 @@ def grid(words):
     if max(g.bounds(132, 27, 160, 42)) > 999:
         return
     return g
+
+
+def raised_cell(words, hits):
+    """A separate issue, beside paper size, above an identified drawing."""
+    ids = [v for v in hits if v["key"] == "drawing_id" and v["method"] == "ocr"]
+    if len(ids) != 1 or not drawing_number(ids[0]["value"]):
+        return
+    _, top, right, _ = ids[0]["bbox"]
+    heads = [
+        w
+        for w in words
+        if w.token == "REVISION"
+        and reliable(w, 85)
+        and abs(w.left - right) < 26
+        and 40 < top - w.cy < 130
+    ]
+    if len(heads) != 1:
+        return
+    head = heads[0]
+    h = head.height
+    nearby = sorted(
+        (
+            w
+            for w in words
+            if w.token and abs(w.cy - head.cy) < 0.4 * h and 0 < head.left - w.left < 7.5 * h
+        ),
+        key=lambda v: v.left,
+    )
+    if not 2.5 < h < 6 or [w.token for w in nearby] != ["ORIGINAL", "SIZE"]:
+        return
+    adjacent = [
+        w
+        for w in words
+        if nearby[0].left < w.cx < nearby[1].right
+        and h < w.cy - head.cy < 3 * h
+        and re.fullmatch(r"A[0-5lI]", w.text)
+    ]
+    below = [
+        w for w in words if head.left - 1 < w.cx < head.right + 1 and h < w.cy - head.cy < 2.75 * h
+    ]
+    if len(adjacent) != 1 or len(below) != 1:
+        return
+    value = below[0]
+    if (
+        abs(adjacent[0].cy - value.cy) < 0.6 * h
+        and 0.8 * h < value.height < 1.8 * h
+        and re.fullmatch(r"[A-Z][oO0-9][a-zA-Z0-9]", value.text)
+    ):
+        return head, value
+
+
+def _ruled_issue(panel, top, prefix):
+    """Find the box edges and check the prefix, suffix and full cell independently."""
+    xs, ys = rules(panel.image, True, fraction=0.58), rules(panel.image, fraction=0.56)
+    if len(xs) != 2 or len(ys) != 2:
+        return
+    x, b = xs[0] + 4, xs[1] - 4
+    bottom = ys[1] - 4
+    if not (ys[0] + 8 < top < bottom - 12 and b - x > 32):
+        return
+    ink = panel.image.crop((x, top, b, bottom)).point(lambda v: 255 if v < 145 else 0)
+    columns = bands(profile(ink, True), 14)
+    if (
+        len(columns) != 3
+        or columns[0][0] < 2
+        or columns[-1][1] > ink.width - 2
+        or any(not 0.15 * ink.height < end - start < 0.75 * ink.height for start, end in columns)
+    ):
+        return
+    a, z = columns[0]
+    letters = [
+        w
+        for j in (0, 1, 2, 3)
+        for w in panel.line((x + a - 1, top, x + z + 1, bottom), j, mode=10)
+        if reliable(w, 75) and re.fullmatch("[A-Z]", w.text)
+    ]
+    if not letters or {w.text for w in letters} != {prefix}:
+        return
+    digits = _values(
+        panel, (x + columns[1][0], top, b, bottom), r"\d{2}", 80, variants=(0, 1, 3, 4)
+    )
+    if not digits:
+        return
+    for i, (a, z) in enumerate(columns[1:]):
+        checks = [
+            w
+            for j in (0, 3, 4)
+            for w in panel.line((x + a - 1, top, x + z + 1, bottom), j, mode=10)
+            if reliable(w, 85) and re.fullmatch(r"\d", w.text)
+        ]
+        if len(checks) < 2 or {w.text for w in checks} != {digits.text[i]}:
+            return
+    complete = [join(ws, "") for j in (0, 1, 3, 4) if (ws := panel.line((x, top, b, bottom), j))]
+    code = prefix + digits.text
+    if code not in {v.text for v in complete} or any(
+        re.fullmatch(r"[A-Z]\d{2}", v.text) and v.text != code for v in complete
+    ):
+        return
+    return join([min(letters, key=lambda w: w.confidence), digits], "")
+
+
+def complete_issue(cell, crop, ocr):
+    """Never restore a letter by convention or turn a presumed O into a zero."""
+    head, value = cell
+    h = head.height
+    rect = (
+        round(head.left - 0.9 * h),
+        round(head.top - h),
+        round(head.right + 1.4 * h),
+        round(head.bottom + 4 * h),
+    )
+    if min(rect) < 0 or max(rect) > 1000:
+        return
+    readings = []
+    for edge in (6300, 7700):
+        panel = Panel(crop(rect, edge), rect, ocr)
+        top = round((value.top - 0.8 - rect[1]) / (rect[3] - rect[1]) * panel.image.height)
+        result = _ruled_issue(panel, top, value.text[0])
+        if not result or abs(result.cx - value.cx) > 1.5 or abs(result.cy - value.cy) > 1.5:
+            return
+        if any(c.isdigit() and c != d for c, d in zip(value.text, result.text)):
+            return
+        readings.append(result)
+    if readings[0].text == readings[1].text and revision(readings[0].text):
+        return hit(
+            "revision",
+            min(readings, key=lambda v: v.confidence),
+            "Revision (full ruled cell)",
+            "ocr",
+        )
 
 
 def printed_issue(words, hits, crop, ocr):

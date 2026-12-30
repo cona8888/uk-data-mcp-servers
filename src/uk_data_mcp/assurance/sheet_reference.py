@@ -854,6 +854,55 @@ def _figure_table(tail):
                 yield hit("revision", issues[0], "Rev", "layout")
 
 
+def section_reference(words):
+    """Preserve a section designation and its space within a single drawing cell."""
+    from .title_block import anchors, revision
+
+    labels, issues, _ = anchors(words)
+    if len(labels) != 1 or labels[0].token != "DRAWINGNUMBER":
+        return
+    title = labels[0]
+    h = title.height
+    headings = [
+        w
+        for w in issues
+        if w.token in {"REV", "REVISION"}
+        and w.left > title.right
+        and abs(w.cy - title.cy) < 0.4 * h
+    ]
+    if len(headings) != 1 or title.top < 740 or not 2 < h < 14:
+        return
+    rev = headings[0]
+    row = sorted(
+        (
+            w
+            for w in words
+            if title.left - h < w.cx < rev.right + 2 * h and 0.6 * h < w.cy - title.cy < 3.5 * h
+        ),
+        key=lambda w: w.left,
+    )
+    if len(row) != 3:
+        return
+    first, second, issue = row
+    if not (
+        re.fullmatch(r"[A-Z]{2,5}\d{5,8}-(?:[A-Z0-9]{2,8}-){1,4}(?i:section)", first.text)
+        and re.fullmatch(r"[A-Z0-9]{1,3}-(?:[A-Z]{1,4}-){1,4}\d{3,7}", second.text)
+        and len(first.text) + len(second.text) < 80
+        and abs(first.left - title.left) < 1.5 * h
+        and 0.05 < (second.left - first.right) / first.height < 0.48
+        and second.right + h < rev.left
+        and abs(issue.cx - rev.cx) < h
+        and revision(issue.text)
+        and all(
+            0.75 < w.height / first.height < 1.25 and abs(w.cy - first.cy) < 0.2 * h for w in row
+        )
+    ):
+        return
+    return hit("drawing_id", join(row[:2]), "Drawing number (spaced)", "layout"), hit(
+        "revision", issue, "Revision", "layout"
+    )
+
+
 def missing_fields(words, glyphs, aspect, hits):
     """Never overrule an existing number or a conflicting issue."""
     if any(v["key"] == "drawing_id" for v in hits):
@@ -863,6 +912,8 @@ def missing_fields(words, glyphs, aspect, hits):
         return
     tokens = {w.token for w in tail}
     options = []
+    if {"DRAWING", "NUMBER"} <= tokens and any(w.token.endswith("SECTION") for w in tail):
+        options.extend(section_reference(tail) or [])
     if {"DRAWING", "NUMBER", "ORIGINATOR", "VOLUME", "REVISION"} <= tokens:
         options.extend(_native_tables(tail))
     if tokens & {"RHIF", "MODEL"}:

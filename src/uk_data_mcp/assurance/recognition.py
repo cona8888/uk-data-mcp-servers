@@ -311,6 +311,7 @@ def _glyphs(
     vertical_areas=None,
     painted_title=None,
     raster_sections=None,
+    panel_hints=None,
 ):
     import pypdfium2 as pdf
 
@@ -334,6 +335,15 @@ def _glyphs(
             ]
             if hidden:
                 issues.append("verify_image_text")
+                if panel_hints is not None:
+                    from . import mixed_panels
+
+                    try:
+                        panel_hints.update(
+                            mixed_panels.locate(text, raw, hidden, bounds, rotation, transform)
+                        )
+                    except (ValueError, pdf.PdfiumError):
+                        panel_hints.clear()
                 if (
                     painted_title is not None
                     and len(hidden) < sum(not s.isspace() for s in raw)
@@ -3207,7 +3217,29 @@ def scan(source, api, hints=None, notes=None):
         extra, flags = _outlined_status(source, api)
         hits.extend(extra)
         warnings.extend(flags)
+    cell = None if turn else component_grid.raised_cell(words, hits)
+    if cell and not has("revision") and "check_ocr_conflict" not in warnings:
+        if complete := component_grid.complete_issue(
+            cell,
+            lambda rect, edge: region(source, rect, edge),
+            lambda *args: tess_words(api, *args),
+        ):
+            hits.append({**complete, "pass": "detail"})
     rescue(source, api, hits, warnings, turn, words, hints)
+    if cell:
+        # The wider footer can crop the prefix off a small raised issue.
+        # A repeat of the same two digits does not establish the full code.
+        _, value = cell
+        for item in hits[:]:
+            if item["key"] != "revision" or not item["value"].isdigit():
+                continue
+            left, top, right, bottom = item["bbox"]
+            if (
+                abs((top + bottom) / 2 - value.cy) < 3
+                and value.left < left < right <= value.right + 2
+            ):
+                hits.remove(item)
+                warnings.append("check_ocr_revision")
     if not turn and not has("revision") and "check_ocr_conflict" not in warnings:
         if raised := component_grid.printed_issue(
             words,
@@ -4292,6 +4324,22 @@ def _dimensions(
             results.extend(footpath_views.read(source, words, note, transform))
         except (ArithmeticError, ValueError, RuntimeError, OSError):
             issues.append("check_dimension_unreadable")
+    page = source if source is not None else direct_paths
+    if (
+        not turn
+        and page is not None
+        and not isinstance(page, Image.Image)
+        and words
+        and "check_dimension_units" not in issues
+    ):
+        from . import road_sections
+
+        try:
+            results.extend(
+                road_sections.read(page, words, results, note, transform, _turned_box, issues)
+            )
+        except (ArithmeticError, ValueError, RuntimeError, OSError, AttributeError):
+            issues.append("check_dimension_unreadable")
     if source is not None and not turn and any(h["method"] == "layout" for h in results):
         if overview is None:
             overview = region(source, (0, 0, 1000, 1000), 2100)
@@ -4768,6 +4816,7 @@ class Reader:
         scanned_sections = []
         repeated_widths = []
         search_spots = []
+        panel_hints = {}
         detail_areas = []
         profile_bands = []
         vertical_areas = []
@@ -4811,6 +4860,7 @@ class Reader:
                 vertical_areas if not text_only else None,
                 painted_title,
                 scanned_sections if allow_ocr and not text_only and not trace_letters else None,
+                panel_hints,
             )
             if "verify_image_text" in issues and not glyphs_all and not text_only:
                 # An outlined drawing can have a wholly invisible search
@@ -4989,6 +5039,26 @@ class Reader:
             issues.append("check_viewing_copy")
         caption = mixed_image and bool(tokens & {"FIGURE", "FIG", "APPENDIX", "PLATE"})
         framed = (viewing or caption) and not hits and not status_warnings(sheet_words)
+        if (
+            panel_hints.get("panel")
+            and not (garbled or overprint or quote or "check_status_options" in issues)
+            and not any(v["key"] == "document_type" for v in hits)
+        ):
+            from . import mixed_panels
+
+            try:
+                if mark := mixed_panels.panel_mark(
+                    mixed_panels.layout.read(source, status_panel=True)
+                ):
+                    hits.append(mark)
+            except (ValueError, OSError, RuntimeError, ArithmeticError, AttributeError):
+                issues.append("check_stamp_text")
+        approval = (
+            panel_hints.get("approval")
+            and not (garbled or overprint or quote or "check_status_options" in issues)
+            and not any(v["key"] == "document_type" for v in hits)
+            and {"STATUS", "SCALE", "TENDER", "AMENDMENT"} <= {v.token for v in sheet_words}
+        )
         status_cell = next(
             (
                 h
@@ -5071,6 +5141,7 @@ class Reader:
                 or serial
                 or repeated
                 or verify_stamp
+                or approval
                 or framed
                 or figure_caption
             )
@@ -5096,6 +5167,21 @@ class Reader:
                 else:
                     extra, warnings = [], []
                     try:
+                        if approval or panel_hints.get("column"):
+                            from . import mixed_panels
+
+                            def panel_ocr(box, edge):
+                                return tess_words(api, region(source, box, edge), box)
+
+                            if approval:
+                                if signed := mixed_panels.dated(
+                                    source, api, panel_ocr, _check_dated_stamp
+                                ):
+                                    extra.append(signed)
+                            elif not (hits or sheet_words or raster or garbled or overprint):
+                                extra.extend(
+                                    mixed_panels.read_column(panel_hints["column"], panel_ocr)
+                                )
                         if searchable:
                             from . import microfilm
 
@@ -5295,6 +5381,11 @@ class Reader:
                                 mark["label"] = "Record stamp in reproduced drawing"
                                 extra.append(mark)
                                 warnings.append("check_reproduced_record")
+                        elif (approval or panel_hints.get("column")) and any(
+                            h["key"] == "document_type" for h in extra
+                        ):
+                            # A complete issue panel has already passed its conflict checks.
+                            pass
                         elif extra:
                             marks, flags = scan_stamp(source, api)
                             warnings.extend(flags)
@@ -5377,7 +5468,7 @@ class Reader:
                             if allow_ocr and not extra:
                                 extra, further = scan(source, api, hints, scan_units)
                                 warnings.extend(further)
-                        elif verify_stamp and not (allow_ocr or mixed_title):
+                        elif (verify_stamp or approval) and not (allow_ocr or mixed_title):
                             extra, warnings = [], []
                         elif framed and not allow_ocr:
                             extra, warnings = [], []

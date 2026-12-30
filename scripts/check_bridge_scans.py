@@ -58,7 +58,13 @@ def reader_hash():
 
     folder = Path(assurance.__file__).parent
     result = hashlib.sha256()
-    for path in sorted(folder.glob("*.py")):
+    paths = sorted(folder.glob("*.py"))
+    # Opening measurements also use the shared, native-only layout reader.
+    if (folder / "road_sections.py").is_file():
+        paths.extend(
+            folder.parent / name for name in ("_bridge_layout.py", "printed_dimensions.py")
+        )
+    for path in paths:
         result.update(path.name.encode() + b"\0")
         result.update(hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).digest())
     return result.hexdigest()

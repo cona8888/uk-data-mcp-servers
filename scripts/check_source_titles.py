@@ -69,7 +69,7 @@ TRIAL_HASHES = {
 }
 
 
-def reader(*, archived=False):
+def reader(*, archived=False, grid=False):
     hashes = {
         module.__name__: sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
         for module in (
@@ -83,7 +83,20 @@ def reader(*, archived=False):
             title_block,
         )
     }
-    # Saved title and dimension studies predate the labelled grid reader.
+    # Reconstruct only the recorded, sealed versions for saved receipts.
+    if archived or grid:
+        hashes[component_grid.__name__] = (
+            "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339"
+        )
+        hashes[recognition.__name__] = (
+            "595d0349b6b3d2da8cb23693cffae4d5a5b818bb8910358bb9cfd6fbd674a1a7"
+        )
+        hashes[sheet_reference.__name__] = (
+            "0af34620f502f2c933f000fa2f3b010dd89bc74e2b1d53303459b7064201cfb6"
+        )
+        hashes[title_review.__name__] = (
+            "bc6415599c4e8b3d5a1810e1d16d4f00c6354eee10908648f8ced22713cfdc60"
+        )
     if archived:
         hashes[title_review.__name__] = (
             "83223542ccb6fab2d1100fb60dafea101999137c8171c4195efbcbf0050c5864"
@@ -214,8 +227,10 @@ def m5_review(source=study.STUDY):
     return review["pages"]
 
 
-def verify(record, *, earlier=False, updated=False, cases=CASES, review=False, live=False):
-    expected = reader(archived=not live) if updated else EARLIER if earlier else RESERVED
+def verify(
+    record, *, earlier=False, updated=False, cases=CASES, review=False, live=False, grid=False
+):
+    expected = reader(archived=not live, grid=grid) if updated else EARLIER if earlier else RESERVED
     require(
         not (earlier and (updated or cases != CASES))
         and (updated or not live)
@@ -276,7 +291,7 @@ def grid_records(*, source=study.STUDY):
         record = records[name] = {**group, "reader": data["reader"]}
         cases = PUBLISHED[name][1]
         require(
-            verify(record, updated=True, live=True, cases=cases) == group["summary"],
+            verify(record, updated=True, live=True, grid=True, cases=cases) == group["summary"],
             "Changed grid scores",
         )
         earlier = checked_record(name, source=source)
@@ -309,7 +324,7 @@ def trial_records(name, *, source=study.STUDY):
         raw = (source / f"{name}-numbers{suffix}.json").read_bytes().replace(b"\r\n", b"\n")
         require(sha(raw) == digest, "Changed title trial")
         record = json.loads(raw)
-        summary = verify(record, updated=True, live=not suffix, cases=cases)
+        summary = verify(record, updated=True, live=not suffix, grid=not suffix, cases=cases)
         require(summary == record["summary"], "Changed title scores")
         results.append(record)
     return tuple(results)

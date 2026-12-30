@@ -446,6 +446,31 @@ def _section_pair(queue, bounds, rotation, transform, aspect, heads):
         return Rule(a, b, y, leader)
 
 
+def _outside_heads(shapes, aspect):
+    """Short shaft with an inward arrow and an extension beyond each end."""
+    if len(shapes) != 5 or not all(shapes) or any(len(q) != 2 for q in shapes[:3]):
+        return
+    front, back = sorted(shapes[-2:], key=lambda q: sum(p[0] for p in q))
+    left, right = _arrow(front, 1, aspect), _arrow(back, -1, aspect)
+    if not left or not right or abs(left[2] - right[2]) > 0.16:
+        return
+    lo, hi, axis = left[1], right[1], left[2]
+    if not 1.5 < hi - lo < 45 or abs(left[3] - right[3]) > 0.15 * left[3]:
+        return
+    if any(abs(y - axis) > 0.15 for pair in shapes[:3] for _, y in pair):
+        return
+    a, b = sorted(x for x, _ in shapes[2])
+    first, last = sorted(sorted(x for x, _ in pair) for pair in shapes[:2])
+    if (
+        abs(a - lo) <= 0.18
+        and abs(b - hi) <= 0.18
+        and abs(first[1] - left[0]) <= 0.2
+        and abs(last[0] - right[0]) <= 0.2
+        and all(0.5 < end - start <= 2 * left[3] for start, end in (first, last))
+    ):
+        return lo, hi, axis, []
+
+
 def _rules(
     page,
     transform,
@@ -455,6 +480,7 @@ def _rules(
     *,
     horizontal_only=False,
     bedding=None,
+    short_vertical=False,
 ):
     # Read a short sequence in PDF paint order, using only direct page
     # objects. Nested forms have additional transforms. The cheap segment
@@ -571,6 +597,8 @@ def _rules(
                 data = _match(shafts, shapes[-2:], wide / high if vertical else high / wide)
                 if data:
                     break
+            if not data and vertical and short_vertical:
+                data = _outside_heads(shapes, wide / high)
             if data:
                 yield vertical, data
                 break
