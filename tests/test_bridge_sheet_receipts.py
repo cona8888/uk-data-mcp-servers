@@ -8,6 +8,26 @@ import pytest
 from scripts import compare_bridge_sheets as report
 
 
+def test_initial_highway_evaluation_stays_separate_from_retests():
+    results = report.compute("unseen")
+    panels = results["comparisons"]["corridors"]
+    highways = panels["highways"]
+    assert (highways["sheets"], highways["targets"]) == (102, 176)
+    assert [v["dimensions"] for v in highways["observations"]] == [
+        {"correct": 86, "unresolved": 90},
+        {"correct": 128, "unresolved": 48},
+    ]
+    assert highways["drawing_id"]["lost"] == 3
+    assert highways["pair"]["after"] == 38
+    assert highways["as_built"]["eligible"] == 0
+    assert panels["other_status"]["as_built"]["eligible"] == 3
+    for checks in results["exclusions"].values():
+        assert checks == {
+            "compound": {"positions": 6, "flagged": []},
+            "invisible": {"positions": 1, "flagged": []},
+        }
+
+
 def test_rebuild_first_pass():
     data = report.trials()
     assert data["first_77"]["targets"] == 592

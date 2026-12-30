@@ -52,6 +52,11 @@ VERSIONS = {
         "reader_commit": u.u.SPANS,
         "reader_sha256": u.u.SPANS_READER,
     },
+    "corridors": {
+        **film.MICROFILM,
+        "reader_commit": u.u.CORRIDORS,
+        "reader_sha256": u.u.CORRIDORS_READER,
+    },
 }
 STUDY = c.EVIDENCE / "bridge-sheets"
 MAX_JSON = 12 * 1024 * 1024
@@ -362,6 +367,42 @@ def additional(folders):
     )
 
 
+def exclusion_checks(rows, targets):
+    """Count plausible matches at excluded positions, separately from positive labels."""
+    totals = {}
+    for name, ref in targets.items():
+        for exclusion in ref.get("exclusions", []):
+            reason = exclusion["reason"]
+            require(reason in {"compound", "invisible"}, "Unexpected exclusion")
+            bucket = totals.setdefault(reason, {"positions": 0, "flagged": []})
+            bucket["positions"] += 1
+            for i, reading in enumerate(rows[name]["readings"]):
+                if scan.contains(reading["bbox"], exclusion["centre"]):
+                    bucket["flagged"].append([name, i])
+    return totals
+
+
+def evaluation(folders):
+    """First comparison on the fresh highway series and separate UK status controls."""
+    cases = sheets.EVALUATION
+    result = field_comparison(
+        folders,
+        cases,
+        {
+            "highways": ["locknorth", "lockeast"],
+            "a66": ["locknorth"],
+            "a12": ["lockeast"],
+            "other_status": ["lockstatus"],
+        },
+    )
+    targets = sheets.manifest("locknorth")["targets"]
+    result["exclusions"] = {
+        side: exclusion_checks(sheet_sets(folder, side, ("locknorth",))["locknorth"], targets)
+        for side, folder in folders.items()
+    }
+    return result
+
+
 def selected_by_mode(panels, cases):
     return {
         name: rows
@@ -446,7 +487,12 @@ def groups(side, scope):
         cases = inventory(side)
         earlier = {s for s in cases if s.endswith("-" + side)}
         return {"earlier": earlier, "main": cases - earlier, "review": {"review"}}
-    panels = {"follow": sheets.FOLLOW_UP, "transfer": sheets.TRANSFER, "extra": sheets.EXTRA}
+    panels = {
+        "follow": sheets.FOLLOW_UP,
+        "transfer": sheets.TRANSFER,
+        "extra": sheets.EXTRA,
+        "evaluation": sheets.EVALUATION,
+    }
     if scope in panels:
         return {scope: {*panels[scope], "review"}}
     require(scope == "trials", "Unexpected study")
@@ -517,6 +563,7 @@ def run(source, name, scope, sides, evaluate, *, folders=None):
 
 
 FINAL_PAIR = ("microfilm", "spans")
+CORRIDOR_PAIR = ("microfilm", "corridors")
 RETESTS = ("microfilm", "profiles", "elevations", "spans")
 # The reader order also determines the CLI directory order.
 STUDIES = {
@@ -528,6 +575,12 @@ STUDIES = {
     "benchmark": ("benchmark", FINAL_PAIR, benchmark),
     "benchmark-sections": ("benchmark", ("microfilm", "sections"), benchmark),
     "benchmark-profiles": ("benchmark", ("microfilm", "profiles"), benchmark),
+    "retests-corridors": ("trials", CORRIDOR_PAIR, field_retests),
+    "follow-corridors": ("follow", CORRIDOR_PAIR, follow_up),
+    "transfer-corridors": ("transfer", CORRIDOR_PAIR, transfer),
+    "extra-corridors": ("extra", CORRIDOR_PAIR, additional),
+    "benchmark-corridors": ("benchmark", CORRIDOR_PAIR, benchmark),
+    "unseen": ("evaluation", CORRIDOR_PAIR, evaluation),
 }
 
 

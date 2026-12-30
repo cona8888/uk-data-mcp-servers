@@ -7,6 +7,7 @@ include docs/validation/groundwork-scan-and-dimension-reliability-2026-12-26.pdf
 include docs/validation/groundwork-bridge-reliability-2026-12-27.pdf
 include docs/images/bridge-dimensions.png
 recursive-include docs *.md *.json
+recursive-include docs/validation/bridge-sheets *.json.gz
 recursive-include examples *.py *.json
 recursive-include scripts *.py
 recursive-include tests *.py *.cjs
