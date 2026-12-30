@@ -4367,6 +4367,27 @@ def _dimensions(
             if q["kind"] == "width" and q["method"] == "layout" and q.get("label_bbox")
         }
         tokens = {w.token for w in words}
+        # A page can show two separate road sections. Only a complete
+        # set of individually captioned metre values may use this allowance.
+        if (
+            {"TYPICAL", "CROSS", "SECTION"} <= tokens
+            and len(
+                {
+                    tuple(v["bbox"])
+                    for v in results
+                    if v["kind"] == "width"
+                    and v["method"] == "layout"
+                    and v["unit_basis"] == "sheet_note"
+                    and v["printed_unit"] == "m"
+                    and v.get("label_bbox")
+                    and v["label"].startswith("Lane ")
+                    and v["label"].endswith(" width")
+                }
+            )
+            >= 8
+            and len(width_boxes) > limit
+        ):
+            limit = dim.MAX_SECTION_FIGURES
         metric_lines = {
             tuple(v["line_bbox"])
             for v in results
@@ -5122,10 +5143,21 @@ class Reader:
             )
             else None
         )
+        # On a two-line highway grid the captions can be searchable
+        # while every value is made of strokes. Never supply a value
+        # from the project title, a map inset or the adjacent sheet.
+        ruled = (
+            not hits
+            and not (overprint or garbled or quote or embedded or adjusted)
+            and not {"check_status_options", "check_drawing_references"}.intersection(issues)
+            and {"PIN", "ORIGINATOR", "VOLUME", "TYPE", "LOCATION", "ROLE", "REV"}
+            <= {w.token for w in sheet_words if w.left > 840 and w.cy > 900}
+        )
         if (
             not text_only
             and (
                 allow_ocr
+                or ruled
                 or bilingual
                 or component
                 or outlined_cells
@@ -5167,6 +5199,29 @@ class Reader:
                 else:
                     extra, warnings = [], []
                     try:
+                        if (
+                            (ruled or (allow_ocr and not sheet_words))
+                            and not (
+                                hits or embedded or adjusted or quote or panel_hints.get("column")
+                            )
+                            and isinstance(api, _OCRSession)
+                        ):
+                            from . import ruled_identifier as grid_id
+
+                            try:
+                                parts = grid_id.read(
+                                    region(source, grid_id.AREA, grid_id.EDGE),
+                                    lambda *args: tess_words(api, *args),
+                                )
+                                if parts and not any(
+                                    _struck_serial(source, cell, 0) for cell in parts
+                                ):
+                                    extra.extend({**cell, "pass": "detail"} for cell in parts)
+                            except _TimeLimit:
+                                raise
+                            except (ValueError, OSError, RuntimeError, ArithmeticError):
+                                # Fall back to the ordinary bounded footer search.
+                                pass
                         if approval or panel_hints.get("column"):
                             from . import mixed_panels
 
@@ -5730,6 +5785,32 @@ class Reader:
                 )
             else:
                 title_sizes = []
+                if (
+                    "verify_image_text" in issues
+                    and not (raster or garbled or adjusted or overprint or turn or quote)
+                    and not self.out_of_time()
+                    and (api is not None or self.remaining)
+                ):
+                    from . import overbridge_views
+
+                    def view_engine():
+                        nonlocal api, ocr
+                        if api is None:
+                            self.remaining -= 1
+                            api = self.engine()
+                            ocr = self.version
+                        return api
+
+                    try:
+                        title_sizes.extend(
+                            overbridge_views.read(source, separate_rows, view_engine)
+                        )
+                        if any(d["method"] == "ocr" for d in title_sizes):
+                            issues.append("check_outline_evidence")
+                    except _TimeLimit:
+                        issues.append("ocr_detail_limit")
+                    except (ImportError, OSError, RuntimeError, ValueError, AttributeError):
+                        issues.append("check_dimension_unreadable")
                 if (
                     profile_bands
                     and not (raster or garbled or adjusted or overprint or turn or quote)

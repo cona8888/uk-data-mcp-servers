@@ -501,6 +501,12 @@ The stamp helps a reviewer find a record. It cannot establish the
 current issue, the built geometry or a safe working clearance. Inspect
 the higher quality original and verify the issue with the asset owner.
 
+The [original kerb detail on page 227](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010059-000672-Environmental%20Statement%20Appendix%2011.2%20-%20Ground%20Investigation%20Report%20Part%20A.pdf#page=227)
+illustrates a scoring limit. The reader returned a height of 175 mm,
+which agrees with the ink. The reference point at (405, 226) is four
+thousandths of a page width left of the returned box. The agreed margin
+is three. The location score still counts this as a miss.
+
 ## A further check of the PDF title tool
 
 On [28 further drawings](bridge-sheets/source-titles-further.json) the
@@ -644,6 +650,16 @@ selected M5 dimensions still had no match, and the standard reader did
 not return a correct M5 title pair. The four net title gains in the
 35-sheet test were on the A1. The dropped rail readings and the M54
 processing limits remain in these results.
+
+On the [earlier 92 National Highways sheets](bridge-sheets/prospective-openings.json)
+the opening reader recovered 91 correct drawing number and revision
+pairs, with one withheld and none wrong. The first trial returned 84
+correct and six wrong. All 71 profile titles matched on replay, including
+the seven TIFFs. Seven sheets still reported a time limit. No as-built
+stamp was reported on these 92 negative examples. The opening reader
+located 10 of 13 selected dimensions, up from eight on the first trial
+and zero before development. The three misses were an A66 minimum
+headroom and two measurements beside an A19 parapet.
 
 ## Scope
 

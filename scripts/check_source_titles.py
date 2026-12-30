@@ -69,7 +69,7 @@ TRIAL_HASHES = {
 }
 
 
-def reader(*, archived=False, grid=False):
+def reader(*, archived=False, grid=False, opening=False):
     hashes = {
         module.__name__: sha(Path(module.__file__).read_bytes().replace(b"\r\n", b"\n"))
         for module in (
@@ -84,6 +84,13 @@ def reader(*, archived=False, grid=False):
         )
     }
     # Reconstruct only the recorded, sealed versions for saved receipts.
+    if opening:
+        hashes[recognition.__name__] = (
+            "17b9978d078a5b36e89a085b2911c283d9d7a0a0b97bcd4c5ffe659f2d3dcc37"
+        )
+        hashes[sheet_reference.__name__] = (
+            "d05e038991bbc2f4cd97568751b68027280ae04e44fa46a6efd912b5356a198a"
+        )
     if archived or grid:
         hashes[component_grid.__name__] = (
             "6a5df5fb855b9bc624bfe925adde6ecfaaebb8dfdccd798399065eb597baf339"
@@ -228,9 +235,23 @@ def m5_review(source=study.STUDY):
 
 
 def verify(
-    record, *, earlier=False, updated=False, cases=CASES, review=False, live=False, grid=False
+    record,
+    *,
+    earlier=False,
+    updated=False,
+    cases=CASES,
+    review=False,
+    live=False,
+    grid=False,
+    opening=False,
 ):
-    expected = reader(archived=not live, grid=grid) if updated else EARLIER if earlier else RESERVED
+    expected = (
+        reader(archived=not live, grid=grid, opening=opening)
+        if updated
+        else EARLIER
+        if earlier
+        else RESERVED
+    )
     require(
         not (earlier and (updated or cases != CASES))
         and (updated or not live)
@@ -350,7 +371,14 @@ def paired_records(*, source=study.STUDY):
         ("revised", (*earlier, *sheets.OPENING_TRIAL)),
     ):
         record = data[name]
-        summary = verify(record, updated=True, live=True, grid=name == "grid", cases=cases)
+        summary = verify(
+            record,
+            updated=True,
+            live=True,
+            grid=name == "grid",
+            opening=name == "revised",
+            cases=cases,
+        )
         require(summary == record["summary"], "Paired title scores differ")
     earlier.update(data["grid"]["sets"])
     records = {

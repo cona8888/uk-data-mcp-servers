@@ -70,7 +70,7 @@ class Layer:
         return True
 
 
-def read(page, *, status_panel=False):
+def read(page, *, status_panel=False, tunnel_section=False):
     """Block hidden glyphs and limit work on maps and dense CAD sheets.
 
     The optional right-hand strip is for status checks only. Its results
@@ -81,12 +81,20 @@ def read(page, *, status_panel=False):
     width, height = page.get_size()
     if not 0.3 < width / height < 4:
         return None
+    # A separate inset map on a tunnel cross section can have more
+    # rotated street labels than there are letters in the section.
+    # Retain all those locations. Do not drop the map or its unit notes.
+    if status_panel and tunnel_section:
+        raise ValueError("A partial page cannot support dimensions")
+    max_suspects, max_letters, max_words = (
+        (14000, 32000, 5000) if tunnel_section else (5000, 16000, 3000)
+    )
     bounds, rotation = page.get_bbox(), page.get_rotation()
     letters = {0: [], 90: [], 180: [], 270: []}
     suspects, shaded, hidden = [], [], []
     with closing(page.get_textpage()) as text:
         count = text.count_chars()
-        if not 0 <= count <= MAX_GLYPHS:
+        if not 0 <= count <= (min(42000, MAX_GLYPHS) if tunnel_section else MAX_GLYPHS):
             return None
         colours = [ctypes.c_uint() for _ in range(4)]
         for i in range(count):
@@ -128,7 +136,7 @@ def read(page, *, status_panel=False):
                 if colours[3].value < 255:
                     shaded.append(word)
                 letters[turn].append(displayed(word, (-turn) % 360))
-            if len(suspects) > 5000 or sum(map(len, letters.values())) > 16000:
+            if len(suspects) > max_suspects or sum(map(len, letters.values())) > max_letters:
                 return None
     # A page can be stored or displayed sideways. Use an unambiguous
     # dominant text direction. A few vertical dimensions cannot rotate
@@ -150,6 +158,6 @@ def read(page, *, status_panel=False):
         suspects.extend(displayed(w, relative) for w in _overlaps(glyphs))
         aspect = width / height if turn in (90, 270) else height / width
         words[relative] = tb.words_from_glyphs(glyphs, aspect)
-    if len(suspects) > 5000 or sum(map(len, words.values())) > 3000:
+    if len(suspects) > max_suspects or sum(map(len, words.values())) > max_words:
         return None
     return Layer(words, suspects, shaded, hidden, orientation)

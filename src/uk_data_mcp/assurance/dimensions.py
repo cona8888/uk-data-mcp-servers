@@ -2196,6 +2196,15 @@ def inline_figures(words, image):
         if remaining < 0:
             return
         # A note or dimension range on the same line is not isolated.
+        # On location plans a spot level can sit on the continuation
+        # rule just above the inset caption. It is not a length.
+        if any(
+            v.token in {"CONTINUED", "CONTINUATION", "INSET", "MATCHLINE"}
+            and abs(v.cy - fig.cy) < 2.2 * fig.height
+            and abs(v.cx - fig.cx) < 5.5 * fig.height
+            for v in words
+        ):
+            continue
         if any(
             v is not fig
             and abs(v.cy - fig.cy) < 0.75 * fig.height

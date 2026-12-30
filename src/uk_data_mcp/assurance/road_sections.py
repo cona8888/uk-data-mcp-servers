@@ -74,13 +74,13 @@ def _missing(font, code):
     )
 
 
-def _check_digits(page, layer, transform):
+def _check_digits(page, layer, transform, *, limit=16000, max_suspects=5000):
     from pypdfium2 import raw
 
     bounds, rotation = page.get_bbox(), page.get_rotation()
     missing = {}
     with closing(page.get_textpage()) as text:
-        if not 0 <= text.count_chars() <= 16000:
+        if not 0 <= text.count_chars() <= limit:
             return False
         for i in range(text.count_chars()):
             code = raw.FPDFText_GetUnicode(text, i)
@@ -101,7 +101,7 @@ def _check_digits(page, layer, transform):
                 layer.suspects.append(
                     Word("?", cell.cx - 0.2, cell.cy - 0.2, cell.cx + 0.2, cell.cy + 0.2)
                 )
-                if len(layer.suspects) > 5000:
+                if len(layer.suspects) > max_suspects:
                     return False
     return True
 
@@ -920,9 +920,15 @@ def _additional(layer, existing, note, issues):
 
 def read(page, words, existing, note, transform, restore, issues):
     """Run only on selected native sheets, within the page worker's limits."""
-    if not 24 <= len(words) <= 1200:
+    if not 24 <= len(words) <= 2400:
         return []
+    from . import section_details
+
     keys = {w.token for w in words}
+    detail = section_details.pattern(keys, note)
+    tunnel = detail == "bores"
+    if len(words) > 1200 and not tunnel:
+        return []
     metric = _GENERAL <= keys and bool({"SECTION", "ABUTMENT"} & keys) and not note
     # A rotated headroom note or carriageway name can be absent from
     # the horizontal words. Check those views in the complete layer.
@@ -931,11 +937,23 @@ def read(page, words, existing, note, transform, restore, issues):
         or {"BRIDGE", "CROSS", "ELEVATION"} <= keys
         or {"SPAN", "LANE", "VERGE", "ELEVATION"} <= keys
     )
-    if not (metric or section or _STRIP <= keys or (_RAIL <= keys and existing)):
+    if not (detail or metric or section or _STRIP <= keys or (_RAIL <= keys and existing)):
         return []
-    layer = layout.read(page)
-    if not layer or layer.orientation or not _check_digits(page, layer, transform):
+    layer = layout.read(page, tunnel_section=tunnel)
+    if (
+        not layer
+        or layer.orientation
+        or not _check_digits(
+            page,
+            layer,
+            transform,
+            limit=42000 if tunnel else 20000 if detail == "lanes" else 16000,
+            max_suspects=14000 if tunnel else 5000,
+        )
+    ):
         return []
+    if tunnel:
+        return section_details.read(layer, page, transform, note, existing)
     extra = []
     arrows = (
         list(dimension_lines._rules(page, transform, sections=extra, short_vertical=True))
@@ -946,6 +964,8 @@ def read(page, words, existing, note, transform, restore, issues):
     if not metric:
         tokens = tokens - {"CHAINAGES"}
     readings = [v for v in _candidates(layer, tokens, arrows, extra, existing, restore) if v]
+    if detail:
+        readings.extend(section_details.read(layer, page, transform, note, [*existing, *readings]))
     if (
         section
         and not metric

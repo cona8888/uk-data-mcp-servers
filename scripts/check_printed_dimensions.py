@@ -315,6 +315,9 @@ def verify(record, panels=DEVELOPMENT, *, source=study.STUDY, saved=False):
         archived=saved and panels not in TRIALS.values(), grid=saved and panels in TRIALS.values()
     )
     if saved:
+        stamp["uk_data_mcp.assurance.dimensions"] = (
+            "f870e9d041a4e95f4ba1056172ba3e2e4dc5bccdebb2ae4797c396d9cc173a27"
+        )
         stamp["uk_data_mcp._bridge_layout"] = (
             "ffebbd6a5f911dee278cac250b156c44e266ef5f7c065d4810583aba8c8a569a"
         )

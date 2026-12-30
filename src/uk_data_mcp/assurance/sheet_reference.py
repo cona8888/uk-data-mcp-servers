@@ -903,6 +903,78 @@ def section_reference(words):
     )
 
 
+def _centred_table(tail):
+    """Seven values above their headings with a separate issue column."""
+    origins = [w for w in tail if w.token == "ORIGINATOR"]
+    if len(origins) != 1:
+        return []
+    origin = origins[0]
+    h = origin.height
+    if not 2 < h < 9:
+        return []
+
+    def row(offset):
+        return sorted(
+            (
+                w
+                for w in tail
+                if -13 < (w.cx - origin.cx) / h < 21 and abs((w.cy - origin.cy) / h - offset) < 0.68
+            ),
+            key=lambda w: w.cx,
+        )
+
+    headers = row(-3.65)
+    fields = row(0)
+    middle = row(4.4)
+    foot = row(8.5)
+    if any(
+        [w.token for w in line] != expected.split()
+        for line, expected in (
+            (headers, "DRAWING NUMBER PCF STAGE"),
+            (fields, "PROJECT ORIGINATOR VOLUME SCHEME"),
+            (middle, "LOCATION REVISION"),
+            (foot, "TYPE ROLE NUMBER"),
+        )
+    ):
+        return []
+    upper, centre, lower = row(-1.7), row(2.25), row(6.84)
+    if len(upper) != 4 or len(centre) != 2 or len(lower) != 4:
+        return []
+    values = [*upper[:3], centre[0], *lower[:3]]
+    code = join(values, "-")
+    issue = lower[-1]
+    if (
+        not re.fullmatch(
+            r"[A-Z]{1,4}\d{5,8}-[A-Z]{2,5}-[A-Z0-9]{2,6}-[A-Z0-9]+(?:_[A-Z0-9]+){1,4}-[A-Z]{2}-[A-Z]{1,2}-\d{4,7}",
+            code.text,
+        )
+        or not re.fullmatch(r"[A-Z]\d{2}", issue.text)
+        or not re.fullmatch(r"PCF\d+", upper[-1].text)
+        or not re.fullmatch(r"\d+", centre[-1].text)
+        or any(
+            abs(a.cx - b.cx) > 0.37 * h
+            for a, b in zip(
+                [*fields[:3], middle[0], *foot, middle[1]], [*values, issue], strict=True
+            )
+        )
+        or any(not 1.31 < w.height / h < 2.3 for w in [*values, issue])
+        or any(abs(q.cx - fields[-1].cx) > 0.37 * h for q in (upper[-1], centre[-1], issue))
+        or len(
+            [
+                w
+                for w in tail
+                if headers[0].top <= w.cy <= foot[0].bottom and -13 < (w.cx - origin.cx) / h < 21
+            ]
+        )
+        != 23
+    ):
+        return []
+    return [
+        hit("drawing_id", code, "Drawing number (components)", "layout"),
+        hit("revision", issue, "Revision", "layout"),
+    ]
+
+
 def missing_fields(words, glyphs, aspect, hits):
     """Never overrule an existing number or a conflicting issue."""
     if any(v["key"] == "drawing_id" for v in hits):
@@ -916,6 +988,8 @@ def missing_fields(words, glyphs, aspect, hits):
         options.extend(section_reference(tail) or [])
     if {"DRAWING", "NUMBER", "ORIGINATOR", "VOLUME", "REVISION"} <= tokens:
         options.extend(_native_tables(tail))
+        if not options and {"SCHEME", "LOCATION", "PCF", "STAGE"} <= tokens:
+            options.extend(_centred_table(tail))
     if tokens & {"RHIF", "MODEL"}:
         options.extend(_other_tables(tail))
     if {"IDENTIFIER", "PROJECT", "ZONE", "LEVEL", "REVISION"} <= tokens:
