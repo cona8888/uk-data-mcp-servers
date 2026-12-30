@@ -50,6 +50,9 @@ HOSTS = {
     "lockeast": {SOURCE},
     "locknorth": {SOURCE},
     "lockstatus": {"foi.tfl.gov.uk", "gloucester.gov.uk", "planning.redcar-cleveland.gov.uk"},
+    "lockthames": {SOURCE},
+    "lockroutes": {SOURCE},
+    "locknewark": {SOURCE},
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -85,6 +88,9 @@ LOCKS = {
     "lockeast": "d109179f851777f71076b9f363f70a869d400b73511f5672044b0b4532f62c17",
     "locknorth": "62278a2ef829924a93ae3ac081d41350d096695096e109a500c9b51e5bd30318",
     "lockstatus": "3705292d28d3496b800f6d1b9b4423bfb9f919d97d67ed9f96616ad8d3816741",
+    "lockthames": "dd91fd319b746169f1f3a3896ee51800a9702de52f56a03d4135ab952fe327e4",
+    "lockroutes": "d32f687f8ef22bbc815d40f825e2817f2316642c03b9e9b53b0fafd1fabb1c10",
+    "locknewark": "2289b50b4bdeb75b6f3aaec9daa3a6163a1b7aa7a8d1ce289510952121c8eb98",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -121,7 +127,12 @@ EVALUATION = (
     "locknorth",
     "lockeast",
 )
-RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION)
+SUPPLEMENTAL = (
+    "locknewark",
+    "lockroutes",
+    "lockthames",
+)
+RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION, *SUPPLEMENTAL)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -159,7 +170,7 @@ def copies(case):
 
 def reference(case):
     require(case in LOCKS, "Unknown sheet set")
-    date = "2026-12-30" if case in EVALUATION else "2026-12-29"
+    date = "2026-12-30" if case in (*EVALUATION, *SUPPLEMENTAL) else "2026-12-29"
     return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"
 
 

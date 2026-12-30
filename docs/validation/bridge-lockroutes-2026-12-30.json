@@ -1,0 +1,1359 @@
+{
+  "files": {
+    "locked210x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001837-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%200102%20M6%20Junction%2040%20to%20Kemplay%20Bank%20%28Rev%202%29.pdf",
+      "bytes": 18843555,
+      "total": 6,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "kind": "drawing",
+      "sha256": "b98a6dea84fe01d6e968f4e66f13ddb24e130003a927a3cae764fdc9810f7b5c",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x1": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001838-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2003%20Penrith%20to%20Temple%20Sowerby%20%28Rev%202%29.pdf",
+      "bytes": 8699227,
+      "total": 5,
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "drawing",
+      "sha256": "97154010c90392215e4d741e3841dc4de264d00e01a0066972b30e66e57cb513",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x2": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001839-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%200405%20Temple%20Sowerby%20to%20Appleby%20%28Rev%202%29.pdf",
+      "bytes": 8493240,
+      "total": 10,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "drawing",
+      "sha256": "a54e04db87d6c79f6f69fa56a2ab513cd44ea16a5951cffd819fb65ed07639cd",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x3": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001840-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2006%20Appleby%20to%20Brough%20%28Rev%202%29.pdf",
+      "bytes": 10782290,
+      "total": 8,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kind": "drawing",
+      "sha256": "65b0e89c8a179ed3e92c5eb445d0f818acc01446c84f59b433b4891bf3cb3c46",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x4": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-001842-NH-EX-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2009%20Stephen%20Bank%20to%20Carkin%20Moor%20%28Rev2%29.pdf",
+      "bytes": 11893494,
+      "total": 9,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "95bc4e8bc7a435e5779f197fd36f7e675095b3f607917c214a8025b5e3313d6b",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x5": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-000526-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2008%20Cross%20Lanes%20to%20Rokeby.pdf",
+      "bytes": 5936137,
+      "total": 9,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "drawing",
+      "sha256": "00fc24c2860b4e27cea4c71f25b913ee3d625f08b44526e9c9eaa15c22c4d4f2",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked210x6": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010062-000537-5.18%20Engineering%20Section%20Drawings%20Cross%20-%20Sections%20Scheme%2011%20A1%28M%29%20Junction%2053%20Scotch%20Corner.pdf",
+      "bytes": 1818698,
+      "total": 4,
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "kind": "drawing",
+      "sha256": "90abab162654fc0a6efd9e35dbc044ca56a755dd4d250f07c08b46333cc5217e",
+      "text_layer": true,
+      "group": "a66sections",
+      "known_project": true
+    },
+    "locked11x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005649-National%20Highways%20-%20Other-%202.13%20Structures%20Plans%20Volume%20A%20%28key%20plan%20and%20sheets%201%20to%2011%29_v5.0_tracked%20changes.pdf",
+      "bytes": 43377971,
+      "total": 25,
+      "pages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "kind": "drawing",
+      "sha256": "8e314c541c7a173693ba7e39c437f1d75ba47a58cf4e978017b62b3760755233",
+      "text_layer": true,
+      "group": "ltcstructures",
+      "known_project": true
+    },
+    "TR010044-000183": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000183-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_2-10_Engineering_Sections_Part_4.pdf",
+      "bytes": 19220753,
+      "total": 14,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "kind": "drawing",
+      "sha256": "a21940d524425d913221be307e07dd0015b672242d6639312fecdb75427d7a6e",
+      "text_layer": true,
+      "group": "a428plans",
+      "known_project": true
+    },
+    "locked210x7": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-000303-TR010044_A428_Black_Cat_to_Caxton_Gibbet_Improvements_6-2_Environmental_Statement_Figures_Figure_7-16-1_to_7-16-7.pdf",
+      "bytes": 47636256,
+      "total": 7,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "kind": "drawing",
+      "sha256": "c4be8803559c0e92290d8576875978e672bbca6d985b883c25b229fa6589a61c",
+      "text_layer": true,
+      "group": "a428plans",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked210x0@2": {
+      "drawing_id_sha256": "dd5dfec4c4761871b90b041ca3a3b65bc91fd8947c48118d69d62aa617d259c2",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "37c39b4a400a55c754f27676f1b32dcb276c586c1aa9ae92822c69f6da756b8b",
+      "page_bytes": 6775742,
+      "pdf_sha256": "4728135e1ec20c80393705563b67a028e739ac7a90d5309beceab0c78a72a05c",
+      "review_input": "mono",
+      "sheet_sha256": "31dfc46b435c927a1055f1649714df183a1ba06e1a8d4591b220943c686433d0"
+    },
+    "locked210x0@3": {
+      "drawing_id_sha256": "a407236e6d02b8a1f64dfec5d1989d5c5e5125cbb63890d373bcee958edb337b",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5eadbad7df646d7a873c7bfbcbf9bd1fafcef0d1943690e5c7767377b8b6a58f",
+      "page_bytes": 4751292,
+      "pdf_sha256": "80bd3233d6b78b4f52a31072fb789f727a9fbd9e19dcc88bf00a97380d2121ca",
+      "review_input": "mono",
+      "sheet_sha256": "8a9f491d034800e200577c0f29e8d102a7556543e4804371596982ba2673a6e0"
+    },
+    "locked210x0@4": {
+      "drawing_id_sha256": "33e117558862a308d56359a3163bc7874a4fe1200b1099dcc473943d3650f3ef",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "747d021d048751657d15aa7b6b05eab22e4665285f51d630e5b746c93ba8e276",
+      "page_bytes": 4786225,
+      "pdf_sha256": "7bffd34b793e4f1906b80160715e40417ae32bf5a998cb44605eae7da68c587e",
+      "review_input": "mono",
+      "sheet_sha256": "d31effff118f90670e674dfaeacdba2f70d54027b74ff37b9c5d9c0be6fd6363"
+    },
+    "locked210x0@5": {
+      "drawing_id_sha256": "12185fc88798216aed4063d9fa560b05a27ea83a797d988261700d41ec70495d",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "caaebd969d4557cefb7d4dbe8b856d2891858cc6fa380a38f650e60b0606ecf7",
+      "sheet_sha256": "43758f9fa27dfeeb1c861e3f19a9d9c7ec68d5cb7b225d0e8c1a393c02cbaa3f"
+    },
+    "locked210x0@6": {
+      "drawing_id_sha256": "2cb463c7cee0d5501c03d8f60049922b8fe8a4f94730c334fdb60fdcdbe06cda",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "46f1874e26cc1223d4d72cc711b15fd5ce1265d13c806e663a9dbfa8eb269795",
+      "sheet_sha256": "adc3f5a2d6dd1f934e13df8081b9a5129e1ad2b3b6799742cd81a65447bbe86d"
+    },
+    "locked210x1@2": {
+      "drawing_id_sha256": "cf52c9e35a04784cb4c45b7a6a674d73402434f6417b3f3aa74771a9c14e1f2c",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b3afcff3b74ea93c848a19a3685b00e5409a3f73b798bd907158b0e214304c62",
+      "sheet_sha256": "fc1b9da7b43fbe352b5528796b7961e39599a302fdb636cc9a27d92b0fd84ab6"
+    },
+    "locked210x1@3": {
+      "drawing_id_sha256": "91b9c2e27d46242c5fdc3b261249a0bb54c7db5df2c353d0fcb536641b59e844",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e77ac33aaedc2b1d43b416b9f6a53185bd9c2a495badf5a844686e2ba8121f54",
+      "sheet_sha256": "7e7cad66574cc28b394d568c6d9ff331a42829c052eb9441888678097b731593"
+    },
+    "locked210x1@4": {
+      "drawing_id_sha256": "45eb05b47604e67029ce2bce408f82f40052debc931e6c4abd8065ea41cf1011",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "103b94f3fdf198ee7bdaf146ded61408d5f54e35d55944719b5a97f3dda004c3",
+      "sheet_sha256": "79969fe461cb18b4493e75df50565f987359b7a8fece2de237967125dccea02a"
+    },
+    "locked210x1@5": {
+      "drawing_id_sha256": "5cb944b64d6a03603d91857815a45f021a8235351cf1b333f220a1a6963eb1f5",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "661d9be39370719d6d474334b0f1f9c6b10912d06f5630a48e843e36ef06cac6",
+      "page_bytes": 4757226,
+      "pdf_sha256": "1b022941bdf957f2d20d4a3d9072b6d3a08001ad12f0cc1e6714ea4b3dbbb08c",
+      "review_input": "mono",
+      "sheet_sha256": "b71a2cf5d9aa93c4d5209873a76b70cc03740656152355d7be3d03be936f060c"
+    },
+    "locked210x2@2": {
+      "drawing_id_sha256": "8ebddd0f8cce8331e2e3c2fd8562115bb1b97bee258bbb3fd155fffa28314bf9",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "146f0f1583d65b965996cabbaf92d03f1dbc49e7837943032e813cba00df769a",
+      "page_bytes": 3395474,
+      "pdf_sha256": "64dfd322abc20db56c575803275e655ab4a16cae49d666c5b520ea3f27acfc34",
+      "review_input": "mono",
+      "sheet_sha256": "b32d28d4589e8d5c42fcc710e00be1d5ca994eafd1b88546a2d4f3494f286a3e"
+    },
+    "locked210x2@3": {
+      "drawing_id_sha256": "6cf4eb850a8d8df7a7db6503f23a567b5a11471630df92f621b7929d0e6699ab",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "340f90558bd0d4375a2c5f72d69ea7b31fea1b84faeba57586e3c901d55c2d82",
+      "sheet_sha256": "7b313550cf7b0a4489c790506365cc7d52ef215f3cd1c87588636fe1e20ef8d0"
+    },
+    "locked210x2@4": {
+      "drawing_id_sha256": "9c6257e89be7ebdc86ea830dca38eabd0440e506fb7c96edb824db3688ee46b0",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "6441929071a8b78e563998062f76c09fd5f3fd157d31d258bef3c7db3c256bb8",
+      "sheet_sha256": "b82c4f6ceeb8aa6737017f496b43b81cc6b6c5a698262fc9923a32341aaba529"
+    },
+    "locked210x2@5": {
+      "drawing_id_sha256": "7c67f6655fea719575c66a87135317ce1fbe88bde21ce30d3fe8355fcaec02c4",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "79014280f2322e9e3cf845cb4a97ac42e65311e673544eda4707c0d410529911",
+      "sheet_sha256": "471cb726ffc358b8d155338da964dabc93247aeb594aa2e15a7a1aa2ea776925"
+    },
+    "locked210x2@6": {
+      "drawing_id_sha256": "f8254d8cf67a3138465bfb52d32bbe550cbf7a3678f6bad2c5e4707e80ec0c4e",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "1553a77c0319fafa2930dc390caf8e07a606fc1f5da3d3c4bb60babf15218589",
+      "sheet_sha256": "2ca71fd3fa86fc1d51084d648024fed03ee6c0ee9a6e7cf6ceb5cf062a208540"
+    },
+    "locked210x2@7": {
+      "drawing_id_sha256": "6fa7cc761aac8fedd37bdf5f2af762005618d0de5d7480ee4d574d9330fabddb",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0ff76a0095d46a884fbf155a3984dba8614d1ecac1f4d2173e542c485afc7356",
+      "sheet_sha256": "505be8a0c641e3c4f54b850bdf0ad267be0603ca61e4ca82be24a6a02edd01c3"
+    },
+    "locked210x2@8": {
+      "drawing_id_sha256": "75fdce5113f7427817165556106f0faa9126aecd3fa7ca4494755b6bed097638",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8be91833286142c2020e19b01d7b510c32eb70b1885dadbe0e79ebab02be84c8",
+      "sheet_sha256": "b59cc6bea5d1a064a0897a563146169d386c253f578111f78248322238d7c5fc"
+    },
+    "locked210x2@9": {
+      "drawing_id_sha256": "b8d670904fb36e46a840062d4b15ccbd7c0c5b5472d7700e2703ef6cbfabcf85",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3e3ac3088749fbc5f5a3a56e568586d767928eb764880972c26e73e619f8ff55",
+      "sheet_sha256": "07c469237f266cacae1188d99a3c5bae10a6a624d0378a54850afd0b3589a41e"
+    },
+    "locked210x2@10": {
+      "drawing_id_sha256": "41883131ac3cce08a3ae1846565d3b0dcea2025451632d8a8719020e41b8d94b",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "facf8836cc4c1b693adaa96a3f4752d10c1c9c52005bafd3987b3db73ab99047",
+      "sheet_sha256": "d390ccdcc42fcb4eaa33147b87c5760fde76fe9396e95da966081555bcacaff5"
+    },
+    "locked210x3@2": {
+      "drawing_id_sha256": "0c51cf1de652854562b9293db8773a19366cc032020860f96ec81bf9b8be2195",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "bf3f5dbe4b71fec3f1843d8ddabd70bfd0f4246924648511ac21d7d7177ca6cf",
+      "sheet_sha256": "ed6b0bf033ba73b94eb46c02e85abbc5deaa260c1bd967f56a0ad216905ae41c"
+    },
+    "locked210x3@3": {
+      "drawing_id_sha256": "018ae24518f24b8e3acb9cb3be488b2e0d8484a6a79baa1027b196bd1a2a5ad2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dd93dff46eef294cdb23a9bce80a186afcae02227d2a448d4411832593b81b14",
+      "sheet_sha256": "bf1eb779ff459d703588afd681914607840e3126f5f055b2406c3454bbd6ad9c"
+    },
+    "locked210x3@4": {
+      "drawing_id_sha256": "cb32b63dc002e6fa9d4bf7c51480d7c96f87eae63e6801879f08d8933e538d73",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "69773432b3a0a74ad7f3cc880a21b4d9ab0d3df43c377005de88c4cfcb2b732d",
+      "sheet_sha256": "30ad93e0fcba0f2700079d719cafb04bc3b7ee11341f59563cad1047af963bd6"
+    },
+    "locked210x3@5": {
+      "drawing_id_sha256": "df24832dfc09b071156b6371aa0816e816d64b9ba8809fbf429ca019b80c8084",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8ed85d866d3f56c91c5a202ab68e03a91e73748fe95eecb525019514dcda0dd0",
+      "sheet_sha256": "88cc11719db56c7cf7fa3a5c68f33cc36d7c0482b2dc39fcf2021aa2508b0215"
+    },
+    "locked210x3@6": {
+      "drawing_id_sha256": "dd9c6a4ed161b2db4d6fb7a443e5fdce82eb77db87d11a807d40e63673ca5adc",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9953d010ed3849c248a024d05aa8ceef3f58ebc1b71e0d406567c789692b79d9",
+      "sheet_sha256": "9ab8286f34feb78c4f8d92b61f18a242cc44aab8f06e25bb62f114745f39ea29"
+    },
+    "locked210x3@7": {
+      "drawing_id_sha256": "5bc281f611ab3de1896d80b301d15940f6c971463549bd58ed14579078ff4670",
+      "revision_sha256": "0dfab5acbae0000ecfc55bf78f6be90842878115c5802d14dd7312bebc9e627a",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8be2e54bb92a3ae506f3b745b64e7ef8b9ca59b0d653d68910e65a20b5491f2c",
+      "sheet_sha256": "114f4f1dbbdbb04a17ab1687f110f7d6c57007bd9ebb1dac15a616df8358f94d"
+    },
+    "locked210x3@8": {
+      "drawing_id_sha256": "f4ae864652f29066cefa7987784c8e73f91c2b229197a4ef04bbd7290f8aefec",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "96a5f51178870cea47b510a41c8b14ecd094759e4cff743fee5d2cee9b80346e",
+      "sheet_sha256": "fb562e7f90c4f6d6cf7649c02a06c359941a713a4b4ef907e5cd759b41be7a42"
+    },
+    "locked210x4@2": {
+      "drawing_id_sha256": "a46a708636155511ed70a7a3db9ddae7390d9aab12d9594f8d436b2befee2f27",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c762722652733b5ce97d5206afaf2ede680a04d3232ccccb1c749ed8c02e66e8",
+      "page_bytes": 4850898,
+      "pdf_sha256": "510a015a84ae15ad107e42870e46820adbde754f45023bf05f4ce9903c36408d",
+      "review_input": "mono",
+      "sheet_sha256": "b2d270ec85be1d2be4e73af83a153a7a82c10a3c56fc7e58f988c3dca04bb481"
+    },
+    "locked210x4@3": {
+      "drawing_id_sha256": "c6c327857e42a0e5d0cc5b7646b94cf0daa6ed8844e7d02371aabd34c06b19f3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2ad513912526cfbab96b3a5430b7881e0bba3b027a825b0be1292159681d9855",
+      "sheet_sha256": "5e36f3ca88711501f305334a2bc01808873e942e38b7e254f58591db9fb76288"
+    },
+    "locked210x4@4": {
+      "drawing_id_sha256": "bece46bf95316d759abd18543ab16756b0963f88d2c8cfb87807be4e80eabc60",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d5fa43997780cb2c546bfbb691b8cfb79605542e331c94df4413b2d557c67069",
+      "sheet_sha256": "24b4804808210788101127e53d328259d072a077454d49fed171a02a6e21449c"
+    },
+    "locked210x4@5": {
+      "drawing_id_sha256": "3ce4f6c571d1dbea21dfeca2e583c134669a334c28973bfd537af0d9faccf54b",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "06f76659df35d70664bb1d2d358de115bad44f1af0376adf21192f816d434387",
+      "sheet_sha256": "9616d7bafa9b6dfe7cf038b77f9414f075440d417a9d053ccec427adf5bf3bc8"
+    },
+    "locked210x4@6": {
+      "drawing_id_sha256": "3910a8a1e83edf9430cab08aa7b9c2e1c91fcdf72cbcc5c085466fc2141bd857",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ecf20ff1b66e0f60681f458a35fa21234276f0dfd2af9e9f777814a79acd2cf0",
+      "sheet_sha256": "0fdfc5208f141102df1f8cae336253d77dcd0ce43fb9c6c251f7aa769f7a138a"
+    },
+    "locked210x4@7": {
+      "drawing_id_sha256": "c3fe1900f2ee60d21872c5631f681de97b4b6ef613f659d6699ebbab789c4b53",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b67d8232b261989ae6bbbffc3f6e3daf30773149dadb41b7f15404f51f463b8c",
+      "sheet_sha256": "72ea6151795570651eb428404f756092ae9af566039ad1138e3b386ed71da2d7"
+    },
+    "locked210x4@8": {
+      "drawing_id_sha256": "2232a92968937f08153463feb520210164d5df42a808eda16c883d71cb3b6cbc",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5186c979d95998745584e6d40df8e3ec6e56dc72c56f31db98e97c1cb2f447d4",
+      "sheet_sha256": "e25152ef1c0f3433fbdc80ef0dd8f66f08ceb1fdedcc562cc16b925fcfd30f22"
+    },
+    "locked210x4@9": {
+      "drawing_id_sha256": "90d10c7e3a5f9795fb08c76e531c10e4d1b296625e8f70fcedc281c3b748d97f",
+      "revision_sha256": "371e0b6ba48a5ff47606ba6c5d3b7432abf8b058f094287e93a70ba33015d665",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "87e4adcc314989e96bf954c7be4983aa82c2dacb40974b04d5ee911d87a96e19",
+      "sheet_sha256": "d91867f5f72a20ff2e91a4e657290d89f35f08fb6053c3b09c0f60859055c7be"
+    },
+    "locked210x5@2": {
+      "drawing_id_sha256": "9181fdc608801d0bdd33735385982cecb8b266ecd174a1781eb2793b4defbcff",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "160be8d8680c1a462c98bf7ba883e9fb04ae236a17e31121373f77a0e0659734",
+      "sheet_sha256": "a934eb90487e15f793b5ea19e1a0bddfd73239baf3e8de54ade7e0b6f4f006df"
+    },
+    "locked210x5@3": {
+      "drawing_id_sha256": "b1757c6ff2188b65fe826c531986fec260d9e4173815f6c5efc0bc36589eaa4a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ce0c6729d5a2affd9b0a854d1069d2315f4541aeaf3ac02751492816a9dfe916",
+      "sheet_sha256": "80c873ea0d5a7c538f6c458dbad6458633408ab14495e28f7bd454e0b90d4ec8"
+    },
+    "locked210x5@4": {
+      "drawing_id_sha256": "b556c083836d4c2df76b39f28593ec7b15a2a0fc589e59673c53056d1f70d83b",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2fae29795895b646cc998c05b3248469e15f2e6ca060ff68adff65368b187e91",
+      "sheet_sha256": "f01ef6c6440039063fcb408bc642457febd2847705486a56ead84647ea66e73a"
+    },
+    "locked210x5@5": {
+      "drawing_id_sha256": "bbf541914b2e73857fbb6953db6f4f7be606e26045e0cb830b51044672d716aa",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "289d6f726743be3a3be4f7851a5b63dce43ccf617ee7e61d23cb51d361150f45",
+      "sheet_sha256": "8740ee5525bdcc569959e2732b4d2236e74c53c375ba0a2ca3873c39b9e77fce"
+    },
+    "locked210x5@6": {
+      "drawing_id_sha256": "da4e3e041837a58eb11f55e612d73e6ab8f972daa96a153255d89fd58557ec7f",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8281c43d160ada3af34ebb8f2eee023dcf0f7402890d10126876dcf494795c14",
+      "sheet_sha256": "418e6cd09ece0d47503e57522ed13fd360175b54dcf674effe84abe72bad8933"
+    },
+    "locked210x5@7": {
+      "drawing_id_sha256": "505d4eb8c94f6c4523dc1556bf3260fce26342ec8bb3f96cc0b916479accdeb8",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b31a46bb11c007a2c6adc07f9d0217630a8368a96069507e6ee3bd2842218dfd",
+      "sheet_sha256": "ace6e6f2c6ef3bc927b3692f92ff3741cea2233ca3d9d261a56e907f2d79dda1"
+    },
+    "locked210x5@8": {
+      "drawing_id_sha256": "ef1b778109f2575f795ed3ef25733dbdc924fbe44a9a469bc0fc125a114beea0",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "679880781d1a67a1b0ac2a65e733fb7fe0186aaa0bb5456718ce45ad6f8eeb08",
+      "sheet_sha256": "1f035052dc3ebbd2caddd98729b86474a258453599253f019770b48daa279dbd"
+    },
+    "locked210x5@9": {
+      "drawing_id_sha256": "3571b0b37612bc757ad3e574a5c4e356eaa8cbba984a72ac64f3d5104c3df497",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d3eb206f7150611c207a349b5155e761ad1ddb90e048632d2fc296dd09266fe4",
+      "sheet_sha256": "fd7ebbc90fc16cfe335f97f5b9eeba2fe00dabd90d3daee70f3ab7f0bb6b909a"
+    },
+    "locked210x6@2": {
+      "drawing_id_sha256": "958672f05f6349065258eaae3021ec424659bf64add0fae5daef6c54421704e3",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "af4c46034a77401768d5815ce67dbdc8a15215370c08c36de9b7fa58084a36bd",
+      "sheet_sha256": "af3c5bc74f374a0da0ec97717c9773542bcd3552b9c12328a688e4e3786f61ef"
+    },
+    "locked210x6@3": {
+      "drawing_id_sha256": "95f382f6f3be5ed1d04ae4e34d5c2e722f6342638d1bccf8b3de8e49c429bc00",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "18483bb4ee2531a0b600413ed1c1ae24da81e0c49647605995cd0be05e6ee5d9",
+      "sheet_sha256": "d7f9cc71908d961daca1b5c91ceb7c8037d91083a86f779bc538acaf5cd3c338"
+    },
+    "locked210x6@4": {
+      "drawing_id_sha256": "6e52a14a95069de18517d3e77c16bd7e366242de95b7df27ed4a47f06a66d27a",
+      "revision_sha256": "132bfbedb1681a286706f2d4c1c8d48c51692976022f7a9bbb480f09352a7e60",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A66 cross sections. Printed Drawing Number and Revision. Treat level and offset tables as non-targets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ad16931211d87e98b6c6b5a291729e7477f1f3879144651e2607e53055f2fc2f",
+      "sheet_sha256": "4d4a2ff98297f6bff1c6b1c90f56d24c50f8e126ad8a811ae53c3c1c78bd6747"
+    },
+    "locked11x8@13": {
+      "drawing_id_sha256": "56d9007b61e4cd1f193dfe2e71d490f6bc9d92b207a18bdc400d1b13070431ae",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d5ff0586547f2edc37a45a93759f84d2db14e8962c68bbc54062fb28421f8eb1",
+      "page_bytes": 22552237,
+      "pdf_sha256": "0428db72f8ee448f6611b2b0383141440be2183cf57c6bd47647727684e91ca7",
+      "review_input": "mono",
+      "sheet_sha256": "6df81c7e95b8f7018e67013d9757e356c0a604d1b76abab3a4c59f91e3871711"
+    },
+    "locked11x8@14": {
+      "drawing_id_sha256": "4e06c1027a887e3de95b67dfe0a8157403e9524410a43b2fef764247fd40b45a",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "dc835be9b5b00d5578a13530211ab75e56b11948739578aaae6092c326bc5e1a",
+      "sheet_sha256": "1174a1d48252cd119afcb1fc450218f3e017f0cce021f31be9a06450e843a87b"
+    },
+    "locked11x8@15": {
+      "drawing_id_sha256": "39a7f5dfdf8699b9e656f0c740634421494ad50b7d726d14c2796b3fa017abd7",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d9348b9dd385d5757d445adddb30ef36362e3b9560ab9c6deb6cc705135987bb",
+      "sheet_sha256": "b56b35ef87c22779631975bf9aba1457c9b7762123aea9a24a9744060e92e012"
+    },
+    "locked11x8@16": {
+      "drawing_id_sha256": "952b2eec3e2a56bb57d95e77c7e2a8cb6f12aba66ecc42b21688a05d510e6a1c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "7698993936fd45fa8bca2a13b21f8fdbca8e6f52abe84982969b221249716a9f",
+      "sheet_sha256": "838ff96698019686487c4996813400f212efe68cfcf58d46a446a8808ba2d657"
+    },
+    "locked11x8@17": {
+      "drawing_id_sha256": "4e6b9cd6669188c7c1608e536efbf8d2a89f99be0ca413bba8883899fb5aebf0",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3accff094c590d887318bfd3cb4d81994f58e52834025ed9991c5413e78989f7",
+      "sheet_sha256": "c2168aaef43920833cd8bd7ce7e15e2a0cc61c8ffa3e0d36d87cdeee0602a97a"
+    },
+    "locked11x8@18": {
+      "drawing_id_sha256": "ef9684ad893764747702a224ac2b655e086a4e0963d3dcf3023c7cb529e4a6db",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "923b6718528de61d38dace550b93d9c53ccc3018531982ffba7ac8a7b27175f8",
+      "sheet_sha256": "bdf732a669f3b0ebbf6878ed3638c388970344fb803e125f58e29c9a1c19c6d5"
+    },
+    "locked11x8@19": {
+      "drawing_id_sha256": "fb193d501d022d6ea587fe699351f42242d41f1c81f0e5b6f996945bfe4eb59a",
+      "revision_sha256": "c994ecef8f751a780b28bac70bd0b73948560afbdc833e24df9c06d8b22bcfaf",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0d21bb995b31dcbb2923c9137d14c4a08b7c8292f0d425dd8b66f3682b05c77c",
+      "sheet_sha256": "0dc3317ad1a1cd7cf506d34a0356af5fa6a9a08a31311652f86b5c31b6c8848d"
+    },
+    "locked11x8@20": {
+      "drawing_id_sha256": "35fe746e81f3daba42cffc94ec634224f6b4d85697d167e70ed16e67eab44d19",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ff7d4c4a979b95538a56223b9444c4d4a0ad249e2eaaefb8daca52e97509bd47",
+      "sheet_sha256": "f643aa1efa2bb20006cbd351e6d222c8ec3eb70772c51f3ed991d1d25d06486e"
+    },
+    "locked11x8@21": {
+      "drawing_id_sha256": "d7992ec8c51f299ce826aa30d571d1512d53c2b46fe878e2aaa6956950c909ba",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "52d0f5e0b6f5a34f198ef30476f1c4fb0f162d3cae099d2a108d5a27fad0e30d",
+      "sheet_sha256": "f8edb7be102e1c5446189e8bd2cf732dcbbf816ef11fc4df3d31e23099e57773"
+    },
+    "locked11x8@22": {
+      "drawing_id_sha256": "2e9e3b49fa77a8b8da9acbec4add2a63d2543a2de3f8db8c45cc83f7106e8e3c",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3d21e47c1bcf1ffab46becec943d58f2a98f8a70e598a3aaea4a5131cda77393",
+      "sheet_sha256": "8a095b7fbe9684130b2acc9e94f62b5bf768a4d225fd5f2f80d864c4cc39549e"
+    },
+    "locked11x8@23": {
+      "drawing_id_sha256": "e2b22cb316348d3690b7eb4a84471560d258f8b0c8a887c490c9e055df300fb8",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f9c230f9d7e61b8bc0dec467c8f8c312f2ed65d374ccff2f01efff5acf3d5614",
+      "sheet_sha256": "04214dadca430756a30e49d240d5c4b6599f3c7908f177d716dbc263d7b1c071"
+    },
+    "locked11x8@24": {
+      "drawing_id_sha256": "54a21a35dfab060f0d2c184c672350b998469e33e5f96475b197be3149cb87e2",
+      "revision_sha256": "16acf74d124a9b4d85eb126f9659a6d186ada5b903bf62fb8afbf8280e59ceff",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC structures plans. Drawing Number and Revision. Retain underscores. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba5d036aa59c80918fb586829e5823f406daccf221797fcdd2d4e11b61270012",
+      "sheet_sha256": "232b0e60bc606be3db464b6c2fedad27f806c91a4f53d281c25c6b4f73a19aa5"
+    },
+    "TR010044-000183@3": {
+      "drawing_id_sha256": "be43d8249d404253281fbc8a18cd32ea5ea80248ae6879ab0ae1690b4a776b47",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "91f3dfbb991fd9b0f6681e7650d62d32921f0ac9db4cd0672c98914366532935",
+      "sheet_sha256": "0ba2959b74346a78cebb3c50689dc326bfcada829a2beba60ab5ee6b3a0ce803"
+    },
+    "TR010044-000183@4": {
+      "drawing_id_sha256": "77c6c805baf9decbad29f424cfae651d6e6d4ee502cbdedfb20fe6b93074c87d",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "3e052b3ba2e34d2c7bf019b3964781d1d6eb4e45459688926dcb948e6cabc3ec",
+      "sheet_sha256": "77f483c7038f84ac79e730ce5732076f94b642a1e453384f646ce21f279fc999"
+    },
+    "TR010044-000183@5": {
+      "drawing_id_sha256": "5d21fc1dda6186daa4c3b8b932a30f62c28b0279da8e6ea700e3e4744409836d",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "641140811f81adface5461d76c1b883dcfe3f67968e6a9f179228db41f81ef4d",
+      "sheet_sha256": "af8dd0c473b113f2538a0c745323a1fce6e14823283a69d26dba9596bf310060"
+    },
+    "TR010044-000183@6": {
+      "drawing_id_sha256": "687cbf29a941e3194ee4b639ec9a6418eae12d00ab6ce82ea666ceba993fb64d",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "64e6cac1c805359810fba9ebb3f91ce573f8cc0797dd881b73015d980ceec5db",
+      "sheet_sha256": "3a9ec44712cd41e9807f23d643930464696b261eacb92afa26e102ae0668baf8"
+    },
+    "TR010044-000183@7": {
+      "drawing_id_sha256": "e510159f48fa353ce914f01be5d374f5582c063881d03d5a8046cb472de477bd",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "89a2c874ebcf3b380acbe3bf761cbaf31fc597b45398f4ac4ab29fc505eb047b",
+      "sheet_sha256": "ad439db80d1b94de9ed95819a25faac38086d2e3ecda7caed7f2c2e36f1a9ec9"
+    },
+    "TR010044-000183@8": {
+      "drawing_id_sha256": "1dbf229037acbf9a7814c72eaf788e1ca72ceae3b1b3b5c31528f6d956607fc7",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b45937027701d9c8f1968f800e42ebeecc5911137112c113d36e48061496ae5c",
+      "sheet_sha256": "986fa03bd7e804ba330b521040a29835fe12fb9e5a5d11850db0441be4d52488"
+    },
+    "TR010044-000183@9": {
+      "drawing_id_sha256": "6e4a5e7977dabbe4c9d30b185f55d218e30ca05e13cf60ad62dafc5723d10770",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "61c75eeeac4e23c345b4255f92aefd415eea9e5139c4ce2ffcd55091f6bc3068",
+      "sheet_sha256": "1e76bf810247e312117cab30c768c1ebf0ef18dfab00ce509e59f1568663c56e"
+    },
+    "TR010044-000183@10": {
+      "drawing_id_sha256": "2ba8f8a878f8a9819feaad1bcdba7b84979aeb983310bcf61d8a2787d5e16a4d",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "25a5e7fee2da217994299c66319c028b8e4bdd979fc6e4a0c96b9fcaeed9fc0b",
+      "sheet_sha256": "8a5bac195669273f6b7a6704747668a5980b7912a7034463b4f299218ea41aaa"
+    },
+    "TR010044-000183@11": {
+      "drawing_id_sha256": "7a8ed9dc5094fe14923337f9f26f603831f81a12207ebfaea56961008ed6ff81",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "fd0dba9d1d600d576489a1afb8dec4e5a241240ee4d6bcf0dc0860a503dc4d4e",
+      "sheet_sha256": "e117aab9a7783b7f49796bf6831ddc432a045bf2172d2202a0d4a898ec1a6b9f"
+    },
+    "TR010044-000183@12": {
+      "drawing_id_sha256": "38f423041ad772ae3c1b61312d52ee7d04ec8adbf5be8956a8a4346e008bbd0d",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "2e803fae9a72fcae731c4e93137eac93d737f787550f13fa5417f3202ac7bcc7",
+      "sheet_sha256": "9e14225c5c96df86a67483b6eb7c1924ccd0219cd7884427d09168846a035051"
+    },
+    "TR010044-000183@13": {
+      "drawing_id_sha256": "f231d46643e27eb81c637f94a3cac90b7c6f6c166317e48716544c90de069e57",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "80fe9d841158aad06cc49c49950743f589a325dc6b2039eff4befe42bd3c8306",
+      "sheet_sha256": "1ab293c02910a6d692d8a0e674089ce778903f8c3851a9e7223b2b8ecb9d7e11"
+    },
+    "TR010044-000183@14": {
+      "drawing_id_sha256": "664a41a196fb0c6b6c70fd1d1811a6771dfe6464d2b9104c033b0f8812720645",
+      "revision_sha256": "570d18a23470cca7b18100e88730c15b9e11d90def8ec08baed84aac2a4c47b0",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "61dff495fafdaf594280faefd0cc05025314ba3c7abeb549538a9d2bed18d516",
+      "sheet_sha256": "37e89eabb99f855f4e6baeb6d117a69ac03020b5e8a4e6ee0014cb828f02666c"
+    },
+    "locked210x7@1": {
+      "drawing_id_sha256": "56e1f955df3c70db4f7cbe3489fc3a1e5fe0d041a75624e3c2de68c5b2126c52",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e0322630c4d379ec7bfbb4d1f97b6b4bc5cca1b9a84c3fa68511fcf7cd89f315",
+      "page_bytes": 12163021,
+      "pdf_sha256": "b1f0043bfa5b014cdb85a57b06558f3b19e3db72d0c47a59a416086e895f42b4",
+      "review_input": "mono",
+      "sheet_sha256": "f2d2bdbfa4ac4613a71c678ae406f33ac91b53ccfeec146b7bd8cce58115cf34"
+    },
+    "locked210x7@2": {
+      "drawing_id_sha256": "f841a346f139398eb6eed37d1c397230a783d9c68324bd9ee5e65215275baecb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "626ddd6834fed8e6a51655d44eb3600232de82d1094e905e96fce9cb1ebecc89",
+      "page_bytes": 11590446,
+      "pdf_sha256": "aade620f0a78a9ed09b24bbebb7babd30e45b03040a27a231b60a4863b2db90a",
+      "review_input": "mono",
+      "sheet_sha256": "30cddf5736e69e9fc13cad79db165bbf119c08f36799aacbdf53cb582e51cc19"
+    },
+    "locked210x7@3": {
+      "drawing_id_sha256": "4776d23771dadc597405b303e6887a8d419da2208dfbd0fffe0478eeefff8ea6",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "28fb5cc6051db1ccb9c4058eca11adaa05824ead8a4ffcde53c9d59e0be660ba",
+      "page_bytes": 13184804,
+      "pdf_sha256": "2f134b166e933c42b99d34dbe738093bf159b454c689cef354b75141ec8a7f49",
+      "review_input": "mono",
+      "sheet_sha256": "180e34ba2e9d77cd4c89f656b09e52fb9a251abc664c2b10dcaee5460a24ec1c"
+    },
+    "locked210x7@4": {
+      "drawing_id_sha256": "18a7f3e6582a587de21f6b03bf53b189c0f11091988be5a31bc7a2e5d3d41fc9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "f635197ef855e76fff0079a27fd705cceecd76b0a30e8e94c794e1dd001dbd80",
+      "sheet_sha256": "e6f9f073a1187fda8d4cb88352d88e92bb929169b4f287daa9148b40c58a66a5"
+    },
+    "locked210x7@5": {
+      "drawing_id_sha256": "b91ae42ebb8d7c94a9fd029d5cda5ec37e354c2aa3385a34f311bfea1cf2e436",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "5a8e5890f4ddaedba88ff7e3cb41793938666bd917bf694d596765f1cb96d365",
+      "sheet_sha256": "4a73d4ef422c6063ba3ba0dfa7b46e0fb909bad895f8b0a56c9b93fbe42fba86"
+    },
+    "locked210x7@6": {
+      "drawing_id_sha256": "b717b74ed9e123e52543a0d043390e21ea94294abb7e6a1b30be2d745241f86d",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e297d680a08e5fec2622e6f92765b30d8a3ecfd2a29892089fe86ef29c1a9a21",
+      "sheet_sha256": "e4655dc5c3c8ef910b3930e52af7b40bf159ed1cd539ed6278491ecc26974e19"
+    },
+    "locked210x7@7": {
+      "drawing_id_sha256": "05fc3d9bbbf273fec4fab446d3411ddc4cd047a83dbba63b2fdb121be30a0dfa",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A428. Read project number through the lower row of the Drawing Number box. Rev in the adjacent cell. Title and status only. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d5a2362eb15a3a0f5e29736115f62120917bfb61c7537fd9dfd5041bb0b9cc5b",
+      "page_bytes": 3872051,
+      "pdf_sha256": "6a02be1dda904fcc6c350af699c61d7444836dda64f769e4325afbbf06c01817",
+      "review_input": "mono",
+      "sheet_sha256": "54e613fd72ce983ce97945ebc8939e663e364f9adea2e5471ea4fd8c2a15feac"
+    }
+  }
+}

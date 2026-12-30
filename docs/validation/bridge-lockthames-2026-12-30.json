@@ -1,0 +1,2299 @@
+{
+  "files": {
+    "locked241x0": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-004700-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20B%20%28A122%20LTC%20cross%20sections%29_v4.0_clean.pdf",
+      "bytes": 23352010,
+      "total": 38,
+      "pages": [
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "kind": "drawing",
+      "sha256": "0dfaa7b2295c8e10fc7eb7f0603a8713b7897c3563c0bcc9aafc93073809524c",
+      "text_layer": true,
+      "group": "ltcsections",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked241x0@17": {
+      "drawing_id_sha256": "5e20101e28dc92a2b69d434ddc3e8d53bafb35611097b9628aea46c552493229",
+      "revision_sha256": "529f9d5e5ed6a6ca4f7f21ff169041e98e12eb8f53b9e936d86cde721ac695c9",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Title and status only. No width target. Isolated PDF over 3 MiB. Scored on one pinned monochrome TIFF.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "0469f2fd5b6756e207ca2d8b770211de5247a2162f780e226fa718d4169d573c",
+      "page_bytes": 10341299,
+      "pdf_sha256": "a63deaee8e5a540b5d7a31901a4c89e34167319808b2c1a0b2f9cd352cf93272",
+      "review_input": "mono",
+      "sheet_sha256": "999b00d6c266c17822e276c25ffd69246d97091b9950c2dc9435aa469bfc1e18"
+    },
+    "locked241x0@21": {
+      "drawing_id_sha256": "fa2c58fa9e39318cdf9c5de30a509bf6f15f8315e7f9ad638c418f7b956dff91",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            221,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            267,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            293,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            315,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            388,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            414,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            477,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            546,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            663,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2000",
+          "centre": [
+            777,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            191,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            212,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            229,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9000",
+          "centre": [
+            262,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            305,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            323,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5500",
+          "centre": [
+            350,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            372,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            405,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            423,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            468,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            485,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            503,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1800",
+          "centre": [
+            516,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            530,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            569,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            634,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            656,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3000",
+          "centre": [
+            672,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            687,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "13750",
+          "centre": [
+            739,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            781,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            798,
+            582
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5000",
+          "centre": [
+            818,
+            582
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "23ecf6a902c87c735acdbdf9f2430de803667d8e1438712121a4e31defa09472",
+      "sheet_sha256": "65c2525bbacebe502714b6247990cbd3ace7f0614bc1046f0fed9e139fd23868"
+    },
+    "locked241x0@22": {
+      "drawing_id_sha256": "792e912993214b6776bcc40ab9b8041384a3d74231989edd1d2287f3cac7d70a",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Title and status only. No width target.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "c8a7f5c93a07251e45797300f000b32b2958a8c989739332a771b7526e2ca845",
+      "sheet_sha256": "e34cab3254c67a28387335e909e5b3c4f64cad2fe00873d6b0b3eff877e9f13f"
+    },
+    "locked241x0@23": {
+      "drawing_id_sha256": "1736340c3a632f35131bbc526fb9fcb0b97c257629fa38e71ab401e5a44276b9",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            70,
+            452
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            147,
+            452
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            72,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            100,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            117,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7900",
+          "centre": [
+            150,
+            486
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            618,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            690,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            744,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            815,
+            550
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            647,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            687,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            752,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            773,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9500",
+          "centre": [
+            820,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "700",
+          "centre": [
+            524,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            595,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3500",
+          "centre": [
+            532,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            553,
+            661
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "ba7879da7f73501d4a942266e136c8e2bb57ac9b198d0974ce0bc4731f3a5a56",
+      "sheet_sha256": "0190609542e6c4075cff418d54a9170b1c4f918efe16463c25ff21196c5fdd1c"
+    },
+    "locked241x0@24": {
+      "drawing_id_sha256": "13d03c7f90459c3f1017f2d06dd3b034a9440b0fb0348dd5f4b3d359f309e194",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            420,
+            523
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            478,
+            523
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            532,
+            523
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            589,
+            524
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6900",
+          "centre": [
+            421,
+            544
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6900",
+          "centre": [
+            589,
+            544
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            451,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            468,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            486,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            524,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            542,
+            557
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            559,
+            557
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "9465b908aa150d99f5ceaf8103a4fed37fb91fa690bfbf17601fcf6538ad2612",
+      "sheet_sha256": "8d1b66860e7ed812cfd9abd40924a34095a1d60a47daa503c894ae802b1fd157"
+    },
+    "locked241x0@25": {
+      "drawing_id_sha256": "5ce74a967cb9f5093991bae30fb01f12b1ed3aa6df0eb6240608abecac9a4126",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            442,
+            628
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            471,
+            628
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            519,
+            628
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            547,
+            628
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            444,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            457,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            466,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            475,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            534,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            542,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            551,
+            641
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5900",
+          "centre": [
+            565,
+            641
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Mainline only. Exclude the emergency access detail.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "cf465f6ac0fe52d4f9c89af4da70dd9306cf8ed170f3f61c4b0cd6c50d0b36a8",
+      "sheet_sha256": "58aeae67a98df09ab5f772d20386af9cd68ad6d9fbcdbedb77bfae2c6c230f00"
+    },
+    "locked241x0@26": {
+      "drawing_id_sha256": "e0d37cadaeaebc58b637c9215b92af778f2b6c65f6affb3247dd3351a936c837",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            402,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            471,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            513,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            570,
+            552
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            422,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            446,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            463,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            481,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            543,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            560,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            578,
+            586
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            602,
+            586
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8b274f91d079c4414f518144de3fa24e117a5146742041bff1f9ae7dbeadc18b",
+      "sheet_sha256": "0e5ef713ef609ce27b0f574e680d3b4aca169f8b0ef678c3f96efa5944c4ed1b"
+    },
+    "locked241x0@27": {
+      "drawing_id_sha256": "fb1a3c5e4f897b8e2fa615e3cf5ba2a518a74e69a7278a22d55f99c9ae908835",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            439,
+            525
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            472,
+            525
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            513,
+            525
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            568,
+            525
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6210",
+          "centre": [
+            420,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            449,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            466,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            484,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            544,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            561,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            579,
+            559
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9210",
+          "centre": [
+            614,
+            559
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b05bf98924099bf0d8fd234cf12937eafc1ee6de1bc504d594aabffcbc8c4d52",
+      "sheet_sha256": "d35992fa818f6a6f626808eba063f0bf4ca8e6ff041945cfe6416ae841f1dca5"
+    },
+    "locked241x0@28": {
+      "drawing_id_sha256": "b95e07573cb80e83462e28a4ea7ed81d86023f0f42b9c28d6b225834ea0be93c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            405,
+            652
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            422,
+            652
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3560",
+          "centre": [
+            773,
+            652
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            517,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            538,
+            655
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            626,
+            656
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            596,
+            657
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            684,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            714,
+            660
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2650",
+          "centre": [
+            395,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            405,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            414,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2700",
+          "centre": [
+            424,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1900",
+          "centre": [
+            770,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            595,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            607,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            615,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            627,
+            671
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2700",
+          "centre": [
+            478,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            498,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            508,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            517,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3400",
+          "centre": [
+            528,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            539,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            547,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4650",
+          "centre": [
+            557,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            574,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            683,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            695,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            704,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            716,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "2550",
+          "centre": [
+            746,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4720",
+          "centre": [
+            755,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4730",
+          "centre": [
+            766,
+            672
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3350",
+          "centre": [
+            324,
+            677
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            335,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            363,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            381,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4450",
+          "centre": [
+            307,
+            689
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3680",
+          "centre": [
+            324,
+            689
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4450",
+          "centre": [
+            336,
+            689
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3150",
+          "centre": [
+            353,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            363,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            372,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3150",
+          "centre": [
+            382,
+            690
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. All legible cross-section widths in the lower panel, including repeated figures at distinct positions. Exclude levels and duplicate printing.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "aea577776a02c29c0ab64b42a5ee6130b1d545b2046fbf404e6c2ce28347b03f",
+      "sheet_sha256": "9b6dd6985e11e701f380ac89acf5a3abfd08e1011d41b8e384c2a09f7809a3a8"
+    },
+    "locked241x0@29": {
+      "drawing_id_sha256": "950334bc18649adb378c4e49990b95852b80744445b08bbaf7e9d2eabe4fff25",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            559,
+            547
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            600,
+            548
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            757,
+            567
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            716,
+            568
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4570",
+          "centre": [
+            536,
+            571
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3790",
+          "centre": [
+            560,
+            571
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3870",
+          "centre": [
+            579,
+            571
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4540",
+          "centre": [
+            603,
+            571
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4550",
+          "centre": [
+            692,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            717,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3800",
+          "centre": [
+            735,
+            600
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4560",
+          "centre": [
+            760,
+            600
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "331e0499e03091a7543891743fb5bfe9f16bf77c430ebdc6d8f350b8b6d4913c",
+      "sheet_sha256": "903f0c8b0e4fc926519c9c60a4e1487062dff5daa90544399ae140c82fcb4971"
+    },
+    "locked241x0@30": {
+      "drawing_id_sha256": "6d4a9eb0ab4dbb310eae817f4b63a3f4c60afcdff8d80f29a5da294a0272bb9c",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            397,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            467,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            527,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            581,
+            522
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4380",
+          "centre": [
+            416,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            440,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            458,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            475,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            520,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            537,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            561,
+            556
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "43eb94b14aed9261ffa73ab4df9bb691bcf983a910ce7d1f6d4ac4541f7a3ff5",
+      "sheet_sha256": "f29ecf02280f6acae1c524874ebcc6311e773cae3b6b6bf500f4f310f4d35209"
+    },
+    "locked241x0@31": {
+      "drawing_id_sha256": "4c0b0a472180c98e09d76c04265fe0e47e0a8bf7670c6e033a40270dc2092d11",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2510",
+          "centre": [
+            495,
+            539
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            546,
+            554
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            340,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            506,
+            555
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            398,
+            556
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "7600",
+          "centre": [
+            331,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            363,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            380,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            397,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4700",
+          "centre": [
+            422,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            507,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3660",
+          "centre": [
+            524,
+            574
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9880",
+          "centre": [
+            561,
+            574
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "e015831523dc94d7675fb08076715fb076b42bb20ddc00b33115e39dc61f0d69",
+      "sheet_sha256": "aa4af77e83cb0a8a52fb670ef0608973ae0545e58ed3c32d2b8b4f17523bff38"
+    },
+    "locked241x0@32": {
+      "drawing_id_sha256": "1fe6fda1392af28afedaeff1bd426a6c34f4df9fd84a6a05a6fc97d74373c968",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            335,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            363,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1030",
+          "centre": [
+            791,
+            680
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            672,
+            682
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6700",
+          "centre": [
+            653,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6680",
+          "centre": [
+            676,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "28650",
+          "centre": [
+            718,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3670",
+          "centre": [
+            757,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6950",
+          "centre": [
+            769,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3920",
+          "centre": [
+            782,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3750",
+          "centre": [
+            792,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5520",
+          "centre": [
+            805,
+            690
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9100",
+          "centre": [
+            317,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            335,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            343,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            352,
+            695
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "9000",
+          "centre": [
+            369,
+            695
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "980f2153f206371480276536753b8d19629509a931ee84d4dde1d5c96a531622",
+      "sheet_sha256": "c5ef2a7b1897c7df2b033491a7747b4ca99cb019475b2717d4203728e3f4055b"
+    },
+    "locked241x0@33": {
+      "drawing_id_sha256": "eee79002959a42d8900eaade0106d6b441e027dd3e048d50037cfae202ace556",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            429,
+            496
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            475,
+            498
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            395,
+            499
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3300",
+          "centre": [
+            710,
+            501
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6840",
+          "centre": [
+            472,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            514,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "26300",
+          "centre": [
+            605,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            656,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            673,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6750",
+          "centre": [
+            714,
+            533
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "6000",
+          "centre": [
+            373,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            412,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            429,
+            535
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "77e61f75c293e4d4c639fceb72de8713c889a6618d3781c328239090684b7401",
+      "sheet_sha256": "bfcd0acc7245ee55702978a7c7234c2c5df13b5fbf6344cbce72f6330752bade"
+    },
+    "locked241x0@34": {
+      "drawing_id_sha256": "c0a1cd430e416953d9f0fc44b4e848d13a6c1233b9ed63f754aa9f4499660d66",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            482,
+            535
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            534,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            554,
+            549
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            462,
+            551
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4700",
+          "centre": [
+            437,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3960",
+          "centre": [
+            463,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3960",
+          "centre": [
+            482,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "5250",
+          "centre": [
+            508,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3840",
+          "centre": [
+            535,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3840",
+          "centre": [
+            553,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4310",
+          "centre": [
+            577,
+            577
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            268,
+            590
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            304,
+            590
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            347,
+            591
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            400,
+            592
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            245,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            269,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            286,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            304,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            348,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4390",
+          "centre": [
+            367,
+            611
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            404,
+            611
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "b8bceffeef3646727bdd31c26bdf84762bd5cae3a880b4fdea58b6b3e513ac46",
+      "sheet_sha256": "64c3bdeed615cb95a21720205d0f67002e9f894f8bb1f22d96af625f59b87639"
+    },
+    "locked241x0@35": {
+      "drawing_id_sha256": "a2626054ac43f180bb7a18abb630cc4092531d5c8d199b6e85f136d82558a5a1",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [
+        {
+          "kind": "width",
+          "value_mm": "2500",
+          "centre": [
+            522,
+            618
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            488,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            510,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            556,
+            643
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "1000",
+          "centre": [
+            534,
+            644
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            534,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            545,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            556,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            571,
+            659
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "4400",
+          "centre": [
+            473,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            488,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3700",
+          "centre": [
+            499,
+            661
+          ]
+        },
+        {
+          "kind": "width",
+          "value_mm": "3650",
+          "centre": [
+            510,
+            661
+          ]
+        }
+      ],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Section widths in the lower panel. Exclude levels, bench and separate maintenance offsets.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "d781195e1b0bd29ef28a564480bc2c7f41ff586e1ba8ca0f5f5e890573e70172",
+      "sheet_sha256": "908acbe0d96366e2c024276980dc0d19f6e158496f9f70b8951db01730b964de"
+    },
+    "locked241x0@36": {
+      "drawing_id_sha256": "5527f0059e35b5a16335e6c502af190cb7ec00925876710829bcbe8a4c6a7166",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Title and status only. No width target.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "8c02263aa641c2bc674d9536b3433b35ba9ace0e343422bf30f19c7b78fd1e24",
+      "sheet_sha256": "264688d73b7126cfcdb848c11b24cf898be7376220bf4f36ea6e1348157091d3"
+    },
+    "locked241x0@37": {
+      "drawing_id_sha256": "32ee14e6bb01ca549175bfce2b520ab2aff267c7470dec985c8150a0738ee7fb",
+      "revision_sha256": "2758a1c329d45c03fce2dfe0e139f2346f2a942cb98fd8a8495e9908aa56f45d",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A122 LTC engineering drawings. Drawing Number and Revision. Title and status only. No width target.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "a225833844206c54d35121dbe30b3c56b154e45aac9a0027f339038e75eadf18",
+      "sheet_sha256": "5e7461a1b6cef4e3e6e6571f4fc01779f2e7c8eed9af49ad2e5716e54dfadf1f"
+    }
+  }
+}
