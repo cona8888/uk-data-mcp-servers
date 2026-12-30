@@ -5,6 +5,20 @@ import pytest
 from scripts import check_source_titles as source
 
 
+def test_first_source_pass_on_further_drawings_keeps_the_abstentions():
+    record = source.study.read(source.study.STUDY / "source-titles-further.json")
+    stats = source.verify(record, cases=source.sheets.CROSS_CHECK)
+    assert stats == record["summary"]
+    assert sum(v["pages"] for v in stats.values()) == 28
+    assert sum(v.get("no_clear_cells", 0) for v in stats.values()) == 27
+    assert stats["lockarrange_pdf"]["uncertain_text"] == 1
+    assert stats["lockpiffs_pdf"]["drawing_id_blank"] == 1
+    assert stats["lockarrange_oversize"]["pair_incomplete"] == 2
+    assert all(not v.get("check_original") for v in stats.values())
+    with pytest.raises(ValueError, match="Wrong trial"):
+        source.verify(record)
+
+
 @pytest.mark.parametrize("earlier", [True, False])
 def test_source_check_remains_separate_and_all_pages_counted(earlier):
     record = source.study.read(source.FIRST if earlier else source.SAVED)

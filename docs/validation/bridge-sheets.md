@@ -184,6 +184,18 @@ numbers and two correct title pairs. All 247 dimensions in that round
 occurred on 14 Lower Thames Crossing sheets, including 45 on one sheet.
 The earlier A1 width test found no dimensions at all on its first pass.
 
+## A further check of the PDF title tool
+
+On [28 further drawings](bridge-sheets/source-titles-further.json) the
+separate **Check PDF title** tool suggested **no fields**. It found no
+clear cells on 27 pages and declined the text layer on one. The reference
+includes 27 numbers and 28 revisions. One M5 sheet has no individual
+number in its footer. These were the first attempts with the version in
+`55cc971`, using original PDFs even for the two oversized Walsgrave
+sheets. The automatic drawing reader has its own test on these pages.
+
+## Scope
+
 Each sample was selected for a purpose, with repeated drawing families
 and one reference review. A larger and independently labelled sample of
 previously unseen contracts would be needed to estimate typical performance.

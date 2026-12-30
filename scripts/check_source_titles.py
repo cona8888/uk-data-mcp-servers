@@ -61,10 +61,10 @@ def trial(data, info, page):
     }
 
 
-def run(cache, fetch):
+def run(cache, fetch, *, cases=CASES):
     version = reader()
     results = {}
-    for case in CASES:
+    for case in cases:
         spec = sheets.manifest(case)
         rows = results[case] = {}
         for key, data in sheets.nh.iter_inputs(
@@ -131,14 +131,14 @@ def classify(row, ref):
     return scores
 
 
-def verify(record, *, earlier=False):
+def verify(record, *, earlier=False, cases=CASES):
     require(
         record["reader"] == (EARLIER if earlier else reader())
-        and set(record["sets"]) == set(CASES),
+        and set(record["sets"]) == set(cases),
         "Wrong trial",
     )
     results = {}
-    for case in CASES:
+    for case in cases:
         targets = sheets.manifest(case)["targets"]
         rows = record["sets"][case]
         require(rows.keys() == targets.keys(), "Missing or additional title check")
@@ -158,7 +158,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--run", type=Path, help="Read the original PDFs into a new result file")
-    action.add_argument("--check", type=Path, default=SAVED)
+    action.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--further", action="store_true", help="Use the 28 further sheets reserved after both fixes"
+    )
     parser.add_argument("--cache", type=Path, default=Path("data/raw"))
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
@@ -166,8 +169,12 @@ def main():
         parser.error("--fetch requires --run")
     if args.run and args.run.exists():
         parser.error("Choose a new output file")
-    record = run(args.cache, args.fetch) if args.run else study.read(args.check)
-    summary = verify(record, earlier=not args.run and args.check.resolve() == FIRST.resolve())
+    cases = sheets.CROSS_CHECK if args.further else CASES
+    path = args.check or (study.STUDY / "source-titles-further.json" if args.further else SAVED)
+    record = run(args.cache, args.fetch, cases=cases) if args.run else study.read(path)
+    summary = verify(
+        record, earlier=not args.run and path.resolve() == FIRST.resolve(), cases=cases
+    )
     if args.run:
         with args.run.open("x", encoding="utf-8", newline="\n") as f:
             json.dump({**record, "summary": summary}, f, indent=2, sort_keys=True)

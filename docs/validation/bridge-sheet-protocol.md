@@ -13,6 +13,7 @@ python scripts/compare_bridge_sheets.py --study prospective
 python scripts/compare_bridge_sheets.py --study regional
 python scripts/compare_bridge_sheets.py --study wording
 python scripts/check_source_titles.py
+python scripts/check_source_titles.py --further
 python scripts/check_source_titles.py --check docs/validation/bridge-sheets/source-titles-first.json
 python scripts/bridge_sheet_results.py --first --out output/first-tests.html
 ```

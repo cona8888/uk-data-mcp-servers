@@ -1,0 +1,168 @@
+{
+  "reader": {
+    "uk_data_mcp._page_worker": "744cc7af2612de4e390f34c49c602c9ed6d819b4595056faea90c0a15e26c7b6",
+    "uk_data_mcp.drawing_page": "75e16104cb5f145fe5f15d83f53feb0d62efc79c8ee72fa698c38ee6525f8a40",
+    "uk_data_mcp.title_review": "c7f8dd2efc898a0574ab6d59113b4846c27f7e48151417934c35ff89aaed5155"
+  },
+  "sets": {
+    "lockarrange": {
+      "TR010060-002094@11": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010066-000416@5": {
+        "fields": {},
+        "outcome": "uncertain_text"
+      },
+      "locked11x10@10": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked11x10@8": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x3@21": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockgrove": {
+      "TR010029-000694@35": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@36": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@37": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@38": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@39": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@40": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@41": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010029-000694@42": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockland": {
+      "locked414x0@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x0@18": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x0@24": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x0@30": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x0@36": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x0@40": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x2@12": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x2@18": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x2@24": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "locked414x2@30": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    },
+    "lockpiffs": {
+      "TR010063-001118@16": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010063-001118@17": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010063-001118@18": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010063-001118@19": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      },
+      "TR010063-001118@20": {
+        "fields": {},
+        "outcome": "no_clear_cells"
+      }
+    }
+  },
+  "summary": {
+    "lockarrange_oversize": {
+      "drawing_id_unresolved": 2,
+      "no_clear_cells": 2,
+      "pages": 2,
+      "pair_incomplete": 2,
+      "revision_unresolved": 2
+    },
+    "lockarrange_pdf": {
+      "drawing_id_unresolved": 3,
+      "no_clear_cells": 2,
+      "pages": 3,
+      "pair_incomplete": 3,
+      "revision_unresolved": 3,
+      "uncertain_text": 1
+    },
+    "lockgrove_pdf": {
+      "drawing_id_unresolved": 8,
+      "no_clear_cells": 8,
+      "pages": 8,
+      "pair_incomplete": 8,
+      "revision_unresolved": 8
+    },
+    "lockland_pdf": {
+      "drawing_id_unresolved": 10,
+      "no_clear_cells": 10,
+      "pages": 10,
+      "pair_incomplete": 10,
+      "revision_unresolved": 10
+    },
+    "lockpiffs_pdf": {
+      "drawing_id_blank": 1,
+      "drawing_id_unresolved": 4,
+      "no_clear_cells": 5,
+      "pages": 5,
+      "pair_incomplete": 4,
+      "revision_unresolved": 5
+    }
+  }
+}
