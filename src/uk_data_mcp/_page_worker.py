@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import logging
 import math
 import sys
@@ -28,7 +29,7 @@ def geometry(document, index):
         page.close()
 
 
-def copy_page(data, number):
+def copy_page(data, number, *, title_only=False):
     import pypdf
     import pypdfium2 as pdfium
 
@@ -46,8 +47,15 @@ def copy_page(data, number):
         if not 1 <= number <= count:
             raise PageError("range")
         original = geometry(document, number - 1)
-    if len(source.pages) != count:
-        raise PageError("invalid")
+        if len(source.pages) != count:
+            raise PageError("invalid")
+        if title_only:
+            from contextlib import closing
+
+            from .title_review import read_cells
+
+            with closing(document[number - 1]) as page:
+                return count, json.dumps(read_cells(page), allow_nan=False).encode("ascii")
     writer = pypdf.PdfWriter()
     writer.add_page(source.pages[number - 1])
     stream = io.BytesIO()
@@ -65,7 +73,11 @@ def main():
     _limits()
     logging.disable(logging.CRITICAL)
     try:
-        count, sheet = copy_page(sys.stdin.buffer.read(MAX_SOURCE + 1), int(sys.argv[1]))
+        count, sheet = copy_page(
+            sys.stdin.buffer.read(MAX_SOURCE + 1),
+            int(sys.argv[1]),
+            title_only=sys.argv[2:] == ["title"],
+        )
     except PageError as exc:
         sys.stdout.buffer.write(str(exc).encode("ascii"))
     except Exception:

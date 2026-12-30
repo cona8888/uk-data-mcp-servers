@@ -111,6 +111,26 @@ Single-page inspection accepts unencrypted PDFs up to 48 MiB and 500 pages if th
 isolated sheet fits in 3 MiB. It cannot approve a work package. Keep the
 full file open to check other sheets, issue history and qualifications.
 
+### Check the title on the original PDF
+
+If a page is too large to isolate, or OCR may have dropped a revision
+letter, select the **original PDF**, enter **One PDF page** and choose
+**Check PDF title**. You can do this before a full read or after it stops.
+For example, on [this Lower Thames Crossing key plan](https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010032-005845-National%20Highways%20-%20Other-%202.9%20Engineering%20Drawings%20and%20Sections%20Volume%20C%20%28A2%20M2%20and%20A2%20mainline%20plan%20and%20profiles%29_v2.0_clean.pdf#page=17)
+enter **17** and look beside **Original Size** for **P02**. Confirm the
+prefix and leading zero by eye. Keep each reading when the two differ.
+
+The separate check reads embedded text from the bottom right. It accepts
+the same 48 MiB and 500-page source limits even if one page exceeds
+3 MiB. A photo, TIFF, outlined lettering or hidden text layer may give
+no suggestions. Text can be covered by other marks. Check the displayed
+page and controlled register. No result changes an extraction, CSV,
+handback query or owner decision. Stamps and dimensions are outside this check.
+
+From the repository root, use the local Python example with your saved PDF.
+
+    python examples/read_drawing.py "plan.pdf" --source-page 17 --title-text
+
 ### Check several pages in sequence
 
 From the repository root, run the following example with a local copy of

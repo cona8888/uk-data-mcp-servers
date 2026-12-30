@@ -20,7 +20,13 @@ from uk_data_mcp.assurance.drawing import MAX_PDF
 from uk_data_mcp.assurance.exports import dimensions_csv
 from uk_data_mcp.assurance.focus import validate
 from uk_data_mcp.drawing_checks import paired_figures
-from uk_data_mcp.drawing_page import MAX_PAGES, MAX_SOURCE, isolate_page, page_dimensions_csv
+from uk_data_mcp.drawing_page import (
+    MAX_PAGES,
+    MAX_SOURCE,
+    check_pdf_title,
+    isolate_page,
+    page_dimensions_csv,
+)
 
 
 def source(path, sample):
@@ -367,6 +373,20 @@ async def review_pages(path, pages, folder):
     return stopped
 
 
+def display_title(check):
+    source = check["source_document"]
+    print(f"Source PDF page {source['page']} of {source['pages']}   SHA-256 {source['sha256']}")
+    print("PDF title suggestions   Embedded text only")
+    for key, label in (("drawing_id", "Drawing number"), ("revision", "Revision")):
+        item = check["fields"].get(key)
+        if item:
+            x, y = item["bbox"][:2]
+            print(f"{label}  {item['value']}   {x / 10:g}% across, {y / 10:g}% down")
+        else:
+            print(f"{label}  Check by eye")
+    print(check["warning"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
@@ -374,6 +394,11 @@ def main():
     inputs.add_argument("--sample", choices=("layout", "scan", "faded"), default="faded")
     parser.add_argument("--csv", type=Path, help="New CSV file for checking printed dimensions")
     checks = parser.add_mutually_exclusive_group()
+    checks.add_argument(
+        "--title-text",
+        action="store_true",
+        help="Check embedded title text only on --source-page, even for pages over 3 MiB",
+    )
     checks.add_argument(
         "--bridge", action="store_true", help="Separate OCR of dimension lines and title cells"
     )
@@ -418,6 +443,7 @@ def main():
             or args.bridge
             or args.compare
             or args.archive
+            or args.title_text
         ):
             parser.error("Run extra checks separately. Each page with dimensions gets its own CSV.")
         if len(set(args.pages)) != len(args.pages) or not all(
@@ -433,7 +459,9 @@ def main():
         if stopped:
             raise SystemExit(1)
         return
-    if (args.bridge or args.compare or args.archive) and (args.box or args.csv):
+    if args.title_text and args.source_page is None:
+        parser.error("Use --title-text with a PDF and --source-page.")
+    if (args.bridge or args.compare or args.archive or args.title_text) and (args.box or args.csv):
         parser.error("Run extra checks separately from manual crops and the standard CSV.")
     if args.source_page is not None and (not args.file or not 1 <= args.source_page <= MAX_PAGES):
         parser.error(f"--source-page requires a local PDF file and a page from 1 to {MAX_PAGES}.")
@@ -462,7 +490,11 @@ def main():
             if not args.file.is_file():
                 raise ValueError("Choose one local PDF.")
             with args.file.open("rb") as f:
-                data, original = isolate_page(f.read(MAX_SOURCE + 1), args.source_page)
+                pdf = f.read(MAX_SOURCE + 1)
+            if args.title_text:
+                display_title(check_pdf_title(pdf, args.source_page))
+                return
+            data, original = isolate_page(pdf, args.source_page)
             print(
                 f"Working sheet 1 is source page {original['page']} of {original['pages']}."
                 f" Original SHA-256  {original['sha256']}"

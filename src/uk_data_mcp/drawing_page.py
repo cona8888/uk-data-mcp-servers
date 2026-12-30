@@ -25,14 +25,20 @@ MESSAGES = {
     b"encrypted": "Choose an approved, unencrypted PDF.",
     b"range": "This page is outside the PDF. Count from the first page, including covers.",
     b"limit": f"Choose a PDF with 1 to {MAX_PAGES} pages.",
-    b"size": "This page alone exceeds 3 MiB. Check the original or use a smaller source.",
+    b"size": (
+        "This page alone exceeds 3 MiB. Use Check PDF title for a separate text check "
+        "or inspect the original."
+    ),
 }
 
 
-def _isolate(data, number):
+def _isolate(data, number, *, title_only=False):
+    args = [sys.executable, "-I", "-B", "-m", "uk_data_mcp._page_worker", str(number)]
+    if title_only:
+        args.append("title")
     try:
         result = subprocess.run(
-            [sys.executable, "-I", "-B", "-m", "uk_data_mcp._page_worker", str(number)],
+            args,
             input=data,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
@@ -41,19 +47,23 @@ def _isolate(data, number):
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except subprocess.TimeoutExpired:
+        if title_only:
+            raise ValueError("The title check timed out. Check the original PDF.") from None
         raise ValueError("Isolating the page timed out. Try a smaller PDF.") from None
     except (OSError, subprocess.SubprocessError):
         raise ValueError(INVALID) from None
     header, _, sheet = result.stdout.partition(b"\n")
     if not (0 < len(header) <= 3 and header.isdigit() and number <= int(header) <= MAX_PAGES):
         raise ValueError(MESSAGES.get(header, INVALID))
-    if not sheet.startswith(b"%PDF-") or len(sheet) > MAX_PDF:
+    if title_only:
+        if not sheet.startswith(b"{") or len(sheet) > 2048:
+            raise ValueError(INVALID)
+    elif not sheet.startswith(b"%PDF-") or len(sheet) > MAX_PDF:
         raise ValueError(INVALID)
     return int(header), sheet
 
 
-def isolate_page(data: bytes | bytearray, number: int, checkpoint: str | None = None):
-    """Return a bounded working sheet and provenance for the original local file."""
+def _source_digest(data, number, checkpoint):
     if type(number) is not int or not 1 <= number <= MAX_PAGES:
         raise ValueError(f"Choose a PDF page from 1 to {MAX_PAGES}.")
     if len(data) > MAX_SOURCE:
@@ -63,8 +73,30 @@ def isolate_page(data: bytes | bytearray, number: int, checkpoint: str | None = 
     digest = hashlib.sha256(data).hexdigest()
     if checkpoint is not None and checkpoint != digest:
         raise ValueError("The source PDF has changed. Read the file again.")
+    return digest
+
+
+def isolate_page(data: bytes | bytearray, number: int, checkpoint: str | None = None):
+    """Return a bounded working sheet and provenance for the original local file."""
+    digest = _source_digest(data, number, checkpoint)
     count, sheet = _isolate(data, number)
     return sheet, {"page": number, "pages": count, "sha256": digest}
+
+
+def check_pdf_title(data: bytes | bytearray, number: int, checkpoint: str | None = None):
+    """Read only labelled cells on the source. Never create a working sheet or a register row."""
+    digest = _source_digest(data, number, checkpoint)
+    count, summary = _isolate(data, number, title_only=True)
+    return {
+        "kind": "source_title_review",
+        "review_required": True,
+        "source_document": {"page": number, "pages": count, "sha256": digest},
+        "warning": (
+            "PDF text can differ from the visible sheet. Check the number and full revision "
+            "on the original and in the owner’s register. No status or dimensions were checked."
+        ),
+        **json.loads(summary),
+    }
 
 
 def page_dimensions_csv(result, source) -> bytes:
@@ -129,7 +161,7 @@ def _export(result, source):
     )
 
 
-async def read_page(request):
+async def read_page(request, *, title_only=False):
     """Validate a streamed PDF and bind the isolated sheet to its source digest."""
     page = request.path_params["page"]
     if not page.isascii() or not page.isdigit() or len(page) > 3 or not 1 <= int(page) <= MAX_PAGES:
@@ -144,12 +176,13 @@ async def read_page(request):
                 raise ValueError(f"Use a PDF up to {MAX_SOURCE // 1024**2} MiB to inspect a page.")
             data.extend(chunk)
     checkpoint = request.headers.get("x-document-sha256")
-    return await asyncio.to_thread(isolate_page, data, number, checkpoint)
+    reader = check_pdf_title if title_only else isolate_page
+    return await asyncio.to_thread(reader, data, number, checkpoint)
 
 
 async def inspect_page(request, call_tool):
     action = request.path_params["action"]
-    if action not in {"extract", "selection", "dimensions"} or request.query_params:
+    if action not in {"extract", "selection", "dimensions", "title"} or request.query_params:
         raise ValueError("Single pages can only be inspected or exported for review.")
     region = request.headers.get("x-drawing-selection")
     params = {"include_previews": action != "dimensions"}
@@ -164,6 +197,8 @@ async def inspect_page(request, call_tool):
     elif region is not None:
         raise ValueError("Selections are separate from automatic readings and exports.")
 
+    if action == "title":
+        return JSONResponse(await read_page(request, title_only=True))
     sheet, source = await read_page(request)
     params["pdf_base64"] = base64.b64encode(sheet).decode("ascii")
     async with asyncio.timeout(55):

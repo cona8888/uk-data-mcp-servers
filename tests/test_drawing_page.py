@@ -135,6 +135,51 @@ def test_sheet_size_still_limited(monkeypatch):
         copy_page(fixture(), 14)
 
 
+def test_source_cells_do_not_need_a_working_sheet_or_mcp(client, monkeypatch):
+    from uk_data_mcp.assurance import web
+
+    monkeypatch.setattr(web, "_call", lambda *_: pytest.fail("unexpected handback tool"))
+    pdf = fixture()
+    original = hashlib.sha256(pdf).hexdigest()
+    response = client.post(
+        PAGE + "title", content=pdf, headers={**HEADERS, "X-Document-SHA256": original}
+    )
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    assert drawing_page.REVIEW_DIGEST not in response.headers
+    doc = response.json()
+    assert doc["kind"] == "source_title_review" and doc["review_required"] is True
+    assert doc["source_document"] == {"page": 14, "pages": 14, "sha256": original}
+    assert {k: v["value"] for k, v in doc["fields"].items()} == {
+        "drawing_id": "ABC-7256",
+        "revision": "C03",
+    }
+    assert "2350" not in response.text and "AS BUILT" not in response.text
+    assert doc["fields"]["revision"]["bbox"][0] == 940
+    assert "dimensions" not in doc and "sha256" not in doc and "status" not in doc
+    assert "visible" in doc["warning"]
+    monkeypatch.setattr("uk_data_mcp.assurance.drawing.MAX_PDF", 250)
+    count, raw = copy_page(pdf, 14, title_only=True)
+    assert count == 14 and b"C03" in raw
+    with pytest.raises(PageError, match="encrypted"):
+        copy_page(fixture(encrypted=True), 14, title_only=True)
+    with pytest.raises(PageError, match="range"):
+        copy_page(pdf, 15, title_only=True)
+
+
+def test_invalid_title_requests_stop_before_worker(monkeypatch, client):
+    monkeypatch.setattr(drawing_page, "_isolate", lambda *_a, **_k: pytest.fail("worker"))
+    for path, headers in (
+        (PAGE + "title", {"X-Drawing-Selection": "{}"}),
+        (PAGE + "title", {"X-Document-SHA256": "changed"}),
+        (PAGE + "title", {"Content-Type": "image/tiff"}),
+        (PAGE + "title?read=1", {}),
+        ("/api/assurance/title", {}),
+    ):
+        response = client.post(path, content=fixture(), headers={**HEADERS, **headers})
+        assert response.status_code == 400
+
+
 @pytest.mark.parametrize("single_page", [True, False])
 def test_recheck_cannot_silently_change_export(client, monkeypatch, single_page):
     from uk_data_mcp.assurance import web

@@ -30,7 +30,7 @@ function response(body) {
   };
 }
 const reviewDigest = "c".repeat(64);
-async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null) {
+async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null, titleResult=null) {
   const requests = [], downloads = [], faults = [];
   const reviewHeaders = {get:key=>key==="X-Dimensions-SHA256" ? digest : null};
   class Element {
@@ -79,11 +79,12 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null)
          unit_basis:"general_note",unit_bbox:[608,782,807,795]}]};
     const archive = archiveResult || {kind:"archive_marks",sha256:"abc",issues:["stamp_not_checked"],
       footer:{source_text:raw,bbox:[122,971,181,980],page:1}};
-    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive)$/);
+    const isolated = url.match(/^\/api\/assurance\/page\/(\d+)\/(extract|selection|dimensions|bridge|archive|title)$/);
     if (isolated) {
       assert.equal(options.headers["Content-Type"],"application/pdf");
       requests.push({url,...options});
       if (faults.length) return {ok:false, json:async()=>({error:faults.shift()})};
+      if (isolated[2] === "title") return {ok:true,json:async()=>titleResult};
       const fields = isolated[2]==="selection" ?
         {...JSON.parse(options.headers["X-Drawing-Selection"]),page_count:1,preview_png:"png",sha256:"abc"} : inspect;
       return {ok:true, headers:reviewHeaders, json:async()=>({...(isolated[2]==="bridge"?cross:isolated[2]==="archive"?archive:fields),limitations:["Check"], source_document:{
@@ -116,6 +117,59 @@ async function harness(inspect=drawing, digest=reviewDigest, archiveResult=null)
   const mode=async name=>{nodes.mode.value=name;await nodes.mode.emit("change");};
   return {n:nodes,requests,downloads,mode,faults};
 }
+
+test("PDF title check can follow an oversized sheet without making an export",async()=>{
+  const title = {kind:"source_title_review",review_required:true,warning:"Inspect the original",fields:{
+    drawing_id:{value:raw,bbox:[835,940,931,948]},revision:{value:"R03",bbox:[950,940,970,948]}},
+    source_document:{page:17,pages:40,sha256:"source-fingerprint"}};
+  const {n,mode,requests,downloads,faults} = await harness(drawing,reviewDigest,null,title);
+  await mode("extract");
+  const pdf={size:29*1024*1024};
+  n.pdf.files=[pdf];
+  const before=requests.length, panel=n["title-results"];
+  await n["title-read"].emit("click");
+  assert.match(panel.textContent,/Enter one PDF page/);
+  assert.equal(requests.length,before);
+  n["source-page"].value="17";
+  faults.push("This page alone exceeds 3 MiB.");
+  await n.single.emit("submit");
+  await n["title-read"].emit("click");
+  assert.equal(requests.at(-1).url,"/api/assurance/page/17/title");
+  assert.equal(requests.at(-1).body,pdf);
+  assert.equal(panel.hidden,false);
+  assert.match(panel.textContent,/Source PDF page 17 of 40/);
+  assert.ok(panel.textContent.includes(raw));
+  assert.match(panel.textContent,/R03/);
+  assert.match(panel.textContent,/Inspect the original/);
+  assert.match(n.message.textContent,/exceeds 3 MiB/);
+  assert.equal(n["dimension-export"].hidden,true);
+  assert.equal(downloads.length,0);
+  await n["source-page"].emit("input");
+  assert.equal(panel.hidden,true);
+  assert.equal(panel.textContent,"");
+});
+
+test("PDF title disagreement preserves the standard reading and binds to the same source",async()=>{
+  const title = {kind:"source_title_review",review_required:true,warning:"Verify",fields:{
+    revision:{value:"R03",bbox:[950,940,970,948]}},
+    source_document:{page:17,pages:40,sha256:"source-fingerprint"}};
+  const {n,mode,requests} = await harness({...drawing,fields:{
+    revision:{value:"03",state:"candidate",occurrences:[]}}},reviewDigest,null,title);
+  await mode("extract");
+  n.pdf.files=[{size:6*1024*1024}];
+  n["source-page"].value="17";
+  await n.single.emit("submit");
+  const earlier=n.sources.textContent;
+  await n["title-read"].emit("click");
+  assert.equal(requests.at(-1).headers["X-Document-SHA256"],"source-fingerprint");
+  assert.match(n["title-results"].textContent,/Differs from the standard reading of 03/);
+  assert.equal(n.sources.textContent,earlier);
+  title.source_document.sha256="changed";
+  await n["title-read"].emit("click");
+  assert.match(n["title-results"].textContent,/Could not verify/);
+  assert.doesNotMatch(n["title-results"].textContent,/R03/);
+  assert.equal(n.sources.textContent,earlier);
+});
 
 test("Both stages show the correct owner decision, issue counts and download paths",async()=>{
   const {n,requests,downloads}=await harness();

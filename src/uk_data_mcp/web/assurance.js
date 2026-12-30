@@ -33,6 +33,8 @@
   }
   function resetView() {
     generation++;
+    get("title-results").replaceChildren();
+    get("title-results").hidden = true;
     clearBridge();
     lastRequest = null;
     zoomSource = null;
@@ -50,7 +52,7 @@
   function busy(value) {
     active = value;
     for (const id of ["mode", "first", "revised", "grid", "road", "clear", "dimensions", "bridge-read",
-      "archive-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
+      "archive-read", "title-read", "zoom-open", "zoom-load", "zoom-example", "zoom-page", "zoom-turn", "zoom-read", ...edges,
       ...Object.keys(examples).map(k => "try-" + k), ...Object.keys(outputs)]) {
       get(id).disabled = value;
     }
@@ -915,6 +917,68 @@
     }
   }
   get("bridge-read").addEventListener("click",()=>crossCheck());
+
+  function displayTitle(panel, result, standard) {
+    const source = result.source_document, fields = result.fields;
+    panel.replaceChildren(make("h2","PDF title suggestions"),
+      make("p","Source PDF page " + source.page + " of " + source.pages + " · embedded text only"));
+    const box = make("div",undefined,"source"), list = make("dl",undefined,"reading-summary");
+    for (const [key, heading] of [["drawing_id","Drawing number"],["revision","Revision"]]) {
+      const item = fields[key], row = make("div");
+      row.append(make("dt",heading), make("dd", item?.value || "Check by eye"));
+      if (item) {
+        const [x,y] = item.bbox;
+        row.append(make("small",Math.round(x/10) + "% across · " + Math.round(y/10) + "% down"));
+        const earlier = standard?.[key];
+        if (earlier?.state === "candidate" && earlier.value !== item.value) {
+          row.append(make("p","Differs from the standard reading of " + earlier.value +
+            ". Check both against the original.", "exception"));
+        }
+      }
+      list.append(row);
+    }
+    box.append(list);
+    if (!fields.drawing_id && !fields.revision) {
+      box.append(make("p", result.outcome === "uncertain_text" ?
+        "The text layer is uncertain. Inspect the original title block." :
+        "No clear labelled cells were found. Inspect the original title block.", "exception"));
+    }
+    const fingerprint = make("dl");
+    fingerprint.append(make("dt","Source SHA-256"),make("dd",source.sha256));
+    box.append(make("p",result.warning,"edit"),fingerprint);
+    panel.append(box);
+  }
+  async function checkTitle() {
+    if (active || get("mode").value !== "extract") return;
+    const id = generation, panel = get("title-results");
+    busy(true);
+    panel.hidden = false;
+    panel.replaceChildren(make("h2","Checking PDF title…"));
+    try {
+      if (!get("source-page").value) throw new Error("Enter one PDF page number, counting covers.");
+      const payload = await localInputs("extract");
+      if (id !== generation) return;
+      const prior = zoomSource?.body;
+      if (prior && (prior.file !== payload.file || prior.page !== payload.page)) {
+        throw new Error("Select the original PDF and page again.");
+      }
+      if (prior?.digest) payload.digest = prior.digest;
+      const result = await (await post("title", payload)).json();
+      if (id !== generation) return;
+      const src = result.source_document;
+      if (result.kind !== "source_title_review" || result.review_required !== true ||
+          src?.page !== payload.page || !src.sha256 || (payload.digest && payload.digest !== src.sha256)) {
+        throw new Error("Could not verify the PDF page. Choose the original file again.");
+      }
+      if (prior) prior.digest = src.sha256;
+      displayTitle(panel, result, zoomSource?.fields);
+    } catch (e) {
+      if (id === generation) panel.replaceChildren(make("h2","PDF title unavailable"),make("p",e.message,"exception"));
+    } finally {
+      busy(false);
+    }
+  }
+  get("title-read").addEventListener("click",checkTitle);
   get("archive-read").addEventListener("click",()=>archiveCheck());
   async function archiveCheck() {
     const source = zoomSource, panel = get("archive-results");
@@ -1086,6 +1150,7 @@
           throw new Error("Could not verify the selected drawing. Choose the original file again.");
         }
         rememberSheet(zoomSource,result);
+        zoomSource.fields = result.fields;
         zoomSource.references = [];
         zoomSource.turns = new Map();
         for (const {page, problem} of result.problems) {

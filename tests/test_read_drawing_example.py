@@ -16,6 +16,34 @@ from examples import read_drawing
 SCRIPT = Path(read_drawing.__file__)
 
 
+def test_title_text_requires_a_source_page_and_never_writes_exports(monkeypatch, tmp_path, capsys):
+    from test_title_block import sheet
+
+    def reject(*_):
+        pytest.fail("no OCR or handback tool needed")
+
+    monkeypatch.setattr(read_drawing, "extract", reject)
+    source = tmp_path / "local.pdf"
+    source.write_bytes(sheet("ABC-1234"))
+    args = ["read_drawing.py", str(source), "--title-text"]
+    csv_path = tmp_path / "figures.csv"
+    for extra in (
+        [],
+        ["--source-page", "1", "--csv", str(csv_path)],
+        ["--source-page", "1", "--bridge"],
+        ["--pages", "1", "--out", str(tmp_path / "batch")],
+    ):
+        monkeypatch.setattr(sys, "argv", [*args, *extra])
+        with pytest.raises(SystemExit, match="2"):
+            read_drawing.main()
+    monkeypatch.setattr(sys, "argv", [*args, "--source-page", "1"])
+    read_drawing.main()
+    output = capsys.readouterr().out
+    assert "ABC-1234" in output and "C03" in output and "Check the number" in output
+    assert hashlib.sha256(source.read_bytes()).hexdigest() in output
+    assert not csv_path.exists()
+
+
 def test_page_list_saves_failure_and_keeps_processing(tmp_path):
     pdf, folder = tmp_path / "source.pdf", tmp_path / "checks"
     pdf.write_bytes(read_drawing.source(None, "layout"))
