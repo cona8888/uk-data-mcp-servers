@@ -64,6 +64,12 @@ HOSTS = {
         "www.daera-ni.gov.uk",
         "www.shropshire.gov.uk",
     },
+    "lockwording": {
+        SOURCE,
+        "planning.redcar-cleveland.gov.uk",
+        "planning.welhat.gov.uk",
+        "planningregister.cherwell.gov.uk",
+    },
     "lockstrips": {SOURCE},
     "lockmark": {
         "www.queenelizabetholympicpark.co.uk",
@@ -108,6 +114,7 @@ LOCKS = {
     "lockfigures": "a707e4a0cf79756824bdd80b3b0a3e9a60484793b980aded75bd268f2a6a92a3",
     "lockviaduct": "f5601958e9b4c1e2335ba169873507e199fea36ebf1dead1266aa16d07e56ab6",
     "lockregional": "e808a420edab8597bef28be3b16892225ca008eeb770e327f946fb0240d642ac",
+    "lockwording": "d207d1dd699a7f8f0c04cadf54e89c2f05484abe6983b504d421e2384890ef9d",
     "lockstrips": "85aae0b7560b6f792f037208e550561ac8ef675261d71d702352fa99f79a4017",
     "lockmark": "809853822768b67f25cd0d25748e6eb9d5e28f4119ae847e19b632752c5e6d0d",
     "lockcrossing": "013f9895321d10eb2f3311e3f7a8be83cb68ac67c0631d0cf8316689d2a09e65",
@@ -157,7 +164,17 @@ PROSPECTIVE = (
     "locklinks",
 )
 REGIONAL = ("lockregional",)
-RESERVED = (*FOLLOW_UP, *TRANSFER, *EXTRA, *EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL)
+WORDING = ("lockwording",)
+RESERVED = (
+    *FOLLOW_UP,
+    *TRANSFER,
+    *EXTRA,
+    *EVALUATION,
+    *SUPPLEMENTAL,
+    *PROSPECTIVE,
+    *REGIONAL,
+    *WORDING,
+)
 COQUET = tuple(f"coquet_{mode}" for mode in scan.RENDERS)
 COPIES = reserve.bridge.compare.PUBLIC / "bridge-coquet-2026-12-29.json"
 COPY_SHA = "dd81ec5c08cbf1ad6d7ad8cb77d2bfb3b9bd3f2272d768222a74155d43b9dbae"
@@ -197,7 +214,7 @@ def reference(case):
     require(case in LOCKS, "Unknown sheet set")
     date = (
         "2026-12-30"
-        if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL)
+        if case in (*EVALUATION, *SUPPLEMENTAL, *PROSPECTIVE, *REGIONAL, *WORDING)
         else "2026-12-29"
     )
     return reserve.bridge.compare.PUBLIC / f"bridge-{case}-{date}.json"

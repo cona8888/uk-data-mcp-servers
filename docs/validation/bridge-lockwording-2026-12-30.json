@@ -1,0 +1,162 @@
+{
+  "files": {
+    "locked263x1": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=8447520.pdf&imageId=1&isPlan=False&module=PLA&planId=792321&recordNumber=51366",
+      "bytes": 2139631,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "2de102a9e0f73c5a2b3766b77ff4c2b9a5d5c6ab7bbe9c6a26d7198fc0e13f3e",
+      "text_layer": true,
+      "group": "new_stone",
+      "known_project": false
+    },
+    "locked383x0": {
+      "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=Hill+Farm+-+Site+Layout+A0B0C02%281%29.pdf&imageId=24090&isPlan=True&module=PLA&planId=14090&recordNumber=140917",
+      "bytes": 712447,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "50a9ad5a653f308edd920dbbc3db2bff0da321bcd84b74b8335ef597c170a0e3",
+      "text_layer": true,
+      "group": "hill_farm",
+      "known_project": false
+    },
+    "locked380x0": {
+      "url": "https://planning.welhat.gov.uk/Document/Download?fileName=19367-OAKL-5-900+-+Surface+Water+Construction+Details_D.pdf&imageId=571010&isPlan=True&module=PLA&planId=561010&recordNumber=107353",
+      "bytes": 403145,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "02282064bd0974f4df2c521e0bb805a575021de04c6155abb80f51b748ababa8",
+      "text_layer": true,
+      "group": "oakleigh",
+      "known_project": true
+    },
+    "locked376x1": {
+      "url": "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=QD2359-00-03-A+ENGINEERING+STRATEGY+SHEET+2.pdf&imageId=56190&isPlan=True&module=PLA&planId=46190&recordNumber=86155",
+      "bytes": 3101451,
+      "total": 1,
+      "pages": [
+        1
+      ],
+      "kind": "drawing",
+      "sha256": "c07126facd5d89b0ee246dff4b94d94327d72677cf9567f336e2b44fd2d6eb84",
+      "text_layer": true,
+      "group": "skelton",
+      "known_project": true
+    },
+    "locked241x8": {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010016-000402-A63%202.7%20Drainage%20Engineering%20Drawings%20%28Clean%29%20.pdf",
+      "bytes": 8924579,
+      "total": 17,
+      "pages": [
+        16
+      ],
+      "kind": "drawing",
+      "sha256": "3c72fcbe40fef814446f7b43aa5940263bf0ad3e05008e4b60b3e183fbeeb40d",
+      "text_layer": true,
+      "group": "castle_street",
+      "known_project": true
+    }
+  },
+  "targets": {
+    "locked263x1@1": {
+      "drawing_id_sha256": "a9e252ad9aa8a38367d59a9634e78749267c01c2635f4182fe9d01697549ff41",
+      "revision_sha256": "6da43b944e494e885e69af021f93c6d9331c78aa228084711429160a5bbd15b5",
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "stamp",
+          "centre": [
+            939,
+            773
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "New Stone solar park. A standalone rectangular AS BUILT mark sits above the change table. Score the box itself, separate from an earlier plural reference in row H. The current issue is J. Confirm whether changes made after H are covered. Title and status check only. No selected dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "491679a7ac6697be059687bcf2239142cafd5bad2da9d29216c862a23557d948",
+      "sheet_sha256": "2de102a9e0f73c5a2b3766b77ff4c2b9a5d5c6ab7bbe9c6a26d7198fc0e13f3e"
+    },
+    "locked383x0@1": {
+      "drawing_id_sha256": "ea851bc444054e3f182bbd8ee7513df6c2e07dc5f54970fa33dd9da7e9746451",
+      "revision_sha256": null,
+      "as_built": true,
+      "marks": [
+        {
+          "kind": "status",
+          "centre": [
+            906,
+            687
+          ]
+        }
+      ],
+      "dimensions": [],
+      "note": "Hill Farm site layout. AS BUILT is in a title strip, with confirmation dated 2017. A later change is dated 2020. No separate revision code. Keep the full code in the drawing number box. Title and status check only. No selected dimensions.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "38dbeaf1537c31b990d8115282ee59c09818772ef7378345a7d4658aba47431c",
+      "sheet_sha256": "50a9ad5a653f308edd920dbbc3db2bff0da321bcd84b74b8335ef597c170a0e3"
+    },
+    "locked380x0@1": {
+      "drawing_id_sha256": "f022ef3048151d2f5f7b41e25d928b954aef098db88de443a963fd2c6526abd7",
+      "revision_sha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Oakleigh Meadows. Preliminary is shaded. The As Built option is empty. The revisions describe changes to the detail. Title and status check only. No selected dimensions.",
+      "size": [
+        4200,
+        2970
+      ],
+      "text_layer": true,
+      "render_sha256": "162d190dfe3c1757135aeea812de1e65f28ce0862e5cd7a44b108824b7488851",
+      "sheet_sha256": "02282064bd0974f4df2c521e0bb805a575021de04c6155abb80f51b748ababa8"
+    },
+    "locked376x1@1": {
+      "drawing_id_sha256": "5b8bdc32401d7cfaa9d6d961dbafb2b86b9c3948e3c0af9aa4067beaa325705c",
+      "revision_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "Skelton. The note asks the contractor to supply as constructed drawings on completion. It gives no record status to this strategy sheet. Title and status check only. No selected dimensions.",
+      "size": [
+        4200,
+        2972
+      ],
+      "text_layer": true,
+      "render_sha256": "0d294fd03507664050c53891225a316f815e328066671276a0172f3b1ebc98a2",
+      "sheet_sha256": "c07126facd5d89b0ee246dff4b94d94327d72677cf9567f336e2b44fd2d6eb84"
+    },
+    "locked241x8@16": {
+      "drawing_id_sha256": "dc22fcd2be89ae754c0e04e1b72d30453de9074964e0f1be744c033fd065b9c7",
+      "revision_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "as_built": false,
+      "marks": [],
+      "dimensions": [],
+      "note": "A63 Castle Street drainage sheet 5. Two notes explicitly say no as built data were available. The printed number includes a sheet-specific suffix. Earlier editions were excluded. Title and status check only. No selected dimensions.",
+      "size": [
+        4200,
+        2967
+      ],
+      "text_layer": true,
+      "render_sha256": "edd9a974808d78b620aa6a796075aa5b661d532da769e520640c0b44fea68c15",
+      "sheet_sha256": "c6a33129b06339d2eb7636906b3deb545846845a6dcedc1824ec5ebad46f58a0"
+    }
+  }
+}
