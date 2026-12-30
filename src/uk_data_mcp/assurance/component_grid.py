@@ -44,6 +44,122 @@ def _letter_digits(crop, ocr, bounds, count):
         return join([min(chars, key=lambda w: w.confidence), digits], "")
 
 
+def _direction_grid(words):
+    """Recognise the title variant with empty section fields and a PW stage below the issue."""
+    if not 18 <= len(words) <= 225:
+        return
+    area = [w for w in words if w.left > 767 and w.cy > 872 and w.token]
+    revisions = [w for w in area if w.token == "REVISION" and w.left > 903 and reliable(w, 78)]
+    if len(revisions) != 1:
+        return
+    rev = revisions[0]
+
+    def line(offset):
+        return sorted((w for w in area if abs(w.cy - rev.cy - offset) < 2.2), key=lambda w: w.left)
+
+    if [w.token for w in line(0)] != ["DRAWING", "NUMBER", "REVISION"]:
+        return
+    top = line(6)
+    if [w.token for w in top] != ["PROJECT", "ORIGINATOR", "VOLUME"] or not all(
+        reliable(w, 75) for w in top
+    ):
+        return
+    end = line(21)
+    if [w.token for w in end] != ["PW", "STAGE", "CODE"] or abs(end[0].left - rev.left) > 3:
+        return
+    bottom = line(34)
+    if (
+        len(bottom) != 7
+        or bottom[0].token != "SECTION"
+        or bottom[3].token != "DIRECTION"
+        or bottom[5].token != "ROLE"
+        or bottom[-1].token != "NUMBER"
+    ):
+        return
+    issue = line(9.5)
+    first, last = line(13.5), line(26.6)
+    if len(issue) != 1 or len(first) != 3 or len(last) != 4:
+        return
+    item = issue[0]
+    if not (
+        end[0].left < item.cx < end[-1].right
+        and item.height > 1.3 * rev.height
+        and item.bottom < end[0].top
+        and re.fullmatch(r"[A-Z][A-Z0-9]{2,3}", item.text)
+    ):
+        return
+    cells = first + last
+    if any(
+        not re.fullmatch(pattern, w.text) or not reliable(w, 73)
+        for pattern, w in zip(
+            (
+                r"[A-Z]{2}\d{5,8}",
+                r"[A-Z]{2,5}",
+                r"[A-Z]{2,5}",
+                r"[A-Z0-9]{2,5}",
+                r"DR",
+                r"[A-Z]{1,2}",
+                r"\d{4,7}",
+            ),
+            cells,
+            strict=True,
+        )
+    ):
+        return
+    if not (
+        abs(first[0].left - top[0].left) < 3
+        and first[0].height > 1.25 * top[0].height
+        and all(abs(a.cx - b.cx) < 3 for a, b in zip(top[1:] + bottom[3:], cells[1:], strict=True))
+        and all(v.right < rev.left for v in cells)
+        and all(a.right < b.left for values in (first, last) for a, b in zip(values, values[1:]))
+    ):
+        return
+    return cells, item
+
+
+def direction_pair(words, crop, ocr):
+    """Re-read every part at a second scale, then isolate the issue above the stage code."""
+    if not (main := _direction_grid(words)):
+        return []
+    window = (789, 910, 988, 982)
+    other = _direction_grid(ocr(crop(window, 5900), window, 11))
+    if not other:
+        return []
+    cells, value = main
+    if any(
+        a.text != b.text or abs(a.cx - b.cx) > 2 or abs(a.cy - b.cy) > 2
+        for a, b in zip(cells, other[0], strict=True)
+    ):
+        return []
+    if abs(value.cx - other[1].cx) > 2 or abs(value.cy - other[1].cy) > 2:
+        return []
+    code = join(cells, "-")
+    if not drawing_number(code.text) or not reliable(code, 83):
+        return []
+    result = [hit("drawing_id", code, "Drawing number (printed cells)", "ocr")]
+    centre = round(value.cx)
+    y = round(value.cy)
+    bounds = (centre - 9, y - 6, centre + 9, y + 6)
+    issue = _letter_digits(crop, ocr, bounds, 2)
+    if not issue or not revision(issue.text):
+        return result
+    if any(
+        a.text[0] != issue.text[0]
+        or any(k.isdigit() and k != q for k, q in zip(a.text, issue.text))
+        or (len(a.text) != 3 and reliable(a, 40))
+        for a in (value, other[1])
+    ):
+        return result
+    if issue.text not in {value.text, other[1].text}:
+        # A complete printed code must also be observed in one wider line.
+        third = ocr(crop(window, 5200), window, 6)
+        matches = [w for w in third if abs(w.cy - value.cy) < 3 and abs(w.cx - value.cx) < 4]
+        if len(matches) != 1 or not reliable(matches[0], 56) or matches[0].text != issue.text:
+            return result
+    result.append(hit("revision", issue, "Revision (above stage code)", "ocr"))
+    return result
+
+
 def _drawing_rows(words):
     """Read the seven components in a table with the revision underneath."""
     if not 15 <= len(words) <= 230:

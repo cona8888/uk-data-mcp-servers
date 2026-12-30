@@ -2783,6 +2783,26 @@ def scan(source, api, hints=None, notes=None):
     if len(words) > 12:
         _grid_fields(source, api, words, hits, warnings)
         _ruled_number(source, api, words, hits, warnings)
+        if (
+            not incomplete
+            and not warnings
+            and not any(v["key"] == "drawing_id" for v in hits)
+            and {"DIRECTION", "PW", "STAGE", "CODE"} <= {w.token for w in words}
+        ):
+            pair = component_grid.direction_pair(
+                words,
+                lambda rect, edge: region(source, rect, edge),
+                lambda *args: tess_words(api, *args),
+            )
+            for cell in pair:
+                if _struck_serial(source, cell, 0):
+                    continue
+                existing = [v for v in hits if v["key"] == cell["key"]]
+                if not existing:
+                    hits.append({**cell, "pass": "detail"})
+                elif any(not _same_hit(v, cell) for v in existing):
+                    warnings.append("check_ocr_revision")
+                    hits[:] = [v for v in hits if v["key"] != cell["key"]]
         if not any(v["key"] == "document_type" for v in hits) and (
             mark := stamps.level_title(words)
         ):

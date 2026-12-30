@@ -1759,6 +1759,25 @@ def _valid_revision(word, method):
     )
 
 
+def _stage_heading(anchor, words):
+    """End the issue cell at the next PW stage heading, including its abbreviation."""
+    for pw in words:
+        if (
+            pw.token != "PW"
+            or abs(pw.left - anchor.left) > max(5, anchor.height)
+            or not 0 < pw.cy - anchor.cy < 45
+        ):
+            continue
+        if any(
+            w.token in {"STAGE", "STG", "STAGECODE", "STGCODE"}
+            and -1 < w.left - pw.right < 2 * pw.height
+            and abs(w.cy - pw.cy) < 0.6 * max(w.height, pw.height)
+            for w in words
+        ):
+            return pw.top
+    return 1000
+
+
 def _sheet_identifier(words):
     """A sheet serial can also be the project-prefixed, seven-part drawing code."""
     projects = []
@@ -2178,10 +2197,12 @@ def recognise(words, method, extra_cells=()):
                     and reliable(label, 75)
                 ):
                     continue
+                end = _stage_heading(label, words)
                 codes = [
                     w
                     for w in words
                     if w.left >= label.left - 3
+                    and w.cy < end
                     and w.right <= label.right + 12
                     and split.top <= w.cy < min(ident.cy + 85, split.bottom + 2 * label.height)
                     and abs(w.cx - label.cx) < max(9, label.height * 1.3)
@@ -2448,10 +2469,12 @@ def recognise(words, method, extra_cells=()):
                 for a in ids
             ):
                 continue
+            end = _stage_heading(anchor, words)
             options = [
                 w
                 for w in near_words(anchor, words, 1000)
                 if _valid_revision(w, method)
+                and w.cy < end
                 and w.height >= anchor.height * 0.7
                 and w.left < anchor.right + max(20, anchor.height * 3)
                 and not any(

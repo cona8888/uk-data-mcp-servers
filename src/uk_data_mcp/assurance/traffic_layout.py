@@ -10,7 +10,7 @@ import math
 import re
 from collections import defaultdict
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 from . import ruled_scans as rules
 from . import scan_callouts as ink
@@ -184,7 +184,18 @@ def _decimal(patch, y):
     )
 
 
-def _read(image, row, rect, ocr):
+def _road_band(patch, left, right):
+    """Verify the leader reaches a shaded strip. Bare sign text has no strip."""
+
+    def tone(offset):
+        x = 238 + offset
+        return ImageStat.Stat(patch.crop((x - 26, 13, x + 26, 56))).median[0]
+
+    towards = 1 if right > 0 else -1
+    return tone(-120 * towards) > 240 and all(178 < tone(dx * towards) < 230 for dx in (137, 180))
+
+
+def _read(image, row, rect, ocr, title):
     from .recognition import PAGE, _turned_box
 
     a, t, b, z = rect
@@ -195,7 +206,7 @@ def _read(image, row, rect, ocr):
     if not result:
         return
     patch, axis, angle, left, right = result
-    if not _decimal(patch, axis):
+    if not _decimal(patch, axis) or not _road_band(patch, left, right):
         return
     half = (b - a) // 2
     clip = (238 - half - 4, 22, 238 + half + 4, axis - 3)
@@ -214,7 +225,7 @@ def _read(image, row, rect, ocr):
     panel = rules.Panel(image, PAGE, None)
     word = Word(value.text, *panel.box(rect), value.confidence)
     item = _candidate(
-        "width", "Transverse width or offset", word, value.text[:-1], "m", "value", "ocr"
+        "width", "Transverse width or offset", word, value.text[:-1], "m", "value", "ocr", ref=title
     )
     if item:
         delta = math.ceil(max(abs(left), abs(right)) * abs(math.sin(math.radians(angle)))) + 6
@@ -225,7 +236,7 @@ def _read(image, row, rect, ocr):
             rotate_ccw=270,
             bbox=_turned_box(item["bbox"], 270),
             line_bbox=_turned_box(rule, 270),
-            context="Traffic management. Check the leader and location. Use only for traffic layout review.",
+            context="Traffic management general arrangement. Check the leader and offset on the shaded road. Use only for traffic layout review.",
         )
         return item
 
@@ -265,5 +276,12 @@ def inspect(page, api):
             positions = list(_positions(vertical))
             if not 2 <= len(positions) <= 16:
                 return hits, []
-            values = [v for g, rect in positions if (v := _read(vertical, g, rect, ocr))]
+            title = join(
+                [
+                    w
+                    for w in heading
+                    if w.token in {"GENERAL", "ARRANGEMENT", "TRAFFIC", "MANAGEMENT"}
+                ]
+            )
+            values = [v for g, rect in positions if (v := _read(vertical, g, rect, ocr, title))]
             return hits, values if len(values) >= 2 else []

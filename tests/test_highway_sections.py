@@ -14,6 +14,7 @@ from uk_data_mcp.assurance import (
     section_callouts,
     sections,
     sheet_reference,
+    title_block,
     traffic_layout,
 )
 from uk_data_mcp.assurance.title_block import Word, hit
@@ -306,3 +307,66 @@ def test_unmarked_rule_is_insufficient_for_traffic_offset():
     assert not traffic_layout._straightened(im, row)
     pen.polygon([(180, 50), (180, 58), (162, 54)], fill=0)
     assert traffic_layout._straightened(im, row)
+
+
+def test_traffic_offset_needs_the_shaded_side_of_the_leader():
+    patch = Image.new("L", (476, 83), 255)
+    assert not traffic_layout._road_band(patch, 17, 140)
+    ImageDraw.Draw(patch).rectangle((330, 0, 470, 82), fill=210)
+    assert traffic_layout._road_band(patch, 17, 140)
+    assert not traffic_layout._road_band(patch, -140, -17)
+    ImageDraw.Draw(patch).rectangle((10, 0, 168, 82), fill=210)
+    assert not traffic_layout._road_band(patch, 17, 140)
+
+
+def traffic_cells(issue="Q08", stage="Stage"):
+    def word(text, x, y, h=3):
+        return replace(centred(text, x, y, h), confidence=95)
+
+    cells = []
+    for text, coords, y, h in (
+        ("Drawing Number Revision", (808, 819, 957), 922, 3),
+        ("Project Originator Volume", (807, 879, 913), 928, 3),
+        ("HX432190 YYY MPA", (815, 879, 913), 936, 6),
+        ("PW " + stage + " Code", (954, 961, 969), 943, 3),
+        ("M7F DR AX 2746", (880, 895, 914, 934), 949, 6),
+        ("Section Type ID Direction Type Role Number", (807, 828, 846, 880, 895, 914, 934), 956, 3),
+    ):
+        cells.extend(word(t, x, y, h) for t, x in zip(text.split(), coords, strict=True))
+    if issue:
+        cells.append(word(issue, 963, 932, 6))
+    return cells
+
+
+@pytest.mark.parametrize("stage", ["Stage", "Stg"])
+@pytest.mark.parametrize("method", ["ocr", "layout"])
+def test_revision_does_not_cross_a_stage_heading(stage, method):
+    for version in ("Q08", None):
+        words = traffic_cells(version, stage)
+        words.append(replace(centred("3", 963, 953), confidence=96))
+        assert [
+            v["value"] for v in title_block.recognise(words, method) if v["key"] == "revision"
+        ] == ([version] if version else [])
+
+
+def test_component_grid_requires_repeated_ink_and_an_independent_issue(monkeypatch):
+    cells = traffic_cells()
+
+    def run(first, second, third=None):
+        return component_grid.direction_pair(
+            first, lambda *_: None, lambda *args: second if args[-1] == 11 else third or []
+        )
+
+    monkeypatch.setattr(component_grid, "_letter_digits", lambda *_: None)
+    assert [v["key"] for v in run(cells, cells)] == ["drawing_id"]
+    monkeypatch.setattr(component_grid, "_letter_digits", lambda *_: cells[-1])
+    assert [v["value"] for v in run(cells, cells)] == ["HX432190-YYY-MPA-M7F-DR-AX-2746", "Q08"]
+    assert not run(cells, traffic_cells(None))
+    for bad in ("Q09", "R08"):
+        assert [v["key"] for v in run(cells, traffic_cells(bad))] == ["drawing_id"]
+    vague = traffic_cells("QOB")
+    assert [v["key"] for v in run(vague, vague)] == ["drawing_id"]
+    assert [v["key"] for v in run(vague, vague, cells)] == ["drawing_id", "revision"]
+    changed = [replace(w, text="2745") if w.text == "2746" else w for w in cells]
+    assert not run(cells, changed)
+    assert not run(cells, cells + [cells[-2]])
