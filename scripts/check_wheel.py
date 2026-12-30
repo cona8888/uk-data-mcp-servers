@@ -212,6 +212,8 @@ def check_source_distribution():
             "scripts/check_source_sections.py",
             "docs/validation/bridge-sheets/section-sources.json",
             "docs/validation/bridge-sheets/section-sources.json.gz",
+            "docs/validation/bridge-sheets/section-repeats.json",
+            "docs/validation/bridge-sheets/section-repeats.json.gz",
             "docs/validation/bridge-sheets/caption-trial.json",
             "docs/validation/bridge-sheets/caption-trial-captions.json.gz",
             "docs/validation/bridge-lockalternatives-2026-12-30.json",

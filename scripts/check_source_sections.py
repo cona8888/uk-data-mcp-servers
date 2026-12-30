@@ -51,6 +51,11 @@ HASHES = {
     ),
 }
 LOCKS = {
+    "section-repeats": (
+        "91f3a51b8ff1b994ae30d00cd53ff4714c01c3923398fcdde213dc878d82ef40",
+        EARLIER,
+        False,
+    ),
     "section-sources": (
         "29c09916612e4f7e75e8100c0c56b3a6937994a3d6daf14d6463e40aae1559c8",
         ORIGINAL,

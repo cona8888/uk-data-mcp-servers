@@ -801,6 +801,21 @@ checked against their own inputs. The two routes gave the same
 suggestions. They use the same reader, so agreement is a transport check.
 Neither route checks for an as-built stamp.
 
+### Did the source changes affect earlier drawings?
+
+The [paired check of 322 earlier pages](bridge-sheets/section-repeats.json)
+found one changed title. The M54 appendix on page 35 gained the number
+and revision. Correct pairs rose from 83 to 84 of 267. There were 181
+incomplete pairs. The two disagreements with the locked references
+were again the M5 footers on pages 19 and 20. The
+[separate visual review](bridge-sheets/m5-footer-check.json) supports
+the extracted numbers on both pages. The original scores are retained.
+
+The 273 width, span and clearance matches on 736 selected points were
+unchanged. No new suggestions appeared. There were no stopped checks.
+The dimension check used MCP for 83 pages and the local reader for 239.
+The title check used the original PDFs locally throughout.
+
 ## Scope
 
 Each sample was selected for a purpose, with repeated drawing families

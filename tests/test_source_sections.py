@@ -317,6 +317,25 @@ def test_only_one_native_page_exceeds_the_request_limit():
     assert not results.oversized({"page_bytes": 9 * 1024**2})
 
 
+def test_earlier_source_results_cover_same_pages_with_no_lost_fields():
+    records, scores = results.checked("section-repeats")
+    before, after = scores["before"], scores["after"]
+    assert before["pages"] == after["pages"] == 322
+    assert before["pair_correct"] == 83 and after["pair_correct"] == 84
+    assert before["pair_wrong"] == after["pair_wrong"] == 2
+    assert before["dimension_correct"] == after["dimension_correct"] == 273
+    assert scores["changes"]["changed_dimensions_pages"] == 0
+    assert scores["changes"]["changed_title_pages"] == 1
+    assert scores["changes"]["pair_lost"] == 0
+    assert after["dimensions_stopped"] == after["title_stopped"] == 0
+    assert {
+        k
+        for panel, rows in records["after"]["sets"].items()
+        for k, row in rows.items()
+        if row != records["before"]["sets"][panel][k]
+    } == {"locked619x3@35"}
+
+
 def test_development_receipts_keep_all_three_counts_and_methods():
     records, scores = results.checked("section-sources")
     assert scores["before"]["dimension_unresolved"] == 116
